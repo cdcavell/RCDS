@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to RCDS are recorded in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with pre-release suffixes (`0.0.0-alpha-N`) while the project is in its initial research phase. Each release is tagged `vX.Y.Z[-suffix]` on `main` and archived on Zenodo. Planned milestones are listed in the [roadmap](docs/roadmap.md); they are proposals, not commitments.
+
+Release entries describe software, infrastructure and documentation changes. They do not report research findings; see [RESEARCH_STATUS.md](RESEARCH_STATUS.md) for the state of each investigation.
+
+## [Unreleased]
+
+## [0.0.0-alpha-1] - 2026-12-11
+
+Research infrastructure, governance and archival foundation.
+
+### Added
+
+- Research identity and documentation: RCDS project README introduction, `RESEARCH_STATUS.md` with the investigation register (RCDS-001 to RCDS-007), `docs/research-methodology.md`, `docs/attribution-policy.md` and `literature/bibliography.bib` ([#5](https://github.com/cdcavell/RCDS/pull/5)).
+- Citation and archival metadata: `CITATION.cff` ([#5](https://github.com/cdcavell/RCDS/pull/5)) and `.zenodo.json`, which records RCDS as derived from NCAT v2.11.13 ([10.5281/zenodo.24866123](https://doi.org/10.5281/zenodo.24866123)) ([#9](https://github.com/cdcavell/RCDS/pull/9)).
+- Contribution guidelines in `CONTRIBUTING.md` ([#5](https://github.com/cdcavell/RCDS/pull/5), [#8](https://github.com/cdcavell/RCDS/pull/8)).
+- Security and supply-chain workflows: CodeQL, OpenSSF Scorecard, OWASP Dependency-Check, workflow security checks (zizmor, actionlint), dependency-check suppression validation (`eng/Validate-DependencyCheckSuppressions.ps1`) and Dependabot configuration ([#1](https://github.com/cdcavell/RCDS/pull/1)).
+- `Build and test` workflow: locked-mode restore, Release build with warnings as errors, and the full test suite on every pull request ([#7](https://github.com/cdcavell/RCDS/pull/7)).
+- CodeQL analysis of C# ([#7](https://github.com/cdcavell/RCDS/pull/7)).
+- Version-controlled repository rulesets for `main`, `ncat-baseline` and `ncat/*` tags under `eng/repository-controls/` ([#1](https://github.com/cdcavell/RCDS/pull/1), [#6](https://github.com/cdcavell/RCDS/pull/6), [#8](https://github.com/cdcavell/RCDS/pull/8)).
+- Branch model and repository controls documentation in `eng/repository-controls/README.md` ([#8](https://github.com/cdcavell/RCDS/pull/8)).
+- This changelog and the proposed version [roadmap](docs/roadmap.md).
+
+### Changed
+
+- Project version moved from the inherited NCAT `2.11.13` to the RCDS `0.0.0` series ([#1](https://github.com/cdcavell/RCDS/pull/1)), now `0.0.0-alpha-1`.
+- .NET SDK pinned to `10.0.404` in `global.json` ([#1](https://github.com/cdcavell/RCDS/pull/1)).
+- `ncat-baseline` is an integrity lock only: it holds pristine NCAT releases and has no required checks. All required checks run when a release is brought into `main` ([#8](https://github.com/cdcavell/RCDS/pull/8), correcting [#6](https://github.com/cdcavell/RCDS/pull/6)).
+
+### Dependencies
+
+- Entity Framework Core, ASP.NET Core authentication and related `Microsoft.*` packages updated to 10.0.16; `Microsoft.EntityFrameworkCore.Tools` updated to 11.0.0 ([#1](https://github.com/cdcavell/RCDS/pull/1), [#4](https://github.com/cdcavell/RCDS/pull/4)).
+- .NET base images in the `Dockerfile` updated ([#2](https://github.com/cdcavell/RCDS/pull/2)).
+- GitHub Actions used by CodeQL, OpenSSF Scorecard and OWASP Dependency-Check updated ([#3](https://github.com/cdcavell/RCDS/pull/3)).
+
+## [0.0.0-alpha-0] - 2026-12-11
+
+Pristine software initialization.
+
+### Added
+
+- Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
+
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-1...HEAD
+[0.0.0-alpha-1]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-0...v0.0.0-alpha-1
+[0.0.0-alpha-0]: https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-alpha-0

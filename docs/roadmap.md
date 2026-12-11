@@ -1,0 +1,24 @@
+# Version roadmap
+
+The milestones after the current release are proposals, not commitments. The research itself decides how and when they progress: a milestone may be split, merged, reordered or dropped as investigations produce results, counterexamples or dead ends. Released versions and their contents are recorded in the [changelog](../CHANGELOG.md).
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| 0.0.0-alpha-0 | Pristine software initialization | Released |
+| 0.0.0-alpha-1 | Research infrastructure, governance and archival foundation | Current |
+| 0.0.0-alpha-2 | Initial mathematical abstractions and domain modeling | Proposed |
+| 0.0.0-alpha-3 | Initial computational implementation | Proposed |
+| 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Proposed |
+| 0.1.0-alpha | First integrated experimental research framework | Proposed |
+
+A milestone describes the state of the software and its supporting infrastructure. Reaching one does not imply that any research claim has been established; see [RESEARCH_STATUS.md](../RESEARCH_STATUS.md).
+
+## Release procedure
+
+1. Complete the release's changes on a branch and record them under `[Unreleased]` in the changelog.
+2. Move the `[Unreleased]` entries under a new version heading, and update `VersionSuffix` (or `VersionPrefix`) in `Directory.Build.props`. Project references in `packages.lock.json` files carry the version, so update them in the same change.
+3. Run the Release build and the full test suite.
+4. Merge the branch into `main` through a pull request.
+5. Create an annotated tag `vX.Y.Z[-suffix]` on the resulting `main` commit and push it.
+6. Publish the GitHub release from that tag (as a pre-release while the version has a suffix) and confirm that Zenodo archived it and minted a DOI.
+7. Delete the completed release branch.
