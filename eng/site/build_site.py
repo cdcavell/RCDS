@@ -261,18 +261,34 @@ def _read_braced(text: str, i: int) -> tuple[str, int]:
 
 
 def _skip_group(text: str, i: int, opener: str, closer: str) -> int:
-    """Return the index just past the group that opens at text[i]."""
-    depth, start = 0, i
+    """Return the index just past the group that opens at text[i].
+
+    A brace group counts braces. A parenthesis group counts parentheses only
+    outside braced and quoted values, so a value such as {A (draft} cannot
+    end or unbalance it.
+    """
+    start = i
+    if opener == "{":
+        return _read_braced(text, i)[1]
+    depth, braces, quoted, i = 0, 0, False, i
     while i < len(text):
-        if text[i] == "\\":
+        char = text[i]
+        if char == "\\":
             i += 2
             continue
-        if text[i] == opener:
-            depth += 1
-        elif text[i] == closer:
-            depth -= 1
-            if depth == 0:
-                return i + 1
+        if char == "{":
+            braces += 1
+        elif char == "}":
+            braces = max(braces - 1, 0)
+        elif char == '"' and braces == 0:
+            quoted = not quoted
+        elif braces == 0 and not quoted:
+            if char == opener:
+                depth += 1
+            elif char == closer:
+                depth -= 1
+                if depth == 0:
+                    return i + 1
         i += 1
     raise BibError(f"Unclosed {opener!r} starting on line {_line_of(text, start)}")
 

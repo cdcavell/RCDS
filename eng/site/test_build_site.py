@@ -78,13 +78,15 @@ class ParseBibtexTests(unittest.TestCase):
         text = (
             "@article{\n  multiline,\n  title = {A},\n}\n"
             "@comment{\n@article{inside_comment, title={no}}\n}\n"
-            "@preamble(\"@book{inside_preamble,\")\n"
+            "@preamble(\"@book{inside_preamble, x={y}}\")\n"
             "@misc{v, note = {\n@article{inside_value, x={y}}\n}}\n"
             "@book(paren, title = {B})\n"
+            "@book(p2, title = {Unbalanced ) paren}, note = \"and ( this\")\n"
+            "@article{p3, title = {Closing ) and opening (}}\n"
         )
         _, entries = b.parse_bibtex(text)
-        self.assertEqual(sorted(e.key for e in entries), ["multiline", "paren", "v"])
-        self.assertEqual(sorted(b.scan_entry_keys(text)), ["multiline", "paren", "v"])
+        self.assertEqual(sorted(e.key for e in entries), ["multiline", "p2", "p3", "paren", "v"])
+        self.assertEqual(sorted(b.scan_entry_keys(text)), ["multiline", "p2", "p3", "paren", "v"])
         b.check_all_entries_parsed(text, entries)
 
     def test_names(self) -> None:
