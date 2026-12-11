@@ -164,15 +164,25 @@ _SYMBOLS = {"\\i": "ı", "\\ss": "ß", "\\o": "ø", "\\O": "Ø", "\\ae": "æ", "
 
 
 def latex_to_text(value: str) -> str:
-    def accent(match: re.Match[str]) -> str:
-        mark, letter = match.group(1), match.group(2)
-        letter = {"\\i": "ı", "\\j": "ȷ"}.get(letter, letter)
+    def accent_of(mark: str, letter: str) -> str:
+        # An accent goes on the plain letter, so \"\i becomes ï, not ı̈.
+        letter = {"\\i": "i", "\\j": "j"}.get(letter.strip(), letter)
         return unicodedata.normalize("NFC", letter + _ACCENTS[mark])
 
-    pattern = r"\\([" + re.escape("'`^\"~=.") + r"]|[uvHckr](?=[\s{]))\s*\{?\s*(\\[ij]|[A-Za-z])\s*\}?"
-    value = re.sub(pattern, accent, value)
+    # \'a, \'{a}, \v r, \v{r}. Whitespace after the accented letter is kept
+    # (it separates words); only whitespace inside braces is dropped.
+    letter = r"(\\[ij]|[A-Za-z])"
+    pattern = (
+        r"\\([" + re.escape("'`^\"~=.") + r"]|[uvHckr](?=[\s{]))\s*"
+        # An unbraced \i or \j is a control word and swallows one following space.
+        + r"(?:\{\s*" + letter + r"\s*\}|(\\[ij](?![A-Za-z])[ \t]?|[A-Za-z]))"
+    )
+    value = re.sub(pattern, lambda m: accent_of(m.group(1), m.group(2) or m.group(3)), value)
     for command, symbol in _SYMBOLS.items():
-        value = re.sub(re.escape(command) + r"(?![A-Za-z])\s*", symbol, value)
+        # A control word (\ss) swallows the space that ends it; a control
+        # symbol (\&) does not.
+        ending = r"(?![A-Za-z])[ \t]?" if command[1:].isalpha() else ""
+        value = re.sub(re.escape(command) + ending, symbol, value)
     value = value.replace("---", "—").replace("--", "–").replace("~", " ")
     value = value.replace("{", "").replace("}", "")
     return " ".join(value.split())
