@@ -1,13 +1,17 @@
-# Publishes the static project site in site/ to GitHub Pages at
+# Builds the project site and publishes it to GitHub Pages at
 # https://cdcavell.github.io/RCDS/.
 #
-# The repository's Pages source must be set to "GitHub Actions". The site has
-# no build step: the site/ folder is uploaded unchanged. The deploy job runs
-# only on main (via push or a manual run from main), and the github-pages
-# environment restricts deployments to the default branch.
+# eng/site/build_site.py copies the static files in site/ and renders
+# RESEARCH_STATUS.md, CHANGELOG.md, CONTRIBUTING.md, docs/*.md and
+# literature/bibliography.bib into pages. Those files stay the only source;
+# nothing generated is committed.
 #
-# This workflow does not run on pull_request and is not a required check, so
-# its path filter cannot block unrelated changes.
+# The repository's Pages source must be set to "GitHub Actions". Pull requests
+# that touch the site's sources build it without deploying, so a broken page
+# shows up before merge. The deploy job runs only on main (via push or a
+# manual run from main), and the github-pages environment restricts
+# deployments to the default branch. This workflow is not a required check,
+# so its path filters cannot block unrelated changes.
 
 name: Deploy project site
 
@@ -18,19 +22,37 @@ on:
       - main
     paths:
       - 'site/**'
+      - 'docs/**'
+      - 'literature/**'
+      - 'eng/site/**'
+      - 'RESEARCH_STATUS.md'
+      - 'CHANGELOG.md'
+      - 'CONTRIBUTING.md'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    # Keep in step with the push paths above.
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - 'literature/**'
+      - 'eng/site/**'
+      - 'RESEARCH_STATUS.md'
+      - 'CHANGELOG.md'
+      - 'CONTRIBUTING.md'
       - '.github/workflows/pages.yml'
 
 # Deny all token permissions unless granted by a job.
 permissions: {}
 
-# Allow one deployment at a time, and let an in-progress deployment finish.
+# Allow one deployment at a time and let an in-progress deployment finish.
+# Pull request builds get their own group and are cancelled when superseded.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    name: Package site
+    name: Build site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
 
@@ -43,15 +65,27 @@ jobs:
         with:
           persist-credentials: false
 
+      # Hash-pinned dependencies in an isolated virtual environment.
+      - name: Install site builder dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site-venv"
+          "$RUNNER_TEMP/site-venv/bin/pip" install --disable-pip-version-check --require-hashes --no-deps -r eng/site/requirements.txt
+
+      - name: Test site builder
+        run: '"$RUNNER_TEMP/site-venv/bin/python" -m unittest discover --start-directory eng/site --verbose'
+
+      - name: Build site
+        run: '"$RUNNER_TEMP/site-venv/bin/python" eng/site/build_site.py --out "$RUNNER_TEMP/site"'
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site
+          path: ${{ runner.temp }}/site
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
 

@@ -8,14 +8,6 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
-### Added
-
-- Project site at <https://cdcavell.github.io/RCDS/>: static source in `site/`, published to GitHub Pages by the `Deploy project site` workflow ([#11](https://github.com/cdcavell/RCDS/pull/11)).
-
-### Changed
-
-- `RepositoryUrl` now names the RCDS repository instead of the NCAT upstream; `PackageProjectUrl` and the `CITATION.cff` `url` name the project site ([#11](https://github.com/cdcavell/RCDS/pull/11)).
-
 ## [0.0.0-alpha-1] - 2026-12-11
 
 Research infrastructure, governance and archival foundation.
@@ -31,12 +23,17 @@ Research infrastructure, governance and archival foundation.
 - Version-controlled repository rulesets for `main`, `ncat-baseline` and `ncat/*` tags under `eng/repository-controls/` ([#1](https://github.com/cdcavell/RCDS/pull/1), [#6](https://github.com/cdcavell/RCDS/pull/6), [#8](https://github.com/cdcavell/RCDS/pull/8)).
 - Branch model and repository controls documentation in `eng/repository-controls/README.md` ([#8](https://github.com/cdcavell/RCDS/pull/8)).
 - This changelog and the proposed version [roadmap](docs/roadmap.md).
+- Project site at <https://cdcavell.github.io/RCDS/>: static source in `site/`, published to GitHub Pages by the `Deploy project site` workflow ([#11](https://github.com/cdcavell/RCDS/pull/11)).
+- Research documents on the project site: `RESEARCH_STATUS.md`, `CHANGELOG.md`, `CONTRIBUTING.md` and `docs/*.md` are rendered as site pages and `literature/bibliography.bib` as a references page by `eng/site/build_site.py` ([#12](https://github.com/cdcavell/RCDS/pull/12)), with links between them kept on the site. The source files stay the single source. Pull requests that touch these files build the site without deploying it.
+- Dependabot updates for the site builder's hash-pinned Python dependency ([#12](https://github.com/cdcavell/RCDS/pull/12)).
 
 ### Changed
 
 - Project version moved from the inherited NCAT `2.11.13` to the RCDS `0.0.0` series ([#1](https://github.com/cdcavell/RCDS/pull/1)), now `0.0.0-alpha-1`.
 - .NET SDK pinned to `10.0.404` in `global.json` ([#1](https://github.com/cdcavell/RCDS/pull/1)).
 - `ncat-baseline` is an integrity lock only: it holds pristine NCAT releases and has no required checks. All required checks run when a release is brought into `main` ([#8](https://github.com/cdcavell/RCDS/pull/8), correcting [#6](https://github.com/cdcavell/RCDS/pull/6)).
+- `RepositoryUrl` now names the RCDS repository instead of the NCAT upstream; `PackageProjectUrl` and the `CITATION.cff` `url` name the project site ([#11](https://github.com/cdcavell/RCDS/pull/11)).
+- The project site's links to research documents now open the generated site pages instead of the files on GitHub ([#12](https://github.com/cdcavell/RCDS/pull/12)).
 
 ### Dependencies
 

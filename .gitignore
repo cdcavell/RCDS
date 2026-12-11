@@ -373,3 +373,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Project site build output and local virtual environment (eng/site/build_site.py)
+/_site/
+/.venv/
