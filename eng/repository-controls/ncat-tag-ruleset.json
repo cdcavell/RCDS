@@ -1,0 +1,28 @@
+{
+  "id": 29227100,
+  "name": "NCAT version tag protection",
+  "target": "tag",
+  "source_type": "Repository",
+  "source": "cdcavell/RCDS",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/tags/ncat/v*"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "update"
+    }
+  ],
+  "bypass_actors": []
+}

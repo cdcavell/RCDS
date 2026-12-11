@@ -1,0 +1,66 @@
+# This workflow uses actions that are not certified by GitHub. They are provided
+# by a third-party and are governed by separate terms of service, privacy
+# policy, and support documentation.
+
+name: GitHub Actions security analysis
+
+on:
+  # Manual trigger
+  workflow_dispatch:
+
+  # Every Sunday morning
+  schedule:
+    - cron: '15 9 * * 0'
+
+  # Runs on every pull request, without a path filter, so that the zizmor and
+  # actionlint checks always report and can be required by the main-branch
+  # ruleset (eng/repository-controls/main-branch-ruleset.json). A path-filtered
+  # required check never reports on unrelated changes and would block them.
+  pull_request:
+
+# Deny all token permissions unless granted by a job.
+permissions: {}
+
+jobs:
+  zizmor:
+    name: Analyze workflows with zizmor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          inputs: .
+          online-audits: true
+          persona: regular
+          version: v1.26.1
+          advanced-security: true
+
+  actionlint:
+    name: Validate workflows with actionlint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint
+        uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # v1.7.12
+        with:
+          args: -color

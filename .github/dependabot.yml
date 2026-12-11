@@ -1,0 +1,92 @@
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "15:00"
+      timezone: "America/Chicago"
+    # Cooldown applies to routine version updates only. Dependabot security
+    # updates are not delayed by this setting.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      microsoft-aspnetcore:
+        patterns:
+          - "Microsoft.AspNetCore.*"
+      microsoft-entity-framework-core:
+        patterns:
+          - "Microsoft.EntityFrameworkCore*"
+      serilog:
+        patterns:
+          - "Serilog*"
+      opentelemetry:
+        patterns:
+          - "OpenTelemetry*"
+      test-dependencies:
+        patterns:
+          - "Microsoft.NET.Test.Sdk"
+          - "xunit*"
+          - "coverlet*"
+          - "System.Drawing.Common"
+      external-authentication:
+        patterns:
+          - "AspNet.Security.OAuth.GitHub"
+          - "Sustainsys.Saml2.AspNetCore2"
+
+  # The Dockerfile pins both base images by digest, which nothing bumps automatically without this.
+  # Digest pins do not drift, so a patched base image is only picked up when the pin is updated.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "15:15"
+      timezone: "America/Chicago"
+    # Cooldown applies to routine version updates only. Dependabot security
+    # updates are not delayed by this setting.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      dotnet-base-images:
+        patterns:
+          - "dotnet/*"
+    ignore:
+      - dependency-name: "dotnet/aspnet"
+        update-types:
+          - "version-update:semver-major"
+
+      - dependency-name: "dotnet/sdk"
+        update-types:
+          - "version-update:semver-major"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "15:30"
+      timezone: "America/Chicago"
+    # Actions are pinned by commit SHA. GitHub can version-update SHA pins, but
+    # Dependabot alerts are not generated for SHA-pinned Actions. Excluding all
+    # Actions from cooldown avoids adding an extra delay to the weekly check.
+    cooldown:
+      default-days: 7
+      exclude:
+        - "*"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
