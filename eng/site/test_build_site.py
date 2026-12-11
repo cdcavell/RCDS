@@ -145,6 +145,98 @@ class MarkdownTextTests(unittest.TestCase):
         self.assertEqual(b.first_paragraph(text), "Some bold link text.")
 
 
+class DiscoveryTests(unittest.TestCase):
+    def test_nested_docs_and_readme_index(self) -> None:
+        repo = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, repo)
+        for path in ("docs/a.md", "docs/paper/README.md", "docs/paper/intro.md", "docs/investigations/RCDS-005.md", "docs/_drafts/x.md", "docs/.hidden/y.md", "RESEARCH_STATUS.md"):
+            (repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (repo / path).write_text("# T\n")
+        pages = b.discover_pages(repo)
+        self.assertEqual(
+            {p.source: p.output for p in pages},
+            {
+                "RESEARCH_STATUS.md": "research-status.html",
+                "docs/a.md": "docs/a.html",
+                "docs/investigations/RCDS-005.md": "docs/investigations/RCDS-005.html",
+                "docs/paper/README.md": "docs/paper/index.html",
+                "docs/paper/intro.md": "docs/paper/intro.html",
+            },
+        )
+        published = b.published_paths(pages)
+        self.assertEqual(published["docs/paper"], "docs/paper/index.html")
+        rewriter = b.LinkRewriter(None, b.Page("docs/paper/intro.md", "docs/paper/intro.html"), published, repo)  # type: ignore[arg-type]
+        self.assertEqual(rewriter.rewrite("../investigations/RCDS-005.md"), "../investigations/RCDS-005.html")
+        self.assertEqual(rewriter.rewrite("./"), "index.html")
+        self.assertEqual(rewriter.rewrite("../../RESEARCH_STATUS.md"), "../../research-status.html")
+
+
+class MathAndCitationTests(unittest.TestCase):
+    BIB = (
+        "@article{leinster2011, author={Leinster, Tom}, title={A}, year={2011}}\n"
+        "@article{two, author={Ad{\\'a}mek, Ji{\\v r}{\\'i} and Lawrence Moss}, title={B}, year=2018}\n"
+        "@article{many, author={A, B and C, D and E, F}, title={C}, year={1987}}\n"
+        "@misc{anon, title={Untitled}}\n"
+    )
+
+    def setUp(self) -> None:
+        self.repo = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.repo)
+        _, entries = b.parse_bibtex(self.BIB)
+        self.entries = {e.key: e for e in entries}
+        self.page = b.Page("docs/paper/intro.md", "docs/paper/intro.html")
+        self.published = {self.page.source: self.page.output, b.BIBLIOGRAPHY: b.REFERENCES_PAGE}
+
+    def render(self, text: str) -> str:
+        return b.render_markdown(text, self.page, self.published, self.repo, self.entries)
+
+    def test_inline_and_display_math_become_mathml(self) -> None:
+        html = self.render("Let $x_1 * y_2 * z$ hold.\n\n$$\nX \\cong F(X)\n$$\n")
+        self.assertEqual(html.count("<math "), 2)
+        self.assertIn('display="inline"', html)
+        self.assertIn('display="block"', html)
+        self.assertNotIn("<em>", html)
+        self.assertIn('<annotation encoding="application/x-tex">x_1 * y_2 * z</annotation>', html)
+        self.assertIn("&#x02245;", html)
+
+    def test_text_that_is_not_math_is_kept(self) -> None:
+        html = self.render("Costs $5 and $10, a \\$ sign, `$code$` and $ spaced $.\n\n```\n$$block$$\n```\n")
+        self.assertNotIn("<math", html)
+        self.assertIn("$5 and $10", html)
+        self.assertIn("<code>$code$</code>", html)
+        self.assertIn("$$block$$", html)
+
+    def test_math_is_escaped_in_annotation(self) -> None:
+        self.assertIn("a &lt; b", self.render("$a < b$"))
+
+    def test_bad_math_fails_the_build(self) -> None:
+        for text in ("$x^$", "$\\notacommand x$", "$$ $$"):
+            with self.assertRaises(SystemExit, msg=text) as raised:
+                self.render(text)
+            self.assertIn("docs/paper/intro.md", str(raised.exception))
+
+    def test_citations(self) -> None:
+        html = self.render("See [@leinster2011, p. 3; @two] and [-@many] or [@anon].")
+        self.assertIn('<span class="citation">(<a href="../../references.html#leinster2011">Leinster 2011</a>, p. 3; ', html)
+        self.assertIn('<a href="../../references.html#two">Adámek and Moss 2018</a>)', html)
+        self.assertIn('(<a href="../../references.html#many">1987</a>)', html)
+        self.assertIn(">Untitled n.d.</a>", html)
+
+    def test_citation_label_et_al(self) -> None:
+        self.assertEqual(b.citation_label(self.entries["many"]), "A et al. 1987")
+
+    def test_unknown_citation_fails_the_build(self) -> None:
+        with self.assertRaises(SystemExit) as raised:
+            self.render("See [@missing].")
+        self.assertIn("@missing", str(raised.exception))
+
+    def test_brackets_that_are_not_citations_are_kept(self) -> None:
+        html = self.render("Email [me@example.org] or [a link](x.md) and [@ space].")
+        self.assertIn("[me@example.org]", html)
+        self.assertIn("[@ space]", html)
+        self.assertIn("<a href=", html)
+
+
 class OutputSafetyTests(unittest.TestCase):
     def setUp(self) -> None:
         self.repo = Path(tempfile.mkdtemp()).resolve()

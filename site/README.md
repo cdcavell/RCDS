@@ -7,10 +7,10 @@ Static files for the RCDS project site, <https://cdcavell.github.io/RCDS/>. This
 | `RESEARCH_STATUS.md` | `research-status.html` |
 | `CHANGELOG.md` | `changelog.html` |
 | `CONTRIBUTING.md` | `contributing.html` |
-| `docs/*.md` | `docs/<name>.html` |
+| `docs/**/*.md` | `docs/<path>/<name>.html`; a `README.md` becomes its folder's `index.html` |
 | `literature/bibliography.bib` | `references.html` (the `.bib` file is published alongside) |
 
-The documents stay where they are and are never copied into `site/`. Relative links between published documents become links between pages; links to anything else point at the file on GitHub. `sitemap.xml` is generated.
+Pages may contain TeX math (`$...$`, `$$...$$`), converted to MathML at build time, and Pandoc-style citations (`[@key]`) linked to the references page. The build fails on math it cannot convert and on citation keys missing from the bibliography. The documents stay where they are and are never copied into `site/`. Relative links between published documents become links between pages; links to anything else point at the file on GitHub. `sitemap.xml` is generated.
 
 The [Deploy project site](../.github/workflows/pages.yml) workflow builds and deploys the site when any of these sources change on `main`, and builds it without deploying on pull requests that touch them.
 

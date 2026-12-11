@@ -8,6 +8,16 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- Working paper folder `docs/paper/` with the rules for manuscript text and its writing format. It holds no manuscript text yet.
+- Investigation records in `docs/investigations/`, with a record template and a first record for RCDS-005 that restates its register entry.
+- Site builder: Markdown in subfolders of `docs/` is published (a `README.md` becomes its folder's index page), TeX math (`$...$`, `$$...$$`) is rendered as MathML at build time, and Pandoc-style citations (`[@key]`) link to the references page. Math that cannot be converted or an unknown citation key fails the build.
+
+### Dependencies
+
+- Site builder: `latex2mathml` 3.81.1, hash-pinned.
+
 ## [0.0.0-alpha-1] - 2026-12-11
 
 Research infrastructure, governance and archival foundation.

@@ -1,7 +1,10 @@
 """Build the RCDS project site.
 
 Copies the static files in site/ and renders the repository's documentation
-into HTML pages that share the site's layout. The Markdown and BibTeX files
+into HTML pages that share the site's layout. Markdown pages may contain TeX
+math ($...$ and $$...$$), converted to MathML at build time, and Pandoc-style
+citations ([@key]) of entries in the bibliography; an unknown key or math that
+cannot be converted fails the build. The Markdown and BibTeX files
 stay where they are and remain the only source; this script never writes
 inside the repository except to the output directory.
 
@@ -25,7 +28,9 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 import markdown
+from latex2mathml.converter import convert as latex_to_mathml
 from markdown.extensions import Extension
+from markdown.inlinepatterns import InlineProcessor
 from markdown.treeprocessors import Treeprocessor
 
 SITE_URL = "https://cdcavell.github.io/RCDS/"
@@ -33,8 +38,10 @@ REPO_URL = "https://github.com/cdcavell/RCDS"
 BIBLIOGRAPHY = "literature/bibliography.bib"
 REFERENCES_PAGE = "references.html"
 
-# Repository Markdown files published at the site root. Every docs/*.md file
-# is also published, as docs/<name>.html.
+# Repository Markdown files published at the site root. Every Markdown file
+# under docs/ is also published, as docs/<path>/<name>.html; a README.md
+# becomes the index.html of its folder. Folders whose names start with "." or
+# "_" are skipped.
 ROOT_DOCUMENTS = {
     "RESEARCH_STATUS.md": "research-status.html",
     "CHANGELOG.md": "changelog.html",
@@ -53,9 +60,24 @@ class Page:
 
 def discover_pages(repo: Path) -> list[Page]:
     pages = [Page(src, out) for src, out in ROOT_DOCUMENTS.items() if (repo / src).is_file()]
-    for path in sorted((repo / "docs").glob("*.md")):
-        pages.append(Page(f"docs/{path.name}", f"docs/{path.stem}.html"))
+    docs = repo / "docs"
+    for path in sorted(docs.rglob("*.md")):
+        relative = path.relative_to(docs)
+        if any(part.startswith((".", "_")) for part in relative.parts[:-1]) or not path.is_file():
+            continue
+        name = "index" if relative.name == "README.md" else relative.stem
+        output = posixpath.join("docs", *relative.parts[:-1], f"{name}.html")
+        pages.append(Page(f"docs/{relative.as_posix()}", output))
     return pages
+
+
+def published_paths(pages: list[Page]) -> dict[str, str]:
+    """Map repository paths to site paths, including folders with a README."""
+    published = {page.source: page.output for page in pages}
+    for page in pages:
+        if posixpath.basename(page.source) == "README.md" and page.source.startswith("docs/"):
+            published[posixpath.dirname(page.source)] = page.output
+    return published
 
 
 def relative_url(from_output: str, to_output: str) -> str:
@@ -115,6 +137,146 @@ class LinkRewriterExtension(Extension):
         md.treeprocessors.register(LinkRewriter(md, self.page, self.published, self.repo), "rcds_links", 1)
 
 
+# --- Math and citations ---------------------------------------------------
+#
+# The syntax follows Pandoc's, so the same sources can later be rendered by
+# Pandoc or Quarto: $...$ is inline math (no space after the opening or before
+# the closing dollar, and no digit after the closing one, so "$5 and $10" stays
+# text), $$...$$ is display math, and \$ is a literal dollar sign. Math in
+# code spans and code blocks is left alone.
+
+
+class BuildError(Exception):
+    pass
+
+
+_UNKNOWN_COMMAND = re.compile(r">(\\[A-Za-z]+)<")
+
+
+def tex_to_mathml(tex: str, display: bool) -> str:
+    """Convert TeX math to MathML that keeps the TeX source as an annotation."""
+    source = tex.strip()
+    if not source:
+        raise BuildError("empty math")
+    try:
+        mathml = latex_to_mathml(source, display="block" if display else "inline")
+    except Exception as error:  # latex2mathml raises many exception types
+        raise BuildError(f"cannot convert math ${source}$: {type(error).__name__} {error}".rstrip()) from error
+    unknown = _UNKNOWN_COMMAND.search(mathml)
+    if unknown:
+        raise BuildError(f"unsupported command {unknown.group(1)} in math ${source}$")
+    head, _, rest = mathml.partition(">")
+    body = rest.removesuffix("</math>")
+    annotation = f'<annotation encoding="application/x-tex">{html.escape(source, quote=False)}</annotation>'
+    return f"{head}><semantics><mrow>{body}</mrow>{annotation}</semantics></math>"
+
+
+class MathProcessor(InlineProcessor):
+    def __init__(self, pattern: str, md: markdown.Markdown, display: bool, errors: list[str]) -> None:
+        super().__init__(pattern, md)
+        self.display = display
+        self.errors = errors
+
+    def handleMatch(self, m: re.Match[str], data: str):  # noqa: N802 (Markdown API name)
+        try:
+            mathml = tex_to_mathml(m.group(1), self.display)
+        except BuildError as error:
+            self.errors.append(str(error))
+            return m.group(0), m.start(0), m.end(0)
+        return self.md.htmlStash.store(mathml), m.start(0), m.end(0)
+
+
+DISPLAY_MATH = r"(?<!\\)\$\$(.+?)(?<!\\)\$\$"
+INLINE_MATH = r"(?<![\\$])\$(?![\s$])((?:[^$\\\n]|\\.)+?)(?<!\s)\$(?!\d)"
+
+# [@key], [@key, p. 3], [-@key] (year only) and [@a; @b], as in Pandoc.
+CITATION = r"\[(-?@[^\[\]\n]+)\]"
+_CITATION_ITEM = re.compile(r"^\s*(-?)@([\w][\w:.#$%&+?<>~/-]*?)\s*(?:,\s*(\S.*?))?\s*$")
+
+
+def family_names(raw: str) -> list[str]:
+    families = []
+    for name in split_names(raw):
+        if name.lower() == "others":
+            families.append("others")
+            continue
+        depth, cut = 0, -1
+        for index, char in enumerate(name):
+            depth += {"{": 1, "}": -1}.get(char, 0)
+            if char == "," and depth == 0:
+                cut = index
+                break
+        if cut >= 0:
+            families.append(latex_to_text(name[:cut]))
+        else:
+            text = latex_to_text(name)
+            # "First Last": the last word, unless the whole name is braced.
+            families.append(text if name.strip().startswith("{") and name.strip().endswith("}") else text.split()[-1])
+    return families
+
+
+def citation_label(entry: BibEntry, year_only: bool = False) -> str:
+    year = latex_to_text(entry.fields.get("year", "")).strip() or "n.d."
+    if year_only:
+        return year
+    names = family_names(entry.fields.get("author") or entry.fields.get("editor") or "")
+    if not names:
+        who = latex_to_text(entry.fields.get("title", entry.key))
+    elif len(names) == 1:
+        who = names[0]
+    elif len(names) == 2 and names[1] != "others":
+        who = f"{names[0]} and {names[1]}"
+    else:
+        who = f"{names[0]} et al."
+    return f"{who} {year}"
+
+
+class CitationProcessor(InlineProcessor):
+    def __init__(self, md: markdown.Markdown, page: Page, entries: dict[str, BibEntry], errors: list[str]) -> None:
+        super().__init__(CITATION, md)
+        self.page = page
+        self.entries = entries
+        self.errors = errors
+
+    def handleMatch(self, m: re.Match[str], data: str):  # noqa: N802 (Markdown API name)
+        items = [_CITATION_ITEM.match(item) for item in m.group(1).split(";")]
+        if not all(items):
+            return None, None, None  # Not a citation; leave it to the other patterns.
+        bibliography = relative_url(self.page.source, BIBLIOGRAPHY)
+        span = ET.Element("span", {"class": "citation"})
+        span.text = "("
+        last: ET.Element | None = None
+        for index, item in enumerate(items):
+            suppress, key, locator = item.group(1), item.group(2), item.group(3)
+            entry = self.entries.get(key)
+            if entry is None:
+                self.errors.append(f"unknown citation key @{key}")
+                return m.group(0), m.start(0), m.end(0)
+            if index:
+                last.tail = (last.tail or "") + "; "
+            link = ET.SubElement(span, "a", {"href": f"{bibliography}#{key}"})
+            link.text = citation_label(entry, year_only=bool(suppress))
+            link.tail = f", {locator}" if locator else ""
+            last = link
+        last.tail = (last.tail or "") + ")"
+        return span, m.start(0), m.end(0)
+
+
+class MathCitationExtension(Extension):
+    def __init__(self, page: Page, entries: dict[str, BibEntry], errors: list[str]) -> None:
+        super().__init__()
+        self.page = page
+        self.entries = entries
+        self.errors = errors
+
+    def extendMarkdown(self, md: markdown.Markdown) -> None:  # noqa: N802 (Markdown API name)
+        # Code spans (backtick, 190) still win; math comes before escapes (180),
+        # emphasis and links, so TeX reaches the converter unchanged.
+        md.inlinePatterns.register(MathProcessor(DISPLAY_MATH, md, True, self.errors), "rcds_display_math", 186)
+        md.inlinePatterns.register(MathProcessor(INLINE_MATH, md, False, self.errors), "rcds_inline_math", 185)
+        md.inlinePatterns.register(CitationProcessor(md, self.page, self.entries, self.errors), "rcds_citation", 175)
+
+
 def render_template(template: str, **values: str) -> str:
     return re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)], template)
 
@@ -158,14 +320,31 @@ def page_html(template: str, page: Page, title: str, description: str, body: str
     )
 
 
-def build_markdown_page(repo: Path, out: Path, template: str, page: Page, published: dict[str, str]) -> None:
-    text = (repo / page.source).read_text(encoding="utf-8-sig")
+def render_markdown(text: str, page: Page, published: dict[str, str], repo: Path, entries: dict[str, BibEntry]) -> str:
+    errors: list[str] = []
     md = markdown.Markdown(
-        extensions=["tables", "fenced_code", "toc", "sane_lists", LinkRewriterExtension(page, published, repo)],
+        extensions=[
+            "tables",
+            "fenced_code",
+            "toc",
+            "sane_lists",
+            MathCitationExtension(page, entries, errors),
+            LinkRewriterExtension(page, published, repo),
+        ],
         extension_configs={"toc": {"permalink": False}},
         output_format="html",
     )
     body = md.convert(text)
+    if errors:
+        raise SystemExit(f"{page.source}: " + f"\n{page.source}: ".join(errors))
+    return body
+
+
+def build_markdown_page(
+    repo: Path, out: Path, template: str, page: Page, published: dict[str, str], entries: dict[str, BibEntry]
+) -> None:
+    text = (repo / page.source).read_text(encoding="utf-8-sig")
+    body = render_markdown(text, page, published, repo, entries)
     title = first_heading(text, Path(page.source).stem)
     target = out / page.output
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -534,15 +713,19 @@ def check_all_entries_parsed(text: str, entries: list[BibEntry]) -> None:
         )
 
 
-def build_references(repo: Path, out: Path, template: str) -> None:
-    source = repo / BIBLIOGRAPHY
+def load_bibliography(repo: Path) -> tuple[list[str], list[BibEntry]]:
     try:
-        text = source.read_text(encoding="utf-8-sig")
+        text = (repo / BIBLIOGRAPHY).read_text(encoding="utf-8-sig")
         comments, entries = parse_bibtex(text)
     except BibError as error:
         raise SystemExit(f"{BIBLIOGRAPHY}: {error}") from error
     check_all_entries_parsed(text, entries)
-    entries.sort(key=_sort_key)
+    return comments, entries
+
+
+def build_references(repo: Path, out: Path, template: str, comments: list[str], entries: list[BibEntry]) -> None:
+    source = repo / BIBLIOGRAPHY
+    entries = sorted(entries, key=_sort_key)
     intro = " ".join(html.escape(c) for c in comments)
     body = "\n".join(
         [
@@ -608,12 +791,14 @@ def build(repo: Path, out: Path) -> None:
     # can still be replaced by the next one.
     (out / BUILD_MARKER).write_text("Generated by eng/site/build_site.py. Safe to replace.\n", encoding="utf-8")
     template = (repo / "eng/site/page.html").read_text(encoding="utf-8")
+    comments, entries = load_bibliography(repo)
+    by_key = {entry.key: entry for entry in entries}
     pages = discover_pages(repo)
-    published = {page.source: page.output for page in pages}
+    published = published_paths(pages)
     published[BIBLIOGRAPHY] = REFERENCES_PAGE
     for page in pages:
-        build_markdown_page(repo, out, template, page, published)
-    build_references(repo, out, template)
+        build_markdown_page(repo, out, template, page, published, by_key)
+    build_references(repo, out, template, comments, entries)
     write_sitemap(out)
     print(f"Built {len(pages) + 1} pages into {out}")
 
