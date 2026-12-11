@@ -22,8 +22,11 @@ Sections are Markdown files in this folder, written in the subset of Pandoc Mark
 
 The project site renders math as MathML and links citations to the [references](../../literature/bibliography.bib) page. A build fails on math that cannot be converted or on a citation key that is not in the bibliography, so pull requests that break either are caught before merge.
 
+## Licence
+
+The manuscript text is documentation, licensed under [CC BY 4.0](../../LICENSE-CC-BY-4.0.txt); code in the repository is under the [MIT License](../../LICENSE.txt). See the [License section of the README](../../README.md#license).
+
 ## Not yet decided
 
 - **PDF output.** A typeset PDF, and the toolchain that produces it, will be chosen when the paper has mathematical content to typeset. Any toolchain will be pinned and verified like the rest of the build.
-- **Licence.** Until a separate licence for the manuscript text is recorded here, the repository's [license](../../LICENSE.txt) applies.
 - **Archival.** The repository is archived on Zenodo as software. Whether the paper receives its own archival record and DOI will be decided when it reaches a citable state.

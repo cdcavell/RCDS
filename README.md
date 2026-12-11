@@ -255,8 +255,17 @@ The upstream template package and documentation can be used for deeper implement
 
 ## License
 
-This generated project includes the template license in `LICENSE.txt`.
+Copyright (c) 2026 Christopher D. Cavell. RCDS is dual-licensed by content type:
 
-Third-party asset and notice information is included in `ASSETS-LICENSES.md`.
+| Content | License |
+| --- | --- |
+| **Code:** source code, tests, build and configuration files, scripts, workflows, the site builder in `eng/site/` and the static site files in `site/`, and anything not listed as documentation | [MIT License](LICENSE.txt) |
+| **Documentation:** everything under `docs/` (including the working paper and investigation records), `README.md`, `RESEARCH_STATUS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, the other Markdown documentation in the repository, `literature/bibliography.bib` as compiled, and the pages generated from these on the [project site](https://cdcavell.github.io/RCDS/) | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0.txt) |
 
-Review both files before publishing or redistributing an application created from this scaffold.
+Exceptions:
+
+- Code examples and snippets in the documentation are also available under the MIT License, so they can be used in code.
+- Parts of this README come from the NetCoreApplicationTemplate scaffold, which is MIT-licensed; those parts also remain available under the MIT License.
+- Third-party packages and assets keep their own licenses; see [`ASSETS-LICENSES.md`](ASSETS-LICENSES.md), which is not covered by CC BY 4.0. Works cited in the bibliography belong to their authors; the license covers only the bibliography as compiled.
+
+To reuse documentation, credit it as, for example: "RCDS documentation by Christopher D. Cavell (https://github.com/cdcavell/RCDS), licensed under CC BY 4.0", link to the license, and indicate any changes.

@@ -203,8 +203,16 @@ class MathAndCitationTests(unittest.TestCase):
         html = self.render("Costs $5 and $10, a \\$ sign, `$code$` and $ spaced $.\n\n```\n$$block$$\n```\n")
         self.assertNotIn("<math", html)
         self.assertIn("$5 and $10", html)
+        self.assertIn("a $ sign", html)
+        self.assertNotIn("\\$", html)
         self.assertIn("<code>$code$</code>", html)
         self.assertIn("$$block$$", html)
+
+    def test_inline_math_may_wrap_lines(self) -> None:
+        html = self.render("Let $x +\ny$ hold.")
+        self.assertIn('display="inline"', html)
+        with self.assertRaises(SystemExit):
+            self.render("Let $x +\n\\notacommand y$ hold.")
 
     def test_math_is_escaped_in_annotation(self) -> None:
         self.assertIn("a &lt; b", self.render("$a < b$"))

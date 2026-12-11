@@ -142,7 +142,8 @@ class LinkRewriterExtension(Extension):
 # The syntax follows Pandoc's, so the same sources can later be rendered by
 # Pandoc or Quarto: $...$ is inline math (no space after the opening or before
 # the closing dollar, and no digit after the closing one, so "$5 and $10" stays
-# text), $$...$$ is display math, and \$ is a literal dollar sign. Math in
+# text; it may wrap onto the next line of a paragraph), $$...$$ is display
+# math, and \$ is a literal dollar sign. Math in
 # code spans and code blocks is left alone.
 
 
@@ -187,7 +188,7 @@ class MathProcessor(InlineProcessor):
 
 
 DISPLAY_MATH = r"(?<!\\)\$\$(.+?)(?<!\\)\$\$"
-INLINE_MATH = r"(?<![\\$])\$(?![\s$])((?:[^$\\\n]|\\.)+?)(?<!\s)\$(?!\d)"
+INLINE_MATH = r"(?<![\\$])\$(?![\s$])((?:[^$\\]|\\.)+?)(?<!\s)\$(?!\d)"
 
 # [@key], [@key, p. 3], [-@key] (year only) and [@a; @b], as in Pandoc.
 CITATION = r"\[(-?@[^\[\]\n]+)\]"
@@ -270,6 +271,8 @@ class MathCitationExtension(Extension):
         self.errors = errors
 
     def extendMarkdown(self, md: markdown.Markdown) -> None:  # noqa: N802 (Markdown API name)
+        if "$" not in md.ESCAPED_CHARS:
+            md.ESCAPED_CHARS.append("$")
         # Code spans (backtick, 190) still win; math comes before escapes (180),
         # emphasis and links, so TeX reaches the converter unchanged.
         md.inlinePatterns.register(MathProcessor(DISPLAY_MATH, md, True, self.errors), "rcds_display_math", 186)

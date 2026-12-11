@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/documentation/">
     <File Path="ASSETS-LICENSES.md" />
+    <File Path="LICENSE-CC-BY-4.0.txt" />
     <File Path="LICENSE.txt" />
     <File Path="README.md" />
   </Folder>
