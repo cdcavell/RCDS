@@ -147,6 +147,21 @@ class OutputSafetyTests(unittest.TestCase):
         b.prepare_output(self.repo, out)
         self.assertFalse(out.exists())
 
+    def test_failed_build_can_be_retried(self) -> None:
+        for name in ("site", "docs", "literature", "eng/site"):
+            (self.repo / name).mkdir(parents=True, exist_ok=True)
+        (self.repo / "site" / "index.html").write_text("<p>home</p>")
+        (self.repo / "eng" / "site" / "page.html").write_text("{title}{description}{canonical}{root}{body}{source_url}{source_path}")
+        bib = self.repo / "literature" / "bibliography.bib"
+        bib.write_text("@article{a, title={unclosed")
+        out = self.repo / "_site"
+        with self.assertRaises(SystemExit):
+            b.build(self.repo, out)
+        self.assertTrue((out / b.BUILD_MARKER).is_file())
+        bib.write_text("@article{a, title={Fixed}}")
+        b.build(self.repo, out)
+        self.assertIn("Fixed", (out / b.REFERENCES_PAGE).read_text())
+
 
 if __name__ == "__main__":
     unittest.main()
