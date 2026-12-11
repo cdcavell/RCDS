@@ -24,3 +24,5 @@ python3 -m http.server --directory _site
 ```
 
 The site is served from `/RCDS/` in production, so keep links relative. `404.html` uses absolute `/RCDS/` paths because it is served at any depth.
+
+The builder replaces its output directory, so it refuses the repository, its parents, the source folders and any non-empty directory it did not create (it marks its own output with `.rcds-site-build`).
