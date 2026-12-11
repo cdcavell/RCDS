@@ -90,3 +90,18 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  # Hash-pinned Python packages for the project site builder (eng/site).
+  - package-ecosystem: "pip"
+    directory: "/eng/site"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "15:45"
+      timezone: "America/Chicago"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"

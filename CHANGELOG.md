@@ -11,10 +11,13 @@ Release entries describe software, infrastructure and documentation changes. The
 ### Added
 
 - Project site at <https://cdcavell.github.io/RCDS/>: static source in `site/`, published to GitHub Pages by the `Deploy project site` workflow ([#11](https://github.com/cdcavell/RCDS/pull/11)).
+- Research documents on the project site: `RESEARCH_STATUS.md`, `CHANGELOG.md`, `CONTRIBUTING.md` and `docs/*.md` are rendered as site pages and `literature/bibliography.bib` as a references page by `eng/site/build_site.py`, with links between them kept on the site. The source files stay the single source. Pull requests that touch these files build the site without deploying it.
+- Dependabot updates for the site builder's hash-pinned Python dependency.
 
 ### Changed
 
 - `RepositoryUrl` now names the RCDS repository instead of the NCAT upstream; `PackageProjectUrl` and the `CITATION.cff` `url` name the project site ([#11](https://github.com/cdcavell/RCDS/pull/11)).
+- The project site's links to research documents now open the generated site pages instead of the files on GitHub.
 
 ## [0.0.0-alpha-1] - 2026-12-11
 

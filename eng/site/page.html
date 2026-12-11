@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} — RCDS</title>
+  <meta name="description" content="{description}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="{root}favicon.ico">
+  <link rel="stylesheet" href="{root}assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{root}" aria-label="RCDS home">RCDS</a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="{root}research-status.html">Research status</a></li>
+          <li><a href="{root}docs/research-methodology.html">Method</a></li>
+          <li><a href="{root}references.html">References</a></li>
+          <li><a href="{root}#resources">Documents</a></li>
+          <li><a href="https://github.com/cdcavell/RCDS">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <article class="wrap prose">
+{body}
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Generated from <a href="{source_url}">{source_path}</a>, the authoritative copy in the repository.</p>
+      <p>&copy; 2026 Christopher D. Cavell. Released under the <a href="https://github.com/cdcavell/RCDS/blob/main/LICENSE.txt">MIT License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
