@@ -2,9 +2,10 @@
 #
 # The main-branch ruleset (eng/repository-controls/main-branch-ruleset.json)
 # requires CodeQL results on every pull request, so this workflow runs on every
-# pull request without a path filter. GitHub Actions workflows are currently the
-# only code in the repository; add 'csharp' to the matrix when the first .NET
-# project is committed.
+# pull request without a path filter. It analyzes both the GitHub Actions
+# workflows and the C# code. C# uses a manual build so that CodeQL sees the same
+# compilation as CI: the SDK comes from global.json and restore runs in locked
+# mode.
 
 name: CodeQL
 
@@ -35,6 +36,8 @@ jobs:
         include:
           - language: actions
             build-mode: none
+          - language: csharp
+            build-mode: manual
 
     steps:
       - name: Checkout repository
@@ -47,6 +50,21 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
+
+      - name: Set up .NET
+        if: matrix.build-mode == 'manual'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build C# code
+        if: matrix.build-mode == 'manual'
+        env:
+          DOTNET_NOLOGO: 'true'
+          DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+        run: |
+          dotnet restore ./RCDS.slnx --locked-mode
+          dotnet build ./RCDS.slnx --configuration Release --no-restore
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6

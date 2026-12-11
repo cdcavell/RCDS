@@ -1,0 +1,64 @@
+# Restores, builds, and tests the .NET solution.
+#
+# Restore runs in locked mode so that packages.lock.json drift fails the build
+# instead of silently resolving new versions. Directory.Build.props already
+# sets TreatWarningsAsErrors and CodeAnalysisTreatWarningsAsErrors; the build
+# step passes -warnaserror as well so the policy holds even if a project
+# overrides those properties.
+#
+# pull_request has no path filter so that "Build and test" always reports and
+# can be a required check in the main-branch ruleset
+# (eng/repository-controls/main-branch-ruleset.json). A path-filtered required
+# check never reports on unrelated changes and would block them.
+
+name: Build and test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+# Deny all token permissions unless granted by a job.
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 'true'
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        run: dotnet restore ./RCDS.slnx --locked-mode
+
+      - name: Build
+        run: dotnet build ./RCDS.slnx --configuration Release --no-restore -warnaserror
+
+      # global.json selects Microsoft.Testing.Platform, so the solution is
+      # passed with --solution rather than as a positional argument.
+      - name: Test
+        run: dotnet test --solution ./RCDS.slnx --configuration Release --no-build
