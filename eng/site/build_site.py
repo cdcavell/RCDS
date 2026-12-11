@@ -22,7 +22,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import markdown
 from markdown.extensions import Extension
@@ -79,21 +79,29 @@ class LinkRewriter(Treeprocessor):
         self.repo = repo
 
     def run(self, root: ET.Element) -> None:
-        for element in root.iter("a"):
-            href = element.get("href")
-            if href:
-                element.set("href", self.rewrite(href))
+        for element in root.iter():
+            attribute = {"a": "href", "img": "src"}.get(element.tag)
+            value = element.get(attribute) if attribute else None
+            if value:
+                element.set(attribute, self.rewrite(value, raw=element.tag == "img"))
 
-    def rewrite(self, href: str) -> str:
-        parts = urlsplit(href)
-        if parts.scheme or parts.netloc or href.startswith("#") or not parts.path:
-            return href
+    def rewrite(self, url: str, raw: bool = False) -> str:
+        parts = urlsplit(url)
+        # Absolute URLs, scheme-relative URLs, in-page anchors and
+        # root-relative paths are left alone.
+        if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("/"):
+            return url
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(self.page.source), unquote(parts.path)))
+        if target == ".." or target.startswith("../"):
+            return url  # Points outside the repository; nothing to map it to.
         fragment = f"#{parts.fragment}" if parts.fragment else ""
-        target = posixpath.normpath(posixpath.join(posixpath.dirname(self.page.source), parts.path))
-        if target in self.published:
+        if target in self.published and not raw:
             return relative_url(self.page.output, self.published[target]) + fragment
-        kind = "tree" if (self.repo / target).is_dir() else "blob"
-        return f"{REPO_URL}/{kind}/main/{target}{fragment}"
+        query = f"?{parts.query}" if parts.query else ""
+        if target == ".":
+            return REPO_URL + query + fragment
+        kind = "raw" if raw else "tree" if (self.repo / target).is_dir() else "blob"
+        return f"{REPO_URL}/{kind}/main/{quote(target)}{query}{fragment}"
 
 
 class LinkRewriterExtension(Extension):
@@ -111,18 +119,29 @@ def render_template(template: str, **values: str) -> str:
     return re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)], template)
 
 
+def plain_text(markdown_text: str) -> str:
+    """Rough plain-text form of inline Markdown, for titles and descriptions."""
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", markdown_text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"[*_`]", "", text)
+    return " ".join(text.split())
+
+
 def first_heading(text: str, fallback: str) -> str:
-    match = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
-    return match.group(1).strip() if match else fallback
+    match = re.search(r"^#[ \t]+(.+?)[ \t#]*$", strip_fenced_code(text), re.MULTILINE)
+    return plain_text(match.group(1)) if match else fallback
+
+
+def strip_fenced_code(text: str) -> str:
+    return re.sub(r"^(```|~~~).*?^\1[ \t]*$", "", text, flags=re.MULTILINE | re.DOTALL)
 
 
 def first_paragraph(text: str) -> str:
-    for block in re.split(r"\n\s*\n", text):
+    for block in re.split(r"\n\s*\n", strip_fenced_code(text)):
         block = block.strip()
-        if block and not block.startswith(("#", ">", "|", "-", "*", "`")) and not re.match(r"^\d+\.", block):
-            plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", block)
-            plain = re.sub(r"[*_`]", "", " ".join(plain.split()))
-            return plain[:200]
+        if block and not block.startswith(("#", ">", "|", "-", "*", "+", "<", "`", "~")) and not re.match(r"^\d+[.)]", block):
+            plain = plain_text(block)
+            return plain if len(plain) <= 200 else plain[:197].rsplit(" ", 1)[0] + "..."
     return "RCDS documentation."
 
 
@@ -140,7 +159,7 @@ def page_html(template: str, page: Page, title: str, description: str, body: str
 
 
 def build_markdown_page(repo: Path, out: Path, template: str, page: Page, published: dict[str, str]) -> None:
-    text = (repo / page.source).read_text(encoding="utf-8")
+    text = (repo / page.source).read_text(encoding="utf-8-sig")
     md = markdown.Markdown(
         extensions=["tables", "fenced_code", "toc", "sane_lists", LinkRewriterExtension(page, published, repo)],
         extension_configs={"toc": {"permalink": False}},
@@ -154,13 +173,27 @@ def build_markdown_page(repo: Path, out: Path, template: str, page: Page, publis
 
 
 # --- BibTeX ---------------------------------------------------------------
+#
+# A small reader for the subset of BibTeX a hand-kept bibliography uses:
+# @type{key, field = {value} | "value" | number | macro, ...}, with "#"
+# concatenation, @string macros, and @comment/@preamble skipped. Text fields
+# are converted from LaTeX to plain Unicode; url and doi stay verbatim.
 
 _ACCENTS = {
-    "'": "́", "`": "̀", "^": "̂", '"': "̈", "~": "̃",
-    "=": "̄", ".": "̇", "u": "̆", "v": "̌", "H": "̋",
-    "c": "̧", "k": "̨", "r": "̊",
+    "'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308", "~": "\u0303",
+    "=": "\u0304", ".": "\u0307", "u": "\u0306", "v": "\u030c", "H": "\u030b",
+    "c": "\u0327", "k": "\u0328", "r": "\u030a",
 }
-_SYMBOLS = {"\\i": "ı", "\\ss": "ß", "\\o": "ø", "\\O": "Ø", "\\ae": "æ", "\\AE": "Æ", "\\l": "ł", "\\L": "Ł", "\\&": "&", "\\%": "%", "\\_": "_"}
+_SYMBOLS = {
+    "\\i": "ı", "\\j": "ȷ", "\\ss": "ß", "\\o": "ø", "\\O": "Ø", "\\ae": "æ", "\\AE": "Æ",
+    "\\oe": "œ", "\\OE": "Œ", "\\aa": "å", "\\AA": "Å", "\\l": "ł", "\\L": "Ł",
+    "\\&": "&", "\\%": "%", "\\_": "_", "\\#": "#", "\\$": "$", "\\{": "\x00", "\\}": "\x01",
+    "\\textendash": "\u2013", "\\textemdash": "\u2014", "\\ldots": "\u2026", "\\dots": "\u2026",
+}
+# Formatting commands whose argument is kept as plain text.
+_TEXT_COMMANDS = ("emph", "textit", "textbf", "textsc", "textrm", "textsf", "texttt", "textup", "mathrm", "mathit", "mathbf", "mbox", "url", "href")
+_MONTHS = {m: m.capitalize() for m in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")}
+_VERBATIM_FIELDS = {"url", "doi"}
 
 
 def latex_to_text(value: str) -> str:
@@ -169,6 +202,10 @@ def latex_to_text(value: str) -> str:
         letter = {"\\i": "i", "\\j": "j"}.get(letter.strip(), letter)
         return unicodedata.normalize("NFC", letter + _ACCENTS[mark])
 
+    # \href{url}{text} keeps only the text.
+    value = re.sub(r"\\href\s*\{[^{}]*\}\s*", "", value)
+    # \emph{x} and friends keep their argument.
+    value = re.sub(r"\\(?:" + "|".join(_TEXT_COMMANDS) + r")(?![A-Za-z])\s*", "", value)
     # \'a, \'{a}, \v r, \v{r}. Whitespace after the accented letter is kept
     # (it separates words); only whitespace inside braces is dropped.
     letter = r"(\\[ij]|[A-Za-z])"
@@ -178,14 +215,18 @@ def latex_to_text(value: str) -> str:
         + r"(?:\{\s*" + letter + r"\s*\}|(\\[ij](?![A-Za-z])[ \t]?|[A-Za-z]))"
     )
     value = re.sub(pattern, lambda m: accent_of(m.group(1), m.group(2) or m.group(3)), value)
-    for command, symbol in _SYMBOLS.items():
+    for command, symbol in sorted(_SYMBOLS.items(), key=lambda item: -len(item[0])):
         # A control word (\ss) swallows the space that ends it; a control
         # symbol (\&) does not.
         ending = r"(?![A-Za-z])[ \t]?" if command[1:].isalpha() else ""
-        value = re.sub(re.escape(command) + ending, symbol, value)
-    value = value.replace("---", "—").replace("--", "–").replace("~", " ")
-    value = value.replace("{", "").replace("}", "")
-    return " ".join(value.split())
+        value = re.sub(re.escape(command) + ending, lambda _m, symbol=symbol: symbol, value)
+    # Inline math keeps its content without the dollar signs.
+    value = re.sub(r"(?<!\\)\$([^$]*)\$", r"\1", value)
+    value = value.replace("---", "\u2014").replace("--", "\u2013").replace("``", "\u201c").replace("''", "\u201d")
+    value = re.sub(r"(?<!\\)~", "\u00a0", value)
+    value = value.replace("{", "").replace("}", "").replace("\x00", "{").replace("\x01", "}")
+    # Collapse ordinary whitespace only, so a no-break space from "~" survives.
+    return re.sub(r"[ \t\r\n]+", " ", value).strip()
 
 
 @dataclass
@@ -195,108 +236,234 @@ class BibEntry:
     fields: dict[str, str]
 
 
-def _read_value(text: str, i: int) -> tuple[str, int]:
-    if text[i] == "{":
-        depth, start = 0, i
-        while True:
-            if text[i] == "{":
-                depth += 1
-            elif text[i] == "}":
-                depth -= 1
-                if depth == 0:
-                    return text[start + 1 : i], i + 1
+class BibError(ValueError):
+    pass
+
+
+def _line_of(text: str, i: int) -> int:
+    return text.count("\n", 0, i) + 1
+
+
+def _read_braced(text: str, i: int) -> tuple[str, int]:
+    depth, start = 0, i
+    while i < len(text):
+        if text[i] == "\\":
+            i += 2
+            continue
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start + 1 : i], i + 1
+        i += 1
+    raise BibError(f"Unclosed brace starting on line {_line_of(text, start)}")
+
+
+def _read_quoted(text: str, i: int) -> tuple[str, int]:
+    start, depth, i = i, 0, i + 1
+    while i < len(text):
+        char = text[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        elif char == '"' and depth == 0:
+            return text[start + 1 : i], i + 1
+        i += 1
+    raise BibError(f"Unclosed quote starting on line {_line_of(text, start)}")
+
+
+def _read_value(text: str, i: int, macros: dict[str, str]) -> tuple[str, int]:
+    """Read a possibly "#"-concatenated value starting at text[i]."""
+    pieces = []
+    while True:
+        while i < len(text) and text[i].isspace():
             i += 1
-    if text[i] == '"':
-        end = i + 1
-        while text[end] != '"' or text[end - 1] == "\\":
-            end += 1
-        return text[i + 1 : end], end + 1
-    match = re.compile(r"[^,}\s]+").match(text, i)
-    if not match:
-        raise ValueError(f"Unreadable BibTeX value at offset {i}")
-    return match.group(0), match.end()
+        if i >= len(text):
+            raise BibError("Unexpected end of file in a field value")
+        if text[i] == "{":
+            piece, i = _read_braced(text, i)
+        elif text[i] == '"':
+            piece, i = _read_quoted(text, i)
+        else:
+            match = re.compile(r"[^\s,}#)]+").match(text, i)
+            if not match:
+                raise BibError(f"Unreadable field value on line {_line_of(text, i)}")
+            word, i = match.group(0), match.end()
+            piece = word if word.isdigit() else macros.get(word.lower(), _MONTHS.get(word.lower(), word))
+        pieces.append(piece)
+        j = i
+        while j < len(text) and text[j].isspace():
+            j += 1
+        if j < len(text) and text[j] == "#":
+            i = j + 1
+            continue
+        return "".join(pieces), i
 
 
 def parse_bibtex(text: str) -> tuple[list[str], list[BibEntry]]:
-    comments = [line.lstrip("% ").strip() for line in text.splitlines() if line.startswith("%")]
+    """Return the leading % comment lines and the entries, in file order."""
+    comments = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("%"):
+            comments.append(stripped.lstrip("%").strip())
+        elif stripped:
+            break
     entries: list[BibEntry] = []
-    for match in re.finditer(r"@(\w+)\s*\{\s*([^,\s]+)\s*,", text):
-        kind, key = match.group(1).lower(), match.group(2)
-        if kind in {"comment", "preamble", "string"}:
+    macros: dict[str, str] = {}
+    seen: set[str] = set()
+    field = re.compile(r"\s*([A-Za-z][\w\-:.]*)\s*=\s*")
+    i = 0
+    while (at := text.find("@", i)) != -1:
+        # Only an "@" at the start of a line (after whitespace) opens an entry;
+        # elsewhere it is free text, as BibTeX treats it.
+        line_start = text.rfind("\n", 0, at) + 1
+        header = re.compile(r"@\s*(\w+)\s*([{(])").match(text, at)
+        if text[line_start:at].strip() or not header:
+            i = at + 1
             continue
+        kind, opener = header.group(1).lower(), header.group(2)
+        closer = "}" if opener == "{" else ")"
+        i = header.end()
+        if kind in {"comment", "preamble"}:
+            _, i = _read_braced(text, header.end() - 1) if opener == "{" else (None, text.find(")", i) + 1)
+            continue
+        if kind != "string":
+            key = re.compile(r"\s*([^,\s]+)\s*,").match(text, i)
+            if not key:
+                raise BibError(f"Missing citation key on line {_line_of(text, at)}")
+            entry_key, i = key.group(1), key.end()
+            if entry_key in seen:
+                raise BibError(f"Duplicate citation key {entry_key!r} on line {_line_of(text, at)}")
+            seen.add(entry_key)
         fields: dict[str, str] = {}
-        i = match.end()
-        field = re.compile(r"\s*(\w+)\s*=\s*")
         while True:
-            while i < len(text) and text[i] in " \t\r\n,":
+            while i < len(text) and (text[i].isspace() or text[i] == ","):
                 i += 1
-            if i >= len(text) or text[i] == "}":
+            if i >= len(text):
+                raise BibError(f"Unterminated entry starting on line {_line_of(text, at)}")
+            if text[i] == closer:
+                i += 1
                 break
             name = field.match(text, i)
             if not name:
-                raise ValueError(f"Malformed field in BibTeX entry {key}")
-            value, i = _read_value(text, name.end())
+                raise BibError(f"Malformed field on line {_line_of(text, i)}")
+            value, i = _read_value(text, name.end(), macros)
             fields[name.group(1).lower()] = value
-        entries.append(BibEntry(kind, key, fields))
+        if kind == "string":
+            macros.update(fields)
+        else:
+            entries.append(BibEntry(kind, entry_key, fields))
     return comments, entries
 
 
+def split_names(raw: str) -> list[str]:
+    """Split an author or editor list on "and" at brace depth zero."""
+    names, depth, start, i = [], 0, 0, 0
+    while i < len(raw):
+        char = raw[i]
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        elif depth == 0 and re.compile(r"\s+and\s+", re.IGNORECASE).match(raw, i):
+            match = re.compile(r"\s+and\s+", re.IGNORECASE).match(raw, i)
+            names.append(raw[start:i])
+            start = i = match.end()
+            continue
+        i += 1
+    names.append(raw[start:])
+    return [name.strip() for name in names if name.strip()]
+
+
 def format_authors(raw: str) -> str:
-    names = [latex_to_text(name) for name in re.split(r"\s+and\s+", raw)]
+    names = split_names(raw)
+    others = bool(names) and names[-1].lower() == "others"
+    if others:
+        names = names[:-1]
     formatted = []
     for name in names:
-        if "," in name:
-            family, given = (part.strip() for part in name.split(",", 1))
-            formatted.append(f"{family}, {given}")
+        # Split on a top-level comma only, so "{Barnes, Ltd.}" stays whole.
+        depth, cut = 0, -1
+        for index, char in enumerate(name):
+            depth += {"{": 1, "}": -1}.get(char, 0)
+            if char == "," and depth == 0:
+                cut = index
+                break
+        if cut >= 0:
+            family, given = latex_to_text(name[:cut]), latex_to_text(name[cut + 1 :])
+            formatted.append(f"{family}, {given}" if given else family)
         else:
-            formatted.append(name)
+            formatted.append(latex_to_text(name))
+    if others:
+        return ", ".join(formatted) + " et al."
     if len(formatted) <= 2:
         return " and ".join(formatted)
     return ", ".join(formatted[:-1]) + " and " + formatted[-1]
 
 
+def _doi(value: str) -> str:
+    return re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", value.strip(), flags=re.IGNORECASE)
+
+
 def format_entry(entry: BibEntry) -> str:
     # URL and DOI fields are identifiers, not prose: keep them verbatim so that
     # characters such as "~" and "--" survive.
-    verbatim = {"url", "doi"}
-    f = {k: v.strip() if k in verbatim else latex_to_text(v) for k, v in entry.fields.items()}
+    f = {k: v.strip() if k in _VERBATIM_FIELDS else latex_to_text(v) for k, v in entry.fields.items()}
     e = html.escape
     parts = []
-    if "author" in entry.fields:
-        parts.append(f'<span class="ref-authors">{e(format_authors(entry.fields["author"]))}</span>')
-    if "year" in f:
+    names = entry.fields.get("author") or entry.fields.get("editor")
+    if names:
+        suffix = " (Ed.)" if "author" not in entry.fields else ""
+        parts.append(f'<span class="ref-authors">{e(format_authors(names))}{suffix}</span>')
+    if f.get("year"):
         parts.append(f"({e(f['year'])}).")
-    if "title" in f:
-        parts.append(f'<span class="ref-title">{e(f["title"])}</span>.')
-    venue = f.get("journal") or f.get("booktitle") or f.get("publisher") or f.get("howpublished")
+    if f.get("title"):
+        parts.append(f'<span class="ref-title">{e(f["title"].rstrip("."))}</span>.')
+    venue = f.get("journal") or f.get("booktitle") or f.get("publisher") or f.get("howpublished") or f.get("school") or f.get("institution")
     details = []
     if venue:
         details.append(f"<em>{e(venue)}</em>")
-    if "series" in f and entry.kind != "article":
+    if f.get("series") and entry.kind != "article":
         details.append(e(f["series"]))
-    if "volume" in f:
-        volume = e(f["volume"]) + (f"({e(f['number'])})" if "number" in f else "")
-        details.append(volume)
-    if "pages" in f:
+    if f.get("volume"):
+        details.append(e(f["volume"]) + (f"({e(f['number'])})" if f.get("number") else ""))
+    if f.get("pages"):
         details.append(e(f["pages"]))
     if details:
         parts.append(", ".join(details) + ".")
-    if "doi" in f:
-        doi = f["doi"]
+    if f.get("doi"):
+        doi = _doi(f["doi"])
         # Percent-encode characters such as "#" and "?" that DOIs may contain.
         parts.append(f'<a href="https://doi.org/{e(quote(doi, safe="/:;()._-~"), quote=True)}">doi:{e(doi)}</a>')
-    elif "url" in f:
-        parts.append(f'<a href="{e(f["url"], quote=True)}">{e(f["url"])}</a>')
-    return (
-        f'<li id="{e(entry.key, quote=True)}">'
-        + " ".join(parts)
-        + f' <code class="ref-key">{e(entry.key)}</code></li>'
-    )
+    elif f.get("url"):
+        url = f["url"]
+        if urlsplit(url).scheme in {"http", "https"}:
+            parts.append(f'<a href="{e(url, quote=True)}">{e(url)}</a>')
+        else:
+            parts.append(e(url))
+    return f'<li id="{e(entry.key, quote=True)}">' + " ".join(parts) + f' <code class="ref-key">{e(entry.key)}</code></li>'
+
+
+def _sort_key(entry: BibEntry) -> tuple[str, str, str]:
+    names = split_names(entry.fields.get("author") or entry.fields.get("editor") or "")
+    first = latex_to_text(names[0]) if names else latex_to_text(entry.fields.get("title", entry.key))
+    folded = unicodedata.normalize("NFKD", first).encode("ascii", "ignore").decode().lower()
+    return folded, entry.fields.get("year", ""), entry.key
 
 
 def build_references(repo: Path, out: Path, template: str) -> None:
-    comments, entries = parse_bibtex((repo / BIBLIOGRAPHY).read_text(encoding="utf-8"))
-    entries.sort(key=lambda entry: (latex_to_text(entry.fields.get("author", entry.key)).lower(), entry.fields.get("year", "")))
+    source = repo / BIBLIOGRAPHY
+    try:
+        comments, entries = parse_bibtex(source.read_text(encoding="utf-8-sig"))
+    except BibError as error:
+        raise SystemExit(f"{BIBLIOGRAPHY}: {error}") from error
+    entries.sort(key=_sort_key)
     intro = " ".join(html.escape(c) for c in comments)
     body = "\n".join(
         [
@@ -313,7 +480,7 @@ def build_references(repo: Path, out: Path, template: str) -> None:
     description = "Primary literature behind the RCDS investigations."
     (out / REFERENCES_PAGE).write_text(page_html(template, page, "References", description, body), encoding="utf-8")
     (out / "literature").mkdir(exist_ok=True)
-    shutil.copy2(repo / BIBLIOGRAPHY, out / BIBLIOGRAPHY)
+    shutil.copy2(source, out / BIBLIOGRAPHY)
 
 
 # --- Site -----------------------------------------------------------------

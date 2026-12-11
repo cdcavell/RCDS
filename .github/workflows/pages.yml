@@ -71,6 +71,9 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/site-venv"
           "$RUNNER_TEMP/site-venv/bin/pip" install --disable-pip-version-check --require-hashes --no-deps -r eng/site/requirements.txt
 
+      - name: Test site builder
+        run: '"$RUNNER_TEMP/site-venv/bin/python" -m unittest discover --start-directory eng/site --verbose'
+
       - name: Build site
         run: '"$RUNNER_TEMP/site-venv/bin/python" eng/site/build_site.py --out "$RUNNER_TEMP/site"'
 

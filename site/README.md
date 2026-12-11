@@ -20,6 +20,7 @@ The [Deploy project site](../.github/workflows/pages.yml) workflow builds and de
 python3 -m venv .venv
 .venv/bin/pip install --require-hashes --no-deps -r eng/site/requirements.txt
 .venv/bin/python eng/site/build_site.py --out _site
+.venv/bin/python -m unittest discover --start-directory eng/site
 python3 -m http.server --directory _site
 ```
 
