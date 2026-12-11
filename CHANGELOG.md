@@ -8,6 +8,14 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- Project site at <https://cdcavell.github.io/RCDS/>: static source in `site/`, published to GitHub Pages by the `Deploy project site` workflow ([#11](https://github.com/cdcavell/RCDS/pull/11)).
+
+### Changed
+
+- `RepositoryUrl` now names the RCDS repository instead of the NCAT upstream; `PackageProjectUrl` and the `CITATION.cff` `url` name the project site ([#11](https://github.com/cdcavell/RCDS/pull/11)).
+
 ## [0.0.0-alpha-1] - 2026-12-11
 
 Research infrastructure, governance and archival foundation.

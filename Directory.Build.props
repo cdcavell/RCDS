@@ -35,7 +35,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
 
-    <RepositoryUrl>https://github.com/AsiBackbone/NetCoreApplicationTemplate</RepositoryUrl>
+    <RepositoryUrl>https://github.com/cdcavell/RCDS</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://cdcavell.github.io/RCDS/</PackageProjectUrl>
   </PropertyGroup>
 </Project>

@@ -6,7 +6,7 @@ authors:
   - family-names: Cavell
     given-names: Christopher D.
 repository-code: "https://github.com/cdcavell/RCDS"
-url: "https://github.com/cdcavell/RCDS"
+url: "https://cdcavell.github.io/RCDS/"
 license: MIT
 abstract: "An open mathematical and computational research laboratory investigating existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons, and relational time."
 keywords:
