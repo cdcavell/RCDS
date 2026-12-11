@@ -260,6 +260,23 @@ def _read_braced(text: str, i: int) -> tuple[str, int]:
     raise BibError(f"Unclosed brace starting on line {_line_of(text, start)}")
 
 
+def _skip_group(text: str, i: int, opener: str, closer: str) -> int:
+    """Return the index just past the group that opens at text[i]."""
+    depth, start = 0, i
+    while i < len(text):
+        if text[i] == "\\":
+            i += 2
+            continue
+        if text[i] == opener:
+            depth += 1
+        elif text[i] == closer:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise BibError(f"Unclosed {opener!r} starting on line {_line_of(text, start)}")
+
+
 def _read_quoted(text: str, i: int) -> tuple[str, int]:
     start, depth, i = i, 0, i + 1
     while i < len(text):
@@ -331,7 +348,7 @@ def parse_bibtex(text: str) -> tuple[list[str], list[BibEntry]]:
         closer = "}" if opener == "{" else ")"
         i = header.end()
         if kind in {"comment", "preamble"}:
-            _, i = _read_braced(text, header.end() - 1) if opener == "{" else (None, text.find(")", i) + 1)
+            i = _skip_group(text, header.end() - 1, opener, closer)
             continue
         if kind != "string":
             key = re.compile(r"\s*([^,\s]+)\s*,").match(text, i)

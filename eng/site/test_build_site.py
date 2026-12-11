@@ -63,7 +63,7 @@ class ParseBibtexTests(unittest.TestCase):
         self.assertEqual(entries[1].fields["title"], "Paren entry")
 
     def test_errors_are_reported(self) -> None:
-        for text in ("@article{a, title={open", '@article{a, title="open', "@article{a, title={x}", "@article{a,}\n@book{a,}"):
+        for text in ("@article{a, title={open", '@article{a, title="open', "@article{a, title={x}", "@article{a,}\n@book{a,}", "@comment(open", "@preamble{open", "@comment(a (nested) b"):
             with self.assertRaises(b.BibError, msg=text):
                 b.parse_bibtex(text)
 
