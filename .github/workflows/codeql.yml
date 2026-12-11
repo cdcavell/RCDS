@@ -1,0 +1,54 @@
+# CodeQL static analysis, uploaded to GitHub code scanning.
+#
+# The main-branch ruleset (eng/repository-controls/main-branch-ruleset.json)
+# requires CodeQL results on every pull request, so this workflow runs on every
+# pull request without a path filter. GitHub Actions workflows are currently the
+# only code in the repository; add 'csharp' to the matrix when the first .NET
+# project is committed.
+
+name: CodeQL
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 9 * * 0'
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}

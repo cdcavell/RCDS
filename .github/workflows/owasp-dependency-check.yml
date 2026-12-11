@@ -1,0 +1,147 @@
+# This workflow uses actions that are not certified by GitHub. They are provided
+# by a third party and governed by separate terms, privacy policies, and support.
+# OWASP Dependency-Check scans the restored NuGet dependency graph and uploads
+# SARIF results to GitHub code scanning.
+#
+# Dependency-Check findings are report-only; the scan is deliberately not invoked
+# with --failOnCVSS. Suppression lifecycle validation is a separate policy gate.
+# The workflow runs weekly, on demand, on pushes to main that touch project or
+# lock files, and on every pull request. Findings never fail the build; they are
+# triaged through code scanning, and RELEASE.md requires explicit confirmation
+# that none are release-blocking before a stable tag.
+#
+# pull_request has no path filter so that "Validate dependency-check
+# suppressions" always reports and can be a required check in the main-branch
+# ruleset. The scan job decides for itself whether there is anything to scan:
+# it skips when the repository has no .NET solution yet, and on pull requests
+# when no dependency input changed.
+
+name: OWASP Dependency-Check software composition analysis
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 9 * * 0'
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.csproj'
+      - '**/*.sln'
+      - '**/*.slnx'
+      - '**/packages.config'
+      - '**/packages.lock.json'
+      - '**/packages.*.lock.json'
+      - '**/Directory.Packages.props'
+      - '**/Directory.Build.props'
+      - 'dependency-check-suppressions.xml'
+      - 'eng/Validate-DependencyCheckSuppressions.ps1'
+      - '.github/workflows/owasp-dependency-check.yml'
+
+  pull_request:
+
+permissions: {}
+
+jobs:
+  validate-suppressions:
+    name: Validate dependency-check suppressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate suppression scope, expiry, and rationale
+        shell: pwsh
+        run: ./eng/Validate-DependencyCheckSuppressions.ps1 -ReviewWindowDays 30 -FailOnReviewWindow
+
+  dependency-check:
+    name: Analyze dependencies with OWASP Dependency-Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    permissions:
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history lets pull requests diff against their base commit.
+          fetch-depth: 0
+
+      - name: Detect scan inputs
+        id: inputs
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+
+          mapfile -t solutions < <(git ls-files -- '*.slnx' '*.sln' | sort)
+          if [ "${#solutions[@]}" -eq 0 ]; then
+            echo "::notice::No .NET solution is committed yet; skipping OWASP Dependency-Check."
+            echo "scan=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${#solutions[@]}" -gt 1 ]; then
+            echo "::error::Expected one .NET solution at most, found: ${solutions[*]}"
+            exit 1
+          fi
+
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            if ! git diff --name-only "$BASE_SHA" HEAD | grep -Eq '(\.csproj|\.slnx?|(^|/)packages\.config|(^|/)packages(\..+)?\.lock\.json|(^|/)Directory\.(Packages|Build)\.props)$|^dependency-check-suppressions\.xml$|^global\.json$|^\.github/workflows/owasp-dependency-check\.yml$'; then
+              echo "::notice::No dependency inputs changed in this pull request; skipping OWASP Dependency-Check."
+              echo "scan=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          solution="${solutions[0]}"
+          {
+            echo "scan=true"
+            echo "solution=$solution"
+            echo "project=$(basename "${solution%.*}")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up .NET
+        if: steps.inputs.outputs.scan == 'true'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        if: steps.inputs.outputs.scan == 'true'
+        env:
+          SOLUTION: ${{ steps.inputs.outputs.solution }}
+        run: dotnet restore "./$SOLUTION" --locked-mode
+
+      - name: Run OWASP Dependency-Check
+        if: steps.inputs.outputs.scan == 'true'
+        uses: dependency-check/Dependency-Check_Action@75ba02d6183445fe0761d26e836bde58b1560600 # 1.1.0
+        with:
+          project: ${{ steps.inputs.outputs.project }}
+          path: '.'
+          format: 'ALL'
+          others: '--suppression=/github/workspace/dependency-check-suppressions.xml'
+
+      - name: Upload report artifact
+        if: always() && steps.inputs.outputs.scan == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-check-report
+          path: reports/
+          retention-days: 5
+          if-no-files-found: warn
+
+      - name: Upload results to code-scanning
+        if: always() && hashFiles('reports/dependency-check-report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: reports/dependency-check-report.sarif
+          category: owasp-dependency-check
