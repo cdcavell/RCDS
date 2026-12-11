@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/build/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/documentation/">
+    <File Path="ASSETS-LICENSES.md" />
+    <File Path="LICENSE.txt" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/RCDS.Infrastructure/RCDS.Infrastructure.csproj" />
+    <Project Path="src/RCDS.Web/RCDS.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RCDS.Web.Tests/RCDS.Web.Tests.csproj" />
+  </Folder>
+</Solution>

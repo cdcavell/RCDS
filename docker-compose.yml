@@ -1,0 +1,42 @@
+services:
+  rcds.web:
+    image: rcds-web:dev
+    container_name: rcds-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      # Publish on the loopback interface only. Forwarded headers below trust any proxy for local development, so
+      # exposing the port on all interfaces would let other machines on the network spoof client addresses.
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ASPNETCORE_URLS: http://+:8080
+      DOTNET_RUNNING_IN_CONTAINER: "true"
+
+      ConnectionStrings__ApplicationDatabase: ${CONNECTIONSTRINGS_APPLICATIONDATABASE:-Data Source=/app/data/application-dev.db}
+
+      RCDS__DataProtection__ApplicationName: RCDS.Web
+      RCDS__DataProtection__KeyRingPath: /app/data-protection-keys
+
+      RCDS__ForwardedHeaders__Enabled: ${RCDS_FORWARDEDHEADERS_ENABLED:-true}
+      RCDS__ForwardedHeaders__Headers__0: XForwardedFor
+      RCDS__ForwardedHeaders__Headers__1: XForwardedProto
+      RCDS__ForwardedHeaders__ForwardLimit: ${RCDS_FORWARDEDHEADERS_FORWARDLIMIT:-1}
+      RCDS__ForwardedHeaders__RequireHeaderSymmetry: ${RCDS_FORWARDEDHEADERS_REQUIREHEADERSYMMETRY:-false}
+
+      # Local Docker development only.
+      # Production deployments should prefer explicit KnownProxies or KnownNetworks.
+      RCDS__ForwardedHeaders__ClearKnownNetworksAndProxies: ${RCDS_FORWARDEDHEADERS_CLEARKNOWNNETWORKSANDPROXIES:-true}
+    volumes:
+      - rcds-data:/app/data
+      - rcds-data-protection-keys:/app/data-protection-keys
+      - rcds-logs:/app/Logs
+
+volumes:
+  rcds-data:
+  rcds-data-protection-keys:
+  rcds-logs:
