@@ -22,7 +22,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import markdown
 from markdown.extensions import Extension
@@ -246,7 +246,10 @@ def format_authors(raw: str) -> str:
 
 
 def format_entry(entry: BibEntry) -> str:
-    f = {k: latex_to_text(v) for k, v in entry.fields.items()}
+    # URL and DOI fields are identifiers, not prose: keep them verbatim so that
+    # characters such as "~" and "--" survive.
+    verbatim = {"url", "doi"}
+    f = {k: v.strip() if k in verbatim else latex_to_text(v) for k, v in entry.fields.items()}
     e = html.escape
     parts = []
     if "author" in entry.fields:
@@ -270,7 +273,8 @@ def format_entry(entry: BibEntry) -> str:
         parts.append(", ".join(details) + ".")
     if "doi" in f:
         doi = f["doi"]
-        parts.append(f'<a href="https://doi.org/{e(doi, quote=True)}">doi:{e(doi)}</a>')
+        # Percent-encode characters such as "#" and "?" that DOIs may contain.
+        parts.append(f'<a href="https://doi.org/{e(quote(doi, safe="/:;()._-~"), quote=True)}">doi:{e(doi)}</a>')
     elif "url" in f:
         parts.append(f'<a href="{e(f["url"], quote=True)}">{e(f["url"])}</a>')
     return (
