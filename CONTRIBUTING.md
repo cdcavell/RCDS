@@ -9,6 +9,7 @@ Open an issue describing the research question, primary sources, relevant defini
 ## Preparing a contribution
 
 - Use a focused branch and pull request; keep unrelated changes separate.
+- Target `main`. The `ncat-baseline` branch holds only pristine NetCoreApplicationTemplate releases and never receives RCDS changes; see [repository controls](eng/repository-controls/README.md) for the branch model, rulesets and upstream maintenance flow.
 - Follow the [research methodology](docs/research-methodology.md) and [attribution policy](docs/attribution-policy.md).
 - Cite primary sources using stable identifiers and add missing entries to the [bibliography](literature/bibliography.bib).
 - State assumptions, definitions, domains, and the precise claim being investigated. Distinguish proofs from numerical evidence and interpretations.
