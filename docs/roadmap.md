@@ -11,6 +11,8 @@ The milestones after the current release are proposals, not commitments. The res
 | 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Proposed |
 | 0.1.0-alpha | First integrated experimental research framework | Proposed |
 
+The [working paper](paper/README.md) grows alongside these milestones: notation and definitions as mathematical abstractions arrive, computational methods with the implementation, and findings and counterexamples with the experiments. Its sections are added only when investigations support them, so they follow the research rather than the version numbers.
+
 A milestone describes the state of the software and its supporting infrastructure. Reaching one does not imply that any research claim has been established; see [RESEARCH_STATUS.md](../RESEARCH_STATUS.md).
 
 ## Release procedure

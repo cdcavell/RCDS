@@ -8,6 +8,20 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- Working paper folder `docs/paper/` with the rules for manuscript text and its writing format. It holds no manuscript text yet.
+- Investigation records in `docs/investigations/`, with a record template and a first record for RCDS-005 that restates its register entry.
+- Site builder: Markdown in subfolders of `docs/` is published (a `README.md` becomes its folder's index page), TeX math (`$...$`, `$$...$$`) is rendered as MathML at build time, and Pandoc-style citations (`[@key]`) link to the references page. Math that cannot be converted or an unknown citation key fails the build.
+
+### Changed
+
+- Dual licensing: code stays under the MIT License, and documentation (`docs/`, the root Markdown documents, the bibliography and the generated site pages) is licensed under CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). The scope is set out in the README's License section; site footers, `CONTRIBUTING.md`, `CITATION.cff` and `.zenodo.json` say so.
+
+### Dependencies
+
+- Site builder: `latex2mathml` 3.81.1, hash-pinned.
+
 ## [0.0.0-alpha-1] - 2026-12-11
 
 Research infrastructure, governance and archival foundation.

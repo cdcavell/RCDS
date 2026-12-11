@@ -18,7 +18,7 @@ Attribute adapted notation, algorithms, proofs and implementations at the point 
 
 ## Copyright and permissions
 
-Mathematical facts and ideas are distinct from the protected expression of papers, diagrams, code and other materials. Cite sources even where permission is not legally required. Use original explanations and minimal necessary quotations; obtain permission or comply with the applicable license when reproducing protected material. Preserve required notices and identify modifications. Do not assume that an openly accessible paper is freely redistributable or that the repository's MIT license covers third-party content.
+Mathematical facts and ideas are distinct from the protected expression of papers, diagrams, code and other materials. Cite sources even where permission is not legally required. Use original explanations and minimal necessary quotations; obtain permission or comply with the applicable license when reproducing protected material. Preserve required notices and identify modifications. Do not assume that an openly accessible paper is freely redistributable or that the repository's licenses (MIT for code, CC BY 4.0 for documentation) cover third-party content.
 
 Prefer DOI links to copies of publications. Do not include third-party full text, figures, datasets or code unless their redistribution terms have been checked. Record license and provenance for any included third-party artifact.
 

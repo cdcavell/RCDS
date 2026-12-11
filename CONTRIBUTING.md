@@ -25,4 +25,4 @@ Respect other contributors and critique arguments rather than individuals. Repor
 
 ## Rights and licensing
 
-Submit only material you have permission to contribute under the repository's applicable [license](LICENSE.txt). Third-party material retains its own rights and licensing conditions; citation does not grant permission to redistribute it. Identify any separately licensed material before inclusion. Do not upload copyrighted papers or restricted datasets without permission.
+Submit only material you have permission to contribute under the repository's applicable license: contributions to code are made under the [MIT License](LICENSE.txt) and contributions to documentation under [CC BY 4.0](LICENSE-CC-BY-4.0.txt), as set out in the [License section of the README](README.md#license). Third-party material retains its own rights and licensing conditions; citation does not grant permission to redistribute it. Identify any separately licensed material before inclusion. Do not upload copyrighted papers or restricted datasets without permission.

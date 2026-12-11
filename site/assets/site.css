@@ -274,3 +274,8 @@ td:first-child { font-family: var(--mono); font-size: 0.9rem; white-space: nowra
 .references li { margin: 0 0 1rem; }
 .ref-title { font-weight: 600; }
 .ref-key { color: var(--muted); font-size: 0.8em; }
+
+/* Math rendered as MathML by eng/site/build_site.py. */
+.prose math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; }
+.prose math[display="block"] { margin: 1.25rem 0; overflow-x: auto; overflow-y: hidden; }
+.citation a { white-space: nowrap; }

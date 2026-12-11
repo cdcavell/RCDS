@@ -18,7 +18,7 @@ This is a research motivation, not a proved universal statement. No original the
 | RCDS-006 | Observation and horizons | Exploratory | Compare finite coordinate projections, joint observations and causal boundaries; identify primary literature before extending the model. |
 | RCDS-007 | Relational time | Exploratory | Survey existing approaches and identify a precise question without assuming time emerges. |
 
-Identifiers are local research labels, not GitHub issue numbers. These are project questions; their status as unresolved problems in the wider literature has not been established.
+Identifiers are local research labels, not GitHub issue numbers. Detailed [investigation records](docs/investigations/README.md) are kept for investigations that have started. These are project questions; their status as unresolved problems in the wider literature has not been established.
 
 ## Candidate questions
 
