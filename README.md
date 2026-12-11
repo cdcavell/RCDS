@@ -1,4 +1,6 @@
-# RCDS
+# RCDS — Recursive Causal Differentiable Structure
+
+> Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
 RCDS is a scaffolded ASP.NET Core application created from the `netcoreapp-template` template.
 

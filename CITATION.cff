@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use RCDS, please cite this repository and the original research sources relevant to your work."
+title: "RCDS — Recursive Causal Differentiable Structure"
+type: software
+authors:
+  - family-names: Cavell
+    given-names: Christopher D.
+repository-code: "https://github.com/cdcavell/RCDS"
+url: "https://github.com/cdcavell/RCDS"
+license: MIT
+abstract: "An open mathematical and computational research laboratory investigating existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons, and relational time."
+keywords:
+  - category theory
+  - coalgebra
+  - causal structures
+  - mathematical research
+  - reproducibility

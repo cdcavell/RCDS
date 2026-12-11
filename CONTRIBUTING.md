@@ -1,0 +1,27 @@
+# Contributing to RCDS
+
+RCDS welcomes mathematical investigations, reproductions, alternative proofs, counterexamples, computational experiments and constructive criticism. Agreement with the Eden Hypothesis is not a condition of participation.
+
+## Proposing work
+
+Open an issue describing the research question, primary sources, relevant definitions and assumptions, expected deliverables, and how the result can be checked. Identify whether the work reproduces a published result, investigates an open question, or proposes an extension. Do not describe a question as open in the literature without checking its current status.
+
+## Preparing a contribution
+
+- Use a focused branch and pull request; keep unrelated changes separate.
+- Follow the [research methodology](docs/research-methodology.md) and [attribution policy](docs/attribution-policy.md).
+- Cite primary sources using stable identifiers and add missing entries to the [bibliography](literature/bibliography.bib).
+- State assumptions, definitions, domains, and the precise claim being investigated. Distinguish proofs from numerical evidence and interpretations.
+- For software, provide dependencies, execution instructions, test cases, seeds where relevant, and known limitations. Do not present finite tests as proofs of infinite statements.
+- Disclose substantive AI assistance and independently check generated citations, derivations and code. Contributors remain responsible for their submissions.
+- Include negative results and counterexamples when relevant; do not suppress findings because they conflict with expectations.
+
+## Review
+
+A pull request should summarize the research question, sources, contribution type, changes, validation performed, and unresolved limitations. Reviewers should check mathematical assumptions, attribution, reproducibility and whether conclusions follow from the evidence. A merged contribution is not necessarily a peer-reviewed theorem. Unverified claims must remain explicitly labeled.
+
+Respect other contributors and critique arguments rather than individuals. Report errors through issues or focused corrective pull requests; preserve the correction history.
+
+## Rights and licensing
+
+Submit only material you have permission to contribute under the repository's applicable [license](LICENSE.txt). Third-party material retains its own rights and licensing conditions; citation does not grant permission to redistribute it. Identify any separately licensed material before inclusion. Do not upload copyrighted papers or restricted datasets without permission.
