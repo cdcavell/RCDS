@@ -203,6 +203,15 @@ class MathAndCitationTests(unittest.TestCase):
         self.assertIn('<annotation encoding="application/x-tex">x_1 * y_2 * z</annotation>', html)
         self.assertIn("&#x02245;", html)
 
+    def test_display_math_is_not_split_by_block_syntax(self) -> None:
+        html = self.render("Before.\n\n$$\na\n- b\n\n1. c\n$$\n\nAfter.")
+        self.assertEqual(html.count("<math "), 1)
+        self.assertNotIn("<li>", html)
+        self.assertNotIn("$$", html)
+        for text in ("$$\nx\n\n\\notacommand\n$$", "$$\nx\n"):
+            with self.assertRaises(SystemExit, msg=text):
+                self.render(text)
+
     def test_text_that_is_not_math_is_kept(self) -> None:
         html = self.render("Costs $5 and $10, a \\$ sign, `$code$` and $ spaced $.\n\n```\n$$block$$\n```\n")
         self.assertNotIn("<math", html)

@@ -31,6 +31,7 @@ import markdown
 from latex2mathml.converter import convert as latex_to_mathml
 from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
+from markdown.preprocessors import Preprocessor
 from markdown.treeprocessors import Treeprocessor
 
 SITE_URL = "https://cdcavell.github.io/RCDS/"
@@ -277,6 +278,51 @@ class CitationProcessor(InlineProcessor):
         return span, m.start(0), m.end(0)
 
 
+class DisplayMathPreprocessor(Preprocessor):
+    """Convert display math that starts a line before block parsing.
+
+    Without this, a line inside $$...$$ that looks like Markdown block syntax
+    (a blank line, "- x", "1. x", "# x") would split the formula, leaving raw
+    TeX that is never validated. Runs after fenced code blocks are stashed, so
+    their contents are untouched.
+    """
+
+    _OPEN = re.compile(r"^( {0,3})\$\$")
+
+    def __init__(self, md: markdown.Markdown, errors: list[str]) -> None:
+        super().__init__(md)
+        self.errors = errors
+
+    def run(self, lines: list[str]) -> list[str]:
+        out: list[str] = []
+        i = 0
+        while i < len(lines):
+            opened = self._OPEN.match(lines[i])
+            if not opened:
+                out.append(lines[i])
+                i += 1
+                continue
+            indent = opened.group(1)
+            text = lines[i][opened.end() :]
+            end = i
+            while "$$" not in text and end + 1 < len(lines):
+                end += 1
+                text += "\n" + lines[end]
+            tex, closed, rest = text.partition("$$")
+            if not closed:
+                self.errors.append("display math opened with $$ is never closed")
+                out.extend(lines[i:])
+                break
+            try:
+                placeholder = self.md.htmlStash.store(tex_to_mathml(tex, display=True))
+            except BuildError as error:
+                self.errors.append(str(error))
+                placeholder = "$$" + tex + "$$"
+            out.append(indent + placeholder + rest)
+            i = end + 1
+        return out
+
+
 class MathCitationExtension(Extension):
     def __init__(self, page: Page, entries: dict[str, BibEntry], errors: list[str]) -> None:
         super().__init__()
@@ -285,6 +331,7 @@ class MathCitationExtension(Extension):
         self.errors = errors
 
     def extendMarkdown(self, md: markdown.Markdown) -> None:  # noqa: N802 (Markdown API name)
+        md.preprocessors.register(DisplayMathPreprocessor(md, self.errors), "rcds_display_math_block", 24)
         if "$" not in md.ESCAPED_CHARS:
             md.ESCAPED_CHARS.append("$")
         # Code spans (backtick, 190) still win; math comes before escapes (180),
