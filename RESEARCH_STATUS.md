@@ -37,4 +37,4 @@ For the proposed real Hilbert-space specimen, check square summability, norm pre
 
 No validated findings are recorded yet. As investigations proceed, record source locators, claim classification, evidence, limitations, reviewer status and links to artifacts. Preserve failed reproductions and counterexamples. Philosophical interpretations must remain separate from mathematical findings.
 
-See [methodology](docs/research-methodology.md), [attribution policy](docs/attribution-policy.md), and [bibliography](literature/bibliography.bib).
+See [methodology](docs/research-methodology.md), [attribution policy](docs/attribution-policy.md), [bibliography](literature/bibliography.bib), [roadmap](docs/roadmap.md) and [changelog](CHANGELOG.md).
