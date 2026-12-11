@@ -476,15 +476,38 @@ def _sort_key(entry: BibEntry) -> tuple[str, str, str]:
     return folded, entry.fields.get("year", ""), entry.key
 
 
+def scan_entry_keys(text: str) -> list[str]:
+    """List the citation keys of top-level entries without parsing fields.
+
+    A structural scan: it finds each entry header at the start of a line and
+    skips the entry, @comment and @preamble bodies by balanced delimiters, so
+    it is independent of the field parser that could drop an entry.
+    """
+    keys, i = [], 0
+    header = re.compile(r"@\s*(\w+)\s*([{(])")
+    key = re.compile(r"\s*([^,\s]+)\s*,")
+    while (at := text.find("@", i)) != -1:
+        match = header.match(text, at)
+        if text[text.rfind("\n", 0, at) + 1 : at].strip() or not match:
+            i = at + 1
+            continue
+        kind, opener = match.group(1).lower(), match.group(2)
+        closer = "}" if opener == "{" else ")"
+        if kind not in {"comment", "preamble", "string"}:
+            found = key.match(text, match.end())
+            if found:
+                keys.append(found.group(1))
+        i = _skip_group(text, match.end() - 1, opener, closer)
+    return keys
+
+
 def check_all_entries_parsed(text: str, entries: list[BibEntry]) -> None:
     """Fail the build if any entry in the file is missing from the parse.
 
-    An independent line-based scan finds every entry header; its citation keys
-    must match the parsed entries exactly, so no reference can be dropped
-    silently.
+    The citation keys found by scan_entry_keys must match the parsed entries
+    exactly, so no reference can be dropped silently.
     """
-    header = re.compile(r"^[ \t]*@[ \t]*(?!(?:comment|preamble|string)\b)\w+[ \t]*[{(][ \t]*([^,\s]+)", re.IGNORECASE | re.MULTILINE)
-    expected = sorted(header.findall(text))
+    expected = sorted(scan_entry_keys(text))
     parsed = sorted(entry.key for entry in entries)
     if expected != parsed:
         missing = sorted(set(expected) - set(parsed))

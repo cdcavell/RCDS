@@ -74,6 +74,19 @@ class ParseBibtexTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             b.check_all_entries_parsed(text, entries[:1])
 
+    def test_completeness_scan_matches_parser_on_valid_layouts(self) -> None:
+        text = (
+            "@article{\n  multiline,\n  title = {A},\n}\n"
+            "@comment{\n@article{inside_comment, title={no}}\n}\n"
+            "@preamble(\"@book{inside_preamble,\")\n"
+            "@misc{v, note = {\n@article{inside_value, x={y}}\n}}\n"
+            "@book(paren, title = {B})\n"
+        )
+        _, entries = b.parse_bibtex(text)
+        self.assertEqual(sorted(e.key for e in entries), ["multiline", "paren", "v"])
+        self.assertEqual(sorted(b.scan_entry_keys(text)), ["multiline", "paren", "v"])
+        b.check_all_entries_parsed(text, entries)
+
     def test_names(self) -> None:
         self.assertEqual(b.split_names("{Barnes and Noble} and Doe, J."), ["{Barnes and Noble}", "Doe, J."])
         self.assertEqual(b.format_authors("Doe, Jane and Roe, R. and others"), "Doe, Jane, Roe, R. et al.")
