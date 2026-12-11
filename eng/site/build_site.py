@@ -452,6 +452,8 @@ def format_entry(entry: BibEntry) -> str:
         details.append(e(f["volume"]) + (f"({e(f['number'])})" if f.get("number") else ""))
     if f.get("pages"):
         details.append(e(f["pages"]))
+    if f.get("publisher") and f["publisher"] != venue:
+        details.append(e(f["publisher"]))
     if details:
         parts.append(", ".join(details) + ".")
     if f.get("doi"):
@@ -474,12 +476,33 @@ def _sort_key(entry: BibEntry) -> tuple[str, str, str]:
     return folded, entry.fields.get("year", ""), entry.key
 
 
+def check_all_entries_parsed(text: str, entries: list[BibEntry]) -> None:
+    """Fail the build if any entry in the file is missing from the parse.
+
+    An independent line-based scan finds every entry header; its citation keys
+    must match the parsed entries exactly, so no reference can be dropped
+    silently.
+    """
+    header = re.compile(r"^[ \t]*@[ \t]*(?!(?:comment|preamble|string)\b)\w+[ \t]*[{(][ \t]*([^,\s]+)", re.IGNORECASE | re.MULTILINE)
+    expected = sorted(header.findall(text))
+    parsed = sorted(entry.key for entry in entries)
+    if expected != parsed:
+        missing = sorted(set(expected) - set(parsed))
+        extra = sorted(set(parsed) - set(expected))
+        raise SystemExit(
+            f"{BIBLIOGRAPHY}: found {len(expected)} entries but parsed {len(parsed)}"
+            f" (missing: {', '.join(missing) or 'none'}; unexpected: {', '.join(extra) or 'none'})"
+        )
+
+
 def build_references(repo: Path, out: Path, template: str) -> None:
     source = repo / BIBLIOGRAPHY
     try:
-        comments, entries = parse_bibtex(source.read_text(encoding="utf-8-sig"))
+        text = source.read_text(encoding="utf-8-sig")
+        comments, entries = parse_bibtex(text)
     except BibError as error:
         raise SystemExit(f"{BIBLIOGRAPHY}: {error}") from error
+    check_all_entries_parsed(text, entries)
     entries.sort(key=_sort_key)
     intro = " ".join(html.escape(c) for c in comments)
     body = "\n".join(

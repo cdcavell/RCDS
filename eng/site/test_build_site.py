@@ -67,6 +67,13 @@ class ParseBibtexTests(unittest.TestCase):
             with self.assertRaises(b.BibError, msg=text):
                 b.parse_bibtex(text)
 
+    def test_every_entry_must_be_parsed(self) -> None:
+        text = "@article{a, title={A}}\n@book{b, title={B}}\n@comment{x}\n@string{m = {M}}"
+        _, entries = b.parse_bibtex(text)
+        b.check_all_entries_parsed(text, entries)
+        with self.assertRaises(SystemExit):
+            b.check_all_entries_parsed(text, entries[:1])
+
     def test_names(self) -> None:
         self.assertEqual(b.split_names("{Barnes and Noble} and Doe, J."), ["{Barnes and Noble}", "Doe, J."])
         self.assertEqual(b.format_authors("Doe, Jane and Roe, R. and others"), "Doe, Jane, Roe, R. et al.")
