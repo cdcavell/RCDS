@@ -1,0 +1,33 @@
+{
+  "title": "RCDS (Recursive Causal Differentiable Structure)",
+  "description": "An open research software project investigating Recursive Causal Differentiable Structure through mathematical formalization, computational modeling, simulation, and reproducible experimentation. The project represents an exploratory research framework rather than an established or experimentally validated scientific theory.",
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Cavell, Christopher D.",
+      "orcid": "0009-0002-2113-0245"
+    }
+  ],
+  "keywords": [
+    "RCDS",
+    "Recursive Causal Differentiable Structure",
+    "recursive systems",
+    "causal structures",
+    "mathematical modeling",
+    "computational modeling",
+    "complex systems",
+    "scientific computing",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24866123",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ]
+}
