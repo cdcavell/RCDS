@@ -245,6 +245,7 @@ class MathAndCitationTests(unittest.TestCase):
     def test_family_names_match_in_both_name_forms(self) -> None:
         self.assertEqual(b.family_names("Ludwig van Beethoven"), ["van Beethoven"])
         self.assertEqual(b.family_names("van Beethoven, Ludwig"), ["van Beethoven"])
+        self.assertEqual(b.family_names("van Gogh and Plato"), ["van Gogh", "Plato"])
         self.assertEqual(b.family_names("Jean de la Fontaine and Tom Leinster"), ["de la Fontaine", "Leinster"])
         self.assertEqual(b.family_names("{Barnes and Noble} and Plato"), ["Barnes and Noble", "Plato"])
 

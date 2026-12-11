@@ -222,9 +222,10 @@ def family_names(raw: str) -> list[str]:
                 continue
             # "First von Last": as in BibTeX, the family name starts at the
             # first lowercase word before the last one, so "Ludwig van
-            # Beethoven" and "van Beethoven, Ludwig" get the same label.
+            # Beethoven" and "van Beethoven, Ludwig" get the same label. With no
+            # given name ("van Gogh"), the particle still belongs to the family.
             words = text.split()
-            start = next((i for i, word in enumerate(words[:-1]) if i and word[:1].islower()), len(words) - 1)
+            start = next((i for i, word in enumerate(words[:-1]) if word[:1].islower()), len(words) - 1)
             families.append(" ".join(words[start:]))
     return families
 
