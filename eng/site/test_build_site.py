@@ -242,6 +242,12 @@ class MathAndCitationTests(unittest.TestCase):
             self.render("See [@leinster2011;\n@missing].")
         self.assertIn("@missing", str(raised.exception))
 
+    def test_family_names_match_in_both_name_forms(self) -> None:
+        self.assertEqual(b.family_names("Ludwig van Beethoven"), ["van Beethoven"])
+        self.assertEqual(b.family_names("van Beethoven, Ludwig"), ["van Beethoven"])
+        self.assertEqual(b.family_names("Jean de la Fontaine and Tom Leinster"), ["de la Fontaine", "Leinster"])
+        self.assertEqual(b.family_names("{Barnes and Noble} and Plato"), ["Barnes and Noble", "Plato"])
+
     def test_citation_label_et_al(self) -> None:
         self.assertEqual(b.citation_label(self.entries["many"]), "A et al. 1987")
 

@@ -217,8 +217,15 @@ def family_names(raw: str) -> list[str]:
             families.append(latex_to_text(name[:cut]))
         else:
             text = latex_to_text(name)
-            # "First Last": the last word, unless the whole name is braced.
-            families.append(text if name.strip().startswith("{") and name.strip().endswith("}") else text.split()[-1])
+            if name.strip().startswith("{") and name.strip().endswith("}"):
+                families.append(text)  # A braced corporate name stays whole.
+                continue
+            # "First von Last": as in BibTeX, the family name starts at the
+            # first lowercase word before the last one, so "Ludwig van
+            # Beethoven" and "van Beethoven, Ludwig" get the same label.
+            words = text.split()
+            start = next((i for i, word in enumerate(words[:-1]) if i and word[:1].islower()), len(words) - 1)
+            families.append(" ".join(words[start:]))
     return families
 
 
