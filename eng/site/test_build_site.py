@@ -212,6 +212,14 @@ class MathAndCitationTests(unittest.TestCase):
             with self.assertRaises(SystemExit, msg=text):
                 self.render(text)
 
+    def test_multiline_code_spans_keep_display_math_literal(self) -> None:
+        for text in ("Use `\n$$x$$\n` here.", "Use ``a\n$$\nb`` here.", "Use `a\n$$\\notacommand$$\n` here."):
+            html = self.render(text)
+            self.assertNotIn("<math", html, text)
+            self.assertIn("<code>", html, text)
+        # An unmatched backtick does not open a code span.
+        self.assertIn("<math", self.render("A ` tick.\n$$\nx\n$$"))
+
     def test_text_that_is_not_math_is_kept(self) -> None:
         html = self.render("Costs $5 and $10, a \\$ sign, `$code$` and $ spaced $.\n\n```\n$$block$$\n```\n")
         self.assertNotIn("<math", html)

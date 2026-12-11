@@ -284,7 +284,8 @@ class DisplayMathPreprocessor(Preprocessor):
     Without this, a line inside $$...$$ that looks like Markdown block syntax
     (a blank line, "- x", "1. x", "# x") would split the formula, leaving raw
     TeX that is never validated. Runs after fenced code blocks are stashed, so
-    their contents are untouched.
+    their contents are untouched, and skips lines inside a code span that
+    spans several lines of a paragraph.
     """
 
     _OPEN = re.compile(r"^( {0,3})\$\$")
@@ -293,11 +294,35 @@ class DisplayMathPreprocessor(Preprocessor):
         super().__init__(md)
         self.errors = errors
 
+    @staticmethod
+    def _in_code_span(before: list[str], after: list[str]) -> bool:
+        """True if a backtick run opened in `before` is closed in `after`.
+
+        `before` holds the paragraph's lines up to the current one and
+        `after` the paragraph's remaining lines, from the current one on.
+        """
+        width = 0
+        for run in re.finditer(r"`+", "\n".join(before)):
+            if not width:
+                width = len(run.group(0))
+            elif len(run.group(0)) == width:
+                width = 0
+        if not width:
+            return False
+        return any(len(run.group(0)) == width for run in re.finditer(r"`+", "\n".join(after)))
+
     def run(self, lines: list[str]) -> list[str]:
         out: list[str] = []
+        paragraph_start = 0
         i = 0
         while i < len(lines):
+            if not lines[i].strip():
+                paragraph_start = i + 1
             opened = self._OPEN.match(lines[i])
+            if opened:
+                paragraph_end = next((j for j in range(i, len(lines)) if not lines[j].strip()), len(lines))
+                if self._in_code_span(lines[paragraph_start:i], lines[i:paragraph_end]):
+                    opened = None
             if not opened:
                 out.append(lines[i])
                 i += 1
@@ -320,6 +345,7 @@ class DisplayMathPreprocessor(Preprocessor):
                 placeholder = "$$" + tex + "$$"
             out.append(indent + placeholder + rest)
             i = end + 1
+            paragraph_start = i
         return out
 
 
