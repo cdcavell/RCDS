@@ -163,6 +163,10 @@ class DiscoveryTests(unittest.TestCase):
                 "docs/paper/intro.md": "docs/paper/intro.html",
             },
         )
+        (repo / "docs/paper/index.md").write_text("# Clash\n")
+        with self.assertRaises(SystemExit) as raised:
+            b.discover_pages(repo)
+        self.assertIn("docs/paper/index.html", str(raised.exception))
         published = b.published_paths(pages)
         self.assertEqual(published["docs/paper"], "docs/paper/index.html")
         rewriter = b.LinkRewriter(None, b.Page("docs/paper/intro.md", "docs/paper/intro.html"), published, repo)  # type: ignore[arg-type]
@@ -229,6 +233,14 @@ class MathAndCitationTests(unittest.TestCase):
         self.assertIn('<a href="../../references.html#two">Adámek and Moss 2018</a>)', html)
         self.assertIn('(<a href="../../references.html#many">1987</a>)', html)
         self.assertIn(">Untitled n.d.</a>", html)
+
+    def test_citations_may_wrap_lines(self) -> None:
+        html = self.render("See [@leinster2011, pp.\n3-4;\n@two].")
+        self.assertIn("Leinster 2011</a>, pp. 3-4; ", html)
+        self.assertIn(">Adámek and Moss 2018</a>)", html)
+        with self.assertRaises(SystemExit) as raised:
+            self.render("See [@leinster2011;\n@missing].")
+        self.assertIn("@missing", str(raised.exception))
 
     def test_citation_label_et_al(self) -> None:
         self.assertEqual(b.citation_label(self.entries["many"]), "A et al. 1987")

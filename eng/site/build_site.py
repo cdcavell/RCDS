@@ -68,6 +68,11 @@ def discover_pages(repo: Path) -> list[Page]:
         name = "index" if relative.name == "README.md" else relative.stem
         output = posixpath.join("docs", *relative.parts[:-1], f"{name}.html")
         pages.append(Page(f"docs/{relative.as_posix()}", output))
+    sources: dict[str, str] = {}
+    for page in pages:
+        if page.output in sources:
+            raise SystemExit(f"{page.source} and {sources[page.output]} would both be published as {page.output}; rename one.")
+        sources[page.output] = page.source
     return pages
 
 
@@ -190,9 +195,10 @@ class MathProcessor(InlineProcessor):
 DISPLAY_MATH = r"(?<!\\)\$\$(.+?)(?<!\\)\$\$"
 INLINE_MATH = r"(?<![\\$])\$(?![\s$])((?:[^$\\]|\\.)+?)(?<!\s)\$(?!\d)"
 
-# [@key], [@key, p. 3], [-@key] (year only) and [@a; @b], as in Pandoc.
-CITATION = r"\[(-?@[^\[\]\n]+)\]"
-_CITATION_ITEM = re.compile(r"^\s*(-?)@([\w][\w:.#$%&+?<>~/-]*?)\s*(?:,\s*(\S.*?))?\s*$")
+# [@key], [@key, p. 3], [-@key] (year only) and [@a; @b], as in Pandoc; a
+# citation may wrap onto the next line of a paragraph.
+CITATION = r"\[(-?@[^\[\]]+)\]"
+_CITATION_ITEM = re.compile(r"^\s*(-?)@([\w][\w:.#$%&+?<>~/-]*?)\s*(?:,\s*(\S.*?))?\s*$", re.DOTALL)
 
 
 def family_names(raw: str) -> list[str]:
@@ -257,7 +263,7 @@ class CitationProcessor(InlineProcessor):
                 last.tail = (last.tail or "") + "; "
             link = ET.SubElement(span, "a", {"href": f"{bibliography}#{key}"})
             link.text = citation_label(entry, year_only=bool(suppress))
-            link.tail = f", {locator}" if locator else ""
+            link.tail = f", {' '.join(locator.split())}" if locator else ""
             last = link
         last.tail = (last.tail or "") + ")"
         return span, m.start(0), m.end(0)
