@@ -11,6 +11,7 @@ Release entries describe software, infrastructure and documentation changes. The
 ### Added
 
 - Working paper folder `docs/paper/` with the rules for manuscript text and its writing format. It holds no manuscript text yet.
+- Run sheet for refreshing `ncat-baseline` to a new NetCoreApplicationTemplate release and bringing it into `main`: `eng/repository-controls/refresh-ncat-baseline.md`, linked from the repository controls README.
 - Investigation records in `docs/investigations/`, with a record template and a first record for RCDS-005 that restates its register entry.
 - Site builder: Markdown in subfolders of `docs/` is published (a `README.md` becomes its folder's index page), TeX math (`$...$`, `$$...$$`) is rendered as MathML at build time, and Pandoc-style citations (`[@key]`) link to the references page. Math that cannot be converted or an unknown citation key fails the build.
 
