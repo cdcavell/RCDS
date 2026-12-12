@@ -171,7 +171,7 @@ None yet.
 
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
-| Definitions and assumptions (D1 to D8) and the obligation mapping | AI-assisted review posted by Christopher D. Cavell on [PR #28](https://github.com/cdcavell/RCDS/pull/28): at least the [first findings comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661020440) and the [attribution comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661496323) were written with OpenAI Codex; the AI tool, if any, behind the other review comments is not recorded. This is not an independent human review. | 2026-12-12 | Findings raised: norm dependence of P1 and P3, incomplete definition mapping, missing P1 and P3 prerequisites, D3 label, stale status wording, artifact scope. All addressed in PR #28. No obligation reviewed, as none has been worked. |
+| Definitions and assumptions (D1 to D8) and the obligation mapping | AI-assisted review posted by Christopher D. Cavell on [PR #28](https://github.com/cdcavell/RCDS/pull/28): at least the [first findings comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661020440) and the [attribution comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661496323) were written with OpenAI Codex. The maintainer confirmed that the other review comments were also AI-written; their tools are to be named in disclosures added to those comments. This is not an independent human review. | 2026-12-12 | Findings raised: norm dependence of P1 and P3, incomplete definition mapping, missing P1 and P3 prerequisites, D3 label, stale status wording, artifact scope. All addressed in PR #28. No obligation reviewed, as none has been worked. |
 | Rest of the record | None | | Not reviewed |
 
 ## Manuscript sections
