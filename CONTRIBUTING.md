@@ -2,6 +2,17 @@
 
 RCDS welcomes mathematical investigations, reproductions, alternative proofs, counterexamples, computational experiments and constructive criticism. Agreement with the Eden Hypothesis is not a condition of participation.
 
+## Shared rules
+
+The rules in [AGENTS.md](AGENTS.md) apply to every contributor, human or AI. In particular:
+
+- Make no assumptions and never force a fit; if something does not work, record that it does not.
+- Record each convention, such as a chosen order or norm, as a choice and state what depends on it.
+- Never edit a recorded result to improve it after the fact; add a new entry and mark the old one as superseded.
+- Say what you verified and what you inferred.
+- RCDS-005 is the [current priority](RESEARCH_STATUS.md#current-priority), and new infrastructure is frozen unless a research need exposes a gap.
+- Ask the maintainer before any outward-facing or irreversible action, such as tags, releases, Zenodo archival or ruleset changes.
+
 ## Proposing work
 
 Open an issue describing the research question, primary sources, relevant definitions and assumptions, expected deliverables, and how the result can be checked. Identify whether the work reproduces a published result, investigates an open question, or proposes an extension. Do not describe a question as open in the literature without checking its current status.
