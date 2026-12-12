@@ -24,7 +24,7 @@ These topics may turn out to be connected, but that connection is a motivation, 
 
 ## Current maturity and what is not claimed
 
-RCDS is at the initial planning stage. At present the repository records:
+RCDS is at an early stage: RCDS-005 is active and the other investigations are at the planning stage. At present the repository records:
 
 - **No validated findings.**
 - **No original theorem**, and no claim that any project question is open in the wider literature.
