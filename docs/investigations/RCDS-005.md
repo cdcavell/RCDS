@@ -181,7 +181,7 @@ None yet.
 - Grok (xAI): [7661644740](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661644740).
 - AI-written, tool not disclosed when this entry was written: [7661091257](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661091257), [7661500092](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661500092).
 
-Findings: norm dependence of P1 and P3 and an incomplete definition mapping (7661020440); norm wording and the D3 source column (7661091257); missing P1 and P3 prerequisites, D3 label, undefined and stale status wording, artifact scope (7661124081); AI disclosure and attribution of the review itself (7661496323 and later). A reported use of $\nu$ for $u$ in display math (7661500092, 7661644740) was checked against the source and not found. Deferred: the P4 norm question (open until sourced, see [limitations](#limitations-and-open-steps)) and definitions for the statuses Planned, Exploratory and Proposed specimen (maintainer's decision).
+Findings: norm dependence of P1 and P3 and an incomplete definition mapping (7661020440); norm wording and the D3 source column (7661091257); missing P1 and P3 prerequisites, D3 label, undefined and stale status wording, artifact scope (7661124081); AI disclosure and attribution of the review itself (7661496323, 7661638023); "All addressed" wording, header wording, the revision-history gap and the length of the review row (7661601824, 7661666549). A reported use of $\nu$ for $u$ in display math (7661500092, 7661644740) was checked against the source and not found. Deferred: the P4 norm question (open until sourced, see [limitations](#limitations-and-open-steps)) and definitions for the statuses Planned, Exploratory and Proposed specimen (maintainer's decision).
 
 ## Manuscript sections
 
