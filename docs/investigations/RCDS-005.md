@@ -24,7 +24,7 @@ This section fixes the conventions that the proof obligations are read against. 
 | --- | --- | --- | --- | --- |
 | D1 | Index set and scalars | Local convention | Not applicable | Every formula below |
 | D2 | The space $\ell^2$ | Standard definition | Locator pending (P7) | P1 to P6 |
-| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention | Locator pending (P7) for the direct-sum construction | P2, P4 |
+| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention | The choice to use it is local; the direct-sum construction itself is standard, locator pending (P7) | P2, P4 |
 | D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1 to P5 |
 | D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Locator pending (P7) | P5 |
 | D6 | Smoothness | Standard definition | Locator pending (P7) | P4 |
@@ -51,7 +51,7 @@ $$
 \langle (y, z), (y', z') \rangle = \langle y, y' \rangle + \langle z, z' \rangle, \qquad \|(y, z)\| = \sqrt{\|y\|^2 + \|z\|^2}.
 $$
 
-This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. P1 is a statement of set membership and P3 consists of algebraic identities between maps on the sets $\ell^2$ and $\ell^2 \times \ell^2$, so neither involves the norm placed on $\ell^2 \times \ell^2$. P4 uses the norm through the topology and the Fréchet derivative. Whether P4 gives the same answer under the other product norms has not been checked; it is recorded under [limitations](#limitations-and-open-steps) rather than assumed.
+This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. P1 is a statement of set membership and P3 consists of algebraic identities between maps on the sets $\ell^2$ and $\ell^2 \times \ell^2$, so neither involves the norm placed on $\ell^2 \times \ell^2$. P2 and P4 use the norm, P4 through the topology and the Fréchet derivative. How the other product norms affect P2 and P4 has not been checked; it is recorded under [limitations](#limitations-and-open-steps) rather than assumed.
 
 ### D4. The maps $E$, $O$, $u$ and $J$
 
@@ -159,7 +159,7 @@ None yet.
 ## Limitations and open steps
 
 - The definitions are fixed as stated, but none of the standard definitions has a checked source yet. Each needs an exact locator from the prior-literature work (P7).
-- Not yet checked: whether P4 gives the same answer under the other product norms named in D3. Until it is checked, P2 and P4 results are stated for the D3 norm only. P1 and P3 do not involve the product norm.
+- P2 and P4 are stated relative to the D3 norm. How the other product norms named in D3 affect them has not been checked, so their results hold for the D3 norm only. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Locate prior literature (P7) before any contribution is claimed.
