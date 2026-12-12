@@ -23,11 +23,11 @@ This section fixes the conventions that the proof obligations are read against. 
 | ID | Item | Kind | Source | What depends on it |
 | --- | --- | --- | --- | --- |
 | D1 | Index set and scalars | Local convention | Not applicable | Every formula below |
-| D2 | The space $\ell^2$ | Standard definition | [@dieudonne1960foundations, §6.5, p. 120] (indexed from 1; see prior literature) | P1 to P6 |
-| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention (choice of norm); standard definition (direct sum) | Direct sum: [@dieudonne1960foundations, §6.4, pp. 117–120] for Hilbert sums of sequences; the two-summand case is not stated there | P2, P4 |
+| D2 | The space $\ell^2$ | Standard definition | Related definition, with deviations: [@dieudonne1960foundations, §6.5, p. 120] (indexed from 1; see prior literature) | P1 to P6 |
+| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention (choice of norm); standard definition (direct sum) | Pending: [@dieudonne1960foundations, §6.4, pp. 117–120] treats Hilbert sums of sequences only; the two-summand case D3 needs is not stated there | P2, P4 |
 | D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1 and P3 directly; P2, P4 and P5 through $u$, and through $J$ once P3 holds |
 | D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Locator pending (P7): not located in a checked source | P5 |
-| D6 | Smoothness | Standard definition | [@dieudonne1960foundations, §8.1, pp. 143–144; §8.12, pp. 174–178] (Banach spaces; see prior literature) | P4 |
+| D6 | Smoothness | Standard definition | Related definition, with deviations: [@dieudonne1960foundations, §8.1, pp. 143–144; §8.12, pp. 174–178] (Banach spaces; repeated differentiability; see prior literature) | P4 |
 | D7 | Observations and their comparison | Local convention | Not applicable | P6 |
 | D8 | Finite truncations | Local convention | Not applicable | Computational artifacts only |
 
@@ -123,7 +123,7 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 
 ### Checked sources
 
-**[@dieudonne1960foundations], checked 2026-12-12.** Version consulted: the fourth printing (1963) of the 1960 Academic Press edition, read as the scan at the Internet Archive (item `foundations-of-modern-analysis-jean-dieudonne`, uploaded 2024; its copyright page lists printings 1960 to 1963). The OCR text was read and each locator below was matched to its printed page header. The scan was used only to verify locators; no text from it is reproduced here beyond short phrases.
+**[@dieudonne1960foundations], checked 2026-12-12.** Version consulted: the fourth printing (1963) of the 1960 Academic Press edition. **All page numbers in this record refer to that printing**; pagination in other printings has not been compared. The printing was read in a digital scan, with each locator matched to its printed page header. The scan's redistribution status was not established, so the record cites the printed edition only and not the scan. No text from it is reproduced here beyond short phrases.
 
 | Locator | Page | What it states (paraphrase) | Bears on |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 **Deviations from this record's definitions, to be handled in the proofs, not assumed away:**
 
 - Dieudonné indexes $\ell^2$ from $n = 1$; D1 indexes from $0$.
-- Dieudonné defines derivatives for continuous maps between *Banach* spaces; D6 states the definition for normed spaces. The spaces in P4 are complete only if D2 and D3 give Banach spaces, which (6.4) and §6.5 address for $\ell^2$ but which has to be checked for $\ell^2 \times \ell^2$ with the D3 norm.
+- Dieudonné defines derivatives for continuous maps between *Banach* spaces; D6 states the definition for normed spaces. The spaces in P4 are complete only if D2 and D3 give Banach spaces. (6.4) and §6.5 address this for $\ell^2$. Completeness of $\ell^2 \times \ell^2$ with the D3 norm is not stated in the source; it is assigned to the P4 work (#18).
 - Dieudonné's "indefinitely differentiable" is phrased through repeated differentiability, not through continuity of each $D^k f$ as in D6. Whether the two coincide here is to be checked in #18.
 - The Hilbert sum in §6.4 is of a *sequence* of spaces. Using it for two summands (as for $\ell^2 \oplus \ell^2$) means padding with zero spaces or a separate finite-sum argument; this is not stated in the source.
 - The example after (5.6.1) states the three product norms are equivalent without proof.
@@ -151,7 +151,7 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 
 - **Order structure (P5):** no checked source yet covers the coordinatewise or product order on $\ell^2$, Banach-lattice structure on sequence spaces, or order isomorphisms between them. Dieudonné has no chapter on ordered spaces. Candidate texts found in the Internet Archive catalogue on 2026-12-12 are lending-restricted, and their text was not read: Schaefer, *Banach Lattices and Positive Operators* (Springer, 1974); Luxemburg and Zaanen, *Riesz Spaces* (North-Holland, 1971); Lindenstrauss and Tzafriri, *Classical Banach Spaces* (Springer, 1973 and 1977). Aliprantis and Burkinshaw, *Positive Operators*, was not found there. None is cited.
 - **The even/odd splitting itself:** no checked source names this particular map. The checked sources supply general results ((5.3.5), (5.3.6), (6.4.2)) from which its properties may follow; that application is proof work (#17, #18), not a citation.
-- Other Hilbert-space texts found but lending-restricted and not read: Halmos, *Introduction to Hilbert Space and the Theory of Spectral Multiplicity* (Chelsea, 1957); Conway, *A Course in Functional Analysis*.
+- Other Hilbert-space texts found but lending-restricted and not read: Halmos, *Introduction to Hilbert Space and the Theory of Spectral Multiplicity* (Chelsea, 1957); Conway, *A Course in Functional Analysis* (Springer; the catalogue record gives 2010, edition not shown).
 
 ### Status by obligation
 
@@ -159,8 +159,8 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 | --- | --- | --- |
 | P1 | Ingredients located: (5.3.5); also via (6.4.2) | Applying (5.3.5) to the family $(x_n^2)$ and its even and odd subfamilies is left to #17. |
 | P2 | Ingredients located: (5.3.6), §6.2, (6.4.2) | Norm preservation for the D3 norm is not stated for this map; application left to #17. |
-| P3 | Not located | No checked source states the inverse identities for this map. (6.4.2) gives the structural context only. The proof may be elementary, but the source requirement still applies. |
-| P4 | Facts (a) and (b) located: example after (5.6.1), §8.1 remark, (8.1.2), (8.1.3), §8.12 | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
+| P3 | Not located | No checked source states the inverse identities for this map; (6.4.2) gives the structural context only. Issue #16 asks, for each of P1 to P5, whether it is already known with a source, and an *established result* needs a primary reference ([claim classification](../research-methodology.md#claim-classification)). Without one, P3 can still be proved (#17), but not classified as an established result. |
+| P4 | Fact (b) located: §8.1 remark, (8.1.2), (8.1.3), §8.12. Fact (a) stated, not proved, in the source (example after (5.6.1)); its proof is assigned to #18 | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
 | P5 | Not located | No checked source; see above. |
 
 ### Superseded entry
@@ -208,7 +208,8 @@ None yet.
 
 ## Limitations and open steps
 
-- The definitions are fixed as stated. D2, D3 (direct sum, for sequences of spaces) and D6 now have checked locators, with the deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: the order-isomorphism definition in D5, and the two-summand direct sum in D3.
+- The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case) and the order-isomorphism definition in D5.
+- Assigned to the P4 work (#18): completeness of $\ell^2 \times \ell^2$ under the D3 norm, and a proof of the norm equivalence stated without proof after (5.6.1).
 - P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. The ingredients are now located in a checked source ([@dieudonne1960foundations, example after (5.6.1), p. 102; §8.1, p. 143]; see [prior literature](#prior-literature)). Applying them to $u$ and $J$ is proof work for #18, so the question stays open until then. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
@@ -220,6 +221,7 @@ None yet.
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
 | Definitions and assumptions (D1 to D8) and the obligation mapping | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or deferred in PR #28 (see below). No obligation reviewed. |
+| Prior literature (PR #30) | Maintainer self-review, AI-assisted (OpenAI Codex and Microsoft Copilot, as disclosed in the review comments on [PR #30](https://github.com/cdcavell/RCDS/pull/30)). Not an independent review. | 2026-12-12 | Reviewer reported that (5.3.5), (5.3.6), (5.6.1) and (6.4.2) agree with the book. Findings (stale limitations, P3 status, printing, provenance, D2/D3/D6 source wording, unproved norm equivalence, completeness ownership) addressed in PR #30. |
 | Rest of the record | None | | Not reviewed |
 
 **Definitions review, PR #28 (2026-12-12).** The review comments were posted by Christopher D. Cavell, who is also this record's contributor, and were written with AI tools. It is a maintainer self-review, not an independent review. Tools by comment on [PR #28](https://github.com/cdcavell/RCDS/pull/28), as disclosed on the PR:
