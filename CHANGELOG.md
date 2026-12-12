@@ -18,6 +18,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- `AGENTS.md`, the shared rules in `CONTRIBUTING.md` and `docs/attribution-policy.md` require any comment, review, issue, pull request description or commit message posted, drafted or written by an AI to disclose that in its text, even when a human requested it or posts it.
 - Inherited scaffold refreshed from NCAT v2.11.13 to v2.11.15 (baseline tag `ncat/v2.11.15`).
 - README rewritten research-first: what RCDS investigates, current maturity and what is not claimed, the RCDS-005 priority, why the repository contains an ASP.NET Core application, which parts are inherited from NetCoreApplicationTemplate and which are RCDS work, and where to start reading. The scaffold documentation moved, otherwise unchanged, to `docs/software-laboratory.md`.
 - Provenance notes for inherited and RCDS-added code in `src/README.md`, `tests/README.md` and `eng/README.md`.
