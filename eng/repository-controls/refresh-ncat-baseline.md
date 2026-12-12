@@ -190,7 +190,7 @@ git switch --create $IntegrationBranch origin/main
 git cherry-pick -x "ncat/v$New"
 ```
 
-Use cherry-pick, not a merge. `main` descends from `ff4b92b`, so `git merge ncat-baseline` would work once, but `main` only accepts squash merges, so the merge parent would be lost and every later refresh would again compute its merge base from `ff4b92b`. A single cherry-picked commit is one reviewable change, and `git diff ncat/v<old> ncat/v<new>` always reproduces what a refresh brought in.
+Cherry-pick is the default. `main` descends from `ff4b92b`, so `git merge "ncat/v$New"` on the working branch also works and is the fallback when a cherry-pick produces conflicts that need full three-way context. But `main` only accepts squash merges, so the merge parent is lost and every later refresh again computes its merge base from `ff4b92b`. A single cherry-picked commit is one reviewable change, and `git diff ncat/v<old> ncat/v<new>` always reproduces what a refresh brought in.
 
 ### Resolve conflicts
 

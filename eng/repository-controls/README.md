@@ -15,7 +15,7 @@ This folder holds exports of the GitHub rulesets that protect the RCDS repositor
 ## Maintenance flow
 
 1. **Import a release.** Replace the contents of `ncat-baseline` with the new, unmodified NCAT release through a pull request to `ncat-baseline`, then tag the result `ncat/vX.Y.Z`.
-2. **Bring it into RCDS.** Open a pull request to `main` that applies the upstream change, either by cherry-picking the relevant commits or by a three-way merge of `ncat-baseline` into a working branch. Resolve conflicts in favor of RCDS changes where they intentionally diverge from NCAT.
+2. **Bring it into RCDS.** Open a pull request to `main` that applies the upstream change. The default is to cherry-pick the tagged baseline commit onto a working branch. A three-way merge of `ncat-baseline` into a working branch is the fallback when a cherry-pick cannot resolve cleanly; because `main` accepts only squash merges, that merge's ancestry is not kept, so it gives no head start to the next refresh. Resolve conflicts in favor of RCDS changes where they intentionally diverge from NCAT.
 3. **Validate on `main`.** The pull request to `main` runs every required check listed below. That is where the imported code is built, tested and scanned.
 
 The [refresh run sheet](refresh-ncat-baseline.md) gives the exact commands for each step, the RCDS generation inputs and the conflict-resolution rules.
