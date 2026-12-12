@@ -17,6 +17,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- Inherited scaffold refreshed from NCAT v2.11.13 to v2.11.15 (baseline tag `ncat/v2.11.15`).
 - README rewritten research-first: what RCDS investigates, current maturity and what is not claimed, the RCDS-005 priority, why the repository contains an ASP.NET Core application, which parts are inherited from NetCoreApplicationTemplate and which are RCDS work, and where to start reading. The scaffold documentation moved, otherwise unchanged, to `docs/software-laboratory.md`.
 - Provenance notes for inherited and RCDS-added code in `src/README.md`, `tests/README.md` and `eng/README.md`.
 - Research methodology: an explicit traceability chain (question, definitions, prior literature, proof obligations, computational artifact, result, limitations, review status, manuscript section). The investigation record template follows it, and the RCDS-005 record lists its validation targets as proof obligations.
@@ -25,6 +26,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Dependencies
 
+- `Microsoft.EntityFrameworkCore.Tools` realigned from 11.0.0 to 10.0.16 so the EF tooling major matches the .NET 10 and EF Core 10 baseline.
+- Runtime container base changed to the NCAT v2.11.15 pinned .NET 10.0.16 Azure Linux 3.0 ASP.NET image, replacing the affected Ubuntu layer.
 - Site builder: `latex2mathml` 3.81.1, hash-pinned.
 
 ## [0.0.0-alpha-1] - 2026-12-11

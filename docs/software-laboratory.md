@@ -1,6 +1,6 @@
 # Software laboratory
 
-> **Provenance.** This document is the consumer-oriented README of the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.13 scaffold from which RCDS was generated. It describes inherited application infrastructure, not RCDS research. It was moved here from the repository [README](../README.md) so that the README can lead with the research; apart from this note, the introduction below and the closing sections, its text is unchanged from the scaffold. The scaffold text remains available under the [MIT License](../LICENSE.txt).
+> **Provenance.** This document is the consumer-oriented README of the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.15 scaffold from which RCDS was generated. It describes inherited application infrastructure, not RCDS research. It was moved here from the repository [README](../README.md) so that the README can lead with the research; apart from this note, the introduction below and the closing sections, its text is unchanged from the scaffold. The scaffold text remains available under the [MIT License](../LICENSE.txt).
 
 RCDS is hosted in an ASP.NET Core application created from the `netcoreapp-template` template. The application is a software laboratory for future computational work; it does not yet implement any RCDS mathematics (see [research status](../RESEARCH_STATUS.md)). The [README](../README.md#why-the-repository-contains-an-aspnet-core-application) explains why it is here and which parts of the repository are inherited.
 
@@ -254,4 +254,4 @@ The upstream template package and documentation can be used for deeper implement
 - GitHub repository: `AsiBackbone/NetCoreApplicationTemplate`
 - Published documentation: `https://asibackbone.github.io/NetCoreApplicationTemplate/`
 
-The pristine scaffold is preserved on the `ncat-baseline` branch and the `ncat/v2.11.13` tag; see [repository controls](../eng/repository-controls/README.md) for how upstream releases are brought into `main`.
+The pristine scaffold is preserved on the `ncat-baseline` branch and the `ncat/v2.11.15` tag; see [repository controls](../eng/repository-controls/README.md) for how upstream releases are brought into `main`.

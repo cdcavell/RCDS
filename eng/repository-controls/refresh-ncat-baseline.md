@@ -13,7 +13,7 @@ Keeping them apart lets a reviewer tell the upstream NCAT change from the choice
 
 | Item | Value |
 | --- | --- |
-| Current baseline | `ncat/v2.11.13` (annotated tag) on `ncat-baseline` commit `ff4b92b` |
+| Current baseline | `ncat/v2.11.15` (annotated tag) on `ncat-baseline` commit `4c71ee3` |
 | Template package | `NetCoreApplicationTemplate`, short name `netcoreapp-template` |
 | Generation inputs | `--name RCDS --authProvider cookie --dbProvider sqlite --skipRestore true` (the template defaults for both options) |
 | `ncat-baseline` ruleset | Pull request only, squash merge only, linear history, Copilot review, **no required checks** |
@@ -21,7 +21,7 @@ Keeping them apart lets a reviewer tell the upstream NCAT change from the choice
 | `main` ruleset | Squash merge only, linear history, branch up to date, the required checks listed in the [README](README.md#main-branch-security-baseline-main-branch-rulesetjson), Copilot review |
 | Dependabot | Targets `main` only, so `main` usually carries newer package versions and image digests than the baseline |
 
-The generation inputs were checked on 2026-12-12: generating NCAT 2.11.13 with the inputs above, twice, gave byte-identical output, and mirroring it onto `ncat/v2.11.13` staged no changes. On that date 2.11.13 was also the newest NCAT release on NuGet.org.
+The generation inputs were checked on 2026-12-12: generating NCAT 2.11.15 with the inputs above, twice, gave byte-identical output, and mirroring it onto `ncat/v2.11.15` staged no changes. On that date 2.11.15 was also the newest NCAT release on NuGet.org.
 
 Never pass `--force` to `dotnet new` over a checkout of `main`. It would overwrite RCDS files and leave no record of what the release changed.
 
@@ -39,7 +39,7 @@ The commands run in one PowerShell session, because later steps use the variable
 Run from a folder **outside** the repository, for example `D:\GitHub`:
 
 ```powershell
-$Old = '2.11.13'
+$Old = '2.11.15'
 $New = '<new NCAT version>'
 $Repo = 'D:\GitHub\RCDS'
 $BaselineBranch = "ncat/refresh-$New"          # PR into ncat-baseline
@@ -199,7 +199,7 @@ RCDS diverges from the scaffold in a small, known set of files. Resolve them as 
 | File | Rule |
 | --- | --- |
 | `Directory.Build.props` | Keep the RCDS `VersionPrefix`, `VersionSuffix`, `AssemblyVersion`, `FileVersion`, `RepositoryUrl` and `PackageProjectUrl`. The RCDS version is independent of the NCAT version, which only the tags record. Adopt every other NCAT change. |
-| `Directory.Packages.props` | For each package keep the **higher** of the `main` and NCAT versions; Dependabot has often moved `main` ahead. Keep pins RCDS added (such as `Microsoft.Bcl.Cryptography`) unless the release makes them redundant. Adopt new packages and removals from NCAT. |
+| `Directory.Packages.props` | Stay on the package major line compatible with the current target framework and inherited NCAT release; within that major line, keep the **higher** of the `main` and NCAT versions because Dependabot may have moved `main` ahead. Never adopt a higher major solely because its version is numerically greater; that requires a separately reviewed framework or dependency-major migration. Keep pins RCDS added (such as `Microsoft.Bcl.Cryptography`) unless the release makes them redundant. Adopt new packages and removals from NCAT. |
 | `global.json` | Keep the higher SDK version. |
 | `Dockerfile` | Keep the newer image tags and digests (Dependabot-managed). Adopt any other NCAT change. |
 | `README.md` | Keep the RCDS README. The NCAT README moved to [`docs/software-laboratory.md`](../../docs/software-laboratory.md), so port the README hunks from `git diff ncat/v$Old ncat/v$New -- README.md` into that file by hand, leaving its provenance note and closing sections intact. |
@@ -223,7 +223,7 @@ After regenerating, check that the `RCDS.Infrastructure` project reference in `t
 
 ### Update what records the NCAT version
 
-Replace `2.11.13` (or the previous version) with the new one in:
+Replace `2.11.15` (or the previous version) with the new one in:
 
 - `README.md` (the "Why the repository contains an ASP.NET Core application" section and the provenance table)
 - `src/README.md` and `tests/README.md` (provenance notes)
@@ -233,7 +233,7 @@ Replace `2.11.13` (or the previous version) with the new one in:
 
 Search for leftovers with `git grep -n "$Old" -- ':!*packages.lock.json' ':!CHANGELOG.md'`. Earlier CHANGELOG entries stay as they are.
 
-Add a CHANGELOG entry under `## [Unreleased]`, in `### Changed`, for example: "Inherited scaffold refreshed from NCAT v2.11.13 to v<new> (baseline tag `ncat/v<new>`)", with any package changes under `### Dependencies`.
+Add a CHANGELOG entry under `## [Unreleased]`, in `### Changed`, for example: "Inherited scaffold refreshed from NCAT v2.11.15 to v<new> (baseline tag `ncat/v<new>`)", with any package changes under `### Dependencies`.
 
 ### Validate and open the integration PR
 
