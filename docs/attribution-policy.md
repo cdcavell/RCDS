@@ -24,6 +24,6 @@ Prefer DOI links to copies of publications. Do not include third-party full text
 
 ## AI-assisted work and corrections
 
-Disclose substantive AI assistance in the research record or pull request. AI output is not a substitute for a primary citation or proof. Verify author names, identifiers, quotations and mathematical arguments against the source. Human contributors retain responsibility for the work.
+Disclose substantive AI assistance in the research record or pull request. In addition, every comment, review, issue, pull request description and commit message that an AI posted, drafted or wrote must say so in its own text, for example with a closing line or a `Co-Authored-By` trailer that names the AI tool. This applies even when a human requested the text, edited it or posts it; a human request does not remove the disclosure. AI output is not a substitute for a primary citation or proof. Verify author names, identifiers, quotations and mathematical arguments against the source. Human contributors retain responsibility for the work.
 
 Correct inaccurate attribution promptly, record the correction and notify affected contributors where appropriate. Cite RCDS for its own contributions using [CITATION.cff](../CITATION.cff), and cite original research independently.
