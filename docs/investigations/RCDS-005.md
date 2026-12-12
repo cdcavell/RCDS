@@ -5,7 +5,7 @@
 | Status | Active |
 | Classification | None. No claim has been made or checked. |
 | Contributors | Christopher D. Cavell |
-| Review | Not reviewed |
+| Review | Definitions reviewed in PR #28 (2026-12-12); rest not reviewed |
 
 RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified.
 
@@ -171,7 +171,8 @@ None yet.
 
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
-| Whole record | None | | Not reviewed |
+| Definitions and assumptions (D1 to D8) and the obligation mapping | Christopher D. Cavell, review comments on [PR #28](https://github.com/cdcavell/RCDS/pull/28) | 2026-12-12 | Findings raised: norm dependence of P1 and P3, incomplete definition mapping, missing P1 and P3 prerequisites, D3 label, stale status wording, artifact scope. All addressed in PR #28. No obligation reviewed, as none has been worked. |
+| Rest of the record | None | | Not reviewed |
 
 ## Manuscript sections
 
