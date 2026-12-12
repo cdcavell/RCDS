@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Bibliography entry for Dieudonné, *Foundations of Modern Analysis* (1960), selected as the source for the RCDS-005 P4 norm question; chapter and theorem locators not yet checked.
 - `AGENTS.md` with research-integrity, scope, repository and conduct rules for AI agents, pointing to the existing documents rather than repeating them, and a `CLAUDE.md` that points to it. `CONTRIBUTING.md` applies the same rules to human contributors.
 - Working paper folder `docs/paper/` with the rules for manuscript text and its writing format. It holds no manuscript text yet.
 - Run sheet for refreshing `ncat-baseline` to a new NetCoreApplicationTemplate release and bringing it into `main`: `eng/repository-controls/refresh-ncat-baseline.md`, linked from the repository controls README.

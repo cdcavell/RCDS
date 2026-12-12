@@ -121,7 +121,11 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 
 ## Prior literature
 
-None recorded yet. Relevant prior literature must be located before any contribution is claimed, including standard treatments of $\ell^2$ as a Hilbert space, isometric isomorphisms between $\ell^2$ and $\ell^2 \oplus \ell^2$, and ordered (Banach lattice) structure on sequence spaces.
+Selected, not yet checked:
+
+- [@dieudonne1960foundations]. Chosen by the maintainer on 2026-12-12 as the single source for the two facts the P4 norm question needs: (a) whether the product norms named in D3 are equivalent, and (b) whether a bounded linear map between normed spaces is Fréchet differentiable with derivative equal to itself. Its bibliographic details (Academic Press, New York, 1960) were checked against a contemporary review. The book's chapter on differential calculus (Chapter VIII) is expected to cover (b); where (a) is treated has not been located. No statement in this record relies on it until exact locators are checked against a copy. If it does not supply them, another source will be chosen and this entry kept as a failed lookup.
+
+Otherwise none recorded yet. Relevant prior literature must be located before any contribution is claimed, including standard treatments of $\ell^2$ as a Hilbert space, isometric isomorphisms between $\ell^2$ and $\ell^2 \oplus \ell^2$, and ordered (Banach lattice) structure on sequence spaces.
 
 ## Proof obligations
 
@@ -161,7 +165,7 @@ None yet.
 ## Limitations and open steps
 
 - The definitions are fixed as stated, but none of the standard definitions has a checked source yet. Each needs an exact locator from the prior-literature work (P7).
-- P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability; this stays open until those results are recorded with a locator under P7. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
+- P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. A source has been selected (see [prior literature](#prior-literature)), but this stays open until exact locators are checked against a copy. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Locate prior literature (P7) before any contribution is claimed.
