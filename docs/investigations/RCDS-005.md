@@ -159,7 +159,7 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 | --- | --- | --- |
 | P1 | Ingredients located: (5.3.5); also via (6.4.2) | Applying (5.3.5) to the family $(x_n^2)$ and its even and odd subfamilies is left to #17. |
 | P2 | Ingredients located: (5.3.6), §6.2, (6.4.2) | Norm preservation for the D3 norm is not stated for this map; application left to #17. |
-| P3 | Not needed as a citation | Algebraic identities on index sets; (6.4.2) gives the structural context. |
+| P3 | Not located | No checked source states the inverse identities for this map. (6.4.2) gives the structural context only. The proof may be elementary, but the source requirement still applies. |
 | P4 | Facts (a) and (b) located: example after (5.6.1), §8.1 remark, (8.1.2), (8.1.3), §8.12 | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
 | P5 | Not located | No checked source; see above. |
 
@@ -208,7 +208,7 @@ None yet.
 
 ## Limitations and open steps
 
-- The definitions are fixed as stated, but none of the standard definitions has a checked source yet. Each needs an exact locator from the prior-literature work (P7).
+- The definitions are fixed as stated. D2, D3 (direct sum, for sequences of spaces) and D6 now have checked locators, with the deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: the order-isomorphism definition in D5, and the two-summand direct sum in D3.
 - P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. The ingredients are now located in a checked source ([@dieudonne1960foundations, example after (5.6.1), p. 102; §8.1, p. 143]; see [prior literature](#prior-literature)). Applying them to $u$ and $J$ is proof work for #18, so the question stays open until then. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
