@@ -12,6 +12,7 @@ The rules in [AGENTS.md](AGENTS.md) apply to every contributor, human or AI. In 
 - Say what you verified and what you inferred.
 - RCDS-005 is the [current priority](RESEARCH_STATUS.md#current-priority), and new infrastructure is frozen unless a research need exposes a gap.
 - Ask the maintainer before any outward-facing or irreversible action, such as tags, releases, Zenodo archival or ruleset changes.
+- Any comment, review, issue or pull request description that an AI posted or drafted must say so in the text itself, even when a human requested it, edited it or posts it.
 
 ## Proposing work
 
