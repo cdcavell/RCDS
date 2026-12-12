@@ -1,6 +1,6 @@
 # Research status
 
-Established: 2026-12-08. Initial planning stage.
+Established: 2026-12-08. RCDS-005 is active; the other investigations are at the planning stage.
 
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
@@ -32,11 +32,11 @@ The work divides into execution units that may be tracked as GitHub issues, whil
 | RCDS-002 | Self-similarity and reversible composition | Planned | [Leinster (2011)](https://doi.org/10.1016/j.aim.2010.10.009); study gluing constructions and universal solutions. |
 | RCDS-003 | Endofunctor fixed points | Planned | [Adamek, Milius and Moss (2018)](https://doi.org/10.1016/j.jlamp.2017.11.003); distinguish arbitrary fixed points from initial algebras and final coalgebras. |
 | RCDS-004 | Causal orders and spacetime | Planned | [Bombelli et al. (1987)](https://doi.org/10.1103/PhysRevLett.59.521); study the locally finite order and its relationship to continuum geometry. |
-| RCDS-005 | Ordered Hilbert-space unfolding | Proposed specimen | Verify even/odd coordinate splitting on real square-summable sequences as a smooth order isomorphism; locate relevant prior literature before claiming any contribution. |
+| RCDS-005 | Ordered Hilbert-space unfolding | Active | Verify even/odd coordinate splitting on real square-summable sequences as a smooth order isomorphism; locate relevant prior literature before claiming any contribution. |
 | RCDS-006 | Observation and horizons | Exploratory | Compare finite coordinate projections, joint observations and causal boundaries; identify primary literature before extending the model. |
 | RCDS-007 | Relational time | Exploratory | Survey existing approaches and identify a precise question without assuming time emerges. |
 
-Identifiers are local research labels, not GitHub issue numbers. Detailed [investigation records](docs/investigations/README.md) are kept for investigations that have started. These are project questions; their status as unresolved problems in the wider literature has not been established.
+Identifiers are local research labels, not GitHub issue numbers. *Active* means an investigation record exists and its definitions and proof obligations are being worked. Detailed [investigation records](docs/investigations/README.md) are kept for investigations that have started. These are project questions; their status as unresolved problems in the wider literature has not been established.
 
 ## Candidate questions
 
@@ -49,7 +49,7 @@ Identifiers are local research labels, not GitHub issue numbers. Detailed [inves
 
 ## Initial validation targets
 
-For the proposed real Hilbert-space specimen, check square summability, norm preservation, smoothness, order preservation in both directions and inverse identities. Compare finite projections with the identity observation and with the full family of coordinate projections. Explicitly distinguish the infinite-dimensional proof from finite computational tests. The binary product and coordinatewise order are example choices, not universal axioms.
+For the real Hilbert-space specimen (RCDS-005; see its [proof obligations](docs/investigations/RCDS-005.md#proof-obligations)), check square summability, norm preservation, smoothness, order preservation in both directions and inverse identities. Compare finite projections with the identity observation and with the full family of coordinate projections. Explicitly distinguish the infinite-dimensional proof from finite computational tests. The binary product and coordinatewise order are example choices, not universal axioms.
 
 ## Findings and review
 
