@@ -5,7 +5,7 @@
 | Status | Active |
 | Classification | None. No claim has been made or checked. |
 | Contributors | Christopher D. Cavell |
-| Review | Definitions given an AI-assisted review in PR #28 (2026-12-12); rest not reviewed |
+| Review | Definitions reviewed, not verified: AI-assisted maintainer self-review in PR #28 (2026-12-12); rest not reviewed |
 
 RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified.
 
@@ -171,7 +171,7 @@ None yet.
 
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
-| Definitions and assumptions (D1 to D8) and the obligation mapping | AI-assisted review posted by Christopher D. Cavell on [PR #28](https://github.com/cdcavell/RCDS/pull/28): at least the [first findings comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661020440) and the [attribution comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661496323) were written with OpenAI Codex. The maintainer confirmed that the other review comments were also AI-written; their tools are to be named in disclosures added to those comments. This is not an independent human review. | 2026-12-12 | Findings raised: norm dependence of P1 and P3, incomplete definition mapping, missing P1 and P3 prerequisites, D3 label, stale status wording, artifact scope. All addressed in PR #28. No obligation reviewed, as none has been worked. |
+| Definitions and assumptions (D1 to D8) and the obligation mapping | Maintainer self-review, AI-assisted, posted by Christopher D. Cavell (also the record's contributor) on [PR #28](https://github.com/cdcavell/RCDS/pull/28): at least the [first findings comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661020440) and the [attribution comment](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661496323) were written with OpenAI Codex. The maintainer confirmed that the other review comments were also AI-written; their tools are to be named in disclosures added to those comments. This is not an independent review. | 2026-12-12 | Findings raised across the review comments: norm dependence of P1 and P3 and incomplete definition mapping (first findings comment); missing P1 and P3 prerequisites, D3 label, undefined and stale status wording, artifact scope (later comments); AI-disclosure of the review itself. Addressed or deferred in PR #28. Deferred: the P4 norm question (open until sourced, see limitations) and definitions for the statuses Planned, Exploratory and Proposed specimen (maintainer's decision). No obligation reviewed, as none has been worked. |
 | Rest of the record | None | | Not reviewed |
 
 ## Manuscript sections
@@ -185,3 +185,4 @@ None.
 | 2026-12-11 | Record created from the register entry. |
 | 2026-12-12 | Restructured to follow the traceability chain; validation targets listed as proof obligations P1 to P7; marked as the current priority. No verification performed. |
 | 2026-12-12 | Definitions and assumptions fixed as D1 to D8 (index set, $\ell^2$, product inner product and norm, the maps $E$, $O$, $u$, $J$, coordinatewise and lexicographic orders, Fréchet smoothness, observations, finite truncations), each marked as a standard definition with locator pending or as a local convention, with the definitions and prerequisites each of P1 to P6 is read against. Map notation standardized on $u$. Status set to Active. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-12 | Revised after AI-assisted maintainer self-review on PR #28: norm dependence limited to P2 and P4; full definition mapping and P1 and P3 prerequisites for each obligation; D3 kind split; artifact scope widened to P1 to P6; review recorded as AI-assisted self-review. No obligation discharged. |
