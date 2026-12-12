@@ -32,7 +32,7 @@ The work divides into execution units that may be tracked as GitHub issues, whil
 | RCDS-002 | Self-similarity and reversible composition | Planned | [Leinster (2011)](https://doi.org/10.1016/j.aim.2010.10.009); study gluing constructions and universal solutions. |
 | RCDS-003 | Endofunctor fixed points | Planned | [Adamek, Milius and Moss (2018)](https://doi.org/10.1016/j.jlamp.2017.11.003); distinguish arbitrary fixed points from initial algebras and final coalgebras. |
 | RCDS-004 | Causal orders and spacetime | Planned | [Bombelli et al. (1987)](https://doi.org/10.1103/PhysRevLett.59.521); study the locally finite order and its relationship to continuum geometry. |
-| RCDS-005 | Ordered Hilbert-space unfolding | Proposed specimen | Verify even/odd coordinate splitting on real square-summable sequences as a smooth order isomorphism; locate relevant prior literature before claiming any contribution. |
+| RCDS-005 | Ordered Hilbert-space unfolding | Active | Verify even/odd coordinate splitting on real square-summable sequences as a smooth order isomorphism; locate relevant prior literature before claiming any contribution. |
 | RCDS-006 | Observation and horizons | Exploratory | Compare finite coordinate projections, joint observations and causal boundaries; identify primary literature before extending the model. |
 | RCDS-007 | Relational time | Exploratory | Survey existing approaches and identify a precise question without assuming time emerges. |
 

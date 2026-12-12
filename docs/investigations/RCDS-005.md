@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed specimen |
+| Status | Active |
 | Classification | None. No claim has been made or checked. |
 | Contributors | Christopher D. Cavell |
 | Review | Not reviewed |
@@ -15,19 +15,107 @@ Is the even/odd coordinate splitting of real square-summable sequences a smooth 
 
 ## Definitions and assumptions
 
-The candidate map, as a definition to be examined rather than a result:
+This section fixes the conventions that the proof obligations are read against. It records choices and definitions only: nothing here is a result, and no obligation is discharged by it. Each item is marked as one of:
+
+- **Standard definition:** a definition taken from the literature. No source has been checked yet, so each carries "locator pending" until the [prior-literature](#prior-literature) link (P7) supplies an exact locator.
+- **Local convention:** a choice made for this investigation. A different choice is possible, and what depends on it is stated.
+
+| ID | Item | Kind | Source | What depends on it |
+| --- | --- | --- | --- | --- |
+| D1 | Index set and scalars | Local convention | Not applicable | Every formula below |
+| D2 | The space $\ell^2$ | Standard definition | Locator pending (P7) | P1 to P6 |
+| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention | Locator pending (P7) for the direct-sum construction | P2 directly; P4 through the norms used |
+| D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1, P3, P4, P5 |
+| D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Locator pending (P7) | P5 |
+| D6 | Smoothness | Standard definition | Locator pending (P7) | P4 |
+| D7 | Observations and their comparison | Local convention | Not applicable | P6 |
+| D8 | Finite truncations | Local convention | Not applicable | Computational artifacts only |
+
+### D1. Index set and scalars
+
+Sequences are indexed by $\mathbb{N} = \{0, 1, 2, \dots\}$, starting at $0$, which matches the formula for $u$ first written in this record. Scalars are real. $\mathbb{R}^{\mathbb{N}}$ denotes the set of all real sequences, square-summable or not.
+
+### D2. The space $\ell^2$
 
 $$
-u \colon \ell^2 \to \ell^2 \times \ell^2, \qquad u(x) = \bigl((x_0, x_2, x_4, \dots),\ (x_1, x_3, x_5, \dots)\bigr)
+\ell^2 = \{ x = (x_n)_{n \in \mathbb{N}} \in \mathbb{R}^{\mathbb{N}} : \sum_{n=0}^{\infty} x_n^2 < \infty \}, \qquad \langle x, y \rangle = \sum_{n=0}^{\infty} x_n y_n, \qquad \|x\| = \sqrt{\langle x, x \rangle}.
 $$
 
-where $\ell^2$ is the real Hilbert space of square-summable sequences. The binary product and the coordinatewise order are example choices, not universal axioms.
+That this series converges for $x, y \in \ell^2$ and that $\ell^2$ is a real Hilbert space under this inner product is used as background. It is a standard result that has not been sourced yet (P7); it is not an obligation of this investigation.
 
-Still to be fixed before any obligation can be discharged:
+### D3. Inner product and norm on $\ell^2 \times \ell^2$
 
-- the norm and inner product on $\ell^2 \times \ell^2$;
-- the order on $\ell^2$ and on $\ell^2 \times \ell^2$ (for example coordinatewise in each factor);
-- the notion of smoothness (for example Fréchet differentiability of all orders).
+$\ell^2 \times \ell^2$ carries the Hilbert direct-sum structure, also written $\ell^2 \oplus \ell^2$:
+
+$$
+\langle (y, z), (y', z') \rangle = \langle y, y' \rangle + \langle z, z' \rangle, \qquad \|(y, z)\| = \sqrt{\|y\|^2 + \|z\|^2}.
+$$
+
+This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. Whether P1, P3 and P4 are unaffected by the choice among these norms has not been checked; it is recorded under [limitations](#limitations-and-open-steps) rather than assumed.
+
+### D4. The maps $E$, $O$, $u$ and $J$
+
+The map under investigation is written $u$ throughout; no other letter is used for it. It is defined from the even and odd coordinate maps $E, O \colon \ell^2 \to \mathbb{R}^{\mathbb{N}}$:
+
+$$
+E(x)_k = x_{2k}, \qquad O(x)_k = x_{2k+1}, \qquad k \in \mathbb{N},
+$$
+
+$$
+u(x) = (E(x), O(x)) = ((x_0, x_2, x_4, \dots),\ (x_1, x_3, x_5, \dots)).
+$$
+
+The codomain is stated as $\mathbb{R}^{\mathbb{N}} \times \mathbb{R}^{\mathbb{N}}$ on purpose: that $u$ takes values in $\ell^2 \times \ell^2$ is obligation P1 and is not presupposed. The candidate inverse is the interleaving map $J \colon \mathbb{R}^{\mathbb{N}} \times \mathbb{R}^{\mathbb{N}} \to \mathbb{R}^{\mathbb{N}}$:
+
+$$
+J(y, z)_{2k} = y_k, \qquad J(y, z)_{2k+1} = z_k, \qquad k \in \mathbb{N}.
+$$
+
+P3 is read as: $J$ maps $\ell^2 \times \ell^2$ into $\ell^2$, $J(u(x)) = x$ for every $x \in \ell^2$, and $u(J(y, z)) = (y, z)$ for every $(y, z) \in \ell^2 \times \ell^2$.
+
+### D5. Orders and order isomorphism
+
+Two orders are fixed on each side, so that P5 can say how its outcome depends on the choice.
+
+**Coordinatewise order (primary choice).** On $\ell^2$, $x \le y$ if and only if $x_n \le y_n$ for every $n \in \mathbb{N}$. On $\ell^2 \times \ell^2$, the product order: $(y, z) \le (y', z')$ if and only if $y \le y'$ and $z \le z'$.
+
+**Lexicographic order (comparison choice).** On $\ell^2$, $x <_{\mathrm{lex}} y$ if and only if $x \ne y$ and $x_m < y_m$ at the least index $m$ with $x_m \ne y_m$; $x \le_{\mathrm{lex}} y$ means $x <_{\mathrm{lex}} y$ or $x = y$. On $\ell^2 \times \ell^2$, first factor first: $(y, z) <_{\mathrm{lex}} (y', z')$ if and only if $y <_{\mathrm{lex}} y'$, or $y = y'$ and $z <_{\mathrm{lex}} z'$.
+
+Both are choices, not axioms, and neither is asserted to be the natural order for RCDS. Other orders (for example orders defined by other cones) are not examined unless added here.
+
+**Order isomorphism (standard definition).** A bijection $f \colon A \to B$ between ordered sets is an order isomorphism if $a \le_A a'$ holds exactly when $f(a) \le_B f(a')$. P5 is read as: under a stated pair of orders, $x \le x' \Rightarrow u(x) \le u(x')$ (order preservation), $u(x) \le u(x') \Rightarrow x \le x'$ (order reflection), and the same for $J$. P5 is examined separately for the coordinatewise pair and the lexicographic pair, and each outcome is recorded, whether positive or negative. Whether $u$ preserves lattice operations is not an obligation and is not examined.
+
+### D6. Smoothness
+
+Let $X$ and $Y$ be real normed spaces and $U \subseteq X$ open. A map $f \colon U \to Y$ is *Fréchet differentiable* at $a \in U$ if there is a bounded linear map $A \colon X \to Y$ with
+
+$$
+\lim_{h \to 0} \frac{\|f(a + h) - f(a) - A h\|_Y}{\|h\|_X} = 0,
+$$
+
+and then $Df(a) = A$. The map $f$ is $C^1$ if it is Fréchet differentiable at every point of $U$ and $Df \colon U \to \mathcal{L}(X, Y)$ is continuous for the operator norm. Higher derivatives are defined inductively, $D^k f \colon U \to \mathcal{L}^k(X; Y)$ (bounded $k$-linear maps), and $f$ is $C^\infty$ if it is $C^k$ for every $k$.
+
+For P4, $u$ is examined as a map $\ell^2 \to \ell^2 \times \ell^2$ with $U = \ell^2$ and the norms of D2 and D3, and $J$ as a map $\ell^2 \times \ell^2 \to \ell^2$; the latter only makes sense once P1 and P3 are settled. Weaker notions (Gâteaux or Hadamard differentiability) are not used; adopting one would require a sourced definition and a new entry here.
+
+### D7. Observations and their comparison
+
+An *observation* on $\ell^2$ is a function $\mathrm{ob} \colon \ell^2 \to V$ into some set $V$. The observations named in P6 are:
+
+- the *identity observation* $\mathrm{id} \colon \ell^2 \to \ell^2$;
+- the *finite coordinate projection* $\pi_n \colon \ell^2 \to \mathbb{R}^n$, $\pi_n(x) = (x_0, \dots, x_{n-1})$, for $n \in \mathbb{N}$ ($\mathbb{R}^0$ is a one-point set);
+- the *full family of coordinate projections* $p_m(x) = x_m$, $m \in \mathbb{N}$, taken jointly as $P \colon \ell^2 \to \mathbb{R}^{\mathbb{N}}$, $P(x) = (p_m(x))_{m \in \mathbb{N}}$.
+
+*Comparison.* Observation $\mathrm{ob}_2$ is *at least as fine as* $\mathrm{ob}_1$, written $\mathrm{ob}_1 \preceq \mathrm{ob}_2$, if there is a function $g$ from the image of $\mathrm{ob}_2$ to the codomain of $\mathrm{ob}_1$ with $\mathrm{ob}_1 = g \circ \mathrm{ob}_2$. No continuity or linearity is required of $g$. An observation *distinguishes* $x$ and $y$ if $\mathrm{ob}(x) \ne \mathrm{ob}(y)$. P6 is read as: determine which of the relations $\preceq$ and $\succeq$ hold between $\pi_n$ and $\mathrm{id}$, and between $\pi_n$ and $P$, for each $n$, and between $\mathrm{id}$ and $P$; and record which pairs of points each observation fails to distinguish. A stricter comparison (requiring $g$ to be continuous or linear) is a different question and is not part of P6 unless added here.
+
+### D8. Finite truncations
+
+For computational artifacts only. For $N \in \mathbb{N}$, $\mathbb{R}^N$ has the Euclidean inner product, and the truncated map is
+
+$$
+u_N \colon \mathbb{R}^N \to \mathbb{R}^{\lceil N/2 \rceil} \times \mathbb{R}^{\lfloor N/2 \rfloor}, \qquad u_N(x) = ((x_0, x_2, \dots),\ (x_1, x_3, \dots)),
+$$
+
+with interleaving $J_N$ defined by the formulas of D4, the product inner product and norm of D3, and the orders of D5 restricted to finite vectors. When $N$ is odd the first (even) component is one entry longer. An artifact built on $u_N$ can illustrate an obligation or exhibit a candidate counterexample, which counts as a counterexample only if the tested instance satisfies the obligation's hypotheses; it does not discharge P1 to P5. How $u_N$ relates to $u$ (for example on sequences that vanish from index $N$ onwards) is itself a statement to be checked with the artifact, not assumed.
 
 ## Prior literature
 
@@ -35,7 +123,7 @@ None recorded yet. Relevant prior literature must be located before any contribu
 
 ## Proof obligations
 
-The validation targets from the register, listed separately. Each will be proved, refuted or shown to be already known with a source locator.
+The validation targets from the register, listed separately. Each will be proved, refuted or shown to be already known with a source locator. Each is read against the [definitions](#definitions-and-assumptions): P1 and P3 against D2 and D4, P2 against D3, P4 against D6, P5 against D5 for both the coordinatewise and the lexicographic pair of orders, and P6 against D7.
 
 | ID | Statement to examine | Status | Evidence |
 | --- | --- | --- | --- |
@@ -61,7 +149,10 @@ None yet.
 
 ## Limitations and open steps
 
-- Fix the norm, order and notion of smoothness listed under definitions.
+- The definitions are fixed as stated, but none of the standard definitions has a checked source yet. Each needs an exact locator from the prior-literature work (P7).
+- Not yet checked: whether P1, P3 and P4 give the same answer under the other product norms named in D3. Until it is checked, every result is stated for the D3 norm only.
+- Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
+- To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Locate prior literature (P7) before any contribution is claimed.
 - Once the obligations are settled, state what the construction demonstrates and what it does not, and decide whether it informs RCDS-003, RCDS-006 or RCDS-007.
 
@@ -81,3 +172,4 @@ None.
 | --- | --- |
 | 2026-12-11 | Record created from the register entry. |
 | 2026-12-12 | Restructured to follow the traceability chain; validation targets listed as proof obligations P1 to P7; marked as the current priority. No verification performed. |
+| 2026-12-12 | Definitions and assumptions fixed as D1 to D8 (index set, $\ell^2$, product inner product and norm, the maps $E$, $O$, $u$, $J$, coordinatewise and lexicographic orders, Fréchet smoothness, observations, finite truncations), each marked as a standard definition with locator pending or as a local convention. Map notation standardized on $u$. Status set to Active. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |

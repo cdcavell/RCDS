@@ -16,7 +16,7 @@ The working question is whether a structure can be described by reversible recur
 | RCDS-002 | Self-similarity and reversible composition | Planned |
 | RCDS-003 | Endofunctor fixed points | Planned |
 | RCDS-004 | Causal orders and spacetime | Planned |
-| RCDS-005 | Ordered Hilbert-space unfolding | Proposed specimen |
+| RCDS-005 | Ordered Hilbert-space unfolding | Active |
 | RCDS-006 | Observation and horizons | Exploratory |
 | RCDS-007 | Relational time | Exploratory |
 
