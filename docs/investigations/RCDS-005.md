@@ -5,7 +5,7 @@
 | Status | Active |
 | Classification | None. No claim has been made or checked. |
 | Contributors | Christopher D. Cavell |
-| Review | Definitions reviewed, not verified: AI-assisted maintainer self-review in PR #28 (2026-12-12); rest not reviewed |
+| Review | Definitions (PR #28) and prior literature (PR #30) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12); rest not reviewed |
 
 RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified.
 
@@ -221,7 +221,7 @@ None yet.
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
 | Definitions and assumptions (D1 to D8) and the obligation mapping | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or deferred in PR #28 (see below). No obligation reviewed. |
-| Prior literature (PR #30) | Maintainer self-review, AI-assisted (OpenAI Codex and Microsoft Copilot, as disclosed in the review comments on [PR #30](https://github.com/cdcavell/RCDS/pull/30)). Not an independent review. | 2026-12-12 | Reviewer reported that (5.3.5), (5.3.6), (5.6.1) and (6.4.2) agree with the book. Findings (stale limitations, P3 status, printing, provenance, D2/D3/D6 source wording, unproved norm equivalence, completeness ownership) addressed in PR #30. |
+| Prior literature (PR #30) | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or assigned to #18 (see below). |
 | Rest of the record | None | | Not reviewed |
 
 **Definitions review, PR #28 (2026-12-12).** The review comments were posted by Christopher D. Cavell, who is also this record's contributor, and were written with AI tools. It is a maintainer self-review, not an independent review. Tools by comment on [PR #28](https://github.com/cdcavell/RCDS/pull/28), as disclosed on the PR:
@@ -232,6 +232,16 @@ None yet.
 - AI-written, tool not disclosed when this entry was written: [7661091257](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661091257), [7661500092](https://github.com/cdcavell/RCDS/pull/28#issuecomment-7661500092).
 
 Findings: norm dependence of P1 and P3 and an incomplete definition mapping (7661020440); norm wording and the D3 source column (7661091257); missing P1 and P3 prerequisites, D3 label, undefined and stale status wording, artifact scope (7661124081); AI disclosure and attribution of the review itself (7661496323, 7661638023); "All addressed" wording, header wording, the revision-history gap and the length of the review row (7661601824, 7661666549). A reported use of $\nu$ for $u$ in display math (7661500092, 7661644740) was checked against the source and not found. Deferred: the P4 norm question (open until sourced, see [limitations](#limitations-and-open-steps)) and definitions for the statuses Planned, Exploratory and Proposed specimen (maintainer's decision).
+
+**Prior-literature review, PR #30 (2026-12-12).** Review comments posted by Christopher D. Cavell, written with AI tools as disclosed on [PR #30](https://github.com/cdcavell/RCDS/pull/30). It is a maintainer self-review, not an independent review.
+
+- OpenAI Codex: [7662147380](https://github.com/cdcavell/RCDS/pull/30#issuecomment-7662147380), [7662242727](https://github.com/cdcavell/RCDS/pull/30#issuecomment-7662242727).
+- Microsoft Copilot: [7662182390](https://github.com/cdcavell/RCDS/pull/30#issuecomment-7662182390), [7662274539](https://github.com/cdcavell/RCDS/pull/30#issuecomment-7662274539).
+- Grok (xAI): [7662197436](https://github.com/cdcavell/RCDS/pull/30#issuecomment-7662197436).
+
+Locator check: comment 7662147380 reported that (5.3.5), (5.3.6), (5.6.1) and (6.4.2) agree with the book's text. The other comments did not report checking the book.
+
+Findings: stale limitations wording and P3 status (7662147380); provenance of the copy, printing versus citation key, D2 and D6 source wording, D3 pending, unproved norm equivalence, completeness ownership, the rule behind the P3 status, Conway's bibliographic details, missing review log (7662182390, with overlap in 7662197436); P4 sources split between facts (a) and (b) (7662242727); header, comment ids, findings list, revision history and "addressed" wording (7662274539). Addressed in PR #30, except two items assigned to #18: a proof of the norm equivalence stated after (5.6.1), and completeness of $\ell^2 \times \ell^2$ under the D3 norm.
 
 ## Manuscript sections
 
@@ -245,4 +255,5 @@ None.
 | 2026-12-12 | Restructured to follow the traceability chain; validation targets listed as proof obligations P1 to P7; marked as the current priority. No verification performed. |
 | 2026-12-12 | Definitions and assumptions fixed as D1 to D8 (index set, $\ell^2$, product inner product and norm, the maps $E$, $O$, $u$, $J$, coordinatewise and lexicographic orders, Fréchet smoothness, observations, finite truncations), each marked as a standard definition with locator pending or as a local convention, with the definitions and prerequisites each of P1 to P6 is read against. Map notation standardized on $u$. Status set to Active. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-12 | Revised after AI-assisted maintainer self-review on PR #28: norm dependence limited to P2 and P4; full definition mapping and P1 and P3 prerequisites for each obligation; D3 kind split; artifact scope widened to P1 to P6; review recorded as AI-assisted self-review. Related edits outside this record (defining *Active*, stage and status wording in `RESEARCH_STATUS.md`, the README and the landing page) are listed in the changelog. No obligation discharged. |
-| 2026-12-12 | Prior literature: Dieudonné (1960) checked against a copy (fourth printing, 1963) with exact locators for P1, P2 and P4 ingredients, and deviations from D1 and D6 recorded; the earlier "selected, not yet checked" entry kept and marked superseded. Order structure for P5 not located; lending-restricted candidates listed, not cited. Source columns for D2, D3 and D6 updated. P7 set to In progress. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-12 | Prior literature: Dieudonné (1960) checked against a copy (fourth printing, 1963) with exact locators for P1, P2 and P4 ingredients, and deviations from D1, D3 and D6 recorded; the earlier "selected, not yet checked" entry kept and marked superseded. Order structure for P5 not located; lending-restricted candidates listed, not cited. Source columns for D2, D3 and D6 updated. P7 set to In progress. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-12 | Revised after AI-assisted maintainer self-review on PR #30: page numbers tied to the 1963 printing; the scan no longer cited; D2 and D6 marked as related definitions with deviations, D3 marked pending; P3 marked not located, with the rule linked; P4 sources split between facts (a) and (b), fact (a) marked stated, not proved; norm-equivalence proof and completeness of $\ell^2 \times \ell^2$ assigned to #18; Conway details added; review logged under Review status. No obligation discharged. |
