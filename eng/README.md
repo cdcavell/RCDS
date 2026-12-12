@@ -1,0 +1,13 @@
+# Engineering
+
+> **Provenance: RCDS-modified infrastructure.** Everything in this folder was added by RCDS; none of it comes from the NetCoreApplicationTemplate scaffold. It supports the research (repository integrity, publishing, supply-chain checks) and produces no research findings.
+
+| Path | Purpose |
+| --- | --- |
+| [`repository-controls/`](repository-controls/README.md) | Branch model, version-controlled rulesets and the upstream maintenance flow for `ncat-baseline`. |
+| [`site/`](../site/README.md) | Builder and tests for the [project site](https://cdcavell.github.io/RCDS/). Its output is generated at deploy time and never committed. |
+| `Validate-DependencyCheckSuppressions.ps1` | Validates OWASP Dependency-Check suppressions. |
+
+New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).
+
+See [What is inherited and what is RCDS work](../README.md#what-is-inherited-and-what-is-rcds-work) in the README.

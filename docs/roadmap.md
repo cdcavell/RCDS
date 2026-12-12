@@ -13,6 +13,8 @@ The milestones after the current release are proposals, not commitments. The res
 
 The [working paper](paper/README.md) grows alongside these milestones: notation and definitions as mathematical abstractions arrive, computational methods with the implementation, and findings and counterexamples with the experiments. Its sections are added only when investigations support them, so they follow the research rather than the version numbers.
 
+Until [RCDS-005 is complete](../RESEARCH_STATUS.md#current-priority), progress is measured by that investigation rather than by releases: no new infrastructure is added unless a research need exposes a gap, and the next milestone is reached through research work, not tooling.
+
 A milestone describes the state of the software and its supporting infrastructure. Reaching one does not imply that any research claim has been established; see [RESEARCH_STATUS.md](../RESEARCH_STATUS.md).
 
 ## Release procedure

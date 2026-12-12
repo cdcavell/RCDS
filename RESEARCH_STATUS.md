@@ -6,6 +6,24 @@ Established: 2026-12-08. Initial planning stage.
 
 This is a research motivation, not a proved universal statement. No original theorem, physical prediction, completed reproduction or computational implementation is claimed at this stage.
 
+## Current priority
+
+Recorded 2026-12-12. **Completing RCDS-005 is the gatekeeper for the rest of the programme.** Before the other investigations are expanded, RCDS-005 is to:
+
+1. prove or disprove the stated properties ([proof obligations](docs/investigations/RCDS-005.md#proof-obligations));
+2. identify what is already established in the literature;
+3. state what the construction demonstrates;
+4. state what it does not demonstrate;
+5. then decide whether it materially informs RCDS-003, RCDS-006 or RCDS-007.
+
+The outcome does not need to be novel. A rigorous modest, already-known or negative result is a valid completion, for example: the construction is valid under specified assumptions; it is a standard Hilbert-space isomorphism; order preservation depends on the chosen coordinatewise order; finite computational demonstrations illustrate but do not prove the infinite-dimensional result; the construction does or does not support a particular RCDS interpretation.
+
+Until that work exists, the conceptual unity of RCDS-001 to RCDS-007 remains a motivation, not evidence.
+
+Infrastructure is frozen in the meantime: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Maintenance of existing infrastructure, such as dependency and security updates, continues.
+
+The work divides into execution units that may be tracked as GitHub issues, while the [investigation record](docs/investigations/RCDS-005.md) stays authoritative: literature review, formal proof obligations, computational sanity checks, independent review, and integration of accepted findings into the [working paper](docs/paper/README.md).
+
 ## Investigation register
 
 | ID | Investigation | Status | Initial source / next step |
