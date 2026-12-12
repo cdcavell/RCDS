@@ -4,7 +4,7 @@
 
 | Path | Purpose |
 | --- | --- |
-| [`repository-controls/`](repository-controls/README.md) | Branch model, version-controlled rulesets and the upstream maintenance flow for `ncat-baseline`. |
+| [`repository-controls/`](repository-controls/README.md) | Branch model, version-controlled rulesets and the upstream maintenance flow for `ncat-baseline`, with a [run sheet](repository-controls/refresh-ncat-baseline.md) for refreshing it to a new NCAT release. |
 | [`site/`](../site/README.md) | Builder and tests for the [project site](https://cdcavell.github.io/RCDS/). Its output is generated at deploy time and never committed. |
 | `Validate-DependencyCheckSuppressions.ps1` | Validates OWASP Dependency-Check suppressions. |
 

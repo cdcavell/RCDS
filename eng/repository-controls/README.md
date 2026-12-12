@@ -18,6 +18,8 @@ This folder holds exports of the GitHub rulesets that protect the RCDS repositor
 2. **Bring it into RCDS.** Open a pull request to `main` that applies the upstream change, either by cherry-picking the relevant commits or by a three-way merge of `ncat-baseline` into a working branch. Resolve conflicts in favor of RCDS changes where they intentionally diverge from NCAT.
 3. **Validate on `main`.** The pull request to `main` runs every required check listed below. That is where the imported code is built, tested and scanned.
 
+The [refresh run sheet](refresh-ncat-baseline.md) gives the exact commands for each step, the RCDS generation inputs and the conflict-resolution rules.
+
 Dependabot targets `main` only (the default branch; `.github/dependabot.yml` sets no `target-branch`). Dependency updates are never applied to `ncat-baseline`, because that would stop it being a pristine copy of the release.
 
 ## Rulesets
