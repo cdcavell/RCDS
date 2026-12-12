@@ -1,6 +1,6 @@
 # Research status
 
-Established: 2026-12-08. Initial planning stage.
+Established: 2026-12-08. RCDS-005 is active; the other investigations are at the planning stage.
 
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
@@ -36,7 +36,7 @@ The work divides into execution units that may be tracked as GitHub issues, whil
 | RCDS-006 | Observation and horizons | Exploratory | Compare finite coordinate projections, joint observations and causal boundaries; identify primary literature before extending the model. |
 | RCDS-007 | Relational time | Exploratory | Survey existing approaches and identify a precise question without assuming time emerges. |
 
-Identifiers are local research labels, not GitHub issue numbers. Detailed [investigation records](docs/investigations/README.md) are kept for investigations that have started. These are project questions; their status as unresolved problems in the wider literature has not been established.
+Identifiers are local research labels, not GitHub issue numbers. *Active* means an investigation record exists and its definitions and proof obligations are being worked. Detailed [investigation records](docs/investigations/README.md) are kept for investigations that have started. These are project questions; their status as unresolved problems in the wider literature has not been established.
 
 ## Candidate questions
 
@@ -49,7 +49,7 @@ Identifiers are local research labels, not GitHub issue numbers. Detailed [inves
 
 ## Initial validation targets
 
-For the proposed real Hilbert-space specimen, check square summability, norm preservation, smoothness, order preservation in both directions and inverse identities. Compare finite projections with the identity observation and with the full family of coordinate projections. Explicitly distinguish the infinite-dimensional proof from finite computational tests. The binary product and coordinatewise order are example choices, not universal axioms.
+For the real Hilbert-space specimen (RCDS-005; see its [proof obligations](docs/investigations/RCDS-005.md#proof-obligations)), check square summability, norm preservation, smoothness, order preservation in both directions and inverse identities. Compare finite projections with the identity observation and with the full family of coordinate projections. Explicitly distinguish the infinite-dimensional proof from finite computational tests. The binary product and coordinatewise order are example choices, not universal axioms.
 
 ## Findings and review
 

@@ -24,8 +24,8 @@ This section fixes the conventions that the proof obligations are read against. 
 | --- | --- | --- | --- | --- |
 | D1 | Index set and scalars | Local convention | Not applicable | Every formula below |
 | D2 | The space $\ell^2$ | Standard definition | Locator pending (P7) | P1 to P6 |
-| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention | The choice to use it is local; the direct-sum construction itself is standard, locator pending (P7) | P2, P4 |
-| D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1 to P5 |
+| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention (choice of norm); standard definition (direct sum) | Locator pending (P7) for the direct sum | P2, P4 |
+| D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1 and P3 directly; P2, P4 and P5 through $u$, and through $J$ once P3 holds |
 | D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Locator pending (P7) | P5 |
 | D6 | Smoothness | Standard definition | Locator pending (P7) | P4 |
 | D7 | Observations and their comparison | Local convention | Not applicable | P6 |
@@ -51,7 +51,7 @@ $$
 \langle (y, z), (y', z') \rangle = \langle y, y' \rangle + \langle z, z' \rangle, \qquad \|(y, z)\| = \sqrt{\|y\|^2 + \|z\|^2}.
 $$
 
-This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. P1 is a statement of set membership and P3 consists of algebraic identities between maps on the sets $\ell^2$ and $\ell^2 \times \ell^2$, so neither involves the norm placed on $\ell^2 \times \ell^2$. P2 and P4 use the norm, P4 through the topology and the Fréchet derivative. How the other product norms affect P2 and P4 has not been checked; it is recorded under [limitations](#limitations-and-open-steps) rather than assumed.
+This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. P1 is a statement of set membership and P3 consists of algebraic identities between maps on the sets $\ell^2$ and $\ell^2 \times \ell^2$, so neither involves the norm placed on $\ell^2 \times \ell^2$. P2 and P4 use the norm, P4 through the topology and the Fréchet derivative. How the other product norms affect P2 and P4 is not recorded here; it is listed under [limitations](#limitations-and-open-steps).
 
 ### D4. The maps $E$, $O$, $u$ and $J$
 
@@ -71,6 +71,8 @@ $$
 J(y, z)_{2k} = y_k, \qquad J(y, z)_{2k+1} = z_k, \qquad k \in \mathbb{N}.
 $$
 
+P2, P4 and P5 treat $u$ as a map $\ell^2 \to \ell^2 \times \ell^2$, so each is read once P1 holds. Statements about $J$ on $\ell^2 \times \ell^2$ (in P4 and P5) are read once P3 holds.
+
 P3 is read as: $J$ maps $\ell^2 \times \ell^2$ into $\ell^2$, $J(u(x)) = x$ for every $x \in \ell^2$, and $u(J(y, z)) = (y, z)$ for every $(y, z) \in \ell^2 \times \ell^2$.
 
 ### D5. Orders and order isomorphism
@@ -83,7 +85,7 @@ Two orders are fixed on each side, so that P5 can say how its outcome depends on
 
 Both are choices, not axioms, and neither is asserted to be the natural order for RCDS. Other orders (for example orders defined by other cones) are not examined unless added here.
 
-**Order isomorphism (standard definition).** A bijection $f \colon A \to B$ between ordered sets is an order isomorphism if $a \le_A a'$ holds exactly when $f(a) \le_B f(a')$. P5 is read as: under a stated pair of orders, $x \le x' \Rightarrow u(x) \le u(x')$ (order preservation), $u(x) \le u(x') \Rightarrow x \le x'$ (order reflection), and the same for $J$. P5 is examined separately for the coordinatewise pair and the lexicographic pair, and each outcome is recorded, whether positive or negative. Whether $u$ preserves lattice operations is not an obligation and is not examined.
+**Order isomorphism (standard definition).** A bijection $f \colon A \to B$ between ordered sets is an order isomorphism if $a \le_A a'$ holds exactly when $f(a) \le_B f(a')$. P5 is read once P1 and P3 hold, so that $u \colon \ell^2 \to \ell^2 \times \ell^2$ is a bijection with inverse $J$. Under a stated pair of orders, P5 asks whether $x \le x' \Rightarrow u(x) \le u(x')$ (order preservation) and $u(x) \le u(x') \Rightarrow x \le x'$ (order reflection). Given P3, reflection for $u$ is the same statement as preservation for $J$, so $J$ needs no separate condition. P5 is examined separately for the coordinatewise pair and the lexicographic pair, and each outcome is recorded, whether positive or negative. Whether $u$ preserves lattice operations is not an obligation and is not examined.
 
 ### D6. Smoothness
 
@@ -115,7 +117,7 @@ $$
 u_N \colon \mathbb{R}^N \to \mathbb{R}^{\lceil N/2 \rceil} \times \mathbb{R}^{\lfloor N/2 \rfloor}, \qquad u_N(x) = ((x_0, x_2, \dots),\ (x_1, x_3, \dots)),
 $$
 
-with interleaving $J_N$ defined by the formulas of D4, the product inner product and norm of D3, and the orders of D5 restricted to finite vectors. When $N$ is odd the first (even) component is one entry longer. An artifact built on $u_N$ can illustrate an obligation or exhibit a candidate counterexample, which counts as a counterexample only if the tested instance satisfies the obligation's hypotheses; it does not discharge P1 to P5. How $u_N$ relates to $u$ (for example on sequences that vanish from index $N$ onwards) is itself a statement to be checked with the artifact, not assumed.
+with interleaving $J_N$ defined by the formulas of D4, the product inner product and norm of D3, and the orders of D5 restricted to finite vectors. When $N$ is odd the first (even) component is one entry longer. An artifact built on $u_N$ can illustrate an obligation or exhibit a candidate counterexample, which counts as a counterexample only if the tested instance satisfies the obligation's hypotheses; it does not discharge any of P1 to P6. How $u_N$ relates to $u$ (for example on sequences that vanish from index $N$ onwards) is itself a statement to be checked with the artifact, not assumed.
 
 ## Prior literature
 
@@ -126,10 +128,10 @@ None recorded yet. Relevant prior literature must be located before any contribu
 The validation targets from the register, listed separately. Each will be proved, refuted or shown to be already known with a source locator. Each is read against all of the [definitions](#definitions-and-assumptions) it uses:
 
 - P1: D1, D2, D4.
-- P2: D1, D2, D3, D4.
+- P2: D1, D2, D3, D4; read once P1 holds.
 - P3: D1, D2, D4.
-- P4: D1, D2, D3, D4, D6.
-- P5: D1, D2, D4, D5, for both the coordinatewise and the lexicographic pair of orders.
+- P4: D1, D2, D3, D4, D6; read once P1 holds, and for $J$ once P3 holds.
+- P5: D1, D2, D4, D5; read once P1 and P3 hold; for both the coordinatewise and the lexicographic pair of orders.
 - P6: D1, D2, D7.
 
 P7 (prior art) concerns P1 to P5 and so uses their definitions.
@@ -146,7 +148,7 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 ## Computational artifacts
 
-None yet. Any finite computational check will be recorded here with the obligation it relates to, and is kept separate from the infinite-dimensional argument: it can illustrate an obligation or find a counterexample, but it cannot discharge P1 to P5.
+None yet. Any finite computational check will be recorded here with the obligation it relates to, and is kept separate from the infinite-dimensional argument: it can illustrate an obligation or find a counterexample, but it cannot discharge any of P1 to P6.
 
 ## Results
 
@@ -159,7 +161,7 @@ None yet.
 ## Limitations and open steps
 
 - The definitions are fixed as stated, but none of the standard definitions has a checked source yet. Each needs an exact locator from the prior-literature work (P7).
-- P2 and P4 are stated relative to the D3 norm. How the other product norms named in D3 affect them has not been checked, so their results hold for the D3 norm only. P1 and P3 do not depend on the choice of product norm.
+- P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability; this stays open until those results are recorded with a locator under P7. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Locate prior literature (P7) before any contribution is claimed.
