@@ -12,6 +12,26 @@ RCDS follows the mathematics wherever it leads. The Eden Hypothesis motivates to
 6. **Evaluate:** distinguish logical proof, computational evidence, failed reproduction and conjecture. Report negative and inconclusive findings.
 7. **Review and publish:** record sources, validation, limitations and revision history. Request independent scrutiny where feasible.
 
+## Traceability chain
+
+Every active investigation records an explicit chain from its question to any manuscript text that relies on it:
+
+**Question → Definitions → Prior literature → Proof obligations → Computational artifact → Result → Limitations → Review status → Manuscript section**
+
+| Link | What the investigation record holds |
+| --- | --- |
+| Question | The precise question, its scope and what would count as an answer, including a negative one. |
+| Definitions | The objects, spaces, orders, maps and assumptions, marking which come from sources and which are local conventions. |
+| Prior literature | Primary references with exact locators, later literature and corrections, and what is already established. A contribution is claimed only after this link is complete. |
+| Proof obligations | Each statement that must be proved or refuted, listed separately, with its status: open, proved, refuted or shown to be known. |
+| Computational artifact | Code, notebooks or data that illustrate or check a finite case, with environment, exact commands, inputs, tolerances and outputs. An artifact supports a proof obligation; it never discharges an infinite-dimensional one. "None" is a valid entry. |
+| Result | What was established, with its claim classification, including counterexamples and failed approaches. |
+| Limitations | What the result does not show, and the assumptions it depends on. |
+| Review status | Who checked which part, and when. Unreviewed work stays labelled as such. |
+| Manuscript section | The working-paper section that cites the result, if any. Manuscript text never runs ahead of the earlier links. |
+
+A link that has not been reached yet is recorded as such rather than left out, so a reader can see how far an investigation has progressed and where it stopped. GitHub issues may track the execution of individual links, but the investigation record remains the authoritative research record.
+
 ## Claim classification
 
 | Classification | Required evidence |
@@ -38,6 +58,6 @@ A proof must justify each inference under its stated assumptions. Numerical agre
 
 ## Research record template
 
-Record the question and identifier, source citations and locators, claim classification, assumptions, derivation or algorithm, validation procedure, results, counterexamples, limitations, contributor and review status. For experiments include environment, exact commands, input provenance, tolerances and output artifacts. Link the relevant entry in [research status](../RESEARCH_STATUS.md).
+Investigation records follow the [traceability chain](#traceability-chain) and the [record template](investigations/README.md#record-template). Each record also gives the identifier, contributors and highest claim classification reached, keeps counterexamples and failed approaches, and has a revision history. For experiments include environment, exact commands, input provenance, tolerances and output artifacts. Link the relevant entry in [research status](../RESEARCH_STATUS.md).
 
 Physical claims require a specified empirical model, measurable predictions and comparison with existing explanations. Mathematical consistency alone is not empirical confirmation.

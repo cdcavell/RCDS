@@ -16,6 +16,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- README rewritten research-first: what RCDS investigates, current maturity and what is not claimed, the RCDS-005 priority, why the repository contains an ASP.NET Core application, which parts are inherited from NetCoreApplicationTemplate and which are RCDS work, and where to start reading. The scaffold documentation moved, otherwise unchanged, to `docs/software-laboratory.md`.
+- Provenance notes for inherited and RCDS-added code in `src/README.md`, `tests/README.md` and `eng/README.md`.
+- Research methodology: an explicit traceability chain (question, definitions, prior literature, proof obligations, computational artifact, result, limitations, review status, manuscript section). The investigation record template follows it, and the RCDS-005 record lists its validation targets as proof obligations.
+- `RESEARCH_STATUS.md` and the roadmap record that completing RCDS-005 is the current priority and that new infrastructure is frozen unless a research need exposes a gap.
 - Dual licensing: code stays under the MIT License, and documentation (`docs/`, the root Markdown documents, the bibliography and the generated site pages) is licensed under CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). The scope is set out in the README's License section; site footers, `CONTRIBUTING.md`, `CITATION.cff` and `.zenodo.json` say so.
 
 ### Dependencies
