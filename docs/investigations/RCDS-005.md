@@ -192,7 +192,7 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 | P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Open | None yet |
 | P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Open | None yet |
 | P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Open | None yet |
-| P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | In progress | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 located in a checked source; P5 not located; the map itself not named in a checked source |
+| P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | In progress | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 located in a checked source; P3 and P5 not located; the map itself not named in a checked source |
 
 ## Computational artifacts
 
