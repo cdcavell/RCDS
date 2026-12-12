@@ -10,7 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
-- Bibliography entry for Dieudonné, *Foundations of Modern Analysis* (1960), selected as the source for the RCDS-005 P4 norm question; chapter and theorem locators not yet checked.
+- Bibliography entry for Dieudonné, *Foundations of Modern Analysis* (1960), the source for the RCDS-005 P4 norm question.
 - `AGENTS.md` with research-integrity, scope, repository and conduct rules for AI agents, pointing to the existing documents rather than repeating them, and a `CLAUDE.md` that points to it. `CONTRIBUTING.md` applies the same rules to human contributors.
 - Working paper folder `docs/paper/` with the rules for manuscript text and its writing format. It holds no manuscript text yet.
 - Run sheet for refreshing `ncat-baseline` to a new NetCoreApplicationTemplate release and bringing it into `main`: `eng/repository-controls/refresh-ncat-baseline.md`, linked from the repository controls README.
@@ -19,6 +19,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: prior-literature review (issue #16). Dieudonné (1960) checked against a copy, with exact locators for the P1, P2 and P4 ingredients and the deviations from the record's definitions; order structure for P5 not yet located in a checked source; P7 set to In progress. No proof obligation is discharged.
 - `AGENTS.md`, the shared rules in `CONTRIBUTING.md` and `docs/attribution-policy.md` require any comment, review, issue, pull request description or commit message posted, drafted or written by an AI to disclose that in its text, even when a human requested it or posts it.
 - RCDS-005 record: definitions and assumptions fixed as D1 to D8, each marked as a standard definition (source locator pending) or a local convention, with what depends on it; proof obligations P1 to P6 now name every definition they are read against and their prerequisites; status set to Active in the record, `RESEARCH_STATUS.md`, the README and the landing page, with *Active* defined in the register and the stage wording updated to match. No proof obligation is discharged.
 - Inherited scaffold refreshed from NCAT v2.11.13 to v2.11.15 (baseline tag `ncat/v2.11.15`).
