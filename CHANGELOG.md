@@ -18,7 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
-- RCDS-005 record: definitions and assumptions fixed as D1 to D8, each marked as a standard definition (source locator pending) or a local convention, with what depends on it; proof obligations P1 to P6 now point to the definitions they are read against; status set to Active in the record, `RESEARCH_STATUS.md`, the README and the landing page. No proof obligation is discharged.
+- `AGENTS.md`, the shared rules in `CONTRIBUTING.md` and `docs/attribution-policy.md` require any comment, review, issue, pull request description or commit message posted, drafted or written by an AI to disclose that in its text, even when a human requested it or posts it.
+- RCDS-005 record: definitions and assumptions fixed as D1 to D8, each marked as a standard definition (source locator pending) or a local convention, with what depends on it; proof obligations P1 to P6 now name every definition they are read against and their prerequisites; status set to Active in the record, `RESEARCH_STATUS.md`, the README and the landing page, with *Active* defined in the register and the stage wording updated to match. No proof obligation is discharged.
 - Inherited scaffold refreshed from NCAT v2.11.13 to v2.11.15 (baseline tag `ncat/v2.11.15`).
 - README rewritten research-first: what RCDS investigates, current maturity and what is not claimed, the RCDS-005 priority, why the repository contains an ASP.NET Core application, which parts are inherited from NetCoreApplicationTemplate and which are RCDS work, and where to start reading. The scaffold documentation moved, otherwise unchanged, to `docs/software-laboratory.md`.
 - Provenance notes for inherited and RCDS-added code in `src/README.md`, `tests/README.md` and `eng/README.md`.

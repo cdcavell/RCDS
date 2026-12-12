@@ -46,4 +46,5 @@ GitHub issues are execution units. The investigation record is the authority: a 
 
 - Say what you verified and what you inferred. Do not report a check you did not run.
 - Ask the maintainer before any outward-facing or irreversible action, such as tags, releases, Zenodo archival or ruleset changes.
+- Disclose AI authorship in every comment, review, issue, pull request description and commit message that an AI posts, drafts or writes, even when a human requested it, edited it or posts it. State it in the text itself, for example with a closing line or a `Co-Authored-By` trailer that names the AI tool. A human request does not remove the disclosure; see the [attribution policy](docs/attribution-policy.md#ai-assisted-work-and-corrections).
 - Disclose substantive AI assistance as the [attribution policy](docs/attribution-policy.md#ai-assisted-work-and-corrections) requires. The human contributor remains responsible for the work.
