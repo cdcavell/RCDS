@@ -24,8 +24,8 @@ This section fixes the conventions that the proof obligations are read against. 
 | --- | --- | --- | --- | --- |
 | D1 | Index set and scalars | Local convention | Not applicable | Every formula below |
 | D2 | The space $\ell^2$ | Standard definition | Locator pending (P7) | P1 to P6 |
-| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention | Locator pending (P7) for the direct-sum construction | P2 directly; P4 through the norms used |
-| D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1, P3, P4, P5 |
+| D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention | Locator pending (P7) for the direct-sum construction | P2, P4 |
+| D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1 to P5 |
 | D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Locator pending (P7) | P5 |
 | D6 | Smoothness | Standard definition | Locator pending (P7) | P4 |
 | D7 | Observations and their comparison | Local convention | Not applicable | P6 |
@@ -51,7 +51,7 @@ $$
 \langle (y, z), (y', z') \rangle = \langle y, y' \rangle + \langle z, z' \rangle, \qquad \|(y, z)\| = \sqrt{\|y\|^2 + \|z\|^2}.
 $$
 
-This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. Whether P1, P3 and P4 are unaffected by the choice among these norms has not been checked; it is recorded under [limitations](#limitations-and-open-steps) rather than assumed.
+This is a choice. Other product norms exist, for example $\|y\| + \|z\|$ or $\max(\|y\|, \|z\|)$, and are not used here. P2 is stated relative to this norm: whether $u$ preserves norms under any other product norm is a different statement and is not claimed. P1 is a statement of set membership and P3 consists of algebraic identities between maps on the sets $\ell^2$ and $\ell^2 \times \ell^2$, so neither involves the norm placed on $\ell^2 \times \ell^2$. P4 uses the norm through the topology and the Fréchet derivative. Whether P4 gives the same answer under the other product norms has not been checked; it is recorded under [limitations](#limitations-and-open-steps) rather than assumed.
 
 ### D4. The maps $E$, $O$, $u$ and $J$
 
@@ -123,7 +123,16 @@ None recorded yet. Relevant prior literature must be located before any contribu
 
 ## Proof obligations
 
-The validation targets from the register, listed separately. Each will be proved, refuted or shown to be already known with a source locator. Each is read against the [definitions](#definitions-and-assumptions): P1 and P3 against D2 and D4, P2 against D3, P4 against D6, P5 against D5 for both the coordinatewise and the lexicographic pair of orders, and P6 against D7.
+The validation targets from the register, listed separately. Each will be proved, refuted or shown to be already known with a source locator. Each is read against all of the [definitions](#definitions-and-assumptions) it uses:
+
+- P1: D1, D2, D4.
+- P2: D1, D2, D3, D4.
+- P3: D1, D2, D4.
+- P4: D1, D2, D3, D4, D6.
+- P5: D1, D2, D4, D5, for both the coordinatewise and the lexicographic pair of orders.
+- P6: D1, D2, D7.
+
+P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 | ID | Statement to examine | Status | Evidence |
 | --- | --- | --- | --- |
@@ -150,7 +159,7 @@ None yet.
 ## Limitations and open steps
 
 - The definitions are fixed as stated, but none of the standard definitions has a checked source yet. Each needs an exact locator from the prior-literature work (P7).
-- Not yet checked: whether P1, P3 and P4 give the same answer under the other product norms named in D3. Until it is checked, every result is stated for the D3 norm only.
+- Not yet checked: whether P4 gives the same answer under the other product norms named in D3. Until it is checked, P2 and P4 results are stated for the D3 norm only. P1 and P3 do not involve the product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Locate prior literature (P7) before any contribution is claimed.
