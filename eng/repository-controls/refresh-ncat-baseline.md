@@ -45,7 +45,8 @@ $Repo = 'D:\GitHub\RCDS'
 $BaselineBranch = "ncat/refresh-$New"          # PR into ncat-baseline
 $IntegrationBranch = "chore/adopt-ncat-$New"   # PR into main
 $Scratch = Join-Path (Get-Location) "ncat-refresh-$($New -replace '\.', '')"
-$NcatArgs = @('--name', 'RCDS', '--authProvider', 'cookie', '--dbProvider', 'sqlite', '--skipRestore', 'true')
+$OldArgs = @('--name', 'RCDS', '--authProvider', 'cookie', '--dbProvider', 'sqlite', '--skipRestore', 'true')
+$NewArgs = $OldArgs   # change only if step 1 finds a new option or default
 
 New-Item -ItemType Directory -Path $Scratch | Out-Null
 Set-Location $Scratch
@@ -59,13 +60,13 @@ Generate the old scaffold, then the new one twice:
 dotnet new uninstall NetCoreApplicationTemplate   # an error here just means it was not installed
 dotnet new install "NetCoreApplicationTemplate@$Old"
 dotnet new netcoreapp-template --help > "options-$Old.txt"
-dotnet new netcoreapp-template @NcatArgs --output old
+dotnet new netcoreapp-template @OldArgs --output old
 
 dotnet new uninstall NetCoreApplicationTemplate
 dotnet new install "NetCoreApplicationTemplate@$New"
 dotnet new netcoreapp-template --help > "options-$New.txt"
-dotnet new netcoreapp-template @NcatArgs --output new
-dotnet new netcoreapp-template @NcatArgs --output new-repeat
+dotnet new netcoreapp-template @NewArgs --output new
+dotnet new netcoreapp-template @NewArgs --output new-repeat
 ```
 
 ### Check the options
@@ -74,7 +75,7 @@ dotnet new netcoreapp-template @NcatArgs --output new-repeat
 git diff --no-index -- "options-$Old.txt" "options-$New.txt"
 ```
 
-If the new release adds an option or changes a default, decide the value RCDS uses, regenerate **both** `old` and `new` with it in `$NcatArgs`, and update the generation inputs in the table above in the integration PR. Otherwise the delta mixes the release change with an input change.
+`old` must always be generated with the historical inputs (`$OldArgs`), because step 2 compares it with the immutable `ncat/v$Old` tag, and the old template cannot accept an option it does not have. If the new release adds an option or changes a default, decide the value RCDS uses, set `$NewArgs` to pass it explicitly, and regenerate both `new` and `new-repeat` with it. Say in the baseline PR that the delta includes this input change, and update the generation inputs in the table above in the integration PR.
 
 ### Check that generation is deterministic
 
@@ -169,10 +170,18 @@ git fetch origin
 git log origin/ncat-baseline -1 --oneline     # must be the squash commit of the baseline PR
 
 git tag -a "ncat/v$New" origin/ncat-baseline -m "Pristine NCAT v$New baseline for RCDS"
-git push origin "ncat/v$New"
 
+# Before pushing: the tagged tree must equal the reviewed branch (pull it in its worktree first if the PR got later pushes),
+# and the tag must sit directly on ncat/v$Old.
+git diff --quiet $BaselineBranch "ncat/v$New"
+if ($LASTEXITCODE -ne 0) { git tag -d "ncat/v$New"; throw "ncat-baseline differs from the reviewed branch $BaselineBranch." }
+if ((git rev-parse "ncat/v$New^") -ne (git rev-list -n 1 "ncat/v$Old")) { git tag -d "ncat/v$New"; throw "The tagged commit's parent is not ncat/v$Old." }
 git diff --stat "ncat/v$Old" "ncat/v$New"     # must match the delta reviewed in step 3
+
+git push origin "ncat/v$New"
 ```
+
+A local tag can still be deleted (`git tag -d`); only the pushed tag is protected.
 
 ## 5. Bring it into `main`
 
@@ -246,6 +255,7 @@ After both PRs are merged:
 
 ```powershell
 Set-Location $Repo
+git switch main
 git worktree remove "..\RCDS-ncat-$New"
 git branch -D $BaselineBranch $IntegrationBranch
 Remove-Item -Recurse -Force $Scratch
