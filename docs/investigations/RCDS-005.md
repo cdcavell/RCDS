@@ -160,7 +160,7 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 | P1 | Ingredients located: (5.3.5); also via (6.4.2) | Applying (5.3.5) to the family $(x_n^2)$ and its even and odd subfamilies is left to #17. |
 | P2 | Ingredients located: (5.3.6), §6.2, (6.4.2) | Norm preservation for the D3 norm is not stated for this map; application left to #17. |
 | P3 | Not located | No checked source states the inverse identities for this map; (6.4.2) gives the structural context only. Issue #16 asks, for each of P1 to P5, whether it is already known with a source, and an *established result* needs a primary reference ([claim classification](../research-methodology.md#claim-classification)). Without one, P3 can still be proved (#17), but not classified as an established result. |
-| P4 | Fact (b) located: §8.1 remark, (8.1.2), (8.1.3), §8.12. Fact (a) stated, not proved, in the source (example after (5.6.1)); its proof is assigned to #18 | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
+| P4 | Fact (a): equivalence of the three product norms stated, not proved, after (5.6.1), with its proof assigned to #18; the §8.1 remark (p. 143) states that tangency is unchanged under equivalent norms. Fact (b): (8.1.3) gives the derivative of a continuous linear map; (8.1.2) and §8.12 support the higher-derivative argument | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
 | P5 | Not located | No checked source; see above. |
 
 ### Superseded entry
