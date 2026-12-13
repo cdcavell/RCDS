@@ -11,10 +11,13 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/RCDS.Core/RCDS.Core.csproj" />
     <Project Path="src/RCDS.Infrastructure/RCDS.Infrastructure.csproj" />
+    <Project Path="src/RCDS.Rcds005.FiniteChecks/RCDS.Rcds005.FiniteChecks.csproj" />
     <Project Path="src/RCDS.Web/RCDS.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/RCDS.Core.Tests/RCDS.Core.Tests.csproj" />
     <Project Path="tests/RCDS.Web.Tests/RCDS.Web.Tests.csproj" />
   </Folder>
 </Solution>

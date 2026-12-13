@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RCDS research code. Dependency-free by design: no package references, only the .NET base class library.
+    See src/README.md and AGENTS.md.
+  -->
+  <PropertyGroup>
+    <RootNamespace>RCDS.Core</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>
