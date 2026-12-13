@@ -19,6 +19,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: the uncited "contemporary review" check of the Dieudonné bibliographic details is withdrawn and replaced by a check against the title and copyright pages of the fourth printing (1963), recorded as a correction.
 - RCDS-005 record: prior-literature review (issue #16). Dieudonné (1960) checked against a copy, with exact locators for the P1, P2 and P4 ingredients and the deviations from the record's definitions; order structure for P5 not yet located in a checked source; P7 set to In progress. No proof obligation is discharged.
 - `AGENTS.md`, the shared rules in `CONTRIBUTING.md` and `docs/attribution-policy.md` require any comment, review, issue, pull request description or commit message posted, drafted or written by an AI to disclose that in its text, even when a human requested it or posts it.
 - RCDS-005 record: definitions and assumptions fixed as D1 to D8, each marked as a standard definition (source locator pending) or a local convention, with what depends on it; proof obligations P1 to P6 now name every definition they are read against and their prerequisites; status set to Active in the record, `RESEARCH_STATUS.md`, the README and the landing page, with *Active* defined in the register and the stage wording updated to match. No proof obligation is discharged.
