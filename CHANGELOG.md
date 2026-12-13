@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Bibliography entry for Birkhoff, *Lattice Theory* (revised edition, 1948), cited in the RCDS-005 record for order definitions.
 - Bibliography entry for Loomis's 1962 review of Dieudonné's *Foundations of Modern Analysis* in the *Canadian Mathematical Bulletin*, cited in the RCDS-005 record.
 - Bibliography entry for Dieudonné, *Foundations of Modern Analysis* (1960), the source for the RCDS-005 P4 norm question.
 - `AGENTS.md` with research-integrity, scope, repository and conduct rules for AI agents, pointing to the existing documents rather than repeating them, and a `CLAUDE.md` that points to it. `CONTRIBUTING.md` applies the same rules to human contributors.
@@ -20,6 +21,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: final bounded literature pass for issue #16, with search scope, catalogue queries, access limits and stopping point. Order definitions for P5 located in Birkhoff (1948). The statements of P2, P3 and P5 for the map were not located, and no novelty is inferred from that.
 - Research methodology: new temporary claim class *Unclassified: source pending*, for a claim with a complete argument whose expected standard source has not been located yet. It is allowed only while a named lookup is open and is replaced when the lookup ends: by *reproduction* if a source is found, otherwise by review as a possible candidate original result.
 - RCDS-005 record: P2 and P3 classified *unclassified: source pending*, with the literature lookup (issue #16) as the open lookup; the (5.3.4) locator added to the checked sources; the PR #32 review logged.
 - RCDS-005 record: arguments for proof obligations P1 (square summability), P2 (norm preservation under the D3 norm) and P3 (inverse identities, both compositions) drafted under Results (issue #17), with a counterexample showing norm preservation fails under the other two product norms named in D3. Not reviewed by a person; claim classifications provisional until P7.

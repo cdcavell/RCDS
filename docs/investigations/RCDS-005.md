@@ -26,7 +26,7 @@ This section fixes the conventions that the proof obligations are read against. 
 | D2 | The space $\ell^2$ | Standard definition | Related definition, with deviations: [@dieudonne1960foundations, §6.5, p. 120] (indexed from 1; see prior literature) | P1 to P6 |
 | D3 | Inner product and norm on $\ell^2 \times \ell^2$ | Local convention (choice of norm); standard definition (direct sum) | Pending: [@dieudonne1960foundations, §6.4, pp. 117–120] treats Hilbert sums of sequences only; the two-summand case D3 needs is not stated there | P2, P4 |
 | D4 | The maps $E$, $O$, $u$ and $J$ | Local convention | Not applicable | P1 and P3 directly; P2, P4 and P5 through $u$, and through $J$ once P3 holds |
-| D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Locator pending (P7): not located in a checked source | P5 |
+| D5 | Orders and order isomorphism | Local convention (orders); standard definition (order isomorphism) | Related definitions, with deviations: [@birkhoff1948lattice, Ch. I, §3, p. 3] (isomorphism), §7, p. 7 (cardinal product), §8, p. 9 (ordinal product and power) | P5 |
 | D6 | Smoothness | Standard definition | Related definition, with deviations: [@dieudonne1960foundations, §8.1, pp. 143–144; §8.12, pp. 174–178] (Banach spaces; repeated differentiability; see prior literature) | P4 |
 | D7 | Observations and their comparison | Local convention | Not applicable | P6 |
 | D8 | Finite truncations | Local convention | Not applicable | Computational artifacts only |
@@ -148,21 +148,62 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 - The Hilbert sum in §6.4 is of a *sequence* of spaces. Using it for two summands (as for $\ell^2 \oplus \ell^2$) means padding with zero spaces or a separate finite-sum argument; this is not stated in the source.
 - The example after (5.6.1) states the three product norms are equivalent without proof.
 
+**[@birkhoff1948lattice], checked 2026-12-13.** Version consulted: the revised edition (American Mathematical Society Colloquium Publications, vol. XXV, 1948), read in a digital scan from the Digital Library of India hosted by the Internet Archive. The scan's record marks it as copyright protected, so the record cites the printed edition only, not the scan, and reproduces no text beyond short phrases. Locators were found by the AI agent that drafted this entry (Claude) in the scan's OCR text. Each definition below was then compared with the rendered page image, and each page number was read from the page header. No person has checked them.
+
+| Locator | Page | What it states (paraphrase) | Bears on |
+| --- | --- | --- | --- |
+| Ch. I, §3 | 3 | An isomorphism between partly ordered sets is a one-one correspondence $\theta$ with $x \ge y \Rightarrow \theta(x) \ge \theta(y)$ and $\theta(x) \ge \theta(y) \Rightarrow x \ge y$. | D5 (order isomorphism), P5 |
+| Ch. I, §7, definition | 7 | Cardinal product $XY$: couples $(x, y)$ with $(x, y) \ge (x_1, y_1)$ when $x \ge x_1$ in $X$ and $y \ge y_1$ in $Y$. | D5 (product order), P5 |
+| Ch. I, §7, (6) | 8 | Cardinal power $Y^X$: isotone functions $X \to Y$, ordered pointwise. Identity (6), proof omitted: $X^{Y+Z}$ is isomorphic to $X^Y X^Z$. | P5 (coordinatewise), as a related statement |
+| Ch. I, §8, definition | 9 | Ordinal product $X \circ Y$: $(x, y) \le (x_1, y_1)$ when $x < x_1$, or $x = x_1$ and $y \le y_1$. Ordinal power ${}^X Y$: $f \le g$ when for every $x$ with $f(x) > g(x)$ there is $x_1 < x$ with $f(x_1) < g(x_1)$. | D5 (lexicographic orders), P5 |
+| Ch. XV, §2 | 239 | The direct union of vector lattices is a vector lattice (proof left to the reader), so $R^d$ (all real sequences) is one. The set $(l^p)$ of sequences with $\sum_{k=1}^{\infty} \lvert x_k \rvert^p$ finite is a sublattice, and hence a vector lattice; this is stated, not proved. | D5, P5 (coordinatewise order on $\ell^2$) |
+
+**Deviations from this record's definitions, to be handled in the P5 work (#19), not assumed away:**
+
+- Birkhoff indexes sequences from $1$; D1 indexes from $0$. The orders match under the shift $n \mapsto n + 1$, which preserves the natural order of the index set.
+- The ordinal power over the naturals gives D5's lexicographic order on $\mathbb{R}^{\mathbb{N}}$. That reading takes the exponent to be $\mathbb{N}$ in its natural order and the base to be $\mathbb{R}$; the source states the definition for arbitrary partly ordered sets. D5 restricts the order to $\ell^2$. The source does not discuss $\ell^2$ with this order.
+- The orders on $(l^p)$ in Ch. XV are the ones inherited from $R^d$, which is the coordinatewise order of D5. The source states the sublattice property without proof.
+- Identity (6) on p. 8 gives *some* isomorphism $X^{Y+Z} \cong X^Y X^Z$, without proof and without naming the map. Taking $X = \mathbb{R}$ and $Y$, $Z$ the even and odd indices as unordered sets suggests that restriction to the even and odd indices is such an isomorphism for the coordinatewise orders on $\mathbb{R}^{\mathbb{N}}$. That map, and its restriction to $\ell^2$, is $u$ only after P1 and P3; the source states neither.
+- **Source discrepancy, not used:** the generalized *lexicographic product* on p. 9 is printed with $f(x_1) > g(x_1)$ in its condition (checked against the page image). Read literally over a well-ordered index set, that makes $f \le g$ equivalent to $f(x) \le g(x)$ for every $x$, which is the coordinatewise order, not a lexicographic one. It differs from the ordinal power on the same page, which has $f(x_1) < g(x_1)$. Whether this is a misprint is not established, so the record cites the ordinal power and the ordinal product only.
+- Ch. I, §8, (9) relates an ordinal power over an ordinal sum of exponents to an ordinal product. The even/odd split of $\mathbb{N}$ is not an ordinal sum (evens and odds interleave), so (9) does not apply to $u$. This is recorded as a near miss, not as a source.
+
 ### Not located in a checked source
 
-- **Order structure (P5):** no checked source yet covers the coordinatewise or product order on $\ell^2$, Banach-lattice structure on sequence spaces, or order isomorphisms between them. Dieudonné has no chapter on ordered spaces. Candidate texts found in the Internet Archive catalogue on 2026-12-12 are lending-restricted, and their text was not read: Schaefer, *Banach Lattices and Positive Operators* (Springer, 1974); Luxemburg and Zaanen, *Riesz Spaces* (North-Holland, 1971); Lindenstrauss and Tzafriri, *Classical Banach Spaces* (Springer, 1973 and 1977). Aliprantis and Burkinshaw, *Positive Operators*, was not found there. None is cited.
+- **Order structure (P5), superseded 2026-12-13:** the entry made on 2026-12-12 read: no checked source covers the coordinatewise or product order on $\ell^2$, Banach-lattice structure on sequence spaces, or order isomorphisms between them; Dieudonné has no chapter on ordered spaces; Schaefer, *Banach Lattices and Positive Operators* (Springer, 1974), Luxemburg and Zaanen, *Riesz Spaces* (North-Holland, 1971), and Lindenstrauss and Tzafriri, *Classical Banach Spaces* (Springer, 1973 and 1977) were lending-restricted and not read; Aliprantis and Burkinshaw, *Positive Operators*, was not found. Order definitions and the coordinatewise vector-lattice statement are now located in Birkhoff (above); whether $u$ preserves either order is still not located (see the [final search pass](#final-search-pass-2026-12-13)).
+- **Reindexing results (P2, P3):** no checked source states a reindexing, index-bijection or disjoint-union Hilbert-sum result that specializes to $u$ and $J$ (see the [final search pass](#final-search-pass-2026-12-13)).
 - **The even/odd splitting itself:** no checked source names this particular map. The checked sources supply general results ((5.3.5), (5.3.6), (6.4.2)) from which its properties may follow; that application is proof work (#17, #18), not a citation.
 - Other Hilbert-space texts found but lending-restricted and not read: Halmos, *Introduction to Hilbert Space and the Theory of Spectral Multiplicity* (Chelsea, 1957); Conway, *A Course in Functional Analysis* (Springer; the catalogue record gives 2010, edition not shown).
+
+### Final search pass (2026-12-13)
+
+This bounded pass was proposed in review on issue #16 (comments 7663022824 and 7663029109). It was run by the AI agent that drafted this record (Claude), and its stopping point is fixed below.
+
+- **Acceptance rule:** a checked general result counts for P2, P3 or P5 if the record verifies that its hypotheses specialize to $u$ and $J$. It need not name the even/odd map.
+- **Scope for P2 and P3:** coordinate permutations or unitaries on $\ell^2$, maps induced by index-set bijections, and Hilbert sums over disjoint unions.
+- **Scope for P5:** coordinatewise or product orders, and lexicographic orders, reported separately.
+- **Catalogue searched:** the Internet Archive catalogue (advanced search), by title and author. Queries covered lattice theory (Birkhoff); functional analysis (Riesz and Sz.-Nagy; Hille); *Théorie des opérations linéaires* (Banach); introductions to Hilbert space (Halmos; Berberian); linear operators (Dunford and Schwartz); partially ordered spaces; Riesz spaces; vector lattices; topological vector spaces (Schaefer); and openly readable items of the Digital Library of India with "Hilbert", "lattice", "functional analysis", "Banach" or "ordered" in the title.
+- **Texts read:** Dieudonné (above, re-checked for $\ell^2$ over an arbitrary index set and for index-bijection results) and Birkhoff (above). Hille, *Functional Analysis and Semi-Groups* (AMS, 1948) was searched by keyword in its OCR text, not read in full. The keywords were permutation, isometric, unitary, direct sum, partially ordered and lattice. That search found no statement about reindexing $\ell^2$ or about ordered sequence spaces, so Hille is not cited.
+- **Access limits:**
+  - These items were lending-restricted and not read: Halmos (1951, 1957), Berberian (1961), Riesz and Sz.-Nagy (1955), Dunford and Schwartz (1958, 1963, 1988), Schaefer (1966), Vulikh, *Introduction to the Theory of Partially Ordered Spaces* (1967), Wong and Ng, *Partially Ordered Topological Vector Spaces* (1973), and Birkhoff's 1940 first edition and 1967 third edition.
+  - The Digital Library of India copy of Banach (1932) checked had unusable OCR, and no page images were read. Another copy is on a host this environment does not reach.
+  - An unpublished thesis (Kaushal, IIT Kanpur, 1992) defines coordinatewise orderings on generalized sequence spaces but is not a primary source, and is not cited.
+- **Stopping point:** the sources listed in this subsection. No further search is planned under #16 unless the maintainer reopens it.
+
+**Outcome:**
+
+- **P2 and P3:** not located in the checked sources. No checked source states a reindexing or index-bijection result for $\ell^2$, or a Hilbert sum over a disjoint union, that specializes to $u$ and $J$. Dieudonné (6.4.2) still needs a reindexing step that the source does not state (see the deviations above). No novelty is inferred from this absence. How the classification of P2 and P3 resolves now that the lookup has reached its stopping point is a maintainer decision about the rule in the [claim classification](../research-methodology.md#claim-classification), and it is pending.
+- **P5, coordinatewise order:** definitions located ([@birkhoff1948lattice, Ch. I, §3, p. 3; §7, p. 7]), and $\ell^2$ with the coordinatewise order is stated to be a vector lattice (Ch. XV, §2, p. 239). A related isomorphism statement is located without proof ((6), p. 8). Its specialization to $u$ is not in the source and is proof work for #19.
+- **P5, lexicographic order:** definitions located ([@birkhoff1948lattice, Ch. I, §8, p. 9]: ordinal power and ordinal product). No checked source states whether $u$ preserves or reflects these orders. Identity (9) on p. 9 does not apply because the even/odd split is not an ordinal sum.
 
 ### Status by obligation
 
 | ID | Located in a checked source? | Note |
 | --- | --- | --- |
 | P1 | Ingredients located: (5.3.5); also via (6.4.2) | Applied in [Results, P1](#p1-square-summability) (#17). |
-| P2 | Ingredients located: (5.3.6), §6.2, (6.4.2) | Norm preservation for the D3 norm is not stated for this map. A self-contained argument is in [Results, P2](#p2-norm-preservation) (#17); neither (5.3.6) nor (6.4.2) applies word for word. |
-| P3 | Not located | No checked source states the inverse identities for this map; (6.4.2) gives the structural context only. Issue #16 asks, for each of P1 to P5, whether it is already known with a source, and an *established result* needs a primary reference ([claim classification](../research-methodology.md#claim-classification)). Without one, P3 can still be proved (#17), but not classified as an established result. |
+| P2 | Ingredients located: (5.3.6), §6.2, (6.4.2); statement not located (final pass 2026-12-13) | Norm preservation for the D3 norm is not stated for this map, and no general reindexing result that specializes to it was located. A self-contained argument is in [Results, P2](#p2-norm-preservation) (#17); neither (5.3.6) nor (6.4.2) applies word for word. |
+| P3 | Not located (final pass 2026-12-13) | No checked source states the inverse identities for this map, or a general reindexing result that specializes to it; (6.4.2) gives the structural context only. Issue #16 asks, for each of P1 to P5, whether it is already known with a source, and an *established result* needs a primary reference ([claim classification](../research-methodology.md#claim-classification)). Without one, P3 can still be proved (#17), but not classified as an established result. |
 | P4 | Fact (a): equivalence of the three product norms stated, not proved, after (5.6.1), with its proof assigned to #18; the §8.1 remark (p. 143) states that tangency is unchanged under equivalent norms. Fact (b): (8.1.3) gives the derivative of a continuous linear map; (8.1.2) and §8.12 support the higher-derivative argument | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
-| P5 | Not located | No checked source; see above. |
+| P5 | Definitions located [@birkhoff1948lattice, pp. 3, 7, 9]; coordinatewise vector-lattice structure of $\ell^2$ stated (p. 239); related isomorphism identity without proof ((6), p. 8); the statement for $u$ not located (final pass 2026-12-13) | Coordinatewise and lexicographic cases reported separately in the [final search pass](#final-search-pass-2026-12-13). Specialization to $u$ is proof work for #19. |
 
 ### Superseded entry
 
@@ -195,7 +236,7 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 | P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Open | None yet |
 | P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Open | None yet |
 | P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Open | None yet |
-| P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | In progress | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 located in a checked source; P3 and P5 not located; the map itself not named in a checked source |
+| P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | Search stopped 2026-12-13 | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 and definitions for P5 located in checked sources; the statements of P2, P3 and P5 for $u$ not located in the [final search pass](#final-search-pass-2026-12-13); the map itself not named in a checked source |
 
 ## Computational artifacts
 
@@ -285,13 +326,13 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 
 ## Limitations and open steps
 
-- The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case) and the order-isomorphism definition in D5.
+- The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). D5 has checked locators for related definitions [@birkhoff1948lattice], with deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case).
 - The P1 to P3 arguments (issue #17) have had an AI-assisted maintainer self-review but have not been checked by a person. P1's classification is provisional, and P2 and P3 are *unclassified: source pending* until P7 (#16) ends. P1's *reproduction* class also needs an independent check of the derivation. The arguments rely on background facts (B1) and (B2) from real analysis, stated in [results](#results) and not proved here.
 - Assigned to the P4 work (#18): completeness of $\ell^2 \times \ell^2$ under the D3 norm, and a proof of the norm equivalence stated without proof after (5.6.1).
 - P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. The ingredients are now located in a checked source ([@dieudonne1960foundations, example after (5.6.1), p. 102; §8.1, p. 143]; see [prior literature](#prior-literature)). Applying them to $u$ and $J$ is proof work for #18, so the question stays open until then. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
-- Complete prior literature (P7) before any contribution is claimed: order structure for P5 is not yet located in a checked source.
+- Prior literature (P7) reached its stopping point in the [final search pass](#final-search-pass-2026-12-13): P2, P3 and the P5 statements for $u$ were not located in the checked sources. No novelty is inferred from that. How P2 and P3 are classified now that the lookup has stopped is awaiting a maintainer decision on the claim-classification rule.
 - Once the obligations are settled, state what the construction demonstrates and what it does not, and decide whether it informs RCDS-003, RCDS-006 or RCDS-007.
 
 ## Review status
@@ -348,3 +389,4 @@ None.
 | 2026-12-13 | Correction after an AI-assisted review of PR #28 (GitHub Copilot): the "contemporary review" used to check the Dieudonné bibliographic details identified and cited (Loomis, *Canadian Mathematical Bulletin* 5(1), 1962), and the details also checked against the title and copyright pages of the fourth printing. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Results for P1, P2 and P3 (issue #17): arguments drafted, with both compositions of P3 checked separately; inner-product preservation and linearity of $u$ recorded for later use; norm preservation shown to fail under the other two product norms named in D3 (counterexample). Obligation table, literature status table, header and limitations updated. Classifications provisional until P7; nothing reviewed by a person. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | After AI-assisted review of PR #32: P2 and P3 classified *unclassified: source pending*, a temporary class added to the methodology by maintainer decision after no existing class fitted, with #16 as the open lookup; (5.3.4), used for background (B1), added to the checked-sources table. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-13 | Final bounded literature pass for #16: Birkhoff, *Lattice Theory* (rev. ed., 1948) checked, with locators for the order-isomorphism, product-order and lexicographic definitions and for the coordinatewise vector-lattice structure of $\ell^2$, deviations and one source discrepancy recorded; search scope, catalogue queries, access limits and stopping point recorded; P2, P3 and the P5 statements for $u$ not located, with no novelty inferred. D5 source column, status tables and limitations updated. Drafted with AI assistance (Claude) for maintainer review. |
