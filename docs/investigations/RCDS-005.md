@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Status | Active |
-| Classification | None final. Arguments for P1 to P3 drafted (2026-12-13), not reviewed; classifications provisional until P7. |
+| Classification | None final. Arguments for P1 to P3 drafted (2026-12-13), not checked by a person; P1 provisional (reproduction); P2 and P3 unclassified: source pending (#16). |
 | Contributors | Christopher D. Cavell |
-| Review | Definitions (PR #28) and prior literature (PR #30) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12); rest not reviewed |
+| Review | Definitions (PR #28), prior literature (PR #30) and the P1 to P3 results (PR #32) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12 and 2026-12-13); rest not reviewed |
 
 RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified by a person.
 
@@ -127,6 +127,7 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 
 | Locator | Page | What it states (paraphrase) | Bears on |
 | --- | --- | --- | --- |
+| (5.3.4) | 95 | A denumerable family in a Banach space is absolutely summable if and only if its finite sums of norms are bounded. | P1 to P3 (background (B1)) |
 | (5.3.5) | 95 | Every subfamily of an absolutely summable family in a Banach space is absolutely summable, and its sum of norms is at most that of the whole family. | P1 |
 | (5.3.6) | 96 | Associativity: if an absolutely summable family is split into disjoint non-empty index sets, the partial sums can be summed separately and give the total. | P1, P2 |
 | §5.4 | 98–99 | On a product $E_1 \times E_2$ of normed spaces, $\sup(\|x_1\|, \|x_2\|)$ is a norm defining the product topology; the natural injections are linear isometries onto closed subspaces. | D3, P4 |
@@ -188,9 +189,9 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 | ID | Statement to examine | Status | Evidence |
 | --- | --- | --- | --- |
-| P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Argument drafted, not reviewed | [Results, P1](#p1-square-summability); provisional classification: reproduction of (5.3.5), independent check pending |
-| P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Argument drafted, not reviewed | [Results, P2](#p2-norm-preservation), for the D3 norm; fails for the other two norms named in D3 ([counterexamples](#counterexamples-and-failed-approaches)); classification not assigned until P7 |
-| P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted, not reviewed | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification not assigned until P7 |
+| P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P1](#p1-square-summability); provisional classification: reproduction of (5.3.5), independent check pending |
+| P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P2](#p2-norm-preservation), for the D3 norm; fails for the other two norms named in D3 ([counterexamples](#counterexamples-and-failed-approaches)); classification: unclassified, source pending (#16) |
+| P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification: unclassified, source pending (#16) |
 | P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Open | None yet |
 | P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Open | None yet |
 | P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Open | None yet |
@@ -202,7 +203,7 @@ None yet. Any finite computational check will be recorded here with the obligati
 
 ## Results
 
-The arguments below are for P1, P2 and P3 (issue #17). They were drafted with AI assistance (Claude) and **have not been reviewed by a person**. Every claim classification below is provisional, as issue #17 requires while P7 is open. None of P1 to P3 is put forward as new: each is an elementary verification under the definitions of D1 to D4.
+The arguments below are for P1, P2 and P3 (issue #17). They were drafted with AI assistance (Claude) and **have not been reviewed by a person**. Every claim classification below is provisional or temporary, as issue #17 requires while P7 is open. None of P1 to P3 is put forward as new: each is an elementary verification under the definitions of D1 to D4.
 
 **Background used.** Two facts from real analysis are used without proof. They are standard background, not obligations.
 
@@ -247,7 +248,9 @@ and, taking non-negative square roots, $\|u(x)\| = \|x\|$.
 
 **Linearity.** $E$ and $O$ are linear, because each coordinate of $E(x)$ and $O(x)$ is a coordinate of $x$. So $u$ is linear. This is not an obligation. It is recorded because #18 needs it, and it uses only D4.
 
-**Source and provisional classification.** No checked source states norm preservation for this map. The ingredients are located: associativity (5.3.6) [@dieudonne1960foundations, p. 96] and the Hilbert sum (6.4.2) [@dieudonne1960foundations, pp. 119–120]. Neither applies word for word. (5.3.6) splits a family into an *infinite sequence* of non-empty index sets, not into two, and (6.4.2) is about sequences of summands (see the deviations under [prior literature](#prior-literature)). The argument above avoids both. Provisional classification: not assigned. It is not an *established result*, because no primary reference states it for this map and this norm, and not a *reproduction*, because the derivation is not taken from a source. No originality is claimed. The class is to be settled under P7 (#16).
+**Source and provisional classification.** No checked source states norm preservation for this map. The ingredients are located: associativity (5.3.6) [@dieudonne1960foundations, p. 96] and the Hilbert sum (6.4.2) [@dieudonne1960foundations, pp. 119–120]. Neither applies word for word. (5.3.6) splits a family into an *infinite sequence* of non-empty index sets, not into two, and (6.4.2) is about sequences of summands (see the deviations under [prior literature](#prior-literature)). The argument above avoids both. Classification: ***unclassified: source pending*** (see [claim classification](../research-methodology.md#claim-classification)). The argument is complete and P2 is expected to be a standard result, but no source stating it for this map and this norm is located. The open lookup is P7 (issue #16). No originality is claimed. When #16 ends, the class is replaced: by *reproduction* if a source is found (which still needs the independent check of the derivation), or, if none is found, by review as a possible *candidate original result*.
+
+No other class fits the evidence held now. *Established result* and *reproduction* need a source locator for this statement; *alternative proof* needs an original theorem to attribute; *candidate original result* needs a completed prior-art review and would assert possible novelty; *conjecture*, *counterexample*, *computational finding* and *interpretation* do not describe a written argument for a positive statement.
 
 **Other product norms.** P2 holds for the D3 norm only, as D3 states. For the two other product norms named in D3 it fails; see [counterexamples](#counterexamples-and-failed-approaches).
 
@@ -269,7 +272,7 @@ The partial sums are bounded, so $w \in \ell^2$ (B1).
 
 **Consequence.** By P1 and P3, $u \colon \ell^2 \to \ell^2 \times \ell^2$ is a bijection with inverse $J$ restricted to $\ell^2 \times \ell^2$. With P2 and linearity, $u$ is a linear bijection that preserves the inner product, which is an *isomorphism of prehilbert spaces* in the sense of §6.2 [@dieudonne1960foundations, p. 114]. That uses the fact that the D3 form is an inner product: it is symmetric and bilinear because the D2 inner product is, and $\langle (y, z), (y, z) \rangle = \|y\|^2 + \|z\|^2$ is positive unless $y = z = 0$. This identification is recorded as a consequence of P1 to P3 for later use; it is not a further obligation.
 
-**Source and provisional classification.** No checked source states these identities for this map (see the status table under [prior literature](#prior-literature)). Provisional classification: not assigned, for the same reasons as P2. No originality is claimed. The class is to be settled under P7 (#16).
+**Source and provisional classification.** No checked source states these identities for this map (see the status table under [prior literature](#prior-literature)). Classification: ***unclassified: source pending***, for the same reasons as P2 (other classes checked there). The open lookup is P7 (issue #16), and the class is replaced when #16 ends, by the same rule. No originality is claimed.
 
 ## Counterexamples and failed approaches
 
@@ -283,7 +286,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 ## Limitations and open steps
 
 - The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case) and the order-isomorphism definition in D5.
-- The P1 to P3 arguments (issue #17) have not been reviewed by a person, and their classifications are provisional until P7. P1's *reproduction* class also needs an independent check of the derivation. The arguments rely on background facts (B1) and (B2) from real analysis, stated in [results](#results) and not proved here.
+- The P1 to P3 arguments (issue #17) have had an AI-assisted maintainer self-review but have not been checked by a person. P1's classification is provisional, and P2 and P3 are *unclassified: source pending* until P7 (#16) ends. P1's *reproduction* class also needs an independent check of the derivation. The arguments rely on background facts (B1) and (B2) from real analysis, stated in [results](#results) and not proved here.
 - Assigned to the P4 work (#18): completeness of $\ell^2 \times \ell^2$ under the D3 norm, and a proof of the norm equivalence stated without proof after (5.6.1).
 - P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. The ingredients are now located in a checked source ([@dieudonne1960foundations, example after (5.6.1), p. 102; §8.1, p. 143]; see [prior literature](#prior-literature)). Applying them to $u$ and $J$ is proof work for #18, so the question stays open until then. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
@@ -297,7 +300,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 | --- | --- | --- | --- |
 | Definitions and assumptions (D1 to D8) and the obligation mapping | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or deferred in PR #28 (see below). No obligation reviewed. |
 | Prior literature (PR #30) | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or assigned to #18 (see below). |
-| Results for P1 to P3 and the counterexample (issue #17) | None | | Not reviewed |
+| Results for P1 to P3 and the counterexample (issue #17) | Maintainer self-review, AI-assisted (see below) | 2026-12-13 | No gap found in the arguments; classification finding addressed in a follow-up pull request. Not checked by a person. |
 | Rest of the record | None | | Not reviewed |
 
 **Definitions review, PR #28 (2026-12-12).** The review comments were posted by Christopher D. Cavell, who is also this record's contributor, and were written with AI tools. It is a maintainer self-review, not an independent review. Tools by comment on [PR #28](https://github.com/cdcavell/RCDS/pull/28), as disclosed on the PR:
@@ -323,6 +326,11 @@ Locator check: comment 7662147380 reported that (5.3.5), (5.3.6), (5.6.1) and (6
 
 Findings: stale limitations wording and P3 status (7662147380); provenance of the copy, printing versus citation key, D2 and D6 source wording, D3 pending, unproved norm equivalence, completeness ownership, the rule behind the P3 status, Conway's bibliographic details, missing review log (7662182390, with overlap in 7662197436); P4 sources split between facts (a) and (b) (7662242727); header, comment ids, findings list, revision history and "addressed" wording (7662274539); AI-only locator check, disclosure in the revision history, time-bound wording, review-log coverage (7662370561). Comments 7662294341 and 7662355683 found no remaining issues. Addressed in PR #30, except two items assigned to #18: a proof of the norm equivalence stated after (5.6.1), and completeness of $\ell^2 \times \ell^2$ under the D3 norm.
 
+**Results review, PR #32 (2026-12-13).** Posted by Christopher D. Cavell and written with AI tools, as disclosed on [PR #32](https://github.com/cdcavell/RCDS/pull/32). It is a maintainer self-review, not an independent review.
+
+- OpenAI Codex: [7662779088](https://github.com/cdcavell/RCDS/pull/32#issuecomment-7662779088). It found no counterexample, circularity or convergence gap in P1 to P3, the inner-product argument or the counterexample. It did not inspect Dieudonné's text, so it does not confirm the locators or P1's *reproduction* class. Finding: P2 and P3 had "classification not assigned" where a classification is required. Addressed in a follow-up pull request: each class was checked against the evidence and none fitted, so the maintainer added the temporary class *unclassified: source pending* to the methodology (2026-12-13), and P2 and P3 now carry it, with #16 as the open lookup.
+- GitHub Copilot: [review 6316432792](https://github.com/cdcavell/RCDS/pull/32#pullrequestreview-6316432792). No open issues. It noted that the (5.3.4) locator needs independent verification. That locator is now listed under [checked sources](#checked-sources), with the same AI-only caveat as the other locators.
+
 ## Manuscript sections
 
 None.
@@ -339,3 +347,4 @@ None.
 | 2026-12-12 | Revised after AI-assisted maintainer self-review on PR #30: page numbers tied to the 1963 printing; the scan no longer cited; D2 and D6 marked as related definitions with deviations, D3 marked pending; P3 marked not located, with the rule linked; P4 sources split between facts (a) and (b), fact (a) marked stated, not proved; norm-equivalence proof and completeness of $\ell^2 \times \ell^2$ assigned to #18; Conway details added; review logged under Review status. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Correction after an AI-assisted review of PR #28 (GitHub Copilot): the "contemporary review" used to check the Dieudonné bibliographic details identified and cited (Loomis, *Canadian Mathematical Bulletin* 5(1), 1962), and the details also checked against the title and copyright pages of the fourth printing. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Results for P1, P2 and P3 (issue #17): arguments drafted, with both compositions of P3 checked separately; inner-product preservation and linearity of $u$ recorded for later use; norm preservation shown to fail under the other two product norms named in D3 (counterexample). Obligation table, literature status table, header and limitations updated. Classifications provisional until P7; nothing reviewed by a person. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-13 | After AI-assisted review of PR #32: P2 and P3 classified *unclassified: source pending*, a temporary class added to the methodology by maintainer decision after no existing class fitted, with #16 as the open lookup; (5.3.4), used for background (B1), added to the checked-sources table. Drafted with AI assistance (Claude) for maintainer review. |
