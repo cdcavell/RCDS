@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Status | Active |
-| Classification | None final. Arguments for P1 to P3 drafted (2026-12-13), not checked by a person; P1 provisional (reproduction); P2 and P3 proved, source not located (no originality inferred). |
+| Classification | None final. Arguments for P1 to P5 drafted (2026-12-13), not checked by a person; P1 and P4 provisional (reproduction); P2, P3 and the coordinatewise P5 result proved, source not located (no originality inferred); the lexicographic P5 claim refuted by counterexample. |
 | Contributors | Christopher D. Cavell |
-| Review | Definitions (PR #28), prior literature (PR #30) and the P1 to P3 results (PR #32) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12 and 2026-12-13); rest not reviewed |
+| Review | Definitions (PR #28), prior literature (PR #30) and the P1 to P3 results (PR #32) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12 and 2026-12-13); P4 and P5 not reviewed |
 
 RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified by a person.
 
@@ -233,8 +233,8 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 | P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P1](#p1-square-summability); provisional classification: reproduction of (5.3.5), independent check pending |
 | P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P2](#p2-norm-preservation), for the D3 norm; fails for the other two norms named in D3 ([counterexamples](#counterexamples-and-failed-approaches)); classification: proved, source not located (no originality inferred) |
 | P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification: proved, source not located (no originality inferred) |
-| P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Open | None yet |
-| P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Open | None yet |
+| P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Argument drafted; not reviewed | [Results, P4](#p4-smoothness): $u$ and $J$ are bounded linear and $C^\infty$ for the D3 norm; the same smoothness result holds for the other two equivalent product norms; provisional classification: reproduction, independent check pending |
+| P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Argument and counterexample drafted; not reviewed | [Results, P5](#p5-order): order isomorphism for the coordinatewise/product orders (proved, source not located; no originality inferred); neither order preserving nor order reflecting for the lexicographic orders (counterexample) |
 | P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Open | None yet |
 | P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | Completed 2026-12-13 (bounded search; stopping point recorded) | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 and definitions for P5 located in checked sources; the statements of P2, P3 and P5 for $u$ not located in the [final search pass](#final-search-pass-2026-12-13); the map itself not named in a checked source |
 
@@ -244,7 +244,7 @@ None yet. Any finite computational check will be recorded here with the obligati
 
 ## Results
 
-The arguments below are for P1, P2 and P3 (issue #17). They were drafted with AI assistance (Claude) and **have not been reviewed by a person**. P1's claim classification below is provisional; P2 and P3 carry *proved, source not located* (P7 is complete). None of P1 to P3 is put forward as new: each is an elementary verification under the definitions of D1 to D4.
+The arguments below are for P1 to P5 (issues #17 and #18). P1 to P3 were drafted with AI assistance (Claude); P4 and P5 were drafted with AI assistance (OpenAI Codex). They **have not been reviewed by a person**. P1 and P4 have provisional classifications; P2, P3 and the positive part of P5 carry *proved, source not located* (P7 is complete), and the negative part of P5 is a counterexample. None is put forward as new.
 
 **Background used.** Two facts from real analysis are used without proof. They are standard background, not obligations.
 
@@ -315,6 +315,92 @@ The partial sums are bounded, so $w \in \ell^2$ (B1).
 
 **Source and classification.** No checked source states these identities for this map (see the status table under [prior literature](#prior-literature)). Classification: ***proved, source not located***, for the same reasons as P2 (other classes checked there). The lookup, P7 under issue #16, ended without locating a source. **No originality is inferred from that absence.** P3 was carried as *unclassified: source pending* while the lookup was open.
 
+### P4. Smoothness
+
+**Statement.** With the D2 and D3 norms, $u \colon \ell^2 \to \ell^2 \times \ell^2$ and its inverse $J \colon \ell^2 \times \ell^2 \to \ell^2$ are Fréchet $C^\infty$. More precisely,
+
+$$
+Du(x) = u, \qquad DJ(y,z) = J,
+$$
+
+at every point, and every derivative of order at least two is zero.
+
+**Completeness of the product.** This supplies the Banach-space hypothesis used in Dieudonné's treatment. Let $((y^{(m)},z^{(m)}))_m$ be Cauchy for the D3 norm. Since
+
+$$
+\|y^{(m)}-y^{(n)}\| \le \|(y^{(m)}-y^{(n)},z^{(m)}-z^{(n)})\|,
+$$
+
+and the analogous inequality holds for $z$, both component sequences are Cauchy in $\ell^2$. By the completeness of $\ell^2$ from D2, they converge to some $y,z \in \ell^2$. Then
+
+$$
+\|(y^{(m)}-y,z^{(m)}-z)\|^2
+= \|y^{(m)}-y\|^2 + \|z^{(m)}-z\|^2 \longrightarrow 0.
+$$
+
+Thus $\ell^2 \times \ell^2$ is complete for the D3 norm.
+
+**Bounded linearity.** Linearity of $u$ was recorded under P2. P2 also gives $\|u(x)\|=\|x\|$, so $u$ is bounded with operator norm $1$. The formulas in D4 show coordinatewise that $J$ is linear. For $(y,z) \in \ell^2 \times \ell^2$, P2 and P3 give
+
+$$
+\|J(y,z)\| = \|u(J(y,z))\| = \|(y,z)\|,
+$$
+
+so $J$ is also bounded with operator norm $1$.
+
+**Derivatives.** Let $A$ denote either $u$ or $J$, with the appropriate domain and codomain. For every point $a$ and increment $h$,
+
+$$
+A(a+h)-A(a)-Ah = 0.
+$$
+
+The quotient in D6 is therefore identically zero, so $DA(a)=A$. The derivative map $a \mapsto A$ is constant and hence continuous in the operator norm. Its derivative is the zero bounded bilinear map, and induction gives $D^kA=0$ for every $k\ge2$; each derivative map is constant and continuous. Thus both maps are Fréchet $C^\infty$ under D6. Completeness is not needed for this direct calculation, but the preceding argument verifies that the spaces also satisfy the Banach-space setting of the checked source.
+
+**Other product norms.** Put $a=\|y\|$ and $b=\|z\|$. The elementary inequalities
+
+$$
+\max(a,b) \le \sqrt{a^2+b^2} \le \sqrt{2}\max(a,b),
+$$
+
+and
+
+$$
+\sqrt{a^2+b^2} \le a+b \le \sqrt{2}\sqrt{a^2+b^2}
+$$
+
+show directly that the three product norms named in D3 are equivalent. The upper bound for the sum follows from $(a+b)^2\le2(a^2+b^2)$. Hence $u$ and $J$ remain bounded linear maps when either comparison norm is placed on the product. The exact derivative calculation above is unchanged, so P4 holds for all three norms, although P2's norm-preservation statement holds only for the D3 norm.
+
+**Source and provisional classification.** Dieudonné states that a continuous linear map is differentiable with derivative equal to itself in (8.1.3) [@dieudonne1960foundations, p. 144], and defines repeated differentiability in §8.12, pp. 174–178. The argument above verifies the hypotheses for $u$ and $J$, proves the D3 product complete, bridges D6's requirement that every derivative map be continuous, and proves the product-norm equivalence that the example after (5.6.1), p. 102 states without proof. Provisional classification: *reproduction*. An independent check of this derivation is still required for that class. No originality is claimed.
+
+### P5. Order
+
+**Coordinatewise/product orders.** Let $x,x'\in\ell^2$. If $x\le x'$ coordinatewise, then for every $k$,
+
+$$
+E(x)_k=x_{2k}\le x'_{2k}=E(x')_k, \qquad
+O(x)_k=x_{2k+1}\le x'_{2k+1}=O(x')_k.
+$$
+
+Thus $u(x)\le u(x')$ in the product order. Conversely, if $u(x)\le u(x')$, the first component gives $x_{2k}\le x'_{2k}$ for every $k$ and the second gives $x_{2k+1}\le x'_{2k+1}$ for every $k$. Division by $2$ covers every index, so $x\le x'$. With the bijectivity from P3, $u$ is therefore an order isomorphism for the coordinatewise order on $\ell^2$ and the product order on $\ell^2\times\ell^2$; equivalently, its inverse $J$ is order preserving.
+
+**Lexicographic orders.** The conclusion fails for the comparison choice in D5. Let
+
+$$
+x=(0,0,1,0,0,\dots), \qquad x'=(0,1,0,0,0,\dots).
+$$
+
+The first differing coordinate is $1$, where $x_1=0<1=x'_1$, so $x<_{\mathrm{lex}}x'$. But
+
+$$
+E(x)=(0,1,0,\dots)>_{\mathrm{lex}}(0,0,0,\dots)=E(x'),
+$$
+
+and the product lexicographic order compares the first factors before the second factors. Hence $u(x)>_{\mathrm{lex}}u(x')$: $u$ is not order preserving. Reversing the pair gives $u(x')<_{\mathrm{lex}}u(x)$ while $x'>_{\mathrm{lex}}x$, so $u$ is not order reflecting either. It is not an order isomorphism for the lexicographic choices.
+
+**Distinctions.** Under the coordinatewise/product orders, $u$ is simultaneously an order isomorphism, a linear isometry for the D3 norm, a prehilbert-space isomorphism and a smooth diffeomorphism. These descriptions express different proved properties and are not interchangeable. Under the lexicographic orders the same map remains a linear isometry and smooth diffeomorphism, but it is not even order preserving.
+
+**Source and classification.** Birkhoff supplies the related order definitions and coordinatewise vector-lattice setting recorded under [prior literature](#prior-literature), but the completed P7 search did not locate the statement for $u$. The coordinatewise/product result is classified ***proved, source not located***, with no originality inferred. The two lexicographic failures are classified *counterexamples*: the displayed sequences lie in $\ell^2$ and satisfy the relevant hypotheses.
+
 ## Counterexamples and failed approaches
 
 **Norm preservation under the other product norms named in D3 (2026-12-13).** This is not a counterexample to P2, which is stated for the D3 norm. It records that the statement fails for the other two norms. Take $x = (1, 1, 0, 0, \dots) \in \ell^2$, so $\|x\| = \sqrt{2}$, $E(x) = (1, 0, 0, \dots)$ and $O(x) = (1, 0, 0, \dots)$. Then:
@@ -324,12 +410,15 @@ The partial sums are bounded, so $w \in \ell^2$ (B1).
 
 So $u$ is not norm-preserving under either of those norms. Classification: *counterexample* for those two statements. The construction is concrete and satisfies their hypotheses ($x \in \ell^2$). Drafted with AI assistance (Claude); not reviewed by a person.
 
+**Lexicographic order (P5, 2026-12-13).** The pair $x=(0,0,1,0,\dots)$ and $x'=(0,1,0,0,\dots)$ above gives $x<_{\mathrm{lex}}x'$ but $u(x)>_{\mathrm{lex}}u(x')$. It refutes order preservation; reversing the pair refutes order reflection. Classification: *counterexample*. Drafted with AI assistance (OpenAI Codex); not reviewed by a person.
+
 ## Limitations and open steps
 
 - The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). D5 has checked locators for related definitions [@birkhoff1948lattice], with deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case).
 - The P1 to P3 arguments (issue #17) have had an AI-assisted maintainer self-review but have not been checked by a person. P1's classification is provisional; P2 and P3 are *proved, source not located*, with no originality inferred. P1's *reproduction* class also needs an independent check of the derivation. Independent human review of the P1 to P3 arguments is deferred to issue #21; issue #17 does not include it. The arguments rely on background facts (B1) and (B2) from real analysis, stated in [results](#results) and not proved here.
-- Assigned to the P4 work (#18): completeness of $\ell^2 \times \ell^2$ under the D3 norm, and a proof of the norm equivalence stated without proof after (5.6.1).
-- P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. The ingredients are now located in a checked source ([@dieudonne1960foundations, example after (5.6.1), p. 102; §8.1, p. 143]; see [prior literature](#prior-literature)). Applying them to $u$ and $J$ is proof work for #18, so the question stays open until then. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
+- The P4 and P5 arguments (issue #18) have not been reviewed. P4 is a provisional *reproduction* pending an independent check. The coordinatewise/product part of P5 is *proved, source not located*, with no originality inferred; the lexicographic part is refuted by counterexample.
+- The D3 product is complete, and the three product norms named in D3 are equivalent by the inequalities proved under P4. P4 holds for all three norms because $u$ and $J$ remain bounded linear; P2 remains a separate statement and is norm preserving only for D3. P1 and P3 do not depend on the product norm.
+- P5 depends essentially on the chosen orders: it holds for the coordinatewise/product pair and fails in both directions for the lexicographic pair. No other orders, cone structures or lattice-operation preservation claims were examined.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Prior literature (P7) reached its stopping point in the [final search pass](#final-search-pass-2026-12-13): P2, P3 and the P5 statements for $u$ were not located in the checked sources. No novelty is inferred from that. P2 and P3 are classified *proved, source not located*. A person has not checked the Dieudonné or Birkhoff locators; that does not reopen the search.
@@ -342,6 +431,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 | Definitions and assumptions (D1 to D8) and the obligation mapping | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or deferred in PR #28 (see below). No obligation reviewed. |
 | Prior literature (PR #30) | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or assigned to #18 (see below). |
 | Results for P1 to P3 and the counterexample (issue #17) | Maintainer self-review, AI-assisted (see below) | 2026-12-13 | No gap found in the arguments; classification finding addressed in a follow-up pull request. Not checked by a person. |
+| Results for P4 and P5 (issue #18) | None | | Not reviewed |
 | Rest of the record | None | | Not reviewed |
 
 **Definitions review, PR #28 (2026-12-12).** The review comments were posted by Christopher D. Cavell, who is also this record's contributor, and were written with AI tools. It is a maintainer self-review, not an independent review. Tools by comment on [PR #28](https://github.com/cdcavell/RCDS/pull/28), as disclosed on the PR:
@@ -392,3 +482,4 @@ None.
 | 2026-12-13 | Final bounded literature pass for #16: Birkhoff, *Lattice Theory* (rev. ed., 1948) checked, with locators for the order-isomorphism, product-order and lexicographic definitions and for the coordinatewise vector-lattice structure of $\ell^2$, deviations and one source discrepancy recorded; search scope, catalogue queries, access limits and stopping point recorded; P2, P3 and the P5 statements for $u$ not located, with no novelty inferred. D5 source column, status tables and limitations updated. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | After AI-assisted review of PR #35: P5 proof work pointed to #18 (it was wrongly given as #19, the P6 issue); independent human review of P1 to P3 recorded as deferred to #21. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Literature lookup (P7, #16) closed as completed. By maintainer decision, an empty lookup no longer leads to novelty review: the methodology gains the durable class *proved, source not located*, and P2 and P3 move to it from *unclassified: source pending*, with no originality inferred. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-13 | Results for P4 and P5 (issue #18): the D3 product proved complete; equivalence of the three named product norms proved; $u$ and $J$ proved Fréchet $C^\infty$ with first derivative equal to the map and higher derivatives zero; coordinatewise/product order isomorphism proved; lexicographic order preservation and reflection refuted by counterexample. Obligation table, limitations and classification summary updated. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
