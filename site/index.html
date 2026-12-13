@@ -23,6 +23,7 @@
       <a class="brand" href="./" aria-label="RCDS home">RCDS</a>
       <nav aria-label="Primary">
         <ul class="nav">
+          <li><a href="#start-here">Start here</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#investigations">Investigations</a></li>
           <li><a href="#method">Method</a></li>
@@ -45,30 +46,53 @@
         <p class="lede">RCDS is an open mathematical and computational research laboratory investigating existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons and relational time.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/cdcavell/RCDS">View the repository</a>
+          <a class="button" href="#start-here">Current result</a>
           <a class="button" href="research-status.html">Research status</a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
+    <section id="start-here" class="section">
+      <div class="wrap">
+        <h2>Start here: the current mathematical result</h2>
+        <p>RCDS has one active investigation, RCDS-005, and no validated findings. This summary restates its <a href="docs/investigations/RCDS-005.html">record</a> as of 2026-12-13; the record is authoritative. Everything here is provisional: <strong>no person other than those who produced the arguments has checked them.</strong></p>
+        <dl class="summary">
+          <dt>Question</dt>
+          <dd>Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? (<a href="docs/investigations/RCDS-005.html#question">question</a>)</dd>
+          <dt>Construction</dt>
+          <dd>On &#8467;<sup>2</sup> (real sequences indexed from 0), <em>u</em>(<em>x</em>) = ((<em>x</em><sub>0</sub>, <em>x</em><sub>2</sub>, <em>x</em><sub>4</sub>, &hellip;), (<em>x</em><sub>1</sub>, <em>x</em><sub>3</sub>, <em>x</em><sub>5</sub>, &hellip;)), with the interleaving map <em>J</em> as candidate inverse, the Hilbert direct-sum norm on &#8467;<sup>2</sup> &times; &#8467;<sup>2</sup>, and two pairs of orders compared: coordinatewise/product and lexicographic. These are recorded choices, not axioms. (<a href="docs/investigations/RCDS-005.html#definitions-and-assumptions">definitions</a>)</dd>
+          <dt>Provisional result</dt>
+          <dd>If the arguments are correct, <em>u</em> is a linear bijection with inverse <em>J</em> that preserves the direct-sum norm (not the max or sum norms), is Fr&eacute;chet <em>C</em><sup>&infin;</sup> with a <em>C</em><sup>&infin;</sup> inverse, and is an order isomorphism for the coordinatewise/product orders. For the lexicographic orders it neither preserves nor reflects order (counterexample). None of this is put forward as new. (<a href="docs/investigations/RCDS-005.html#draft-conclusions-issue-22-provisional">draft conclusions</a>)</dd>
+          <dt>What remains unverified</dt>
+          <dd>Reviews so far are maintainer self-reviews and AI reviews; independent review by a person is open (<a href="https://github.com/cdcavell/RCDS/issues/21">issue #21</a>). The finite checks cover &#123;&minus;1, 0, 1&#125;<sup><em>N</em></sup> for <em>N</em> &le; 6 and illustrate the results without proving them. (<a href="docs/investigations/RCDS-005.html#review-status">review status</a>)</dd>
+          <dt>What would overturn it</dt>
+          <dd>An error found in any argument, or a concrete counterexample to a stated property. A negative, modest or already-known outcome is recorded as a valid completion.</dd>
+          <dt>What it does not show</dt>
+          <dd>Novelty, or any physical, causal, temporal or philosophical claim. The coordinatewise order is a partial order on sequences, not a causal order. Whether RCDS-005 informs the other investigations is a proposal awaiting maintainer decision.</dd>
+        </dl>
+        <p class="note">Why study a construction that may already be known: it is small enough to run the whole process on one map, from definitions and literature to proofs, counterexamples, finite checks and review, and it separates properties that are easy to run together, such as norm, smoothness and order. See the <a href="https://github.com/cdcavell/RCDS#start-here-the-current-mathematical-result">README</a> for the full summary.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
       <div class="wrap">
         <h2>About</h2>
         <div class="grid two">
           <div>
             <h3>Working formulation</h3>
             <p>The working object is a causal differentiable structure <em>D</em> that is isomorphic to its own unfolding <em>F(D)</em>, maintained by reversible recursive unfolding and composition, with no assumed absolute origin, terminal level or external time ordering.</p>
-            <p>The name is a working designation, not a claim of a new established theory.</p>
+            <p>The name is a working designation, not a claim of a new established theory. It is unrelated to robust conjugate direction search (RCDS), an optimization method used in accelerator tuning, and to Recursive Causal Discovery (package <code>rcd</code>). The word <em>causal</em> describes the wider programme; RCDS-005 uses no notion of causality.</p>
           </div>
           <div>
             <h3>Current status</h3>
-            <p>Early stage, established December 2026: RCDS-005 is active and the other investigations are at the planning stage. No original theorem, physical prediction, completed reproduction or computational implementation is claimed yet, and no validated findings are recorded.</p>
+            <p>Early stage, established December 2026: RCDS-005 is active and the other investigations are at the planning stage. No original theorem, physical prediction, completed reproduction or validated computational implementation is claimed yet, and no validated findings are recorded. The only RCDS-specific code is the RCDS-005 finite sanity checks, which illustrate finite cases and prove nothing.</p>
             <p>The guiding line above is a research motivation, not a proved universal statement.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="investigations" class="section alt">
+    <section id="investigations" class="section">
       <div class="wrap">
         <h2>Investigations</h2>
         <p>Identifiers are local research labels. These are project questions; their status as open problems in the wider literature has not been established.</p>
@@ -92,7 +116,7 @@
       </div>
     </section>
 
-    <section id="method" class="section">
+    <section id="method" class="section alt">
       <div class="wrap">
         <h2>Method</h2>
         <p>RCDS follows the mathematics wherever it leads. Each investigation moves through the same lifecycle, and every claim is classified by the evidence behind it.</p>
@@ -109,7 +133,7 @@
       </div>
     </section>
 
-    <section id="resources" class="section alt">
+    <section id="resources" class="section">
       <div class="wrap">
         <h2>Resources</h2>
         <ul class="cards">

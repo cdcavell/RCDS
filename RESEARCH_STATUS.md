@@ -4,7 +4,7 @@ Established: 2026-12-08. RCDS-005 is active; the other investigations are at the
 
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
-This is a research motivation, not a proved universal statement. No original theorem, physical prediction, completed reproduction or computational implementation is claimed at this stage.
+This is a research motivation, not a proved universal statement. No original theorem, physical prediction, completed reproduction or validated computational implementation is claimed at this stage. The only RCDS-specific code is the RCDS-005 finite sanity checks, which illustrate finite cases and prove nothing. A short summary of the RCDS-005 result for new readers is under [Start here](README.md#start-here-the-current-mathematical-result) in the README; the [RCDS-005 record](docs/investigations/RCDS-005.md) is authoritative.
 
 ## Current priority
 

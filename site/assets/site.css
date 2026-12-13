@@ -217,6 +217,10 @@ td:first-child { font-family: var(--mono); font-size: 0.9rem; white-space: nowra
 .steps { padding-left: 1.25rem; max-width: 44rem; }
 .steps li { margin: 0.4rem 0; }
 
+.summary { max-width: 44rem; margin: 1.5rem 0; }
+.summary dt { font-weight: 600; margin-top: 1rem; }
+.summary dd { margin: 0.25rem 0 0; }
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
