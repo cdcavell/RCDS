@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Status | Active |
-| Classification | None final. Arguments for P1 to P5 drafted (2026-12-13), not checked by a person; P1 and P4 provisional (reproduction); P2, P3 and the coordinatewise P5 result proved, source not located (no originality inferred); the lexicographic P5 claim refuted by counterexample. |
+| Classification | None final. Arguments for P1 to P6 drafted (2026-12-13), not checked by a person; P1 and P4 provisional (reproduction); P2, P3 and the coordinatewise P5 result proved, source not located (no originality inferred); the lexicographic P5 claim and the finite-observation recovery claims refuted by counterexample. |
 | Contributors | Christopher D. Cavell |
-| Review | Definitions (PR #28), prior literature (PR #30) and the P1 to P3 results (PR #32) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12 and 2026-12-13); P4 and P5 not reviewed |
+| Review | Definitions (PR #28), prior literature (PR #30) and the P1 to P3 results (PR #32) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12 and 2026-12-13); P4 to P6 not reviewed |
 
 RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified by a person.
 
@@ -107,7 +107,7 @@ An *observation* on $\ell^2$ is a function $\mathrm{ob} \colon \ell^2 \to V$ int
 - the *finite coordinate projection* $\pi_n \colon \ell^2 \to \mathbb{R}^n$, $\pi_n(x) = (x_0, \dots, x_{n-1})$, for $n \in \mathbb{N}$ ($\mathbb{R}^0$ is a one-point set);
 - the *full family of coordinate projections* $p_m(x) = x_m$, $m \in \mathbb{N}$, taken jointly as $P \colon \ell^2 \to \mathbb{R}^{\mathbb{N}}$, $P(x) = (p_m(x))_{m \in \mathbb{N}}$.
 
-*Comparison.* Observation $\mathrm{ob}_2$ is *at least as fine as* $\mathrm{ob}_1$, written $\mathrm{ob}_1 \preceq \mathrm{ob}_2$, if there is a function $g$ from the image of $\mathrm{ob}_2$ to the codomain of $\mathrm{ob}_1$ with $\mathrm{ob}_1 = g \circ \mathrm{ob}_2$. No continuity or linearity is required of $g$. An observation *distinguishes* $x$ and $y$ if $\mathrm{ob}(x) \ne \mathrm{ob}(y)$. P6 is read as: determine which of the relations $\preceq$ and $\succeq$ hold between $\pi_n$ and $\mathrm{id}$, and between $\pi_n$ and $P$, for each $n$, and between $\mathrm{id}$ and $P$; and record which pairs of points each observation fails to distinguish. A stricter comparison (requiring $g$ to be continuous or linear) is a different question and is not part of P6 unless added here.
+*Comparison.* Observation $\mathrm{ob}_2$ is *at least as fine as* $\mathrm{ob}_1$, written $\mathrm{ob}_1 \preceq \mathrm{ob}_2$, if there is a function $g$ from the image of $\mathrm{ob}_2$ to the codomain of $\mathrm{ob}_1$ with $\mathrm{ob}_1 = g \circ \mathrm{ob}_2$. In that case $\mathrm{ob}_1$ is said to be *recoverable from* $\mathrm{ob}_2$; this is the meaning of "recover" in P6. No continuity, linearity, computability or stability is required of $g$. An observation *distinguishes* $x$ and $y$ if $\mathrm{ob}(x) \ne \mathrm{ob}(y)$. P6 is read as: determine which of the relations $\preceq$ and $\succeq$ hold between $\pi_n$ and $\mathrm{id}$, and between $\pi_n$ and $P$, for each $n$, and between $\mathrm{id}$ and $P$; and record which pairs of points each observation fails to distinguish. A stricter comparison is a different question and is not part of P6 unless added here.
 
 ### D8. Finite truncations
 
@@ -235,7 +235,7 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 | P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification: proved, source not located (no originality inferred) |
 | P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Argument drafted; not reviewed | [Results, P4](#p4-smoothness): $u$ and $J$ are bounded linear and $C^\infty$ for the D3 norm; the same smoothness result holds for the other two equivalent product norms; provisional classification: reproduction, independent check pending |
 | P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Argument and counterexample drafted; not reviewed | [Results, P5](#p5-order): order isomorphism for the coordinatewise/product orders (proved, source not located; no originality inferred); neither order preserving nor order reflecting for the lexicographic orders (counterexample) |
-| P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Open | None yet |
+| P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Argument and counterexamples drafted; not reviewed | [Results, P6](#p6-observation-comparison): $\pi_n$ is strictly coarser than $\mathrm{id}$ and $P$ for every finite $n$; $\mathrm{id}$ and $P$ are mutually recoverable; no finite coordinate subfamily recovers either, while the full family and all finite prefixes jointly do |
 | P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | Completed 2026-12-13 (bounded search; stopping point recorded) | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 and definitions for P5 located in checked sources; the statements of P2, P3 and P5 for $u$ not located in the [final search pass](#final-search-pass-2026-12-13); the map itself not named in a checked source |
 
 ## Computational artifacts
@@ -244,7 +244,7 @@ None yet. Any finite computational check will be recorded here with the obligati
 
 ## Results
 
-The arguments below are for P1 to P5 (issues #17 and #18). P1 to P3 were drafted with AI assistance (Claude); P4 and P5 were drafted with AI assistance (OpenAI Codex). They **have not been reviewed by a person**. P1 and P4 have provisional classifications; P2, P3 and the positive part of P5 carry *proved, source not located* (P7 is complete), and the negative part of P5 is a counterexample. None is put forward as new.
+The arguments below are for P1 to P6 (issues #17 to #19). P1 to P3 were drafted with AI assistance (Claude); P4 to P6 were drafted with AI assistance (OpenAI Codex). They **have not been reviewed by a person**. P1 and P4 have provisional classifications; P2, P3 and the positive part of P5 carry *proved, source not located* (P7 is complete), and the negative parts of P5 and P6 are counterexamples. None is put forward as new.
 
 **Background used.** Two facts from real analysis are used without proof. They are standard background, not obligations.
 
@@ -401,6 +401,80 @@ and the product lexicographic order compares the first factors before the second
 
 **Source and classification.** Birkhoff supplies the related order definitions and coordinatewise vector-lattice setting recorded under [prior literature](#prior-literature), but the completed P7 search did not locate the statement for $u$. The coordinatewise/product result is classified ***proved, source not located***, with no originality inferred. The two lexicographic failures are classified *counterexamples*: the displayed sequences lie in $\ell^2$ and satisfy the relevant hypotheses.
 
+### P6. Observation comparison
+
+For $j\in\mathbb{N}$, let $e_j\in\ell^2$ denote the sequence whose $j$th coordinate is $1$ and whose other coordinates are $0$.
+
+**Finite projection versus identity.** For every $n\in\mathbb{N}$,
+
+$$
+\pi_n \preceq \mathrm{id}.
+$$
+
+The recovery function is $g=\pi_n$ on the image of $\mathrm{id}$, since $\pi_n=g\circ\mathrm{id}$. The reverse relation does not hold. Indeed, $0$ and $e_n$ are distinct elements of $\ell^2$ with
+
+$$
+\pi_n(0)=\pi_n(e_n),
+$$
+
+including when $n=0$, where $\pi_0$ has a one-point codomain. If $\mathrm{id}=g\circ\pi_n$ for some $g$, these equal projection values would imply $0=e_n$, a contradiction. Thus $\pi_n$ is strictly coarser than $\mathrm{id}$.
+
+**Finite projection versus the full coordinate family.** For every $n$,
+
+$$
+\pi_n \preceq P.
+$$
+
+On $\operatorname{im}P=\ell^2\subset\mathbb{R}^{\mathbb{N}}$, let $r_n$ retain the first $n$ coordinates. Then $\pi_n=r_n\circ P$. The reverse relation fails because $P(0)\ne P(e_n)$ while $\pi_n(0)=\pi_n(e_n)$. Therefore $\pi_n$ is also strictly coarser than $P$.
+
+**Identity versus the full coordinate family.** The two observations are mutually recoverable:
+
+$$
+P \preceq \mathrm{id} \qquad\text{and}\qquad \mathrm{id}\preceq P.
+$$
+
+The first factorization uses $P=P\circ\mathrm{id}$. For the second, define $s\colon\operatorname{im}P\to\ell^2$ by $s(P(x))=x$. This is well defined because equality of $P(x)$ and $P(y)$ means equality of every coordinate and hence $x=y$. Then $\mathrm{id}=s\circ P$. Thus $P$ and $\mathrm{id}$ carry the same information under D7's set-theoretic comparison, even though their codomains differ.
+
+**Which pairs are distinguished.** For $x,y\in\ell^2$,
+
+$$
+\pi_n(x)=\pi_n(y)
+\quad\Longleftrightarrow\quad
+x_k=y_k\text{ for every }k<n.
+$$
+
+Equivalently, $\pi_n$ fails to distinguish exactly the distinct pairs with $x-y\in\ker\pi_n$, where
+
+$$
+\ker\pi_n=\{v\in\ell^2:v_0=\cdots=v_{n-1}=0\}.
+$$
+
+For $n=0$ the displayed condition has no coordinates and the kernel is all of $\ell^2$, so $\pi_0$ distinguishes no distinct pair. Both $P$ and $\mathrm{id}$ distinguish every pair of distinct points because both are injective.
+
+**Combined observations.** Let $F\subset\mathbb{N}$ be finite and combine the coordinate observations with indices in $F$ into
+
+$$
+P_F(x)=(x_m)_{m\in F}.
+$$
+
+Choose $j\notin F$. Then $P_F(0)=P_F(e_j)$, so no finite coordinate subfamily is injective or recovers $P$ or $\mathrm{id}$. In particular, combining the first $n$ coordinate maps gives exactly $\pi_n$ and does not change the preceding conclusion.
+
+The full family is different: its joint map is $P$, which is mutually recoverable with $\mathrm{id}$. The family of all finite prefixes is also sufficient when taken jointly. Define
+
+$$
+Q(x)=(\pi_n(x))_{n\in\mathbb{N}}.
+$$
+
+Each coordinate is recovered from the next long enough prefix by
+
+$$
+x_m=(\pi_{m+1}(x))_m.
+$$
+
+Hence $Q$ is injective, $Q\preceq\mathrm{id}$ by its definition, and $\mathrm{id}\preceq Q$ by the displayed coordinate-recovery rule on $\operatorname{im}Q$. This is exact set-theoretic recovery from the entire infinite family, not recovery from any one finite projection or finite subfamily.
+
+**Classification.** The failures of $\mathrm{id}\preceq\pi_n$, $P\preceq\pi_n$, and recovery from any finite coordinate subfamily are classified *counterexamples*: the pairs $(0,e_n)$ and $(0,e_j)$ satisfy the stated hypotheses. The positive factorizations are explicit witnesses under the local definition D7. They are not presented as sourced results or as original contributions; P7 was scoped to P1 through P5 and made no literature classification for P6.
+
 ## Counterexamples and failed approaches
 
 **Norm preservation under the other product norms named in D3 (2026-12-13).** This is not a counterexample to P2, which is stated for the D3 norm. It records that the statement fails for the other two norms. Take $x = (1, 1, 0, 0, \dots) \in \ell^2$, so $\|x\| = \sqrt{2}$, $E(x) = (1, 0, 0, \dots)$ and $O(x) = (1, 0, 0, \dots)$. Then:
@@ -412,6 +486,8 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 
 **Lexicographic order (P5, 2026-12-13).** The pair $x=(0,0,1,0,\dots)$ and $x'=(0,1,0,0,\dots)$ above gives $x<_{\mathrm{lex}}x'$ but $u(x)>_{\mathrm{lex}}u(x')$. It refutes order preservation; reversing the pair refutes order reflection. Classification: *counterexample*. Drafted with AI assistance (OpenAI Codex); not reviewed by a person.
 
+**Finite observation recovery (P6, 2026-12-13).** For each $n$, the pair $(0,e_n)$ has the same $\pi_n$ value but different identity and full-family values. More generally, for every finite $F\subset\mathbb{N}$, choosing $j\notin F$ gives $P_F(0)=P_F(e_j)$ while $0\ne e_j$. These counterexamples refute injectivity and exact recovery from any finite coordinate subfamily. Drafted with AI assistance (OpenAI Codex); not reviewed by a person.
+
 ## Limitations and open steps
 
 - The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). D5 has checked locators for related definitions [@birkhoff1948lattice], with deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case).
@@ -419,7 +495,9 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 - The P4 and P5 arguments (issue #18) have not been reviewed. P4 is a provisional *reproduction* pending an independent check. The coordinatewise/product part of P5 is *proved, source not located*, with no originality inferred; the lexicographic part is refuted by counterexample.
 - The D3 product is complete, and the three product norms named in D3 are equivalent by the inequalities proved under P4. P4 holds for all three norms because $u$ and $J$ remain bounded linear; P2 remains a separate statement and is norm preserving only for D3. P1 and P3 do not depend on the product norm.
 - P5 depends essentially on the chosen orders: it holds for the coordinatewise/product pair and fails in both directions for the lexicographic pair. No other orders, cone structures or lattice-operation preservation claims were examined.
-- Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
+- P6 uses only D7's set-theoretic factorization preorder. Its recovery maps need not be continuous, computable, stable under noise or practically executable. It says nothing about approximation rates, finite precision, measurement cost or resource bounds.
+- P6 concerns observations on $\ell^2$ only. Observations taken after $u$, such as $\pi_m\times\pi_k$ on $\ell^2\times\ell^2$, were not examined and would require a new obligation.
+- P6 establishes mathematical distinguishability and exact recovery on the image of an observation. It does not establish a limitation or capability of any physical observer, and no philosophical or physical interpretation is inferred.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Prior literature (P7) reached its stopping point in the [final search pass](#final-search-pass-2026-12-13): P2, P3 and the P5 statements for $u$ were not located in the checked sources. No novelty is inferred from that. P2 and P3 are classified *proved, source not located*. A person has not checked the Dieudonné or Birkhoff locators; that does not reopen the search.
 - Once the obligations are settled, state what the construction demonstrates and what it does not, and decide whether it informs RCDS-003, RCDS-006 or RCDS-007.
@@ -432,6 +510,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 | Prior literature (PR #30) | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or assigned to #18 (see below). |
 | Results for P1 to P3 and the counterexample (issue #17) | Maintainer self-review, AI-assisted (see below) | 2026-12-13 | No gap found in the arguments; classification finding addressed in a follow-up pull request. Not checked by a person. |
 | Results for P4 and P5 (issue #18) | None | | Not reviewed |
+| Results for P6 (issue #19) | None | | Not reviewed |
 | Rest of the record | None | | Not reviewed |
 
 **Definitions review, PR #28 (2026-12-12).** The review comments were posted by Christopher D. Cavell, who is also this record's contributor, and were written with AI tools. It is a maintainer self-review, not an independent review. Tools by comment on [PR #28](https://github.com/cdcavell/RCDS/pull/28), as disclosed on the PR:
@@ -483,3 +562,4 @@ None.
 | 2026-12-13 | After AI-assisted review of PR #35: P5 proof work pointed to #18 (it was wrongly given as #19, the P6 issue); independent human review of P1 to P3 recorded as deferred to #21. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Literature lookup (P7, #16) closed as completed. By maintainer decision, an empty lookup no longer leads to novelty review: the methodology gains the durable class *proved, source not located*, and P2 and P3 move to it from *unclassified: source pending*, with no originality inferred. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Results for P4 and P5 (issue #18): the D3 product proved complete; equivalence of the three named product norms proved; $u$ and $J$ proved Fréchet $C^\infty$ with first derivative equal to the map and higher derivatives zero; coordinatewise/product order isomorphism proved; lexicographic order preservation and reflection refuted by counterexample. Obligation table, limitations and classification summary updated. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
+| 2026-12-13 | Results for P6 (issue #19): finite projections proved strictly coarser than the identity and full coordinate family; identity and full family proved mutually recoverable; no finite coordinate subfamily recovers the sequence, while the full family and all finite prefixes jointly do. Exact distinguishability, counterexamples and non-physical limitations recorded. Drafted with AI assistance (OpenAI Codex) for maintainer review. |

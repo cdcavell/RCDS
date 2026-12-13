@@ -21,6 +21,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: observation comparison P6 (issue #19), with formal recovery by factorization, strict information loss for every finite coordinate projection and finite coordinate subfamily, mutual recovery between the identity and full coordinate family, recovery from all finite prefixes jointly, and explicit non-physical limitations. The argument is not independently reviewed.
 - RCDS-005 record: arguments for P4 and P5 (issue #18), including completeness of the D3 product, equivalence of the three named product norms, Fréchet smoothness of $u$ and $J$, the coordinatewise/product order-isomorphism result, and a counterexample for both directions under the lexicographic orders. The arguments are not independently reviewed.
 - Research methodology: new claim class *Proved, source not located*, for a claim with a complete argument whose bounded literature lookup ended without a source. No originality is inferred, and no novelty review follows. *Unclassified: source pending* now resolves to it when a lookup ends empty, instead of going to review as a possible candidate original result.
 - RCDS-005 record: P2 and P3 classified *proved, source not located*, and the prior-literature link (P7) marked completed.
