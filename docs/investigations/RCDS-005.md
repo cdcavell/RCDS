@@ -294,7 +294,7 @@ dotnet run --project src/RCDS.Rcds005.FiniteChecks --configuration Release
 
 The command prints the report to standard output. The checks also run as part of `dotnet test --solution ./RCDS.slnx`, so the existing build-and-test workflow runs them on every pull request; no workflow was added.
 
-**Environment and runner.** Claude (Anthropic AI, Claude Code), not the maintainer, ran the port on 2026-12-13 in a cloud Linux container: Ubuntu 24.04.5 LTS, x86_64, .NET SDK 10.0.404, runtime Microsoft.NETCore.App 10.0.15. Source: branch commit `RUN_COMMIT` of the pull request that adds this entry (merged by squash, so the commit on `main` has a different hash). Commands, from the repository root:
+**Environment and runner.** Claude (Anthropic AI, Claude Code), not the maintainer, ran the port on 2026-12-13 in a cloud Linux container: Ubuntu 24.04.5 LTS, x86_64, .NET SDK 10.0.404, runtime Microsoft.NETCore.App 10.0.15. Source: branch commit `ccce3867e3424b757b01cd7e2403cb1846036659` of the pull request that adds this entry (merged by squash, so the commit on `main` has a different hash). Commands, from the repository root:
 
 ```shell
 dotnet restore ./RCDS.slnx --locked-mode
