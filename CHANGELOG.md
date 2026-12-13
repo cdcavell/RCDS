@@ -23,6 +23,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- `.editorconfig` header now describes the file as the RCDS baseline inherited from the NCAT v2.11.15 scaffold, replacing wording that described it as the AsiBackbone shared baseline synchronized across AsiBackbone repositories. The formatting and analyzer rules are unchanged. The README lists `.editorconfig` as RCDS-modified infrastructure, and the NCAT refresh run sheet says to keep the header and adopt NCAT rule changes.
 - README, `AGENTS.md`, `src/README.md`, `tests/README.md` and the RCDS-005 record name the C# research projects and point current run instructions to C#; the record keeps the issue #20 Python run with its source pinned to commit `66354de` (issue #46).
 - `AGENTS.md`, `CONTRIBUTING.md` and `README.md` require C# on .NET for all RCDS engine functionality, computational experiments and engine tests, with one engine implementation and no delegation of RCDS computation to another language. Other languages may support builds, CI, documentation, presentation and visualization of engine results (issue #45). Documentation only; the existing Python RCDS-005 artifact is migrated under issue #46.
 - RCDS-005 record: corrected the attribution of the automated Copilot review of PR #32, distinguishing it from the AI-assisted maintainer self-review.

@@ -203,6 +203,7 @@ RCDS diverges from the scaffold in a small, known set of files. Resolve them as 
 | `global.json` | Keep the higher SDK version. |
 | `Dockerfile` | Keep the newer image tags and digests (Dependabot-managed). Adopt any other NCAT change. |
 | `README.md` | Keep the RCDS README. The NCAT README moved to [`docs/software-laboratory.md`](../../docs/software-laboratory.md), so port the README hunks from `git diff ncat/v$Old ncat/v$New -- README.md` into that file by hand, leaving its provenance note and closing sections intact. |
+| `.editorconfig` | Keep the RCDS header comment. Adopt every NCAT rule change. |
 | `.gitignore` | Adopt NCAT's changes and keep the RCDS block at the end (site output and `.venv`). |
 | `RCDS.slnx` | Adopt NCAT's changes and keep the `LICENSE-CC-BY-4.0.txt` entry and the RCDS research projects (`RCDS.Core`, `RCDS.Rcds005.FiniteChecks`, `RCDS.Core.Tests`). |
 | `**/packages.lock.json` | Never hand-merge. Take the `main` side, then regenerate (below). |
