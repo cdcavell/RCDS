@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- RCDS-005 finite computational sanity-check artifact for P1 to P3, P5 and P6, using exhaustive deterministic finite inputs with no new dependency or workflow.
 - Bibliography entry for Birkhoff, *Lattice Theory* (revised edition, 1948), cited in the RCDS-005 record for order definitions.
 - Bibliography entry for Loomis's 1962 review of Dieudonné's *Foundations of Modern Analysis* in the *Canadian Mathematical Bulletin*, cited in the RCDS-005 record.
 - Bibliography entry for Dieudonné, *Foundations of Modern Analysis* (1960), the source for the RCDS-005 P4 norm question.
@@ -21,6 +22,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: issue #20 computational artifact environment, command, inputs, tolerance, outputs, obligation links, lexicographic counterexamples and finite/infinite limitations recorded; classified as a computational finding that does not discharge or independently review an obligation.
 - Research methodology: new claim class *Derived from local definitions*, for complete derivations from identified local conventions that make no external attribution or originality claim; its maintainer adoption and boundary against source-bearing and source-pending classes are recorded after review, and it is applied to RCDS-005 P6's positive observation factorizations.
 - RCDS-005 record: follow-ups to the P6 review record the D7 recovery-wording clarification, assign the positive P6 classification, identify why no external result is applied, distinguish P6 from P5's completed literature lookup, correct the header's finite-observation summary and link the closed drafting issue to independent review issue #21.
 - RCDS-005 record: observation comparison P6 (issue #19), with formal recovery by factorization, strict information loss for every finite coordinate projection and finite coordinate subfamily, mutual recovery between the identity and full coordinate family, recovery from all finite prefixes jointly, and explicit non-physical limitations. The argument is not independently reviewed.

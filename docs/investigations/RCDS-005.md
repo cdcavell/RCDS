@@ -230,17 +230,45 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 | ID | Statement to examine | Status | Evidence |
 | --- | --- | --- | --- |
-| P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P1](#p1-square-summability); provisional classification: reproduction of (5.3.5), independent check pending |
-| P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P2](#p2-norm-preservation), for the D3 norm; fails for the other two norms named in D3 ([counterexamples](#counterexamples-and-failed-approaches)); classification: proved, source not located (no originality inferred) |
-| P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification: proved, source not located (no originality inferred) |
+| P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P1](#p1-square-summability); provisional classification: reproduction of (5.3.5), independent check pending; [finite illustration](#finite-sanity-checks-issue-20) |
+| P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P2](#p2-norm-preservation), for the D3 norm; fails for the other two norms named in D3 ([counterexamples](#counterexamples-and-failed-approaches)); classification: proved, source not located (no originality inferred); [finite illustration](#finite-sanity-checks-issue-20) |
+| P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted; AI-assisted review found no gap; not checked by a person | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification: proved, source not located (no originality inferred); [finite illustration](#finite-sanity-checks-issue-20) |
 | P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Argument drafted; not reviewed | [Results, P4](#p4-smoothness): $u$ and $J$ are bounded linear and $C^\infty$ for the D3 norm; the same smoothness result holds for the other two equivalent product norms; provisional classification: reproduction, independent check pending |
-| P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Argument and counterexample drafted; not reviewed | [Results, P5](#p5-order): order isomorphism for the coordinatewise/product orders (proved, source not located; no originality inferred); neither order preserving nor order reflecting for the lexicographic orders (counterexample) |
-| P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Argument and counterexamples drafted; not reviewed | [Results, P6](#p6-observation-comparison): $\pi_n$ is strictly coarser than $\mathrm{id}$ and $P$ for every finite $n$; $\mathrm{id}$ and $P$ are mutually recoverable; no finite coordinate subfamily recovers either, while the full family and all finite prefixes jointly do; positive factorizations classified *derived from local definitions*, failures classified *counterexamples* |
+| P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Argument and counterexample drafted; not reviewed | [Results, P5](#p5-order): order isomorphism for the coordinatewise/product orders (proved, source not located; no originality inferred); neither order preserving nor order reflecting for the lexicographic orders (counterexample); [finite illustration and counterexample search](#finite-sanity-checks-issue-20) |
+| P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Argument and counterexamples drafted; not reviewed | [Results, P6](#p6-observation-comparison): $\pi_n$ is strictly coarser than $\mathrm{id}$ and $P$ for every finite $n$; $\mathrm{id}$ and $P$ are mutually recoverable; no finite coordinate subfamily recovers either, while the full family and all finite prefixes jointly do; positive factorizations classified *derived from local definitions*, failures classified *counterexamples*; [finite illustration and boundary](#finite-sanity-checks-issue-20) |
 | P7 | Prior art: whether the construction, or each of P1 to P5, is already established in the literature. | Completed 2026-12-13 (bounded search; stopping point recorded) | [Prior literature](#prior-literature): ingredients for P1, P2 and P4 and definitions for P5 located in checked sources; the statements of P2, P3 and P5 for $u$ not located in the [final search pass](#final-search-pass-2026-12-13); the map itself not named in a checked source |
 
 ## Computational artifacts
 
-None yet. Any finite computational check will be recorded here with the obligation it relates to, and is kept separate from the infinite-dimensional argument: it can illustrate an obligation or find a counterexample, but it cannot discharge any of P1 to P6.
+### Finite sanity checks (issue #20)
+
+**Artifact and classification.** [`RCDS-005-finite-checks.py`](RCDS-005-finite-checks.py) is a self-contained standard-library Python artifact. Classification: ***computational finding***. It exhaustively checks the fixed finite inputs below and exits unsuccessfully if an expected identity, order relation, collision or counterexample is absent. It illustrates P1 to P3, P5 and P6; it does not discharge, verify or change the status of an infinite-dimensional obligation.
+
+**Environment and command.** Run on Windows 11 (`10.0.26300`) with CPython 3.13.17 from PowerShell 7.7.0. No third-party Python package is used. From the repository root, the exact command was:
+
+```powershell
+python docs/investigations/RCDS-005-finite-checks.py
+```
+
+**Inputs and tolerances.** For every $0\le N\le6$, the input set is the exhaustive Cartesian power $\{-1,0,1\}^N$; no random input or seed is used. The artifact uses D8's matched finite map
+
+$$
+u_N\colon\mathbb R^N\longrightarrow
+\mathbb R^{\lceil N/2\rceil}\times\mathbb R^{\lfloor N/2\rfloor},
+$$
+
+not a dimensionally false map from $\mathbb R^N$ to $\mathbb R^N\times\mathbb R^N$. Norm-squared residuals use tolerance $10^{-12}$; all coordinate, order, round-trip and observation comparisons are exact.
+
+**Outputs by obligation.** The command returned `status: passed` and printed the following complete result counts and witnesses:
+
+- **P1:** 1,093 finite vectors had split-component lengths $\lceil N/2\rceil$ and $\lfloor N/2\rfloor$ and finite entries; no finite counterexample was found. This checks only finite membership, not square summability of an infinite sequence.
+- **P2:** the D3 Euclidean direct-sum norm-squared identity held in all 1,093 vector cases; the maximum residual was `0.0`, and no finite counterexample was found.
+- **P3:** 1,093 domain round trips $J_N(u_N(x))=x$ and all 1,093 matched product round trips $u_N(J_N(y,z))=(y,z)$ passed exactly; no finite counterexample was found.
+- **P5, coordinatewise/product orders:** the preservation-and-reflection equivalence held for all 597,871 ordered input pairs; no finite counterexample was found.
+- **P5, lexicographic orders:** the exhaustive search found both failures already proved in the record. For preservation, $x=(-1,-1,0)<_{\mathrm{lex}}x'=(-1,0,-1)$, but $u_3(x)=((-1,0),(-1))>_{\mathrm{lex}}((-1,-1),(0))=u_3(x')$. Reversing the pair witnesses failure of reflection.
+- **P6:** all 21 proper-prefix cases and all 120 proper coordinate-subfamily cases had an explicit collision between $0$ and a unit vector at an omitted coordinate. The full $N$-coordinate family was injective in each of the seven tested dimensions, $0\le N\le6$.
+
+**Finite/infinite boundary.** The P6 full-family output is deliberately different from the infinite statement: in $\mathbb R^N$, the finite family of all $N$ coordinates recovers the vector. It does not exhibit any fixed finite family that recovers an element of $\ell^2$. More generally, passing the bounded exhaustive checks supplies no evidence beyond the stated finite input sets and cannot prove the arguments under [Results](#results).
 
 ## Results
 
@@ -500,6 +528,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 - Issue #19 is closed because its P6 drafting deliverables are recorded, not because the arguments received independent review. Independent review of P4 to P6 remains open in [issue #21](https://github.com/cdcavell/RCDS/issues/21).
 - P6 concerns observations on $\ell^2$ only. Observations taken after $u$, such as $\pi_m\times\pi_k$ on $\ell^2\times\ell^2$, were not examined and would require a new obligation.
 - P6 establishes mathematical distinguishability and exact recovery on the image of an observation. It does not establish a limitation or capability of any physical observer, and no philosophical or physical interpretation is inferred.
+- The issue #20 artifact is a *computational finding* on $\{-1,0,1\}^N$ for $0\le N\le6$. Its passing cases do not discharge or independently review P1 to P3, P5 or P6, and its full-coordinate recovery in $\mathbb R^N$ is not a finite recovery result for $\ell^2$.
 - To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
 - Prior literature (P7) reached its stopping point in the [final search pass](#final-search-pass-2026-12-13): P2, P3 and the P5 statements for $u$ were not located in the checked sources. No novelty is inferred from that. P2 and P3 are classified *proved, source not located*. A person has not checked the Dieudonné or Birkhoff locators; that does not reopen the search.
 - Once the obligations are settled, state what the construction demonstrates and what it does not, and decide whether it informs RCDS-003, RCDS-006 or RCDS-007.
@@ -568,3 +597,4 @@ None.
 | 2026-12-13 | Results for P6 (issue #19): finite projections proved strictly coarser than the identity and full coordinate family; identity and full family proved mutually recoverable; no finite coordinate subfamily recovers the sequence, while the full family and all finite prefixes jointly do. Exact distinguishability, counterexamples and non-physical limitations recorded. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
 | 2026-12-13 | Follow-up after review of PR #38: recorded that D7's added phrase “recoverable from” names the existing factorization relation and that the added computability and stability wording makes its set-theoretic scope explicit; added the methodology class *derived from local definitions* and applied it to P6's positive factorizations; corrected the header to state the finite-observation outcome rather than implying a previously advanced recovery claim. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
 | 2026-12-13 | Follow-up after AI-assisted maintainer review of PR #39: by maintainer decision, retained *derived from local definitions* as a methodology class and defined its boundary against source-bearing and source-pending classes; recorded why P6 applies no external result, why P5 retains its completed-lookup classification, the clean late automated review, and issue #21 as the open independent-review path. The P6 arguments remain not independently reviewed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
+| 2026-12-13 | Finite computational sanity checks for issue #20: added a dependency-free Python artifact that exhaustively checks P1 to P3, P5 and P6 on $\{-1,0,1\}^N$ for $0\le N\le6$; recorded the environment, command, inputs, tolerance, outputs, lexicographic counterexamples and the finite/infinite boundary. Classified as a *computational finding*; no infinite-dimensional obligation discharged or reviewed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
