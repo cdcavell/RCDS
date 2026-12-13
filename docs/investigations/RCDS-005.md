@@ -242,7 +242,9 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 ### Finite sanity checks (issue #20)
 
-**Artifact and classification.** [`RCDS-005-finite-checks.py`](RCDS-005-finite-checks.py) is a self-contained standard-library Python artifact. Classification: ***computational finding***. It exhaustively checks the fixed finite inputs below and exits unsuccessfully if an expected identity, order relation, collision or counterexample is absent. It illustrates P2, P3, P5 and P6; its P1 slicing-shape check is mathematically trivial and is retained only to show how D8 divides each finite dimension. It does not discharge, verify or change the status of an infinite-dimensional obligation.
+**Superseded for reproduction 2026-12-13:** the checks were ported to C# under issue #46 and the Python script was removed from the working tree; see the [C# port](#finite-sanity-checks-c-port-issue-46) below for current run instructions. This entry is kept unchanged as the record of the original run, except that the artifact link now points to the source pinned at the commit that was run.
+
+**Artifact and classification.** [`RCDS-005-finite-checks.py`](https://github.com/cdcavell/RCDS/blob/66354de3156adbc3e234f148f45c4a11f00b33f0/docs/investigations/RCDS-005-finite-checks.py) (source at commit `66354de3156adbc3e234f148f45c4a11f00b33f0`) is a self-contained standard-library Python artifact. Classification: ***computational finding***. It exhaustively checks the fixed finite inputs below and exits unsuccessfully if an expected identity, order relation, collision or counterexample is absent. It illustrates P2, P3, P5 and P6; its P1 slicing-shape check is mathematically trivial and is retained only to show how D8 divides each finite dimension. It does not discharge, verify or change the status of an infinite-dimensional obligation.
 
 **Environment, runner and command.** OpenAI Codex, not the maintainer, ran the corrected artifact at commit `66354de3156adbc3e234f148f45c4a11f00b33f0` on Windows 11 (`10.0.26300`) with CPython 3.13.17 from PowerShell 7.7.0. No third-party Python package is used. From the repository root, the exact command was:
 
@@ -271,6 +273,55 @@ not a dimensionally false map from $\mathbb R^N$ to $\mathbb R^N\times\mathbb R^
 - **P6:** all 21 proper-prefix cases and all 120 proper coordinate-subfamily cases had an explicit collision between $0$ and a unit vector at an omitted coordinate. The full $N$-coordinate family was injective in each of the seven tested dimensions, $0\le N\le6$.
 
 **Finite/infinite boundary.** The P6 full-family output is deliberately different from the infinite statement: in $\mathbb R^N$, the finite family of all $N$ coordinates recovers the vector. It does not exhibit any fixed finite family that recovers an element of $\ell^2$. More generally, passing the bounded exhaustive checks supplies no evidence beyond the stated finite input sets and cannot prove the arguments under [Results](#results).
+
+### Finite sanity checks, C# port (issue #46)
+
+**Artifact and classification.** The checks of the [issue #20 entry](#finite-sanity-checks-issue-20) were ported to C# under issue #46, as the [implementation-language policy](../../AGENTS.md#implementation-language) requires for RCDS computation. Classification: ***computational finding***, unchanged. The port adds no check and removes none, and it does not discharge, verify or change the status of an infinite-dimensional obligation.
+
+- [`src/RCDS.Core/Rcds005/`](../../src/RCDS.Core/Rcds005/): the finite maps and orders (`FiniteVectors.cs`: enumeration, even/odd split $u_N$, interleaving $J_N$, squared norms, coordinatewise and lexicographic orders on both spaces, coordinate restrictions, unit vectors, coordinate subsets) and the checks and report (`FiniteChecks.cs`, `FiniteChecksReport.cs`, `OrderWitness.cs`). `RCDS.Core` has no package dependencies.
+- [`src/RCDS.Rcds005.FiniteChecks/`](../../src/RCDS.Rcds005.FiniteChecks/): a console runner that prints the JSON report and exits with code 1 if a required identity, equivalence, collision or expected counterexample is missing.
+- [`tests/RCDS.Core.Tests/Rcds005/`](../../tests/RCDS.Core.Tests/Rcds005/): unit tests named by obligation, regression tests that assert the issue #20 counts and witnesses, a determinism test, and a test that compares the parsed C# report with the Python reference output described below.
+
+No Python, external process or other language runtime is invoked by the C# code.
+
+**Inputs and arithmetic.** As in the issue #20 entry: every vector of $\{-1,0,1\}^N$ for each $N$ from 0 through 6, including the empty vector at $N=0$, enumerated exhaustively in the same deterministic order (last coordinate varying fastest), with the D8 component lengths $\lceil N/2\rceil$ and $\lfloor N/2\rfloor$. No random input or seed is used. Arithmetic is exact `int` integer arithmetic; the squared norm uses checked arithmetic, so an overflow would fail the run rather than wrap. No floating-point value or tolerance is used.
+
+**Run instructions.** From the repository root, with the .NET SDK pinned in `global.json`:
+
+```shell
+dotnet run --project src/RCDS.Rcds005.FiniteChecks --configuration Release
+```
+
+The command prints the report to standard output. The checks also run as part of `dotnet test --solution ./RCDS.slnx`, so the existing build-and-test workflow runs them on every pull request; no workflow was added.
+
+**Environment and runner.** Claude (Anthropic AI, Claude Code), not the maintainer, ran the port on 2026-12-13 in a cloud Linux container: Ubuntu 24.04.5 LTS, x86_64, .NET SDK 10.0.404, runtime Microsoft.NETCore.App 10.0.15. Source: branch commit `RUN_COMMIT` of the pull request that adds this entry (merged by squash, so the commit on `main` has a different hash). Commands, from the repository root:
+
+```shell
+dotnet restore ./RCDS.slnx --locked-mode
+dotnet build ./RCDS.slnx --configuration Release --no-restore -warnaserror
+dotnet test --solution ./RCDS.slnx --configuration Release --no-build
+dotnet run --project src/RCDS.Rcds005.FiniteChecks --configuration Release --no-build
+```
+
+The build had no warnings or errors and all tests passed. The runner exited with code 0 and printed `status: passed`.
+
+**Outputs by obligation.** Identical to the issue #20 entry:
+
+- **P1:** 1,093 vectors with the D8 component lengths (trivial shape check).
+- **P2:** 1,093 exact squared-norm identities; maximum difference `0`; no counterexample.
+- **P3:** 1,093 domain round trips $J_N(u_N(x))=x$ and 1,093 matched product round trips $u_N(J_N(y,z))=(y,z)$; no counterexample.
+- **P5, coordinatewise/product orders:** preservation and reflection agree for all 597,871 ordered pairs; no counterexample.
+- **P5, lexicographic orders:** the first preservation failure found is $x=(-1,-1,0)$, $x'=(-1,0,-1)$, with splits $((-1,0),(-1))$ and $((-1,-1),(0))$; the first reflection failure is the reversed pair.
+- **P6:** collisions between $0$ and an omitted-coordinate unit vector for all 21 proper prefixes and all 120 proper coordinate subfamilies; the full $N$-coordinate family was injective in all seven dimensions $0\le N\le6$.
+
+**Comparison with the Python artifact.** The reference output was captured from the Python source at commit `66354de3156adbc3e234f148f45c4a11f00b33f0` (SHA-256 `cae77f5da0f2ef3deb3b1de85012cb63f177e0a7a46de464fc61f322a36846d5`), extracted with `git show` into an otherwise empty directory and run in isolated mode, `python3 -I finite-checks.py`, with CPython 3.13.18 in the same container. It exited with code 0. The reference output is kept as the test fixture [`rcds-005-finite-checks.python-66354de.json`](../../tests/RCDS.Core.Tests/Rcds005/rcds-005-finite-checks.python-66354de.json).
+
+- Parsed comparison of the complete output, ignoring formatting and key order: equal (checked by the `Json_EqualsPythonReferenceOutput_IgnoringFormattingAndKeyOrder` test and separately by Python's `json` module).
+- Byte comparison: the C# output is byte-identical to the Python output; both have SHA-256 `54c65fe87a6bf1766edd54136f49ace0fea67afc3a3af5d67c65f32c785ffecf`. Byte identity is not required by issue #46 and is not asserted by a test.
+- Determinism: two further C# runs gave the same bytes. One of them ran with `python` and `python3` replaced on `PATH` by a program that always fails, and still exited with code 0.
+- As a check that the comparison test can fail, one count in the built copy of the fixture was changed by one (597,871 to 597,870); the comparison test then failed and the other tests passed. The fixture was restored afterwards.
+
+No discrepancy between the C# and Python results was found, so no expected value was changed. The comparison establishes agreement between two implementations on the stated finite inputs only; it is not an independent check of the mathematics and adds nothing to the [Results](#results) or to the review in issue #21.
 
 ## Results
 
@@ -530,7 +581,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 - Issue #19 is closed because its P6 drafting deliverables are recorded, not because the arguments received independent review. Independent review of P4 to P6 remains open in [issue #21](https://github.com/cdcavell/RCDS/issues/21).
 - P6 concerns observations on $\ell^2$ only. Observations taken after $u$, such as $\pi_m\times\pi_k$ on $\ell^2\times\ell^2$, were not examined and would require a new obligation.
 - P6 establishes mathematical distinguishability and exact recovery on the image of an observation. It does not establish a limitation or capability of any physical observer, and no philosophical or physical interpretation is inferred.
-- The issue #20 artifact is a *computational finding* on $\{-1,0,1\}^N$ for $0\le N\le6$. Its passing cases do not discharge or independently review P1 to P3, P5 or P6, and its full-coordinate recovery in $\mathbb R^N$ is not a finite recovery result for $\ell^2$.
+- The issue #20 artifact and its C# port (issue #46) are *computational findings* on $\{-1,0,1\}^N$ for $0\le N\le6$. Their passing cases do not discharge or independently review P1 to P3, P5 or P6, and their full-coordinate recovery in $\mathbb R^N$ is not a finite recovery result for $\ell^2$.
 - **Superseded 2026-12-13:** To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim. The [final search pass](#final-search-pass-2026-12-13) covered index-set bijections and did not locate a qualifying source.
 - Prior literature (P7) reached its stopping point in the [final search pass](#final-search-pass-2026-12-13): P2, P3 and the P5 statements for $u$ were not located in the checked sources. No novelty is inferred from that. P2 and P3 are classified *proved, source not located*. A person has not checked the Dieudonné or Birkhoff locators; that does not reopen the search.
 - Once the obligations are settled, state what the construction demonstrates and what it does not, and decide whether it informs RCDS-003, RCDS-006 or RCDS-007.
@@ -602,3 +653,4 @@ None.
 | 2026-12-13 | Finite computational sanity checks for issue #20: added a dependency-free Python artifact that exhaustively checks P1 to P3, P5 and P6 on $\{-1,0,1\}^N$ for $0\le N\le6$; recorded the environment, command, inputs, tolerance, outputs, lexicographic counterexamples and the finite/infinite boundary. Classified as a *computational finding*; no infinite-dimensional obligation discharged or reviewed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
 | 2026-12-13 | Correction after AI-assisted maintainer review of PR #41: marked the P1 slicing check as trivial; replaced the unused floating-point tolerance with exact integer equality; named OpenAI Codex as the runner; pinned the corrected one-time output to artifact commit `66354de3156adbc3e234f148f45c4a11f00b33f0`; recorded that CI does not rerun it under the infrastructure freeze; and renamed the ambiguous JSON `dimensions` field to `dimension_range_inclusive`. No obligation status changed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
 | 2026-12-13 | Corrected the PR #32 review attribution: review 6316432792 was posted by the automated Copilot reviewer, not the maintainer; only the Codex-assisted comment was a maintainer self-review. Neither independently verifies the arguments. Drafted with AI assistance (OpenAI) for maintainer review. |
+| 2026-12-13 | Finite computational sanity checks ported to C# (issue #46): `src/RCDS.Core/Rcds005/`, runner `src/RCDS.Rcds005.FiniteChecks/` and tests `tests/RCDS.Core.Tests/Rcds005/`; complete output compared with the Python reference captured from commit `66354de3156adbc3e234f148f45c4a11f00b33f0` (parsed-equal and byte-identical, no discrepancy); Python script removed, the issue #20 entry kept with its artifact link pinned to that commit and marked superseded for reproduction. Still a *computational finding*; no obligation discharged or reviewed. Drafted with AI assistance (Claude) for maintainer review. |

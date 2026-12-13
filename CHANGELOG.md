@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- RCDS research code in C#: the dependency-free `src/RCDS.Core` library, the `src/RCDS.Rcds005.FiniteChecks` runner and `tests/RCDS.Core.Tests`, holding the RCDS-005 finite computational sanity checks ported from Python (issue #46). The C# report matches the original Python output exactly. The tests run in the existing build-and-test workflow; no workflow or package dependency of `RCDS.Core` was added.
 - RCDS-005 finite computational sanity-check artifact for P1 to P3, P5 and P6, using exhaustive deterministic finite inputs and exact integer arithmetic with no new dependency or workflow; P1's slicing-shape check is explicitly trivial.
 - Bibliography entry for Birkhoff, *Lattice Theory* (revised edition, 1948), cited in the RCDS-005 record for order definitions.
 - Bibliography entry for Loomis's 1962 review of Dieudonné's *Foundations of Modern Analysis* in the *Canadian Mathematical Bulletin*, cited in the RCDS-005 record.
@@ -22,6 +23,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- README, `AGENTS.md`, `src/README.md`, `tests/README.md` and the RCDS-005 record name the C# research projects and point current run instructions to C#; the record keeps the issue #20 Python run with its source pinned to commit `66354de` (issue #46).
 - `AGENTS.md`, `CONTRIBUTING.md` and `README.md` require C# on .NET for all RCDS engine functionality, computational experiments and engine tests, with one engine implementation and no delegation of RCDS computation to another language. Other languages may support builds, CI, documentation, presentation and visualization of engine results (issue #45). Documentation only; the existing Python RCDS-005 artifact is migrated under issue #46.
 - RCDS-005 record: corrected the attribution of the automated Copilot review of PR #32, distinguishing it from the AI-assisted maintainer self-review.
 - RCDS-005 record: issue #20 computational artifact environment, AI runner, exact command and arithmetic, inclusive dimension range, outputs, obligation links, lexicographic counterexamples, commit-pinned one-time run, absence of an automated rerun and finite/infinite limitations recorded; classified as a computational finding that does not discharge or independently review an obligation.
@@ -46,6 +48,10 @@ Release entries describe software, infrastructure and documentation changes. The
 - Research methodology: an explicit traceability chain (question, definitions, prior literature, proof obligations, computational artifact, result, limitations, review status, manuscript section). The investigation record template follows it, and the RCDS-005 record lists its validation targets as proof obligations.
 - `RESEARCH_STATUS.md` and the roadmap record that completing RCDS-005 is the current priority and that new infrastructure is frozen unless a research need exposes a gap.
 - Dual licensing: code stays under the MIT License, and documentation (`docs/`, the root Markdown documents, the bibliography and the generated site pages) is licensed under CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`). The scope is set out in the README's License section; site footers, `CONTRIBUTING.md`, `CITATION.cff` and `.zenodo.json` say so.
+
+### Removed
+
+- `docs/investigations/RCDS-005-finite-checks.py`, the Python RCDS-005 finite-check script, after its C# port was shown to give the same output (issue #46). Its source stays available at commit `66354de`, linked from the RCDS-005 record.
 
 ### Dependencies
 

@@ -1,0 +1,110 @@
+{
+  "artifact": "RCDS-005 finite computational sanity checks",
+  "classification": "computational finding",
+  "inputs": {
+    "alphabet": [
+      -1,
+      0,
+      1
+    ],
+    "arithmetic": "exact integer",
+    "dimension_range_inclusive": [
+      0,
+      6
+    ],
+    "enumeration": "exhaustive",
+    "random_seed": null
+  },
+  "limitations": [
+    "Only finite vectors over the fixed alphabet were checked.",
+    "The P1 check only confirms finite slicing shapes and is mathematically trivial.",
+    "Passing checks do not prove or verify an infinite-dimensional obligation.",
+    "In R^N the full N-coordinate family recovers the vector; this does not provide a fixed finite family that recovers an element of l2."
+  ],
+  "results": {
+    "P1": {
+      "interpretation": "trivial finite slicing-shape illustration only",
+      "trivial_split_shape_cases": 1093
+    },
+    "P2": {
+      "counterexamples": 0,
+      "direct_sum_norm_squared_cases": 1093,
+      "max_exact_norm_squared_difference": 0
+    },
+    "P3": {
+      "counterexamples": 0,
+      "domain_round_trip_cases": 1093,
+      "product_round_trip_cases": 1093
+    },
+    "P5": {
+      "coordinatewise_counterexamples": 0,
+      "coordinatewise_order_pair_cases": 597871,
+      "lexicographic_preservation_counterexample": {
+        "left": [
+          -1,
+          -1,
+          0
+        ],
+        "right": [
+          -1,
+          0,
+          -1
+        ],
+        "split_left": [
+          [
+            -1,
+            0
+          ],
+          [
+            -1
+          ]
+        ],
+        "split_right": [
+          [
+            -1,
+            -1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "lexicographic_reflection_counterexample": {
+        "left": [
+          -1,
+          0,
+          -1
+        ],
+        "right": [
+          -1,
+          -1,
+          0
+        ],
+        "split_left": [
+          [
+            -1,
+            -1
+          ],
+          [
+            0
+          ]
+        ],
+        "split_right": [
+          [
+            -1,
+            0
+          ],
+          [
+            -1
+          ]
+        ]
+      }
+    },
+    "P6": {
+      "full_finite_coordinate_family_injective_dimensions": 7,
+      "proper_coordinate_subfamily_collision_cases": 120,
+      "proper_prefix_collision_cases": 21
+    }
+  },
+  "status": "passed"
+}

@@ -51,7 +51,7 @@ C# is the primary language of RCDS. Implement all RCDS engine functionality in C
 - Code is under the [MIT License](LICENSE.txt) and documentation under [CC BY 4.0](LICENSE-CC-BY-4.0.txt); see the [License section of the README](README.md#license).
 - Commit `packages.lock.json` changes with any dependency change; restore with `dotnet restore --locked-mode`.
 - Inherited NCAT code is infrastructure, not research output; see [src/README.md](src/README.md) and [tests/README.md](tests/README.md).
-- Planned, not yet in the repository: RCDS research code in a separate, dependency-free `RCDS.Core` project, with tests that name the proof obligation they relate to and use fixed seeds wherever randomness is involved.
+- RCDS research code lives in the dependency-free `src/RCDS.Core` project (no package references), with runners in separate, clearly named projects such as `src/RCDS.Rcds005.FiniteChecks`. Its tests live in `tests/RCDS.Core.Tests`, name the proof obligation they relate to and use fixed seeds wherever randomness is involved. See [src/README.md](src/README.md).
 
 ## Conduct
 
