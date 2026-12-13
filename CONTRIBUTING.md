@@ -14,6 +14,14 @@ The rules in [AGENTS.md](AGENTS.md) apply to every contributor, human or AI. In 
 - Ask the maintainer before any outward-facing or irreversible action, such as tags, releases, Zenodo archival or ruleset changes.
 - Any comment, review, issue, pull request description or commit message that an AI posted, drafted or wrote must say so in the text itself, even when a human requested it, edited it or posts it.
 
+## Implementation language policy
+
+Implement the RCDS engine, computational experiments and associated automated tests in C# using .NET. Contributions that introduce a second engine implementation or delegate RCDS computation to another language will not be accepted.
+
+Other languages may support repository operations, documentation, presentation and visualization as long as they do not implement or duplicate engine behavior.
+
+See [Implementation language](AGENTS.md#implementation-language) for the full policy, including guidance on native dependencies.
+
 ## Proposing work
 
 Open an issue describing the research question, primary sources, relevant definitions and assumptions, expected deliverables, and how the result can be checked. Identify whether the work reproduces a published result, investigates an open question, or proposes an extension. Do not describe a question as open in the literature without checking its current status.
