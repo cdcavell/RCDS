@@ -44,10 +44,13 @@ A link that has not been reached yet is recorded as such rather than left out, s
 | Computational finding | Reproducible inputs, procedure, output and limitations |
 | Candidate original result | Complete argument, prior-art review and explicit novelty caveat |
 | Interpretation | Clearly separated philosophical or physical discussion |
+| Derived from local definitions | Complete derivation from identified local conventions or definitions, with no external attribution or originality claim |
 | Unclassified: source pending | Complete argument, the open literature lookup that will settle the class, and an explicit statement that no originality is claimed |
 | Proved, source not located | Complete argument, the completed literature lookup with its scope and stopping point, and an explicit statement that no originality is inferred |
 
 *Unclassified: source pending* is temporary. It is for a claim that has a complete argument and is expected to be a standard result, but whose source has not been located yet. It is allowed only while a lookup for that claim is open, and the record names the lookup (for example an issue). When the lookup ends, the class is replaced. If a source is found, the claim becomes a *reproduction*, which still requires the independent check of the derivation. If the lookup ends without a source, the claim becomes *proved, source not located*: the record states that no source was located in the checked sources and that no originality is inferred from that absence, and no novelty review follows. It never becomes a *reproduction* without a source. A *candidate original result* needs its own explicit novelty claim and prior-art review; a failed lookup is not one.
+
+*Derived from local definitions* is for a result obtained by applying conventions or definitions chosen within the investigation, rather than reproducing or extending an externally attributed theorem. The record identifies those local premises and gives the derivation. This class makes no literature-status or originality claim; it cannot be used to avoid attribution when an external result is actually being applied.
 
 A proof must justify each inference under its stated assumptions. Numerical agreement is not a general proof; a failed test is not a counterexample unless the tested instance satisfies the hypotheses. Formal verification claims must identify the proof system and trusted assumptions.
 
