@@ -10,14 +10,12 @@ from __future__ import annotations
 
 import itertools
 import json
-import math
 from collections.abc import Iterable, Iterator, Sequence
 from typing import Any
 
 
 ALPHABET = (-1, 0, 1)
 MAX_DIMENSION = 6
-NORM_SQUARED_TOLERANCE = 1e-12
 
 Vector = tuple[int, ...]
 SplitVector = tuple[Vector, Vector]
@@ -115,7 +113,7 @@ def run_checks() -> dict[str, Any]:
     coordinatewise_pair_cases = 0
     prefix_counterexample_cases = 0
     proper_coordinate_subset_cases = 0
-    max_norm_squared_residual = 0.0
+    max_exact_norm_squared_difference = 0
     lexicographic_preservation_witness: dict[str, Any] | None = None
     lexicographic_reflection_witness: dict[str, Any] | None = None
 
@@ -126,17 +124,15 @@ def run_checks() -> dict[str, Any]:
         for vector in vectors:
             even, odd = split(vector)
 
-            # P1 (finite illustration): both split components are finite vectors.
+            # P1 (trivial finite illustration): slicing has the D8 component shapes.
             expected_lengths = ((dimension + 1) // 2, dimension // 2)
             if (len(even), len(odd)) != expected_lengths:
                 raise AssertionError("P1 finite split length check failed")
-            if not all(math.isfinite(value) for value in even + odd):
-                raise AssertionError("P1 finite component check failed")
 
-            # P2: the D3 Euclidean direct-sum norm identity.
+            # P2: the D3 Euclidean direct-sum norm identity, in exact integers.
             residual = abs(norm_squared(vector) - norm_squared(even) - norm_squared(odd))
-            max_norm_squared_residual = max(max_norm_squared_residual, float(residual))
-            if residual > NORM_SQUARED_TOLERANCE:
+            max_exact_norm_squared_difference = max(max_exact_norm_squared_difference, residual)
+            if residual != 0:
                 raise AssertionError("P2 finite norm-squared identity failed")
 
             # P3, domain side: J_N(u_N(x)) = x.
@@ -213,19 +209,19 @@ def run_checks() -> dict[str, Any]:
         "classification": "computational finding",
         "inputs": {
             "alphabet": list(ALPHABET),
-            "dimensions": [0, MAX_DIMENSION],
+            "arithmetic": "exact integer",
+            "dimension_range_inclusive": [0, MAX_DIMENSION],
             "enumeration": "exhaustive",
             "random_seed": None,
-            "norm_squared_tolerance": NORM_SQUARED_TOLERANCE,
         },
         "results": {
             "P1": {
-                "finite_split_membership_cases": vector_cases,
-                "counterexamples": 0,
+                "interpretation": "trivial finite slicing-shape illustration only",
+                "trivial_split_shape_cases": vector_cases,
             },
             "P2": {
                 "direct_sum_norm_squared_cases": vector_cases,
-                "max_norm_squared_residual": max_norm_squared_residual,
+                "max_exact_norm_squared_difference": max_exact_norm_squared_difference,
                 "counterexamples": 0,
             },
             "P3": {
@@ -247,6 +243,7 @@ def run_checks() -> dict[str, Any]:
         },
         "limitations": [
             "Only finite vectors over the fixed alphabet were checked.",
+            "The P1 check only confirms finite slicing shapes and is mathematically trivial.",
             "Passing checks do not prove or verify an infinite-dimensional obligation.",
             "In R^N the full N-coordinate family recovers the vector; this does not "
             "provide a fixed finite family that recovers an element of l2.",
