@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Status | Active |
-| Classification | None final. Arguments for P1 to P6 drafted (2026-12-13), not checked by a person; P1 and P4 provisional (reproduction); P2, P3 and the coordinatewise P5 result proved, source not located (no originality inferred); the positive P6 factorizations derived from local definitions; P6 answered negatively for every finite coordinate family, and the lexicographic P5 claim refuted (counterexamples). |
+| Classification | Arguments for P1 to P6 drafted (2026-12-13), not checked by a person; P1 and P4 provisional (reproduction); P2, P3 and the coordinatewise P5 result proved, source not located (no originality inferred); the positive P6 factorizations derived from local definitions; P6 answered negatively for every finite coordinate family, and the lexicographic P5 claim refuted (counterexamples). |
 | Contributors | Christopher D. Cavell |
 | Review | Definitions (PR #28), prior literature (PR #30) and the P1 to P3 results (PR #32) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12 and 2026-12-13) and an automated Copilot review of PR #32; P4 to P6 not reviewed |
 
@@ -531,7 +531,7 @@ So $u$ is not norm-preserving under either of those norms. Classification: *coun
 - P6 concerns observations on $\ell^2$ only. Observations taken after $u$, such as $\pi_m\times\pi_k$ on $\ell^2\times\ell^2$, were not examined and would require a new obligation.
 - P6 establishes mathematical distinguishability and exact recovery on the image of an observation. It does not establish a limitation or capability of any physical observer, and no philosophical or physical interpretation is inferred.
 - The issue #20 artifact is a *computational finding* on $\{-1,0,1\}^N$ for $0\le N\le6$. Its passing cases do not discharge or independently review P1 to P3, P5 or P6, and its full-coordinate recovery in $\mathbb R^N$ is not a finite recovery result for $\ell^2$.
-- To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim.
+- **Superseded 2026-12-13:** To examine under P7: whether $u$ coincides with the map induced by a bijection between $\mathbb{N}$ and two disjoint copies of $\mathbb{N}$, which may locate the construction in standard literature. This is a lead, not a claim. The [final search pass](#final-search-pass-2026-12-13) covered index-set bijections and did not locate a qualifying source.
 - Prior literature (P7) reached its stopping point in the [final search pass](#final-search-pass-2026-12-13): P2, P3 and the P5 statements for $u$ were not located in the checked sources. No novelty is inferred from that. P2 and P3 are classified *proved, source not located*. A person has not checked the Dieudonné or Birkhoff locators; that does not reopen the search.
 - Once the obligations are settled, state what the construction demonstrates and what it does not, and decide whether it informs RCDS-003, RCDS-006 or RCDS-007.
 
