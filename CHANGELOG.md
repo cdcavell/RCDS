@@ -21,6 +21,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: P5 proof work now points to issue #18 instead of #19, and independent human review of P1 to P3 is recorded as deferred to issue #21.
 - RCDS-005 record: final bounded literature pass for issue #16, with search scope, catalogue queries, access limits and stopping point. Order definitions for P5 located in Birkhoff (1948). The statements of P2, P3 and P5 for the map were not located, and no novelty is inferred from that.
 - Research methodology: new temporary claim class *Unclassified: source pending*, for a claim with a complete argument whose expected standard source has not been located yet. It is allowed only while a named lookup is open and is replaced when the lookup ends: by *reproduction* if a source is found, otherwise by review as a possible candidate original result.
 - RCDS-005 record: P2 and P3 classified *unclassified: source pending*, with the literature lookup (issue #16) as the open lookup; the (5.3.4) locator added to the checked sources; the PR #32 review logged.
