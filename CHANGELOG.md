@@ -22,6 +22,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- `AGENTS.md`, `CONTRIBUTING.md` and `README.md` require C# on .NET for all RCDS engine functionality, computational experiments and engine tests, with one engine implementation and no delegation of RCDS computation to another language. Other languages may support builds, CI, documentation, presentation and visualization of engine results (issue #45). Documentation only; the existing Python RCDS-005 artifact is migrated under issue #46.
 - RCDS-005 record: corrected the attribution of the automated Copilot review of PR #32, distinguishing it from the AI-assisted maintainer self-review.
 - RCDS-005 record: issue #20 computational artifact environment, AI runner, exact command and arithmetic, inclusive dimension range, outputs, obligation links, lexicographic counterexamples, commit-pinned one-time run, absence of an automated rerun and finite/infinite limitations recorded; classified as a computational finding that does not discharge or independently review an obligation.
 - Research methodology: new claim class *Derived from local definitions*, for complete derivations from identified local conventions that make no external attribution or originality claim; its maintainer adoption and boundary against source-bearing and source-pending classes are recorded after review, and it is applied to RCDS-005 P6's positive observation factorizations.

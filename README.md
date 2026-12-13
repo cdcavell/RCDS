@@ -80,6 +80,10 @@ dotnet run --project src/RCDS.Web
 
 The [software laboratory](docs/software-laboratory.md) document covers the inherited scaffold in full: template options, authentication and endpoint access, data access and migrations, Docker Compose, configuration and health checks. The [project site README](site/README.md) explains how to build the site locally, and [repository controls](eng/repository-controls/README.md) cover the branch model and rulesets.
 
+### Implementation language
+
+RCDS uses C# and .NET for all engine functionality and engine tests. Other languages may support repository operations and presentation. See the [contribution guidelines](CONTRIBUTING.md#implementation-language-policy) for details.
+
 ## License
 
 Copyright (c) 2026 Christopher D. Cavell. RCDS is dual-licensed by content type:

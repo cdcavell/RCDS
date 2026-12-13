@@ -32,6 +32,17 @@ GitHub issues are execution units. The investigation record is the authority: a 
 - Infrastructure is frozen: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Dependency and security maintenance continues. See the [current priority](RESEARCH_STATUS.md#current-priority).
 - RCDS-005 comes first. Do not open or expand other investigations until it is complete.
 
+## Implementation language
+
+C# is the primary language of RCDS. Implement all RCDS engine functionality in C# using .NET.
+
+- Write RCDS mathematical models, computational algorithms, numerical methods, simulations, state transitions and computational research experiments in C#.
+- Write engine unit, integration and regression tests in C#.
+- Maintain a single engine implementation. Do not add parallel implementations in another language or delegate RCDS computations to scripts, external processes or other language runtimes.
+- Other languages may support builds, deployment, CI, repository maintenance, documentation, user interface presentation and visualization of results produced by the C# engine. Supporting code must never implement, replace or duplicate engine behavior.
+- Established .NET libraries may use native dependencies for general-purpose operations such as linear algebra. This allowance does not extend to RCDS-specific logic written in another language.
+- If the boundary is unclear, default to C# and ask the maintainer before introducing another language.
+
 ## Repository conventions
 
 - `ncat-baseline` holds only pristine NetCoreApplicationTemplate releases and never receives RCDS changes. Refresh it only by following the [run sheet](eng/repository-controls/refresh-ncat-baseline.md).
