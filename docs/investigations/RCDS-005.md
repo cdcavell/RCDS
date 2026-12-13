@@ -242,27 +242,29 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 ### Finite sanity checks (issue #20)
 
-**Artifact and classification.** [`RCDS-005-finite-checks.py`](RCDS-005-finite-checks.py) is a self-contained standard-library Python artifact. Classification: ***computational finding***. It exhaustively checks the fixed finite inputs below and exits unsuccessfully if an expected identity, order relation, collision or counterexample is absent. It illustrates P1 to P3, P5 and P6; it does not discharge, verify or change the status of an infinite-dimensional obligation.
+**Artifact and classification.** [`RCDS-005-finite-checks.py`](RCDS-005-finite-checks.py) is a self-contained standard-library Python artifact. Classification: ***computational finding***. It exhaustively checks the fixed finite inputs below and exits unsuccessfully if an expected identity, order relation, collision or counterexample is absent. It illustrates P2, P3, P5 and P6; its P1 slicing-shape check is mathematically trivial and is retained only to show how D8 divides each finite dimension. It does not discharge, verify or change the status of an infinite-dimensional obligation.
 
-**Environment and command.** Run on Windows 11 (`10.0.26300`) with CPython 3.13.17 from PowerShell 7.7.0. No third-party Python package is used. From the repository root, the exact command was:
+**Environment, runner and command.** OpenAI Codex, not the maintainer, ran the corrected artifact at commit `66354de3156adbc3e234f148f45c4a11f00b33f0` on Windows 11 (`10.0.26300`) with CPython 3.13.17 from PowerShell 7.7.0. No third-party Python package is used. From the repository root, the exact command was:
 
 ```powershell
 python docs/investigations/RCDS-005-finite-checks.py
 ```
 
-**Inputs and tolerances.** For every $0\le N\le6$, the input set is the exhaustive Cartesian power $\{-1,0,1\}^N$; no random input or seed is used. The artifact uses D8's matched finite map
+The artifact is not run by an automated workflow. Under the infrastructure freeze, this PR does not add one; the output below is a one-time result pinned to the stated artifact commit. A later artifact change requires a manual rerun and a new record entry before its output can be treated as current.
+
+**Inputs and arithmetic.** The JSON field `dimension_range_inclusive: [0, 6]` means every integer dimension from 0 through 6. For each of those dimensions, the input set is the exhaustive Cartesian power $\{-1,0,1\}^N$; no random input or seed is used. The artifact uses D8's matched finite map
 
 $$
 u_N\colon\mathbb R^N\longrightarrow
 \mathbb R^{\lceil N/2\rceil}\times\mathbb R^{\lfloor N/2\rfloor},
 $$
 
-not a dimensionally false map from $\mathbb R^N$ to $\mathbb R^N\times\mathbb R^N$. Norm-squared residuals use tolerance $10^{-12}$; all coordinate, order, round-trip and observation comparisons are exact.
+not a dimensionally false map from $\mathbb R^N$ to $\mathbb R^N\times\mathbb R^N$. All values and norm squares are integers, so the norm-squared identity and all coordinate, order, round-trip and observation comparisons use exact equality. No floating-point tolerance is used.
 
 **Outputs by obligation.** The command returned `status: passed` and printed the following complete result counts and witnesses:
 
-- **P1:** 1,093 finite vectors had split-component lengths $\lceil N/2\rceil$ and $\lfloor N/2\rfloor$ and finite entries; no finite counterexample was found. This checks only finite membership, not square summability of an infinite sequence.
-- **P2:** the D3 Euclidean direct-sum norm-squared identity held in all 1,093 vector cases; the maximum residual was `0.0`, and no finite counterexample was found.
+- **P1:** 1,093 finite vectors had the slicing shapes $\lceil N/2\rceil$ and $\lfloor N/2\rfloor$. This is a trivial check of Python slicing and D8's finite dimensions, not a meaningful counterexample search and not an illustration of square summability for an infinite sequence.
+- **P2:** the D3 Euclidean direct-sum norm-squared identity held by exact integer equality in all 1,093 vector cases; the maximum exact difference was `0`, and no finite counterexample was found.
 - **P3:** 1,093 domain round trips $J_N(u_N(x))=x$ and all 1,093 matched product round trips $u_N(J_N(y,z))=(y,z)$ passed exactly; no finite counterexample was found.
 - **P5, coordinatewise/product orders:** the preservation-and-reflection equivalence held for all 597,871 ordered input pairs; no finite counterexample was found.
 - **P5, lexicographic orders:** the exhaustive search found both failures already proved in the record. For preservation, $x=(-1,-1,0)<_{\mathrm{lex}}x'=(-1,0,-1)$, but $u_3(x)=((-1,0),(-1))>_{\mathrm{lex}}((-1,-1),(0))=u_3(x')$. Reversing the pair witnesses failure of reflection.
@@ -598,3 +600,4 @@ None.
 | 2026-12-13 | Follow-up after review of PR #38: recorded that D7's added phrase “recoverable from” names the existing factorization relation and that the added computability and stability wording makes its set-theoretic scope explicit; added the methodology class *derived from local definitions* and applied it to P6's positive factorizations; corrected the header to state the finite-observation outcome rather than implying a previously advanced recovery claim. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
 | 2026-12-13 | Follow-up after AI-assisted maintainer review of PR #39: by maintainer decision, retained *derived from local definitions* as a methodology class and defined its boundary against source-bearing and source-pending classes; recorded why P6 applies no external result, why P5 retains its completed-lookup classification, the clean late automated review, and issue #21 as the open independent-review path. The P6 arguments remain not independently reviewed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
 | 2026-12-13 | Finite computational sanity checks for issue #20: added a dependency-free Python artifact that exhaustively checks P1 to P3, P5 and P6 on $\{-1,0,1\}^N$ for $0\le N\le6$; recorded the environment, command, inputs, tolerance, outputs, lexicographic counterexamples and the finite/infinite boundary. Classified as a *computational finding*; no infinite-dimensional obligation discharged or reviewed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
+| 2026-12-13 | Correction after AI-assisted maintainer review of PR #41: marked the P1 slicing check as trivial; replaced the unused floating-point tolerance with exact integer equality; named OpenAI Codex as the runner; pinned the corrected one-time output to artifact commit `66354de3156adbc3e234f148f45c4a11f00b33f0`; recorded that CI does not rerun it under the infrastructure freeze; and renamed the ambiguous JSON `dimensions` field to `dimension_range_inclusive`. No obligation status changed. Drafted with AI assistance (OpenAI Codex) for maintainer review. |
