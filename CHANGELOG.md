@@ -20,6 +20,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: arguments for proof obligations P1 (square summability), P2 (norm preservation under the D3 norm) and P3 (inverse identities, both compositions) drafted under Results (issue #17), with a counterexample showing norm preservation fails under the other two product norms named in D3. Not reviewed by a person; claim classifications provisional until P7.
 - RCDS-005 record: the "contemporary review" used to check the Dieudonné bibliographic details is identified and cited (Loomis, 1962), and the details are also checked against the title and copyright pages of the fourth printing (1963), recorded as a correction.
 - RCDS-005 record: prior-literature review (issue #16). Dieudonné (1960) checked against a copy, with exact locators for the P1, P2 and P4 ingredients and the deviations from the record's definitions; order structure for P5 not yet located in a checked source; P7 set to In progress. No proof obligation is discharged.
 - `AGENTS.md`, the shared rules in `CONTRIBUTING.md` and `docs/attribution-policy.md` require any comment, review, issue, pull request description or commit message posted, drafted or written by an AI to disclose that in its text, even when a human requested it or posts it.

@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Status | Active |
-| Classification | None. No claim has been made or checked. |
+| Classification | None final. Arguments for P1 to P3 drafted (2026-12-13), not reviewed; classifications provisional until P7. |
 | Contributors | Christopher D. Cavell |
 | Review | Definitions (PR #28) and prior literature (PR #30) reviewed, not verified: AI-assisted maintainer self-reviews (2026-12-12); rest not reviewed |
 
-RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified.
+RCDS-005 is the project's current priority and the gatekeeper for the wider programme; see the [current priority](../../RESEARCH_STATUS.md#current-priority) in the research status. This record follows the [traceability chain](../research-methodology.md#traceability-chain). Nothing below has been verified by a person.
 
 ## Question
 
@@ -157,8 +157,8 @@ with interleaving $J_N$ defined by the formulas of D4, the product inner product
 
 | ID | Located in a checked source? | Note |
 | --- | --- | --- |
-| P1 | Ingredients located: (5.3.5); also via (6.4.2) | Applying (5.3.5) to the family $(x_n^2)$ and its even and odd subfamilies is left to #17. |
-| P2 | Ingredients located: (5.3.6), §6.2, (6.4.2) | Norm preservation for the D3 norm is not stated for this map; application left to #17. |
+| P1 | Ingredients located: (5.3.5); also via (6.4.2) | Applied in [Results, P1](#p1-square-summability) (#17). |
+| P2 | Ingredients located: (5.3.6), §6.2, (6.4.2) | Norm preservation for the D3 norm is not stated for this map. A self-contained argument is in [Results, P2](#p2-norm-preservation) (#17); neither (5.3.6) nor (6.4.2) applies word for word. |
 | P3 | Not located | No checked source states the inverse identities for this map; (6.4.2) gives the structural context only. Issue #16 asks, for each of P1 to P5, whether it is already known with a source, and an *established result* needs a primary reference ([claim classification](../research-methodology.md#claim-classification)). Without one, P3 can still be proved (#17), but not classified as an established result. |
 | P4 | Fact (a): equivalence of the three product norms stated, not proved, after (5.6.1), with its proof assigned to #18; the §8.1 remark (p. 143) states that tangency is unchanged under equivalent norms. Fact (b): (8.1.3) gives the derivative of a continuous linear map; (8.1.2) and §8.12 support the higher-derivative argument | Applies once $u$ and $J$ are shown continuous linear (P1, P2, P3) and the deviations above are settled; left to #18. |
 | P5 | Not located | No checked source; see above. |
@@ -188,9 +188,9 @@ P7 (prior art) concerns P1 to P5 and so uses their definitions.
 
 | ID | Statement to examine | Status | Evidence |
 | --- | --- | --- | --- |
-| P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Open | None yet |
-| P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Open | None yet |
-| P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Open | None yet |
+| P1 | Square summability: both components of $u(x)$ lie in $\ell^2$ for every $x$ in $\ell^2$. | Argument drafted, not reviewed | [Results, P1](#p1-square-summability); provisional classification: reproduction of (5.3.5), independent check pending |
+| P2 | Norm preservation: $u$ preserves the norm under the chosen product norm. | Argument drafted, not reviewed | [Results, P2](#p2-norm-preservation), for the D3 norm; fails for the other two norms named in D3 ([counterexamples](#counterexamples-and-failed-approaches)); classification not assigned until P7 |
+| P3 | Inverse identities: the interleaving map is a two-sided inverse of $u$. | Argument drafted, not reviewed | [Results, P3](#p3-inverse-identities), both compositions checked separately; classification not assigned until P7 |
 | P4 | Smoothness of $u$ and of its inverse under the chosen notion of smoothness. | Open | None yet |
 | P5 | Order preservation in both directions under the chosen orders, and how the result depends on that choice. | Open | None yet |
 | P6 | Observation: how finite coordinate projections compare with the identity observation and with the full family of coordinate projections. | Open | None yet |
@@ -202,15 +202,88 @@ None yet. Any finite computational check will be recorded here with the obligati
 
 ## Results
 
-None yet.
+The arguments below are for P1, P2 and P3 (issue #17). They were drafted with AI assistance (Claude) and **have not been reviewed by a person**. Every claim classification below is provisional, as issue #17 requires while P7 is open. None of P1 to P3 is put forward as new: each is an elementary verification under the definitions of D1 to D4.
+
+**Background used.** Two facts from real analysis are used without proof. They are standard background, not obligations.
+
+- (B1) A series of non-negative real numbers converges if and only if its partial sums are bounded. Its sum is then the supremum of the partial sums, and so is at most any bound on them. This follows from the completeness of $\mathbb{R}$. Dieudonné states it for denumerable families in a Banach space, here $\mathbb{R}$, as (5.3.4) [@dieudonne1960foundations, p. 95].
+- (B2) If a real sequence converges, every subsequence converges to the same limit; the limit of a sum of convergent sequences is the sum of the limits.
+
+**Division by 2.** Every $n \in \mathbb{N}$ equals exactly one of $2k$ or $2k+1$ for exactly one $k \in \mathbb{N}$. All three arguments use this, and nothing else about the index set.
+
+### P1. Square summability
+
+**Statement.** For every $x \in \ell^2$, $E(x) \in \ell^2$ and $O(x) \in \ell^2$. Hence $u(x) \in \ell^2 \times \ell^2$, and $u$ can be read as a map $\ell^2 \to \ell^2 \times \ell^2$.
+
+**Argument.** Let $x \in \ell^2$ and $K \in \mathbb{N}$. The terms $x_0^2, x_2^2, \dots, x_{2K}^2$ are among the terms $x_0^2, x_1^2, \dots, x_{2K}^2$, and the omitted terms are non-negative, so
+
+$$
+\sum_{k=0}^{K} E(x)_k^2 = \sum_{k=0}^{K} x_{2k}^2 \le \sum_{n=0}^{2K} x_n^2 \le \sum_{n=0}^{\infty} x_n^2 = \|x\|^2.
+$$
+
+The last inequality holds because the partial sums of a convergent series of non-negative terms are at most its sum (B1). The partial sums of $\sum_k E(x)_k^2$ are therefore bounded by $\|x\|^2$, so the series converges (B1) and $E(x) \in \ell^2$, with $\|E(x)\|^2 \le \|x\|^2$. The same argument with $x_{2k+1}^2$ and the bound $\sum_{n=0}^{2K+1} x_n^2$ gives $O(x) \in \ell^2$ and $\|O(x)\|^2 \le \|x\|^2$.
+
+**Source and provisional classification.** P1 is a special case of (5.3.5) [@dieudonne1960foundations, p. 95]: the subfamilies $(x_{2k}^2)_k$ and $(x_{2k+1}^2)_k$ of the absolutely summable family $(x_n^2)_n$ in $\mathbb{R}$ are absolutely summable. The argument above is self-contained and does not need Dieudonné's indexing (from $1$ in §6.5). Provisional classification: *reproduction*, since the source locator is given and the derivation is written out. That class also requires the derivation to be independently checked, and it has not been; until then the classification is incomplete.
+
+### P2. Norm preservation
+
+**Statement.** For every $x \in \ell^2$, $\|u(x)\| = \|x\|$, with the norm of D3 on $\ell^2 \times \ell^2$. Read once P1 holds, so that $\|u(x)\|$ is defined.
+
+**Argument.** Let $x \in \ell^2$ and write $S_N = \sum_{n=0}^{N} x_n^2$. Splitting the terms of $S_{2K+1}$ by division by 2,
+
+$$
+S_{2K+1} = \sum_{k=0}^{K} x_{2k}^2 + \sum_{k=0}^{K} x_{2k+1}^2.
+$$
+
+As $K \to \infty$, the two sums on the right converge to $\|E(x)\|^2$ and $\|O(x)\|^2$ by P1, so the right side converges to $\|E(x)\|^2 + \|O(x)\|^2$ (B2). The left side is a subsequence of $(S_N)$, which converges to $\|x\|^2$, so it converges to $\|x\|^2$ (B2). Hence
+
+$$
+\|u(x)\|^2 = \|E(x)\|^2 + \|O(x)\|^2 = \|x\|^2,
+$$
+
+and, taking non-negative square roots, $\|u(x)\| = \|x\|$.
+
+**Inner product.** The same argument with $x_n y_n$ in place of $x_n^2$ gives $\langle u(x), u(y) \rangle = \langle x, y \rangle$ for $x, y \in \ell^2$, using the D3 inner product. The series $\sum x_n y_n$ converges for $x, y \in \ell^2$ (background in D2), and so do $\sum_k x_{2k} y_{2k}$ and $\sum_k x_{2k+1} y_{2k+1}$, since by P1 they are the inner products $\langle E(x), E(y) \rangle$ and $\langle O(x), O(y) \rangle$ of elements of $\ell^2$. With those three convergences, the partial-sum argument goes through unchanged. This is recorded because P4 and P5 may use it. It is not part of P2 as worded.
+
+**Linearity.** $E$ and $O$ are linear, because each coordinate of $E(x)$ and $O(x)$ is a coordinate of $x$. So $u$ is linear. This is not an obligation. It is recorded because #18 needs it, and it uses only D4.
+
+**Source and provisional classification.** No checked source states norm preservation for this map. The ingredients are located: associativity (5.3.6) [@dieudonne1960foundations, p. 96] and the Hilbert sum (6.4.2) [@dieudonne1960foundations, pp. 119–120]. Neither applies word for word. (5.3.6) splits a family into an *infinite sequence* of non-empty index sets, not into two, and (6.4.2) is about sequences of summands (see the deviations under [prior literature](#prior-literature)). The argument above avoids both. Provisional classification: not assigned. It is not an *established result*, because no primary reference states it for this map and this norm, and not a *reproduction*, because the derivation is not taken from a source. No originality is claimed. The class is to be settled under P7 (#16).
+
+**Other product norms.** P2 holds for the D3 norm only, as D3 states. For the two other product norms named in D3 it fails; see [counterexamples](#counterexamples-and-failed-approaches).
+
+### P3. Inverse identities
+
+**Statement.** As read in D4: (a) $J$ maps $\ell^2 \times \ell^2$ into $\ell^2$; (b) $J(u(x)) = x$ for every $x \in \ell^2$; (c) $u(J(y, z)) = (y, z)$ for every $(y, z) \in \ell^2 \times \ell^2$. The two compositions are checked separately, as asked on issue #17.
+
+**(a) Argument.** Let $(y, z) \in \ell^2 \times \ell^2$, write $w = J(y, z)$, and let $N \in \mathbb{N}$. By division by 2, each term $w_n^2$ with $n \le N$ is $y_k^2$ (for $n = 2k$) or $z_k^2$ (for $n = 2k+1$), and distinct $n$ give distinct terms. So
+
+$$
+\sum_{n=0}^{N} w_n^2 \le \sum_{k=0}^{N} y_k^2 + \sum_{k=0}^{N} z_k^2 \le \|y\|^2 + \|z\|^2.
+$$
+
+The partial sums are bounded, so $w \in \ell^2$ (B1).
+
+**(b) Argument.** Let $x \in \ell^2$. By P1, $u(x) = (E(x), O(x)) \in \ell^2 \times \ell^2$, so $J(u(x))$ is defined. For $n = 2k$, $J(E(x), O(x))_{2k} = E(x)_k = x_{2k}$. For $n = 2k+1$, $J(E(x), O(x))_{2k+1} = O(x)_k = x_{2k+1}$. By division by 2 this covers every $n$ exactly once, so $J(u(x)) = x$.
+
+**(c) Argument.** Let $(y, z) \in \ell^2 \times \ell^2$. By (a), $J(y, z) \in \ell^2$, so $u(J(y, z))$ is defined (D4 defines $E$ and $O$ on $\ell^2$ only). For every $k$, $E(J(y, z))_k = J(y, z)_{2k} = y_k$ and $O(J(y, z))_k = J(y, z)_{2k+1} = z_k$. So $u(J(y, z)) = (y, z)$.
+
+**Consequence.** By P1 and P3, $u \colon \ell^2 \to \ell^2 \times \ell^2$ is a bijection with inverse $J$ restricted to $\ell^2 \times \ell^2$. With P2 and linearity, $u$ is a linear bijection that preserves the inner product, which is an *isomorphism of prehilbert spaces* in the sense of §6.2 [@dieudonne1960foundations, p. 114]. That uses the fact that the D3 form is an inner product: it is symmetric and bilinear because the D2 inner product is, and $\langle (y, z), (y, z) \rangle = \|y\|^2 + \|z\|^2$ is positive unless $y = z = 0$. This identification is recorded as a consequence of P1 to P3 for later use; it is not a further obligation.
+
+**Source and provisional classification.** No checked source states these identities for this map (see the status table under [prior literature](#prior-literature)). Provisional classification: not assigned, for the same reasons as P2. No originality is claimed. The class is to be settled under P7 (#16).
 
 ## Counterexamples and failed approaches
 
-None yet.
+**Norm preservation under the other product norms named in D3 (2026-12-13).** This is not a counterexample to P2, which is stated for the D3 norm. It records that the statement fails for the other two norms. Take $x = (1, 1, 0, 0, \dots) \in \ell^2$, so $\|x\| = \sqrt{2}$, $E(x) = (1, 0, 0, \dots)$ and $O(x) = (1, 0, 0, \dots)$. Then:
+
+- with $\max(\|y\|, \|z\|)$: $\max(\|E(x)\|, \|O(x)\|) = 1 \ne \sqrt{2}$;
+- with $\|y\| + \|z\|$: $\|E(x)\| + \|O(x)\| = 2 \ne \sqrt{2}$.
+
+So $u$ is not norm-preserving under either of those norms. Classification: *counterexample* for those two statements. The construction is concrete and satisfies their hypotheses ($x \in \ell^2$). Drafted with AI assistance (Claude); not reviewed by a person.
 
 ## Limitations and open steps
 
 - The definitions are fixed as stated. D2 and D6 have checked locators for related definitions, with the deviations recorded under [prior literature](#prior-literature). Still awaiting a checked source: D3 (the source treats sums of sequences of spaces, not the two-summand case) and the order-isomorphism definition in D5.
+- The P1 to P3 arguments (issue #17) have not been reviewed by a person, and their classifications are provisional until P7. P1's *reproduction* class also needs an independent check of the derivation. The arguments rely on background facts (B1) and (B2) from real analysis, stated in [results](#results) and not proved here.
 - Assigned to the P4 work (#18): completeness of $\ell^2 \times \ell^2$ under the D3 norm, and a proof of the norm equivalence stated without proof after (5.6.1).
 - P2 and P4 are stated relative to the D3 norm, and their results hold for that norm only. For P4, the other product norms named in D3 are expected to be settled by standard results on equivalent norms and Fréchet differentiability. The ingredients are now located in a checked source ([@dieudonne1960foundations, example after (5.6.1), p. 102; §8.1, p. 143]; see [prior literature](#prior-literature)). Applying them to $u$ and $J$ is proof work for #18, so the question stays open until then. P2 is a separate statement for each norm. P1 and P3 do not depend on the choice of product norm.
 - Scope question for P6: as worded, it concerns observations on $\ell^2$. Whether to also compare observations taken after $u$, such as $\pi_m \times \pi_k$ on $\ell^2 \times \ell^2$, is undecided and would need a new obligation.
@@ -224,6 +297,7 @@ None yet.
 | --- | --- | --- | --- |
 | Definitions and assumptions (D1 to D8) and the obligation mapping | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or deferred in PR #28 (see below). No obligation reviewed. |
 | Prior literature (PR #30) | Maintainer self-review, AI-assisted (see below) | 2026-12-12 | Addressed or assigned to #18 (see below). |
+| Results for P1 to P3 and the counterexample (issue #17) | None | | Not reviewed |
 | Rest of the record | None | | Not reviewed |
 
 **Definitions review, PR #28 (2026-12-12).** The review comments were posted by Christopher D. Cavell, who is also this record's contributor, and were written with AI tools. It is a maintainer self-review, not an independent review. Tools by comment on [PR #28](https://github.com/cdcavell/RCDS/pull/28), as disclosed on the PR:
@@ -264,3 +338,4 @@ None.
 | 2026-12-12 | Prior literature: Dieudonné (1960) checked against a copy (fourth printing, 1963) with exact locators for P1, P2 and P4 ingredients, and deviations from D1, D3 and D6 recorded; the earlier "selected, not yet checked" entry kept and marked superseded. Order structure for P5 not located; lending-restricted candidates listed, not cited. Source columns for D2, D3 and D6 updated. P7 set to In progress. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-12 | Revised after AI-assisted maintainer self-review on PR #30: page numbers tied to the 1963 printing; the scan no longer cited; D2 and D6 marked as related definitions with deviations, D3 marked pending; P3 marked not located, with the rule linked; P4 sources split between facts (a) and (b), fact (a) marked stated, not proved; norm-equivalence proof and completeness of $\ell^2 \times \ell^2$ assigned to #18; Conway details added; review logged under Review status. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
 | 2026-12-13 | Correction after an AI-assisted review of PR #28 (GitHub Copilot): the "contemporary review" used to check the Dieudonné bibliographic details identified and cited (Loomis, *Canadian Mathematical Bulletin* 5(1), 1962), and the details also checked against the title and copyright pages of the fourth printing. No obligation discharged. Drafted with AI assistance (Claude) for maintainer review. |
+| 2026-12-13 | Results for P1, P2 and P3 (issue #17): arguments drafted, with both compositions of P3 checked separately; inner-product preservation and linearity of $u$ recorded for later use; norm preservation shown to fail under the other two product norms named in D3 (counterexample). Obligation table, literature status table, header and limitations updated. Classifications provisional until P7; nothing reviewed by a person. Drafted with AI assistance (Claude) for maintainer review. |
