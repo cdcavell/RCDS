@@ -44,6 +44,9 @@ A link that has not been reached yet is recorded as such rather than left out, s
 | Computational finding | Reproducible inputs, procedure, output and limitations |
 | Candidate original result | Complete argument, prior-art review and explicit novelty caveat |
 | Interpretation | Clearly separated philosophical or physical discussion |
+| Unclassified: source pending | Complete argument, the open literature lookup that will settle the class, and an explicit statement that no originality is claimed |
+
+*Unclassified: source pending* is temporary. It is for a claim that has a complete argument and is expected to be a standard result, but whose source has not been located yet. It is allowed only while a lookup for that claim is open, and the record names the lookup (for example an issue). When the lookup ends, the class is replaced. If a source is found, the claim becomes a *reproduction*, which still requires the independent check of the derivation. If the lookup ends without a source, the claim goes to review as a possible *candidate original result*; it never becomes a *reproduction* without a source.
 
 A proof must justify each inference under its stated assumptions. Numerical agreement is not a general proof; a failed test is not a counterexample unless the tested instance satisfies the hypotheses. Formal verification claims must identify the proof system and trusted assumptions.
 
