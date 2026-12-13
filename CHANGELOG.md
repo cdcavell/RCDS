@@ -22,6 +22,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- RCDS-005 record: corrected the attribution of the automated Copilot review of PR #32, distinguishing it from the AI-assisted maintainer self-review.
 - RCDS-005 record: issue #20 computational artifact environment, AI runner, exact command and arithmetic, inclusive dimension range, outputs, obligation links, lexicographic counterexamples, commit-pinned one-time run, absence of an automated rerun and finite/infinite limitations recorded; classified as a computational finding that does not discharge or independently review an obligation.
 - Research methodology: new claim class *Derived from local definitions*, for complete derivations from identified local conventions that make no external attribution or originality claim; its maintainer adoption and boundary against source-bearing and source-pending classes are recorded after review, and it is applied to RCDS-005 P6's positive observation factorizations.
 - RCDS-005 record: follow-ups to the P6 review record the D7 recovery-wording clarification, assign the positive P6 classification, identify why no external result is applied, distinguish P6 from P5's completed literature lookup, correct the header's finite-observation summary and link the closed drafting issue to independent review issue #21.
