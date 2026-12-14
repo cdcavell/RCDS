@@ -152,6 +152,8 @@ public sealed class ObservationBoundaryTests
         first[0] = 99;
         Assert.True(vectors.MoveNext());
         Assert.Equal([-1, 0], vectors.Current);
+        Assert.NotSame(first, vectors.Current);
+        Assert.Equal([99, -1], first);
 
         using IEnumerator<int[]> subsets = FiniteVectors.Combinations(3, 2).GetEnumerator();
         Assert.True(subsets.MoveNext());
@@ -159,6 +161,8 @@ public sealed class ObservationBoundaryTests
         firstSubset[1] = 99;
         Assert.True(subsets.MoveNext());
         Assert.Equal([0, 2], subsets.Current);
+        Assert.NotSame(firstSubset, subsets.Current);
+        Assert.Equal([0, 99], firstSubset);
     }
 
     [Fact]
