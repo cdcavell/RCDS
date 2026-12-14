@@ -1,0 +1,207 @@
+# RCDS-002: Preliminary self-similarity and reversible composition terminology (planning only)
+
+> **Deferred planning draft for [issue #59](https://github.com/cdcavell/RCDS/issues/59); not an active investigation record.** RCDS-002 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This draft does not open or expand RCDS-002 under the [scope rule in AGENTS.md](../AGENTS.md#scope), reproduce any gluing construction or universal solution, call any RCDS object self-similar, or authorize substantive research.
+
+## Bounded question
+
+What precise meanings of self-similarity, composition and reversibility are needed to determine later whether an RCDS construction is an instance of, a limited analogy to, or unrelated to an established gluing or universal-solution construction?
+
+The question does not assume that any RCDS object is self-similar, that the named source applies to RCDS, or that a comparison will be useful. Any of the four outcomes in the [comparison rubric](#comparison-rubric-for-rcds-005-or-later-examples), or an unresolved comparison, would be acceptable in a future investigation. No answer is attempted here.
+
+## Proposed glossary and source status
+
+The labels below describe planning status, not the claim classifications in the [research methodology](research-methodology.md#claim-classification).
+
+- **Local candidate:** a provisional convention using familiar categorical or set-theoretic terminology, without a checked literature locator. It must be reconciled with the selected source before adoption.
+- **Source-dependent:** a definition whose operative formulation must be taken from, or explicitly compared with, checked literature with exact locators. Where a schematic formula is supplied, it is a reading aid, not an attribution to a source.
+- **Deferred:** no operative definition is proposed; the term is kept to identify a future decision or literature-search scope.
+
+The elementary categorical vocabulary (category, object, morphism, composition, identity) is the one in the [RCDS-001 planning draft](rcds-001-preliminary-definitions.md#categorical-vocabulary), and *isomorphism* is used as in the [RCDS-003 planning draft](rcds-003-preliminary-definitions.md#proposed-categorical-glossary-and-source-status). Neither draft is an authoritative source. All letters below denote hypothetical objects and arrows of a category $\mathcal C$ yet to be chosen; no RCDS category, object or construction is selected.
+
+### Self-similarity
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Self-similar object | Source-dependent | Placeholder only: an object $X$ of $\mathcal C$ together with an isomorphism in $\mathcal C$ between $X$ and a composite formed from copies of $X$ (or of related objects) by a declared construction. | Name the category, the construction, the structure the isomorphism must preserve and whether the term means existence of an isomorphism or a specified one. Whether degenerate objects (for example a terminal or zero object, where the relevant products exist) satisfy the placeholder, and whether they should be excluded, is an open choice. The operative definition must come from the checked source. |
+| Nontrivial self-similarity | Deferred | No criterion is adopted. | The [methodology](research-methodology.md#initial-mathematical-distinctions) already separates a fixed-point isomorphism from a proof of nontrivial self-similarity. A criterion must be stated before the word *nontrivial* is used. |
+| Formal self-similarity | Local candidate | Self-similarity in the categorical sense above, relative to a named category and construction. | Says nothing about shape, scale, metric dimension or physical systems. |
+| Geometric, fractal or physical self-similarity | Deferred | Out of scope for this draft. | Needs a metric or geometric model, or a physical model, with its own sources. It is not implied by, and does not imply, formal self-similarity. |
+
+### Parts and decompositions
+
+Categorical structure is stated with arrows, not with membership or subsets. Where set-theoretic language would be ambiguous, it is avoided.
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Component | Local candidate | For a composite formed by a declared construction, one of the objects it was formed from, together with the arrow that the construction supplies between that object and the composite (for example a projection out of a product, or an injection into a coproduct). | A component is identified by its arrow, not by a subset of an underlying set. Projections and injections point in opposite directions and must not be interchanged. |
+| Copy | Local candidate | An object together with a specified isomorphism to a given object. | A copy is not equal to the original. Two objects may be isomorphic in more than one way, so the isomorphism is part of the data. |
+| Part | Deferred | No categorical meaning is adopted. In set-theoretic usage the word suggests a subset; its categorical analogues (for example subobjects) are source-dependent. | Do not use *part* where *component* or *subobject* is meant. A component of a product need not be a subobject of it in the chosen category; check rather than assume. |
+| Subobject | Source-dependent | Reserved for the source's definition, if used. | Usually stated through monomorphisms and an equivalence of such arrows; the exact convention must be checked. |
+| Decomposition | Local candidate | A specified isomorphism from an object to a composite of named components under a declared construction, with the construction's arrows named. | An object may have many decompositions, and the existence of one says nothing about uniqueness. A bijection of underlying sets onto a set of tuples is not yet a decomposition in a structured category. |
+
+### Composition
+
+The word *composition* is used for at least four different things. Each use must say which.
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Categorical composition | Local candidate | For $f:A\to B$ and $g:B\to C$, the arrow $g\circ f:A\to C$ given by the category, as in the RCDS-001 planning draft. | Composes arrows, not objects. Forming a composite object is a different operation. |
+| Product formation | Source-dependent | A binary product of $X$ and $Y$ in $\mathcal C$: an object with two projection arrows satisfying the product's universal property, if such an object exists. | Existence and form depend on the category. An underlying Cartesian product with a chosen extra structure (norm, order, topology) is a product in a structured category only if checked. See the [product candidate](rcds-003-preliminary-definitions.md#product-candidate-object-assignment-is-not-enough) in the RCDS-003 planning draft. |
+| Coproduct or direct-sum formation | Source-dependent | Reserved for the dual construction, with injection arrows, if used. | Whether a product and a coproduct coincide in the chosen category is a question to check, not an assumption. |
+| Gluing | Source-dependent | See [gluing and universality](#gluing-and-universality). | Not the same as product formation. |
+| Recursive substitution | Deferred | No definition is adopted. Planning label for replacing one or more components of a composite by composites of the same shape. | Specify what is substituted, where, at which depth, and whether the result is again an object of $\mathcal C$. Substitution is a syntactic or constructive step, not by itself an isomorphism. |
+
+### Reversibility
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Reversible composition | Deferred | No single meaning is adopted. Three candidate meanings are kept apart below. | A later investigation must name which candidate it uses. They are not interchangeable, and none is assumed to imply another. |
+| Candidate R1: invertible morphism | Local candidate | A specified arrow $f:A\to B$ of $\mathcal C$ has an inverse arrow $g:B\to A$ in $\mathcal C$ with $g\circ f=\mathrm{id}_A$ and $f\circ g=\mathrm{id}_B$. | Both arrows must be morphisms of the declared category. Invertibility of underlying functions does not establish R1 in a structured category. |
+| Candidate R2: recoverability of components | Local candidate | From the composite and the construction's arrows, each component can be recovered (for example through the projections of a product), and the composite can be rebuilt from the recovered components. | State which components, by which arrows, and what *recovered* means (equality, isomorphism, or recovery of underlying elements only). Set-theoretic recoverability in the sense of the [RCDS-006 planning draft](rcds-006-preliminary-definitions.md) is a different notion. |
+| Candidate R3: whole-composite isomorphism | Local candidate | A specified isomorphism in $\mathcal C$ between an object (the whole) and a composite of its components. | This is a decomposition in the sense above. It does not say the components are copies of the whole; that is the separate self-similarity question. |
+| Reversibility at every depth | Deferred | No definition is adopted. | Reversibility of one step (in any of R1 to R3) does not establish reversibility of every iterate, of a limit, or of an infinite recursion. Each depth, and any limit, needs its own argument. |
+
+### Isomorphism, equivalence and equality
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Equality | Local candidate | Literal identity of objects or of arrows, under the category's declared equality. | Two isomorphic objects need not be equal. |
+| Bijection | Local candidate | A function between underlying sets with a two-sided inverse function. | Not automatically a structure-preserving isomorphism: the inverse may fail to preserve norm, order, topology or other declared structure. |
+| Isomorphism | Local candidate | An arrow of $\mathcal C$ with an inverse arrow of $\mathcal C$ (candidate R1). | Relative to the declared category; the same bijection may be an isomorphism in one category and not in another. |
+| Equivalence | Deferred | The bare word is not used. Qualify it: equivalence of categories (source-dependent), an equivalence relation on a named set, or [observational equivalence](rcds-006-preliminary-definitions.md) in the RCDS-006 planning sense. | Equivalence of categories is weaker than isomorphism of categories, and neither is an isomorphism of objects. |
+
+### Gluing and universality
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Gluing datum | Source-dependent | Reserved for the source's definition. Not stated here. | Locate which objects are glued, along which arrows, and in which category. |
+| Compatibility condition | Source-dependent | Reserved for the conditions a gluing datum must satisfy in the source. Not stated here. | A compatibility condition is a hypothesis to check for each datum, not a property every datum has. |
+| Universal property | Source-dependent | Not defined here beyond its role: a characterization of an object with structure by the existence and uniqueness of compatible arrows to or from every object of a specified category of such structures. | Name that category and quantify over all its objects. Candidate readings for initial algebras and final coalgebras are in the [RCDS-003 planning draft](rcds-003-preliminary-definitions.md#typed-equations-for-later-source-comparison); they are not assumed to be the property the RCDS-002 source uses. |
+| Universal solution | Source-dependent | Left undefined until the named source is checked. | The [register](../RESEARCH_STATUS.md#investigation-register) names the topic ("gluing constructions and universal solutions"); it does not define the term. Do not reconstruct it from memory or from a related source. |
+
+### Iteration
+
+| Term | Status | Candidate meaning or placeholder | Dependencies / limits |
+| --- | --- | --- | --- |
+| Iteration of a decomposition | Local candidate | Applying a declared decomposition again to one or more components, a finite number $n$ of times, giving one composite for each depth $0,1,\dots,n$ together with the arrows relating consecutive depths. | Finite depth only. Name the arrows between depths and their direction. |
+| Limit or colimit of the iterates | Source-dependent | Reserved for the categorical limit or colimit of a specified diagram, if it exists. | Existence depends on the category and the diagram. The [methodology](research-methodology.md#initial-mathematical-distinctions) notes that a forward unfolding chain does not by itself establish a limit, colimit or unbounded bidirectional family. |
+| Bidirectional family | Deferred | No definition is adopted. | A family extending in both directions needs its own construction and argument; it is not obtained by inverting one step. |
+
+## Structure-preservation checklist
+
+Any later claim that an object is self-similar, or that a composition is reversible, must answer each item. A missing answer is recorded as missing, and the claim is not made.
+
+| Step | What to state and check | What the step does not supply |
+| --- | --- | --- |
+| S1. Category | Objects, morphisms, equality, composition, identities and size conventions. | Any self-similarity: a category is a setting, not a claim. |
+| S2. Declared structure | Every structure carried by the objects (for example underlying set, linear structure, norm, inner product, topology, order, smoothness) and which of these morphisms must preserve. | Preservation of any structure not listed. |
+| S3. Construction | The construction forming the composite (product, coproduct, gluing or other), a proof or checked source that it exists in the chosen category, and its arrows. | That the construction is the source's construction, or that it is functorial. |
+| S4. Comparison map | The map between the object and the composite, its inverse, and checks of both inverse identities, both maps being morphisms of the chosen category. | Canonicality or uniqueness of the map. |
+| S5. Preservation in both directions | For each structure in S2, whether the map and its inverse preserve it. A structure for which preservation fails is recorded as a negative result, with the counterexample. | Preservation for structures outside S2, or for other choices of the same kind of structure (for example another norm). |
+| S6. Form of the claim | Whether existence or a specified isomorphism is claimed, and which nontriviality criterion, if any, excludes degenerate objects. | A universal property. |
+| S7. Depth | The depths for which the claim is checked. A claim for depth one is not extended to other depths, to a limit or to a bidirectional family. | Any infinite or limiting statement. |
+| S8. Exclusions | What is not claimed: geometric, fractal or physical self-similarity; universal solutions; evidence for the wider programme. | Nothing; this step only bounds the claim. |
+
+## Required distinctions and prohibited inferences
+
+Each row names a distinction from issue #59, the inference it blocks, and what a later investigation would need before crossing it.
+
+| Distinction | Prohibited inference | What would be needed |
+| --- | --- | --- |
+| Bijection / structure-preserving isomorphism | A bijection between underlying sets is an isomorphism of the structured objects. | Steps S1, S2, S4 and S5 for every declared structure, in both directions. |
+| Isomorphism to a product / universal solution | An object isomorphic to a product (or to a composite of its own copies) is a universal solution. | The source's definition of universal solution, with locators, and a proof that its universal property holds in the stated category. |
+| One reversible step / reversible recursion | Reversibility of one map establishes reversible recursion at every depth. | A separate argument for each depth claimed (S7), and a separate construction and argument for any limit. |
+| Repeated finite decomposition / limit or colimit | Iterating a decomposition finitely often establishes a limit, colimit or bidirectional family. | A specified diagram, a proof or checked source for its limit or colimit in the chosen category, and a separate construction for any bidirectional family. |
+| Formal self-similarity / fractal, geometric or physical self-similarity | A categorical isomorphism describes a shape, a scaling law or a physical system. | A geometric or physical model with its own sources and, for physical claims, the empirical requirements of the research methodology. |
+| Example / evidence for the programme | An example that fits a definition supports RCDS as a whole, or supports the source's framework. | Nothing in this draft can supply this. An example is recorded as an example. |
+| Product formation / gluing | Forming a product is a gluing, or a gluing is a product. | The source's definitions of both, and a proof relating them in the chosen category, if they are related at all. |
+| Component / copy | A component of a composite is a copy of the whole. | A specified isomorphism between that component and the whole, as a morphism of the chosen category. |
+| Isomorphism / equality | Isomorphic objects are the same object, or the isomorphism is unique. | A statement of which isomorphism is used and, if uniqueness is claimed, a uniqueness argument. |
+
+## Comparison rubric for RCDS-005 or later examples
+
+A later comparison between an RCDS example and a construction from the checked source assigns exactly one of the four outcomes named in issue #59, or records the comparison as unresolved. The rubric is a future acceptance tool; it is not applied here.
+
+| Outcome | Minimum evidence | What it does not establish |
+| --- | --- | --- |
+| Instance | The source's definition, quoted with exact locators, and a check that the example meets every condition and hypothesis of it, with S1 to S7 answered in the source's category. | That the source's further results apply without checking their own hypotheses; anything about RCDS beyond the example. |
+| Partial analogy | A list of the source's conditions that the example meets, those it fails and those not checked, each with its evidence. | That the example is an instance, or that the unchecked conditions hold. A partial analogy is not evidence that the source applies to RCDS. |
+| Counterexample | A stated claim (from the source or from an RCDS document), a check that the example satisfies its hypotheses, and a check that it fails the conclusion. | Anything beyond the refuted claim. As the [methodology](research-methodology.md#claim-classification) requires, a failure is not a counterexample unless the hypotheses hold. |
+| No material connection | A check that the example and the source share no definition or construction beyond vocabulary, or share one only under assumptions the example does not satisfy. | That no connection exists under other definitions or another source. |
+| Unresolved | The items from S1 to S7 or from the source that could not be settled, and why. | Any of the four outcomes. Do not pick the nearest outcome when the evidence does not support one. |
+
+## Relationship to other RCDS items (provisional only)
+
+| Item | What this draft takes from it | What is not imported |
+| --- | --- | --- |
+| [RCDS-005 record](investigations/RCDS-005.md) | The record is still Active, and its independent review (issue #21) remains open as of this draft. Its D3 and D4 define a map $u$ from $\ell^2$ to $\ell^2\times\ell^2$, the latter carrying the Hilbert direct-sum structure as a chosen norm. Its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) state, if the arguments are correct, that $u$ is a linear bijection with inverse $J$; that it preserves the D3 norm and inner product but not the two other product norms D3 names; that it is an order isomorphism for the coordinatewise and product orders but not for the lexicographic pair; that the record defines no category, functor or structure map; and that iterates of $u$, an unfolding chain, its limit or colimit and a bidirectional family were not examined. Those conclusions propose classifications for RCDS-003, RCDS-006 and RCDS-007 only, not for RCDS-002; they await maintainer decision and have not been reviewed by a person. | No classification of RCDS-005 against RCDS-002 is proposed here. $\ell^2$ is not called self-similar, $u$ is not called a decomposition in a chosen category, and no universal solution, recursion chain or bidirectional unfolding is inferred. The record's results are listed only to show which [checklist](#structure-preservation-checklist) steps a future comparison could draw on (S2, S4, S5 for the structures and choices the record examined) and which it leaves open (S1, S3, S6, S7). |
+| [RCDS-003 planning draft](rcds-003-preliminary-definitions.md) | The isomorphism vocabulary, the four claim levels for fixed points, and the caution that an object assignment $X\mapsto X\times X$ is not yet an endofunctor. | No fixed point, algebra or coalgebra structure is attributed to RCDS-002, and self-similarity is not identified with a fixed point of an endofunctor. |
+| [RCDS-001 planning draft](rcds-001-preliminary-definitions.md) | The elementary categorical vocabulary. | Arrow direction is not read as causal or temporal. |
+| [RCDS-006 planning draft](rcds-006-preliminary-definitions.md) | Its set-theoretic recoverability and observational equivalence, kept as separate notions. | Recoverability of components (R2) is not identified with RCDS-006 recoverability. |
+| [Research methodology](research-methodology.md#initial-mathematical-distinctions) | The distinctions that an invertible coalgebra structure map is not a proof of nontrivial self-similarity, and that a forward unfolding chain does not establish a limit, colimit or bidirectional family. | This draft applies those distinctions; it does not extend them. |
+
+After RCDS-005 is settled and RCDS-002 is explicitly activated, a future comparison would record: which settled RCDS-005 statement is the input (with source revision and section); which checklist steps it answers and which remain open; and which rubric outcome, if any, the evidence supports. If no RCDS input is suitable, RCDS-002 can still be pursued as a bounded reproduction of a source construction, or revised or discarded; no connection is forced.
+
+## Candidate literature preparation
+
+The [register](../RESEARCH_STATUS.md#investigation-register) names Leinster (2011), and the existing [bibliography](../literature/bibliography.bib) records it under key `leinster2011selfsimilarity`: Tom Leinster, *A General Theory of Self-Similarity*, Advances in Mathematics, volume 226, number 4 (2011), pages 2935–3017, DOI `10.1016/j.aim.2010.10.009` ([registered reading target](https://doi.org/10.1016/j.aim.2010.10.009)). This metadata is transcribed from the repository, not independently verified against the publication. No paper, definition, claim or subsequent literature was checked for this draft. The page range is bibliographic metadata, not a locator for any result.
+
+Issue #59 allows identifying one candidate construction for eventual reproduction. None is identified here: without checking the source, any choice would rest on memory of the paper rather than on a checked locator. Selecting it is the first step of the future plan below.
+
+Future reading checklist, subject to separate maintainer authorization after RCDS-005 is settled; source checking and target selection are prerequisites for the activation decision:
+
+- Confirm the publication metadata, version and any corrections; record exact section, definition, theorem and page locators for material actually used.
+- Locate the source's ambient categories and its definitions of self-similarity, of the systems or data it starts from, of gluing (if it uses the term) and of compatibility conditions.
+- Locate the source's definition of a universal solution and the universal property involved, and record its exact hypotheses and conclusion without upgrading its status.
+- Locate any statement relating self-similar objects to fixed points, algebras or coalgebras, and check it against the RCDS-003 planning vocabulary without assuming the two drafts use the same terms.
+- Locate any statement about iteration, limits or colimits of decompositions, and record its hypotheses.
+- Record which prerequisites (category theory, topology, order theory) need separate primary sources, and identify them rather than assigning locators by analogy.
+
+Bounded future reproduction plan, not carried out here:
+
+1. After checking the source, select at most one construction with identifiable hypotheses, input, output and a reproducible mathematical acceptance criterion.
+2. Before attempting it, state what would count as a faithful, failed, partial or inapplicable reproduction.
+3. Reproduce it in the source's own category, answering checklist steps S1 to S7 for it.
+4. Only then, and only if RCDS-005 offers a settled candidate, apply the comparison rubric.
+5. If no suitable target can be located, record that limitation rather than substitute an unchecked result or an RCDS extension. Definitions alone are preparation, not a completed reproduction.
+
+Candidate literature-search scopes (no searches performed, no conclusions drawn):
+
+- Primary definitions of self-similarity and universal solutions in the named source.
+- Categorical background on products, coproducts, subobjects, limits, colimits and universal properties, from a checked category-theory source.
+- Whether the Hilbert direct sum used in RCDS-005 D3 is a categorical product, coproduct or both in candidate categories of Hilbert spaces, and under which morphism class.
+- Later literature and corrections relevant to any construction selected for reproduction.
+
+Nothing in this section claims that the source applies to RCDS, that RCDS contributes to it, or that any construction is new.
+
+## Unresolved choices before activation
+
+- Is RCDS-002 still relevant after RCDS-005 is settled, and what bounded question would it address?
+- Which category, morphism class and declared structures should be used?
+- Which construction forms composites: product, coproduct, gluing as the source defines it, or another?
+- Which candidate meaning of reversible composition (R1, R2 or R3) is needed, if any?
+- Does self-similarity mean existence of an isomorphism or a specified one, and which nontriviality criterion, if any, excludes degenerate objects?
+- Is iteration needed beyond finite depth? If so, which diagram, and does its limit or colimit exist in the chosen category?
+- Which single construction from the checked source could be reproduced, with what acceptance criterion?
+- Which settled RCDS-005 statements, if any, are inputs, and which checklist steps would each leave open?
+- What would count as a negative, unresolved or failed outcome, and how would it be recorded?
+
+## Proposed activation checklist
+
+These are conditions for a separate maintainer decision, not steps completed under issue #59.
+
+- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded in [its record](investigations/RCDS-005.md).
+- [ ] The maintainer explicitly authorizes RCDS-002 activation and a bounded scope; **this issue and draft do not authorize it**.
+- [ ] The primary source is checked with exact locators, and the source-dependent terminology above is reconciled with it.
+- [ ] One construction is selected for reproduction, with its hypotheses, inputs, outputs and acceptance criterion stated.
+- [ ] Terminology is reconciled with the settled RCDS-005 conclusions; unsupported dependencies are removed.
+- [ ] Any claim of self-similarity or reversibility answers the [structure-preservation checklist](#structure-preservation-checklist), with failures recorded as negative results.
+- [ ] An authoritative investigation record and bounded obligations are created only through a separate authorized change, following the [research methodology](research-methodology.md#traceability-chain).
+
+Until then, RCDS-002 remains **Planned**. Completion of issue #59 means the planning package is prepared, not that an investigation has begun. This document introduces no proof, reproduction, theorem, universal-solution claim, RCDS-005 extension, code, novelty claim, proof obligation, literature conclusion, working-paper text or investigation record. It does not change any investigation's scope or status.
+
+## Attribution and review status
+
+Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D. Cavell's request, following the scope of issue #59 (original issue drafted by Microsoft 365 Copilot). The `issue_59_work` branch held no draft for this issue when the work began. The research register, agent guidelines, methodology, attribution policy, bibliography and the RCDS-001, RCDS-003, RCDS-004 and RCDS-006 planning drafts were used as scope and terminology references. The RCDS-005 record was consulted for its active status, its D3 and D4 definitions, its provisional draft conclusions and the open independent review (issue #21); no result is imported. The categorical definitions are proposed local candidates, not verified quotations; primary literature was not checked. The maintainer retains responsibility for review, acceptance, corrections and any later activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
+
+**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
