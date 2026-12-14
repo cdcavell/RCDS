@@ -74,6 +74,8 @@ public sealed class FiniteVectorsTests
     [Fact]
     public void P5_LexicographicPair_IsNotPreservedBySplit()
     {
+        // Refutes preservation from source lexicographic <= to the first-factor-first product-lexicographic <=
+        // on the splits. Both vectors are valid equal-length finite inputs over the enumeration alphabet.
         int[] left = [-1, -1, 0];
         int[] right = [-1, 0, -1];
 
