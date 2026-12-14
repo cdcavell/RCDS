@@ -1,6 +1,6 @@
 # RCDS-006: Preliminary observation definitions (planning only)
 
-> **Deferred planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55); not an active investigation record.** RCDS-006 remains **Exploratory** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This document supplies candidate definitions and decisions for a later maintainer review, not findings, claims of novelty, proof obligations, an approved horizon criterion, or authorization to start RCDS-006.
+> **Deferred planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55); not an active investigation record.** RCDS-006 remains **Exploratory** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. It does not open or expand RCDS-006 under the [scope rule in AGENTS.md](../AGENTS.md#scope). This document supplies candidate definitions and decisions for a later maintainer review, not findings, claims of novelty, proof obligations, an approved horizon criterion, or authorization to start RCDS-006.
 
 ## Bounded question and status
 
@@ -15,15 +15,15 @@ Let $X$ be a specified set of candidate states or structures. When a comparison 
 | Term | Proposed definition or deliberate deferral | Status / level | Dependencies and additional assumptions |
 | --- | --- | --- | --- |
 | **Observation map** | $O:X\to Y$ is a total function into a declared set $Y$. Partial maps would require an explicit accessible domain. | Local; mathematical | $X,Y$ and the mapping rule. A physical reading requires a separate observer/measurement model. |
-| **Observational equivalence** | $x\sim_O x'$ exactly when $O(x)=O(x')$. Equivalence is relative to $O$, not ontological identity. | Local; mathematical | One specified map and equality in $Y$. |
+| **Observational equivalence** | $x\sim_O x'$ exactly when $O(x)=O(x')$. Equivalence is relative to $O$; it does not by itself establish ontological identity, physical indistinguishability or an observer-independent limitation. | Local; mathematical | One specified map and equality in $Y$. |
 | **Fiber / equivalence class** | $O^{-1}(y)=\{x\in X:O(x)=y\}$ for $y\in O(X)$; equivalence classes are precisely the nonempty fibers. | Local; mathematical | Observation map. Not automatically a linear kernel. |
 | **Pairwise distinguishability** | $O$ distinguishes $x,x'$ if $O(x)\ne O(x')$; otherwise this pair is indistinguishable **under $O$**. | Local; mathematical | Named map and two domain elements. No measurement precision implied. |
 | **Global distinguishability** | $O$ distinguishes all distinct pairs in $X$ when it is injective. | Local; mathematical | Named map and its full domain. Not implied by distinguishing one pair. |
-| **Restricted distinguishability** | For $S\subseteq X$, $O|_S$ is injective when it distinguishes every distinct pair in $S$. | Local; mathematical | Named subset $S$; does not imply injectivity on $X$. |
+| **Restricted distinguishability** | For $S\subseteq X$, the restriction $O\vert_S$ is injective when it distinguishes every distinct pair in $S$. | Local; mathematical | Named subset $S$; does not imply injectivity on $X$. |
 | **Approximate distinguishability** | **Not defined here.** A tolerance, metric/pseudometric, noise model or decision rule would first have to be specified. | Pending; mathematical/operational | Additional selected structures; exact inequality alone does not establish practical resolvability. |
 | **Joint observation** | For maps $O_i:X\to Y_i$ indexed by a declared set $I$, define $O_I:X\to\prod_{i\in I}Y_i$ by $O_I(x)=(O_i(x))_{i\in I}$. | Local; mathematical | Common domain, indexing set, codomains, Cartesian product. Does not imply simultaneous realizability. |
 | **Recoverability / refinement** | $O_1\preceq O_2$ means there is a set function $g:O_2(X)\to Y_1$ with $O_1=g\circ O_2$ (using $g$ only on the image). $O_2$ is *at least as fine as* $O_1$ by this candidate convention. | Local; exact set-theoretic | Common domain and an allowed class of recovery functions; stronger choices are undecided. |
-| **Observation limitation** | **Specify a mode before use**: e.g. non-injectivity of one named map, failure of one named recovery relation, or an explicitly imposed access restriction. No generic universal limitation is defined. | Local umbrella term; mathematical unless enriched | Map/family, comparison or access class, and quantifiers. Other modes need separate models. |
+| **Observation limitation** | **Specify a mode before use**: e.g. non-injectivity of one named map, failure of one named recovery relation, or an explicitly imposed access restriction. Bounded resources and causal inaccessibility are further modes that need their own models and are not defined here. The modes are not interchangeable, and no generic universal limitation is defined. | Local umbrella term; mathematical unless enriched | Map/family, comparison or access class, and quantifiers. Other modes need separate models. |
 | **Structural information loss** | Candidate shorthand: a map identifies some distinct domain elements (is non-injective). It means *loss of distinctions in the representation*, not destruction in $X$. | Local; mathematical | Explicit map and domain; optional finer reference map for comparative claims. |
 | **Comparative loss** | Relative to a declared finer map $F$, a pair is distinguished by $F$ but not by $O$. The relationship $O\preceq F$ must be checked if *finer* is used in its formal sense. | Local; mathematical | Two maps, a witness pair, and any claimed refinement. |
 | **Linear kernel** | Only if $X,Y$ are vector spaces and $O$ is linear: $\ker O=\{x\in X:O(x)=0_Y\}$. | Local use of standard terminology; source locator pending | Vector-space structure, zero vector, linearity. For arbitrary maps, say *fiber* instead. |
@@ -46,6 +46,20 @@ The distinction between *each finite family* and the *complete family* must be s
 With the candidate set-theoretic definition above, $g$ need only be defined on $O_2(X)$: extending it to all of $Y_2$ is not silently required. Before RCDS-006 uses *recoverable* as a technical conclusion, choose whether to require $g$ to be continuous, measurable, linear, computable, stable under perturbation, causally admissible, resource-bounded, or something else. Each property requires structure on its domain and target and may change which refinements exist. Likewise, reconstruction of an individual $x$ from an observation requires a specified target and an explicit uniqueness or selection convention; **recoverability of a coarser map is not automatically recoverability of the state**.
 
 The purely set-theoretic comparison is a **candidate**, not a transfer of RCDS-005 D7 into RCDS-006 by authority. The two records may later adopt different conventions, provided their differences are documented.
+
+### Causal boundary: what it is kept apart from
+
+No definition is proposed. Whatever definition is later chosen from checked literature, a causal boundary is not to be identified with any of the following without an explicit construction and argument:
+
+- a nontrivial kernel or fiber of an observation map;
+- observational equivalence under a named map;
+- finite measurement, such as a single projection $\pi_n$ or a finite family;
+- missing coordinates;
+- epistemic ignorance of a modeled observer;
+- a topological boundary;
+- a physical spacetime horizon.
+
+The coordinate order and the projection examples of RCDS-005 carry no causal interpretation, and none is imported here.
 
 ## Dependency sequence without causal assumptions
 
@@ -76,21 +90,22 @@ In particular, the invalid rule "$\ker O\ne\{0\}$ implies horizon" must not be i
 
 ## Provisional relationship to RCDS-005
 
-[RCDS-005 D7](investigations/RCDS-005.md#d7-observations-and-their-comparison) currently defines identity observation, finite coordinate projections, full joint coordinate observations, and exact set-theoretic recoverability. These are **potential examples only**, not imported RCDS-006 results. The RCDS-005 record is still Active and its human verification remains unfinished as of this draft; the eventual settled version, precise definition/result anchors, classification and limitations must be checked again **after** it closes. No RCDS-005 observation result is an example of a causal/physical horizon by default.
+[RCDS-005 D7](investigations/RCDS-005.md#d7-observations-and-their-comparison) currently defines identity observation, finite coordinate projections, full joint coordinate observations, and exact set-theoretic recoverability. Its [P6 observation comparison](investigations/RCDS-005.md#p6-observation-comparison) works these out for $\ell^2$, and its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) propose that RCDS-005 supplies RCDS-006 with a mathematical example only; that proposal awaits maintainer decision and has not been reviewed by a person. These are **potential examples only**, not imported RCDS-006 results. The RCDS-005 record is still Active and its independent review (issue #21) remains open as of this draft; the eventual settled version, precise definition/result anchors, classification and limitations must be checked again **after** it closes. No RCDS-005 observation result is an example of a causal/physical horizon by default.
 
 In particular, a projection's fiber is not an internal observer, its coordinates are not causal signals, and no continuity, computability, measurement cost or finite precision may be inserted silently into RCDS-005's set-theoretic convention. If RCDS-005 changes its domain, maps, comparison relation or conclusions, revise or supersede this planning document rather than making it fit.
 
 ## Open choices before activation
 
 1. What is the intended domain $X$: states, histories, structures, equivalence classes or something else? Which maps are admissible and why?
-2. Should observations remain total set functions, or be partial, stochastic, approximate or subject to specified structure?
-3. What exact recovery class is relevant, and does it require operational access, stability or computability?
-4. What is the formal meaning of *observer*, if any, and how is access to a family of observations specified?
-5. Is a uniform finite separating family relevant, or only pair-dependent finite witnesses and the complete mathematical joint map?
-6. What kind of boundary is even under consideration, and which chosen causal setting supports its definition?
-7. Are *horizon candidate* and *horizon* useful terms once primary sources are checked, or should the investigation use a narrower title?
-8. Which statements, if any, can be imported from the final RCDS-005 record, with exact anchors, attribution, assumptions and classification?
-9. What would count as a negative answer and what evidence would distinguish a mere map limitation from an observer-relative, causal or physical restriction?
+2. Should *structural information loss* mean non-injectivity of one map, or only comparative loss against a declared finer map? The glossary keeps both as candidates and chooses neither.
+3. Should observations remain total set functions, or be partial, stochastic, approximate or subject to specified structure?
+4. What exact recovery class is relevant, and does it require operational access, stability or computability?
+5. What is the formal meaning of *observer*, if any, and how is access to a family of observations specified?
+6. Is a uniform finite separating family relevant, or only pair-dependent finite witnesses and the complete mathematical joint map?
+7. What kind of boundary is even under consideration, and which chosen causal setting supports its definition?
+8. Are *horizon candidate* and *horizon* useful terms once primary sources are checked, or should the investigation use a narrower title?
+9. Which statements, if any, can be imported from the final RCDS-005 record, with exact anchors, attribution, assumptions and classification?
+10. What would count as a negative answer and what evidence would distinguish a mere map limitation from an observer-relative, causal or physical restriction?
 
 ## Literature-search scopes (not searches performed)
 
@@ -119,3 +134,7 @@ No proof obligations, findings, experiments, simulation, code, working-paper tex
 ## Preparation and attribution
 
 Prepared 2026-12-14 as a draft by **OpenAI ChatGPT (GPT-6)** at the maintainer's request for issue #55, using the issue text and the repository's existing policies and RCDS-005 definitions. This is substantive AI-assisted drafting, **not independent mathematical or literature review**. Christopher D. Cavell retains responsibility for deciding whether to accept, revise or activate any future investigation.
+
+Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #55: a table row that the restriction notation broke on GitHub and on the site is repaired, the separations the issue requires for *causal boundary* and the non-implications it requires for observational equivalence are stated explicitly, the limitation modes it lists are named, an open choice on the meaning of *loss* is added, and the links to RCDS-005 P6, its provisional draft conclusions and issue #21 are added. No definition was strengthened and no finding was added.
+
+**Review status:** not reviewed by a person.
