@@ -142,7 +142,7 @@ No construction is selected, reconstructed or tested here. The future investigat
 8. Does the settled RCDS-005 outcome affect the scope? No mathematical dependency on its definitions, results, order choices or computational observations is assumed in this draft.
 9. Would a negative answer, failed reconstruction or lack of relevant source terminology require revising or abandoning the proposed scope?
 
-## Activation criteria and gate
+## Proposed activation checklist
 
 This planning document is complete as a terminology and scope draft only; it does not authorize research. Before creating or activating an authoritative `docs/investigations/RCDS-001.md` record:
 

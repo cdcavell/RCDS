@@ -41,6 +41,8 @@ The working question is whether a structure can be described by reversible recur
 
 These topics may turn out to be connected, but that connection is a motivation, not a result. Until investigations show it, the broader unification is not evidence for anything.
 
+To find the current document for each investigation, see [Investigation planning](RESEARCH_STATUS.md#investigation-planning) in the research status. It keeps the active RCDS-005 record apart from the six preliminary planning drafts, which are not investigation records and state no findings.
+
 ## Current maturity and what is not claimed
 
 RCDS is at an early stage: RCDS-005 is active and the other investigations are at the planning stage. At present the repository records:

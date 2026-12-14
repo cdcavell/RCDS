@@ -38,6 +38,24 @@ The work divides into execution units that may be tracked as GitHub issues, whil
 
 Identifiers are local research labels, not GitHub issue numbers. *Active* means an investigation record exists and its definitions and proof obligations are being worked. Detailed [investigation records](docs/investigations/README.md) are kept for investigations that have started. These are project questions; their status as unresolved problems in the wider literature has not been established.
 
+## Investigation planning
+
+This section lists the current document for each investigation. It does not change any status: the [register](#investigation-register) above sets status, and the [current priority](#current-priority) sets the order of work.
+
+Only RCDS-005 has an investigation record. That record is **active** and is the authoritative account of RCDS-005's definitions, arguments, classifications and review. The other six documents are **preliminary planning** drafts: they propose terminology, scope boundaries, open choices and conditions for a later activation decision. They are not investigation records, they do not activate their investigations, their terminology includes local candidate definitions and source-dependent or deferred placeholders, not verified literature definitions or established findings. They state no investigation finding, proof obligation or literature conclusion.
+
+| ID | Investigation | Register status | Current document | Document type |
+| --- | --- | --- | --- | --- |
+| RCDS-001 | Causal morphisms and recursion | Planned | [RCDS-001 preliminary definitions](docs/rcds-001-preliminary-definitions.md) | Preliminary planning |
+| RCDS-002 | Self-similarity and reversible composition | Planned | [RCDS-002 preliminary definitions](docs/rcds-002-preliminary-definitions.md) | Preliminary planning |
+| RCDS-003 | Endofunctor fixed points | Planned | [RCDS-003 preliminary definitions](docs/rcds-003-preliminary-definitions.md) | Preliminary planning |
+| RCDS-004 | Causal orders and spacetime | Planned | [RCDS-004 preliminary definitions](docs/rcds-004-preliminary-definitions.md) | Preliminary planning |
+| RCDS-005 | Ordered Hilbert-space unfolding | Active | [RCDS-005 investigation record](docs/investigations/RCDS-005.md) | **Active authoritative investigation record** |
+| RCDS-006 | Observation and horizons | Exploratory | [RCDS-006 preliminary definitions](docs/rcds-006-preliminary-definitions.md) | Preliminary planning |
+| RCDS-007 | Relational time | Exploratory | [RCDS-007 preliminary definitions](docs/rcds-007-preliminary-definitions.md) | Preliminary planning |
+
+Each planning draft contains a proposed activation checklist. Activation needs a separate maintainer decision and a separate change that creates the investigation's record; neither has happened for any of the six. RCDS-005 remains the programme gatekeeper. The conceptual unity of RCDS-001 to RCDS-007 remains a motivation, not evidence.
+
 ## Candidate questions
 
 - Which categories and functors admit nontrivial reversible fixed-point constructions?

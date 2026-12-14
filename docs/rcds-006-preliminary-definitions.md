@@ -118,7 +118,9 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 **No literature lookup, exact source-location check, or prior-art review is claimed here.** Later work must follow [research methodology](research-methodology.md) and [attribution policy](attribution-policy.md), supplying source versions and exact locators before promoting sourced terminology.
 
-## Proposed activation checklist (maintainer decision required)
+## Proposed activation checklist
+
+These are conditions for a separate maintainer decision, not steps completed under issue #55.
 
 - [ ] RCDS-005 is settled, with its remaining review and closing decision recorded.
 - [ ] The maintainer explicitly approves starting RCDS-006; **this issue and draft do not approve it**.
