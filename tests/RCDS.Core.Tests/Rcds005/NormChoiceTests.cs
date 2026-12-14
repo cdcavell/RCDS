@@ -44,14 +44,13 @@ public sealed class NormChoiceTests
         int evenNormSquared = FiniteVectors.NormSquared(split.Even);
         int oddNormSquared = FiniteVectors.NormSquared(split.Odd);
 
-        // Both component norms are exactly 1, so the product norms below are exact integers.
+        // Both component norms are exactly 1, so the product norms computed below are exact integers.
         Assert.Equal(1, evenNormSquared);
         Assert.Equal(1, oddNormSquared);
 
         int sourceNormSquared = FiniteVectors.NormSquared([1, 1]);
-        int hilbertProductNormSquared = evenNormSquared + oddNormSquared;
-        int maxProductNormSquared = Math.Max(evenNormSquared, oddNormSquared);
-        int sumProductNormSquared = (1 + 1) * (1 + 1);
+        (int hilbertProductNormSquared, int maxProductNormSquared, int sumProductNormSquared) =
+            ProductNormsSquared(split);
 
         Assert.Equal(2, sourceNormSquared);
         Assert.Equal(sourceNormSquared, hilbertProductNormSquared);
@@ -74,9 +73,8 @@ public sealed class NormChoiceTests
         Assert.Equal(0, FiniteVectors.NormSquared(split.Odd));
 
         int sourceNormSquared = FiniteVectors.NormSquared([1, 0]);
-        int hilbertProductNormSquared = 1 + 0;
-        int maxProductNormSquared = Math.Max(1, 0);
-        int sumProductNormSquared = (1 + 0) * (1 + 0);
+        (int hilbertProductNormSquared, int maxProductNormSquared, int sumProductNormSquared) =
+            ProductNormsSquared(split);
 
         Assert.Equal(1, sourceNormSquared);
         Assert.Equal(sourceNormSquared, hilbertProductNormSquared);
@@ -183,6 +181,31 @@ public sealed class NormChoiceTests
     public void P2_NormSquared_ThrowsOnSquareOrAccumulationOverflow(int[] vector)
     {
         Assert.Throws<OverflowException>(() => FiniteVectors.NormSquared(vector));
+    }
+
+    /// <summary>
+    /// Squared Hilbert, max and sum product norms of a split, computed from its component norms. Each component
+    /// squared norm must be a perfect square so that the result stays an exact integer.
+    /// </summary>
+    private static (int Hilbert, int Max, int Sum) ProductNormsSquared(SplitVector split)
+    {
+        int evenNorm = ExactSquareRoot(FiniteVectors.NormSquared(split.Even));
+        int oddNorm = ExactSquareRoot(FiniteVectors.NormSquared(split.Odd));
+        int max = Math.Max(evenNorm, oddNorm);
+        int sum = evenNorm + oddNorm;
+        return ((evenNorm * evenNorm) + (oddNorm * oddNorm), max * max, sum * sum);
+    }
+
+    private static int ExactSquareRoot(int value)
+    {
+        int root = 0;
+        while ((root + 1) * (root + 1) <= value)
+        {
+            root++;
+        }
+
+        Assert.Equal(value, root * root);
+        return root;
     }
 
     private static int Dot(IReadOnlyList<int> left, IReadOnlyList<int> right)
