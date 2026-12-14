@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- `SECURITY.md`: how to report a vulnerability privately through GitHub private vulnerability reporting, what is in and out of scope, and that only `main` receives fixes. Added at the maintainer's request as a recorded exception to the infrastructure freeze (listed in the research status current priority) and closes the OpenSSF Scorecard *Security-Policy* code scanning alert. `AGENTS.md` and the README's inherited-versus-RCDS table point to it.
 - Provisional draft conclusions in the RCDS-005 record (issue #22): what the construction demonstrates and does not demonstrate, a proposed connection for each of RCDS-003, RCDS-006 and RCDS-007, and a draft note on the infrastructure freeze for maintainer decision. Not reviewed by a person; no closure outcome or status change, which waits on issue #21.
 - RCDS research code in C#: the dependency-free `src/RCDS.Core` library, the `src/RCDS.Rcds005.FiniteChecks` runner and `tests/RCDS.Core.Tests`, holding the RCDS-005 finite computational sanity checks ported from Python (issue #46). The C# report matches the original Python output exactly. The tests run in the existing build-and-test workflow; no workflow or package dependency of `RCDS.Core` was added.
 - RCDS-005 finite computational sanity-check artifact for P1 to P3, P5 and P6, using exhaustive deterministic finite inputs and exact integer arithmetic with no new dependency or workflow; P1's slicing-shape check is explicitly trivial.

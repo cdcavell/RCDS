@@ -29,7 +29,7 @@ GitHub issues are execution units. The investigation record is the authority: a 
 
 ## Scope
 
-- Infrastructure is frozen: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Dependency and security maintenance continues. See the [current priority](RESEARCH_STATUS.md#current-priority).
+- Infrastructure is frozen: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Dependency and security maintenance continues. Maintainer-approved exceptions are listed in the [current priority](RESEARCH_STATUS.md#current-priority).
 - RCDS-005 comes first. Do not open or expand other investigations until it is complete.
 
 ## Implementation language

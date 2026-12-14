@@ -20,7 +20,7 @@ The outcome does not need to be novel. A rigorous modest, already-known or negat
 
 Until that work exists, the conceptual unity of RCDS-001 to RCDS-007 remains a motivation, not evidence.
 
-Infrastructure is frozen in the meantime: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Maintenance of existing infrastructure, such as dependency and security updates, continues.
+Infrastructure is frozen in the meantime: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Maintenance of existing infrastructure, such as dependency and security updates, continues. Exceptions approved by the maintainer: [SECURITY.md](SECURITY.md) (2026-12-14), added to give security reports a private route and to close the OpenSSF Scorecard *Security-Policy* code scanning alert.
 
 The work divides into execution units that may be tracked as GitHub issues, while the [investigation record](docs/investigations/RCDS-005.md) stays authoritative: literature review, formal proof obligations, computational sanity checks, independent review, and integration of accepted findings into the [working paper](docs/paper/README.md).
 
