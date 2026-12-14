@@ -7,18 +7,23 @@
         https://dependency-check.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
     <suppress until="2027-06-14Z">
         <notes><![CDATA[
-False positive from CPE matching. Dependency-Check maps this .NET NuGet package to the
-generic OpenTelemetry CPE, so it reports CVEs that belong to other language implementations:
+False positive from CPE matching. Dependency-Check maps the .NET OpenTelemetry NuGet
+packages (seen on OpenTelemetry.Exporter.OpenTelemetryProtocol and
+OpenTelemetry.Extensions.Hosting 1.21.0) to the generic OpenTelemetry CPE, so it reports
+CVEs that belong to other language implementations:
 - CVE-2026-24051, CVE-2026-39883, CVE-2026-39882, CVE-2026-41178: OpenTelemetry-Go
   (go.opentelemetry.io/otel); the affected code (sdk/resource host_id.go, Go OTLP HTTP
   exporters, Go baggage parser) is not part of opentelemetry-dotnet.
 - CVE-2026-54285: opentelemetry-js (@opentelemetry/core W3CBaggagePropagator).
 - CVE-2026-44967: opentelemetry-cpp OTLP HTTP exporters.
-None of these advisories names a NuGet package or opentelemetry-dotnet. Re-check on expiry
-or when the package version changes (the validator fails on a version mismatch).
+None of these advisories names a NuGet package or opentelemetry-dotnet.
+Scoped to all NuGet packages because Dependency-Check attaches the same CPE to several
+packages (each scan reported the CVE against a different one), and no NuGet package can
+contain the affected product. Only the listed CVEs are suppressed; other findings for
+these packages still report. Re-check on expiry.
 Reviewed 2026-12-14 (AI-drafted by Claude Code at Chris's request; human review in the pull request).
 ]]></notes>
-        <packageUrl regex="true">^pkg:nuget/OpenTelemetry\.Exporter\.OpenTelemetryProtocol@1\.21\.0$</packageUrl>
+        <packageUrl regex="true">^pkg:nuget/.*$</packageUrl>
         <cve>CVE-2026-24051</cve>
         <cve>CVE-2026-39883</cve>
         <cve>CVE-2026-39882</cve>
@@ -29,12 +34,16 @@ Reviewed 2026-12-14 (AI-drafted by Claude Code at Chris's request; human review 
     <suppress until="2027-06-14Z">
         <notes><![CDATA[
 False positive from CPE matching. CVE-2012-2055 is a 2012 mass-assignment flaw in the
-GitHub Enterprise server product (fixed 2012-03-04). This package is the aspnet-contrib
-OAuth client handler for signing in with GitHub; it contains no GitHub Enterprise code.
-Dependency-Check matched it only because the package name contains "GitHub".
+GitHub Enterprise server product (fixed 2012-03-04). Dependency-Check matches it to NuGet
+packages whose name contains "GitHub" (seen on AspNet.Security.OAuth.GitHub 10.1.0 and
+Microsoft.SourceLink.GitHub 10.0.404); neither contains GitHub Enterprise code.
+Scoped to all NuGet packages because Dependency-Check attaches the same CPE to several
+packages (each scan reported the CVE against a different one), and no NuGet package can
+contain the affected product. Only the listed CVEs are suppressed; other findings for
+these packages still report. Re-check on expiry.
 Reviewed 2026-12-14 (AI-drafted by Claude Code at Chris's request; human review in the pull request).
 ]]></notes>
-        <packageUrl regex="true">^pkg:nuget/AspNet\.Security\.OAuth\.GitHub@10\.1\.0$</packageUrl>
+        <packageUrl regex="true">^pkg:nuget/.*$</packageUrl>
         <cve>CVE-2012-2055</cve>
     </suppress>
 </suppressions>
