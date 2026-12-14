@@ -1,6 +1,6 @@
 # Research status
 
-Established: 2026-12-08. RCDS-005 is active; the other investigations are at the planning stage.
+Established: 2026-12-08. RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); the other investigations are at the planning stage.
 
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
