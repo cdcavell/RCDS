@@ -109,7 +109,7 @@ After RCDS-005 is settled and RCDS-004 is explicitly activated, a future compari
 
 The [register](../RESEARCH_STATUS.md#investigation-register) names Bombelli et al. (1987), and the existing [bibliography](../literature/bibliography.bib) records it under key `bombelli1987causalset`: Luca Bombelli, Joohan Lee, David Meyer and Rafael D. Sorkin, *Space-Time as a Causal Set*, Physical Review Letters, volume 59, number 5 (1987), pages 521–524, DOI `10.1103/PhysRevLett.59.521` ([registered reading target](https://doi.org/10.1103/PhysRevLett.59.521)). This metadata is transcribed from the repository, not independently verified against the publication. No paper, definition, claim or subsequent literature was checked for this draft. The page range is bibliographic metadata, not a locator for any result.
 
-Future reading checklist, subject to activation:
+Future reading checklist, subject to separate maintainer authorization after RCDS-005 is settled; source checking and target selection are prerequisites for the activation decision:
 
 - Confirm the publication metadata and any errata; record exact page and paragraph or equation locators for material actually used (the source is a short letter, so locators may need to be finer than a section).
 - Locate the source's definition of a causal set: its axioms, strict or non-strict convention, and its local finiteness condition.
