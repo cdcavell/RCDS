@@ -119,7 +119,7 @@ Each row names a distinction from issue #59, the inference it blocks, and what a
 | Example / evidence for the programme | An example that fits a definition supports RCDS as a whole, or supports the source's framework. | Nothing in this draft can supply this. An example is recorded as an example. |
 | Product formation / gluing | Forming a product is a gluing, or a gluing is a product. | The source's definitions of both, and a proof relating them in the chosen category, if they are related at all. |
 | Component / copy | A component of a composite is a copy of the whole. | A specified isomorphism between that component and the whole, as a morphism of the chosen category. |
-| Isomorphism / equality | Isomorphic objects are the same object, or the isomorphism is unique. | A statement of which isomorphism is used and, if uniqueness is claimed, a uniqueness argument. |
+| Isomorphism / equality | Isomorphic objects are the same object, or the isomorphism is unique. | Literal equality must be justified under the category's declared equality; specifying an isomorphism does not supply it. State which isomorphism is used and, if uniqueness is claimed, give a separate uniqueness argument. |
 
 ## Comparison rubric for RCDS-005 or later examples
 
