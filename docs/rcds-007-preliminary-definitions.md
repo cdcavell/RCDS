@@ -42,9 +42,9 @@ All letters below denote parts of a hypothetical structure that is not yet chose
 | --- | --- | --- | --- |
 | Record | Local candidate | A pair of declared configurations, or of declared subsystem states, together with a stated correlation criterion between them. | No direction is assumed: a correlation between $a$ and $b$ does not by itself make $a$ a record *of* $b$ rather than the reverse. Reading a correlation as a record of an *earlier* state assumes a past-directed semantics, which must be stated as an input. |
 | Memory | Deferred | No definition is proposed. | Kept as a label for a later choice. A memory defined as storage of past states presupposes a temporal order; any definition must say which audit item it uses. |
-| Clock / local temporal measure | Deferred | No definition is proposed, operationally or mathematically. | Kept open by issue #57. A future definition would state what is measured, relative to what, by which procedure, and which properties (monotonicity, additivity, units, locality) it must have. A monotone function on a declared order is not by itself a clock. |
+| Clock / local temporal measure | Deferred | No definition is proposed, operationally or mathematically. | Kept open by issue #57. A future definition must distinguish a clock procedure from the mathematical quantity it reports, state its domain and reference, and specify which properties (monotonicity, additivity, units, locality) are required. A monotone function on a declared order is not by itself a clock. Neither a measure-theoretic meaning nor a metric meaning of *measure* is assumed. |
 | Parameter | Local candidate | A variable that labels the members of a declared family, for example $t$ in a family $(x_t)_{t\in T}$ indexed by a declared set $T$. | The index set $T$ may carry an order or topology; if so, that structure is an input. A parameter is not physical time unless a separate physical premise identifies it as such. |
-| Ordering variable | Local candidate | A function $f:C\to Q$ from configurations into a declared ordered set $Q$, used to order configurations by the order of $Q$. | The order is pulled back from $Q$, not derived from $C$. An ordering variable may fail to be injective or monotone along any declared family, and it is not a clock unless a clock definition is later chosen and met. |
+| Ordering variable | Local candidate | A function $f:C\to Q$ into a declared partially ordered set $Q$. As a candidate convention, compare configurations by $f(c)\le_Q f(c')$. | The order on $Q$ is an input; the choice or construction of $f$ must also be accounted for. Distinct configurations with equal values are not distinguished by this comparison. Do not assume a partial or total order on $C$, injectivity, monotonicity relative to another relation, or a clock interpretation. |
 | Physical time | Source-dependent | Reserved for the notion of time of a specified physical theory, with its meaning taken from that theory's checked literature. | No physical theory is selected. No parameter, ordering variable or order is identified with physical time in this draft. |
 
 ### Relational time, emergence and arrows
@@ -72,7 +72,24 @@ For every proposed route to a temporal notion, record whether the route already 
 | A7 | Causality with temporal meaning | *Cause*, *effect*, *influence* or *signal* with a reading in which causes come first. | The causal criterion and its source, separately from the formal relation (see the [RCDS-001](rcds-001-preliminary-definitions.md) and [RCDS-004](rcds-004-preliminary-definitions.md) drafts). |
 | A8 | Entropy production or boundary conditions | A low-entropy initial condition, a boundary condition at one end only, or a coarse-graining that is applied in one direction. | The condition, where it is imposed and what asymmetry it introduces. |
 
-For each item, the audit records one of: *used* (with location), *not used* (with the reason the route does not need it), or *unclear*. As issue #57 states, a route that uses an item may still be studied, but it must not be described as deriving time without assumptions. A route that relabels an input order, parameter or orientation as time is recorded as a re-description, not a derivation.
+For each item, the audit records one of: *used* (with location), *not used* (with the reason the route does not need it), or *unclear*. As issue #57 states, a route that uses an item may still be studied, but it must not be described as deriving time without assumptions. A route that merely relabels an input order, parameter or orientation as time is a re-description of that input, not a derivation of new temporal structure.
+
+### Target-relative audit procedure
+
+Record the chosen target before auditing a route. The presence of an audit item is a dependency to examine, not automatic evidence of circularity. An explicitly non-temporal order may be an admissible mathematical input; this does not license a temporal interpretation of its output. Conversely, omitting the word *time* does not remove temporal semantics supplied by another assumption.
+
+For each item record the following fields (planning template only):
+
+| Field | Required entry |
+| --- | --- |
+| Audit item and status | A1 to A8, or an additional assumption; used, not used or unclear. |
+| Provenance and location | Exact definition, input, auxiliary construction, source locator or interpretation where it enters. |
+| Role | Formal structure, temporal premise, physical premise or unresolved semantics. |
+| Target dependence | Whether the target or an equivalent encoding is already supplied, merely constrained, or not established by this input; give reasons. |
+| Additional choices | Any parameter, ordering, orientation, scale, reference, boundary or selection rule introduced by the proposed method. |
+| Disposition | Retain as a declared assumption, reject as circular relative to the target, or leave unresolved pending evidence. |
+
+Inspect the entire proposed route, including the semantics of its inputs, auxiliary structures and the criterion used to select the output. A route with an unresolved target-relevant dependency cannot be certified non-circular. A conditional derivation of additional structure from declared inputs is different from deriving those inputs themselves. No audit is carried out here.
 
 ## Required distinctions and prohibited inferences
 
@@ -109,20 +126,20 @@ Answers to M1 to M3 would be mathematical statements only. Answers to P1 and P2 
 
 Before any future work describes a temporal notion as derived, the record would need all of the following. Missing evidence is recorded as missing, and the claim is not made.
 
-1. **Base structure:** the carrier sets, relations, maps and any other data, with their mathematical types.
-2. **Target structure:** which temporal notion is claimed (formal order, ordering variable, parameter, duration or metric, orientation, arrow, or local clock reading), with its definition and source status. Recovering one of these does not recover the others.
-3. **Derivation criterion:** what counts as deriving the target from the base (construction, uniqueness up to a stated equivalence, approximation within a stated tolerance), fixed before the derivation is attempted.
-4. **Audit record:** every item A1 to A8 marked *used*, *not used* or *unclear*, with locations and reasons, and any further temporal assumption found.
+1. **Base structure:** the carrier sets, relations, maps and any other data, with their mathematical types. Distinguish declared inputs from auxiliary choices and state which structures are allowed to be temporal.
+2. **Target structure:** which notion is claimed (formal order, ordering variable, parameter, duration or metric, orientation, arrow, or local clock reading), with its definition and source status. Specify whether the target is mathematical or physically interpreted. Recovering one of these does not recover the others.
+3. **Derivation criterion:** what counts as deriving the target from the base (construction, uniqueness up to a stated equivalence, approximation within a stated tolerance), fixed before the derivation is attempted. State which extra choices are allowed and whether the claim concerns existence, uniqueness, invariance or operational recoverability; these are separate criteria. Where a target is only specified up to a transformation, state which transformations and which properties remain meaningful.
+4. **Audit record:** every item A1 to A8 marked *used*, *not used* or *unclear*, with locations, roles and target dependence, and any further temporal assumption found. Separate new structure from structure already supplied by the inputs or selection rule. Record unresolved dependencies rather than declare them absent.
 5. **Argument:** a proof, or a checked source with an exact locator, for each step, classified under the [claim classification](research-methodology.md#claim-classification). Computation may illustrate or refute but does not prove.
-6. **Scope:** what is recovered exactly, what only approximately and what not at all, including whether the result is local or global.
+6. **Scope:** what is recovered exactly, what only approximately and what not at all, including whether the result is local or global. Identify any freedom in orientation, calibration, origin or scale rather than treating it as determined by the base. A local-to-global extension requires its own criterion and evidence.
 7. **Physical evidence, if a physical claim is made:** a specified empirical model, measurable predictions and comparison with existing explanations. Mathematical consistency alone is not empirical confirmation.
 
 ## Negative-outcome criteria
 
-Each of the following is an acceptable outcome for a future investigation and would be recorded as a result, not discarded.
+Each of the following is an acceptable outcome for a future investigation and would be recorded according to its evidence and review status, not discarded.
 
-- **N1. No non-circular route found:** every candidate route examined uses at least one audit item. The routes are recorded as relational re-descriptions, with the items they use.
-- **N2. Partial recovery only:** a route recovers some target notions (for example a formal order) but not others (for example a duration or an arrow). The missing parts are recorded.
+- **N1. No non-circular route found:** within the stated search scope, no examined route satisfies the chosen derivation criterion without assuming the target or leaving a relevant dependency unresolved. Distinguish circular re-descriptions, conditional derivations, failed attempts and unresolved routes. Report the scope and stopping point; this outcome does not establish impossibility for every possible route.
+- **N2. Partial recovery only:** a route recovers some target notions (for example a formal order) but not others (for example a duration or an arrow). The missing parts, assumptions and any remaining freedom in the recovered structure are recorded.
 - **N3. Ill-posed question:** a candidate question cannot be stated precisely enough to admit a proof, counterexample or source check. It is recorded as such, with the reason.
 - **N4. Sources unsupportive or in conflict:** the checked literature does not support a candidate definition, or different sources conflict. The conflict is recorded with locators and is not resolved by choosing the more convenient reading.
 - **N5. No material connection to RCDS:** the questions can be studied but no RCDS structure bears on them. RCDS-007 is then revised, narrowed or discarded rather than connected by force.
@@ -192,4 +209,6 @@ Until then, RCDS-007 remains **Exploratory**. Completion of issue #57 means the 
 
 Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D. Cavell's request, following the scope of issue #57 (original issue drafted by Microsoft 365 Copilot). No `issue_57_work` branch existed on GitHub or in the maintainer's local clone when the work began, so the draft was written against `main`. The research register, agent guidelines, methodology, attribution policy, bibliography and the RCDS-001, RCDS-002, RCDS-003, RCDS-004 and RCDS-006 planning drafts were used as scope and terminology references. The RCDS-005 record was consulted for its active status, its D1 index convention, its provisional draft conclusions (including the proposed *no material connection* classification for RCDS-007) and the open independent review (issue #21); no result is imported. The definitions are proposed local candidates, not verified quotations; primary literature was not checked. The maintainer retains responsibility for review, acceptance, corrections and any later activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
 
-**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
+**Original draft review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
+
+**Revision (2026-12-14):** refined with AI assistance (**OpenAI ChatGPT**) against the existing `issue_57_work` draft. Clarifies ordering-variable and clock boundaries, adds a target-relative audit template, separates declared inputs from derived structure, and distinguishes bounded negative outcomes from impossibility claims. No primary literature was checked and no candidate route was evaluated. This revision reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
