@@ -77,11 +77,12 @@ Use this checklist in any future scope review. A proposed connection must name i
 | Distinction | Prohibited inference | What a later investigation would need before comparing them |
 | --- | --- | --- |
 | Categorical composition / physical time | Composing arrows means physical time has passed. | A specified temporal or physical model and a justified mapping from composition to its dynamics. |
-| Arrow direction / causal influence | An arrow from $A$ to $B$ means $A$ physically causes $B$. | A selected causal criterion, its hypotheses and an interpretation of the objects and arrows. |
+| Arrow direction / causal influence or time | An arrow from $A$ to $B$ means $A$ physically causes $B$, or that $A$ occurs before $B$. | A selected causal criterion or a specified temporal order, its hypotheses and an interpretation of the objects and arrows. |
 | Dependency / causation | An input dependency or dependency relation establishes causation. | A separate causal model and justified relationship to the dependency convention. |
 | Recursion / cyclic causation | A recursive specification or feedback connection demonstrates a physical causal loop. | A formal recursion or feedback semantics and independently specified physical causal structure; neither is supplied here. |
 | Iteration index / temporal order | Successive indices measure time or establish temporal emergence. | A specified correspondence to temporal occurrences, with duration or clock data if required. |
 | Categorical causality / spacetime causality | A source calls morphisms causal, so the category describes spacetime. | Checked definitions on both sides and an explicit structure-preserving correspondence with stated scope. |
+| Formal categorical structure / operational interpretation | An evaluation or execution reading of arrows is part of the categorical structure, or the categorical laws establish how a computation runs. | A separately specified operational semantics (see *Operational interpretation* above) and a stated correspondence to the formal objects and arrows. |
 | Formal semantics / physical interpretation | A mathematical or operational model is a validated physical description. | A separate empirical model, measurable predictions and comparison with existing explanations, as required by the methodology. |
 | Source reproduction / RCDS extension | Reproducing a source construction establishes a new RCDS result or confirms the motivating philosophy. | A separate extension proposal identifying changed assumptions, attribution and evaluation criteria; no extension is part of issue #56. |
 
@@ -138,14 +139,14 @@ No construction is selected, reconstructed or tested here. The future investigat
 5. Is a dependency or causal relation needed, and on which carrier? Which order conventions, if any, apply?
 6. Is an operational interpretation necessary, or can the question remain entirely formal? What would justify any later comparison across levels?
 7. Can one source construction be selected with explicit hypotheses and an independently checkable reproduction criterion? What is excluded from that selection?
-8. Does the settled RCDS-005 outcome affect the scope? No mathematical dependency on its current results, coordinate order or observations is assumed in this draft.
+8. Does the settled RCDS-005 outcome affect the scope? No mathematical dependency on its definitions, results, order choices or computational observations is assumed in this draft.
 9. Would a negative answer, failed reconstruction or lack of relevant source terminology require revising or abandoning the proposed scope?
 
 ## Activation criteria and gate
 
 This planning document is complete as a terminology and scope draft only; it does not authorize research. Before creating or activating an authoritative `docs/investigations/RCDS-001.md` record:
 
-1. Confirm that RCDS-005 has been settled and closed under its own research process. Reconcile this draft with that outcome; revise or discard it if necessary.
+1. Confirm that RCDS-005 has been settled under its own research process, with its outcome recorded in [its record](investigations/RCDS-005.md). Reconcile this draft with that outcome; revise or discard it if necessary.
 2. Obtain explicit maintainer authorization for RCDS-001 activation and the scope of the source review and reproduction preparation. No issue closure or merge of this draft substitutes for that authorization.
 3. Check the primary source and relevant literature, record exact locators, and replace or confirm the source-dependent placeholders. Select a single construction under the R1 selection rule, or return to the maintainer if none is suitable.
 4. Record the chosen setting, hypotheses and reproduction test, including failure criteria. Keep categorical, computational, relational and physical interpretations separate.
@@ -156,3 +157,5 @@ Until these conditions are satisfied, RCDS-001 stays **Planned**. This document 
 ## Attribution and review
 
 Drafted on 2026-12-14 by OpenAI ChatGPT at Christopher D. Cavell's request, following the scope of issue #56 (original issue drafted by Microsoft 365 Copilot). Repository policy and bibliographic metadata were consulted; primary literature was not checked. No human or independent mathematical review is claimed. The maintainer retains responsibility for reviewing the draft, accepting its scope and separately authorizing any future activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
+
+Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #56: the type-separation checklist now states the issue's prohibition that categorical direction is time, and separates operational interpretation from formal categorical structure, as the issue's glossary item 8 requires; the RCDS-005 references in the unresolved choices and activation criteria are worded as "settled" with its outcome recorded, and no longer name a specific RCDS-005 order. No definition was strengthened, the source was not checked, and no finding was added.
