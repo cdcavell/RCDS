@@ -45,7 +45,7 @@ To find the current document for each investigation, see [Investigation planning
 
 ## Current maturity and what is not claimed
 
-RCDS is at an early stage: RCDS-005 is active and the other investigations are at the planning stage. At present the repository records:
+RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)), and the other investigations are at the planning stage. At present the repository records:
 
 - **No validated findings.**
 - **No original theorem**, and no claim that any project question is open in the wider literature.
