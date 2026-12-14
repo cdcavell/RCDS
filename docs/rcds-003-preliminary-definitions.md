@@ -23,7 +23,7 @@ The elementary categorical vocabulary is consistent with the planning vocabulary
 | Category | Local candidate | A collection of objects and typed morphisms, with associative composition and identities satisfying the identity laws. | Specify objects, admissible arrows, equality, composition, identities and size conventions. |
 | Object | Local candidate | An object $X$ of a declared category $\mathcal C$. | The underlying set or representation is not necessarily the entire object. |
 | Morphism | Local candidate | An admissible arrow $f:X\to Y$ in $\mathcal C$. | Source, target and preservation requirements depend on the category. |
-| Isomorphism | Local candidate | An arrow $i:X\to Y$ with an inverse arrow $j:Y\to X$ satisfying both inverse identities. | Both arrows must belong to the same category; a bijection of underlying sets alone is not sufficient in every category. |
+| Isomorphism | Local candidate | An arrow $i:X\to Y$ with an inverse arrow $j:Y\to X$ satisfying both inverse identities. | Both arrows must belong to the same category; in some categories a bijection of underlying sets alone is not sufficient. |
 | Endofunctor | Source-dependent | Schematic type $F:\mathcal C\to\mathcal C$, acting on objects and arrows and respecting identities and composition. | Specify both actions, arrow admissibility and functor laws. A rule on objects alone is insufficient. |
 | Fixed point up to isomorphism | Source-dependent | Candidate usage: an object $X$ equipped with, or admitting, an isomorphism between $X$ and $F(X)$ in the selected category. | Decide whether the term denotes existence alone or includes a specified isomorphism; distinguish literal equality, isomorphism and universal properties. |
 | $F$-algebra | Source-dependent | Candidate type: $(A,a)$ with $a:F(A)\to A$. | A specified endofunctor and admissible arrow; no invertibility or initiality assumed. |
@@ -107,7 +107,7 @@ These are future acceptance requirements only. No level is asserted for RCDS-003
 | --- | --- | --- |
 | 1. Object isomorphism | Name the category and the two objects, give admissible arrows in both directions and justify both inverse identities. | That either object is the image of an endofunctor; that the arrows preserve undeclared structure. |
 | 2. Algebra or coalgebra structure | Give a well-defined endofunctor on that category and an admissible structure map in the declared direction. If comparing structures, give the compatible morphism and its equation. | Invertibility, fixed-point status, initiality, finality or existence of a recursive solution. |
-| 3. Fixed-point interpretation | Specify the endofunctor and its laws, the object, a category-level isomorphism with its functor image, the adopted meaning of fixed point and any distinguished map direction. | Canonicity, a universal property, nontrivial self-similarity or a model of causality. |
+| 3. Fixed-point interpretation | Specify the endofunctor and its laws, the object, a category-level isomorphism with its functor image, the adopted meaning of fixed point and any distinguished map direction. | Canonicality, a universal property, nontrivial self-similarity or a model of causality. |
 | 4. Universal property | Specify the algebra or coalgebra category and the candidate object; justify existence and uniqueness of the appropriately directed compatible arrow for every object in that category. | An unchecked theorem about the structure map, a physical interpretation, or universality in a different category. |
 
 Levels 1 and 2 are different kinds of evidence, not strict prerequisites for one another. Level 3 requires an isomorphism with the image of a specified functor; level 4 requires the relevant structure and its universal property, not a prior proof of invertibility. Any connection between levels 3 and 4 via a source theorem is reserved for later literature review.
@@ -135,9 +135,9 @@ Later work would need to identify the product's universal property, the projecti
 
 ## Relationship to RCDS-005 (provisional only)
 
-The [RCDS-005 record](investigations/RCDS-005.md) is still active. The register identifies its even/odd Hilbert-space unfolding as a candidate specimen, and it may later supply an object-level isomorphism relevant to this investigation. This is a possible input, not an imported result or classification. The current record has not settled the programme gate.
+The [RCDS-005 record](investigations/RCDS-005.md) is still Active, and its independent review (issue #21) remains open as of this draft, so the programme gate is not settled. Its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) propose that, for RCDS-003, the even/odd unfolding would create a new obligation and offers motivation only until that obligation exists: the record gives a bijection $\ell^2\to\ell^2\times\ell^2$ but defines no category, functor or structure map. That proposal awaits maintainer decision and has not been reviewed by a person. RCDS-005 may therefore later supply a candidate object-level isomorphism; this is a possible input, not an imported result or classification.
 
-After closure and explicit activation, review the exact settled definitions and conclusions before deciding whether to import anything. In particular, record the source revision and precise section for the spaces, maps, norm, order and any result used. Do not select a category or morphism class on behalf of RCDS-005.
+After RCDS-005 is settled and RCDS-003 is explicitly activated, review the exact settled definitions and conclusions before deciding whether to import anything. In particular, record the source revision and precise section for the spaces, maps, norm, order and any result used. Do not select a category or morphism class on behalf of RCDS-005.
 
 | Dependency to resolve | Question for later review |
 | --- | --- |
@@ -195,7 +195,7 @@ Future reading checklist, subject to activation:
 
 These are conditions for a separate maintainer decision, not steps completed under issue #58.
 
-- [ ] RCDS-005 is settled and closed; its authoritative record and review status are consulted.
+- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded in [its record](investigations/RCDS-005.md).
 - [ ] The maintainer explicitly authorizes RCDS-003 activation and a bounded scope.
 - [ ] The initial primary literature is checked with exact locators; source-dependent terminology is reconciled with this draft.
 - [ ] A category and morphism class are selected, with preserved structures explicitly stated.
@@ -208,4 +208,8 @@ Until then, RCDS-003 remains **Planned**. Completion of issue #58 means the plan
 
 ## Attribution and review status
 
-Drafted with assistance from OpenAI ChatGPT at the maintainer's request on 2026-12-14, using issue #58, the repository's research register, agent guidelines, methodology, attribution policy, bibliography and existing preliminary planning documents as scope and terminology references. The RCDS-005 record was consulted only to confirm its active status and the provisional dependency boundary. The categorical formulas are proposed schematic definitions for future source comparison, not verified quotations or source-derived results. No independent or maintainer review of this draft is claimed. The maintainer retains responsibility for review, acceptance, corrections and any later activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
+Drafted on 2026-12-14 by OpenAI ChatGPT at Christopher D. Cavell's request, following the scope of issue #58 (original issue drafted by Microsoft 365 Copilot), using the repository's research register, agent guidelines, methodology, attribution policy, bibliography and existing preliminary planning documents as scope and terminology references. The RCDS-005 record was consulted only to confirm its active status and the provisional dependency boundary. The categorical formulas are proposed schematic definitions for future source comparison, not verified quotations or source-derived results; primary literature was not checked. The maintainer retains responsibility for review, acceptance, corrections and any later activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
+
+Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #58: the relationship to RCDS-005 now cites the record's provisional draft conclusions for RCDS-003 and the open independent review (issue #21), and no longer says the register calls the construction a candidate specimen, which it does not; the RCDS-005 references in that section and in the activation checklist are worded as "settled", consistent with the RCDS-001 and RCDS-006 planning drafts; this attribution section now records the maintainer review that the changelog entry already states, replacing a sentence that said no maintainer review was claimed; and two wordings are tightened (*canonicality*, and when a bijection of underlying sets is not an isomorphism). No definition was strengthened, the source was not checked, and no finding was added.
+
+**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
