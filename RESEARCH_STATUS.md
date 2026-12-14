@@ -32,7 +32,7 @@ The work divides into execution units that may be tracked as GitHub issues, whil
 | RCDS-002 | Self-similarity and reversible composition | Planned | [Leinster (2011)](https://doi.org/10.1016/j.aim.2010.10.009); study gluing constructions and universal solutions. |
 | RCDS-003 | Endofunctor fixed points | Planned | [Adamek, Milius and Moss (2018)](https://doi.org/10.1016/j.jlamp.2017.11.003); distinguish arbitrary fixed points from initial algebras and final coalgebras. |
 | RCDS-004 | Causal orders and spacetime | Planned | [Bombelli et al. (1987)](https://doi.org/10.1103/PhysRevLett.59.521); study the locally finite order and its relationship to continuum geometry. |
-| RCDS-005 | Ordered Hilbert-space unfolding | Active | Verify even/odd coordinate splitting on real square-summable sequences as a smooth order isomorphism; locate relevant prior literature before claiming any contribution. |
+| RCDS-005 | Ordered Hilbert-space unfolding | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) | Verify even/odd coordinate splitting on real square-summable sequences as a smooth order isomorphism; locate relevant prior literature before claiming any contribution. |
 | RCDS-006 | Observation and horizons | Exploratory | Compare finite coordinate projections, joint observations and causal boundaries; identify primary literature before extending the model. |
 | RCDS-007 | Relational time | Exploratory | Survey existing approaches and identify a precise question without assuming time emerges. |
 
@@ -50,7 +50,7 @@ Only RCDS-005 has an investigation record. That record is **active** and is the 
 | RCDS-002 | Self-similarity and reversible composition | Planned | [RCDS-002 preliminary definitions](docs/rcds-002-preliminary-definitions.md) | Preliminary planning |
 | RCDS-003 | Endofunctor fixed points | Planned | [RCDS-003 preliminary definitions](docs/rcds-003-preliminary-definitions.md) | Preliminary planning |
 | RCDS-004 | Causal orders and spacetime | Planned | [RCDS-004 preliminary definitions](docs/rcds-004-preliminary-definitions.md) | Preliminary planning |
-| RCDS-005 | Ordered Hilbert-space unfolding | Active | [RCDS-005 investigation record](docs/investigations/RCDS-005.md) | **Active authoritative investigation record** |
+| RCDS-005 | Ordered Hilbert-space unfolding | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) | [RCDS-005 investigation record](docs/investigations/RCDS-005.md) | **Active authoritative investigation record** |
 | RCDS-006 | Observation and horizons | Exploratory | [RCDS-006 preliminary definitions](docs/rcds-006-preliminary-definitions.md) | Preliminary planning |
 | RCDS-007 | Relational time | Exploratory | [RCDS-007 preliminary definitions](docs/rcds-007-preliminary-definitions.md) | Preliminary planning |
 
