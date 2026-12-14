@@ -164,4 +164,4 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 
 **Revision (2026-12-14):** revised with assistance from **OpenAI ChatGPT** at the maintainer's request. This revision narrows candidate order definitions, separates geometric quantities from physical observables, clarifies the conditional discrete-model bridge, and bounds the future reproduction-selection rule. It relies on issue #60 and the repository's existing planning draft and policies; no primary literature was checked and no research claim or status was changed.
 
-**Revision review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The initial draft's review does not extend to this revision.
+**Revision review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The initial draft's review does not automatically extend to this revision.
