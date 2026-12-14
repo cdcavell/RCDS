@@ -137,4 +137,4 @@ Prepared 2026-12-14 as a draft by **Microsoft 365 Copilot** at the maintainer's 
 
 Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #55: a table row that the restriction notation broke on GitHub and on the site is repaired, the separations the issue requires for *causal boundary* and the non-implications it requires for observational equivalence are stated explicitly, the limitation modes it lists are named, an open choice on the meaning of *loss* is added, and the links to RCDS-005 P6, its provisional draft conclusions and issue #21 are added. No definition was strengthened and no finding was added. A second revision the same day, also with Claude and following the maintainer's review, corrects the drafting attribution to Microsoft 365 Copilot, labels the two candidate meanings of *loss* as Candidate A and Candidate B, and says that RCDS-005 material is checked again after RCDS-005 is settled rather than "after it closes".
 
-**Review status:** not reviewed by a person.
+**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
