@@ -137,9 +137,16 @@ public sealed class LaboratoryController : Controller
 
         bool valid = form.TryVector("x", "x", out long[] x);
         valid &= form.TryVector("y", "y", out long[] y);
-        if (!valid
-            || !form.RequireSameLength("y", x, y, "x", "y")
-            || !form.TryPrefixLength("n", "n", x.Length, out int prefixLength))
+        valid = valid && form.RequireSameLength("y", x, y, "x", "y");
+
+        // n is bounded by the common length, so it is checked only once both vectors are accepted and matched;
+        // otherwise its submitted value is kept for redisplay.
+        if (!valid)
+        {
+            form.Retain("n", "n");
+        }
+
+        if (!valid || !form.TryPrefixLength("n", "n", x.Length, out int prefixLength))
         {
             return View(new LaboratoryPageViewModel<ObservationResult> { Form = form });
         }

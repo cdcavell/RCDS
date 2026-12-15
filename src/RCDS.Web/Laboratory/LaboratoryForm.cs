@@ -98,6 +98,24 @@ public sealed class LaboratoryForm
                 + "Enter two vectors of the same length.");
     }
 
+    /// <summary>
+    /// Keeps a field's submitted value for redisplay without validating it, for a field whose bound depends on other
+    /// fields that were not accepted. A repeated or over-long value is still rejected.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    public void Retain(string field, string label)
+    {
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out string? text, out string? error))
+        {
+            _ = Record(field, false, error);
+        }
+        else if (text is not null)
+        {
+            _values[field] = text;
+        }
+    }
+
     /// <summary>Gets the submitted value of a field for redisplay, or the empty string.</summary>
     /// <param name="field">The field name.</param>
     /// <returns>The submitted value.</returns>

@@ -110,6 +110,24 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task Observation_InvalidVector_KeepsTheSubmittedPrefixLength()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds005/Observation?x=1,2,3&y=1,2,9,4&n=2");
+
+        Assert.Contains("odd length 3", body, StringComparison.Ordinal);
+        Assert.Contains("id=\"n\" name=\"n\" type=\"text\" value=\"2\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("n must be between", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ReproducibilityText_HasAnAccessibleName()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds005/Norm?x=3,4,0,12");
+
+        Assert.Contains("aria-labelledby=\"repro-title\"", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task OverlongInput_IsRejectedBeforeParsing()
     {
         string overlong = string.Join(",", Enumerable.Repeat("1", 60));

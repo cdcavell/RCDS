@@ -7,6 +7,8 @@ WORKDIR /src
 COPY ["global.json", "./"]
 COPY ["Directory.Build.props", "./"]
 COPY ["Directory.Packages.props", "./"]
+COPY ["src/RCDS.Core/RCDS.Core.csproj", "src/RCDS.Core/"]
+COPY ["src/RCDS.Core/packages.lock.json", "src/RCDS.Core/"]
 COPY ["src/RCDS.Infrastructure/RCDS.Infrastructure.csproj", "src/RCDS.Infrastructure/"]
 COPY ["src/RCDS.Infrastructure/packages.lock.json", "src/RCDS.Infrastructure/"]
 COPY ["src/RCDS.Web/RCDS.Web.csproj", "src/RCDS.Web/"]
