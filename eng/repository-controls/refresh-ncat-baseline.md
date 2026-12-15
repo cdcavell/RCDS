@@ -205,9 +205,9 @@ RCDS diverges from the scaffold in a small, known set of files. Resolve them as 
 | `README.md` | Keep the RCDS README. The NCAT README moved to [`docs/software-laboratory.md`](../../docs/software-laboratory.md), so port the README hunks from `git diff ncat/v$Old ncat/v$New -- README.md` into that file by hand, leaving its provenance note and closing sections intact. |
 | `.editorconfig` | Keep the RCDS header comment. Adopt every NCAT rule change. |
 | `.gitignore` | Adopt NCAT's changes and keep the RCDS block at the end (site output and `.venv`). |
-| `RCDS.slnx` | Adopt NCAT's changes and keep the `LICENSE-CC-BY-4.0.txt` entry and the RCDS research projects (`RCDS.Core`, `RCDS.Rcds005.FiniteChecks`, `RCDS.Core.Tests`). |
+| `RCDS.slnx` | Adopt NCAT's changes and keep the `LICENSE-CC-BY-4.0.txt` entry and the RCDS research projects (`RCDS.Core`, `RCDS.Rcds005.FiniteChecks`, `RCDS.Rcds006.FiniteChecks`, `RCDS.Core.Tests`). |
 | `**/packages.lock.json` | Never hand-merge. Take the `main` side, then regenerate (below). |
-| RCDS research projects (`src/RCDS.Core`, `src/RCDS.Rcds005.FiniteChecks`, `tests/RCDS.Core.Tests`) | Not part of the scaffold. NCAT has no files there, so they should not conflict; keep them as they are on `main`. |
+| RCDS research projects (`src/RCDS.Core`, `src/RCDS.Rcds005.FiniteChecks`, `src/RCDS.Rcds006.FiniteChecks`, `tests/RCDS.Core.Tests`) | Not part of the scaffold. NCAT has no files there, so they should not conflict; keep them as they are on `main`. |
 | Everything else in `src/` and `tests/` | RCDS has not changed this code, so NCAT's version should apply cleanly. A conflict here means RCDS has changed inherited code since the last refresh; stop and review it. Keep EF Core migrations exactly as NCAT generated them. |
 
 Clear conflicted lock files and regenerate them from the resolved `Directory.Packages.props`:
