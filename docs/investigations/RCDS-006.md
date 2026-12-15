@@ -45,7 +45,7 @@ All statements below are proposed and open at activation. No proof is included i
 | ID | Statement to prove or refute | Status | Evidence / proposed route |
 | --- | --- | --- | --- |
 | P1 | For every $J\subseteq I$, $T_J$ is linear and $\ker T_J=K_J$; in particular $T_I$ is injective if and only if $K_I=\{0\}$. | Open | D1–D5; product linearity, componentwise zero, Axler 3.13 and 3.15. Handle $J=\varnothing$. |
-| P2 | There exists a finite $J\subseteq I$ with $K_J=K_I$ and $|J|\le n-\dim K_I$. If $K_I=\{0\}$, the selected joint map is injective and $|J|\le n$. | Open | P1; dual Birkhoff finite-chain construction; Axler 2.37 and 2.39. Justify existence of each strictly reducing original index, termination and dimension count; empty family and $n=0$ explicitly. |
+| P2 | There exists a finite $J\subseteq I$ with $K_J=K_I$ and $\lvert J\rvert\le n-\dim K_I$. If $K_I=\{0\}$, the selected joint map is injective and $\lvert J\rvert\le n$. | Open | P1; dual Birkhoff finite-chain construction; Axler 2.37 and 2.39. Justify existence of each strictly reducing original index, termination and dimension count; empty family and $n=0$ explicitly. |
 | P3 | Individual non-injectivity of all components is compatible with joint injectivity in an admissible example; individual non-injectivity is not needed for P2. | Open | D1–D5; complementary coordinate maps and P2 hypotheses; exact witnesses to be recorded. |
 
 P2 concerns a subfamily drawn from the given observations, not invented measurements or arbitrary linear combinations. Do not assert minimality, uniqueness, algorithmic selection, a stable inverse or universal finite separation without full-family injectivity.
