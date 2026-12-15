@@ -1,6 +1,9 @@
 @{
     string title = ViewData["Title"] as string ?? "Laboratory";
     string? specimen = ViewData["Specimen"] as string;
+    string? action = ViewContext.RouteData.Values["action"] as string;
+    string? CurrentPage(string routeAction) =>
+        string.Equals(action, routeAction, StringComparison.OrdinalIgnoreCase) ? "page" : null;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -14,19 +17,31 @@
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="lab-header">
         <nav class="lab-nav" aria-label="Laboratory">
-            <a class="lab-brand" href="~/Laboratory">RCDS Laboratory</a>
-            <ul>
-                <li><a href="~/Laboratory/Rcds005">RCDS-005 explorer</a></li>
-                <li><a href="~/Laboratory/Rcds005/Unfold">Unfold</a></li>
-                <li><a href="~/Laboratory/Rcds005/Norm">Norm</a></li>
-                <li><a href="~/Laboratory/Rcds005/Linearity">Linearity</a></li>
-                <li><a href="~/Laboratory/Rcds005/Order">Order</a></li>
-                <li><a href="~/Laboratory/Rcds005/Observation">Observation</a></li>
-            </ul>
-            <ul>
-                <li><a href="~/Laboratory/Rcds006">RCDS-006 explorer</a></li>
-                <li><a href="~/Laboratory/Rcds006/Pair">Pair</a></li>
-                <li><a href="~/Laboratory/Rcds006/Family">Family</a></li>
+            <a class="lab-brand" href="~/Laboratory" aria-current="@CurrentPage("Index")">RCDS Laboratory</a>
+            <ul class="lab-nav-groups">
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-005" ? "lab-nav-active" : null)">RCDS-005 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds005" aria-current="@CurrentPage("Rcds005")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds005/Unfold" aria-current="@CurrentPage("Unfold")">Unfold</a></li>
+                            <li><a href="~/Laboratory/Rcds005/Norm" aria-current="@CurrentPage("Norm")">Norm</a></li>
+                            <li><a href="~/Laboratory/Rcds005/Linearity" aria-current="@CurrentPage("Linearity")">Linearity</a></li>
+                            <li><a href="~/Laboratory/Rcds005/Order" aria-current="@CurrentPage("Order")">Order</a></li>
+                            <li><a href="~/Laboratory/Rcds005/Observation" aria-current="@CurrentPage("Observation")">Observation</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-006" ? "lab-nav-active" : null)">RCDS-006 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds006" aria-current="@CurrentPage("Rcds006")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds006/Pair" aria-current="@CurrentPage("Pair")">Pair</a></li>
+                            <li><a href="~/Laboratory/Rcds006/Family" aria-current="@CurrentPage("Family")">Family</a></li>
+                        </ul>
+                    </details>
+                </li>
             </ul>
         </nav>
     </header>
