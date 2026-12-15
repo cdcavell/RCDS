@@ -10,7 +10,7 @@ Project site: <https://cdcavell.github.io/RCDS/>
 
 ## Start here: the current mathematical result
 
-RCDS has one active investigation, RCDS-005, and no validated findings. This section restates its [record](docs/investigations/RCDS-005.md) as of 2026-12-13 for readers who want the mathematics first. The record is authoritative and wins on any difference. Everything below is provisional: **no person other than those who produced the arguments has checked them.**
+RCDS has one active investigation, RCDS-005, and no validated findings. This section restates its [record](docs/investigations/RCDS-005.md) as of 2026-12-15 for readers who want the mathematics first. The record is authoritative and wins on any difference. Everything below is provisional: **no person other than those who produced the arguments has checked them.**
 
 - **Question.** Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? ([Question](docs/investigations/RCDS-005.md#question))
 - **Construction.** On $\ell^2$ (real sequences indexed from $0$), $u(x) = ((x_0, x_2, x_4, \dots), (x_1, x_3, x_5, \dots))$, with the interleaving map $J$ as candidate inverse. $\ell^2 \times \ell^2$ carries the Hilbert direct-sum norm $\sqrt{\|y\|^2 + \|z\|^2}$. Two pairs of orders are compared: coordinatewise/product (primary) and lexicographic. These are recorded choices, not axioms. ([Definitions D1 to D8](docs/investigations/RCDS-005.md#definitions-and-assumptions))
