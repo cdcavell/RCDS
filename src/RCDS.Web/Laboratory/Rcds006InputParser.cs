@@ -13,7 +13,8 @@ namespace RCDS.Web.Laboratory;
 /// commas. An observation may be written in square brackets, and a row in parentheses.</para>
 /// <para>Special shapes. <c>[]</c> is a map to the zero space <c>R^0</c> (no rows). <c>()</c> is a row with no
 /// entries, which only the zero-dimensional domain <c>n = 0</c> accepts. A blank family field is the empty family.
-/// A blank observation between separators is rejected rather than skipped.</para>
+/// A blank observation between separators, including a blank line or a separator at either end of a non-blank
+/// field, is rejected rather than skipped.</para>
 /// </remarks>
 public static class Rcds006InputParser
 {
@@ -115,11 +116,15 @@ public static class Rcds006InputParser
         observations = [];
         error = null;
 
-        string body = text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n').Trim();
-        if (body.Length == 0)
+        // A wholly blank field is the empty family. Otherwise the field is split as entered, so that a blank
+        // observation is rejected the same way whether it sits between ; separators or line breaks, including at
+        // either end of the field.
+        if (string.IsNullOrWhiteSpace(text))
         {
             return true;
         }
+
+        string body = text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n');
 
         string[] tokens = body.Split([';', '\n']);
         if (tokens.Length > Rcds006Limits.MaxObservations)
@@ -136,7 +141,7 @@ public static class Rcds006InputParser
             string token = tokens[index].Trim();
             if (token.Length == 0)
             {
-                error = $"{where} is blank. Remove the extra separator, or write [] for a map to the zero space R^0.";
+                error = $"{where} is blank. Remove the extra separator or blank line, or write [] for a map to the zero space R^0.";
                 return false;
             }
 
