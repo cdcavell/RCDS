@@ -111,6 +111,8 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 ## Literature-search scopes (not searches performed)
 
+These are preliminary programme-level search possibilities, not an authorization to pursue every topic. Issue #78 is limited to the selected joint-injectivity and finite-separation question; other search scopes remain deferred unless separately justified and approved.
+
 - Mathematical information ordering, factorization of maps, quotient sets, partitions and observational equivalence; seek precise hypotheses and terminology.
 - Reconstruction from families of maps, finite separating subfamilies, inverse problems and, **if selected**, topology or stability conditions.
 - Formal models of observation/access and epistemic indistinguishability; distinguish mathematical representation from an observer model.
@@ -122,9 +124,9 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 ## Proposed activation checklist
 
-These are conditions for a separate maintainer decision, not steps completed under issue #55 or the preparation under issue #78.
+These are conditions for a separate maintainer decision. None was marked complete by issue #55 or by this initial alignment with [issue #78](https://github.com/cdcavell/RCDS/issues/78). Issue #78 assesses the applicable conditions and records any that remain unmet or deferred; completing preparation does not itself authorize activation.
 
-The first and fourth items both require checked primary literature with exact locators. They are assessed together under the current preparation (issue #78); the first is the specific requirement for the selected narrow question and reproduction target, while the fourth covers the broader literature selection and conflict documentation. History of the overlapping wording is preserved.
+The first and fourth items both require checked primary literature with exact locators. They are assessed together under issue #78: the first concerns the selected narrow question and reproduction target, while the fourth concerns the source selection, verification and conflict documentation supporting that same bounded target. This does not authorize a broader literature search into the deferred topics above, including causal or physical horizons. If no suitable source can be verified within the approved scope, document the outcome and seek a maintainer decision before expanding the search or activating the investigation. The original overlapping checklist items are retained.
 
 - [ ] The selected narrow question has checked primary literature with exact locators and a stated reproduction target.
 - [ ] The maintainer explicitly approves activating RCDS-006; the 2026-12-15 decision approves preparation only.
@@ -147,4 +149,6 @@ Revised 2026-12-15 with AI assistance (**OpenAI Codex**) at the maintainer's req
 
 Revised 2026-12-15 with AI assistance (Grok) at the maintainer's request, in preparation for issue #78: the opening note now names both the completed planning issue #55 and the current preparation issue #78; the activation checklist notes the overlap between the first and fourth items (both requiring checked primary literature with exact locators) and states that they are assessed together, without deleting history. No literature was checked, no reproduction target was fixed, no investigation was activated and no finding was added.
 
-**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
+Revised 2026-12-15 with AI assistance (**OpenAI ChatGPT**) at the maintainer's request during PR #80 review: clarified that the retained literature-search scopes are planning possibilities, that both overlapping activation items apply to the same bounded preparation target, and that an unsuccessful lookup requires a maintainer decision before scope expansion or activation. Clarified that checklist assessment is not activation. No source was checked, no finding or proof obligation was added, and no investigation status changed. This is an AI-assisted documentation review, not independent mathematical or literature review.
+
+**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The PR #80 revision and AI-assisted review are subject to maintainer acceptance.
