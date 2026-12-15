@@ -1,0 +1,14 @@
+@model IReadOnlyList<RCDS.Web.Laboratory.LaboratoryFieldError>
+@if (Model.Count > 0)
+{
+    <div class="lab-errors" role="alert" aria-labelledby="error-summary-title" tabindex="-1">
+        <h2 id="error-summary-title">The input was not accepted</h2>
+        <p>Nothing was calculated. Correct the following and calculate again:</p>
+        <ul>
+            @foreach (RCDS.Web.Laboratory.LaboratoryFieldError error in Model)
+            {
+                <li><a href="#@error.Field">@error.Message</a></li>
+            }
+        </ul>
+    </div>
+}

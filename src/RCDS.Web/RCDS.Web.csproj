@@ -38,6 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\RCDS.Core\RCDS.Core.csproj" />
     <ProjectReference Include="..\RCDS.Infrastructure\RCDS.Infrastructure.csproj" />
   </ItemGroup>
 

@@ -1,0 +1,100 @@
+@model LaboratoryPageViewModel<ObservationResult>
+@{
+    ViewData["Title"] = "Partial observation";
+    ObservationResult? result = Model.Result;
+    const string vectorHint = "Even length 0 to 8; integers from -1000 to 1000, separated by commas. x and y must have the same length.";
+}
+<p class="eyebrow">RCDS-005 · Demonstration 5</p>
+<h1>Partial observation</h1>
+<p class="lead">
+    The finite coordinate projection <span class="eq">π<sub>n</sub>(x) = (x<sub>0</sub>, …, x<sub>n−1</sub>)</span> observes only the first n coordinates.
+    An observation <em>distinguishes</em> x and y if it gives them different values. When π<sub>n</sub> gives equal values for different
+    vectors, the omitted coordinates cannot be recovered from the observation.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds005Section("d7-observations-and-their-comparison")">D7</a>,
+    <a href="@LaboratoryLinks.Rcds005Section("d8-finite-truncations")">D8</a>,
+    <a href="@LaboratoryLinks.Rcds005Section("p6-observation-comparison")">P6</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="/Laboratory/Rcds005/Observation" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "1, 2, 3, 4"), vectorHint, Model.ErrorFor("x"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "Vector y", Model.ValueOf("y", "1, 2, 9, 4"), vectorHint, Model.ErrorFor("y"))' />
+    </div>
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("n", "Prefix length n", Model.ValueOf("n", "2"), "An integer from 0 to the vector length: how many leading coordinates are observed.", Model.ErrorFor("n"), "numeric")' />
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="/Laboratory/Rcds005/Observation">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets</h2>
+    <ul>
+        <li><a href="/Laboratory/Rcds005/Observation?x=1,2,3,4&amp;y=1,2,9,4&amp;n=2">x = (1, 2, 3, 4), y = (1, 2, 9, 4), n = 2: observations coincide, vectors differ at index 2</a></li>
+        <li><a href="/Laboratory/Rcds005/Observation?x=1,2,3,4&amp;y=1,2,9,4&amp;n=4">Same vectors, n = 4: the full observation distinguishes them</a></li>
+        <li><a href="/Laboratory/Rcds005/Observation?x=0,0,0,0&amp;y=0,0,0,1&amp;n=0">n = 0: the empty observation distinguishes nothing</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        @if (result.IsCollision)
+        {
+            <p class="lab-verdict lab-fail">
+                <strong>Collision.</strong> π<sub>@result.PrefixLength</sub>(x) = π<sub>@result.PrefixLength</sub>(y), but x ≠ y:
+                they differ at unobserved index or indices @LaboratoryFormat.Indices(result.OmittedDifferingIndices).
+                This observation does not distinguish them.
+            </p>
+        }
+        else if (result.VectorsEqual)
+        {
+            <p class="lab-verdict lab-neutral">x = y, so every observation gives them equal values. There is nothing to distinguish.</p>
+        }
+        else
+        {
+            <p class="lab-verdict lab-pass">
+                π<sub>@result.PrefixLength</sub> distinguishes x and y: their observed prefixes differ.
+            </p>
+        }
+        <div class="lab-table-wrap">
+            <table>
+                <caption>Full finite coordinates, with the observed prefix marked</caption>
+                <thead>
+                    <tr><th scope="col">Index i</th><th scope="col">x<sub>i</sub></th><th scope="col">y<sub>i</sub></th><th scope="col">Observed by π<sub>@result.PrefixLength</sub></th><th scope="col">x<sub>i</sub> = y<sub>i</sub></th></tr>
+                </thead>
+                <tbody>
+                    @for (int index = 0; index < result.X.Count; index++)
+                    {
+                        <tr class="@(index < result.PrefixLength ? "lab-observed" : string.Empty)">
+                            <th scope="row">@index</th>
+                            <td>@result.X[index]</td>
+                            <td>@result.Y[index]</td>
+                            <td>@(index < result.PrefixLength ? "yes" : "no")</td>
+                            <td>@(result.DifferingIndices.Contains(index) ? "no" : "yes")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <dl class="lab-values">
+            <dt>π<sub>n</sub>(x)</dt><dd>@LaboratoryFormat.Vector(result.ObservedX)</dd>
+            <dt>π<sub>n</sub>(y)</dt><dd>@LaboratoryFormat.Vector(result.ObservedY)</dd>
+            <dt>Indices where x and y differ</dt><dd>@LaboratoryFormat.Indices(result.DifferingIndices)</dd>
+        </dl>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>This is a finite coordinate projection on finite vectors. It is not a physical horizon, a causal boundary, an operational measurement, or a recovery guarantee on ℓ².</li>
+        <li>The comparison of observations in P6 (which observation is recoverable from which) is argued in the record; this page only shows whether one pair is distinguished.</li>
+    </ul>
+</section>

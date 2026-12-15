@@ -1,0 +1,393 @@
+/* RCDS interactive laboratory (issue #93). Presentation only: no calculation happens in the browser. */
+:root {
+    color-scheme: light;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f6f8fa;
+    color: #24292f;
+    line-height: 1.55;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #f6f8fa 0%, #ffffff 100%);
+}
+
+a {
+    color: #0550ae;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+main:focus-visible {
+    outline: 3px solid #0969da;
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #ffffff;
+    border: 2px solid #0969da;
+    border-radius: 0.5rem;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    left: 0.5rem;
+}
+
+.lab-header {
+    border-bottom: 1px solid #d0d7de;
+    background: #ffffff;
+}
+
+.lab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    width: min(100%, 64rem);
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+}
+
+.lab-brand {
+    font-weight: 700;
+    color: #24292f;
+    text-decoration: none;
+}
+
+.lab-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lab-shell {
+    width: min(100%, 64rem);
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+.lab-footer {
+    width: min(100%, 64rem);
+    margin: 0 auto;
+    padding: 1rem 1rem 2rem;
+    color: #57606a;
+    font-size: 0.9rem;
+    border-top: 1px solid #d0d7de;
+}
+
+.eyebrow {
+    margin: 1.5rem 0 0.5rem;
+    color: #0969da;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.3rem;
+}
+
+h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.lead {
+    max-width: 48rem;
+    font-size: 1.1rem;
+    color: #3d444d;
+}
+
+.eq,
+code {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    white-space: nowrap;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eff1f3;
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+}
+
+.lab-status {
+    padding: 1rem 1.25rem;
+    border: 1px solid #d4a72c;
+    border-left-width: 6px;
+    border-radius: 0.75rem;
+    background: #fff8c5;
+}
+
+.lab-status-title {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.lab-status dl {
+    margin: 0;
+}
+
+.lab-status dt {
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+.lab-status dd {
+    margin: 0;
+}
+
+.lab-sources,
+.lab-meta,
+.lab-hint {
+    color: #57606a;
+    font-size: 0.92rem;
+}
+
+.lab-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+}
+
+.lab-card {
+    padding: 1.25rem;
+    border: 1px solid #d0d7de;
+    border-radius: 0.75rem;
+    background: #ffffff;
+}
+
+.lab-card p {
+    margin: 0.5rem 0 0;
+}
+
+.lab-form {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid #d0d7de;
+    border-radius: 0.75rem;
+    background: #ffffff;
+}
+
+.lab-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.lab-field-row-scalar {
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+}
+
+.lab-field {
+    margin-bottom: 1rem;
+}
+
+.lab-field label {
+    display: block;
+    font-weight: 700;
+}
+
+.lab-field .lab-hint {
+    margin: 0.15rem 0 0.35rem;
+}
+
+.lab-field input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border: 1px solid #8c959f;
+    border-radius: 0.5rem;
+}
+
+.lab-field-invalid input {
+    border: 2px solid #cf222e;
+}
+
+.lab-field-error {
+    margin: 0 0 0.35rem;
+    color: #a40e26;
+    font-weight: 600;
+}
+
+.lab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.lab-actions button,
+.lab-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lab-actions button {
+    border: 0;
+    background: #0969da;
+    color: #ffffff;
+}
+
+.lab-button-secondary {
+    border: 1px solid #d0d7de;
+    background: #ffffff;
+    color: #24292f;
+}
+
+.lab-errors {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid #cf222e;
+    border-radius: 0.75rem;
+    background: #ffebe9;
+}
+
+.lab-errors h2 {
+    margin-top: 0;
+    color: #a40e26;
+}
+
+.lab-errors a {
+    color: #a40e26;
+    font-weight: 600;
+}
+
+.lab-presets ul,
+.lab-limits ul {
+    padding-left: 1.25rem;
+}
+
+.lab-result {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border: 1px solid #d0d7de;
+    border-radius: 0.75rem;
+    background: #ffffff;
+}
+
+.lab-result h2 {
+    margin-top: 0;
+}
+
+.lab-verdict {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border-left: 6px solid;
+}
+
+.lab-pass {
+    border-color: #1a7f37;
+    background: #dafbe1;
+}
+
+.lab-fail {
+    border-color: #cf222e;
+    background: #ffebe9;
+}
+
+.lab-neutral {
+    border-color: #8c959f;
+    background: #f6f8fa;
+}
+
+.lab-table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1rem 0;
+    font-variant-numeric: tabular-nums;
+}
+
+caption {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+}
+
+th,
+td {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #d0d7de;
+    text-align: left;
+}
+
+thead th {
+    background: #f6f8fa;
+}
+
+.lab-observed {
+    background: #ddf4ff;
+}
+
+.lab-values {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1rem;
+}
+
+.lab-values dt {
+    font-weight: 700;
+}
+
+.lab-values dd {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.lab-repro textarea {
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    padding: 0.75rem;
+    border: 1px solid #8c959f;
+    border-radius: 0.5rem;
+    background: #f6f8fa;
+}
+
+@media (max-width: 640px) {
+    .lab-field-row,
+    .lab-field-row-scalar,
+    .lab-values {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-values dt {
+        margin-top: 0.5rem;
+    }
+}

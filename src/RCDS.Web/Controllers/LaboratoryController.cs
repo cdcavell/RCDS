@@ -1,0 +1,158 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using RCDS.Web.Laboratory;
+using RCDS.Web.Models;
+
+namespace RCDS.Web.Controllers;
+
+/// <summary>
+/// RCDS interactive laboratory, Stage 1 (issue #93): a landing page and the RCDS-005 finite unfolding explorer.
+/// </summary>
+/// <remarks>
+/// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
+/// before any calculation, and nothing is stored, so the pages are anonymous; the rest of the application keeps its
+/// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/>, which calls
+/// RCDS.Core. The views only present results.
+/// </remarks>
+[AllowAnonymous]
+[Route("Laboratory")]
+public sealed class LaboratoryController : Controller
+{
+    /// <summary>Displays the laboratory landing page.</summary>
+    /// <returns>The landing view.</returns>
+    [HttpGet("")]
+    public IActionResult Index() => View();
+
+    /// <summary>Displays the RCDS-005 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds005")]
+    public IActionResult Rcds005() => View();
+
+    /// <summary>Unfold / recompose demonstration (D4, D8; P1 to P3).</summary>
+    /// <returns>The demonstration view.</returns>
+    [HttpGet("Rcds005/Unfold")]
+    public IActionResult Unfold()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x"]);
+        if (!form.Submitted || !form.TryVector("x", "x", out long[] x))
+        {
+            return View(new LaboratoryPageViewModel<UnfoldResult> { Form = form });
+        }
+
+        UnfoldResult result = Rcds005Laboratory.Unfold(x);
+        return View(new LaboratoryPageViewModel<UnfoldResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds005Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Squared norm decomposition demonstration (D3, D8; P2).</summary>
+    /// <returns>The demonstration view.</returns>
+    [HttpGet("Rcds005/Norm")]
+    public IActionResult Norm()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x"]);
+        if (!form.Submitted || !form.TryVector("x", "x", out long[] x))
+        {
+            return View(new LaboratoryPageViewModel<NormResult> { Form = form });
+        }
+
+        NormResult result = Rcds005Laboratory.Norm(x);
+        return View(new LaboratoryPageViewModel<NormResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds005Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Finite linearity demonstration (D8).</summary>
+    /// <returns>The demonstration view.</returns>
+    [HttpGet("Rcds005/Linearity")]
+    public IActionResult Linearity()
+    {
+        var form = new LaboratoryForm(Request.Query, ["a", "x", "b", "y"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<LinearityResult> { Form = form });
+        }
+
+        bool valid = form.TryScalar("a", "a", out long a);
+        valid &= form.TryVector("x", "x", out long[] x);
+        valid &= form.TryScalar("b", "b", out long b);
+        valid &= form.TryVector("y", "y", out long[] y);
+        if (!valid || !form.RequireSameLength("y", x, y, "x", "y"))
+        {
+            return View(new LaboratoryPageViewModel<LinearityResult> { Form = form });
+        }
+
+        LinearityResult result = Rcds005Laboratory.Linearity(a, x, b, y);
+        return View(new LaboratoryPageViewModel<LinearityResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds005Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Order demonstration (D5, D8; P5).</summary>
+    /// <returns>The demonstration view.</returns>
+    [HttpGet("Rcds005/Order")]
+    public IActionResult Order()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x", "y"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<OrderResult> { Form = form });
+        }
+
+        bool valid = form.TryVector("x", "x", out long[] x);
+        valid &= form.TryVector("y", "y", out long[] y);
+        if (!valid || !form.RequireSameLength("y", x, y, "x", "y"))
+        {
+            return View(new LaboratoryPageViewModel<OrderResult> { Form = form });
+        }
+
+        OrderResult result = Rcds005Laboratory.Order(x, y);
+        return View(new LaboratoryPageViewModel<OrderResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds005Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Partial observation demonstration (D7, D8; P6).</summary>
+    /// <returns>The demonstration view.</returns>
+    [HttpGet("Rcds005/Observation")]
+    public IActionResult Observation()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x", "y", "n"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<ObservationResult> { Form = form });
+        }
+
+        bool valid = form.TryVector("x", "x", out long[] x);
+        valid &= form.TryVector("y", "y", out long[] y);
+        if (!valid
+            || !form.RequireSameLength("y", x, y, "x", "y")
+            || !form.TryPrefixLength("n", "n", x.Length, out int prefixLength))
+        {
+            return View(new LaboratoryPageViewModel<ObservationResult> { Form = form });
+        }
+
+        ObservationResult result = Rcds005Laboratory.Observation(x, y, prefixLength);
+        return View(new LaboratoryPageViewModel<ObservationResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds005Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    private string RequestFor(LaboratoryForm form) =>
+        Request.Path + QueryString.Create(form.Values.Select(pair => KeyValuePair.Create(pair.Key, (string?)pair.Value)));
+}

@@ -1,0 +1,18 @@
+@model LaboratoryFieldModel
+@{
+    string hintId = Model.Name + "-hint";
+    string errorId = Model.Name + "-error";
+    string describedBy = Model.Error is null ? hintId : hintId + " " + errorId;
+}
+<div class="lab-field@(Model.Error is null ? string.Empty : " lab-field-invalid")">
+    <label for="@Model.Name">@Model.Label</label>
+    <p class="lab-hint" id="@hintId">@Model.Hint</p>
+    @if (Model.Error is not null)
+    {
+        <p class="lab-field-error" id="@errorId">@Model.Error</p>
+    }
+    <input id="@Model.Name" name="@Model.Name" type="text" value="@Model.Value"
+           inputmode="@Model.InputMode" autocomplete="off" spellcheck="false"
+           maxlength="@RCDS.Web.Laboratory.LaboratoryLimits.MaxFieldCharacters"
+           aria-describedby="@describedBy" aria-invalid="@(Model.Error is null ? "false" : "true")" />
+</div>

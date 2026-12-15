@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Interactive laboratory";
+}
+<p class="eyebrow">RCDS interactive laboratory · Stage 1</p>
+<h1>Interactive laboratory</h1>
+<p class="lead">
+    Enter your own numbers, reproduce the examples documented in the research record, and inspect every intermediate
+    calculation. Each page shows where an identity holds and where a counterexample applies.
+</p>
+
+<section aria-labelledby="specimens-title">
+    <h2 id="specimens-title">Specimens</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="/Laboratory/Rcds005">RCDS-005: finite even/odd unfolding</a></h3>
+            <p>
+                Split a finite vector into its even and odd coordinates, recompose it, and compare norms, linear
+                combinations, orders and partial observations, using exact integer arithmetic in C#.
+            </p>
+            <p class="lab-meta">
+                Record: <a href="@LaboratoryLinks.Rcds005Record">docs/investigations/RCDS-005.md</a> ·
+                Review: <a href="@LaboratoryLinks.ReviewIssue">#21</a> (pending)
+            </p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="scope-title">
+    <h2 id="scope-title">What this laboratory is, and is not</h2>
+    <ul>
+        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8). Every number is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
+        <li>It does not prove, verify or review any infinite-dimensional statement, and a computed example is not empirical evidence. Proofs live in the investigation record.</li>
+        <li>It does not model physics, causality, horizons or observers. RCDS is not presented here as a physical theory.</li>
+        <li>It is stateless: there are no accounts, nothing you enter is stored, and inputs are not treated as research evidence.</li>
+        <li>It runs locally from the repository. GitHub Pages serves only static files, so there is no public calculator link; public hosting is a separate decision.</li>
+    </ul>
+</section>

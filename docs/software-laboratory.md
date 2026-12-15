@@ -1,8 +1,8 @@
 # Software laboratory
 
-> **Provenance.** This document is the consumer-oriented README of the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.15 scaffold from which RCDS was generated. It describes inherited application infrastructure, not RCDS research. It was moved here from the repository [README](../README.md) so that the README can lead with the research; apart from this note, the introduction below and the closing sections, its text is unchanged from the scaffold. The scaffold text remains available under the [MIT License](../LICENSE.txt).
+> **Provenance.** This document is the consumer-oriented README of the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.15 scaffold from which RCDS was generated. It describes inherited application infrastructure, not RCDS research. It was moved here from the repository [README](../README.md) so that the README can lead with the research; apart from this note, the introduction below, the interactive laboratory section and the closing sections, its text is unchanged from the scaffold. The scaffold text remains available under the [MIT License](../LICENSE.txt).
 
-RCDS is hosted in an ASP.NET Core application created from the `netcoreapp-template` template. The application is a software laboratory for future computational work; it does not yet implement any RCDS mathematics (see [research status](../RESEARCH_STATUS.md)). The [README](../README.md#why-the-repository-contains-an-aspnet-core-application) explains why it is here and which parts of the repository are inherited.
+RCDS is hosted in an ASP.NET Core application created from the `netcoreapp-template` template. The application is the host of the RCDS [interactive laboratory](#interactive-laboratory-issue-93). It implements no RCDS mathematics itself: its laboratory pages present calculations made by the `RCDS.Core` C# library (see [research status](../RESEARCH_STATUS.md)). The [README](../README.md#why-the-repository-contains-an-aspnet-core-application) explains why it is here and which parts of the repository are inherited.
 
 The generated solution includes a production-oriented baseline for common web application infrastructure concerns:
 
@@ -21,6 +21,40 @@ The generated solution includes a production-oriented baseline for common web ap
 - Health checks.
 - Docker and Docker Compose support.
 - Baseline automated tests.
+
+## Interactive laboratory (issue #93)
+
+*RCDS addition, not scaffold text.* Stage 1 of the interactive laboratory ([issue #93](https://github.com/cdcavell/RCDS/issues/93)) adds a laboratory landing page and an RCDS-005 finite unfolding explorer to `RCDS.Web`. The maintainer requested this narrow presentation task; it adds no proof obligation, review, classification or status change to [RCDS-005](investigations/RCDS-005.md), whose results remain provisional pending independent review ([issue #21](https://github.com/cdcavell/RCDS/issues/21)). Every page is labelled *finite-dimensional computational demonstration; independent human review pending (#21)*.
+
+**Run it locally.** GitHub Pages serves only static files and cannot run ASP.NET Core, so the laboratory is not deployed and the project site has no calculator link. Public hosting is a separate decision, not part of Stage 1.
+
+```powershell
+dotnet restore --locked-mode
+dotnet run --project src/RCDS.Web
+```
+
+Then open `/Laboratory` on the local address the application prints (the development launch profile uses `https://localhost:7209` or `http://localhost:5195`). The laboratory routes are reachable without signing in; every other route keeps the scaffold's authenticated-by-default policy.
+
+| Route | Demonstration | Record |
+| --- | --- | --- |
+| `/Laboratory` | Landing page | |
+| `/Laboratory/Rcds005` | Explorer overview: definitions, conventions, limits | D4, D8 |
+| `/Laboratory/Rcds005/Unfold` | Split x into E(x), O(x), recompose with J, compare every component | D4, D8; P1–P3 |
+| `/Laboratory/Rcds005/Norm` | Exact squared-norm decomposition, for example x = (3, 4, 0, 12): 169 = 9 + 160 | D3, D8; P2 |
+| `/Laboratory/Rcds005/Linearity` | u(a x + b y) against a u(x) + b u(y) | D8 |
+| `/Laboratory/Rcds005/Order` | Coordinatewise/product and lexicographic/first-factor-first comparison, including the P5 counterexample x = (0, 0, 1, 0), y = (0, 1, 0, 0) | D5, D8; P5 |
+| `/Laboratory/Rcds005/Observation` | Prefix observation and collisions, for example (1, 2, 3, 4) and (1, 2, 9, 4) under the first two coordinates | D7, D8; P6 |
+
+**How it works.**
+
+- Calculations run only in C#. `RCDS.Web/Laboratory/Rcds005Laboratory.cs` calls `EvenOddUnfolding` (split, interleave, squared norm) and `FiniteVectors` (D5 orders, D7 coordinate observations) in `RCDS.Core`, plus one small helper added for this issue, `FiniteLinearCombination` (a x + b y), with its own tests. There is no second engine, and the pages contain no JavaScript.
+- Input uses the equal-factor specialization of D8: even source lengths 0, 2, 4, 6 or 8, integer components from −1000 to 1000 and integer scalars from −100 to 100. Each field is limited to 100 characters before parsing. Odd lengths are rejected with an explanation, since D8's general odd-length truncation is not offered. Malformed, repeated, mismatched and over-limit input is rejected with a message per field; nothing is rounded, truncated or replaced. With these bounds every intermediate value fits in a 64-bit integer, and the core operations use checked arithmetic anyway.
+- Pages are stateless `GET` forms, so each result has a reproducible URL, shown with the inputs, exact outputs and the `RCDS.Core` version in a copyable *reproducibility details* block. Nothing is stored, no cookie is set, and the scaffold's security headers, rate limiting and error handling apply unchanged.
+- Each page links to the record sections it illustrates and states its limits: a finite example proves nothing about ℓ², is not empirical validation, and the observation page is not a physical horizon or causal boundary.
+
+Tests: `tests/RCDS.Core.Tests/Rcds005/FiniteLinearCombinationTests.cs` and `tests/RCDS.Web.Tests/Laboratory/` (parser, known outputs, and endpoint checks for anonymous access, validation, encoding and headers).
+
+Later stages: integrating the RCDS-006 artifact ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) and any public hosting are separate decisions.
 
 ## Prerequisites
 
@@ -196,6 +230,7 @@ The intentionally anonymous routed endpoint categories are:
 - `GET /External/Challenge` for starting a configured external-provider challenge.
 - `GET /Account/AccessDenied` and `GET /Home/Error/{statusCode?}` so failure handling cannot redirect recursively.
 - `/health`, `/health/live`, and `/health/ready` for infrastructure probes.
+- `GET /Laboratory` and `GET /Laboratory/Rcds005/...`, the stateless interactive laboratory pages (RCDS addition, issue #93; see [above](#interactive-laboratory-issue-93)). They are anonymous by design under issue #93 because they are read-only, side-effect-free and store nothing.
 
 `POST /Account/Logout` explicitly requires an authenticated user and a valid anti-forgery token. The starter Razor Page, sample API, and newly added routed endpoints inherit authenticated access unless an explicit public-access decision is made.
 
