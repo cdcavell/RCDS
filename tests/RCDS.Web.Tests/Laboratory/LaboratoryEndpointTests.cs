@@ -66,6 +66,35 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("https://github.com/cdcavell/RCDS/issues/91", body, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("/Laboratory", "/Laboratory")]
+    [InlineData("/Laboratory/Rcds005", "/Laboratory/Rcds005")]
+    [InlineData("/Laboratory/Rcds005/Norm?x=3,4", "/Laboratory/Rcds005/Norm")]
+    [InlineData("/Laboratory/Rcds006", "/Laboratory/Rcds006")]
+    [InlineData("/Laboratory/Rcds006/Family", "/Laboratory/Rcds006/Family")]
+    public async Task LaboratoryNavigation_GroupsAllRoutesAndMarksTheCurrentPage(string path, string current)
+    {
+        string body = await GetBodyAsync(path);
+        int start = body.IndexOf("<nav class=\"lab-nav\"", StringComparison.Ordinal);
+        int end = body.IndexOf("</nav>", start, StringComparison.Ordinal);
+        string navigation = body[start..end];
+
+        Assert.Equal(2, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
+        Assert.Contains(">RCDS-005 explorer</summary>", navigation, StringComparison.Ordinal);
+        Assert.Contains(">RCDS-006 explorer</summary>", navigation, StringComparison.Ordinal);
+        Assert.Contains($"href=\"{current}\" aria-current=\"page\"", navigation, StringComparison.Ordinal);
+        Assert.Equal(1, navigation.Split("aria-current=\"page\"", StringSplitOptions.None).Length - 1);
+
+        string[] routes = ["/Rcds005", "/Rcds005/Unfold", "/Rcds005/Norm", "/Rcds005/Linearity", "/Rcds005/Order",
+            "/Rcds005/Observation", "/Rcds006", "/Rcds006/Pair", "/Rcds006/Family"];
+        foreach (string route in routes)
+        {
+            Assert.Contains($"href=\"/Laboratory{route}\"", navigation, StringComparison.Ordinal);
+        }
+
+        Assert.DoesNotContain("<script", body, StringComparison.OrdinalIgnoreCase);
+    }
+
     [Fact]
     public async Task Rcds005Pages_KeepTheirOwnStatus()
     {
@@ -347,6 +376,8 @@ public sealed class LaboratoryEndpointTests
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("href=\"/rcds/Laboratory\"", body, StringComparison.Ordinal);
+        Assert.Contains("href=\"/rcds/Laboratory/Rcds005/Norm\" aria-current=\"page\"", body, StringComparison.Ordinal);
+        Assert.Contains("href=\"/rcds/Laboratory/Rcds006/Family\"", body, StringComparison.Ordinal);
         Assert.Contains("action=\"/rcds/Laboratory/Rcds005/Norm\"", body, StringComparison.Ordinal);
         Assert.Contains("href=\"/rcds/Laboratory/Rcds005/Norm?x=\"", body, StringComparison.Ordinal);
         Assert.Contains("Request: /rcds/Laboratory/Rcds005/Norm?x=3,4,0,12", body, StringComparison.Ordinal);
