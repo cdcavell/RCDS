@@ -50,7 +50,7 @@ RCDS is at an early stage: RCDS-005 is active and open for independent review ([
 - **No validated findings.**
 - **No original theorem**, and no claim that any project question is open in the wider literature.
 - **No physical prediction.** Mathematical consistency alone is not empirical confirmation.
-- **No completed reproduction** of a published result.
+- **No independently validated reproduction** of a published result.
 - **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens and tests in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional result. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics (see [inherited scaffold](#inherited-application-scaffold)).
 
 The current release, `v0.0.0-alpha-2`, is a pre-release with the first investigation record (RCDS-005) and preliminary planning for the other investigations, built on the research infrastructure and governance of `v0.0.0-alpha-1`. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
@@ -59,7 +59,7 @@ The current release, `v0.0.0-alpha-2`, is a pre-release with the first investiga
 
 The repository has enough infrastructure to support serious work, so the next step is research, not more machinery. RCDS-005 remains active while it awaits independent human review, but it does not block the bounded RCDS-006 reproduction. Further RCDS-005 tests are frozen unless review or a defect exposes a need.
 
-RCDS-006 is Active for [issue #82](https://github.com/cdcavell/RCDS/issues/82): reproduce exact joint injectivity and finite common-kernel reduction for finite-dimensional real linear observations. The preparation issue #78 is complete; source locators were verified by the maintainer. The [RCDS-006 record](docs/investigations/RCDS-006.md) has open proof obligations and no findings. Set-theoretic, approximate, operational, causal and physical questions remain separate and deferred. New workflows, release mechanisms, badges and governance documents remain frozen until an active research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority), the [RCDS-005 record](docs/investigations/RCDS-005.md) and the [RCDS-006 preparation record](docs/rcds-006-preliminary-definitions.md).
+RCDS-006 is Active for [issue #82](https://github.com/cdcavell/RCDS/issues/82): reproduce exact joint injectivity and finite common-kernel reduction for finite-dimensional real linear observations. The preparation issue #78 is complete; source locators were verified by the maintainer. The [RCDS-006 record](docs/investigations/RCDS-006.md#results) contains draft P1–P3 arguments and exact validation cases; independent mathematical review is outstanding and no validated findings are claimed. Set-theoretic, approximate, operational, causal and physical questions remain separate and deferred. New workflows, release mechanisms, badges and governance documents remain frozen until an active research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority), the [RCDS-005 record](docs/investigations/RCDS-005.md) and the [RCDS-006 preparation record](docs/rcds-006-preliminary-definitions.md).
 
 ## Further reading
 
