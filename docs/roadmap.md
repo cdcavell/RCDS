@@ -6,8 +6,8 @@ The milestones after the current release are proposals, not commitments. The res
 | --- | --- | --- |
 | 0.0.0-alpha-0 | Pristine software initialization | Released |
 | 0.0.0-alpha-1 | Research infrastructure, governance and archival foundation | Released |
-| 0.0.0-alpha-2 | Initial mathematical abstractions and domain modeling | Current |
-| 0.0.0-alpha-3 | Initial computational implementation | Proposed |
+| 0.0.0-alpha-2 | Initial mathematical abstractions and domain modeling | Released |
+| 0.0.0-alpha-3 | Initial computational implementation | Current |
 | 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Proposed |
 | 0.1.0-alpha | First integrated experimental research framework | Proposed |
 
