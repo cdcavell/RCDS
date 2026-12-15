@@ -119,6 +119,15 @@ $$
 
 with interleaving $J_N$ defined by the formulas of D4, the product inner product and norm of D3, and the orders of D5 restricted to finite vectors. When $N$ is odd the first (even) component is one entry longer. An artifact built on $u_N$ can illustrate an obligation or exhibit a candidate counterexample, which counts as a counterexample only if the tested instance satisfies the obligation's hypotheses; it does not discharge any of P1 to P6. How $u_N$ relates to $u$ (for example on sequences that vanish from index $N$ onwards) is itself a statement to be checked with the artifact, not assumed.
 
+For the equal-factor property artifact of issue #74, restrict D8 to even dimensions. For $N\in\mathbb N$, define
+
+$$
+u_{2N}\colon\mathbb R^{2N}\longrightarrow\mathbb R^N\times\mathbb R^N,
+\qquad u_{2N}(x)=((x_0,x_2,\ldots,x_{2N-2}),(x_1,x_3,\ldots,x_{2N-1})),
+$$
+
+and $v_N(a,b)=(a_0,b_0,\ldots,a_{N-1},b_{N-1})$. The finite product uses the direct-sum squared norm $\|(a,b)\|^2=\|a\|^2+\|b\|^2$ and the componentwise product of the coordinatewise orders. This specialization includes $N=0$. Its software contract rejects odd source lengths and unequal factor lengths because those inputs do not have the displayed $\mathbb R^{2N}\leftrightarrow\mathbb R^N\times\mathbb R^N$ shape; it does not invalidate or replace D8's more general unequal-factor convention for odd dimensions. The identities tested for this finite specialization are both inverse identities, exact squared-norm decomposition, coordinatewise-order preservation and reflection, and linearity. They are finite statements only and do not prove their infinite-dimensional analogues.
+
 ## Prior literature
 
 ### Checked sources
