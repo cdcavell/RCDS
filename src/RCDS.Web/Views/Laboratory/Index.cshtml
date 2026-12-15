@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "Interactive laboratory";
 }
-<p class="eyebrow">RCDS interactive laboratory · Stage 1</p>
+<p class="eyebrow">RCDS interactive laboratory · Stages 1 and 3</p>
 <h1>Interactive laboratory</h1>
 <p class="lead">
     Enter your own numbers, reproduce the examples documented in the research record, and inspect every intermediate
@@ -22,13 +22,26 @@
                 Review: <a href="@LaboratoryLinks.ReviewIssue">#21</a> (pending)
             </p>
         </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds006">RCDS-006: joint linear observations</a></h3>
+            <p>
+                Enter a finite family of integer matrices on ℝ<sup>n</sup>, see which states the joint observation
+                cannot tell apart, and trace a finite subfamily that keeps exactly the same distinctions, using exact
+                rational arithmetic in C#.
+            </p>
+            <p class="lab-meta">
+                Record: <a href="@LaboratoryLinks.Rcds006Record">docs/investigations/RCDS-006.md</a> ·
+                Artifact: <a href="@LaboratoryLinks.Rcds006ArtifactIssue">#91</a> ·
+                Review: <a href="@LaboratoryLinks.Rcds006ReviewIssue">#89</a> (pending)
+            </p>
+        </article>
     </div>
 </section>
 
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8). Every number is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
+        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8) and to the finite RCDS-006 artifact of issue #91. Every number is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
         <li>It does not prove, verify or review any infinite-dimensional statement, and a computed example is not empirical evidence. Proofs live in the investigation record.</li>
         <li>It does not model physics, causality, horizons or observers. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>

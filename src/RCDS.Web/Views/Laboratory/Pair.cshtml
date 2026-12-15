@@ -1,0 +1,80 @@
+@model LaboratoryPageViewModel<Rcds006PairResult>
+@{
+    ViewData["Title"] = "Two-dimensional observation pair";
+    ViewData["Specimen"] = "RCDS-006";
+    Rcds006PairResult? result = Model.Result;
+    string stateHint = $"An integer from -{Rcds006Limits.MaxStateMagnitude} to {Rcds006Limits.MaxStateMagnitude}.";
+    string coefficientHint = $"An integer from -{Rcds006Limits.MaxCoefficientMagnitude} to {Rcds006Limits.MaxCoefficientMagnitude}.";
+}
+<p class="eyebrow">RCDS-006 · Explorer A</p>
+<h1>Two-dimensional observation pair</h1>
+<p class="lead">
+    Two scalar observations of a state (x, y) of ℝ²: <span class="eq">T₁(x, y) = a x + b y</span> and
+    <span class="eq">T₂(x, y) = c x + d y</span>. Each one alone loses information (a single linear map ℝ² → ℝ is never injective).
+    Together, the joint observation <span class="eq">T<sub>I</sub>(x, y) = (T₁(x, y), T₂(x, y))</span> is injective exactly when their
+    common kernel is {0}.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds006Section("definitions-and-assumptions")">D1–D5</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("p1-product-linearity-and-joint-injectivity")">P1</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("p2-finite-reduction-preserving-the-common-kernel")">P2</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("p3-individually-non-injective-observations-may-jointly-separate")">P3</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("exact-validation-cases-issue-82")">validation cases</a>.
+    T₁ has original index 0 and T₂ has original index 1.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds006/Pair" novalidate>
+    <fieldset class="lab-fieldset">
+        <legend>State (x, y)</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "x", Model.ValueOf("x", "3"), stateHint, Model.ErrorFor("x"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "y", Model.ValueOf("y", "5"), stateHint, Model.ErrorFor("y"), "numeric")' />
+        </div>
+    </fieldset>
+    <fieldset class="lab-fieldset">
+        <legend>T₁(x, y) = a x + b y</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("a", "a", Model.ValueOf("a", "1"), coefficientHint, Model.ErrorFor("a"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("b", "b", Model.ValueOf("b", "0"), coefficientHint, Model.ErrorFor("b"), "numeric")' />
+        </div>
+    </fieldset>
+    <fieldset class="lab-fieldset">
+        <legend>T₂(x, y) = c x + d y</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("c", "c", Model.ValueOf("c", "0"), coefficientHint, Model.ErrorFor("c"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("d", "d", Model.ValueOf("d", "1"), coefficientHint, Model.ErrorFor("d"), "numeric")' />
+        </div>
+    </fieldset>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds006/Pair">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets (state (3, 5))</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds006/Pair?x=3&amp;y=5&amp;a=1&amp;b=0&amp;c=0&amp;d=1">Complementary coordinates T₁ = x, T₂ = y: joint output (3, 5), joint rank 2, injective (P3, validation case 1)</a></li>
+        <li><a href="~/Laboratory/Rcds006/Pair?x=3&amp;y=5&amp;a=1&amp;b=0&amp;c=2&amp;d=0">Redundant T₁ = x, T₂ = 2x: joint output (3, 6), joint rank 1, common kernel spanned by (0, 1) (validation case 2)</a></li>
+        <li><a href="~/Laboratory/Rcds006/Pair?x=3&amp;y=5&amp;a=1&amp;b=1&amp;c=1&amp;d=-1">Alternative complementary pair T₁ = x + y, T₂ = x − y: joint output (8, −2), joint rank 2, injective</a></li>
+        <li><a href="~/Laboratory/Rcds006/Pair?x=3&amp;y=5&amp;a=0&amp;b=0&amp;c=0&amp;d=0">Both maps zero: joint rank 0, nothing is distinguished, J = ∅ (validation case 6)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    ViewData["ObservationNames"] = new[] { "T₁", "T₂" };
+    <partial name="_Rcds006FamilyResult" model="result.Family" view-data="ViewData" />
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>These are exact linear maps on ℝ² with integer coefficients, evaluated exactly. They are not physical measurements, observers, horizons or causal boundaries, and nothing here reconstructs a state.</li>
+        <li>An injective pair shows only that this family separates states; how to recover a state, stability and noise are outside RCDS-006.</li>
+        <li>The general statements P1–P3 are argued in the record; this page illustrates them for one finite family and is not independent review (issue #89).</li>
+    </ul>
+</section>

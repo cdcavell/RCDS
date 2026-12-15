@@ -18,7 +18,20 @@ public static class LaboratoryInputParser
     /// <param name="value">The single value, or <see langword="null"/> when the key is absent.</param>
     /// <param name="error">The error message, when the value is rejected.</param>
     /// <returns><see langword="true"/> when the key is absent or holds one acceptable value.</returns>
-    public static bool TryReadSingle(StringValues values, string label, out string? value, out string? error)
+    public static bool TryReadSingle(StringValues values, string label, out string? value, out string? error) =>
+        TryReadSingle(values, label, LaboratoryLimits.MaxFieldCharacters, out value, out error);
+
+    /// <summary>
+    /// Reads a single query value with an explicit character bound. Returns <see langword="false"/> with an error
+    /// when the key is repeated or the value is longer than <paramref name="maxCharacters"/>.
+    /// </summary>
+    /// <param name="values">The raw query values for the key.</param>
+    /// <param name="label">The field label used in error messages.</param>
+    /// <param name="maxCharacters">The largest accepted number of characters.</param>
+    /// <param name="value">The single value, or <see langword="null"/> when the key is absent.</param>
+    /// <param name="error">The error message, when the value is rejected.</param>
+    /// <returns><see langword="true"/> when the key is absent or holds one acceptable value.</returns>
+    public static bool TryReadSingle(StringValues values, string label, int maxCharacters, out string? value, out string? error)
     {
         value = null;
         error = null;
@@ -35,9 +48,9 @@ public static class LaboratoryInputParser
         }
 
         string raw = values[0] ?? string.Empty;
-        if (raw.Length > LaboratoryLimits.MaxFieldCharacters)
+        if (raw.Length > maxCharacters)
         {
-            error = $"{label} is longer than {LaboratoryLimits.MaxFieldCharacters} characters. Shorten it.";
+            error = $"{label} is longer than {maxCharacters} characters. Shorten it.";
             return false;
         }
 
@@ -51,7 +64,7 @@ public static class LaboratoryInputParser
     /// <see cref="LaboratoryLimits.MaxVectorLength"/>, and every component must lie within
     /// <see cref="LaboratoryLimits.MaxComponentMagnitude"/> in absolute value.
     /// </summary>
-    /// <param name="text">The raw field value, already bounded by <see cref="TryReadSingle"/>.</param>
+    /// <param name="text">The raw field value, already bounded by <see cref="TryReadSingle(StringValues, string, out string?, out string?)"/>.</param>
     /// <param name="label">The field label used in error messages.</param>
     /// <param name="vector">The parsed vector, when accepted.</param>
     /// <param name="error">The error message, when rejected.</param>
@@ -114,7 +127,7 @@ public static class LaboratoryInputParser
     /// <summary>
     /// Parses a scalar coefficient within <see cref="LaboratoryLimits.MaxScalarMagnitude"/> in absolute value.
     /// </summary>
-    /// <param name="text">The raw field value, already bounded by <see cref="TryReadSingle"/>.</param>
+    /// <param name="text">The raw field value, already bounded by <see cref="TryReadSingle(StringValues, string, out string?, out string?)"/>.</param>
     /// <param name="label">The field label used in error messages.</param>
     /// <param name="scalar">The parsed scalar, when accepted.</param>
     /// <param name="error">The error message, when rejected.</param>
@@ -134,7 +147,7 @@ public static class LaboratoryInputParser
     }
 
     /// <summary>Parses a prefix length <c>n</c> with <c>0 &lt;= n &lt;= length</c>.</summary>
-    /// <param name="text">The raw field value, already bounded by <see cref="TryReadSingle"/>.</param>
+    /// <param name="text">The raw field value, already bounded by <see cref="TryReadSingle(StringValues, string, out string?, out string?)"/>.</param>
     /// <param name="label">The field label used in error messages.</param>
     /// <param name="length">The common length of the compared vectors.</param>
     /// <param name="prefixLength">The parsed prefix length, when accepted.</param>
@@ -162,30 +175,20 @@ public static class LaboratoryInputParser
         return true;
     }
 
-    private static bool TryParseInteger(string text, int maxMagnitude, out long value, out string? reason)
+    /// <summary>
+    /// Parses one integer within <paramref name="maxMagnitude"/> in absolute value. On rejection,
+    /// <paramref name="reason"/> describes the problem without a field label.
+    /// </summary>
+    /// <param name="text">The raw text.</param>
+    /// <param name="maxMagnitude">The largest accepted absolute value.</param>
+    /// <param name="value">The parsed integer, when accepted.</param>
+    /// <param name="reason">The reason for rejection.</param>
+    /// <returns><see langword="true"/> when the integer is accepted.</returns>
+    public static bool TryParseInteger(string text, int maxMagnitude, out long value, out string? reason)
     {
         value = 0;
-        reason = null;
-
-        string token = text.Trim();
-        if (token.Length == 0)
+        if (!TryReadIntegerToken(text, out string token, out int digitCount, out reason))
         {
-            reason = "the entry is empty. Enter an integer.";
-            return false;
-        }
-
-        // Digits are bounded before conversion so that no long or culture-specific form reaches the parser.
-        int digitsStart = token[0] is '+' or '-' ? 1 : 0;
-        int digitCount = token.Length - digitsStart;
-        bool allDigits = digitCount > 0;
-        for (int index = digitsStart; index < token.Length && allDigits; index++)
-        {
-            allDigits = char.IsAsciiDigit(token[index]);
-        }
-
-        if (!allDigits)
-        {
-            reason = $"\"{token}\" is not an integer. Use digits with an optional leading sign; decimals, exponents and other symbols are not accepted.";
             return false;
         }
 
@@ -195,6 +198,43 @@ public static class LaboratoryInputParser
         {
             value = 0;
             reason = $"{token} is outside the supported range -{maxMagnitude} to {maxMagnitude}.";
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Validates the shared integer syntax without imposing a numeric range.</summary>
+    /// <param name="text">The raw text, already bounded by the form reader.</param>
+    /// <param name="token">The trimmed token.</param>
+    /// <param name="digitCount">The number of digits, excluding any leading sign.</param>
+    /// <param name="reason">The syntax error on rejection.</param>
+    /// <returns>Whether the token contains digits and at most one leading sign.</returns>
+    internal static bool TryReadIntegerToken(string text, out string token, out int digitCount, out string? reason)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+
+        digitCount = 0;
+        reason = null;
+        token = text.Trim();
+        if (token.Length == 0)
+        {
+            reason = "the entry is empty. Enter an integer.";
+            return false;
+        }
+
+        // Only ASCII digits and an optional leading sign are accepted.
+        int digitsStart = token[0] is '+' or '-' ? 1 : 0;
+        digitCount = token.Length - digitsStart;
+        bool allDigits = digitCount > 0;
+        for (int index = digitsStart; index < token.Length && allDigits; index++)
+        {
+            allDigits = char.IsAsciiDigit(token[index]);
+        }
+
+        if (!allDigits)
+        {
+            reason = $"\"{token}\" is not an integer. Use digits with an optional leading sign; decimals, exponents and other symbols are not accepted.";
             return false;
         }
 

@@ -1,0 +1,213 @@
+@model Rcds006FamilyResult
+@using RCDS.Core.Rcds006
+@{
+    ObservationAnalysis analysis = Model.Analysis;
+    IReadOnlyList<string> names = ViewData["ObservationNames"] as IReadOnlyList<string>
+        ?? [.. Enumerable.Range(0, Model.Count).Select(index => "T" + Rcds006InputParser.Subscript(index))];
+    string NameOf(int index) => names[index];
+    string SelectedNames() => Model.SelectedIndices.Count == 0 ? "∅" : "{" + string.Join(", ", Model.SelectedIndices.Select(NameOf)) + "}";
+    int n = Model.DomainDimension;
+}
+<section class="lab-result" aria-labelledby="result-title">
+    <h2 id="result-title">Result</h2>
+    @if (analysis.IsJointlyInjective)
+    {
+        <p class="lab-verdict lab-pass">
+            <strong>Jointly injective.</strong> The common kernel is K<sub>I</sub> = {0}, so the joint map T<sub>I</sub>
+            gives different outputs to every pair of different states of ℝ<sup>@n</sup> (P1).
+        </p>
+    }
+    else
+    {
+        <p class="lab-verdict lab-fail">
+            <strong>Not jointly injective.</strong> dim K<sub>I</sub> = @analysis.CommonKernel.Dimension, so different states
+            whose difference lies in K<sub>I</sub> have equal joint outputs (P1). The exact certificate is below.
+        </p>
+    }
+    <ul class="lab-notes">
+        @if (n == 0)
+        {
+            <li>Zero-dimensional domain: V = ℝ<sup>0</sup> = {0} has one state, so every map out of it, including every zero map and the joint map, is injective, and J = ∅ meets the bound 0 (validation case 6).</li>
+        }
+        @if (Model.Count == 0)
+        {
+            <li>Empty family: by the convention of D4, K<sub>∅</sub> = V. The joint map is the unique map to the zero space, injective only when n = 0 (validation case 6).</li>
+        }
+        @if (Model.IsJointSeparationWithoutInjectiveMember)
+        {
+            <li>No single observation is injective, yet the family is: individual loss does not force joint loss (the P3 situation).</li>
+        }
+        @if (Model.InjectiveIndices.Count > 0 && n > 0)
+        {
+            <li>Injective member(s): @string.Join(", ", Model.InjectiveIndices.Select(NameOf)). P2 does not require the members to be non-injective (validation case 6).</li>
+        }
+    </ul>
+
+    <div class="lab-table-wrap">
+        <table>
+            <caption>Each observation T<sub>i</sub> : ℝ<sup>@n</sup> → ℝ<sup>k<sub>i</sub></sup>, in original index order, evaluated at v = @LaboratoryFormat.Vector(analysis.Input)</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Index i</th>
+                    <th scope="col">Map</th>
+                    <th scope="col">Matrix (rows separated by |)</th>
+                    <th scope="col">k<sub>i</sub></th>
+                    <th scope="col">T<sub>i</sub>(v)</th>
+                    <th scope="col">Rank</th>
+                    <th scope="col">dim ker</th>
+                    <th scope="col">ker T<sub>i</sub> (computed basis)</th>
+                    <th scope="col">Injective</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="9">The family is empty.</td></tr>
+                }
+                @foreach (ObservationEvaluation component in analysis.Components)
+                {
+                    LinearObservation observation = Model.Observations[component.Index];
+                    <tr class="@(Model.SelectedIndices.Contains(component.Index) ? "lab-observed" : string.Empty)">
+                        <th scope="row">@component.Index</th>
+                        <td>@NameOf(component.Index)</td>
+                        <td><code>@LaboratoryFormat.Matrix(observation)</code></td>
+                        <td>@observation.CodomainDimension</td>
+                        <td>@LaboratoryFormat.Vector(component.Output)</td>
+                        <td>@component.Rank</td>
+                        <td>@component.Kernel.Dimension</td>
+                        <td>@LaboratoryFormat.Span(component.Kernel.Basis)</td>
+                        <td>@(component.IsInjective ? "yes" : "no")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="lab-hint">Highlighted rows are the observations selected for J below.</p>
+
+    <h3>Joint observation T<sub>I</sub></h3>
+    <dl class="lab-values">
+        <dt>T<sub>I</sub>(v), concatenated in original index and row order</dt><dd>@LaboratoryFormat.Vector(analysis.JointOutput)</dd>
+        <dt>Rows of the stacked matrix</dt><dd>@Model.Observations.Sum(observation => observation.CodomainDimension)</dd>
+        <dt>Joint rank (exact)</dt><dd>@analysis.JointRank</dd>
+        <dt>dim K<sub>I</sub> = n − joint rank</dt><dd>@analysis.CommonKernel.Dimension</dd>
+        <dt>Common kernel K<sub>I</sub> (computed basis)</dt><dd>@LaboratoryFormat.Span(analysis.CommonKernel.Basis)</dd>
+        <dt>T<sub>I</sub> injective</dt><dd>@(analysis.IsJointlyInjective ? "yes" : "no")</dd>
+    </dl>
+
+    @if (Model.Collision is { } collision)
+    {
+        <h3>Collision certificate</h3>
+        <p>
+            The vector w₀ = @LaboratoryFormat.Vector(collision.Witness) is the first computed basis vector of K<sub>I</sub>.
+            It is nonzero, and direct evaluation gives
+            T<sub>I</sub>(0) = @LaboratoryFormat.Vector(collision.JointOutputOfZero) and
+            T<sub>I</sub>(w₀) = @LaboratoryFormat.Vector(collision.JointOutputOfWitness)
+            (@(collision.OutputsEqual ? "equal" : "NOT equal: this contradicts the kernel computation; please report it")).
+            @if (collision.OutputsEqual)
+            {
+                <text>Two different states with equal outputs certify that T<sub>I</sub> is not injective. This is an exact
+                    algebraic witness, not an empirical observation or a reconstructed state.</text>
+            }
+        </p>
+    }
+
+    <h3>Finite subfamily preserving the common kernel (P2)</h3>
+    <dl class="lab-values">
+        <dt>Selected J (original indices, in selection order)</dt><dd>@LaboratoryFormat.IndexSet(Model.SelectedIndices) = @SelectedNames()</dd>
+        <dt>|J| and the bound n − dim K<sub>I</sub></dt><dd>@Model.SelectedIndices.Count ≤ @analysis.SubfamilyBound: @(Model.WithinBound ? "yes" : "no")</dd>
+        <dt>dim K<sub>J</sub> at each stage</dt><dd>@LaboratoryFormat.Indices(analysis.Reduction.KernelDimensions)</dd>
+        <dt>K<sub>J</sub> = K<sub>I</sub> (checked by RCDS.Core)</dt><dd>@(Model.SelectedKernelEqualsCommonKernel ? "yes" : "no")</dd>
+        <dt>T<sub>J</sub>(v), in selection order</dt><dd>@LaboratoryFormat.Vector(analysis.SelectedOutput)</dd>
+    </dl>
+    @if (!Model.ReductionConsistent)
+    {
+        <p class="lab-verdict lab-fail"><strong>Inconsistent reduction.</strong> The trace below does not meet every P2 claim. This contradicts the recorded argument for this finite family; please report it with the reproducibility details.</p>
+    }
+    @if (Model.Steps.Count == 0)
+    {
+        <p>
+            K<sub>∅</sub> = ℝ<sup>@n</sup> already equals K<sub>I</sub>, so the construction stops before selecting anything and J = ∅
+            (this happens exactly when every observation is zero on ℝ<sup>@n</sup>, including an empty family and n = 0).
+        </p>
+    }
+    else
+    {
+        <p>
+            The construction starts with J = ∅ and K<sub>∅</sub> = ℝ<sup>@n</sup>. While K<sub>J</sub> ≠ K<sub>I</sub>, RCDS.Core takes the first
+            computed basis vector of K<sub>J</sub> outside K<sub>I</sub> and adds the smallest index i with T<sub>i</sub> nonzero on it.
+            Because T<sub>i</sub> is nonzero on a vector of K<sub>J</sub>, the new common kernel K<sub>J</sub> ∩ ker T<sub>i</sub> is a proper
+            subspace and its dimension drops. The table shows T<sub>i</sub> on every basis vector of the previous K<sub>J</sub>: a nonzero
+            entry is the exact certificate of the drop.
+        </p>
+        <div class="lab-table-wrap">
+            <table>
+                <caption>Reduction trace</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Step</th>
+                        <th scope="col">Added index</th>
+                        <th scope="col">K<sub>J</sub> before (basis)</th>
+                        <th scope="col">T<sub>i</sub> on each basis vector</th>
+                        <th scope="col">Rank before → after</th>
+                        <th scope="col">dim before → after</th>
+                        <th scope="col">K<sub>J</sub> after (basis)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Rcds006ReductionStep step in Model.Steps)
+                    {
+                        <tr>
+                            <th scope="row">@step.Step</th>
+                            <td>@step.AddedIndex (@NameOf(step.AddedIndex))</td>
+                            <td>@LaboratoryFormat.Span(step.KernelBefore)</td>
+                            <td>@string.Join("; ", step.OutputsOnKernelBefore.Select(LaboratoryFormat.Vector))</td>
+                            <td>@(n - step.DimensionBefore) → @(n - step.DimensionAfter)</td>
+                            <td>@step.DimensionBefore → @step.DimensionAfter</td>
+                            <td>@LaboratoryFormat.Span(step.KernelAfter)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <ul class="lab-notes">
+        <li>J is one deterministic selection under the implementation's fixed choice rule. P2 asserts existence within the bound, not a minimal or unique subfamily, and the selection can be larger than necessary.</li>
+        @if (Model.SelectedKernelEqualsCommonKernel && analysis.IsJointlyInjective)
+        {
+            <li>Because K<sub>J</sub> = K<sub>I</sub> = {0}, the selected subfamily is itself injective.</li>
+        }
+        else if (Model.SelectedKernelEqualsCommonKernel)
+        {
+            <li>Because K<sub>J</sub> = K<sub>I</sub>, T<sub>J</sub> makes exactly the distinctions T<sub>I</sub> makes and fails exactly where it fails. It is not injective: a reduction existing does not create new distinctions.</li>
+        }
+    </ul>
+
+    @if (Model.Comparison is { } comparison)
+    {
+        <h3>Comparison of v with w</h3>
+        <dl class="lab-values">
+            <dt>w</dt><dd>@LaboratoryFormat.Vector(comparison.W)</dd>
+            <dt>T<sub>I</sub>(v)</dt><dd>@LaboratoryFormat.Vector(analysis.JointOutput)</dd>
+            <dt>T<sub>I</sub>(w)</dt><dd>@LaboratoryFormat.Vector(comparison.JointOutputOfW)</dd>
+            <dt>v − w</dt><dd>@LaboratoryFormat.Vector(comparison.Difference)</dd>
+            <dt>T<sub>I</sub>(v) = T<sub>I</sub>(w)</dt><dd>@(comparison.JointOutputsEqual ? "yes" : "no")</dd>
+            <dt>v − w ∈ K<sub>I</sub></dt><dd>@(comparison.DifferenceInCommonKernel ? "yes" : "no")</dd>
+            <dt>T<sub>J</sub>(v) = T<sub>J</sub>(w) for the selected J</dt><dd>@(comparison.SelectedOutputsEqual ? "yes" : "no") (T<sub>J</sub>(w) = @LaboratoryFormat.Vector(comparison.SelectedOutputOfW))</dd>
+        </dl>
+        <p>
+            @if (comparison.InputsEqual)
+            {
+                <text>v = w, so there is nothing to distinguish.</text>
+            }
+            else if (comparison.IsCollision)
+            {
+                <text><strong>Collision:</strong> v ≠ w but the joint outputs are equal. This pair is not distinguished.</text>
+            }
+            else
+            {
+                <text>The joint observation distinguishes this pair.</text>
+            }
+            Equality or inequality of outputs for one pair is a statement about that pair only; global injectivity is decided by K<sub>I</sub> above.
+        </p>
+    }
+</section>

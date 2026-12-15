@@ -24,9 +24,9 @@ The generated solution includes a production-oriented baseline for common web ap
 
 ## Interactive laboratory (issue #93)
 
-*RCDS addition, not scaffold text.* Stage 1 of the interactive laboratory ([issue #93](https://github.com/cdcavell/RCDS/issues/93)) adds a laboratory landing page and an RCDS-005 finite unfolding explorer to `RCDS.Web`. The maintainer requested this narrow presentation task; it adds no proof obligation, review, classification or status change to [RCDS-005](investigations/RCDS-005.md), whose results remain provisional pending independent review ([issue #21](https://github.com/cdcavell/RCDS/issues/21)). Every page is labelled *finite-dimensional computational demonstration; independent human review pending (#21)*.
+*RCDS addition, not scaffold text.* The interactive laboratory in `RCDS.Web` presents exact finite computations from both active investigations. Stage 1 ([issue #93](https://github.com/cdcavell/RCDS/issues/93)) provides the shared landing page and RCDS-005 finite unfolding explorer; Stage 2 ([issue #91](https://github.com/cdcavell/RCDS/issues/91)) delivers the shared RCDS-006 computational artifact, and Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) integrates the [RCDS-006 joint observation explorer](#rcds-006-joint-observation-explorer-issue-94). These educational interfaces do not change the mathematical records or review status (RCDS-005 [#21](https://github.com/cdcavell/RCDS/issues/21), RCDS-006 [#89](https://github.com/cdcavell/RCDS/issues/89)). The pages display their respective provisional finite-demonstration labels.
 
-**Run it locally.** GitHub Pages serves only static files and cannot run ASP.NET Core, so the laboratory is not deployed and the project site has no calculator link. Public hosting is a separate decision, not part of Stage 1.
+**Run it locally.** The [project site laboratory guide](https://cdcavell.github.io/RCDS/#laboratory) is informational. GitHub Pages serves only static files and does not host the ASP.NET Core calculators. Public hosting remains a separate decision. From the repository root:
 
 ```powershell
 dotnet restore --locked-mode
@@ -37,7 +37,7 @@ Then open `/Laboratory` on the local address the application prints (the develop
 
 | Route | Demonstration | Record |
 | --- | --- | --- |
-| `/Laboratory` | Landing page | |
+| `/Laboratory` | Shared landing page for both explorers | |
 | `/Laboratory/Rcds005` | Explorer overview: definitions, conventions, limits | D4, D8 |
 | `/Laboratory/Rcds005/Unfold` | Split x into E(x), O(x), recompose with J, compare every component | D4, D8; P1–P3 |
 | `/Laboratory/Rcds005/Norm` | Exact squared-norm decomposition, for example x = (3, 4, 0, 12): 169 = 9 + 160 | D3, D8; P2 |
@@ -54,7 +54,26 @@ Then open `/Laboratory` on the local address the application prints (the develop
 
 Tests: `tests/RCDS.Core.Tests/Rcds005/FiniteLinearCombinationTests.cs` and `tests/RCDS.Web.Tests/Laboratory/` (parser, known outputs, and endpoint checks for anonymous access, validation, encoding and headers).
 
-Later stages: integrating the RCDS-006 artifact ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) and any public hosting are separate decisions.
+### RCDS-006 joint observation explorer (issue #94)
+
+Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) adds an RCDS-006 explorer to the same laboratory. It is an educational interface to the finite C# artifact of [issue #91](https://github.com/cdcavell/RCDS/issues/91) (`src/RCDS.Core/Rcds006/`, through its `ObservationFamily.Analyze` contract), not an independent verification or a mathematical finding, and it changes nothing in the [RCDS-006 record](investigations/RCDS-006.md): its arguments, conclusions, classifications and review status are untouched, and independent review remains open ([issue #89](https://github.com/cdcavell/RCDS/issues/89)). Every RCDS-006 page is labelled *finite-dimensional exact linear demonstration; independent human review pending (#89)*; the RCDS-005 pages keep their own label.
+
+| Route | Demonstration | Record |
+| --- | --- | --- |
+| `/Laboratory/Rcds006` | Explorer overview: P1–P3 as stated in the record, conventions, the fixed selection rule, and why validation case 5 cannot be computed | D1–D5; P1–P3 |
+| `/Laboratory/Rcds006/Pair` | Two scalar maps T₁(x, y) = a x + b y, T₂(x, y) = c x + d y on ℝ². For (3, 5): T₁ = x, T₂ = y gives (3, 5) and joint rank 2; T₁ = x, T₂ = 2x gives (3, 6), joint rank 1 and the computed witness (0, 1); T₁ = x + y, T₂ = x − y gives (8, −2) and joint rank 2 | D1–D5; P1–P3 |
+| `/Laboratory/Rcds006/Family` | A finite family of integer matrices on ℝⁿ with a state v and an optional second state w: component and joint outputs, ranks, exact kernels, collision certificate, the P2 reduction trace and bound, and presets for validation cases 1, 2, 3 (finite sample of x + ty only), 4 and 6 | D1–D5; P1–P3; cases 1–4, 6 |
+
+**How it works.**
+
+- `RCDS.Web/Laboratory/Rcds006Laboratory.cs` builds `LinearObservation` and `ObservationFamily` objects and calls `Analyze`, `CommonKernel`, `JointApply`, `Subspace.Contains` and `Subspace.IsSameSubspaceAs`. It contains no rank, kernel or selection logic of its own, and no change was made to `RCDS.Core`. For each reduction step it shows the computed basis of the previous common kernel and the added observation's exact value on each basis vector, so a nonzero value certifies the strict dimension drop. Both the display and its copyable record include the successive ranks, kernel dimensions, bases and observation outputs, along with any comparison and the computed consistency verdicts.
+- Family syntax: observations separated by `;` or line breaks, in original zero-based index order; the rows of one matrix separated by `|`; entries by commas. `[]` is a map to the zero space ℝ⁰, `()` a row with no entries (only for n = 0), and a blank field the empty family. For the optional comparison state, blank skips the comparison; enter `()` to compare the unique state in dimension zero. A blank observation (an extra separator or blank line, also at either end of the field) is rejected, not skipped.
+- Bounds (`Rcds006Limits.cs`), checked while parsing and before any calculation: 0 ≤ n ≤ 6, at most 8 observations, at most 6 rows per observation and 16 rows in total, matrix entries and pair coefficients within ±100, state coordinates within ±1000, 300 characters for the family field and 100 for the others. Every row must have exactly n entries and every state exactly n coordinates; anything else is rejected with a message per field. Ranks and kernels use exact rational arithmetic (`BigInteger`); nothing is rounded.
+- The selected subfamily J is one deterministic choice of the implementation; the pages say that P2 asserts existence within the bound, not a minimal or unique subfamily, and that for a non-injective family J preserves the failures as well as the distinctions. Validation case 5 (infinite-dimensional domain) is explained on the overview page and is not computed.
+
+Tests: `tests/RCDS.Web.Tests/Laboratory/Rcds006InputParserTests.cs`, `Rcds006LaboratoryTests.cs` (each validation-case preset against the values in the record and the #91 checks table) and new endpoint checks in `LaboratoryEndpointTests.cs`.
+
+Public hosting remains a separate decision; there is no public calculator URL.
 
 ## Prerequisites
 
@@ -230,7 +249,7 @@ The intentionally anonymous routed endpoint categories are:
 - `GET /External/Challenge` for starting a configured external-provider challenge.
 - `GET /Account/AccessDenied` and `GET /Home/Error/{statusCode?}` so failure handling cannot redirect recursively.
 - `/health`, `/health/live`, and `/health/ready` for infrastructure probes.
-- `GET /Laboratory` and `GET /Laboratory/Rcds005/...`, the stateless interactive laboratory pages (RCDS addition, issue #93; see [above](#interactive-laboratory-issue-93)). They are anonymous by design under issue #93 because the calculations are read-only and the laboratory has no persistence. GET query values may still be recorded by browser history or host/proxy/request logs.
+- `GET /Laboratory` and the `GET /Laboratory/Rcds005` and `GET /Laboratory/Rcds006` routes and their explorer subroutes, the stateless interactive laboratory pages (RCDS addition, issues #93 and #94; see [above](#interactive-laboratory-issue-93)). They are anonymous by design because the calculations are read-only and the laboratory has no persistence. GET query values may still be recorded by browser history or host/proxy/request logs.
 
 `POST /Account/Logout` explicitly requires an authenticated user and a valid anti-forgery token. The starter Razor Page, sample API, and newly added routed endpoints inherit authenticated access unless an explicit public-access decision is made.
 

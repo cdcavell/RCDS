@@ -1,5 +1,6 @@
 @{
     string title = ViewData["Title"] as string ?? "Laboratory";
+    string? specimen = ViewData["Specimen"] as string;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -22,6 +23,11 @@
                 <li><a href="~/Laboratory/Rcds005/Order">Order</a></li>
                 <li><a href="~/Laboratory/Rcds005/Observation">Observation</a></li>
             </ul>
+            <ul>
+                <li><a href="~/Laboratory/Rcds006">RCDS-006 explorer</a></li>
+                <li><a href="~/Laboratory/Rcds006/Pair">Pair</a></li>
+                <li><a href="~/Laboratory/Rcds006/Family">Family</a></li>
+            </ul>
         </nav>
     </header>
     <main id="content" class="lab-shell" tabindex="-1">
@@ -30,8 +36,22 @@
     </main>
     <footer class="lab-footer">
         <p>
-            Finite-dimensional computational demonstration of the
-            <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005 record</a>.
+            @if (specimen == "RCDS-006")
+            {
+                <text>Finite-dimensional exact linear demonstration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006 record</a>.</text>
+            }
+            else if (specimen == "RCDS-005")
+            {
+                <text>Finite-dimensional computational demonstration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005 record</a>.</text>
+            }
+            else
+            {
+                <text>Finite-dimensional computational demonstrations of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a> and
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> records.</text>
+            }
             Calculations run in C# (RCDS.Core @RCDS.Web.Laboratory.LaboratoryFormat.CoreVersion). Inputs are included in the URL and may appear in browser history or request logs. Do not enter sensitive data.
         </p>
     </footer>

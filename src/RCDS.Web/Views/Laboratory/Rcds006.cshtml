@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "RCDS-006 explorer";
+    ViewData["Specimen"] = "RCDS-006";
+}
+<p class="eyebrow">RCDS-006 · Observation and horizons (exact linear question)</p>
+<h1>RCDS-006 joint observation explorer</h1>
+<p class="lead">
+    RCDS-006 asks an exact algebraic question: when a family of linear observations
+    <span class="eq">T<sub>i</sub> : V → W<sub>i</sub></span> of a finite-dimensional real vector space loses information one by one,
+    when does the joint observation <span class="eq">T<sub>I</sub>(v) = (T<sub>i</sub>(v))<sub>i∈I</sub></span> still tell every
+    pair of states apart, and can a finite subfamily keep all of its distinctions?
+    (<a href="@LaboratoryLinks.Rcds006Section("definitions-and-assumptions")">D1–D5</a>)
+</p>
+
+<section aria-labelledby="statements-title">
+    <h2 id="statements-title">What the record states (provisional, review pending)</h2>
+    <ul>
+        <li><strong>P1.</strong> T<sub>J</sub> is linear with kernel K<sub>J</sub> = ⋂<sub>i∈J</sub> ker T<sub>i</sub>; T<sub>I</sub> is injective exactly when K<sub>I</sub> = {0}, and T<sub>J</sub>(v) = T<sub>J</sub>(w) exactly when v − w ∈ K<sub>J</sub>. (<a href="@LaboratoryLinks.Rcds006Section("p1-product-linearity-and-joint-injectivity")">P1</a>)</li>
+        <li><strong>P2.</strong> Some finite J ⊆ I has K<sub>J</sub> = K<sub>I</sub> and |J| ≤ n − dim K<sub>I</sub>. If the full family is not injective, J preserves its distinctions and its failures; it does not become injective. (<a href="@LaboratoryLinks.Rcds006Section("p2-finite-reduction-preserving-the-common-kernel")">P2</a>)</li>
+        <li><strong>P3.</strong> Every member can fail to be injective while the family is jointly injective; P2 does not need individual non-injectivity. (<a href="@LaboratoryLinks.Rcds006Section("p3-individually-non-injective-observations-may-jointly-separate")">P3</a>)</li>
+    </ul>
+    <p>These are draft arguments in the <a href="@LaboratoryLinks.Rcds006Record">investigation record</a>, provisional pending independent human review (<a href="@LaboratoryLinks.Rcds006ReviewIssue">#89</a>). This laboratory illustrates them on finite examples; it does not prove them.</p>
+</section>
+
+<section aria-labelledby="conventions-title">
+    <h2 id="conventions-title">Conventions used on every page</h2>
+    <ul>
+        <li>V = ℝ<sup>n</sup> with 0 ≤ n ≤ @Rcds006Limits.MaxDomainDimension. An observation is an integer matrix with k rows of length n, a linear map ℝ<sup>n</sup> → ℝ<sup>k</sup>; k = 0 is the map to the zero space, written <code>[]</code>.</li>
+        <li>Observations keep their original zero-based indices 0, 1, 2, …; repeated maps keep separate indices. The joint output concatenates the component outputs in original index order, and each component's outputs in row order.</li>
+        <li>The empty family has K<sub>∅</sub> = V (D4). The zero-dimensional domain V = {0} has one state, so every map out of it is injective.</li>
+        <li>Ranks, kernels and the subfamily J are computed by the shared C# artifact of <a href="@LaboratoryLinks.Rcds006ArtifactIssue">issue #91</a> (<a href="@LaboratoryLinks.Rcds006Source">src/RCDS.Core/Rcds006</a>) with exact rational row reduction. No floating-point value or tolerance is used, and nothing is rounded.</li>
+        <li>
+            J is chosen by one fixed rule: start with J = ∅; while K<sub>J</sub> ≠ K<sub>I</sub>, take the first computed basis vector of K<sub>J</sub>
+            outside K<sub>I</sub> and add the smallest index whose observation is nonzero on it. The rule is a convention of the implementation, not part
+            of P2; it gives a subfamily within the bound, not a minimal or unique one.
+        </li>
+        <li>A kernel is shown by a computed integer basis; a different basis spans the same subspace. A nonzero kernel vector with the same joint output as 0 is an exact collision certificate, not an empirical observation or a reconstructed state.</li>
+    </ul>
+</section>
+
+<section aria-labelledby="panels-title">
+    <h2 id="panels-title">Explorers</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds006/Pair">A. Two-dimensional pair</a></h3>
+            <p>Two scalar maps T₁(x, y) = a x + b y and T₂(x, y) = c x + d y on ℝ². Compare complementary and redundant pairs.</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds006/Family">B. Finite family</a></h3>
+            <p>Up to @Rcds006Limits.MaxObservations integer matrices on ℝ<sup>n</sup>, with presets for validation cases 1–4 and 6, an optional comparison state and the full reduction trace.</p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="case5-title">
+    <h2 id="case5-title">Validation case 5 is not executable here</h2>
+    <p>
+        The record's case 5 takes the coordinate maps on c<sub>00</sub>, the infinite-dimensional space of finitely supported real sequences.
+        The full family is injective, yet every finite subfamily omits some coordinate k and leaves the unit vector e<sub>k</sub> in its
+        common kernel, so no finite subfamily preserves K<sub>I</sub> = {0}. It shows why P2 needs the finite-dimensional hypothesis D1.
+        This tool represents only finite families on ℝ<sup>n</sup>, so it cannot compute case 5, and no finite sample shown here
+        (for example the n coordinate maps of case 4) verifies it. See
+        <a href="@LaboratoryLinks.Rcds006Section("exact-validation-cases-issue-82")">the exact validation cases</a>.
+    </p>
+</section>

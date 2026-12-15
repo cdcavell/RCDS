@@ -4,7 +4,7 @@
 
 RCDS is an open mathematical and computational research laboratory. It investigates existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons and relational time. The guiding line above is a research motivation, not a proved universal statement, and the name RCDS is a working designation, not a claim of an established theory.
 
-Project site: <https://cdcavell.github.io/RCDS/>
+Project site: <https://cdcavell.github.io/RCDS/> · [Interactive Laboratory](#rcds-interactive-laboratory)
 
 **About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme: neither of the two active investigations, RCDS-005 and RCDS-006, uses a notion of causality in its current mathematical scope.
 
@@ -24,6 +24,26 @@ RCDS has two active investigations, RCDS-005 and RCDS-006, and no validated find
 **Why a possibly already-known construction is a useful first specimen.** RCDS-005 is small and concrete. It runs the whole research process end to end on one map: fixed definitions, a bounded literature search, written proofs, counterexamples, finite checks and review. It also separates properties that are easy to run together, such as norm preservation, smoothness and order preservation, and shows that the order result depends on which order is chosen. If the construction turns out to be textbook material, the specimen has still tested whether the process records that honestly, and it gives later investigations a baseline whose status is recorded instead of assumed. None of this is a claim that RCDS-005 is a mathematical contribution.
 
 To check it yourself: read the [question](docs/investigations/RCDS-005.md#question) and [definitions](docs/investigations/RCDS-005.md#definitions-and-assumptions), then the [results](docs/investigations/RCDS-005.md#results) and [counterexamples](docs/investigations/RCDS-005.md#counterexamples-and-failed-approaches), and run the finite checks with `dotnet run --project src/RCDS.Rcds005.FiniteChecks --configuration Release`. Errors are welcome as issues; see [contributing](CONTRIBUTING.md).
+
+## RCDS Interactive Laboratory
+
+Explore the finite computational examples from both active investigations using your own numerical inputs. The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
+
+| Explorer | What you can calculate | Research record |
+| --- | --- | --- |
+| RCDS-005 — Finite unfolding (`/Laboratory/Rcds005`) | Even/odd splitting and recomposition, squared-norm decomposition, linearity, coordinatewise and lexicographic order, and prefix observation collisions. | [RCDS-005](docs/investigations/RCDS-005.md) · [Independent review #21](https://github.com/cdcavell/RCDS/issues/21) |
+| RCDS-006 — Joint observation (`/Laboratory/Rcds006`) | Individual and joint outputs of finite families of integer matrices, exact ranks and common kernels, collision witnesses, and a finite subfamily preserving the common kernel. | [RCDS-006](docs/investigations/RCDS-006.md) · [Independent review #89](https://github.com/cdcavell/RCDS/issues/89) |
+
+**Run the laboratory locally** from the repository root with the SDK specified in `global.json`:
+
+```powershell
+dotnet restore --locked-mode
+dotnet run --project src/RCDS.Web
+```
+
+Open `/Laboratory` on the local address printed by the application. No sign-in is required for the laboratory pages. See the [software laboratory guide](docs/software-laboratory.md#interactive-laboratory-issue-93) for example routes, input limits and configuration.
+
+**Scope and availability.** These are bounded, exact finite-dimensional mathematical demonstrations, not proofs of infinite-dimensional statements, independent mathematical review, empirical validation or physical models. The NCAT-derived ASP.NET Core application on `main` hosts the calculators locally; GitHub Pages provides documentation only. No public calculator is deployed.
 
 ## What RCDS is investigating
 
@@ -51,7 +71,7 @@ RCDS is at an early stage: RCDS-005 is active and open for independent review ([
 - **No original theorem**, and no claim that any project question is open in the wider literature.
 - **No physical prediction.** Mathematical consistency alone is not empirical confirmation.
 - **No independently validated reproduction** of a published result.
-- **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens and finite RCDS-006 checks on integer matrices, with tests, in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional RCDS-005 result or the general RCDS-006 statements. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics itself; since issue #93 it hosts a local [interactive laboratory](docs/software-laboratory.md#interactive-laboratory-issue-93) that presents `RCDS.Core` calculations for finite RCDS-005 examples (see [inherited scaffold](#inherited-application-scaffold)).
+- **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens and finite RCDS-006 checks on integer matrices, with tests, in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional RCDS-005 result or the general RCDS-006 statements. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics itself; since issue #93 it hosts a local [interactive laboratory](docs/software-laboratory.md#interactive-laboratory-issue-93) that presents `RCDS.Core` calculations for finite RCDS-005 examples and finite RCDS-006 observation families (see [inherited scaffold](#inherited-application-scaffold)).
 
 The current release, `v0.0.0-alpha-2`, is a pre-release with the first investigation record (RCDS-005) and preliminary planning for the other investigations, built on the research infrastructure and governance of `v0.0.0-alpha-1`. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
 
@@ -91,7 +111,7 @@ dotnet test --configuration Release
 dotnet run --project src/RCDS.Web
 ```
 
-With the application running, open `/Laboratory` for the [interactive laboratory](docs/software-laboratory.md#interactive-laboratory-issue-93): an RCDS-005 finite unfolding explorer where you can enter your own vectors, reproduce the record's examples and see both identities and counterexamples. It runs locally only; it is not deployed on the project site. It is a finite-dimensional computational demonstration, and independent human review of RCDS-005 is still pending ([issue #21](https://github.com/cdcavell/RCDS/issues/21)).
+With the application running, open `/Laboratory` for the [RCDS Interactive Laboratory](#rcds-interactive-laboratory).
 
 The [software laboratory](docs/software-laboratory.md) document covers the inherited scaffold in full: template options, authentication and endpoint access, data access and migrations, Docker Compose, configuration and health checks. The [project site README](site/README.md) explains how to build the site locally, and [repository controls](eng/repository-controls/README.md) cover the branch model and rulesets.
 
@@ -107,13 +127,13 @@ Most of the code in this repository is not research. This section says where it 
 
 RCDS was generated from the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.15 scaffold, an ASP.NET Core application template with logging, security headers, authentication, data access, health checks, Docker support and tests. It gives the project a tested, secure host for future computational work, such as numerical specimens, experiments and an interface for exploring them, without building that infrastructure from scratch.
 
-The first such use is the Stage 1 interactive laboratory (issue #93), whose pages present calculations made by `RCDS.Core`; the application itself still implements no RCDS mathematics. If the research does not come to need it, the application will be explicitly reduced to supporting infrastructure rather than presented as part of the research.
+The interactive laboratory (issues #93 and #94) is the first such use. Its pages present calculations made by `RCDS.Core`; the application itself still implements no RCDS mathematics. If the research does not come to need it, the application will be explicitly reduced to supporting infrastructure rather than presented as part of the research.
 
 ### What is inherited and what is RCDS work
 
 | Category | Where | Notes |
 | --- | --- | --- |
-| **Inherited NCAT code** | `src/RCDS.Web`, `src/RCDS.Infrastructure`, `tests/RCDS.Web.Tests`, `RCDS.slnx` (the solution file, which also lists the RCDS projects), `Dockerfile`, `docker-compose.yml`, `.env.example`, `ASSETS-LICENSES.md`, [software laboratory](docs/software-laboratory.md) | Generated by the scaffold under the RCDS name. Since then changed by dependency updates (package versions, lock files, container image digests) and by the laboratory pages of issue #93 (`Controllers/LaboratoryController.cs`, `Laboratory/`, `Views/Laboratory/`, the `_Laboratory*` shared views, `wwwroot/css/laboratory.css` and `tests/RCDS.Web.Tests/Laboratory/`; links from the landing and sign-in pages, Web project reference and Docker restore inputs), which present `RCDS.Core` results. Not research. The pristine scaffold is kept on the `ncat-baseline` branch and the `ncat/v2.11.15` tag. |
+| **Inherited NCAT code** | `src/RCDS.Web`, `src/RCDS.Infrastructure`, `tests/RCDS.Web.Tests`, `RCDS.slnx` (the solution file, which also lists the RCDS projects), `Dockerfile`, `docker-compose.yml`, `.env.example`, `ASSETS-LICENSES.md`, [software laboratory](docs/software-laboratory.md) | Generated by the scaffold under the RCDS name. Since then changed by dependency updates (package versions, lock files, container image digests) and by the laboratory pages of issues #93 and #94 (`Controllers/LaboratoryController.cs`, `Laboratory/`, `Views/Laboratory/`, the `_Laboratory*` shared views, `wwwroot/css/laboratory.css` and `tests/RCDS.Web.Tests/Laboratory/`; links from the landing and sign-in pages, Web project reference and Docker restore inputs), which present `RCDS.Core` results. Not research. The pristine scaffold is kept on the `ncat-baseline` branch and the `ncat/v2.11.15` tag. |
 | **RCDS-modified infrastructure** | `.github/`, `eng/`, `.editorconfig` (header comment only), `Directory.Build.props`, `Directory.Packages.props`, `global.json`, `CITATION.cff`, `.zenodo.json`, [`SECURITY.md`](SECURITY.md) | Added or changed by RCDS for CI, security scanning, the security reporting policy, repository controls, versioning, archival metadata and the site builder. Supports the research; produces no findings. |
 | **RCDS research code** | [`src/RCDS.Core`](src/RCDS.Core/) (dependency-free library), [`src/RCDS.Rcds005.FiniteChecks`](src/RCDS.Rcds005.FiniteChecks/) and [`src/RCDS.Rcds006.FiniteChecks`](src/RCDS.Rcds006.FiniteChecks/) (runners) and [`tests/RCDS.Core.Tests`](tests/RCDS.Core.Tests/) | Written in C#. Holds the RCDS-005 finite computational sanity checks (issue #46) and the RCDS-006 finite checks (issue #91); see *Computational artifacts* in the [RCDS-005](docs/investigations/RCDS-005.md#computational-artifacts) and [RCDS-006](docs/investigations/RCDS-006.md#computational-artifacts) records for how to run them. A finite check is a computational finding, never a proof. |
 | **Research documents** | [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md), [`docs/`](docs/research-methodology.md) (methodology, attribution policy, investigation records, working paper, roadmap), [`literature/bibliography.bib`](literature/bibliography.bib) | The authoritative research record. |
