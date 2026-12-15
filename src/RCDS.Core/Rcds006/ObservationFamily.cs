@@ -33,6 +33,7 @@ public sealed class ObservationFamily
         }
 
         DomainDimension = domainDimension;
+        Observations = Array.AsReadOnly(_observations);
     }
 
     /// <summary>The domain dimension <c>n</c>.</summary>
@@ -41,8 +42,8 @@ public sealed class ObservationFamily
     /// <summary>The number of observations, the size of the index set <c>I</c>.</summary>
     public int Count => _observations.Length;
 
-    /// <summary>The observations in index order.</summary>
-    public IReadOnlyList<LinearObservation> Observations => _observations;
+    /// <summary>The observations in index order, as a read-only view.</summary>
+    public IReadOnlyList<LinearObservation> Observations { get; }
 
     /// <summary>All indices <c>0 .. Count - 1</c>, the full index set <c>I</c>.</summary>
     public IReadOnlyList<int> AllIndices => [.. Enumerable.Range(0, Count)];
@@ -119,7 +120,7 @@ public sealed class ObservationFamily
             kernelDimensions.Add(current.Dimension);
         }
 
-        return new FiniteReduction(selected, kernelDimensions, current);
+        return new FiniteReduction(selected.AsReadOnly(), kernelDimensions.AsReadOnly(), current);
     }
 
     private int[] ValidateIndices(IEnumerable<int> indices)

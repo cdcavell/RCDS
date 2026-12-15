@@ -172,6 +172,23 @@ public sealed class JointInjectivityTests
         Assert.Throws<ArgumentException>(() => Subspace.Whole(2).IsContainedIn(Subspace.Whole(3)));
     }
 
+    [Fact]
+    public void ExposedCollections_CannotBeChangedByCasting()
+    {
+        var whole = Subspace.Whole(1);
+        ObservationFamily family = new(2, [LinearObservation.Row(1, 0)]);
+
+        Assert.False(whole.Basis is BigInteger[][]);
+        Assert.False(whole.Basis[0] is BigInteger[]);
+        Assert.False(family.Observations[0].Rows[0] is BigInteger[]);
+        Assert.False(family.Observations is LinearObservation[]);
+        Assert.Throws<NotSupportedException>(() => ((IList<IReadOnlyList<BigInteger>>)whole.Basis)[0] = Vector(0));
+        Assert.Throws<NotSupportedException>(() => ((IList<BigInteger>)whole.Basis[0])[0] = BigInteger.Zero);
+        Assert.Throws<NotSupportedException>(() => ((IList<LinearObservation>)family.Observations)[0] = LinearObservation.Row(0, 0, 0));
+        Assert.Throws<NotSupportedException>(() => ((IList<int>)family.ReduceToFiniteSubfamily().SelectedIndices).Add(0));
+        Assert.True(whole.Contains(Vector(1)));
+    }
+
     private static BigInteger[] Vector(params int[] values)
     {
         return [.. values.Select(value => (BigInteger)value)];

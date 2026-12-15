@@ -30,6 +30,7 @@ public sealed class LinearObservation
 
         DomainDimension = domainDimension;
         _rows = [.. converted];
+        Rows = ReadOnlyView.Of(_rows);
     }
 
     /// <summary>The domain dimension <c>n</c>.</summary>
@@ -38,8 +39,8 @@ public sealed class LinearObservation
     /// <summary>The codomain dimension <c>k</c>.</summary>
     public int CodomainDimension => _rows.Length;
 
-    /// <summary>The matrix rows.</summary>
-    public IReadOnlyList<IReadOnlyList<BigInteger>> Rows => _rows;
+    /// <summary>The matrix rows, as read-only views.</summary>
+    public IReadOnlyList<IReadOnlyList<BigInteger>> Rows { get; }
 
     /// <summary>The kernel of this map.</summary>
     public Subspace Kernel => Subspace.NullSpace(_rows, DomainDimension);

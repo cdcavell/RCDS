@@ -18,13 +18,15 @@ public sealed class Subspace
     {
         AmbientDimension = ambientDimension;
         _basis = [.. basis];
+        Basis = ReadOnlyView.Of(_basis);
     }
 
     /// <summary>The dimension <c>n</c> of the ambient space <c>R^n</c>.</summary>
     public int AmbientDimension { get; }
 
     /// <summary>A basis of the subspace; empty for the zero subspace.</summary>
-    public IReadOnlyList<IReadOnlyList<BigInteger>> Basis => _basis;
+    /// <remarks>The vectors are read-only views, so callers cannot change the subspace.</remarks>
+    public IReadOnlyList<IReadOnlyList<BigInteger>> Basis { get; }
 
     /// <summary>The dimension of the subspace, which is the number of basis vectors.</summary>
     public int Dimension => _basis.Length;
