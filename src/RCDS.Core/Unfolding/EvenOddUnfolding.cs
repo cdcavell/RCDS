@@ -66,7 +66,7 @@ public static class EvenOddUnfolding
         T sum = T.Zero;
         foreach (T value in x)
         {
-            sum += value * value;
+            sum = checked(sum + checked(value * value));
         }
 
         return sum;
