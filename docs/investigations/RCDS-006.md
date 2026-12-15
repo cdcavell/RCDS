@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Status | Active: bounded reproduction ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) |
-| Classification | None; candidate statements only |
-| Contributors | Christopher D. Cavell (maintainer); AI-assisted preparation and drafting (OpenAI ChatGPT, Anthropic Claude, xAI Grok, Microsoft 365 Copilot and OpenAI Codex as recorded in the preparation record) |
-| Review | Source locators verified by the maintainer on 2026-12-15; no derivation has been written or independently reviewed |
+| Classification | Draft arguments for P1–P3 and exact cases; provisional source-bearing reproduction, proved/source not located for the explicit bound, local deductions and counterexamples (details below); no independently validated finding |
+| Contributors | Christopher D. Cavell (maintainer); AI-assisted preparation and drafting (OpenAI ChatGPT, Anthropic Claude, xAI Grok, Microsoft 365 Copilot and OpenAI Codex as recorded in the preparation record); issue #82 derivations and argument check by OpenAI ChatGPT |
+| Review | Source locators verified by the maintainer on 2026-12-15; derivations and validation cases drafted and AI-checked; independent human review outstanding |
 
 ## Question
 
@@ -34,49 +34,122 @@ The bounded source search and exact locators, alternative leads, edition discrep
 - [@birkhoff1948lattice, Ch. II, §1, p. 16]: finite-join chain construction. The meet version is a dual deduction using Ch. I, §3, Theorem 2, p. 3. Ch. IV, §2, Theorem 4 and its proof, p. 51, apply the complete-lattice statement to subspaces. The vector-space example is in the proof, not a separately labelled corollary. Partition examples on pp. 2–3 and 17 are formulation context for the deferred set-theoretic parallel only.
 - [@axler2024linear, 2.37 and 2.39]: subspace dimension inequality and equality implying the entire space; together these justify strict dimension decrease for a proper inclusion, to be recorded explicitly in the reproduction. [@axler2024linear, 3.13 and 3.15]: null spaces are subspaces and linear injectivity is equivalent to a zero null space. Consult the fourth edition and version notes in the preparation record; numbered locators agree across the checked versions.
 
-P1 uses the product definition and Axler's kernel facts. P2 reproduces the dual finite-chain argument in the subspace lattice, with dimension-count termination and an explicit bound. The exact P2 statement and bound are a proposed specialization, not a theorem located verbatim in either book. P3 is a candidate example-based statement using the preceding definitions; its exact witness and classification are pending.
+P1 uses the product definition and Axler's kernel facts. P2 reproduces the dual finite-chain argument in the subspace lattice, with dimension-count termination and an explicit bound. The exact P2 statement and bound are a proposed specialization, not a theorem located verbatim in either book. P3 is an example-based statement using the preceding definitions; the witness and provisional classification are in Results.
 
 The bounded lookup is complete for this target. Dieudonné was not relied on; the Kemper lead is unchecked and deferred. No historical-priority or novelty conclusion follows. No source passage is reproduced.
 
 ## Proof obligations
 
-All statements below are proposed and open at activation. No proof is included in the activation change.
+At activation all statements below were open and no proof was included. Issue #82 adds draft arguments and exact validation cases; the independent review requirement remains outstanding.
 
 | ID | Statement to prove or refute | Status | Evidence / proposed route |
 | --- | --- | --- | --- |
-| P1 | For every $J\subseteq I$, $T_J$ is linear and $\ker T_J=K_J$; in particular $T_I$ is injective if and only if $K_I=\{0\}$. | Open | D1–D5; product linearity, componentwise zero, Axler 3.13 and 3.15. Handle $J=\varnothing$. |
-| P2 | There exists a finite $J\subseteq I$ with $K_J=K_I$ and $\lvert J\rvert\le n-\dim K_I$. If $K_I=\{0\}$, the selected joint map is injective and $\lvert J\rvert\le n$. | Open | P1; dual Birkhoff finite-chain construction; Axler 2.37 and 2.39. Justify existence of each strictly reducing original index, termination and dimension count; empty family and $n=0$ explicitly. |
-| P3 | Individual non-injectivity of all components is compatible with joint injectivity in an admissible example; individual non-injectivity is not needed for P2. | Open | D1–D5; complementary coordinate maps and P2 hypotheses; exact witnesses to be recorded. |
+| P1 | For every $J\subseteq I$, $T_J$ is linear and $\ker T_J=K_J$; in particular $T_I$ is injective if and only if $K_I=\{0\}$. | Argument drafted; independent review pending | [P1 derivation](#p1-product-linearity-and-joint-injectivity); D1–D5; Axler 3.13 and 3.15. |
+| P2 | There exists a finite $J\subseteq I$ with $K_J=K_I$ and $\lvert J\rvert\le n-\dim K_I$. If $K_I=\{0\}$, the selected joint map is injective and $\lvert J\rvert\le n$. | Argument drafted; independent review pending | [P2 derivation](#p2-finite-reduction-preserving-the-common-kernel); P1; dual Birkhoff finite-chain construction; Axler 2.37 and 2.39. |
+| P3 | Individual non-injectivity of all components is compatible with joint injectivity in an admissible example; individual non-injectivity is not needed for P2. | Argument drafted; independent review pending | [P3 derivation](#p3-individually-non-injective-observations-may-jointly-separate); D1–D5 and complementary coordinate maps. |
 
 P2 concerns a subfamily drawn from the given observations, not invented measurements or arbitrary linear combinations. Do not assert minimality, uniqueness, algorithmic selection, a stable inverse or universal finite separation without full-family injectivity.
 
 ## Computational artifacts
 
-None. Computation is not authorized in this activation change. Any later finite illustration needs a specific justification and separate authorization, uses C# under [issue #45](https://github.com/cdcavell/RCDS/issues/45), and cannot discharge the obligations.
+None. No computation was authorized or introduced in issue #82; symbolic validation cases are in the record. Any later finite illustration needs a specific justification and separate authorization, uses C# under [issue #45](https://github.com/cdcavell/RCDS/issues/45), and cannot discharge the obligations.
 
 ## Results
 
-None yet. No proof, reproduction, counterexample or other claim classification has been accepted. Source locator verification is not an accepted RCDS result.
+### Draft derivations (issue #82, 2026-12-15)
+
+The following arguments and exact examples are the output of the authorized reproduction. They were drafted and checked for logical consistency by OpenAI ChatGPT at the maintainer's request. They are provisional, not independently reviewed, and not accepted research findings. The activation record contained only proposed statements; its original open status is retained in the revision history.
+
+### P1. Product linearity and joint injectivity
+
+Let $J\subseteq I$ and use D1–D5. For $v,w\in V$ and $a,b\in\mathbb R$, the $i$-th component of $T_J(av+bw)$ is $T_i(av+bw)=aT_i(v)+bT_i(w)$ for every $i\in J$. Equality in the algebraic product is componentwise, so $T_J(av+bw)=aT_J(v)+bT_J(w)$. This also holds when $J=\varnothing$: the only output is the zero element of the empty product. Thus $T_J$ is linear without any restriction on the cardinality of $J$ or dimensions of the codomains.
+
+The zero of the product is the tuple of component zeros. Hence
+
+$$
+v\in\ker T_J\iff T_J(v)=0\iff (\forall i\in J)\ T_i(v)=0\iff v\in K_J.
+$$
+
+For the empty family both sides are $V$: the unique map to the zero space sends every vector to zero, and the empty intersection is $V$ by D4. Axler's null-space subspace fact [@axler2024linear, 3.13] applies to each $T_i$ and to $T_J$; therefore $K_J$ is a linear subspace (also directly by intersection).
+
+For any $v,w\in V$, linearity gives
+
+$$
+T_J(v)=T_J(w)\iff T_J(v-w)=0\iff v-w\in K_J.
+$$
+
+This proves that $K_J=K_I$ preserves exactly the equality and inequality of joint outputs for pairs of inputs, not necessarily all distinctions between distinct inputs. If $K_J=\{0\}$, equality of outputs implies $v=w$. Conversely, if $T_J$ is injective and $v\in K_J$, then $T_J(v)=T_J(0)$, so $v=0$. Since $0\in K_J$, the kernel is exactly zero. This is the criterion in [@axler2024linear, 3.15] applied to the product map, with its argument reconstructed. In particular, $T_I$ is injective exactly when $K_I=\{0\}$. Neither finite dimension nor individual injectivity was used in this argument.
+
+Classification: the componentwise linearity, kernel identity and equality-of-outputs calculation are *derived from local definitions* D2–D5 (unfolding linearity, product operations, equality and the kernel convention; no external theorem is used in those calculations). The subspace fact and zero-kernel criterion are source-bearing, a provisional *reproduction* of Axler 3.13 and 3.15 as applied here; the independent check required for the reproduction class is outstanding. The criterion is not new.
+
+### P2. Finite reduction preserving the common kernel
+
+Use D1–D4 and P1. Write $K=K_I$ and $d=\dim K$. Every finite intersection $K_J$ is a subspace of $V$ containing $K$ (and $K_\varnothing=V$). In particular, $0\le d\le n$ by [@axler2024linear, 2.37]. If $U$ is a proper subspace of a finite-dimensional space $U'$, then $\dim U<\dim U'$: Axler 2.37 gives the weak inequality and 2.39 rules out equality. Since dimensions are nonnegative integers, the drop is at least one.
+
+Start with $J_0=\varnothing$ and $K_{J_0}=V$. At a stage $m$ with $K_{J_m}\ne K$, choose a vector $v\in K_{J_m}$ not in $K$. By the definition of $K_I$, some $i\in I$ has $T_i(v)\ne0$. This index cannot be in $J_m$, because $v\in K_{J_m}$ would then imply $T_i(v)=0$. Put $J_{m+1}=J_m\cup\{i\}$. Then
+
+$$
+K_{J_{m+1}}=K_{J_m}\cap\ker T_i\subsetneq K_{J_m}.
+$$
+
+The inclusion is proper because the chosen $v$ is excluded from the new intersection. The new intersection still contains $K$. At every step one distinct index of the original family has been added, never a new measurement or linear combination of measurements. Consequently $\lvert J_m\rvert=m$ and $d\le\dim K_{J_m}\le n-m$ for every stage reached, by induction on $m$ using the strict dimension drop.
+
+This process must reach equality in at most $n-d$ steps. Indeed, if it has not stopped earlier, at step $n-d$ the inequalities imply $\dim K_{J_{n-d}}=d=\dim K$. Since $K$ is a subspace of $K_{J_{n-d}}$, [@axler2024linear, 2.39] implies equality. Thus the terminating finite set $J$ satisfies
+
+$$
+K_J=K_I,\qquad \lvert J\rvert\le n-\dim K_I.
+$$
+
+No infinite sequence of choices is needed; the existence argument only requires finitely many selections of indices. If $K=V$, it stops before the first selection, with $J=\varnothing$. This includes $I=\varnothing$ (whether or not $V$ is zero) and $n=0$ (for any $I$). When the full family is injective, P1 gives $d=0$, and the selected joint map is injective because its kernel is zero. When the full family is not injective, P1 shows equality of its induced distinctions with those of the selected map, not injectivity. Conversely, if any subfamily is injective, the full common kernel is contained in that subfamily's zero kernel and is zero; a subfamily cannot separate pairs that the full family fails to separate.
+
+**Source mapping and deviation.** Under inclusion the subspaces of $V$ form the complete lattice described in the proof of [@birkhoff1948lattice, Ch. IV, §2, Theorem 4, p. 51]; an intersection is the greatest subspace contained in each member, hence the meet. Birkhoff's finite-join chain construction [@birkhoff1948lattice, Ch. II, §1, p. 16] becomes a finite-meet construction by the duality principle [@birkhoff1948lattice, Ch. I, §3, Theorem 2, p. 3]. The strict intersections above are the descending-chain counterpart of that argument. Here the starting element is the ambient space (empty meet), the lower bound is the full common kernel, and Axler 2.37 and 2.39 give the explicit dimension count. This specializes the source argument, includes empty families explicitly and derives an additional numerical bound; neither source was located stating the exact observation-map theorem or this dimension-bound formulation verbatim.
+
+Classification: finite-meet reduction is a provisional *reproduction* of the dual Birkhoff construction specialized to the lattice of subspaces; Axler supplies the established dimension facts. The explicit dimension-count bound in the stated formulation is *proved, source not located*: the complete bounded search in the preparation record located the underlying argument but not that exact bound as a stated result. No additional search is open and no originality is inferred. These classifications are provisional until the derivation is independently checked. The proof establishes existence, not an effective search or a minimal/unique selection.
+
+### P3. Individually non-injective observations may jointly separate
+
+Take $V=\mathbb R^2$, $I=\{1,2\}$ and $W_1=W_2=\mathbb R$. Let $T_1(x,y)=x$ and $T_2(x,y)=y$. Both maps are linear by coordinate operations. For $T_1$, the distinct inputs $(0,0)$ and $(0,1)$ have the same output; for $T_2$, $(0,0)$ and $(1,0)$ do. Their joint map sends $(x,y)$ to $(x,y)$ in the Cartesian product; equality of both output components implies equality of both input coordinates. Thus each component is non-injective but the joint map is injective. Equivalently, their kernels are the second and first coordinate axes, whose intersection is the zero vector alone.
+
+Classification: *derived from local definitions* D1–D5 by explicit coordinate substitution, witnesses and equality; no external theorem is required for the example and it makes no novelty claim. The same example refutes the proposed implication that individual non-injectivity forces joint non-injectivity. P2 did not assume the individual maps were non-injective; the one-injective-map case below also checks that boundary.
 
 ## Counterexamples and failed approaches
 
-None recorded as investigation results yet. Candidate validation cases from #82 (expected properties are to be checked and justified after activation):
+### Exact validation cases (issue #82)
 
-- Complementary coordinate maps on $\mathbb R^2$: individual loss with joint separation.
-- Repeated scalar multiples of one coordinate: nonzero common kernel and no separating subfamily.
-- Infinite family $T_t(x,y)=x+ty$ for real $t$: two distinct parameters as candidate finite witnesses.
-- All coordinate maps on $\mathbb R^n$, $n\ge2$: candidate sharpness of the dimension bound.
-- Finitely supported real sequences with all coordinate maps: candidate infinite-dimensional boundary; use an omitted coordinate unit vector for any finite subfamily. This is a separately formulated specimen, not an imported RCDS-005 finding.
-- Zero-dimensional domain, empty $I$, zero maps, repeated maps and one injective map: respect empty product and intersection conventions, and check whether individual non-injectivity applies.
+The following are symbolic arguments with explicit witnesses, not executions of finite tests or computational evidence. All are provisional pending independent review. The cases are those proposed at activation; no additional reproduction target is introduced.
 
-Record exact witnesses, failures and deviations separately; do not change assumptions to obtain a desired result.
+1. **Complementary loss.** P3 supplies the required witnesses, with common kernel zero and both coordinates required for this family. The two-map joint identity illustrates the P2 bound $n=2$; selecting only the first or only the second fails by the corresponding P3 witness. Selecting neither also fails because the empty-map kernel is $V$.
+
+2. **Redundant nonseparation.** On $\mathbb R^2$, let a nonempty family consist of $T_i(x,y)=a_i x$ for real $a_i\ne0$, allowing repetition. Each component is linear. Because $a_i\ne0$, its kernel consists precisely of $(0,y)$ for all real $y$. Their common kernel is that same one-dimensional axis (in particular $(0,1)$ is a nonzero common-kernel vector). No subfamily separates $(0,0)$ and $(0,1)$; any singleton preserves the common kernel, attaining the bound $2-1=1$. The empty subfamily has kernel $V$ and does not preserve it. This is a counterexample to unconditional finite separation without full-family injectivity.
+
+3. **Infinite but finitely reducible family.** For $t\in\mathbb R$ put $T_t(x,y)=x+ty$. Each map is linear and has the nonzero kernel vector $(-t,1)$, so no singleton is injective. For distinct $s,t$, if both outputs vanish, subtraction gives $(t-s)y=0$, then $y=0$ and $x=0$. The pair therefore has zero common kernel, and the full family also has zero common kernel. In particular, the original indices $0$ and $1$ suffice. P2's bound $2$ is attained without requiring the whole infinite family.
+
+4. **Sharpness.** For $n\ge2$, take the $n$ coordinate maps $T_i:\mathbb R^n\to\mathbb R$ for $i=1,\dots,n$. Each is linear and non-injective (any coordinate unit vector other than its own lies in its kernel). The full common kernel is zero since all coordinates must vanish. Any proper subfamily omits an index $k$; the unit vector $e_k$ is then a nonzero vector in that subfamily's common kernel. Thus no smaller subfamily preserves the full common kernel in this specimen; $n$ is required. This is a counterexample to a universal bound smaller than $n$ in the injective case, not a claim that every family attains the bound.
+
+5. **Infinite-dimensional boundary.** Let $V=c_{00}(\mathbb N,\mathbb R)$ be the real vector space of sequences with finite support, with componentwise operations, and let $T_i$ be the $i$-th coordinate for $i\in\mathbb N$. Unit vectors are linearly independent: in any finite linear combination equal to zero, the corresponding coordinates give each coefficient zero. There are arbitrarily large such independent finite sets, so $V$ is not finite-dimensional. All maps are linear; each has a nonzero unit vector at a different coordinate in its kernel. If all coordinates vanish, the sequence is zero, so the full family separates. Every finite $J$ omits some $k$; $e_k$ is nonzero and lies in $K_J$ while not in $K_I=\{0\}$. This is a counterexample to dropping finite dimension without a replacement hypothesis; it is not a counterexample to P2 under D1. The coordinate constraints give a strictly descending sequence of finite intersections without a finite stage equal to the full intersection, exemplifying the chain alternative. No RCDS-005 assertion is used.
+
+6. **Degenerate cases.**
+
+    - $V=\{0\}$: every total linear map out of $V$ is injective because its domain has only one element. For any family, $K_I=V=\{0\}$ and $J=\varnothing$ realizes the bound zero. Individual non-injectivity is false for each actual component (vacuous if none).
+    - $I=\varnothing$: $K_I=V$, $T_I$ is the unique map to the zero product, and $J=\varnothing$ preserves the kernel. It is injective exactly if $V=\{0\}$; if $V\ne\{0\}$, zero and any nonzero vector have equal outputs. The bound is zero.
+    - All components zero: $K_I=V$ and $J=\varnothing$ suffices. For positive-dimensional $V$ every actual component and the full map fail to be injective; zero and a nonzero vector witness failure. For the zero domain the preceding case applies.
+    - Repeated map: for a nonempty family with every $T_i$ a copy of the same linear map $S:V\to W$, $K_I=\ker S$ and any singleton has the same kernel. If $S$ is zero, select the empty family to attain the bound zero; otherwise some vector has nonzero output, so $\ker S$ is proper and the dimension bound is at least one. No new distinctions result from repetition.
+    - One injective map: if a family contains $T_k=\operatorname{id}_V$ (or any injective member), the full common kernel is zero and $J=\{k\}$ suffices for positive dimension, for which $1\le n$. For zero dimension use the empty subfamily. This checks that P2 does not require every component to be non-injective.
+
+Classification: the explicit coordinate equality and nonzero-vector witnesses are consequences of the named local definitions and operations; when used to refute a stated generalization they are *counterexamples* (redundant nonseparation, proposed smaller uniform bound, dropping finite dimension, or individual loss implying joint loss). Where dimension or the general kernel criterion is used, the source-bearing facts and P1–P2 derivations above supply the justification, rather than treating the whole argument as derived from local definitions. The infinite-dimensional specimen lies outside D1 and is used only as a boundary test.
+
+### Draft conclusion and stopping point
+
+The exact algebraic question has a positive provisional answer under D1–D5: joint injectivity is characterized by a zero common kernel; finite dimension supplies a finite subfamily preserving all joint distinctions with the stated dimension bound; and individual non-injectivity is compatible with joint injectivity. All six specified validation groups agree with the candidate statements. The negative cases above identify why full-family injectivity and the finite-dimensional hypothesis matter for the corresponding guarantees. The equality-of-outputs identity makes no reconstruction or physical-observation claim.
+
+The argument audit checked the product and empty conventions, existence of each original index, distinctness of selected indices, strict integer dimension drop, termination and each witness. No discrepancy requiring changed hypotheses was identified in this AI-assisted check. This is not independent mathematical review, and the bounded lookup remains closed. Stop at these arguments, cases and classifications; the next step is technically informed independent scrutiny of the record and its source mapping, not a second target.
 
 ## Limitations and open steps
 
 - Exact algebraic separation only. The set-theoretic parallel (including finite sets), nonlinear maps, recovery corollary, approximate or stable recovery, operational and resource-bounded observation, causality, causal boundaries, physical horizons and philosophical interpretations are excluded from this reproduction.
 - No claim of simultaneous observation, effective finite selection, state reconstruction, physical information destruction or observer-independent limitation follows.
 - No RCDS-005 statement is imported. Its [D7](RCDS-005.md#d7-observations-and-their-comparison) and [P6](RCDS-005.md#p6-observation-comparison) are related motivation only. A future comparison must name exact assumptions, classification, limitations and provisional status while [issue #21](https://github.com/cdcavell/RCDS/issues/21) remains open.
-- Next: reconstruct P1–P3 with the source mapping and explicit assumptions, check each validation case with exact witnesses, record discrepancies and classify each completed argument under the [methodology](../research-methodology.md#claim-classification), then request technically informed independent review.
+- The draft arguments, source mapping, classifications and validation cases are recorded above. Next: technically informed independent review of P1–P3, every case and their source-bearing classifications under the [methodology](../research-methodology.md#claim-classification). Do not treat AI review as satisfying independent scrutiny.
 - Stop when P1–P3 and the validation cases are written and checked, or when failure is recorded and disposition sought. Extensions require a new maintainer decision. No change to RCDS-005 or infrastructure is authorized.
 
 ## Review status
@@ -86,7 +159,8 @@ Record exact witnesses, failures and deviations separately; do not change assump
 | Source selection and locator inspection | OpenAI ChatGPT; Anthropic Claude and other AI assistance as documented in preparation | 2026-12-15 | AI-assisted | Selected Birkhoff and Axler passages; version and locator corrections preserved in preparation record. |
 | Source locators | Christopher D. Cavell | 2026-12-15 | Maintainer verification | Verified locators as recorded in [PR #83](https://github.com/cdcavell/RCDS/pull/83#issuecomment-7741507128); not an independent external review. |
 | Scope and activation | Christopher D. Cavell | 2026-12-15 | Maintainer authorization | Accepted the bounded scope and directed closure of #78 and separate activation. This is scope acceptance, not review of a proof. |
-| P1–P3, validation cases, claim classifications | None yet | — | Not started | No derivation or independent mathematical review claimed. |
+| P1–P3, validation cases, claim classifications | OpenAI ChatGPT | 2026-12-15 | AI-assisted drafting and argument check | Draft derivations, case witnesses, classifications and limitations recorded in issue #82. No apparent gap identified by the drafting assistant; not an independent check. |
+| Independent mathematical and source-mapping review | Requested; reviewer not yet identified | 2026-12-15 | Independent human review pending | No independent mathematical review or acceptance claimed. |
 
 ## Manuscript sections
 
@@ -97,3 +171,4 @@ None.
 | Date | Change |
 | --- | --- |
 | 2026-12-15 | Created the active record after the maintainer's explicit decision and closure of #78. Defined the single scope and open P1–P3 using #82 and the accepted preparation record. Retained source locator provenance, scope exclusions and stopping condition. Drafted with OpenAI ChatGPT assistance at the maintainer's request. No proof, result, classification, computational artifact, manuscript entry or independent mathematical review added. |
+| 2026-12-15 | Issue #82 draft execution: P1–P3 reconstructed with exact locators; explicit bound, six validation groups, negative cases, provisional classifications and stopping point recorded. Prior open-status snapshot superseded by drafted arguments, not independently checked results. Drafted and checked by OpenAI ChatGPT at the maintainer's request. No code, manuscript, source-search expansion or independent review added. |
