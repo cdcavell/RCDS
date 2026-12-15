@@ -53,7 +53,7 @@ RCDS is at an early stage: RCDS-005 is active and open for independent review ([
 - **No completed reproduction** of a published result.
 - **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens and tests in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional result. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics (see [inherited scaffold](#inherited-application-scaffold)).
 
-The current release, `v0.0.0-alpha-1`, is a pre-release of research infrastructure and governance. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
+The current release, `v0.0.0-alpha-2`, is a pre-release with the first investigation record (RCDS-005) and preliminary planning for the other investigations, built on the research infrastructure and governance of `v0.0.0-alpha-1`. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
 
 ## Current priority: RCDS-006 preparation
 

@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-2] - 2026-12-15
+
+Initial mathematical abstractions and domain modeling: the first investigation record (RCDS-005) with its definitions, arguments and finite C# checks, and preliminary planning drafts for the other six investigations. RCDS-005 remains Active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); this release establishes no research claim.
+
 ### Added
 
 - Generic-math RCDS-005 even/odd unfolding for equal-factor finite truncations (issue #74) in the dependency-free `RCDS.Core` library, with fixed-seed `BigInteger` property checks for inverse identities, squared-norm preservation, coordinatewise-order preservation and reflection, and linearity; a `double` contrast group uses exact assertions for value-moving operations and an explicit relative tolerance only for norm arithmetic. The investigation record defines the narrower even-dimensional truncation contract and preserves the finite-test/proof boundary. No workflow or package dependency was added. Prepared with OpenAI Codex assistance at the maintainer's request; verified with AI assistance (Anthropic Claude), which made the `double` inputs non-integer so the norm tolerance is actually exercised and added constructed ordered and near-ordered pairs to the order-reflection checks; not yet reviewed by the maintainer.
@@ -119,6 +123,7 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-1...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-2...HEAD
+[0.0.0-alpha-2]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-1...v0.0.0-alpha-2
 [0.0.0-alpha-1]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-0...v0.0.0-alpha-1
 [0.0.0-alpha-0]: https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-alpha-0
