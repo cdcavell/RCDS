@@ -122,6 +122,21 @@ public sealed class ObservationAnalysisTests
         Assert.True(result.Components[0].IsInjective);
     }
 
+    [Fact]
+    public void Analysis_ResultCollectionsCannotBeChangedByCasting()
+    {
+        ObservationFamily family = new(2, [LinearObservation.Row(1, 0), LinearObservation.Row(2, 0)]);
+        ObservationAnalysis result = family.Analyze([3, 5]);
+
+        Assert.Throws<NotSupportedException>(() => ((IList<BigInteger>)result.Input)[0] = 99);
+        Assert.Throws<NotSupportedException>(() => ((IList<BigInteger>)result.JointOutput)[0] = 99);
+        Assert.Throws<NotSupportedException>(() => ((IList<BigInteger>)result.Components[0].Output)[0] = 99);
+        Assert.Throws<NotSupportedException>(() => ((IList<ObservationEvaluation>)result.Components)[0] = result.Components[1]);
+        Assert.Throws<NotSupportedException>(() => ((IList<BigInteger>)result.SelectedOutput)[0] = 99);
+        Assert.Throws<NotSupportedException>(() => ((IList<BigInteger>)result.CollisionWitness!)[0] = 99);
+        Assert.Equal(Vector(3, 6), result.JointOutput);
+    }
+
     private static BigInteger[] Vector(params int[] values)
     {
         return [.. values.Select(value => (BigInteger)value)];

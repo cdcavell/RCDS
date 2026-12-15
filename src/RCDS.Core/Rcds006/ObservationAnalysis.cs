@@ -53,5 +53,5 @@ public sealed record ObservationAnalysis(
 
     /// <summary>The concatenated outputs for the selected subfamily in selection order.</summary>
     public IReadOnlyList<BigInteger> SelectedOutput =>
-        [.. Reduction.SelectedIndices.SelectMany(index => Components[index].Output)];
+        Array.AsReadOnly([.. Reduction.SelectedIndices.SelectMany(index => Components[index].Output)]);
 }

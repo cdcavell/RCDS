@@ -98,13 +98,14 @@ public sealed class ObservationFamily
 
         BigInteger[] input = [.. vector];
         ObservationEvaluation[] components = [.. _observations.Select((observation, index) =>
-            new ObservationEvaluation(index, observation.Apply(input), observation.Kernel))];
+            new ObservationEvaluation(index, Array.AsReadOnly(observation.Apply(input)), observation.Kernel))];
         Subspace fullKernel = CommonKernel();
         FiniteReduction reduction = ReduceWithCommonKernel(fullKernel);
+        BigInteger[] jointOutput = [.. components.SelectMany(component => component.Output)];
         return new ObservationAnalysis(
-            input,
-            components,
-            [.. components.SelectMany(component => component.Output)],
+            Array.AsReadOnly(input),
+            Array.AsReadOnly(components),
+            Array.AsReadOnly(jointOutput),
             fullKernel,
             reduction);
     }
