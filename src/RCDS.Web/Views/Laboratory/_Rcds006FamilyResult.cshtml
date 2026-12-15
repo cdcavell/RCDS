@@ -103,8 +103,11 @@
             T<sub>I</sub>(0) = @LaboratoryFormat.Vector(collision.JointOutputOfZero) and
             T<sub>I</sub>(w₀) = @LaboratoryFormat.Vector(collision.JointOutputOfWitness)
             (@(collision.OutputsEqual ? "equal" : "NOT equal: this contradicts the kernel computation; please report it")).
-            Two different states with equal outputs certify that T<sub>I</sub> is not injective. This is an exact
-            algebraic witness, not an empirical observation or a reconstructed state.
+            @if (collision.OutputsEqual)
+            {
+                <text>Two different states with equal outputs certify that T<sub>I</sub> is not injective. This is an exact
+                    algebraic witness, not an empirical observation or a reconstructed state.</text>
+            }
         </p>
     }
 
@@ -145,6 +148,7 @@
                         <th scope="col">Added index</th>
                         <th scope="col">K<sub>J</sub> before (basis)</th>
                         <th scope="col">T<sub>i</sub> on each basis vector</th>
+                        <th scope="col">Rank before → after</th>
                         <th scope="col">dim before → after</th>
                         <th scope="col">K<sub>J</sub> after (basis)</th>
                     </tr>
@@ -157,6 +161,7 @@
                             <td>@step.AddedIndex (@NameOf(step.AddedIndex))</td>
                             <td>@LaboratoryFormat.Span(step.KernelBefore)</td>
                             <td>@string.Join("; ", step.OutputsOnKernelBefore.Select(LaboratoryFormat.Vector))</td>
+                            <td>@(n - step.DimensionBefore) → @(n - step.DimensionAfter)</td>
                             <td>@step.DimensionBefore → @step.DimensionAfter</td>
                             <td>@LaboratoryFormat.Span(step.KernelAfter)</td>
                         </tr>
@@ -167,11 +172,11 @@
     }
     <ul class="lab-notes">
         <li>J is one deterministic selection under the implementation's fixed choice rule. P2 asserts existence within the bound, not a minimal or unique subfamily, and the selection can be larger than necessary.</li>
-        @if (analysis.IsJointlyInjective)
+        @if (Model.SelectedKernelEqualsCommonKernel && analysis.IsJointlyInjective)
         {
             <li>Because K<sub>J</sub> = K<sub>I</sub> = {0}, the selected subfamily is itself injective.</li>
         }
-        else
+        else if (Model.SelectedKernelEqualsCommonKernel)
         {
             <li>Because K<sub>J</sub> = K<sub>I</sub>, T<sub>J</sub> makes exactly the distinctions T<sub>I</sub> makes and fails exactly where it fails. It is not injective: a reduction existing does not create new distinctions.</li>
         }

@@ -105,6 +105,9 @@ public sealed class LaboratoryEndpointTests
         string body = await GetBodyAsync("/Laboratory/Rcds006/Family?n=2&family=1,0;-2,0;3,0;1,0&v=3,5&w=3,9");
 
         Assert.Contains("Reduction trace", body, StringComparison.Ordinal);
+        Assert.Contains("Rank before", body, StringComparison.Ordinal);
+        Assert.Contains("Step 1: add index 0 (T0); rank 0 -&gt; 1; dim K_J 2 -&gt; 1", body, StringComparison.Ordinal);
+        Assert.Contains("T0 on previous basis (in order) = (1); (0)", body, StringComparison.Ordinal);
         Assert.Contains("selected J (original indices, selection order) = (0) = {T0}", body, StringComparison.Ordinal);
         Assert.Contains("T_I(v) = T_I(w): yes; v - w in K_I: yes", body, StringComparison.Ordinal);
         Assert.Contains("Collision:", body, StringComparison.Ordinal);
@@ -121,6 +124,15 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("Jointly injective.", zero, StringComparison.Ordinal);
         Assert.Contains("Empty family", empty, StringComparison.Ordinal);
         Assert.Contains("Not jointly injective.", empty, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Family_ZeroDomain_ExplicitEmptyComparisonIsNotSkipped()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds006/Family?n=0&family=%5B%5D&v=&w=()");
+
+        Assert.Contains("Comparison of v with w", body, StringComparison.Ordinal);
+        Assert.Contains("v - w = (); v = w: yes; T_J(w) = (); pair collision: no", body, StringComparison.Ordinal);
     }
 
     [Theory]

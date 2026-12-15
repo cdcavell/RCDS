@@ -56,7 +56,8 @@ public static class Rcds006Reproducibility
         foreach (var component in analysis.Components)
         {
             yield return $"{name(component.Index)}(v) = {LaboratoryFormat.Vector(component.Output)}; rank {component.Rank}; "
-                + $"dim ker {component.Kernel.Dimension}; injective: {YesNo(component.IsInjective)}";
+                + $"dim ker {component.Kernel.Dimension}; ker = {LaboratoryFormat.Span(component.Kernel.Basis)}; "
+                + $"injective: {YesNo(component.IsInjective)}";
         }
 
         yield return $"T_I(v) = {LaboratoryFormat.Vector(analysis.JointOutput)}";
@@ -64,8 +65,10 @@ public static class Rcds006Reproducibility
             + $"K_I = {LaboratoryFormat.Span(analysis.CommonKernel.Basis)}; jointly injective: {YesNo(analysis.IsJointlyInjective)}";
         if (result.Collision is { } collision)
         {
-            yield return $"collision certificate: T_I(0) = {LaboratoryFormat.Vector(collision.JointOutputOfZero)} = "
+            string relation = collision.OutputsEqual ? "=" : "!=";
+            yield return $"collision certificate: T_I(0) = {LaboratoryFormat.Vector(collision.JointOutputOfZero)} {relation} "
                 + $"T_I({LaboratoryFormat.Vector(collision.Witness)}) = {LaboratoryFormat.Vector(collision.JointOutputOfWitness)}";
+            yield return $"collision outputs equal: {YesNo(collision.OutputsEqual)}";
         }
 
         yield return $"selected J (original indices, selection order) = {LaboratoryFormat.Indices(result.SelectedIndices)} = "
@@ -73,11 +76,25 @@ public static class Rcds006Reproducibility
             + $"dim K_J by stage = {LaboratoryFormat.Indices(analysis.Reduction.KernelDimensions)}";
         yield return $"|J| = {result.SelectedIndices.Count} <= n - dim K_I = {analysis.SubfamilyBound}: {YesNo(result.WithinBound)}; "
             + $"K_J = K_I: {YesNo(result.SelectedKernelEqualsCommonKernel)}";
+        yield return $"T_J(v) = {LaboratoryFormat.Vector(analysis.SelectedOutput)}; reduction consistent: {YesNo(result.ReductionConsistent)}";
+        foreach (Rcds006ReductionStep step in result.Steps)
+        {
+            yield return $"Step {step.Step}: add index {step.AddedIndex} ({name(step.AddedIndex)}); "
+                + $"rank {result.DomainDimension - step.DimensionBefore} -> {result.DomainDimension - step.DimensionAfter}; "
+                + $"dim K_J {step.DimensionBefore} -> {step.DimensionAfter}";
+            yield return $"  K_J before = {LaboratoryFormat.Span(step.KernelBefore)}";
+            yield return $"  {name(step.AddedIndex)} on previous basis (in order) = "
+                + string.Join("; ", step.OutputsOnKernelBefore.Select(LaboratoryFormat.Vector));
+            yield return $"  K_J after = {LaboratoryFormat.Span(step.KernelAfter)}";
+        }
+
         if (result.Comparison is { } comparison)
         {
             yield return $"w = {LaboratoryFormat.Vector(comparison.W)}; T_I(w) = {LaboratoryFormat.Vector(comparison.JointOutputOfW)}; "
                 + $"T_I(v) = T_I(w): {YesNo(comparison.JointOutputsEqual)}; v - w in K_I: {YesNo(comparison.DifferenceInCommonKernel)}; "
                 + $"T_J(v) = T_J(w): {YesNo(comparison.SelectedOutputsEqual)}";
+            yield return $"v - w = {LaboratoryFormat.Vector(comparison.Difference)}; v = w: {YesNo(comparison.InputsEqual)}; "
+                + $"T_J(w) = {LaboratoryFormat.Vector(comparison.SelectedOutputOfW)}; pair collision: {YesNo(comparison.IsCollision)}";
         }
     }
 

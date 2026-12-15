@@ -49,7 +49,7 @@
     </div>
     <div class="lab-field-row">
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("v", "State v", Model.ValueOf("v", "3, 5"), stateHint, Model.ErrorFor("v"))' />
-        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("w", "Optional comparison state w", Model.ValueOf("w", string.Empty), "Leave blank to skip the comparison. " + stateHint, Model.ErrorFor("w"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("w", "Optional comparison state w", Model.ValueOf("w", string.Empty), "Leave blank to skip the comparison; enter () to compare the unique state when n = 0. " + stateHint, Model.ErrorFor("w"))' />
     </div>
     <div class="lab-actions">
         <button type="submit">Calculate</button>

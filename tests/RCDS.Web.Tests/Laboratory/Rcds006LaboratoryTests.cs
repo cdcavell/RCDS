@@ -202,6 +202,26 @@ public sealed class Rcds006LaboratoryTests
         Assert.Contains("T_I(v) = (3, 6)", record, StringComparison.Ordinal);
         Assert.Contains("K_I = span{(0, 1)}", record, StringComparison.Ordinal);
         Assert.Contains("selected J (original indices, selection order) = (0) = {T0}", record, StringComparison.Ordinal);
+        Assert.Contains("ker = span{(0, 1)}", record, StringComparison.Ordinal);
+        Assert.Contains("collision outputs equal: yes", record, StringComparison.Ordinal);
+        Assert.Contains("T_J(v) = (3); reduction consistent: yes", record, StringComparison.Ordinal);
+        Assert.Contains("Step 1: add index 0 (T0); rank 0 -> 1; dim K_J 2 -> 1", record, StringComparison.Ordinal);
+        Assert.Contains("K_J before = span{(1, 0), (0, 1)}", record, StringComparison.Ordinal);
+        Assert.Contains("T0 on previous basis (in order) = (1); (0)", record, StringComparison.Ordinal);
+        Assert.Contains("K_J after = span{(0, 1)}", record, StringComparison.Ordinal);
         Assert.Contains("Request: /Laboratory/Rcds006/Family?n=2", record, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Reproducibility_RecordsEveryStepAndComparison()
+    {
+        Rcds006FamilyResult result = Rcds006Laboratory.Family(3, [[[1, 0, 0], [0, 1, 0]], [[0, 1, 1]]], [1, 2, 3], [1, 2, 4]);
+        string record = Rcds006Reproducibility.For("/Laboratory/Rcds006/Family", result);
+
+        Assert.Contains("Step 1: add index 0 (T0); rank 0 -> 2; dim K_J 3 -> 1", record, StringComparison.Ordinal);
+        Assert.Contains("Step 2: add index 1 (T1); rank 2 -> 3; dim K_J 1 -> 0", record, StringComparison.Ordinal);
+        Assert.Contains("T1 on previous basis (in order) = (1)", record, StringComparison.Ordinal);
+        Assert.Contains("K_J after = {0}", record, StringComparison.Ordinal);
+        Assert.Contains("v - w = (0, 0, -1); v = w: no; T_J(w) = (1, 2, 6); pair collision: no", record, StringComparison.Ordinal);
     }
 }
