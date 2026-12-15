@@ -137,6 +137,7 @@ public sealed class EvenOddUnfoldingPropertyTests
         (BigInteger[] even, BigInteger[] odd) = EvenOddUnfolding.Split(vector);
 
         Assert.Equal(vector, EvenOddUnfolding.Interleave(even, odd));
+        Assert.Equal((4 * large * large) + (6 * large) + 5, EvenOddUnfolding.SquaredNorm(vector));
         Assert.Equal(
             EvenOddUnfolding.SquaredNorm(vector),
             EvenOddUnfolding.SquaredNorm(even) + EvenOddUnfolding.SquaredNorm(odd));

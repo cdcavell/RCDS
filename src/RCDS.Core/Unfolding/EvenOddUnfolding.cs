@@ -84,7 +84,7 @@ public static class EvenOddUnfolding
 
         for (int index = 0; index < left.Length; index++)
         {
-            if (left[index] > right[index])
+            if (!(left[index] <= right[index]))
             {
                 return false;
             }
