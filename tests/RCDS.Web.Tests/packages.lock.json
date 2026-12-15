@@ -896,6 +896,9 @@
           "xunit.v3.runner.common": "[4.0.3]"
         }
       },
+      "rcds.core": {
+        "type": "Project"
+      },
       "rcds.infrastructure": {
         "type": "Project",
         "dependencies": {
@@ -919,6 +922,7 @@
           "OpenTelemetry.Extensions.Hosting": "[1.21.0, )",
           "OpenTelemetry.Instrumentation.AspNetCore": "[1.21.0, )",
           "OpenTelemetry.Instrumentation.Http": "[1.21.0, )",
+          "RCDS.Core": "[0.0.0-alpha-2, )",
           "RCDS.Infrastructure": "[0.0.0-alpha-2, )",
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )",
           "Serilog.AspNetCore": "[10.0.0, )",

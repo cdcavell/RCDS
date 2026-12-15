@@ -1,0 +1,103 @@
+@model LaboratoryPageViewModel<OrderResult>
+@{
+    ViewData["Title"] = "Order";
+    OrderResult? result = Model.Result;
+    const string vectorHint = "Even length 0 to 8; integers from -1000 to 1000, separated by commas. x and y must have the same length.";
+}
+<p class="eyebrow">RCDS-005 · Demonstration 4</p>
+<h1>Order</h1>
+<p class="lead">
+    Two orders are fixed on each side, as choices rather than axioms.
+    <strong>Coordinatewise</strong> (primary): <span class="eq">x ≤ y</span> if <span class="eq">x<sub>i</sub> ≤ y<sub>i</sub></span> for every i;
+    on pairs, the product order compares both factors coordinatewise.
+    <strong>Lexicographic</strong> (comparison): x and y are compared at the first index where they differ;
+    on pairs, <em>first factor first</em>: E is compared before O.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds005Section("d5-orders-and-order-isomorphism")">D5</a>,
+    <a href="@LaboratoryLinks.Rcds005Section("d8-finite-truncations")">D8</a>,
+    <a href="@LaboratoryLinks.Rcds005Section("p5-order")">P5</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Order" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "0, 0, 1, 0"), vectorHint, Model.ErrorFor("x"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "Vector y", Model.ValueOf("y", "0, 1, 0, 0"), vectorHint, Model.ErrorFor("y"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Order">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds005/Order?x=0,0,1,0&amp;y=0,1,0,0">Recorded counterexample (P5, truncated): x = (0, 0, 1, 0), y = (0, 1, 0, 0); lexicographic order reverses</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=1,-2,3,0&amp;y=2,-1,3,5">Coordinatewise comparable: x = (1, −2, 3, 0), y = (2, −1, 3, 5)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=1,0,0,0&amp;y=0,1,0,0">Coordinatewise incomparable: x = (1, 0, 0, 0), y = (0, 1, 0, 0)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=1,2,3,4&amp;y=1,2,3,4">Equal: x = y = (1, 2, 3, 4)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <dl class="lab-values">
+            <dt>x</dt><dd>@LaboratoryFormat.Vector(result.X); u(x) = (@LaboratoryFormat.Vector(result.XEven), @LaboratoryFormat.Vector(result.XOdd))</dd>
+            <dt>y</dt><dd>@LaboratoryFormat.Vector(result.Y); u(y) = (@LaboratoryFormat.Vector(result.YEven), @LaboratoryFormat.Vector(result.YOdd))</dd>
+        </dl>
+        <div class="lab-table-wrap">
+            <table>
+                <caption>The relation between the two inputs before and after splitting, under each choice of order</caption>
+                <thead>
+                    <tr><th scope="col">Order choice</th><th scope="col">Before splitting: x, y</th><th scope="col">After splitting: u(x), u(y)</th><th scope="col">Same relation</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Coordinatewise / product</th>
+                        <td>@LaboratoryFormat.Relation(result.CoordinatewiseSource, "x", "y")</td>
+                        <td>@LaboratoryFormat.Relation(result.CoordinatewiseProduct, "u(x)", "u(y)")</td>
+                        <td>@(result.CoordinatewiseAgrees ? "yes" : "no")</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Lexicographic / first factor first</th>
+                        <td>@LaboratoryFormat.Relation(result.LexicographicSource, "x", "y")</td>
+                        <td>@LaboratoryFormat.Relation(result.LexicographicProduct, "u(x)", "u(y)")</td>
+                        <td>@(result.LexicographicAgrees ? "yes" : "no")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        @if (!result.LexicographicAgrees)
+        {
+            <p class="lab-verdict lab-fail">
+                <strong>Counterexample for the lexicographic choice.</strong> The lexicographic relation changes under splitting,
+                so for this pair u neither preserves nor reflects the lexicographic orders. The record proves the same failure
+                for sequences in ℓ² (P5).
+            </p>
+        }
+        else
+        {
+            <p class="lab-verdict lab-neutral">
+                The lexicographic relation is unchanged for this pair. That is one pair only: the lexicographic orders are
+                <strong>not</strong> preserved in general, as the recorded counterexample preset shows.
+            </p>
+        }
+        <p class="lab-verdict @(result.CoordinatewiseAgrees ? "lab-pass" : "lab-fail")">
+            Coordinatewise / product order: the relation is @(result.CoordinatewiseAgrees ? "the same before and after splitting" : "different before and after splitting") for this pair.
+        </p>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Each calculation compares one pair of finite vectors. Agreement for a pair is not a proof of order preservation; the coordinatewise result is argued in the record (P5).</li>
+        <li>Neither order is asserted to be the natural order for RCDS. Other orders are not examined.</li>
+    </ul>
+</section>

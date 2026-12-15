@@ -1,0 +1,78 @@
+@model LaboratoryPageViewModel<LinearityResult>
+@{
+    ViewData["Title"] = "Linearity";
+    LinearityResult? result = Model.Result;
+    const string vectorHint = "Even length 0 to 8; integers from -1000 to 1000, separated by commas. x and y must have the same length.";
+    const string scalarHint = "An integer from -100 to 100.";
+}
+<p class="eyebrow">RCDS-005 · Demonstration 3</p>
+<h1>Linearity</h1>
+<p class="lead">
+    For equal-length finite vectors x, y and integer scalars a, b, compare <span class="eq">u(a x + b y)</span> with
+    <span class="eq">a u(x) + b u(y) = (a E(x) + b E(y), a O(x) + b O(y))</span>, component by component.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds005Section("d8-finite-truncations")">D8</a> (linearity is one of the finite identities listed for the equal-factor specialization),
+    <a href="@LaboratoryLinks.Rcds005Section("p4-smoothness")">P4</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Linearity" novalidate>
+    <div class="lab-field-row lab-field-row-scalar">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("a", "Scalar a", Model.ValueOf("a", "2"), scalarHint, Model.ErrorFor("a"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "1, 2, 3, 4"), vectorHint, Model.ErrorFor("x"))' />
+    </div>
+    <div class="lab-field-row lab-field-row-scalar">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("b", "Scalar b", Model.ValueOf("b", "-3"), scalarHint, Model.ErrorFor("b"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "Vector y", Model.ValueOf("y", "0, 1, -1, 2"), vectorHint, Model.ErrorFor("y"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Linearity">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=2&amp;x=1,2,3,4&amp;b=-3&amp;y=0,1,-1,2">a = 2, x = (1, 2, 3, 4), b = −3, y = (0, 1, −1, 2)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=100&amp;x=1000,-1000,1000,-1000,1000,-1000,1000,-1000&amp;b=100&amp;y=1000,1000,1000,1000,1000,1000,1000,1000">Largest accepted magnitudes</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=0&amp;x=5,6&amp;b=0&amp;y=-7,8">Zero scalars</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=1&amp;x=&amp;b=1&amp;y=">Empty vectors (length 0)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(result.IdentityHolds ? "lab-pass" : "lab-fail")">
+            u(a x + b y) = a u(x) + b u(y): <strong>@(result.IdentityHolds ? "holds exactly for this input" : "does not hold for this input")</strong>.
+        </p>
+        <dl class="lab-values">
+            <dt>a x + b y</dt><dd>@LaboratoryFormat.Vector(result.Combination)</dd>
+        </dl>
+        <div class="lab-table-wrap">
+            <table>
+                <caption>Both sides of the identity, by factor</caption>
+                <thead>
+                    <tr><th scope="col">Factor</th><th scope="col">Left: u(a x + b y)</th><th scope="col">Right: a u(x) + b u(y)</th><th scope="col">Equal</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Even</th><td>E(a x + b y) = @LaboratoryFormat.Vector(result.LeftEven)</td><td>a E(x) + b E(y) = @LaboratoryFormat.Vector(result.RightEven)</td><td>@(result.EvenMatches ? "yes" : "no")</td></tr>
+                    <tr><th scope="row">Odd</th><td>O(a x + b y) = @LaboratoryFormat.Vector(result.LeftOdd)</td><td>a O(x) + b O(y) = @LaboratoryFormat.Vector(result.RightOdd)</td><td>@(result.OddMatches ? "yes" : "no")</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Each calculation checks one finite input. Sampled inputs do not establish linearity in general, and nothing here says anything about smoothness (P4), which is argued in the record.</li>
+        <li>a x + b y is computed with one tested C# operation (RCDS.Core FiniteLinearCombination) on both sides, with checked integer arithmetic.</li>
+    </ul>
+</section>

@@ -201,14 +201,16 @@ RCDS diverges from the scaffold in a small, known set of files. Resolve them as 
 | `Directory.Build.props` | Keep the RCDS `VersionPrefix`, `VersionSuffix`, `AssemblyVersion`, `FileVersion`, `RepositoryUrl` and `PackageProjectUrl`. The RCDS version is independent of the NCAT version, which only the tags record. Adopt every other NCAT change. |
 | `Directory.Packages.props` | Stay on the package major line compatible with the current target framework and inherited NCAT release; within that major line, keep the **higher** of the `main` and NCAT versions because Dependabot may have moved `main` ahead. Never adopt a higher major solely because its version is numerically greater; that requires a separately reviewed framework or dependency-major migration. Keep pins RCDS added (such as `Microsoft.Bcl.Cryptography`) unless the release makes them redundant. Adopt new packages and removals from NCAT. |
 | `global.json` | Keep the higher SDK version. |
-| `Dockerfile` | Keep the newer image tags and digests (Dependabot-managed). Adopt any other NCAT change. |
+| `Dockerfile` | Keep the newer image tags and digests (Dependabot-managed). Preserve the `RCDS.Core` project and lock-file COPY steps before locked restore, since `RCDS.Web` references Core (issue #93). Adopt other NCAT changes. |
 | `README.md` | Keep the RCDS README. The NCAT README moved to [`docs/software-laboratory.md`](../../docs/software-laboratory.md), so port the README hunks from `git diff ncat/v$Old ncat/v$New -- README.md` into that file by hand, leaving its provenance note and closing sections intact. |
 | `.editorconfig` | Keep the RCDS header comment. Adopt every NCAT rule change. |
 | `.gitignore` | Adopt NCAT's changes and keep the RCDS block at the end (site output and `.venv`). |
 | `RCDS.slnx` | Adopt NCAT's changes and keep the `LICENSE-CC-BY-4.0.txt` entry and the RCDS research projects (`RCDS.Core`, `RCDS.Rcds005.FiniteChecks`, `RCDS.Rcds006.FiniteChecks`, `RCDS.Core.Tests`). |
 | `**/packages.lock.json` | Never hand-merge. Take the `main` side, then regenerate (below). |
 | RCDS research projects (`src/RCDS.Core`, `src/RCDS.Rcds005.FiniteChecks`, `src/RCDS.Rcds006.FiniteChecks`, `tests/RCDS.Core.Tests`) | Not part of the scaffold. NCAT has no files there, so they should not conflict; keep them as they are on `main`. |
-| Everything else in `src/` and `tests/` | RCDS has not changed this code, so NCAT's version should apply cleanly. A conflict here means RCDS has changed inherited code since the last refresh; stop and review it. Keep EF Core migrations exactly as NCAT generated them. |
+| `src/RCDS.Web/RCDS.Web.csproj` | Preserve the project reference to `RCDS.Core` for the Interactive Laboratory. Adopt other NCAT changes. |
+| `src/RCDS.Web/Controllers/LaboratoryController.cs`, `Laboratory/`, laboratory view models and views, `wwwroot/css/laboratory.css`, `tests/RCDS.Web.Tests/Laboratory/` | Keep these RCDS-specific presentation and test files on `main`; do not move them to `ncat-baseline`. Preserve the laboratory links in the inherited `Pages/Index.cshtml` and `Views/Account/Login.cshtml` while applying upstream changes. |
+| Everything else in `src/` and `tests/` | NCAT's version should apply cleanly where RCDS has not changed inherited code. A conflict here means RCDS has changed inherited code since the last refresh; stop and review it. Keep EF Core migrations exactly as NCAT generated them. |
 
 Clear conflicted lock files and regenerate them from the resolved `Directory.Packages.props`:
 
@@ -221,7 +223,7 @@ git cherry-pick --continue
 
 During a cherry-pick, `--ours` is the `main` side.
 
-After regenerating, check that the `RCDS.Infrastructure` project reference in `tests/RCDS.Web.Tests/packages.lock.json` still carries the RCDS version from `Directory.Build.props` (for example `[0.0.0-alpha-1, )`), not the NCAT version. The NCAT lock file records the NCAT version, so the cherry-pick can bring it in.
+After regenerating, check that the `RCDS.Core` project reference remains present in the Web project and regenerated Web/Web.Tests lock files. Check that the `RCDS.Infrastructure` project reference in `tests/RCDS.Web.Tests/packages.lock.json` still carries the RCDS version from `Directory.Build.props` (for example `[0.0.0-alpha-1, )`), not the NCAT version. The NCAT lock file records the NCAT version, so the cherry-pick can bring it in.
 
 ### Update what records the NCAT version
 

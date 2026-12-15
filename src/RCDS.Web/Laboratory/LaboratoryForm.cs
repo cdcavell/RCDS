@@ -1,0 +1,149 @@
+namespace RCDS.Web.Laboratory;
+
+/// <summary>A validation error tied to one laboratory input field.</summary>
+/// <param name="Field">The field name, which is also the id of its input element.</param>
+/// <param name="Message">The actionable error message.</param>
+public sealed record LaboratoryFieldError(string Field, string Message);
+
+/// <summary>
+/// Reads one laboratory form submission from the query string. The form is stateless: every value comes from the
+/// current request, and nothing is stored.
+/// </summary>
+public sealed class LaboratoryForm
+{
+    private readonly IQueryCollection _query;
+    private readonly Dictionary<string, string> _values = new(StringComparer.Ordinal);
+    private readonly List<LaboratoryFieldError> _errors = [];
+
+    /// <summary>Initializes a new instance of the <see cref="LaboratoryForm"/> class.</summary>
+    /// <param name="query">The request query string.</param>
+    /// <param name="fields">The field names this form accepts.</param>
+    public LaboratoryForm(IQueryCollection query, IReadOnlyList<string> fields)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        ArgumentNullException.ThrowIfNull(fields);
+
+        _query = query;
+        Submitted = fields.Any(query.ContainsKey);
+    }
+
+    /// <summary>Gets a value indicating whether any of the form's fields was supplied.</summary>
+    public bool Submitted { get; }
+
+    /// <summary>Gets the submitted values, by field name, for redisplay in the form.</summary>
+    public IReadOnlyDictionary<string, string> Values => _values;
+
+    /// <summary>Gets the validation errors collected so far.</summary>
+    public IReadOnlyList<LaboratoryFieldError> Errors => _errors;
+
+    /// <summary>Gets a value indicating whether no validation error has been collected.</summary>
+    public bool IsValid => _errors.Count == 0;
+
+    /// <summary>Reads and parses a vector field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="vector">The parsed vector, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted vector.</returns>
+    public bool TryVector(string field, string label, out long[] vector)
+    {
+        vector = [];
+        return TryRead(field, label, out string? text)
+            && Record(field, LaboratoryInputParser.TryParseVector(text!, label, out vector, out string? error), error);
+    }
+
+    /// <summary>Reads and parses a scalar field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="scalar">The parsed scalar, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted scalar.</returns>
+    public bool TryScalar(string field, string label, out long scalar)
+    {
+        scalar = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, LaboratoryInputParser.TryParseScalar(text!, label, out scalar, out string? error), error);
+    }
+
+    /// <summary>Reads and parses a prefix-length field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="length">The common length of the compared vectors.</param>
+    /// <param name="prefixLength">The parsed prefix length, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted prefix length.</returns>
+    public bool TryPrefixLength(string field, string label, int length, out int prefixLength)
+    {
+        prefixLength = 0;
+        return TryRead(field, label, out string? text)
+            && Record(
+                field,
+                LaboratoryInputParser.TryParsePrefixLength(text!, label, length, out prefixLength, out string? error),
+                error);
+    }
+
+    /// <summary>Records an error when two accepted vectors have different lengths.</summary>
+    /// <param name="field">The field the error is attached to.</param>
+    /// <param name="first">The first vector.</param>
+    /// <param name="second">The second vector.</param>
+    /// <param name="firstLabel">The first vector's label.</param>
+    /// <param name="secondLabel">The second vector's label.</param>
+    /// <returns><see langword="true"/> when the lengths match.</returns>
+    public bool RequireSameLength(string field, long[] first, long[] second, string firstLabel, string secondLabel)
+    {
+        ArgumentNullException.ThrowIfNull(first);
+        ArgumentNullException.ThrowIfNull(second);
+
+        return Record(
+            field,
+            first.Length == second.Length,
+            $"{firstLabel} has length {first.Length} but {secondLabel} has length {second.Length}. "
+                + "Enter two vectors of the same length.");
+    }
+
+    /// <summary>
+    /// Keeps a field's submitted value for redisplay without validating it, for a field whose bound depends on other
+    /// fields that were not accepted. A repeated or over-long value is still rejected.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    public void Retain(string field, string label)
+    {
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out string? text, out string? error))
+        {
+            _ = Record(field, false, error);
+        }
+        else if (text is not null)
+        {
+            _values[field] = text;
+        }
+    }
+
+    /// <summary>Gets the submitted value of a field for redisplay, or the empty string.</summary>
+    /// <param name="field">The field name.</param>
+    /// <returns>The submitted value.</returns>
+    public string ValueOf(string field) => _values.TryGetValue(field, out string? value) ? value : string.Empty;
+
+    private bool TryRead(string field, string label, out string? text)
+    {
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out text, out string? error))
+        {
+            return Record(field, false, error);
+        }
+
+        if (text is null)
+        {
+            return Record(field, false, $"{label} is missing. Enter a value.");
+        }
+
+        _values[field] = text;
+        return true;
+    }
+
+    private bool Record(string field, bool accepted, string? error)
+    {
+        if (!accepted)
+        {
+            _errors.Add(new LaboratoryFieldError(field, error ?? $"{field} is not valid."));
+        }
+
+        return accepted;
+    }
+}

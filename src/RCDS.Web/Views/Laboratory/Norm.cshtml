@@ -1,0 +1,89 @@
+@model LaboratoryPageViewModel<NormResult>
+@{
+    ViewData["Title"] = "Squared norm decomposition";
+    NormResult? result = Model.Result;
+}
+<p class="eyebrow">RCDS-005 · Demonstration 2</p>
+<h1>Squared norm decomposition</h1>
+<p class="lead">
+    With the Euclidean norm on the source and the direct-sum norm <span class="eq">‖(y, z)‖² = ‖y‖² + ‖z‖²</span> on the product,
+    the finite identity is <span class="eq">‖x‖² = ‖E(x)‖² + ‖O(x)‖²</span>, where <span class="eq">‖x‖² = Σ<sub>i</sub> x<sub>i</sub>²</span>.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds005Section("d3-inner-product-and-norm-on-ell2-times-ell2")">D3</a>,
+    <a href="@LaboratoryLinks.Rcds005Section("d8-finite-truncations")">D8</a>,
+    <a href="@LaboratoryLinks.Rcds005Section("p2-norm-preservation")">P2</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Norm" novalidate>
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "3, 4, 0, 12"), "Even length 0 to 8; integers from -1000 to 1000, separated by commas.", Model.ErrorFor("x"))' />
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Norm">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds005/Norm?x=3,4,0,12">x = (3, 4, 0, 12): 169 = 9 + 160</a></li>
+        <li><a href="~/Laboratory/Rcds005/Norm?x=0,0,0,0">Zero vector</a></li>
+        <li><a href="~/Laboratory/Rcds005/Norm?x=-1000,1000,-1000,1000,-1000,1000,-1000,1000">Largest accepted magnitudes</a></li>
+        <li><a href="~/Laboratory/Rcds005/Norm?x=">Empty vector (length 0)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(result.IdentityHolds ? "lab-pass" : "lab-fail")">
+            ‖x‖² = ‖E(x)‖² + ‖O(x)‖²:
+            <strong>@LaboratoryFormat.Number(result.SquaredNorm) = @LaboratoryFormat.Number(result.EvenSquaredNorm) + @LaboratoryFormat.Number(result.OddSquaredNorm)</strong>,
+            @(result.IdentityHolds ? "equal exactly" : "not equal").
+        </p>
+        @if (result.X.Count > 0)
+        {
+            <div class="lab-table-wrap">
+                <table>
+                    <caption>Each square x<sub>i</sub>², and the factor it is summed into</caption>
+                    <thead>
+                        <tr><th scope="col">Index i</th><th scope="col">x<sub>i</sub></th><th scope="col">x<sub>i</sub>²</th><th scope="col">Summed into</th></tr>
+                    </thead>
+                    <tbody>
+                        @for (int index = 0; index < result.X.Count; index++)
+                        {
+                            <tr>
+                                <th scope="row">@index</th>
+                                <td>@result.X[index]</td>
+                                <td>@result.Squares[index]</td>
+                                <td>@(index % 2 == 0 ? "‖E(x)‖²" : "‖O(x)‖²")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <dl class="lab-values">
+            <dt>x</dt><dd>@LaboratoryFormat.Vector(result.X)</dd>
+            <dt>E(x)</dt><dd>@LaboratoryFormat.Vector(result.Even)</dd>
+            <dt>O(x)</dt><dd>@LaboratoryFormat.Vector(result.Odd)</dd>
+            <dt>‖x‖² (exact)</dt><dd>@LaboratoryFormat.Number(result.SquaredNorm)</dd>
+            <dt>‖E(x)‖² (exact)</dt><dd>@LaboratoryFormat.Number(result.EvenSquaredNorm)</dd>
+            <dt>‖O(x)‖² (exact)</dt><dd>@LaboratoryFormat.Number(result.OddSquaredNorm)</dd>
+            <dt>‖x‖ (rounded display only)</dt><dd>≈ @result.RoundedNorm.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture)</dd>
+        </dl>
+        <p class="lab-hint">The identity is decided on the exact integer squared norms. The square root is a rounded floating-point value shown for orientation only and plays no part in the comparison.</p>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>The identity depends on the chosen norms. The record shows that it fails for the max and sum product norms (counterexample x = (1, 1, 0, …)); this page uses only the Euclidean direct-sum norm of D3.</li>
+        <li>A finite identity does not prove norm preservation on ℓ²; the argument is in the record (P2).</li>
+    </ul>
+</section>

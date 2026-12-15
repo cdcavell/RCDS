@@ -1,0 +1,39 @@
+@{
+    string title = ViewData["Title"] as string ?? "Laboratory";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - RCDS Laboratory</title>
+    <link rel="stylesheet" href="~/css/laboratory.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="lab-header">
+        <nav class="lab-nav" aria-label="Laboratory">
+            <a class="lab-brand" href="~/Laboratory">RCDS Laboratory</a>
+            <ul>
+                <li><a href="~/Laboratory/Rcds005">RCDS-005 explorer</a></li>
+                <li><a href="~/Laboratory/Rcds005/Unfold">Unfold</a></li>
+                <li><a href="~/Laboratory/Rcds005/Norm">Norm</a></li>
+                <li><a href="~/Laboratory/Rcds005/Linearity">Linearity</a></li>
+                <li><a href="~/Laboratory/Rcds005/Order">Order</a></li>
+                <li><a href="~/Laboratory/Rcds005/Observation">Observation</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="content" class="lab-shell" tabindex="-1">
+        <partial name="_LaboratoryStatus" />
+        @RenderBody()
+    </main>
+    <footer class="lab-footer">
+        <p>
+            Finite-dimensional computational demonstration of the
+            <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005 record</a>.
+            Calculations run in C# (RCDS.Core @RCDS.Web.Laboratory.LaboratoryFormat.CoreVersion). Inputs are included in the URL and may appear in browser history or request logs. Do not enter sensitive data.
+        </p>
+    </footer>
+</body>
+</html>
