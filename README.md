@@ -36,7 +36,7 @@ The working question is whether a structure can be described by reversible recur
 | RCDS-003 | Endofunctor fixed points | Planned |
 | RCDS-004 | Causal orders and spacetime | Planned |
 | RCDS-005 | Ordered Hilbert-space unfolding | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) |
-| RCDS-006 | Observation and horizons | Exploratory: next preparation priority |
+| RCDS-006 | Observation and horizons | Active: bounded reproduction ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) |
 | RCDS-007 | Relational time | Exploratory |
 
 These topics may turn out to be connected, but that connection is a motivation, not a result. Until investigations show it, the broader unification is not evidence for anything.
@@ -45,7 +45,7 @@ To find the current document for each investigation, see [Investigation planning
 
 ## Current maturity and what is not claimed
 
-RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); RCDS-006 is the next preparation priority and remains Exploratory; the other investigations remain at the planning stage. At present the repository records:
+RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); RCDS-006 is active for a single bounded mathematical reproduction; the other investigations remain at the planning stage. At present the repository records:
 
 - **No validated findings.**
 - **No original theorem**, and no claim that any project question is open in the wider literature.
@@ -55,11 +55,11 @@ RCDS is at an early stage: RCDS-005 is active and open for independent review ([
 
 The current release, `v0.0.0-alpha-2`, is a pre-release with the first investigation record (RCDS-005) and preliminary planning for the other investigations, built on the research infrastructure and governance of `v0.0.0-alpha-1`. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
 
-## Current priority: RCDS-006 preparation
+## Current priority: RCDS-006 bounded reproduction
 
-The repository has enough infrastructure to support serious work, so the next step is research, not more machinery. RCDS-005 remains active while it awaits independent human review, but it no longer blocks bounded preparation of RCDS-006. Further RCDS-005 tests are frozen unless review or a defect exposes a need.
+The repository has enough infrastructure to support serious work, so the next step is research, not more machinery. RCDS-005 remains active while it awaits independent human review, but it does not block the bounded RCDS-006 reproduction. Further RCDS-005 tests are frozen unless review or a defect exposes a need.
 
-RCDS-006 remains Exploratory. Its next step is to select and check primary literature and scope one mathematical reproduction about when individually non-injective observations jointly recover their input, keeping finite versus infinite families and set-theoretic versus linear formulations separate. Activation still requires a separate maintainer-approved record change. New workflows, release mechanisms, badges and governance documents remain frozen until an active research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority), the [RCDS-005 record](docs/investigations/RCDS-005.md) and the [RCDS-006 planning draft](docs/rcds-006-preliminary-definitions.md).
+RCDS-006 is Active for [issue #82](https://github.com/cdcavell/RCDS/issues/82): reproduce exact joint injectivity and finite common-kernel reduction for finite-dimensional real linear observations. The preparation issue #78 is complete; source locators were verified by the maintainer. The [RCDS-006 record](docs/investigations/RCDS-006.md) has open proof obligations and no findings. Set-theoretic, approximate, operational, causal and physical questions remain separate and deferred. New workflows, release mechanisms, badges and governance documents remain frozen until an active research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority), the [RCDS-005 record](docs/investigations/RCDS-005.md) and the [RCDS-006 preparation record](docs/rcds-006-preliminary-definitions.md).
 
 ## Further reading
 
