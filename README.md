@@ -35,8 +35,8 @@ The working question is whether a structure can be described by reversible recur
 | RCDS-002 | Self-similarity and reversible composition | Planned |
 | RCDS-003 | Endofunctor fixed points | Planned |
 | RCDS-004 | Causal orders and spacetime | Planned |
-| RCDS-005 | Ordered Hilbert-space unfolding | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) |
-| RCDS-006 | Observation and horizons | Active: bounded reproduction ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) |
+| RCDS-005 | [Ordered Hilbert-space unfolding](docs/investigations/RCDS-005.md) | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) |
+| RCDS-006 | [Observation and horizons](docs/investigations/RCDS-006.md) | Active: bounded reproduction ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) |
 | RCDS-007 | Relational time | Exploratory |
 
 These topics may turn out to be connected, but that connection is a motivation, not a result. Until investigations show it, the broader unification is not evidence for anything.
