@@ -1,6 +1,6 @@
 # RCDS-006: Preliminary observation definitions (planning only)
 
-> **Planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55) and the current preparation under [issue #78](https://github.com/cdcavell/RCDS/issues/78); not an active investigation record.** The [issue #78 preparation record](#issue-78-preparation-record-2026-12-15) below checks the sources and proposes a single reproduction target (from [issue #82](https://github.com/cdcavell/RCDS/issues/82)) for a separate activation decision. RCDS-006 remains **Exploratory** and is the next bounded preparation priority in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The maintainer decision of 2026-12-15 removed RCDS-005 as a programme-wide gate and authorized the preparation described below; it did not activate RCDS-006, create proof obligations or authorize findings. This document supplies candidate definitions and scope controls, not claims of novelty, an approved horizon criterion or an authoritative investigation record.
+> **Historical planning and preparation record for [issues #55](https://github.com/cdcavell/RCDS/issues/55) and [#78](https://github.com/cdcavell/RCDS/issues/78); not an active investigation record.** Preparation is complete. The separately authorized [RCDS-006 investigation record](investigations/RCDS-006.md) governs the single active bounded reproduction in [issue #82](https://github.com/cdcavell/RCDS/issues/82). The earlier exploratory proposals below are preserved as history, not expanded scope or findings. See the [research register](../RESEARCH_STATUS.md) and the [maintainer disposition](#maintainer-disposition-2026-12-15).
 
 ## Bounded question and status
 
@@ -124,6 +124,8 @@ These are preliminary programme-level search possibilities, not an authorization
 
 ## Issue #78 preparation record (2026-12-15)
 
+The following records the preparation phase before activation; its proposed decision and checklist assessment are historical. See the subsequent maintainer disposition below.
+
 This section records the preparation work under [issue #78](https://github.com/cdcavell/RCDS/issues/78) for the narrow question selected above. The candidate target it describes is the one proposed in [issue #82](https://github.com/cdcavell/RCDS/issues/82). It is a **preparation record**: it checks sources and fixes a proposed scope. It does not prove anything, assign a claim class, activate RCDS-006 or create an investigation record. Everything below is subject to the separate activation decision.
 
 ### Sources checked
@@ -220,6 +222,8 @@ None of the items below is marked complete. An item is not satisfied merely beca
 
 ## Proposed activation checklist
 
+Historical checklist as assessed during preparation. The subsequent dated disposition records the completed activation conditions without rewriting the original assessment.
+
 These are conditions for a separate maintainer decision. None was marked complete by issue #55 or by this initial alignment with [issue #78](https://github.com/cdcavell/RCDS/issues/78). The [assessment under issue #78](#activation-checklist-assessment) leaves every item open. Issue #78 assesses the applicable conditions and records any that remain unmet or deferred; completing preparation does not itself authorize activation.
 
 The first and fourth items both require checked primary literature with exact locators. They are assessed together under issue #78: the first concerns the selected narrow question and reproduction target, while the fourth concerns the source selection, verification and conflict documentation supporting that same bounded target. This does not authorize a broader literature search into the deferred topics above, including causal or physical horizons. If no suitable source can be verified within the approved scope, document the outcome and seek a maintainer decision before expanding the search or activating the investigation. The original overlapping checklist items are retained.
@@ -234,6 +238,24 @@ The first and fourth items both require checked primary literature with exact lo
 - [ ] A **separate authorized change** creates `docs/investigations/RCDS-006.md` and updates its status only if activation is approved.
 
 No proof obligations, findings, experiments, simulation, code, working-paper text or active investigation record are produced by this planning issue. Revisions should mark superseded proposals explicitly rather than silently rewriting them as discoveries.
+
+## Maintainer disposition (2026-12-15)
+
+The maintainer confirmed personal verification of the Birkhoff and Axler locators in [PR #83](https://github.com/cdcavell/RCDS/pull/83#issuecomment-7741507128), explicitly accepted the recommendation to finalize [issue #78](https://github.com/cdcavell/RCDS/issues/78) and authorized separate activation of RCDS-006. Issue #78 was closed as completed; this separate change records that decision and starts the [authoritative investigation record](investigations/RCDS-006.md).
+
+Accepted decisions: retain real scalars and exact linear observation on a finite-dimensional domain; defer the recovery corollary and the set-theoretic parallel; keep the investigation title, with horizons as programme motivation only; accept the checked literature and scope without requiring an additional independent external literature review before activation. RCDS-005 is not a premise of this target and remains open for its independent review (#21). No proof, result or claim classification is accepted by this decision.
+
+Activation checklist disposition (supersedes the historical unchecked assessment without deleting it):
+
+- [x] Items 1 and 4: checked source locators, documented scope and conflicts, confirmed by the maintainer in PR #83; external review not a prerequisite for activation.
+- [x] Item 2: explicit maintainer approval of this single activation.
+- [x] Item 3: reconciled with RCDS-005 D7/P6; no claim imported and no conflict identified.
+- [x] Item 5: real finite-dimensional domain, algebraic joint products and linear maps; exact separation only; recovery, approximate and operational observation and causal/physical structure excluded.
+- [x] Item 6: title retained as programme motivation; no horizon term or criterion in the mathematical target.
+- [x] Item 7: bounded question, negative outcomes and stopping condition accepted.
+- [x] Item 8: separate activation change creates the authoritative record and updates the register (effective on merge).
+
+No expansion of any other investigation, proof, implementation, simulation or manuscript change is included.
 
 ## Preparation and attribution
 
@@ -251,4 +273,6 @@ Revised 2026-12-15 with AI assistance (**Anthropic Claude**) at the maintainer's
 
 Revised 2026-12-15 with AI assistance (**Anthropic Claude**) at the maintainer's request for issues #78 and #82: added the issue #78 preparation record (sources checked with locators, search record and stopping point, the single proposed target from issue #82 with its source mapping and quantifiers, the set-theoretic parallel, the separation of layers, the relationship to RCDS-005, a proposed maintainer decision and an activation checklist assessment), pointed the opening note and the literature-scope paragraph to it, and replaced "source locator pending" for the linear kernel with the checked Axler locators. The Birkhoff and Axler locators were checked by Claude in OCR text of Internet Archive copies; ChatGPT's earlier check reported in issue #82 used other copies. The maintainer then checked the Birkhoff and Axler locators on 2026-12-15 ([maintainer's verification comment on PR #83](https://github.com/cdcavell/RCDS/pull/83#issuecomment-7741507128)); that is a maintainer check, not independent external review. No proof was written, no claim class was assigned, no investigation was activated and RCDS-006 remains Exploratory. This is AI-assisted source checking, not independent mathematical or literature review.
 
-**Review status:** sections up to and including the PR #80 revisions were reviewed by the maintainer (Christopher D. Cavell), who accepted them by merging that pull request; the issue #78 preparation record is not yet reviewed by the maintainer. Not independently reviewed by an external source.
+Revised 2026-12-15 with AI assistance (**OpenAI ChatGPT**) at the maintainer's explicit request: recorded the closure of #78, the accepted bounded scope and the separate activation decision. Preserved the earlier planning assessment as history. No mathematical result or claim classification was added.
+
+**Review status:** PR #80 revisions were accepted by the maintainer; PR #83 locators were personally verified by the maintainer, who subsequently accepted the bounded preparation scope and authorized activation. This records scope acceptance, not independent verification of a mathematical derivation. Not independently reviewed by an external source.
