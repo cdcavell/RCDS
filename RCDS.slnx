@@ -14,6 +14,7 @@
     <Project Path="src/RCDS.Core/RCDS.Core.csproj" />
     <Project Path="src/RCDS.Infrastructure/RCDS.Infrastructure.csproj" />
     <Project Path="src/RCDS.Rcds005.FiniteChecks/RCDS.Rcds005.FiniteChecks.csproj" />
+    <Project Path="src/RCDS.Rcds006.FiniteChecks/RCDS.Rcds006.FiniteChecks.csproj" />
     <Project Path="src/RCDS.Web/RCDS.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">

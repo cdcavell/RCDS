@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | Active: open for independent review ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); bounded draft reproduction completed ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) |
 | Classification | Draft arguments for P1–P3 and exact cases, all provisional; no independently validated finding. By part (details in [Results](#results)): *established result* used: Axler 2.37, 2.39 and 3.13. *Reproduction* (provisional): the Axler 3.15 zero-kernel criterion in P1 and the dual Birkhoff finite-meet construction in P2. *Proved, source not located* (provisional): the explicit P2 bound $\lvert J\rvert\le n-\dim K_I$ only. *Derived from local definitions*: the product-map calculations in P1 and the P3 example. *Counterexample*: the validation cases that refute a stated generalization. |
-| Contributors | Christopher D. Cavell (maintainer); AI-assisted preparation and drafting (OpenAI ChatGPT, Anthropic Claude, xAI Grok, Microsoft 365 Copilot and OpenAI Codex as recorded in the preparation record); issue #82 derivations and argument check by OpenAI ChatGPT; PR #85 review revisions by Anthropic Claude |
+| Contributors | Christopher D. Cavell (maintainer); AI-assisted preparation and drafting (OpenAI ChatGPT, Anthropic Claude, xAI Grok, Microsoft 365 Copilot and OpenAI Codex as recorded in the preparation record); issue #82 derivations and argument check by OpenAI ChatGPT; PR #85 review revisions by Anthropic Claude; finite C# checks ([issue #91](https://github.com/cdcavell/RCDS/issues/91)) by Anthropic Claude |
 | Review | Source locators verified by the maintainer on 2026-12-15; derivations and validation cases drafted and AI-checked; independent human review outstanding, requested under [issue #89](https://github.com/cdcavell/RCDS/issues/89) |
 
 ## Question
@@ -53,6 +53,70 @@ P2 concerns a subfamily drawn from the given observations, not invented measurem
 ## Computational artifacts
 
 None. No computation was authorized or introduced in issue #82; symbolic validation cases are in the record. Any later finite illustration needs a specific justification and separate authorization, uses C# under [issue #45](https://github.com/cdcavell/RCDS/issues/45), and cannot discharge the obligations.
+
+*Superseded 2026-12-15:* the paragraph above records the state after issue #82 and is kept unchanged. The maintainer then authorized finite C# checks of this reproduction to earn milestone 0.0.0-alpha-3 (*Initial computational implementation*); they are described in the next subsection. They do not discharge an obligation.
+
+### Finite C# checks (issue #91)
+
+**Artifact and classification.** Classification: ***computational finding***. The checks illustrate P1–P3 and validation cases 1–4 and 6 on finite families of integer matrices and test this implementation. They do not prove P1–P3, change a derivation, claim classification or obligation status, or count toward the independent review in [issue #89](https://github.com/cdcavell/RCDS/issues/89).
+
+- [`src/RCDS.Core/Rcds006/`](../../src/RCDS.Core/Rcds006/): `LinearObservation` (a map $T:\mathbb R^n\to\mathbb R^k$ given by an integer matrix; $k=0$ is the map to the zero space), `ObservationFamily` (a finite indexed family with the joint map of D3, the common kernel $K_J$ of D4 with $K_\varnothing=\mathbb R^n$, and the P2 construction), `Subspace` (exact membership, inclusion and equality), exact row reduction over the rationals, and the checks and report (`FiniteChecks.cs`, `FiniteChecksReport.cs`). `RCDS.Core` still has no package dependencies.
+- [`src/RCDS.Rcds006.FiniteChecks/`](../../src/RCDS.Rcds006.FiniteChecks/): a console runner that prints the JSON report and exits with code 1 if an expectation fails.
+- [`tests/RCDS.Core.Tests/Rcds006/`](../../tests/RCDS.Core.Tests/Rcds006/): unit tests named by obligation (`JointInjectivityTests.cs` for P1 and P3, `FiniteReductionTests.cs` for P2) and regression tests on the report (`FiniteChecksTests.cs`).
+
+No Python, external process or other language runtime is invoked.
+
+**Arithmetic and the P2 construction.** Entries are integers; kernels are computed by exact row reduction over the rationals (`System.Numerics.BigInteger` numerators and denominators), so no floating-point value or tolerance is used. The P2 construction follows the [derivation](#p2-finite-reduction-preserving-the-common-kernel) with one fixed choice rule: start with $J=\varnothing$; while $K_J\ne K_I$, take the first computed basis vector of $K_J$ that is not in $K_I$ and add the smallest index $i$ with $T_i(v)\ne0$. The rule is a convention of the implementation, not part of P2, and it does not give a minimal subfamily (see case 6 below).
+
+**What is checked for every family.**
+
+- *P1.* Each computed basis vector of $K_I$ is nonzero and has joint output zero under direct evaluation. For $n\le4$, for every $v\in\{-1,0,1\}^n$ and for both $J=I$ and the selected $J$, $T_J(v)=0$ exactly when $v\in K_J$. For $n\le3$, for every ordered pair $v,w$ on that grid, $T_I(v)=T_I(w)$ exactly when $v-w\in K_I$, and the full family has no collision when $K_I=\{0\}$.
+- *P2.* The selected indices are distinct original indices; the first stage is $\mathbb R^n$; each step lowers $\dim K_J$ strictly and never below $\dim K_I$; the final $K_J$ equals $K_I$; and $\lvert J\rvert\le n-\dim K_I$. For $n\le3$, the selected $J$ makes exactly the distinctions the full family makes on the grid. For families of at most ten maps every subfamily $S$ is enumerated: $K_I\subseteq K_S$, a subfamily with zero kernel occurs only when $K_I=\{0\}$, and the smallest kernel-preserving subfamily is no larger than the selected one.
+
+**Validation cases.** Each family below also checks the expectations stated in [Exact validation cases](#exact-validation-cases-issue-82), including the explicit collision witnesses.
+
+| Record case | Family checked | $\dim K_I$ | Bound | Selected $J$ | Smallest preserving subfamily |
+| --- | --- | --- | --- | --- | --- |
+| 1 (P3) | $x$, $y$ on $\mathbb R^2$ | 0 | 2 | $\{0,1\}$ | 2 |
+| 2 | $x$, $-2x$, $3x$, $x$ on $\mathbb R^2$ | 1 | 1 | $\{0\}$ | 1 |
+| 3 | $x+ty$ for $t=-3,\dots,3$ on $\mathbb R^2$ (a finite sample) | 0 | 2 | $t=-3,-2$ | 2 |
+| 4 | the $n$ coordinate maps on $\mathbb R^n$, $2\le n\le6$ | 0 | $n$ | all $n$ | $n$ |
+| 6, $V=\{0\}$ | empty family; maps to $\mathbb R^0$, $\mathbb R^1$, $\mathbb R^2$ | 0 | 0 | $\varnothing$ | 0 |
+| 6, $I=\varnothing$ | $\mathbb R^n$, $1\le n\le4$ | $n$ | 0 | $\varnothing$ | 0 |
+| 6, all zero | zero maps to $\mathbb R^1$, $\mathbb R^2$, $\mathbb R^0$ on $\mathbb R^n$, $1\le n\le4$ | $n$ | 0 | $\varnothing$ | 0 |
+| 6, repeated map | $x+y$ three times; the zero map three times, on $\mathbb R^2$ | 1; 2 | 1; 0 | $\{0\}$; $\varnothing$ | 1; 0 |
+| 6, one injective map | $x$, $\mathrm{id}$, $y$ on $\mathbb R^2$ | 0 | 2 | $\{0,1\}$ | 1 |
+
+Case 3 checks that each sampled $T_t$ has $(-t,1)$ in its kernel, that every pair of distinct sampled $t$ separates, and that the record's indices $t=0,1$ suffice; it does not check the infinite family. In the last row the construction selects two maps although the identity alone suffices, which agrees with the record's statement that P2 gives existence within the bound, not minimality. Case 5 (an infinite-dimensional domain) cannot be represented and is not computed.
+
+**Pseudorandom families.** `System.Random` with seed `6006` generates 1,000 families: $0\le n\le4$, at most 7 maps, codomain dimensions 0 to 2, and each entry $0$ with probability $1/2$, otherwise drawn from $\{-2,-1,1,2\}$, so that nonzero common kernels occur. All checks above run on each family. Of the 1,000 families, 359 have $K_I\ne\{0\}$ and 641 are jointly injective, 210 of them nonempty with no injective member (the P3 situation); the selection reaches the bound $n-\dim K_I$ in 748 families and is larger than the smallest preserving subfamily in 66.
+
+**Totals.** 48,698 kernel-membership grid checks, 152,581 ordered-pair checks and 31,040 enumerated subfamilies; no counterexample and no failed expectation.
+
+**Run instructions.** From the repository root, with the .NET SDK pinned in `global.json`:
+
+```shell
+dotnet run --project src/RCDS.Rcds006.FiniteChecks --configuration Release
+```
+
+The tests also run as part of `dotnet test --solution ./RCDS.slnx`, so the existing build-and-test workflow runs them on every pull request; no workflow was added.
+
+**Environment and runner.** Claude (Anthropic AI, Claude Code), not the maintainer, wrote and ran the checks on 2026-12-15 in a cloud Linux container: Ubuntu 24.04.5 LTS, x86_64, .NET SDK 10.0.404, runtime Microsoft.NETCore.App 10.0.15. Commands, from the repository root:
+
+```shell
+dotnet restore ./RCDS.slnx --locked-mode
+dotnet build ./RCDS.slnx --configuration Release --no-restore -warnaserror
+dotnet test --solution ./RCDS.slnx --configuration Release --no-build
+dotnet run --project src/RCDS.Rcds006.FiniteChecks --configuration Release --no-build
+```
+
+The build had no warnings or errors; all tests passed, 200 of them in `RCDS.Core.Tests` (163 before this change; 206 once the six `ObservationAnalysisTests` added in the same pull request are included). The runner exited with code 0 and printed `status: passed`. The first test run had one failure: a unit test expected $(5,-1,8)$ as the joint output of $(1,2,0)$ and the two maps $[0,1,-1]$, $[4,0,0]$ at $(2,0,1)$, but the first component is $1\cdot2+2\cdot0+0\cdot1=2$. That was the test author's arithmetic error, not a discrepancy, and the expected value was corrected to $(2,-1,8)$. No other expected value was changed.
+
+**Source revisions.** The checks, the report and the runner were first run at branch commit `1b69da74880562afb0085a8a45b7b890a2327f03` of the pull request that adds this entry (merged by squash, so the commit on `main` has a different hash). Later branch commits changed argument validation and exposed collections only, and merged the maintainer's `ObservationFamily.Analyze` contract (`351b244dd5f2299aef67240814eaacc5cc78ce64`); `FiniteChecks.cs`, `FiniteChecksReport.cs` and the runner did not change. The four commands above were re-run at `cfacc1b` (full hash below) with the same result, 662 tests passing (206 in `RCDS.Core.Tests`), and the runner's output had SHA-256 `c732fe3a3a37b47faf632ca8782648e417604306a4fffab8db32a65e65dfecbd` at both commits and at the intermediate commits `a6f1f3d` and `35141f1`; two runs at the same commit gave identical bytes. Full hash of the re-run commit: `cfacc1bfe8ccd2caa4fba1d356c8a9f3d3d275a8`. The documentation-only commit that records these hashes necessarily has a different hash. The fault injections below were made on the working tree that became `1b69da7`, one at a time, and reverted before that commit.
+
+**Checks that the checks can fail.** Three deliberate faults were introduced one at a time in a working copy and then reverted: dropping one basis vector from computed null spaces, letting the construction add an index that does not separate the chosen vector, and ignoring the last column in matrix-vector evaluation. The runner failed in each case (respectively *K_I is not contained in K_J*, *did not terminate within n steps*, and *no observation separates a vector outside the full common kernel*).
+
+**Limitations.** The checks cover finite families of integer matrices on $\mathbb R^n$ only; P1–P3 also cover infinite index sets, arbitrary real codomains and real entries. Kernels, the construction and the exhaustive minimum share one row-reduction routine, so the grid checks against direct evaluation are the only independent oracle, and they cover $\{-1,0,1\}^n$ for small $n$ only. Passing them supplies no evidence beyond the stated inputs. They are AI-written and AI-run, not independent review.
 
 ## Results
 
@@ -177,3 +241,4 @@ None.
 | 2026-12-15 | Degenerate cases: the all-zero-components case pointed to the wrong case for the zero domain (the empty-family case instead of $V=\{0\}$); it now points to the $V=\{0\}$ case, which states explicitly that it covers empty and nonempty families, including nonempty families of zero maps, and that the joint map is injective. Raised by a GitHub Copilot review summary. No other mathematical content changed. Revised with AI assistance (Anthropic Claude) at the maintainer's request. |
 | 2026-12-15 | Header classification row split by claim class, so that *proved, source not located* applies only to the explicit P2 bound and is not read as covering the local deductions or counterexamples. Raised by a GitHub Copilot review summary. No classification or mathematical content changed. Revised with AI assistance (Anthropic Claude) at the maintainer's request. |
 | 2026-12-15 | Independent review request linked: the header *Status* field now reads *Active: open for independent review ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); bounded draft reproduction completed ([Issue #82](https://github.com/cdcavell/RCDS/issues/82))*, matching the register, README and project homepage; the header *Review* field, the next-step limitation and the pending independent-review row now name issue #89, its scopes A–D and the review snapshot commit. The register status stays *Active*. No definition, argument, case, classification, obligation status or review outcome changed; no reviewer is assigned and no independent review is claimed. Revised with AI assistance (Anthropic Claude and OpenAI ChatGPT) at the maintainer's request. |
+| 2026-12-15 | Finite C# checks added under *Computational artifacts* ([issue #91](https://github.com/cdcavell/RCDS/issues/91)), at the maintainer's direction to earn milestone 0.0.0-alpha-3: `src/RCDS.Core/Rcds006/`, the runner `src/RCDS.Rcds006.FiniteChecks` and tests in `tests/RCDS.Core.Tests/Rcds006/`. The earlier *None* paragraph is kept with a dated superseded note. Classification *computational finding*; no definition, derivation, case, claim classification, obligation status or review outcome changed. Written and run by Anthropic Claude (AI) at the maintainer's request. |

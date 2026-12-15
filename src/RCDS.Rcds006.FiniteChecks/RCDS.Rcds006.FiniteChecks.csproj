@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RCDS-006 finite computational checks. Prints the JSON report from RCDS.Core.
+    See docs/investigations/RCDS-006.md (Computational artifacts) for the command to run it from the repository root.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RCDS.Core\RCDS.Core.csproj" />
+  </ItemGroup>
+
+</Project>
