@@ -653,7 +653,7 @@ The classifications are those recorded above: P1 and P4 are provisional *reprodu
 - keep it after RCDS-005 closes, until a later investigation exposes a need; or
 - end it when RCDS-005 closes.
 
-The separate rule against opening or expanding other investigations ([AGENTS.md](../../AGENTS.md#scope)) applies until RCDS-005 is complete, which needs #21 and #22. This draft does not change it.
+The separate rule against opening or expanding other investigations ([AGENTS.md](../../AGENTS.md#scope)) applies until RCDS-005 is complete, which needs #21 and #22. This draft does not change it. **Superseded 2026-12-15:** the [maintainer decision](#maintainer-decision-after-issue-22-2026-12-15) below keeps the infrastructure freeze after the gate change, and the scope rule in AGENTS.md now allows bounded RCDS-006 preparation while #21 is open.
 
 ### Maintainer decision after issue #22 (2026-12-15)
 
