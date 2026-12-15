@@ -73,7 +73,10 @@ public sealed class ObservationFamily
     public BigInteger[] JointApply(IEnumerable<int> indices, IReadOnlyList<BigInteger> vector)
     {
         int[] selected = ValidateIndices(indices);
-        return [.. selected.SelectMany(index => _observations[index].Apply(vector))];
+        ArgumentNullException.ThrowIfNull(vector);
+        return vector.Count != DomainDimension
+            ? throw new ArgumentException($"The vector must have {DomainDimension} coordinates.", nameof(vector))
+            : [.. selected.SelectMany(index => _observations[index].Apply(vector))];
     }
 
     /// <summary>

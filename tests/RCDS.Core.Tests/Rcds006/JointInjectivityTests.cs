@@ -165,6 +165,9 @@ public sealed class JointInjectivityTests
         Assert.Throws<ArgumentOutOfRangeException>(() => family.CommonKernel([1]));
         Assert.Throws<ArgumentOutOfRangeException>(() => family.CommonKernel([-1]));
         Assert.Throws<ArgumentException>(() => family.Observations[0].Apply(Vector(1, 2, 3)));
+        Assert.Throws<ArgumentException>(() => family.JointApply([], Vector(1)));
+        Assert.Throws<ArgumentNullException>(() => family.JointApply([], null!));
+        Assert.Throws<ArgumentException>(() => new ObservationFamily(3, []).JointApply([], Vector(1)));
         Assert.Throws<ArgumentException>(() => Subspace.Whole(2).Contains(Vector(1)));
         Assert.Throws<ArgumentException>(() => Subspace.Whole(2).IsContainedIn(Subspace.Whole(3)));
     }
