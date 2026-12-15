@@ -1,6 +1,6 @@
 # RCDS-006: Preliminary observation definitions (planning only)
 
-> **Planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55); not an active investigation record.** RCDS-006 remains **Exploratory** and is the next bounded preparation priority in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The maintainer decision of 2026-12-15 removed RCDS-005 as a programme-wide gate and authorized the preparation described below; it did not activate RCDS-006, create proof obligations or authorize findings. This document supplies candidate definitions and scope controls, not claims of novelty, an approved horizon criterion or an authoritative investigation record.
+> **Planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55) and the current preparation under [issue #78](https://github.com/cdcavell/RCDS/issues/78); not an active investigation record.** RCDS-006 remains **Exploratory** and is the next bounded preparation priority in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The maintainer decision of 2026-12-15 removed RCDS-005 as a programme-wide gate and authorized the preparation described below; it did not activate RCDS-006, create proof obligations or authorize findings. This document supplies candidate definitions and scope controls, not claims of novelty, an approved horizon criterion or an authoritative investigation record.
 
 ## Bounded question and status
 
@@ -111,6 +111,8 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 ## Literature-search scopes (not searches performed)
 
+These are preliminary programme-level search possibilities, not an authorization to pursue every topic. Issue #78 is limited to the selected joint-injectivity and finite-separation question; other search scopes remain deferred unless separately justified and approved.
+
 - Mathematical information ordering, factorization of maps, quotient sets, partitions and observational equivalence; seek precise hypotheses and terminology.
 - Reconstruction from families of maps, finite separating subfamilies, inverse problems and, **if selected**, topology or stability conditions.
 - Formal models of observation/access and epistemic indistinguishability; distinguish mathematical representation from an observer model.
@@ -122,12 +124,14 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 ## Proposed activation checklist
 
-These are conditions for a separate maintainer decision, not steps completed under issue #55.
+These are conditions for a separate maintainer decision. None was marked complete by issue #55 or by this initial alignment with [issue #78](https://github.com/cdcavell/RCDS/issues/78). Issue #78 assesses the applicable conditions and records any that remain unmet or deferred; completing preparation does not itself authorize activation.
+
+The first and fourth items both require checked primary literature with exact locators. They are assessed together under issue #78: the first concerns the selected narrow question and reproduction target, while the fourth concerns the source selection, verification and conflict documentation supporting that same bounded target. This does not authorize a broader literature search into the deferred topics above, including causal or physical horizons. If no suitable source can be verified within the approved scope, document the outcome and seek a maintainer decision before expanding the search or activating the investigation. The original overlapping checklist items are retained.
 
 - [ ] The selected narrow question has checked primary literature with exact locators and a stated reproduction target.
 - [ ] The maintainer explicitly approves activating RCDS-006; the 2026-12-15 decision approves preparation only.
 - [ ] Proposed definitions are reconciled against the then-current RCDS-005 record; each imported claim has a precise link, classification and provisional dependency notice while issue #21 remains open.
-- [ ] Primary literature has been selected and checked with exact locators, with unresolved conflicts documented.
+- [ ] Primary literature has been selected and checked with exact locators, with unresolved conflicts documented. (Assessed together with the first item; see note above.)
 - [ ] The intended domain, admissible observations, recovery strength and any causal/physical structures have been selected or explicitly excluded.
 - [ ] The terms *horizon candidate* and *horizon* are either justified within a bounded question or omitted/renamed.
 - [ ] Bounded questions, including a possible negative outcome, are approved without presuming a result.
@@ -143,4 +147,10 @@ Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's
 
 Revised 2026-12-15 with AI assistance (**OpenAI Codex**) at the maintainer's request: records the decision that RCDS-005 no longer blocks bounded preparation; selects joint injectivity and finite separating subfamilies as the narrow preparation question; keeps RCDS-006 Exploratory and requires checked primary literature, precise scoping and a separate activation change; and requires any imported RCDS-005 statement to inherit its provisional review status. No source was checked, no investigation was activated and no finding or proof obligation was added.
 
-**Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
+Revised 2026-12-15 with AI assistance (**xAI Grok**) at the maintainer's request, in preparation for issue #78: the opening note now names both the completed planning issue #55 and the current preparation issue #78; the activation checklist notes the overlap between the first and fourth items (both requiring checked primary literature with exact locators) and states that they are assessed together, without deleting history. No literature was checked, no reproduction target was fixed, no investigation was activated and no finding was added.
+
+Revised 2026-12-15 with AI assistance (**OpenAI ChatGPT**) at the maintainer's request during PR #80 review: clarified that the retained literature-search scopes are planning possibilities, that both overlapping activation items apply to the same bounded preparation target, and that an unsuccessful lookup requires a maintainer decision before scope expansion or activation. Clarified that checklist assessment is not activation. No source was checked, no finding or proof obligation was added, and no investigation status changed. This is an AI-assisted documentation review, not independent mathematical or literature review.
+
+Revised 2026-12-15 with AI assistance (**Anthropic Claude**) at the maintainer's request during PR #80 review: named the AI tool in the Grok revision note consistently with the other notes, reworded the review status so it stays accurate after merge, and added a changelog entry. No source was checked, no finding or proof obligation was added and no investigation status changed.
+
+**Review status:** reviewed by the maintainer (Christopher D. Cavell), including the PR #80 revisions, which the maintainer accepts by merging that pull request; not independently reviewed by an external source.

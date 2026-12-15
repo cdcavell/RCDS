@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/rcds-006-preliminary-definitions.md` (issue #78, PR #80): the opening note names issue #78 as the current preparation issue alongside the completed planning issue #55; the literature-search scopes are marked as planning possibilities limited, for #78, to the joint-injectivity and finite-separation question; the overlapping first and fourth activation checklist items are assessed together for the same bounded target, with both items retained; an unsuccessful source search requires a maintainer decision before the search is widened or RCDS-006 is activated. RCDS-006 remains Exploratory; no source was checked and no finding was added.
+
 ## [0.0.0-alpha-2] - 2026-12-15
 
 Initial mathematical abstractions and domain modeling: the first investigation record (RCDS-005) with its definitions, arguments and finite C# checks, and preliminary planning drafts for the other six investigations. RCDS-005 remains Active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); this release establishes no research claim.
