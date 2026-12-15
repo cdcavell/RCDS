@@ -1,6 +1,6 @@
 # RCDS-002: Preliminary self-similarity and reversible composition terminology (planning only)
 
-> **Deferred planning draft for [issue #59](https://github.com/cdcavell/RCDS/issues/59); not an active investigation record.** RCDS-002 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This draft does not open or expand RCDS-002 under the [scope rule in AGENTS.md](../AGENTS.md#scope), reproduce any gluing construction or universal solution, call any RCDS object self-similar, or authorize substantive research.
+> **Deferred planning draft for [issue #59](https://github.com/cdcavell/RCDS/issues/59); not an active investigation record.** RCDS-002 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-002 under the [scope rule in AGENTS.md](../AGENTS.md#scope), reproduce any gluing construction or universal solution, call any RCDS object self-similar, or authorize substantive research.
 
 ## Bounded question
 
@@ -139,13 +139,13 @@ For later use, record the settled example revision and locator, source target an
 
 | Item | What this draft takes from it | What is not imported |
 | --- | --- | --- |
-| [RCDS-005 record](investigations/RCDS-005.md) | The record is Active and its conclusions are provisional. D3 (chosen direct-sum structure), D4 (candidate splitting and interleaving maps) and D5 (chosen orders) identify possible future comparison inputs. Their definitions, typings and settled results must be checked at the final record revision before any comparison. | No provisional claims are imported or classified against RCDS-002. No categorical product, structure-preserving isomorphism, self-similarity, universal solution, recursion chain or bidirectional unfolding is asserted. All applicable S1 to S8 checks remain for the future comparison. |
+| [RCDS-005 record](investigations/RCDS-005.md) | The record is Active and its conclusions are provisional. D3 (chosen direct-sum structure), D4 (candidate splitting and interleaving maps) and D5 (chosen orders) identify possible future comparison inputs. Their definitions, typings, then-current results and review status must be checked before any comparison. | No provisional claims are imported or classified against RCDS-002. No categorical product, structure-preserving isomorphism, self-similarity, universal solution, recursion chain or bidirectional unfolding is asserted. All applicable S1 to S8 checks remain for the future comparison. |
 | [RCDS-003 planning draft](rcds-003-preliminary-definitions.md) | The isomorphism vocabulary, the four claim levels for fixed points, and the caution that an object assignment $X\mapsto X\times X$ is not yet an endofunctor. | No fixed point, algebra or coalgebra structure is attributed to RCDS-002, and self-similarity is not identified with a fixed point of an endofunctor. |
 | [RCDS-001 planning draft](rcds-001-preliminary-definitions.md) | The elementary categorical vocabulary. | Arrow direction is not read as causal or temporal. |
 | [RCDS-006 planning draft](rcds-006-preliminary-definitions.md) | Its set-theoretic recoverability and observational equivalence, kept as separate notions. | Recoverability of components (R2) is not identified with RCDS-006 recoverability. |
 | [Research methodology](research-methodology.md#initial-mathematical-distinctions) | The distinctions that an invertible coalgebra structure map is not a proof of nontrivial self-similarity, and that a forward unfolding chain does not establish a limit, colimit or bidirectional family. | This draft applies those distinctions; it does not extend them. |
 
-After RCDS-005 is settled and RCDS-002 is explicitly activated, a future comparison would record: which settled RCDS-005 statement is the input (with source revision and section); which checklist steps it answers and which remain open; and which rubric outcome, if any, the evidence supports. If no RCDS input is suitable, RCDS-002 can still be pursued as a bounded reproduction of a source construction, or revised or discarded; no connection is forced.
+If RCDS-002 is explicitly activated and uses RCDS-005, a future comparison would record: which exact RCDS-005 statement is the input (with source revision, section and provisional review status); which checklist steps it answers and which remain open; and which rubric outcome, if any, the evidence supports. If no RCDS input is suitable, RCDS-002 can still be pursued as a bounded reproduction of a source construction, or revised or discarded; no connection is forced.
 
 ## Candidate literature preparation
 
@@ -153,7 +153,7 @@ The [register](../RESEARCH_STATUS.md#investigation-register) names Leinster (201
 
 Issue #59 allows identifying one candidate construction for eventual reproduction. None is identified here: without checking the source, any choice would rest on memory of the paper rather than on a checked locator. Selecting it is the first step of the future plan below.
 
-Future reading checklist, subject to separate maintainer authorization after RCDS-005 is settled; source checking and target selection are prerequisites for the activation decision:
+Future reading checklist, subject to separate maintainer authorization; source checking and target selection are prerequisites for the activation decision:
 
 - Confirm the publication metadata, version and any corrections; record exact section, definition, theorem and page locators for material actually used.
 - Locate the source's ambient categories and its definitions of self-similarity, of the systems or data it starts from, of gluing (if it uses the term) and of compatibility conditions.
@@ -167,7 +167,7 @@ Bounded future reproduction plan, not carried out here:
 1. After checking the source, select at most one construction with identifiable hypotheses, input, output and a reproducible mathematical acceptance criterion.
 2. Before attempting it, record the source version and exact locator, the data and hypotheses, the expected output and what would count as a faithful, failed, partial or inapplicable reproduction. Keep source reconstruction separate from any later RCDS extension.
 3. Only after explicit activation and creation of the authoritative investigation record, reproduce it in the source's own category, answering the applicable checklist steps S1 to S8. Record deviations and unresolved conditions; do not silently change the source construction.
-4. Only then, and only if RCDS-005 offers a settled candidate, apply the comparison rubric.
+4. Only then, and only if a precisely cited RCDS-005 candidate is suitable, apply the comparison rubric and carry forward its review status.
 5. If no suitable target can be located, record that limitation rather than substitute an unchecked result or an RCDS extension. Definitions alone are preparation, not a completed reproduction.
 
 Candidate literature-search scopes (no searches performed, no conclusions drawn):
@@ -181,25 +181,25 @@ Nothing in this section claims that the source applies to RCDS, that RCDS contri
 
 ## Unresolved choices before activation
 
-- Is RCDS-002 still relevant after RCDS-005 is settled, and what bounded question would it address?
+- Is RCDS-002 still relevant given the then-current RCDS-005 record, and what bounded question would it address?
 - Which category, morphism class and declared structures should be used?
 - Which construction forms composites: product, coproduct, gluing as the source defines it, or another?
 - Which candidate meaning of reversible composition (R1, R2 or R3) is needed, if any?
 - Does self-similarity mean existence of an isomorphism or a specified one, and which nontriviality criterion, if any, excludes degenerate objects?
 - Is iteration needed beyond finite depth? If so, which diagram, and does its limit or colimit exist in the chosen category?
 - Which single construction from the checked source could be reproduced, with what acceptance criterion?
-- Which settled RCDS-005 statements, if any, are inputs, and which checklist steps would each leave open?
+- Which precisely cited RCDS-005 statements, if any, are inputs, what is their review status, and which checklist steps would each leave open?
 - What would count as a negative, unresolved or failed outcome, and how would it be recorded?
 
 ## Proposed activation checklist
 
 These are conditions for a separate maintainer decision, not steps completed under issue #59.
 
-- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded in [its record](investigations/RCDS-005.md).
+- [ ] Any proposed use of RCDS-005 cites the exact statement and revision in [its record](investigations/RCDS-005.md) and inherits its provisional review status while issue #21 remains open.
 - [ ] The maintainer explicitly authorizes RCDS-002 activation and a bounded scope; **this issue and draft do not authorize it**.
 - [ ] The primary source is checked with exact locators, and the source-dependent terminology above is reconciled with it.
 - [ ] One construction is selected for reproduction, with its hypotheses, inputs, outputs and acceptance criterion stated.
-- [ ] Terminology is reconciled with the settled RCDS-005 conclusions; unsupported dependencies are removed.
+- [ ] Terminology is reconciled with the then-current RCDS-005 conclusions; unsupported dependencies are removed.
 - [ ] Any claim of self-similarity or reversibility answers the [structure-preservation checklist](#structure-preservation-checklist), with failures recorded as negative results.
 - [ ] An authoritative investigation record and bounded obligations are created only through a separate authorized change, following the [research methodology](research-methodology.md#traceability-chain).
 
@@ -212,3 +212,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Initial draft review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
 
 **Revision (2026-12-14):** OpenAI ChatGPT refined component and copy terminology, separated coproduct and direct-sum formation, clarified the recovery interface and the R1/R3 relationship, deferred the operative universal-property definition, made the comparison rubric target-specific, and removed the summary of unsettled RCDS-005 claims. The original draft and its recorded review remain attributed above. This revision was reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The initial draft's review does not automatically extend to this revision. No primary literature was checked and no research result or status is changed.
+
+**Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. RCDS-002 remains deferred; RCDS-005 settlement is no longer an activation prerequisite, but any later comparison must cite exact statements and carry their review status. No source was checked and no finding or status changed.

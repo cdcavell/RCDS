@@ -1,6 +1,6 @@
 # RCDS-004: Preliminary order and spacetime terminology (planning only)
 
-> **Deferred planning draft for [issue #60](https://github.com/cdcavell/RCDS/issues/60); not an active investigation record.** RCDS-004 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This draft does not open or expand RCDS-004 under the [scope rule in AGENTS.md](../AGENTS.md#scope), reproduce any causal-set result, select a spacetime model or authorize substantive research.
+> **Deferred planning draft for [issue #60](https://github.com/cdcavell/RCDS/issues/60); not an active investigation record.** RCDS-004 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-004 under the [scope rule in AGENTS.md](../AGENTS.md#scope), reproduce any causal-set result, select a spacetime model or authorize substantive research.
 
 ## Bounded question
 
@@ -96,20 +96,20 @@ These are category errors to watch for in later work. Each mixes two of the leve
 
 | Item | What this draft takes from it | What is not imported |
 | --- | --- | --- |
-| [RCDS-005 record](investigations/RCDS-005.md) | The record is still Active, and its independent review (issue #21) remains open as of this draft. Its D5 fixes coordinatewise and lexicographic orders as choices, not as natural orders for RCDS. Its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) list, among what the construction does not demonstrate, that the coordinatewise order is a partial order on sequences, not a causal order, and propose a connection for RCDS-003, RCDS-006 and RCDS-007 but not for RCDS-004. Those conclusions await maintainer decision and have not been reviewed by a person. | Neither D5 order is imported as a causal order or as a candidate causal set. No property of either order (including local finiteness) is examined here. |
+| [RCDS-005 record](investigations/RCDS-005.md) | The record is still Active, and its independent review (issue #21) remains open. Its D5 fixes coordinatewise and lexicographic orders as choices, not as natural orders for RCDS. Its [maintainer decision](investigations/RCDS-005.md#maintainer-decision-after-issue-22-2026-12-15) accepts that the coordinatewise order is a partial order on sequences, not a causal order, and accepts bounded comparisons for RCDS-003, RCDS-006 and RCDS-007 but adds no RCDS-004 connection. The underlying mathematics remains provisionally reviewed. | Neither D5 order is imported as a causal order or as a candidate causal set. No property of either order (including local finiteness) is examined here. |
 | [RCDS-006 planning draft](rcds-006-preliminary-definitions.md) | Observation maps, observational equivalence and horizon candidates are kept as RCDS-006 planning labels. | Observations or horizons are not treated as spacetime boundaries, light cones or causal structure. |
 | [RCDS-001 planning draft](rcds-001-preliminary-definitions.md) | The shared order vocabulary and the source-dependent status of *causal order* and *spacetime causal relation*. | No categorical notion of causality is identified with an order-theoretic or spacetime one. |
 | RCDS-007 (register entry only) | The [methodology](research-methodology.md#initial-mathematical-distinctions) distinction that restricting an existing causal order does not derive emergent time. | No temporal interpretation of any order. |
 
 The research methodology also records that a smooth ordered manifold is not automatically a Lorentzian spacetime, and that order preservation is distinct from physical causality. This draft applies those distinctions; it does not extend them.
 
-After RCDS-005 is settled and RCDS-004 is explicitly activated, a future comparison checklist would ask, for each candidate bridge: which settled RCDS-005 or other RCDS statement is the input (with source revision and section); which [bridge premises](#bridge-premises-checklist) are being added; and which of those premises are supported, unsupported or rejected. If no RCDS input is suitable, RCDS-004 can still be pursued as a bounded reproduction of a literature construction, or revised or discarded; no connection is forced.
+If RCDS-004 is explicitly activated and uses another RCDS statement, a future comparison checklist would ask, for each candidate bridge: which exact statement is the input (with source revision, section and review status); which [bridge premises](#bridge-premises-checklist) are being added; and which of those premises are supported, unsupported or rejected. If no RCDS input is suitable, RCDS-004 can still be pursued as a bounded reproduction of a literature construction, or revised or discarded; no connection is forced.
 
 ## Candidate literature preparation
 
 The [register](../RESEARCH_STATUS.md#investigation-register) names Bombelli et al. (1987), and the existing [bibliography](../literature/bibliography.bib) records it under key `bombelli1987causalset`: Luca Bombelli, Joohan Lee, David Meyer and Rafael D. Sorkin, *Space-Time as a Causal Set*, Physical Review Letters, volume 59, number 5 (1987), pages 521–524, DOI `10.1103/PhysRevLett.59.521` ([registered reading target](https://doi.org/10.1103/PhysRevLett.59.521)). This metadata is transcribed from the repository, not independently verified against the publication. No paper, definition, claim or subsequent literature was checked for this draft. The page range is bibliographic metadata, not a locator for any result.
 
-Future reading checklist, subject to separate maintainer authorization after RCDS-005 is settled; source checking and target selection are prerequisites for the activation decision:
+Future reading checklist, subject to separate maintainer authorization; source checking and target selection are prerequisites for the activation decision:
 
 - Confirm the publication metadata and any errata; record exact page and paragraph or equation locators for material actually used (the source is a short letter, so locators may need to be finer than a section).
 - Locate the source's definition of a causal set: its axioms, strict or non-strict convention, and its local finiteness condition.
@@ -133,7 +133,7 @@ Nothing in this section claims that the causal-set programme validates RCDS, or 
 
 ## Unresolved choices before activation
 
-- Is RCDS-004 still relevant after RCDS-005 is settled, and what bounded question would it address?
+- Is RCDS-004 still relevant given the then-current programme record, and what bounded question would it address?
 - Which single bounded result or construction from the primary source could be reproduced, with what hypotheses, inputs, outputs and acceptance criterion? If only definitions can be located, is further preparation or a revised scope needed?
 - Which order convention (strict or non-strict) and which interval convention should be adopted, and how do they match the source?
 - Which local finiteness convention applies, and which other axioms does the selected source's definition require?
@@ -146,12 +146,12 @@ Nothing in this section claims that the causal-set programme validates RCDS, or 
 
 These are conditions for a separate maintainer decision, not steps completed under issue #60.
 
-- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded in [its record](investigations/RCDS-005.md).
+- [ ] Any proposed use of RCDS-005 cites the exact statement and revision in [its record](investigations/RCDS-005.md) and inherits its provisional review status while issue #21 remains open.
 - [ ] The maintainer explicitly authorizes RCDS-004 activation and a bounded scope; **this issue and draft do not authorize it**.
 - [ ] The primary literature is checked with exact locators, and the source-dependent terminology above is reconciled with it.
 - [ ] One bounded result or construction is selected for reproduction, with its mathematical and physical assumptions stated separately.
 - [ ] Every intended bridge from abstract order to causal interpretation names its premises from the [bridge premises checklist](#bridge-premises-checklist), and unsupported premises are recorded as such.
-- [ ] Any dependency on RCDS-005 is traced to its settled definitions and results; unsupported dependencies are removed.
+- [ ] Any dependency on RCDS-005 is traced to its then-current definitions, results and review status; unsupported dependencies are removed.
 - [ ] An authoritative investigation record and bounded obligations are created only through a separate authorized change, following the [research methodology](research-methodology.md#traceability-chain).
 
 Until then, RCDS-004 remains **Planned**. Completion of issue #60 means the planning package is prepared, not that an investigation has begun. This document introduces no causal-set reproduction, spacetime claim, claim that an RCDS order is physical, simulation, code, cosmological interpretation, novelty claim, proof obligation, literature conclusion, manuscript text or investigation record. It does not change any other investigation's scope or status.
@@ -165,3 +165,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision (2026-12-14):** revised with assistance from **OpenAI ChatGPT** at the maintainer's request. This revision narrows candidate order definitions, separates geometric quantities from physical observables, clarifies the conditional discrete-model bridge, and bounds the future reproduction-selection rule. It relies on issue #60 and the repository's existing planning draft and policies; no primary literature was checked and no research claim or status was changed.
 
 **Revision review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The initial draft's review does not automatically extend to this revision.
+
+**Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. RCDS-004 remains deferred; the accepted RCDS-005 comparison adds no RCDS-004 connection, and any later dependency must cite exact statements and carry their review status. No source was checked and no finding or status changed.

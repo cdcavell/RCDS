@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- Research priority decision (2026-12-15): RCDS-005 remains Active and open for independent human review, but no longer gates bounded preparation of RCDS-006. Further RCDS-005 tests, computational artifacts and broad literature passes are frozen unless review or a defect exposes a need; the existing infrastructure freeze remains. RCDS-006 stays Exploratory while primary literature is checked and a narrow reproduction about joint injectivity and finite separating subfamilies is scoped; activation and an authoritative record still require a separate maintainer-approved change. Reader-facing text now explains that *proved, source not located* records the completed bounded-search outcome for an elementary standard construction and implies no originality; unchecked textbook suggestions were not cited. The other planning drafts remain deferred. Decision recorded at the maintainer's request with OpenAI Codex assistance; it is not independent mathematical review.
+
 ### Added
 
 - Generic-math RCDS-005 even/odd unfolding for equal-factor finite truncations (issue #74) in the dependency-free `RCDS.Core` library, with fixed-seed `BigInteger` property checks for inverse identities, squared-norm preservation, coordinatewise-order preservation and reflection, and linearity; a `double` contrast group uses exact assertions for value-moving operations and an explicit relative tolerance only for norm arithmetic. The investigation record defines the narrower even-dimensional truncation contract and preserves the finite-test/proof boundary. No workflow or package dependency was added. Prepared with OpenAI Codex assistance at the maintainer's request; verified with AI assistance (Anthropic Claude), which made the `double` inputs non-integer so the norm tolerance is actually exercised and added constructed ordered and near-ordered pairs to the order-reflection checks; not yet reviewed by the maintainer.
