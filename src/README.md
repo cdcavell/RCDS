@@ -10,6 +10,26 @@
 | `RCDS.Rcds005.FiniteChecks` | RCDS work | Console runner that prints the RCDS-005 finite-check report; see [Computational artifacts](../docs/investigations/RCDS-005.md#computational-artifacts) in the RCDS-005 record for the command. |
 | `RCDS.Rcds006.FiniteChecks` | RCDS work | Console runner that prints the RCDS-006 finite-check report; see [Computational artifacts](../docs/investigations/RCDS-006.md#computational-artifacts) in the RCDS-006 record for the command. |
 
+## Interactive Laboratory integration contract (issue #91)
+
+The Interactive Laboratory will use the NCAT-derived `RCDS.Web` application on `main` (issues [#93](https://github.com/cdcavell/RCDS/issues/93) and [#94](https://github.com/cdcavell/RCDS/issues/94)). The `ncat-baseline` branch remains pristine. This change delivers only a reusable engine contract; no web interface, deployment or host changes are included in PR #92.
+
+`ObservationFamily.Analyze(IReadOnlyList<BigInteger>)` in `RCDS.Core.Rcds006` is the entry point for exact evaluation and analysis of one explicitly entered finite family of integer matrices. Each `LinearObservation` receives the common domain dimension and its own finite list of integer rows, including zero rows; the vector must match that dimension. Observations are indexed from zero in input order and rows retain their order, including repeated maps. For example:
+
+```csharp
+using RCDS.Core.Rcds006;
+
+ObservationFamily family = new(2,
+    [LinearObservation.Row(1, 0), LinearObservation.Row(2, 0)]);
+ObservationAnalysis result = family.Analyze([3, 5]);
+```
+
+The resulting joint output is `(3, 6)`, joint rank 1, common-kernel dimension 1, and the P2 bound 1. `Components` provides exact outputs, ranks, kernels and individual injectivity in original index order; `CommonKernel` provides an integer basis spanning the real kernel, and `CollisionWitness` is a nonzero basis vector (null when jointly injective). `Reduction` contains selected original indices, the dimension trace beginning at the ambient dimension, and the selected kernel. `SelectedOutput` follows selection order, which can differ from original index order. The reduced family retains exactly the distinctions of the full family; it may still be non-injective. To compare a second input, use the existing `JointApply` and the selected or full index sequence; equality of one pair of outputs is not a global injectivity test.
+
+All calculations use integer arithmetic and exact rational row reduction in the existing engine; no separate algorithm, floating-point rank tolerance, exhaustive fixture run, or UI dependency is needed. Empty families, zero-dimensional domains and zero-dimensional codomains are supported with the record's conventions. The eventual web caller must impose and validate conservative dimension, family-size, coefficient and request limits **before** constructing a family, handle invalid inputs explicitly, and format `BigInteger` values exactly (e.g. invariant decimal text rather than JavaScript numbers). The console runner's enumeration limits are distinct from the interactive input limits.
+
+These results concern finite explicitly supplied matrices, not arbitrary indexed families, reconstruction, stable recovery, causality or physical horizons. The investigation remains open for independent review ([#89](https://github.com/cdcavell/RCDS/issues/89)); the calculator does not satisfy that review. This contract and its tests were drafted with OpenAI ChatGPT assistance at the maintainer's request.
+
 Further RCDS research code goes into `RCDS.Core`, or into separate, clearly named projects listed here as RCDS work. A finite computation is a computational finding, never a proof. Inherited code must not be presented as research output.
 
 See [What is inherited and what is RCDS work](../README.md#what-is-inherited-and-what-is-rcds-work) in the README and the [software laboratory](../docs/software-laboratory.md) document for the scaffold's configuration. The pristine scaffold is kept on the `ncat-baseline` branch.
