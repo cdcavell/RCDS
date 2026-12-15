@@ -8,8 +8,13 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- `docs/investigations/RCDS-006.md`: activated one bounded reproduction of joint injectivity and finite common-kernel reduction for finite-dimensional real linear observations (issue #82), after issue #78 preparation was completed. The maintainer verified Birkhoff and Axler locators in PR #83 and accepted scope and separate activation; all proof obligations remain open, no finding or claim class is added, and RCDS-005 remains open for independent review. Prepared with OpenAI ChatGPT assistance at the maintainer's request; no independent mathematical review claimed.
+
 ### Changed
 
+- Research register, investigation index, README, homepage and scope guidance aligned with RCDS-006 Active; the preparation record preserves the historical assessment and records the accepted disposition. No other investigation or infrastructure is expanded.
 - `docs/rcds-006-preliminary-definitions.md` (issues #78 and #82): an issue #78 preparation record with the sources checked and their exact locators (Birkhoff, *Lattice Theory*, 1948; Axler, *Linear Algebra Done Right*, 4th ed.), the search record and stopping point, the single proposed reproduction target from issue #82 (finite-dimensional linear observations: joint injectivity and a finite subfamily with the same common kernel, at most $n-\dim K_I$ members), the set-theoretic parallel kept as deferred context, a table keeping set-theoretic, linear, approximate, operational, causal and physical layers separate, the relationship to RCDS-005, a proposed maintainer decision and an activation checklist assessment with every item left open. `literature/bibliography.bib` gains `axler2024linear`. Prepared with AI assistance (Anthropic Claude); the locators were checked by an AI agent and then verified by the maintainer (Christopher D. Cavell) on 2026-12-15; the rest of the record is not yet reviewed by the maintainer; not independently reviewed by an external source. RCDS-006 remains Exploratory; no proof, finding or claim class was added.
 - `docs/rcds-006-preliminary-definitions.md` (issue #78, PR #80): the opening note names issue #78 as the current preparation issue alongside the completed planning issue #55; the literature-search scopes are marked as planning possibilities limited, for #78, to the joint-injectivity and finite-separation question; the overlapping first and fourth activation checklist items are assessed together for the same bounded target, with both items retained; an unsuccessful source search requires a maintainer decision before the search is widened or RCDS-006 is activated. RCDS-006 remains Exploratory; no source was checked and no finding was added.
 
