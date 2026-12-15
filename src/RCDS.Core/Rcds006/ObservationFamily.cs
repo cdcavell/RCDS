@@ -80,6 +80,35 @@ public sealed class ObservationFamily
     }
 
     /// <summary>
+    /// Evaluates a single input and returns the exact component and joint results, common kernel and P2
+    /// reduction for a finite family. Intended for interactive and other callers, without running the fixture suite.
+    /// </summary>
+    /// <remarks>
+    /// The caller must bound untrusted input sizes and coefficient magnitudes before constructing a family.
+    /// This operation does not perform exhaustive subfamily enumeration, reconstruction or approximate recovery.
+    /// </remarks>
+    public ObservationAnalysis Analyze(IReadOnlyList<BigInteger> vector)
+    {
+        ArgumentNullException.ThrowIfNull(vector);
+        if (vector.Count != DomainDimension)
+        {
+            throw new ArgumentException($"The vector must have {DomainDimension} coordinates.", nameof(vector));
+        }
+
+        BigInteger[] input = [.. vector];
+        ObservationEvaluation[] components = [.. _observations.Select((observation, index) =>
+            new ObservationEvaluation(index, observation.Apply(input), observation.Kernel))];
+        Subspace fullKernel = CommonKernel();
+        FiniteReduction reduction = ReduceWithCommonKernel(fullKernel);
+        return new ObservationAnalysis(
+            input,
+            components,
+            [.. components.SelectMany(component => component.Output)],
+            fullKernel,
+            reduction);
+    }
+
+    /// <summary>
     /// Runs the P2 construction: start with <c>J = {}</c>; while <c>K_J != K_I</c>, take the first basis vector
     /// <c>v</c> of <c>K_J</c> not in <c>K_I</c> and add the smallest index <c>i</c> with <c>T_i(v) != 0</c>.
     /// </summary>
@@ -94,7 +123,11 @@ public sealed class ObservationFamily
     /// </exception>
     public FiniteReduction ReduceToFiniteSubfamily()
     {
-        Subspace fullKernel = CommonKernel();
+        return ReduceWithCommonKernel(CommonKernel());
+    }
+
+    private FiniteReduction ReduceWithCommonKernel(Subspace fullKernel)
+    {
         List<int> selected = [];
         List<int> kernelDimensions = [DomainDimension];
         var current = Subspace.Whole(DomainDimension);
