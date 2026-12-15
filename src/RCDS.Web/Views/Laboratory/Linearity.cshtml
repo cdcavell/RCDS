@@ -18,7 +18,7 @@
 
 <partial name="_LaboratoryErrors" model="Model.Form.Errors" />
 
-<form class="lab-form" method="get" action="/Laboratory/Rcds005/Linearity" novalidate>
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Linearity" novalidate>
     <div class="lab-field-row lab-field-row-scalar">
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("a", "Scalar a", Model.ValueOf("a", "2"), scalarHint, Model.ErrorFor("a"), "numeric")' />
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "1, 2, 3, 4"), vectorHint, Model.ErrorFor("x"))' />
@@ -29,17 +29,17 @@
     </div>
     <div class="lab-actions">
         <button type="submit">Calculate</button>
-        <a class="lab-button-secondary" href="/Laboratory/Rcds005/Linearity">Reset</a>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Linearity">Reset</a>
     </div>
 </form>
 
 <section class="lab-presets" aria-labelledby="presets-title">
     <h2 id="presets-title">Presets</h2>
     <ul>
-        <li><a href="/Laboratory/Rcds005/Linearity?a=2&amp;x=1,2,3,4&amp;b=-3&amp;y=0,1,-1,2">a = 2, x = (1, 2, 3, 4), b = −3, y = (0, 1, −1, 2)</a></li>
-        <li><a href="/Laboratory/Rcds005/Linearity?a=100&amp;x=1000,-1000,1000,-1000,1000,-1000,1000,-1000&amp;b=100&amp;y=1000,1000,1000,1000,1000,1000,1000,1000">Largest accepted magnitudes</a></li>
-        <li><a href="/Laboratory/Rcds005/Linearity?a=0&amp;x=5,6&amp;b=0&amp;y=-7,8">Zero scalars</a></li>
-        <li><a href="/Laboratory/Rcds005/Linearity?a=1&amp;x=&amp;b=1&amp;y=">Empty vectors (length 0)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=2&amp;x=1,2,3,4&amp;b=-3&amp;y=0,1,-1,2">a = 2, x = (1, 2, 3, 4), b = −3, y = (0, 1, −1, 2)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=100&amp;x=1000,-1000,1000,-1000,1000,-1000,1000,-1000&amp;b=100&amp;y=1000,1000,1000,1000,1000,1000,1000,1000">Largest accepted magnitudes</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=0&amp;x=5,6&amp;b=0&amp;y=-7,8">Zero scalars</a></li>
+        <li><a href="~/Laboratory/Rcds005/Linearity?a=1&amp;x=&amp;b=1&amp;y=">Empty vectors (length 0)</a></li>
     </ul>
 </section>
 

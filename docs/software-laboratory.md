@@ -33,7 +33,7 @@ dotnet restore --locked-mode
 dotnet run --project src/RCDS.Web
 ```
 
-Then open `/Laboratory` on the local address the application prints (the development launch profile uses `https://localhost:7209` or `http://localhost:5195`). The laboratory routes are reachable without signing in; every other route keeps the scaffold's authenticated-by-default policy.
+Then open `/Laboratory` on the local address the application prints (the development launch profile uses `https://localhost:7209` or `http://localhost:5195`). The laboratory routes are reachable without signing in; the application landing page and sign-in page link to the laboratory. Other routes keep their existing scaffold access policies.
 
 | Route | Demonstration | Record |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Then open `/Laboratory` on the local address the application prints (the develop
 
 - Calculations run only in C#. `RCDS.Web/Laboratory/Rcds005Laboratory.cs` calls `EvenOddUnfolding` (split, interleave, squared norm) and `FiniteVectors` (D5 orders, D7 coordinate observations) in `RCDS.Core`, plus one small helper added for this issue, `FiniteLinearCombination` (a x + b y), with its own tests. There is no second engine, and the pages contain no JavaScript.
 - Input uses the equal-factor specialization of D8: even source lengths 0, 2, 4, 6 or 8, integer components from −1000 to 1000 and integer scalars from −100 to 100. Each field is limited to 100 characters before parsing. Odd lengths are rejected with an explanation, since D8's general odd-length truncation is not offered. Malformed, repeated, mismatched and over-limit input is rejected with a message per field; nothing is rounded, truncated or replaced. With these bounds every intermediate value fits in a 64-bit integer, and the core operations use checked arithmetic anyway.
-- Pages are stateless `GET` forms, so each result has a reproducible URL, shown with the inputs, exact outputs and the `RCDS.Core` version in a copyable *reproducibility details* block. Nothing is stored, no cookie is set, and the scaffold's security headers, rate limiting and error handling apply unchanged.
+- Pages are stateless `GET` forms, so each result has a reproducible URL, shown with the inputs, exact outputs and the `RCDS.Core` version in a copyable *reproducibility details* block. The laboratory does not save calculations, set a cookie or collect inputs as research evidence. Responses specify `Cache-Control: no-store`, but query values may still be retained in browser history or host/proxy/request logs (the application disables query-string logging by default). Enter example numbers, not sensitive data. The scaffold's security headers, rate limiting and error handling apply unchanged.
 - Each page links to the record sections it illustrates and states its limits: a finite example proves nothing about ℓ², is not empirical validation, and the observation page is not a physical horizon or causal boundary.
 
 Tests: `tests/RCDS.Core.Tests/Rcds005/FiniteLinearCombinationTests.cs` and `tests/RCDS.Web.Tests/Laboratory/` (parser, known outputs, and endpoint checks for anonymous access, validation, encoding and headers).
@@ -230,7 +230,7 @@ The intentionally anonymous routed endpoint categories are:
 - `GET /External/Challenge` for starting a configured external-provider challenge.
 - `GET /Account/AccessDenied` and `GET /Home/Error/{statusCode?}` so failure handling cannot redirect recursively.
 - `/health`, `/health/live`, and `/health/ready` for infrastructure probes.
-- `GET /Laboratory` and `GET /Laboratory/Rcds005/...`, the stateless interactive laboratory pages (RCDS addition, issue #93; see [above](#interactive-laboratory-issue-93)). They are anonymous by design under issue #93 because they are read-only, side-effect-free and store nothing.
+- `GET /Laboratory` and `GET /Laboratory/Rcds005/...`, the stateless interactive laboratory pages (RCDS addition, issue #93; see [above](#interactive-laboratory-issue-93)). They are anonymous by design under issue #93 because the calculations are read-only and the laboratory has no persistence. GET query values may still be recorded by browser history or host/proxy/request logs.
 
 `POST /Account/Logout` explicitly requires an authenticated user and a valid anti-forgery token. The starter Razor Page, sample API, and newly added routed endpoints inherit authenticated access unless an explicit public-access decision is made.
 

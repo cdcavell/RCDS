@@ -10,11 +10,12 @@ namespace RCDS.Web.Controllers;
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
-/// before any calculation, and nothing is stored, so the pages are anonymous; the rest of the application keeps its
+/// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
 /// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/>, which calls
 /// RCDS.Core. The views only present results.
 /// </remarks>
 [AllowAnonymous]
+[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 [Route("Laboratory")]
 public sealed class LaboratoryController : Controller
 {
@@ -161,5 +162,5 @@ public sealed class LaboratoryController : Controller
     }
 
     private string RequestFor(LaboratoryForm form) =>
-        Request.Path + QueryString.Create(form.Values.Select(pair => KeyValuePair.Create(pair.Key, (string?)pair.Value)));
+        Request.PathBase + Request.Path + QueryString.Create(form.Values.Select(pair => KeyValuePair.Create(pair.Key, (string?)pair.Value)));
 }

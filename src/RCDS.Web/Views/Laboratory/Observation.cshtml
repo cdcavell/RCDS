@@ -19,7 +19,7 @@
 
 <partial name="_LaboratoryErrors" model="Model.Form.Errors" />
 
-<form class="lab-form" method="get" action="/Laboratory/Rcds005/Observation" novalidate>
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Observation" novalidate>
     <div class="lab-field-row">
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "1, 2, 3, 4"), vectorHint, Model.ErrorFor("x"))' />
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "Vector y", Model.ValueOf("y", "1, 2, 9, 4"), vectorHint, Model.ErrorFor("y"))' />
@@ -27,16 +27,16 @@
     <partial name="_LaboratoryField" model='new LaboratoryFieldModel("n", "Prefix length n", Model.ValueOf("n", "2"), "An integer from 0 to the vector length: how many leading coordinates are observed.", Model.ErrorFor("n"), "numeric")' />
     <div class="lab-actions">
         <button type="submit">Calculate</button>
-        <a class="lab-button-secondary" href="/Laboratory/Rcds005/Observation">Reset</a>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Observation">Reset</a>
     </div>
 </form>
 
 <section class="lab-presets" aria-labelledby="presets-title">
     <h2 id="presets-title">Presets</h2>
     <ul>
-        <li><a href="/Laboratory/Rcds005/Observation?x=1,2,3,4&amp;y=1,2,9,4&amp;n=2">x = (1, 2, 3, 4), y = (1, 2, 9, 4), n = 2: observations coincide, vectors differ at index 2</a></li>
-        <li><a href="/Laboratory/Rcds005/Observation?x=1,2,3,4&amp;y=1,2,9,4&amp;n=4">Same vectors, n = 4: the full observation distinguishes them</a></li>
-        <li><a href="/Laboratory/Rcds005/Observation?x=0,0,0,0&amp;y=0,0,0,1&amp;n=0">n = 0: the empty observation distinguishes nothing</a></li>
+        <li><a href="~/Laboratory/Rcds005/Observation?x=1,2,3,4&amp;y=1,2,9,4&amp;n=2">x = (1, 2, 3, 4), y = (1, 2, 9, 4), n = 2: observations coincide, vectors differ at index 2</a></li>
+        <li><a href="~/Laboratory/Rcds005/Observation?x=1,2,3,4&amp;y=1,2,9,4&amp;n=4">Same vectors, n = 4: the full observation distinguishes them</a></li>
+        <li><a href="~/Laboratory/Rcds005/Observation?x=0,0,0,0&amp;y=0,0,0,1&amp;n=0">n = 0: the empty observation distinguishes nothing</a></li>
     </ul>
 </section>
 

@@ -21,24 +21,24 @@
 
 <partial name="_LaboratoryErrors" model="Model.Form.Errors" />
 
-<form class="lab-form" method="get" action="/Laboratory/Rcds005/Order" novalidate>
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Order" novalidate>
     <div class="lab-field-row">
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "0, 0, 1, 0"), vectorHint, Model.ErrorFor("x"))' />
         <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "Vector y", Model.ValueOf("y", "0, 1, 0, 0"), vectorHint, Model.ErrorFor("y"))' />
     </div>
     <div class="lab-actions">
         <button type="submit">Calculate</button>
-        <a class="lab-button-secondary" href="/Laboratory/Rcds005/Order">Reset</a>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Order">Reset</a>
     </div>
 </form>
 
 <section class="lab-presets" aria-labelledby="presets-title">
     <h2 id="presets-title">Presets</h2>
     <ul>
-        <li><a href="/Laboratory/Rcds005/Order?x=0,0,1,0&amp;y=0,1,0,0">Recorded counterexample (P5, truncated): x = (0, 0, 1, 0), y = (0, 1, 0, 0); lexicographic order reverses</a></li>
-        <li><a href="/Laboratory/Rcds005/Order?x=1,-2,3,0&amp;y=2,-1,3,5">Coordinatewise comparable: x = (1, −2, 3, 0), y = (2, −1, 3, 5)</a></li>
-        <li><a href="/Laboratory/Rcds005/Order?x=1,0,0,0&amp;y=0,1,0,0">Coordinatewise incomparable: x = (1, 0, 0, 0), y = (0, 1, 0, 0)</a></li>
-        <li><a href="/Laboratory/Rcds005/Order?x=1,2,3,4&amp;y=1,2,3,4">Equal: x = y = (1, 2, 3, 4)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=0,0,1,0&amp;y=0,1,0,0">Recorded counterexample (P5, truncated): x = (0, 0, 1, 0), y = (0, 1, 0, 0); lexicographic order reverses</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=1,-2,3,0&amp;y=2,-1,3,5">Coordinatewise comparable: x = (1, −2, 3, 0), y = (2, −1, 3, 5)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=1,0,0,0&amp;y=0,1,0,0">Coordinatewise incomparable: x = (1, 0, 0, 0), y = (0, 1, 0, 0)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Order?x=1,2,3,4&amp;y=1,2,3,4">Equal: x = y = (1, 2, 3, 4)</a></li>
     </ul>
 </section>
 

@@ -20,21 +20,21 @@
 
 <partial name="_LaboratoryErrors" model="Model.Form.Errors" />
 
-<form class="lab-form" method="get" action="/Laboratory/Rcds005/Unfold" novalidate>
+<form class="lab-form" method="get" action="~/Laboratory/Rcds005/Unfold" novalidate>
     <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Vector x", Model.ValueOf("x", "3, 4, 0, 12"), "Even length 0 to 8; integers from -1000 to 1000, separated by commas.", Model.ErrorFor("x"))' />
     <div class="lab-actions">
         <button type="submit">Calculate</button>
-        <a class="lab-button-secondary" href="/Laboratory/Rcds005/Unfold">Reset</a>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds005/Unfold">Reset</a>
     </div>
 </form>
 
 <section class="lab-presets" aria-labelledby="presets-title">
     <h2 id="presets-title">Presets</h2>
     <ul>
-        <li><a href="/Laboratory/Rcds005/Unfold?x=3,4,0,12">x = (3, 4, 0, 12)</a></li>
-        <li><a href="/Laboratory/Rcds005/Unfold?x=-7,11,-13,-17,19,-23">Mixed signs: x = (−7, 11, −13, −17, 19, −23)</a></li>
-        <li><a href="/Laboratory/Rcds005/Unfold?x=">Empty vector (length 0)</a></li>
-        <li><a href="/Laboratory/Rcds005/Unfold?x=1,2,3">Odd length (rejected by this interface)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Unfold?x=3,4,0,12">x = (3, 4, 0, 12)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Unfold?x=-7,11,-13,-17,19,-23">Mixed signs: x = (−7, 11, −13, −17, 19, −23)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Unfold?x=">Empty vector (length 0)</a></li>
+        <li><a href="~/Laboratory/Rcds005/Unfold?x=1,2,3">Odd length (rejected by this interface)</a></li>
     </ul>
 </section>
 

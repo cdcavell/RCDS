@@ -1,4 +1,7 @@
 using System.Net;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 using RCDS.Web.Tests.Extensions;
 using RCDS.Web.Tests.Infrastructure;
 
@@ -175,6 +178,78 @@ public sealed class LaboratoryEndpointTests
         Assert.False(response.Headers.Contains("Set-Cookie"));
         Assert.True(response.Headers.Contains("Content-Security-Policy"));
         Assert.True(response.Headers.Contains("X-Content-Type-Options"));
+    }
+
+    [Fact]
+    public async Task LaboratoryLinksAndReproduction_RespectApplicationPathBase()
+    {
+        using var original = CreateShippedConfigurationFactory();
+        using var factory = original.WithWebHostBuilder(builder =>
+            builder.ConfigureServices(services => services.AddSingleton<IStartupFilter, PathBaseStartupFilter>()));
+        using HttpClient client = factory.CreateHttpsClient();
+
+        using HttpResponseMessage response = await client.GetAsync(
+            "/rcds/Laboratory/Rcds005/Norm?x=3,4,0,12",
+            TestContext.Current.CancellationToken);
+        string body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("href=\"/rcds/Laboratory\"", body, StringComparison.Ordinal);
+        Assert.Contains("action=\"/rcds/Laboratory/Rcds005/Norm\"", body, StringComparison.Ordinal);
+        Assert.Contains("href=\"/rcds/Laboratory/Rcds005/Norm?x=\"", body, StringComparison.Ordinal);
+        Assert.Contains("Request: /rcds/Laboratory/Rcds005/Norm?x=3,4,0,12", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("href=\"/Laboratory", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("action=\"/Laboratory", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Calculation_DiscouragesSensitiveInputs_AndIsNotCached()
+    {
+        using var factory = CreateShippedConfigurationFactory();
+        using HttpClient client = factory.CreateHttpsClient();
+
+        using HttpResponseMessage response = await client.GetAsync(
+            "/Laboratory/Rcds005/Norm?x=3,4,0,12",
+            TestContext.Current.CancellationToken);
+        string body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.CacheControl?.NoStore);
+        Assert.Contains("may appear in browser history or request logs", body, StringComparison.Ordinal);
+        Assert.Contains("Do not enter sensitive data", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task SignInPage_LinksToTheAnonymousLaboratory()
+    {
+        string body = await GetBodyAsync("/Account/Login");
+        Assert.Contains("href=\"/Laboratory\"", body, StringComparison.Ordinal);
+        Assert.Contains("Open the RCDS Interactive Laboratory", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task LandingPage_LinksToTheLaboratory_WhenAccessible()
+    {
+        using var factory = ApplicationWebApplicationFactory.CreateAllowingAnonymousAccess();
+        using HttpClient client = factory.CreateHttpsClient();
+        using HttpResponseMessage response = await client.GetAsync("/", TestContext.Current.CancellationToken);
+        string body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("href=\"/Laboratory\"", body, StringComparison.Ordinal);
+        Assert.Contains("Open the RCDS Interactive Laboratory", body, StringComparison.Ordinal);
+    }
+
+    private sealed class PathBaseStartupFilter : IStartupFilter
+    {
+        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next)
+        {
+            return application =>
+            {
+                application.UsePathBase("/rcds");
+                next(application);
+            };
+        }
     }
 
     private static async Task<string> GetBodyAsync(string path)
