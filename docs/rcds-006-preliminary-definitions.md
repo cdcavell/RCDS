@@ -1,6 +1,6 @@
 # RCDS-006: Preliminary observation definitions (planning only)
 
-> **Planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55); not an active investigation record.** RCDS-006 remains **Exploratory** and is the next bounded preparation priority in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The maintainer decision of 2026-12-15 removed RCDS-005 as a programme-wide gate and authorized the preparation described below; it did not activate RCDS-006, create proof obligations or authorize findings. This document supplies candidate definitions and scope controls, not claims of novelty, an approved horizon criterion or an authoritative investigation record.
+> **Planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55) and the current preparation under [issue #78](https://github.com/cdcavell/RCDS/issues/78); not an active investigation record.** RCDS-006 remains **Exploratory** and is the next bounded preparation priority in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The maintainer decision of 2026-12-15 removed RCDS-005 as a programme-wide gate and authorized the preparation described below; it did not activate RCDS-006, create proof obligations or authorize findings. This document supplies candidate definitions and scope controls, not claims of novelty, an approved horizon criterion or an authoritative investigation record.
 
 ## Bounded question and status
 
@@ -122,12 +122,14 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 ## Proposed activation checklist
 
-These are conditions for a separate maintainer decision, not steps completed under issue #55.
+These are conditions for a separate maintainer decision, not steps completed under issue #55 or the preparation under issue #78.
+
+The first and fourth items both require checked primary literature with exact locators. They are assessed together under the current preparation (issue #78); the first is the specific requirement for the selected narrow question and reproduction target, while the fourth covers the broader literature selection and conflict documentation. History of the overlapping wording is preserved.
 
 - [ ] The selected narrow question has checked primary literature with exact locators and a stated reproduction target.
 - [ ] The maintainer explicitly approves activating RCDS-006; the 2026-12-15 decision approves preparation only.
 - [ ] Proposed definitions are reconciled against the then-current RCDS-005 record; each imported claim has a precise link, classification and provisional dependency notice while issue #21 remains open.
-- [ ] Primary literature has been selected and checked with exact locators, with unresolved conflicts documented.
+- [ ] Primary literature has been selected and checked with exact locators, with unresolved conflicts documented. (Assessed together with the first item; see note above.)
 - [ ] The intended domain, admissible observations, recovery strength and any causal/physical structures have been selected or explicitly excluded.
 - [ ] The terms *horizon candidate* and *horizon* are either justified within a bounded question or omitted/renamed.
 - [ ] Bounded questions, including a possible negative outcome, are approved without presuming a result.
@@ -142,5 +144,7 @@ Prepared 2026-12-14 as a draft by **Microsoft 365 Copilot** at the maintainer's 
 Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #55: a table row that the restriction notation broke on GitHub and on the site is repaired, the separations the issue requires for *causal boundary* and the non-implications it requires for observational equivalence are stated explicitly, the limitation modes it lists are named, an open choice on the meaning of *loss* is added, and the links to RCDS-005 P6, its provisional draft conclusions and issue #21 are added. No definition was strengthened and no finding was added. A second revision the same day, also with Claude and following the maintainer's review, corrects the drafting attribution to Microsoft 365 Copilot, labels the two candidate meanings of *loss* as Candidate A and Candidate B, and says that RCDS-005 material is checked again after RCDS-005 is settled rather than "after it closes".
 
 Revised 2026-12-15 with AI assistance (**OpenAI Codex**) at the maintainer's request: records the decision that RCDS-005 no longer blocks bounded preparation; selects joint injectivity and finite separating subfamilies as the narrow preparation question; keeps RCDS-006 Exploratory and requires checked primary literature, precise scoping and a separate activation change; and requires any imported RCDS-005 statement to inherit its provisional review status. No source was checked, no investigation was activated and no finding or proof obligation was added.
+
+Revised 2026-12-15 with AI assistance (Grok) at the maintainer's request, in preparation for issue #78: the opening note now names both the completed planning issue #55 and the current preparation issue #78; the activation checklist notes the overlap between the first and fourth items (both requiring checked primary literature with exact locators) and states that they are assessed together, without deleting history. No literature was checked, no reproduction target was fixed, no investigation was activated and no finding was added.
 
 **Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
