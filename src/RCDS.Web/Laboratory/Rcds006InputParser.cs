@@ -30,20 +30,22 @@ public static class Rcds006InputParser
 
         dimension = 0;
         error = null;
-        // The magnitude bound only guards conversion; the range check below gives the accepted interval.
-        if (!LaboratoryInputParser.TryParseInteger(text, LaboratoryLimits.MaxFieldCharacters, out long value, out string? reason))
+        if (!LaboratoryInputParser.TryReadIntegerToken(text, out string token, out _, out string? reason))
         {
             error = $"{label}: {reason}";
             return false;
         }
 
-        if (value < 0 || value > Rcds006Limits.MaxDomainDimension)
+        // Report the actual domain bound even when a syntactically valid integer overflows Int32.
+        if (!int.TryParse(token, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int value)
+            || value < 0
+            || value > Rcds006Limits.MaxDomainDimension)
         {
-            error = $"{label} must be between 0 and {Rcds006Limits.MaxDomainDimension}; {value} was entered.";
+            error = $"{label} must be between 0 and {Rcds006Limits.MaxDomainDimension}; {token} was entered.";
             return false;
         }
 
-        dimension = (int)value;
+        dimension = value;
         return true;
     }
 

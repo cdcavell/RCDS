@@ -142,6 +142,8 @@ public sealed class LaboratoryEndpointTests
     [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0&v=3", "has 1 coordinate but the domain dimension is n = 2")]
     [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0&v=3,5&w=1", "w has 1 coordinate")]
     [InlineData("/Laboratory/Rcds006/Family?n=7&family=1,0&v=3,5", "between 0 and 6")]
+    [InlineData("/Laboratory/Rcds006/Family?n=101&family=1,0&v=3,5", "between 0 and 6; 101 was entered")]
+    [InlineData("/Laboratory/Rcds006/Family?n=-999999999999999999999&family=1,0&v=3,5", "between 0 and 6; -999999999999999999999 was entered")]
     [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0;;0,1&v=3,5", "is blank")]
     [InlineData("/Laboratory/Rcds006/Family?n=1&family=1;1;1;1;1;1;1;1;1&v=1", "at most 8")]
     [InlineData("/Laboratory/Rcds006/Family?n=2&v=3,5", "Family is missing")]

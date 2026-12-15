@@ -186,30 +186,9 @@ public static class LaboratoryInputParser
     /// <returns><see langword="true"/> when the integer is accepted.</returns>
     public static bool TryParseInteger(string text, int maxMagnitude, out long value, out string? reason)
     {
-        ArgumentNullException.ThrowIfNull(text);
-
         value = 0;
-        reason = null;
-
-        string token = text.Trim();
-        if (token.Length == 0)
+        if (!TryReadIntegerToken(text, out string token, out int digitCount, out reason))
         {
-            reason = "the entry is empty. Enter an integer.";
-            return false;
-        }
-
-        // Digits are bounded before conversion so that no long or culture-specific form reaches the parser.
-        int digitsStart = token[0] is '+' or '-' ? 1 : 0;
-        int digitCount = token.Length - digitsStart;
-        bool allDigits = digitCount > 0;
-        for (int index = digitsStart; index < token.Length && allDigits; index++)
-        {
-            allDigits = char.IsAsciiDigit(token[index]);
-        }
-
-        if (!allDigits)
-        {
-            reason = $"\"{token}\" is not an integer. Use digits with an optional leading sign; decimals, exponents and other symbols are not accepted.";
             return false;
         }
 
@@ -219,6 +198,43 @@ public static class LaboratoryInputParser
         {
             value = 0;
             reason = $"{token} is outside the supported range -{maxMagnitude} to {maxMagnitude}.";
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Validates the shared integer syntax without imposing a numeric range.</summary>
+    /// <param name="text">The raw text, already bounded by the form reader.</param>
+    /// <param name="token">The trimmed token.</param>
+    /// <param name="digitCount">The number of digits, excluding any leading sign.</param>
+    /// <param name="reason">The syntax error on rejection.</param>
+    /// <returns>Whether the token contains digits and at most one leading sign.</returns>
+    internal static bool TryReadIntegerToken(string text, out string token, out int digitCount, out string? reason)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+
+        digitCount = 0;
+        reason = null;
+        token = text.Trim();
+        if (token.Length == 0)
+        {
+            reason = "the entry is empty. Enter an integer.";
+            return false;
+        }
+
+        // Only ASCII digits and an optional leading sign are accepted.
+        int digitsStart = token[0] is '+' or '-' ? 1 : 0;
+        digitCount = token.Length - digitsStart;
+        bool allDigits = digitCount > 0;
+        for (int index = digitsStart; index < token.Length && allDigits; index++)
+        {
+            allDigits = char.IsAsciiDigit(token[index]);
+        }
+
+        if (!allDigits)
+        {
+            reason = $"\"{token}\" is not an integer. Use digits with an optional leading sign; decimals, exponents and other symbols are not accepted.";
             return false;
         }
 

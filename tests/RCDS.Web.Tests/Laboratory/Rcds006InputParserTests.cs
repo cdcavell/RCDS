@@ -12,6 +12,7 @@ public sealed class Rcds006InputParserTests
     [InlineData("0", 0)]
     [InlineData(" 6 ", 6)]
     [InlineData("+2", 2)]
+    [InlineData("000000000002", 2)]
     public void TryParseDimension_AcceptsTheSupportedRange(string text, int expected)
     {
         Assert.True(Rcds006InputParser.TryParseDimension(text, "n", out int dimension, out string? error));
@@ -22,6 +23,10 @@ public sealed class Rcds006InputParserTests
     [Theory]
     [InlineData("7", "between 0 and 6; 7 was entered")]
     [InlineData("-1", "between 0 and 6; -1 was entered")]
+    [InlineData("101", "between 0 and 6; 101 was entered")]
+    [InlineData("-101", "between 0 and 6; -101 was entered")]
+    [InlineData("2147483648", "between 0 and 6; 2147483648 was entered")]
+    [InlineData("-999999999999999999999", "between 0 and 6; -999999999999999999999 was entered")]
     [InlineData("2.0", "not an integer")]
     [InlineData("", "empty")]
     public void TryParseDimension_RejectsUnsupportedValues(string text, string expected)
