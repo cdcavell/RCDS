@@ -24,9 +24,9 @@ The generated solution includes a production-oriented baseline for common web ap
 
 ## Interactive laboratory (issue #93)
 
-*RCDS addition, not scaffold text.* Stage 1 of the interactive laboratory ([issue #93](https://github.com/cdcavell/RCDS/issues/93)) adds a laboratory landing page and an RCDS-005 finite unfolding explorer to `RCDS.Web`. The maintainer requested this narrow presentation task; it adds no proof obligation, review, classification or status change to [RCDS-005](investigations/RCDS-005.md), whose results remain provisional pending independent review ([issue #21](https://github.com/cdcavell/RCDS/issues/21)). Every page is labelled *finite-dimensional computational demonstration; independent human review pending (#21)*.
+*RCDS addition, not scaffold text.* The interactive laboratory in `RCDS.Web` presents exact finite computations from both active investigations. Stage 1 ([issue #93](https://github.com/cdcavell/RCDS/issues/93)) provides the shared landing page and RCDS-005 finite unfolding explorer; Stage 2 ([issue #91](https://github.com/cdcavell/RCDS/issues/91)) delivers the shared RCDS-006 computational artifact, and Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) integrates the [RCDS-006 joint observation explorer](#rcds-006-joint-observation-explorer-issue-94). These educational interfaces do not change the mathematical records or review status (RCDS-005 [#21](https://github.com/cdcavell/RCDS/issues/21), RCDS-006 [#89](https://github.com/cdcavell/RCDS/issues/89)). The pages display their respective provisional finite-demonstration labels.
 
-**Run it locally.** GitHub Pages serves only static files and cannot run ASP.NET Core, so the laboratory is not deployed and the project site has no calculator link. Public hosting is a separate decision, not part of Stage 1.
+**Run it locally.** The [project site laboratory guide](https://cdcavell.github.io/RCDS/#laboratory) is informational. GitHub Pages serves only static files and does not host the ASP.NET Core calculators. Public hosting remains a separate decision. From the repository root:
 
 ```powershell
 dotnet restore --locked-mode
@@ -37,7 +37,7 @@ Then open `/Laboratory` on the local address the application prints (the develop
 
 | Route | Demonstration | Record |
 | --- | --- | --- |
-| `/Laboratory` | Landing page | |
+| `/Laboratory` | Shared landing page for both explorers | |
 | `/Laboratory/Rcds005` | Explorer overview: definitions, conventions, limits | D4, D8 |
 | `/Laboratory/Rcds005/Unfold` | Split x into E(x), O(x), recompose with J, compare every component | D4, D8; P1–P3 |
 | `/Laboratory/Rcds005/Norm` | Exact squared-norm decomposition, for example x = (3, 4, 0, 12): 169 = 9 + 160 | D3, D8; P2 |
@@ -249,7 +249,7 @@ The intentionally anonymous routed endpoint categories are:
 - `GET /External/Challenge` for starting a configured external-provider challenge.
 - `GET /Account/AccessDenied` and `GET /Home/Error/{statusCode?}` so failure handling cannot redirect recursively.
 - `/health`, `/health/live`, and `/health/ready` for infrastructure probes.
-- `GET /Laboratory` and `GET /Laboratory/Rcds005/...`, the stateless interactive laboratory pages (RCDS addition, issue #93; see [above](#interactive-laboratory-issue-93)). They are anonymous by design under issue #93 because the calculations are read-only and the laboratory has no persistence. GET query values may still be recorded by browser history or host/proxy/request logs.
+- `GET /Laboratory` and the `GET /Laboratory/Rcds005` and `GET /Laboratory/Rcds006` routes and their explorer subroutes, the stateless interactive laboratory pages (RCDS addition, issues #93 and #94; see [above](#interactive-laboratory-issue-93)). They are anonymous by design because the calculations are read-only and the laboratory has no persistence. GET query values may still be recorded by browser history or host/proxy/request logs.
 
 `POST /Account/Logout` explicitly requires an authenticated user and a valid anti-forgery token. The starter Razor Page, sample API, and newly added routed endpoints inherit authenticated access unless an explicit public-access decision is made.
 
