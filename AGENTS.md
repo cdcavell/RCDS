@@ -30,7 +30,7 @@ GitHub issues are execution units. The investigation record is the authority: a 
 ## Scope
 
 - Infrastructure is frozen: no new workflows, release mechanisms, badges, governance documents or documentation frameworks unless a research need exposes a gap. Dependency and security maintenance continues. Maintainer-approved exceptions are listed in the [current priority](RESEARCH_STATUS.md#current-priority).
-- Follow the current priority in `RESEARCH_STATUS.md`. RCDS-005 remains active for independent review but no longer blocks bounded RCDS-006 preparation. Do not activate RCDS-006 or expand another investigation without the separate maintainer decision and record change required there.
+- Follow the current priority in `RESEARCH_STATUS.md`. RCDS-005 remains active for independent review; RCDS-006 is active for the single bounded reproduction in issue #82. Do not expand RCDS-006 or activate another investigation without a separate maintainer decision and the record change required there.
 
 ## Implementation language
 
