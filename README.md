@@ -10,16 +10,16 @@ Project site: <https://cdcavell.github.io/RCDS/>
 
 ## Start here: the current mathematical result
 
-RCDS has one active investigation, RCDS-005, and no validated findings. This section restates its [record](docs/investigations/RCDS-005.md) as of 2026-12-13 for readers who want the mathematics first. The record is authoritative and wins on any difference. Everything below is provisional: **no person other than those who produced the arguments has checked them.**
+RCDS has one active investigation, RCDS-005, and no validated findings. This section restates its [record](docs/investigations/RCDS-005.md) as of 2026-12-15 for readers who want the mathematics first. The record is authoritative and wins on any difference. Everything below is provisional: **no person other than those who produced the arguments has checked them.**
 
 - **Question.** Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? ([Question](docs/investigations/RCDS-005.md#question))
 - **Construction.** On $\ell^2$ (real sequences indexed from $0$), $u(x) = ((x_0, x_2, x_4, \dots), (x_1, x_3, x_5, \dots))$, with the interleaving map $J$ as candidate inverse. $\ell^2 \times \ell^2$ carries the Hilbert direct-sum norm $\sqrt{\|y\|^2 + \|z\|^2}$. Two pairs of orders are compared: coordinatewise/product (primary) and lexicographic. These are recorded choices, not axioms. ([Definitions D1 to D8](docs/investigations/RCDS-005.md#definitions-and-assumptions))
 - **Provisional result, if the arguments are correct.** $u$ is a linear bijection onto $\ell^2 \times \ell^2$ with inverse $J$; it preserves the direct-sum norm and inner product but not the max or sum product norms (counterexample); $u$ and $J$ are Fréchet $C^\infty$; $u$ is an order isomorphism for the coordinatewise/product orders and neither preserves nor reflects the lexicographic orders (counterexample). No finite family of coordinate projections recovers every $x$, while all finite prefixes together do. ([Draft conclusions](docs/investigations/RCDS-005.md#draft-conclusions-issue-22-provisional))
-- **How each claim is classified.** P1 and P4 are provisional reproductions of results in Dieudonné; P2, P3 and the coordinatewise part of P5 are *proved, source not located*, with no originality inferred; the positive part of P6 is *derived from local definitions*; the failures are counterexamples. None is put forward as new. ([Proof obligations](docs/investigations/RCDS-005.md#proof-obligations), [claim classification](docs/research-methodology.md#claim-classification))
-- **What remains unverified.** Reviews so far are maintainer self-reviews and AI reviews; independent review by a person ([issue #21](https://github.com/cdcavell/RCDS/issues/21)) is open, and the source locators have not been checked by a person. The finite checks run on $\{-1, 0, 1\}^N$ for $N \le 6$; they illustrate the results and prove none of them. ([Review status](docs/investigations/RCDS-005.md#review-status))
+- **How each claim is classified.** P1 and P4 are provisional reproductions of results in Dieudonné; P2, P3 and the coordinatewise part of P5 are *proved, source not located*, with no originality inferred; the positive part of P6 is *derived from local definitions*; the failures are counterexamples. Here *source not located* records the outcome of the bounded search, not a suggestion that the elementary construction is absent from the literature. None is put forward as new. ([Proof obligations](docs/investigations/RCDS-005.md#proof-obligations), [claim classification](docs/research-methodology.md#claim-classification))
+- **What remains unverified.** Reviews so far are maintainer self-reviews and AI reviews; independent review by a person ([issue #21](https://github.com/cdcavell/RCDS/issues/21)) is open, and the source locators have not been checked by a person. The finite checks (exhaustive on $\{-1, 0, 1\}^N$ for $N \le 6$, targeted boundary tests, and 1,000 fixed-seed generated cases per property for even lengths up to 64) illustrate the results and prove none of them. ([Review status](docs/investigations/RCDS-005.md#review-status))
 - **What would overturn it.** An error in any argument found on review, a sequence in $\ell^2$ whose even or odd part is not square-summable, or a pair $x \le x'$ for which $u(x) \le u(x')$ fails (or the converse) under the coordinatewise/product orders. A source that already states a result would change its classification to *reproduction*, not its truth. A negative, modest or already-known outcome is recorded as a valid completion.
 - **What it does not show.** Novelty; anything about iterating $u$ or about orders, norms or index sets the record did not choose; and any physical, causal, temporal or philosophical claim. The coordinatewise order is a partial order on sequences, not a causal order.
-- **Why it matters to the programme.** Whether RCDS-005 informs RCDS-003, RCDS-006 or RCDS-007 is undecided. The draft conclusions propose that RCDS-003 would need new obligations, that RCDS-006 gains a mathematical example only, and that RCDS-007 has no material connection; that is a proposal awaiting maintainer decision.
+- **Why it matters to the programme.** The maintainer accepted the draft's bounded programme comparison on 2026-12-15: RCDS-005 offers motivation only for RCDS-003 until new categorical obligations exist, supplies RCDS-006 with a mathematical example only, and has no material connection to RCDS-007. RCDS-005 remains provisional pending independent review; any later use must say so.
 
 **Why a possibly already-known construction is a useful first specimen.** RCDS-005 is small and concrete. It runs the whole research process end to end on one map: fixed definitions, a bounded literature search, written proofs, counterexamples, finite checks and review. It also separates properties that are easy to run together, such as norm preservation, smoothness and order preservation, and shows that the order result depends on which order is chosen. If the construction turns out to be textbook material, the specimen has still tested whether the process records that honestly, and it gives later investigations a baseline whose status is recorded instead of assumed. None of this is a claim that RCDS-005 is a mathematical contribution.
 
@@ -36,7 +36,7 @@ The working question is whether a structure can be described by reversible recur
 | RCDS-003 | Endofunctor fixed points | Planned |
 | RCDS-004 | Causal orders and spacetime | Planned |
 | RCDS-005 | Ordered Hilbert-space unfolding | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) |
-| RCDS-006 | Observation and horizons | Exploratory |
+| RCDS-006 | Observation and horizons | Exploratory: next preparation priority |
 | RCDS-007 | Relational time | Exploratory |
 
 These topics may turn out to be connected, but that connection is a motivation, not a result. Until investigations show it, the broader unification is not evidence for anything.
@@ -45,21 +45,21 @@ To find the current document for each investigation, see [Investigation planning
 
 ## Current maturity and what is not claimed
 
-RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)), and the other investigations are at the planning stage. At present the repository records:
+RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); RCDS-006 is the next preparation priority and remains Exploratory; the other investigations remain at the planning stage. At present the repository records:
 
 - **No validated findings.**
 - **No original theorem**, and no claim that any project question is open in the wider literature.
 - **No physical prediction.** Mathematical consistency alone is not empirical confirmation.
 - **No completed reproduction** of a published result.
-- **No validated computational implementation.** The only RCDS-specific code is the RCDS-005 finite sanity checks in `src/RCDS.Core`, which illustrate finite cases and prove nothing. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics (see [inherited scaffold](#inherited-application-scaffold)).
+- **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens and tests in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional result. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics (see [inherited scaffold](#inherited-application-scaffold)).
 
 The current release, `v0.0.0-alpha-1`, is a pre-release of research infrastructure and governance. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
 
-## Current priority: RCDS-005
+## Current priority: RCDS-006 preparation
 
-The repository has enough infrastructure to support serious work, so the next step is research, not more machinery. **Completing RCDS-005 (ordered Hilbert-space unfolding) is the gatekeeper for the rest of the programme.** It means proving or disproving the stated properties, identifying what is already established in the literature, and stating plainly what the construction does and does not demonstrate. Only then will it be decided whether RCDS-005 informs RCDS-003, RCDS-006 or RCDS-007.
+The repository has enough infrastructure to support serious work, so the next step is research, not more machinery. RCDS-005 remains active while it awaits independent human review, but it no longer blocks bounded preparation of RCDS-006. Further RCDS-005 tests are frozen unless review or a defect exposes a need.
 
-A modest, non-novel or negative result is an acceptable outcome. New workflows, release mechanisms, badges and governance documents are frozen until a research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority) in the research status and the [RCDS-005 record](docs/investigations/RCDS-005.md).
+RCDS-006 remains Exploratory. Its next step is to select and check primary literature and scope one mathematical reproduction about when individually non-injective observations jointly recover their input, keeping finite versus infinite families and set-theoretic versus linear formulations separate. Activation still requires a separate maintainer-approved record change. New workflows, release mechanisms, badges and governance documents remain frozen until an active research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority), the [RCDS-005 record](docs/investigations/RCDS-005.md) and the [RCDS-006 planning draft](docs/rcds-006-preliminary-definitions.md).
 
 ## Further reading
 

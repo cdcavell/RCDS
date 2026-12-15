@@ -1,6 +1,6 @@
 # RCDS-001: Preliminary causality terminology (planning only)
 
-> **Deferred planning draft for [issue #56](https://github.com/cdcavell/RCDS/issues/56); not an active investigation record.** RCDS-001 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This draft does not open or expand RCDS-001 under the [scope rule in AGENTS.md](../AGENTS.md#scope), authorize a reproduction, or establish any finding.
+> **Deferred planning draft for [issue #56](https://github.com/cdcavell/RCDS/issues/56); not an active investigation record.** RCDS-001 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-001 under the [scope rule in AGENTS.md](../AGENTS.md#scope), authorize a reproduction, or establish any finding.
 
 ## Bounded question
 
@@ -139,14 +139,14 @@ No construction is selected, reconstructed or tested here. The future investigat
 5. Is a dependency or causal relation needed, and on which carrier? Which order conventions, if any, apply?
 6. Is an operational interpretation necessary, or can the question remain entirely formal? What would justify any later comparison across levels?
 7. Can one source construction be selected with explicit hypotheses and an independently checkable reproduction criterion? What is excluded from that selection?
-8. Does the settled RCDS-005 outcome affect the scope? No mathematical dependency on its definitions, results, order choices or computational observations is assumed in this draft.
+8. Does the then-current RCDS-005 outcome affect the scope? No mathematical dependency on its definitions, results, order choices or computational observations is assumed in this draft.
 9. Would a negative answer, failed reconstruction or lack of relevant source terminology require revising or abandoning the proposed scope?
 
 ## Proposed activation checklist
 
 This planning document is complete as a terminology and scope draft only; it does not authorize research. Before creating or activating an authoritative `docs/investigations/RCDS-001.md` record:
 
-1. Confirm that RCDS-005 has been settled under its own research process, with its outcome recorded in [its record](investigations/RCDS-005.md). Reconcile this draft with that outcome; revise or discard it if necessary.
+1. If RCDS-001 would use RCDS-005, identify the exact statement and revision in [its record](investigations/RCDS-005.md), carry forward its provisional review status while issue #21 is open, and revise or discard the dependency if necessary.
 2. Obtain explicit maintainer authorization for RCDS-001 activation and the scope of the source review and reproduction preparation. No issue closure or merge of this draft substitutes for that authorization.
 3. Check the primary source and relevant literature, record exact locators, and replace or confirm the source-dependent placeholders. Select a single construction under the R1 selection rule, or return to the maintainer if none is suitable.
 4. Record the chosen setting, hypotheses and reproduction test, including failure criteria. Keep categorical, computational, relational and physical interpretations separate.
@@ -161,3 +161,5 @@ Drafted on 2026-12-14 by OpenAI ChatGPT at Christopher D. Cavell's request, foll
 Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #56: the type-separation checklist now states the issue's prohibition that categorical direction is time, and separates operational interpretation from formal categorical structure, as the issue's glossary item 8 requires; the RCDS-005 references in the unresolved choices and activation criteria are worded as "settled" with its outcome recorded, and no longer name a specific RCDS-005 order. No definition was strengthened, the source was not checked, and no finding was added.
 
 **Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
+
+**Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. RCDS-001 remains deferred; RCDS-005 settlement is no longer an activation prerequisite, but any later dependency must cite the exact RCDS-005 statement and inherit its provisional review status. No source was checked and no finding or status changed.

@@ -55,7 +55,7 @@
     <section id="start-here" class="section">
       <div class="wrap">
         <h2>Start here: the current mathematical result</h2>
-        <p>RCDS has one active investigation, RCDS-005, and no validated findings. This summary restates its <a href="docs/investigations/RCDS-005.html">record</a> as of 2026-12-13; the record is authoritative. Everything here is provisional: <strong>no person other than those who produced the arguments has checked them.</strong></p>
+        <p>RCDS has one active investigation, RCDS-005, and no independently validated findings. RCDS-006 is the next preparation priority and remains Exploratory. This summary restates the RCDS-005 <a href="docs/investigations/RCDS-005.html">record</a> as of 2026-12-15; the record is authoritative. Everything here is provisional: <strong>no person other than those who produced the arguments has checked them.</strong></p>
         <dl class="summary">
           <dt>Question</dt>
           <dd>Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? (<a href="docs/investigations/RCDS-005.html#question">question</a>)</dd>
@@ -64,13 +64,13 @@
           <dt>Provisional result</dt>
           <dd>If the arguments are correct, <em>u</em> is a linear bijection with inverse <em>J</em> that preserves the direct-sum norm (not the max or sum norms), is Fr&eacute;chet <em>C</em><sup>&infin;</sup> with a <em>C</em><sup>&infin;</sup> inverse, and is an order isomorphism for the coordinatewise/product orders. For the lexicographic orders it neither preserves nor reflects order (counterexample). None of this is put forward as new. (<a href="docs/investigations/RCDS-005.html#draft-conclusions-issue-22-provisional">draft conclusions</a>)</dd>
           <dt>How each claim is classified</dt>
-          <dd>P1 and P4 are provisional reproductions of results in Dieudonn&eacute;. P2, P3 and the coordinatewise part of P5 are <em>proved, source not located</em>, with no originality inferred. The positive part of P6 is <em>derived from local definitions</em>, and the failures are counterexamples. (<a href="docs/investigations/RCDS-005.html#proof-obligations">proof obligations</a>, <a href="docs/research-methodology.html#claim-classification">claim classification</a>)</dd>
+          <dd>P1 and P4 are provisional reproductions of results in Dieudonn&eacute;. P2, P3 and the coordinatewise part of P5 are <em>proved, source not located</em>, with no originality inferred. That phrase records the bounded search outcome for an elementary standard construction; it does not suggest that the result is absent from the literature. The positive part of P6 is <em>derived from local definitions</em>, and the failures are counterexamples. (<a href="docs/investigations/RCDS-005.html#proof-obligations">proof obligations</a>, <a href="docs/research-methodology.html#claim-classification">claim classification</a>)</dd>
           <dt>What remains unverified</dt>
-          <dd>Reviews so far are maintainer self-reviews and AI reviews; independent review by a person is open (<a href="https://github.com/cdcavell/RCDS/issues/21">issue #21</a>). The finite checks cover &#123;&minus;1, 0, 1&#125;<sup><em>N</em></sup> for <em>N</em> &le; 6 and illustrate the results without proving them. (<a href="docs/investigations/RCDS-005.html#review-status">review status</a>)</dd>
+          <dd>Reviews so far are maintainer self-reviews and AI reviews; independent review by a person is open (<a href="https://github.com/cdcavell/RCDS/issues/21">issue #21</a>). The finite checks (exhaustive on &#123;&minus;1, 0, 1&#125;<sup><em>N</em></sup> for <em>N</em> &le; 6, targeted boundary tests, and 1,000 fixed-seed generated cases per property for even lengths up to 64) illustrate the results without proving them. (<a href="docs/investigations/RCDS-005.html#review-status">review status</a>)</dd>
           <dt>What would overturn it</dt>
           <dd>An error found in any argument, or a concrete counterexample to a stated property. A negative, modest or already-known outcome is recorded as a valid completion.</dd>
           <dt>What it does not show</dt>
-          <dd>Novelty, or any physical, causal, temporal or philosophical claim. The coordinatewise order is a partial order on sequences, not a causal order. Whether RCDS-005 informs the other investigations is a proposal awaiting maintainer decision.</dd>
+          <dd>Novelty, or any physical, causal, temporal or philosophical claim. The coordinatewise order is a partial order on sequences, not a causal order. The maintainer accepted that RCDS-005 supplies RCDS-006 with a provisional mathematical example only, offers motivation only for RCDS-003 until new obligations exist, and has no material connection to RCDS-007.</dd>
         </dl>
         <p class="note">Why study a construction that may already be known: it is small enough to run the whole process on one map, from definitions and literature to proofs, counterexamples, finite checks and review, and it separates properties that are easy to run together, such as norm, smoothness and order. See the <a href="https://github.com/cdcavell/RCDS#start-here-the-current-mathematical-result">README</a> for the full summary.</p>
       </div>
@@ -87,7 +87,7 @@
           </div>
           <div>
             <h3>Current status</h3>
-            <p>Early stage, established December 2026: RCDS-005 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>), and the other investigations are at the planning stage. No original theorem, physical prediction, completed reproduction or validated computational implementation is claimed yet, and no validated findings are recorded. The only RCDS-specific code is the RCDS-005 finite sanity checks, which illustrate finite cases and prove nothing.</p>
+            <p>Early stage, established December 2026: RCDS-005 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>); RCDS-006 is the next preparation priority and remains Exploratory; the other investigations remain at the planning stage. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded. The RCDS-specific code implements finite RCDS-005 specimens and tests, which prove nothing about the infinite-dimensional result.</p>
             <p>The guiding line above is a research motivation, not a proved universal statement.</p>
           </div>
         </div>
@@ -109,7 +109,7 @@
               <tr><td>RCDS-003</td><td>Endofunctor fixed points</td><td><span class="tag">Planned</span></td></tr>
               <tr><td>RCDS-004</td><td>Causal orders and spacetime</td><td><span class="tag">Planned</span></td></tr>
               <tr><td>RCDS-005</td><td>Ordered Hilbert-space unfolding</td><td><span class="tag accent">Active</span>: open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>)</td></tr>
-              <tr><td>RCDS-006</td><td>Observation and horizons</td><td><span class="tag muted">Exploratory</span></td></tr>
+              <tr><td>RCDS-006</td><td>Observation and horizons</td><td><span class="tag muted">Exploratory</span>: next preparation priority</td></tr>
               <tr><td>RCDS-007</td><td>Relational time</td><td><span class="tag muted">Exploratory</span></td></tr>
             </tbody>
           </table>

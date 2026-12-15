@@ -1,10 +1,12 @@
 # RCDS-006: Preliminary observation definitions (planning only)
 
-> **Deferred planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55); not an active investigation record.** RCDS-006 remains **Exploratory** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. It does not open or expand RCDS-006 under the [scope rule in AGENTS.md](../AGENTS.md#scope). This document supplies candidate definitions and decisions for a later maintainer review, not findings, claims of novelty, proof obligations, an approved horizon criterion, or authorization to start RCDS-006.
+> **Planning draft for [issue #55](https://github.com/cdcavell/RCDS/issues/55); not an active investigation record.** RCDS-006 remains **Exploratory** and is the next bounded preparation priority in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The maintainer decision of 2026-12-15 removed RCDS-005 as a programme-wide gate and authorized the preparation described below; it did not activate RCDS-006, create proof obligations or authorize findings. This document supplies candidate definitions and scope controls, not claims of novelty, an approved horizon criterion or an authoritative investigation record.
 
 ## Bounded question and status
 
 What must be specified before asking: **Under what additional conditions, if any, may a mathematically specified observation limitation qualify as a horizon?** The eventual answer may be that no relevant observation limitation qualifies. This draft does not attempt to answer it.
+
+**Selected narrow preparation question (maintainer decision, 2026-12-15).** Before any causal or horizon question, select and check primary literature for a mathematical reproduction asking: given a family of observation maps with a common domain, when can non-injective members have an injective joint map, and under what additional hypotheses does some finite subfamily already separate every pair? The preparation must distinguish set-theoretic maps from linear maps, finite from infinite families, pair-dependent finite witnesses from one uniformly separating finite family, and exact recovery from approximate or operational recovery. This is a literature-and-scope task only; it states no theorem and assigns no claim class.
 
 All formulas below are **proposed local, exact, set-theoretic conventions**, unless specifically marked *pending*. They are not attributed to checked literature, and their use here is not an assertion of novelty or of external validation. In particular, the word *observation* is a name for a map, not a statement that the map is physically available to an observer. No topology, order, measure, norm, computational model, observer, causal relation, or resource budget is implicit.
 
@@ -90,7 +92,7 @@ In particular, the invalid rule "$\ker O\ne\{0\}$ implies horizon" must not be i
 
 ## Provisional relationship to RCDS-005
 
-[RCDS-005 D7](investigations/RCDS-005.md#d7-observations-and-their-comparison) currently defines identity observation, finite coordinate projections, full joint coordinate observations, and exact set-theoretic recoverability. Its [P6 observation comparison](investigations/RCDS-005.md#p6-observation-comparison) works these out for $\ell^2$, and its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) propose that RCDS-005 supplies RCDS-006 with a mathematical example only; that proposal awaits maintainer decision and has not been reviewed by a person. These are **potential examples only**, not imported RCDS-006 results. The RCDS-005 record is still Active and its independent review (issue #21) remains open as of this draft; the eventual settled version, precise definition/result anchors, classification and limitations must be checked again **after RCDS-005 is settled**. No RCDS-005 observation result is an example of a causal/physical horizon by default.
+[RCDS-005 D7](investigations/RCDS-005.md#d7-observations-and-their-comparison) currently defines identity observation, finite coordinate projections, full joint coordinate observations, and exact set-theoretic recoverability. Its [P6 observation comparison](investigations/RCDS-005.md#p6-observation-comparison) works these out for $\ell^2$. The [2026-12-15 maintainer decision](investigations/RCDS-005.md#maintainer-decision-after-issue-22-2026-12-15) accepts the bounded conclusion that this supplies RCDS-006 with a mathematical example only. These are **potential examples only**, not imported RCDS-006 results. RCDS-005 remains Active and its independent review (issue #21) remains open; any later import must cite the precise definition/result anchors and limitations and must inherit that provisional review status. No RCDS-005 observation result is an example of a causal or physical horizon by default.
 
 In particular, a projection's fiber is not an internal observer, its coordinates are not causal signals, and no continuity, computability, measurement cost or finite precision may be inserted silently into RCDS-005's set-theoretic convention. If RCDS-005 changes its domain, maps, comparison relation or conclusions, revise or supersede this planning document rather than making it fit.
 
@@ -122,9 +124,9 @@ In particular, a projection's fiber is not an internal observer, its coordinates
 
 These are conditions for a separate maintainer decision, not steps completed under issue #55.
 
-- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded.
-- [ ] The maintainer explicitly approves starting RCDS-006; **this issue and draft do not approve it**.
-- [ ] Proposed definitions are reconciled against the final RCDS-005 record; each imported claim has a precise link and classification.
+- [ ] The selected narrow question has checked primary literature with exact locators and a stated reproduction target.
+- [ ] The maintainer explicitly approves activating RCDS-006; the 2026-12-15 decision approves preparation only.
+- [ ] Proposed definitions are reconciled against the then-current RCDS-005 record; each imported claim has a precise link, classification and provisional dependency notice while issue #21 remains open.
 - [ ] Primary literature has been selected and checked with exact locators, with unresolved conflicts documented.
 - [ ] The intended domain, admissible observations, recovery strength and any causal/physical structures have been selected or explicitly excluded.
 - [ ] The terms *horizon candidate* and *horizon* are either justified within a bounded question or omitted/renamed.
@@ -138,5 +140,7 @@ No proof obligations, findings, experiments, simulation, code, working-paper tex
 Prepared 2026-12-14 as a draft by **Microsoft 365 Copilot** at the maintainer's request for issue #55, using the issue text and the repository's existing policies and RCDS-005 definitions. This is substantive AI-assisted drafting, **not independent mathematical or literature review**. Christopher D. Cavell retains responsibility for deciding whether to accept, revise or activate any future investigation.
 
 Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #55: a table row that the restriction notation broke on GitHub and on the site is repaired, the separations the issue requires for *causal boundary* and the non-implications it requires for observational equivalence are stated explicitly, the limitation modes it lists are named, an open choice on the meaning of *loss* is added, and the links to RCDS-005 P6, its provisional draft conclusions and issue #21 are added. No definition was strengthened and no finding was added. A second revision the same day, also with Claude and following the maintainer's review, corrects the drafting attribution to Microsoft 365 Copilot, labels the two candidate meanings of *loss* as Candidate A and Candidate B, and says that RCDS-005 material is checked again after RCDS-005 is settled rather than "after it closes".
+
+Revised 2026-12-15 with AI assistance (**OpenAI Codex**) at the maintainer's request: records the decision that RCDS-005 no longer blocks bounded preparation; selects joint injectivity and finite separating subfamilies as the narrow preparation question; keeps RCDS-006 Exploratory and requires checked primary literature, precise scoping and a separate activation change; and requires any imported RCDS-005 statement to inherit its provisional review status. No source was checked, no investigation was activated and no finding or proof obligation was added.
 
 **Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.

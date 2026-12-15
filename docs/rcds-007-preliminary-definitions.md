@@ -1,6 +1,6 @@
 # RCDS-007: Preliminary relational-time terminology (planning only)
 
-> **Deferred planning draft for [issue #57](https://github.com/cdcavell/RCDS/issues/57); not an active investigation record.** RCDS-007 remains **Exploratory** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This draft does not open or expand RCDS-007 under the [scope rule in AGENTS.md](../AGENTS.md#scope), define a temporal measure, state an emergence theorem, select a physical model or authorize substantive research.
+> **Deferred planning draft for [issue #57](https://github.com/cdcavell/RCDS/issues/57); not an active investigation record.** RCDS-007 remains **Exploratory** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-007 under the [scope rule in AGENTS.md](../AGENTS.md#scope), define a temporal measure, state an emergence theorem, select a physical model or authorize substantive research.
 
 ## Bounded question
 
@@ -149,13 +149,13 @@ Each of the following is an acceptable outcome for a future investigation and wo
 
 | Item | What this draft takes from it | What is not imported |
 | --- | --- | --- |
-| [RCDS-005 record](investigations/RCDS-005.md) | The record is still Active, and its independent review (issue #21) remains open as of this draft. Its D1 assumes the natural order of $\mathbb{N}$ on indices. Its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) propose that RCDS-005 has no material connection to RCDS-007, because nothing in D1 to D8 or P1 to P7 involves time or a temporal order and the index order is assumed, not derived. That classification is a proposal awaiting maintainer decision; it has not been reviewed by a person and is not settled. | No natural-number indexing, order, unfolding or observation from RCDS-005 is treated as evidence of time. The audit items above are offered as a checklist for later candidate structures only. |
+| [RCDS-005 record](investigations/RCDS-005.md) | The record is still Active, and its independent review (issue #21) remains open. Its D1 assumes the natural order of $\mathbb{N}$ on indices. The [2026-12-15 maintainer decision](investigations/RCDS-005.md#maintainer-decision-after-issue-22-2026-12-15) accepts the bounded conclusion that RCDS-005 has no material connection to RCDS-007, because nothing in D1 to D8 or P1 to P7 involves time or a temporal order and the index order is assumed, not derived. The underlying mathematics remains provisionally reviewed. | No natural-number indexing, order, unfolding or observation from RCDS-005 is treated as evidence of time. The audit items above are offered as a checklist for later candidate structures only. |
 | [RCDS-001 planning draft](rcds-001-preliminary-definitions.md) | The *temporal order* label, and the separations between iteration index, arrow direction, composition and time. | No categorical notion of causality or composition is read as temporal. |
 | [RCDS-004 planning draft](rcds-004-preliminary-definitions.md) | The order vocabulary, and the category errors of reading an index order as time order or causal precedence. | No order or causal-set structure is given a temporal reading. |
 | [RCDS-006 planning draft](rcds-006-preliminary-definitions.md) | The separation of a mathematical observation map from a physical observer. | Observation maps and their fibers are not treated as records, clocks or temporal limits. |
 | [RCDS-002](rcds-002-preliminary-definitions.md) and [RCDS-003](rcds-003-preliminary-definitions.md) planning drafts | RCDS-002's iteration depths $0,1,\dots,n$ are an example of an ordered index (audit item A1). RCDS-003 lists a categorical fixed point read as a temporal process among its prohibited equivalences. | Neither iteration depth nor any fixed-point construction is read as time. |
 
-After RCDS-005 is settled and RCDS-007 is explicitly activated, any proposed link from an RCDS structure to a temporal notion would be checked against the [non-circularity audit](#non-circularity-audit) and the [minimum evidence](#minimum-evidence-for-a-derivation-claim) above. If no RCDS input is suitable, RCDS-007 can still be pursued as a bounded survey of existing approaches, as its register entry proposes, or revised or discarded; no connection is forced.
+If RCDS-007 is explicitly activated, any proposed link from an RCDS structure to a temporal notion would be checked against the [non-circularity audit](#non-circularity-audit) and the [minimum evidence](#minimum-evidence-for-a-derivation-claim) above. If no RCDS input is suitable, RCDS-007 can still be pursued as a bounded survey of existing approaches, as its register entry proposes, or revised or discarded; no connection is forced.
 
 ## Candidate literature preparation
 
@@ -171,7 +171,7 @@ Candidate search scopes, written from general background knowledge as labels for
 - formulations described as timeless or atemporal, and what their formalism omits;
 - philosophy-of-time positions on the ordering and passage of time, as background for H1 and H2.
 
-Future reading checklist, subject to separate maintainer authorization after RCDS-005 is settled:
+Future reading checklist, subject to separate maintainer authorization:
 
 - For each scope actually pursued, identify primary sources and confirm their metadata before adding a bibliography entry.
 - Record exact locators (section, equation, page) for every definition or claim used, and its stated status (definition, conjecture, argument or result) without upgrading it.
@@ -183,7 +183,7 @@ Nothing in this section claims a completed survey, a consensus, novelty, or supp
 
 ## Unresolved choices before activation
 
-- Is RCDS-007 still relevant after RCDS-005 is settled, and what single bounded question would it address?
+- Is RCDS-007 still relevant given the then-current programme record, and what single bounded question would it address?
 - Should the investigation be mathematical (M questions), physical (P questions) or conceptual (H questions)? Mixing domains in one question is not proposed.
 - Which target notion is meant: formal order, ordering variable, parameter, duration, orientation, arrow or local clock reading?
 - What base structure is admissible, and which audit items, if any, may it contain as declared inputs?
@@ -195,12 +195,12 @@ Nothing in this section claims a completed survey, a consensus, novelty, or supp
 
 These are conditions for a separate maintainer decision, not steps completed under issue #57.
 
-- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded in [its record](investigations/RCDS-005.md).
+- [ ] Any proposed use of RCDS-005 cites the exact statement and revision in [its record](investigations/RCDS-005.md) and inherits its provisional review status while issue #21 remains open.
 - [ ] The maintainer explicitly authorizes RCDS-007 activation and a bounded scope; **this issue and draft do not authorize it**.
 - [ ] Primary literature is selected and checked with exact locators, and the source-dependent terms above are reconciled with it.
 - [ ] One precise question is chosen, with its domain, base structure, target structure and derivation or failure criterion stated.
 - [ ] The [non-circularity audit](#non-circularity-audit) is applied to the chosen question and its candidate routes, with the results recorded.
-- [ ] Any dependency on RCDS-005 is traced to its settled definitions and results; unsupported dependencies are removed.
+- [ ] Any dependency on RCDS-005 is traced to its then-current definitions, results and review status; unsupported dependencies are removed.
 - [ ] An authoritative investigation record and bounded obligations are created only through a separate authorized change, following the [research methodology](research-methodology.md#traceability-chain).
 
 Until then, RCDS-007 remains **Exploratory**. Completion of issue #57 means the planning package is prepared, not that an investigation has begun. This document introduces no temporal measure, emergence theorem, arrow-of-time claim, equation presented as a derivation, physical model, cosmological or consciousness interpretation, code, novelty claim, proof obligation, literature conclusion, working-paper text or investigation record. It does not change any investigation's scope or status.
@@ -212,3 +212,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Original draft review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
 
 **Revision (2026-12-14):** refined with AI assistance (**OpenAI ChatGPT**) against the existing `issue_57_work` draft. Clarifies ordering-variable and clock boundaries, adds a target-relative audit template, separates declared inputs from derived structure, and distinguishes bounded negative outcomes from impossibility claims. No primary literature was checked and no candidate route was evaluated. This revision was reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The original draft's review does not automatically extend to this revision.
+
+**Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. The accepted bounded comparison records no material connection from RCDS-005 to RCDS-007, subject to RCDS-005's open review. RCDS-007 remains deferred, and any later dependency must cite exact statements and carry their review status. No source was checked and no finding or status changed.

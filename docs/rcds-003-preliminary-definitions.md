@@ -1,6 +1,6 @@
 # RCDS-003: Preliminary fixed-point definitions (planning only)
 
-> **Deferred planning draft for [issue #58](https://github.com/cdcavell/RCDS/issues/58); not an active investigation record.** RCDS-003 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). RCDS-005 remains the programme gatekeeper. This draft does not open or expand RCDS-003 under the [scope rule in AGENTS.md](../AGENTS.md#scope), select an RCDS model, or authorize substantive research.
+> **Deferred planning draft for [issue #58](https://github.com/cdcavell/RCDS/issues/58); not an active investigation record.** RCDS-003 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-003 under the [scope rule in AGENTS.md](../AGENTS.md#scope), select an RCDS model, or authorize substantive research.
 
 ## Bounded question
 
@@ -135,20 +135,20 @@ Later work would need to identify the product's universal property, the projecti
 
 ## Relationship to RCDS-005 (provisional only)
 
-The [RCDS-005 record](investigations/RCDS-005.md) is still Active, and its independent review (issue #21) remains open as of this draft, so the programme gate is not settled. Its [provisional draft conclusions](investigations/RCDS-005.md#draft-conclusions-issue-22-provisional) propose that, for RCDS-003, the even/odd unfolding would create a new obligation and offers motivation only until that obligation exists: the record gives a bijection $\ell^2\to\ell^2\times\ell^2$ but defines no category, functor or structure map. That proposal awaits maintainer decision and has not been reviewed by a person. RCDS-005 may therefore later supply a candidate object-level isomorphism; this is a possible input, not an imported result or classification.
+The [RCDS-005 record](investigations/RCDS-005.md) is still Active, and its independent review (issue #21) remains open. The [2026-12-15 maintainer decision](investigations/RCDS-005.md#maintainer-decision-after-issue-22-2026-12-15) accepts the bounded conclusion that, for RCDS-003, the even/odd unfolding would create a new obligation and offers motivation only until that obligation exists: the record gives a bijection $\ell^2\to\ell^2\times\ell^2$ but defines no category, functor or structure map. This is a possible provisional input, not an imported RCDS-003 result or classification.
 
-After RCDS-005 is settled and RCDS-003 is explicitly activated, review the exact settled definitions and conclusions before deciding whether to import anything. In particular, record the source revision and precise section for the spaces, maps, norm, order and any result used. Do not select a category or morphism class on behalf of RCDS-005.
+If RCDS-003 is explicitly activated and uses RCDS-005, review the exact then-current definitions, conclusions and review status before deciding whether to import anything. Record the source revision and precise section for the spaces, maps, norm, order and any result used. Do not select a category or morphism class on behalf of RCDS-005.
 
 | Dependency to resolve | Question for later review |
 | --- | --- |
 | Category | Which objects and morphisms are appropriate, if any? Is the chosen structural setting closed under the proposed construction? |
 | Functoriality | What is the functor's action on objects and arrows, and why are its outputs admissible? |
 | Map direction | Which map would be the algebra or coalgebra structure map, if either? Is an inverse admitted in the same category? |
-| Preserved structure | Which linear, topological, norm, inner-product, smoothness or order properties are needed? Which are actually supported by the settled RCDS-005 record? |
+| Preserved structure | Which linear, topological, norm, inner-product, smoothness or order properties are needed? Which are actually supported by the then-current RCDS-005 record? |
 | Universal property | Is any universal property relevant? What are the quantified objects and compatible arrows? No initiality, finality or universality is imported. |
 | Source and scope | Which exact RCDS-005 statements and assumptions are being reused, and which new assumptions or changes require separate examination? |
 
-If the settled RCDS-005 record offers no suitable input, revise or discard this candidate relationship. Do not describe the even/odd construction as an endofunctor fixed point, initial algebra, final coalgebra, canonical solution or proof of recursive self-similarity on the strength of this planning draft.
+If the then-current RCDS-005 record offers no suitable input, revise or discard this candidate relationship. Do not describe the even/odd construction as an endofunctor fixed point, initial algebra, final coalgebra, canonical solution or proof of recursive self-similarity on the strength of this planning draft.
 
 ## Prohibited equivalences and inferences
 
@@ -181,27 +181,27 @@ Future reading checklist, subject to activation:
 
 ## Unresolved choices before activation
 
-- Is RCDS-003 still relevant after RCDS-005 is settled, and what bounded question would it address?
+- Is RCDS-003 still relevant given the then-current RCDS-005 record, and what bounded question would it address?
 - Which category, arrow class, size conventions and equality notions should be used?
 - What definition of fixed point is appropriate, and does it require a distinguished isomorphism?
 - Is a product construction appropriate, and what endofunctor and morphism action should be selected?
 - Which structure-map direction, if any, is useful? Are algebraic and coalgebraic questions both needed?
 - Is a universal-property question warranted, and in which category of structures would it be asked?
 - Is a criterion of canonicality needed at all? If so, what makes it precise?
-- Which settled RCDS-005 statements, if any, are relevant and what assumptions would change?
+- Which precisely cited RCDS-005 statements, if any, are relevant, what is their review status and what assumptions would change?
 - Which primary sources and exact locators support the adopted definitions? Which questions remain outside the checked literature?
 
 ## Proposed activation checklist
 
 These are conditions for a separate maintainer decision, not steps completed under issue #58.
 
-- [ ] RCDS-005 is settled, with its remaining review and closing decision recorded in [its record](investigations/RCDS-005.md).
+- [ ] Any proposed use of RCDS-005 cites the exact statement and revision in [its record](investigations/RCDS-005.md) and inherits its provisional review status while issue #21 remains open.
 - [ ] The maintainer explicitly authorizes RCDS-003 activation and a bounded scope.
 - [ ] The initial primary literature is checked with exact locators; source-dependent terminology is reconciled with this draft.
 - [ ] A category and morphism class are selected, with preserved structures explicitly stated.
 - [ ] An endofunctor is specified on objects and arrows, with its functoriality requirements stated.
 - [ ] Any structure-map direction, fixed-point convention and relevant universal property are specified without presuming the outcome.
-- [ ] Any dependency on RCDS-005 is traced to its settled definitions and results; unsupported dependencies are removed.
+- [ ] Any dependency on RCDS-005 is traced to its then-current definitions, results and review status; unsupported dependencies are removed.
 - [ ] An authoritative investigation record and bounded obligations are created only through a separate authorized change, following the research methodology.
 
 Until then, RCDS-003 remains **Planned**. Completion of issue #58 means the planning package is prepared, not that an investigation has begun or any categorical result has been obtained. No code, simulations, diagrams, workflows, proof obligations, manuscript text or literature conclusions are introduced here.
@@ -213,3 +213,5 @@ Drafted on 2026-12-14 by OpenAI ChatGPT at Christopher D. Cavell's request, foll
 Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's request, after a review against issue #58: the relationship to RCDS-005 now cites the record's provisional draft conclusions for RCDS-003 and the open independent review (issue #21), and no longer says the register calls the construction a candidate specimen, which it does not; the RCDS-005 references in that section and in the activation checklist are worded as "settled", consistent with the RCDS-001 and RCDS-006 planning drafts; this attribution section now records the maintainer review that the changelog entry already states, replacing a sentence that said no maintainer review was claimed; and two wordings are tightened (*canonicality*, and when a bijection of underlying sets is not an isomorphism). No definition was strengthened, the source was not checked, and no finding was added.
 
 **Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
+
+**Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. The accepted bounded comparison now treats RCDS-005 as motivation only until new categorical obligations exist. RCDS-003 remains deferred, and any later dependency must cite exact RCDS-005 statements and inherit their provisional review status. No source was checked and no finding or status changed.
