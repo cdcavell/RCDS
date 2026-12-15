@@ -160,8 +160,8 @@ As the scoping note in issue #78 anticipated, the first half needs no cited theo
 *Quantifiers kept apart.*
 
 - Injectivity of each component versus injectivity of the joint map.
-- A pair-dependent witness ($\forall x\ne x'\ \exists i$) versus one finite family that works for every pair ($\exists$ finite $J\ \forall x\ne x'$). Statement 2 is about the second.
-- *Some* finite subfamily separates, versus *every* finite subfamily, versus *only the full family*. Statement 2 asserts the first only; it does not claim that $J$ is minimal, unique or computable.
+- A pair-dependent witness ($\forall x\ne x'\ \exists i$) versus one finite family that works for every pair ($\exists$ finite $J\ \forall x\ne x'$). Statement 2 gives a finite $J$ with the same common kernel as the full family. It yields one uniformly separating finite family **only when $T_I$ is injective**; zero maps on a nonzero space satisfy statement 2 and have no separating subfamily.
+- *Some* finite subfamily separates, versus *every* finite subfamily, versus *only the full family*. When $T_I$ is injective, statement 2 asserts the first only; it does not claim that $J$ is minimal, unique or computable.
 - When $I$ is finite, statement 2 is immediate with $J=I$ except for the size bound. The substantive content is the infinite case and the bound.
 
 ### Candidate validation cases (after activation)
@@ -170,7 +170,7 @@ Issue #82 lists the cases: complementary coordinate maps on $\mathbb R^2$; repea
 
 ### Set-theoretic parallel (deferred, not a second target)
 
-For arbitrary maps on a **finite** set $X$, the same p. 16 argument in the partition lattice gives a finite separating subfamily, with the deduced bound $|J|\le|X/{\equiv_I}|-1$, where $\equiv_I$ is the joint relation. This parallels $n-\dim K_I$. On an infinite set it fails in general: on $X=\mathbb N$, the indicator maps $O_k=\mathbf 1_{\{k\}}$ are each non-injective, together separate every pair, and no finite subfamily does. This is the set-level twin of the finitely supported sequence case. The linear dimension bound must not be used for arbitrary maps: $\mathbb R^n$ regarded only as a set has infinite descending chains of partitions. These are deductions recorded for a possible later scope decision, not targets of this preparation.
+For arbitrary maps on a **finite nonempty** set $X$, the same p. 16 argument in the partition lattice gives a finite subfamily $J$ whose joint relation equals the full family's joint relation $\equiv_I$, with the deduced bound $|J|\le|X/{\equiv_I}|-1$. This parallels $n-\dim K_I$. The subfamily separates every pair only if the full family does: constant maps on a two-element set have no separating subfamily. For $X=\varnothing$ the bound would be $-1$; there the empty subfamily already has the full family's (empty) relation and is trivially injective, so the case is stated separately. On an infinite set it fails in general: on $X=\mathbb N$, the indicator maps $O_k=\mathbf 1_{\{k\}}$ are each non-injective, together separate every pair, and no finite subfamily does. This is the set-level twin of the finitely supported sequence case. The linear dimension bound must not be used for arbitrary maps: for $n\ge 1$, $\mathbb R^n$ regarded only as a set has infinite descending chains of partitions. These are deductions recorded for a possible later scope decision, not targets of this preparation.
 
 ### Layers kept separate
 
@@ -190,7 +190,7 @@ For arbitrary maps on a **finite** set $X$, the same p. 16 argument in the parti
 
 ### Relationship to RCDS-005
 
-The proposed target stands independently of RCDS-005: none of its statements, sources or validation cases uses the RCDS-005 record. The nearest RCDS-005 material is [D7](investigations/RCDS-005.md#d7-observations-and-their-comparison) and [P6](investigations/RCDS-005.md#p6-observation-comparison), whose coordinate projections on $\ell^2$ are an infinite-dimensional relative of the finitely supported boundary case. P6 compares initial-segment projections $\pi_n$ with the full family; it does not treat arbitrary finite subfamilies, and no RCDS-005 statement is imported here. If a later record compares the two, it must cite the exact D7 or P6 statement, its local assumptions, classification and limitations, and inherit RCDS-005's provisional status while issue #21 is open. No conflict with the current RCDS-005 record was found, and RCDS-005 is not changed.
+The proposed target stands independently of RCDS-005: none of its statements, sources or validation cases uses the RCDS-005 record. The nearest RCDS-005 material is [D7](investigations/RCDS-005.md#d7-observations-and-their-comparison) and [P6](investigations/RCDS-005.md#p6-observation-comparison), whose coordinate projections on $\ell^2$ are an infinite-dimensional relative of the finitely supported boundary case. P6 compares the initial-segment projections $\pi_n$ with the full family and, in its *Combined observations* paragraph, also shows that no finite coordinate subfamily $P_F$ of $\ell^2$ is injective, by choosing an omitted coordinate. That is the $\ell^2$ counterpart of the finitely supported boundary case here. No RCDS-005 statement is imported: the boundary case is argued separately on finitely supported sequences. If a later record compares the two, it must cite the exact D7 or P6 statement, its local assumptions, classification and limitations, and inherit RCDS-005's provisional status while issue #21 is open. No conflict with the current RCDS-005 record was found, and RCDS-005 is not changed.
 
 ### What a negative or limited outcome would mean
 
