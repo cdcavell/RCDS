@@ -48,6 +48,29 @@ public sealed class EvenOddUnfoldingPropertyTests
             Assert.True(EvenOddUnfolding.LessOrEqual(splitEven, orderedEven));
             Assert.True(EvenOddUnfolding.LessOrEqual(splitOdd, orderedOdd));
 
+            // Reflection with a true premise: build the ordered pair in the product, then interleave.
+            BigInteger[] evenUpper = Add(even, RandomNonnegativeVector(random, factorLength));
+            BigInteger[] oddUpper = Add(odd, RandomNonnegativeVector(random, factorLength));
+            Assert.True(EvenOddUnfolding.LessOrEqual(even, evenUpper));
+            Assert.True(EvenOddUnfolding.LessOrEqual(odd, oddUpper));
+            Assert.True(EvenOddUnfolding.LessOrEqual(
+                EvenOddUnfolding.Interleave(even, odd),
+                EvenOddUnfolding.Interleave(evenUpper, oddUpper)));
+
+            // Near-ordered pair: one coordinate of an ordered pair is lowered below x, so the order
+            // fails in exactly one place in the source and must also fail in the product.
+            if (x.Length > 0)
+            {
+                BigInteger[] broken = [.. orderedRight];
+                int brokenIndex = random.Next(x.Length);
+                broken[brokenIndex] = x[brokenIndex] - 1 - random.Next(0, 1_000_001);
+                (BigInteger[] brokenEven, BigInteger[] brokenOdd) = EvenOddUnfolding.Split(broken);
+                Assert.False(EvenOddUnfolding.LessOrEqual(x, broken));
+                Assert.False(
+                    EvenOddUnfolding.LessOrEqual(splitEven, brokenEven)
+                        && EvenOddUnfolding.LessOrEqual(splitOdd, brokenOdd));
+            }
+
             (BigInteger[] yEven, BigInteger[] yOdd) = EvenOddUnfolding.Split(y);
             bool sourceOrder = EvenOddUnfolding.LessOrEqual(x, y);
             bool productOrder = EvenOddUnfolding.LessOrEqual(splitEven, yEven)
@@ -182,9 +205,14 @@ public sealed class EvenOddUnfoldingPropertyTests
 }
 
 /// <summary>
-/// Property checks for the finite RCDS-005 unfolding using exactly representable <see cref="double"/> inputs.
+/// Property checks for the finite RCDS-005 unfolding using non-integer <see cref="double"/> inputs.
 /// Finite-truncation checks only; not a proof of the infinite-dimensional result.
 /// </summary>
+/// <remarks>
+/// Inputs are non-integer so that squaring and summation actually round. With integer inputs of
+/// magnitude at most 10^6 and at most 64 coordinates, every square and partial sum is an integer
+/// below 2^53, so the norm arithmetic would be exact and the tolerance would never be exercised.
+/// </remarks>
 public sealed class EvenOddUnfoldingDoubleTests
 {
     private const int _randomSeed = 740005;
@@ -195,6 +223,7 @@ public sealed class EvenOddUnfoldingDoubleTests
     public void Double_RandomCases_MoveValuesExactlyAndUseToleranceOnlyForNormArithmetic()
     {
         var random = new Random(_randomSeed);
+        int inexactNormCases = 0;
 
         for (int iteration = 0; iteration < _randomIterations; iteration++)
         {
@@ -212,6 +241,12 @@ public sealed class EvenOddUnfoldingDoubleTests
             Assert.Equal(even, rightEven);
             Assert.Equal(odd, rightOdd);
 
+            double[] orderedRight = [.. x.Select(value => value + random.Next(0, 1_000_001))];
+            (double[] orderedEven, double[] orderedOdd) = EvenOddUnfolding.Split(orderedRight);
+            Assert.True(EvenOddUnfolding.LessOrEqual(x, orderedRight));
+            Assert.True(EvenOddUnfolding.LessOrEqual(even, orderedEven));
+            Assert.True(EvenOddUnfolding.LessOrEqual(odd, orderedOdd));
+
             (double[] yEven, double[] yOdd) = EvenOddUnfolding.Split(y);
             Assert.Equal(
                 EvenOddUnfolding.LessOrEqual(x, y),
@@ -225,16 +260,24 @@ public sealed class EvenOddUnfoldingDoubleTests
 
             double sourceNorm = EvenOddUnfolding.SquaredNorm(x);
             double splitNorm = EvenOddUnfolding.SquaredNorm(even) + EvenOddUnfolding.SquaredNorm(odd);
+            if (sourceNorm != splitNorm)
+            {
+                inexactNormCases++;
+            }
+
             double scale = Math.Max(1d, Math.Abs(sourceNorm));
             Assert.True(
                 Math.Abs(sourceNorm - splitNorm) <= _normRelativeTolerance * scale,
                 $"Squared norms differ by {Math.Abs(sourceNorm - splitNorm):R} at iteration {iteration}.");
         }
+
+        // The contrast is only meaningful if rounding actually occurred in some generated case.
+        Assert.True(inexactNormCases > 0, "No generated case exercised the norm tolerance.");
     }
 
     private static double[] RandomVector(Random random, int length)
     {
-        return [.. Enumerable.Range(0, length).Select(_ => (double)random.Next(-1_000_000, 1_000_001))];
+        return [.. Enumerable.Range(0, length).Select(_ => (random.NextDouble() * 2_000_000d) - 1_000_000d)];
     }
 
     private static double[] LinearCombination(double alpha, double[] x, double beta, double[] y)
