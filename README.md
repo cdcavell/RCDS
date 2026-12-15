@@ -6,7 +6,7 @@ RCDS is an open mathematical and computational research laboratory. It investiga
 
 Project site: <https://cdcavell.github.io/RCDS/>
 
-**About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme: the active investigation, RCDS-005, uses no notion of causality.
+**About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme: neither of the two active investigations, RCDS-005 and RCDS-006, uses a notion of causality in its current mathematical scope.
 
 ## Start here: the current mathematical result
 
