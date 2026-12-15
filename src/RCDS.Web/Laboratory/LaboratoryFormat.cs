@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Numerics;
 using System.Reflection;
+using RCDS.Core.Rcds006;
 using RCDS.Core.Unfolding;
 
 namespace RCDS.Web.Laboratory;
@@ -20,6 +22,54 @@ public static class LaboratoryFormat
         ArgumentNullException.ThrowIfNull(vector);
 
         return "(" + string.Join(", ", vector.Select(Number)) + ")";
+    }
+
+    /// <summary>Formats an exact integer vector as <c>(v0, v1, ...)</c>; the empty vector is <c>()</c>.</summary>
+    /// <param name="vector">The vector.</param>
+    /// <returns>The formatted vector.</returns>
+    public static string Vector(IEnumerable<BigInteger> vector)
+    {
+        ArgumentNullException.ThrowIfNull(vector);
+
+        return "(" + string.Join(", ", vector.Select(value => value.ToString(CultureInfo.InvariantCulture))) + ")";
+    }
+
+    /// <summary>
+    /// Formats a subspace by its computed basis as <c>span{(..), (..)}</c>; the zero subspace is <c>{0}</c>.
+    /// </summary>
+    /// <param name="basis">The basis vectors.</param>
+    /// <returns>The formatted subspace.</returns>
+    public static string Span(IEnumerable<IEnumerable<BigInteger>> basis)
+    {
+        ArgumentNullException.ThrowIfNull(basis);
+
+        string[] vectors = [.. basis.Select(Vector)];
+        return vectors.Length == 0 ? "{0}" : "span{" + string.Join(", ", vectors) + "}";
+    }
+
+    /// <summary>
+    /// Formats the matrix of an observation in the laboratory's input syntax: rows separated by <c>|</c> inside
+    /// square brackets. A map to the zero space is <c>[]</c>, and a row with no entries is <c>()</c>.
+    /// </summary>
+    /// <param name="observation">The observation.</param>
+    /// <returns>The formatted matrix.</returns>
+    public static string Matrix(LinearObservation observation)
+    {
+        ArgumentNullException.ThrowIfNull(observation);
+
+        return "[" + string.Join(" | ", observation.Rows.Select(row =>
+            row.Count == 0 ? "()" : string.Join(", ", row.Select(value => value.ToString(CultureInfo.InvariantCulture))))) + "]";
+    }
+
+    /// <summary>Formats a set of original indices as <c>{i0, i1, ...}</c>; the empty set is <c>∅</c>.</summary>
+    /// <param name="indices">The indices, in the order to show.</param>
+    /// <returns>The formatted set.</returns>
+    public static string IndexSet(IEnumerable<int> indices)
+    {
+        ArgumentNullException.ThrowIfNull(indices);
+
+        string[] items = [.. indices.Select(index => index.ToString(CultureInfo.InvariantCulture))];
+        return items.Length == 0 ? "∅" : "{" + string.Join(", ", items) + "}";
     }
 
     /// <summary>Formats an index list as <c>(i0, i1, ...)</c>.</summary>

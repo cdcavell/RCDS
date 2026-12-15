@@ -6,13 +6,14 @@ using RCDS.Web.Models;
 namespace RCDS.Web.Controllers;
 
 /// <summary>
-/// RCDS interactive laboratory, Stage 1 (issue #93): a landing page and the RCDS-005 finite unfolding explorer.
+/// RCDS interactive laboratory: a landing page, the RCDS-005 finite unfolding explorer (Stage 1, issue #93) and the
+/// RCDS-006 joint observation explorer (Stage 3, issue #94).
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
-/// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/>, which calls
-/// RCDS.Core. The views only present results.
+/// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/> and
+/// <see cref="Rcds006Laboratory"/>, which call RCDS.Core. The views only present results.
 /// </remarks>
 [AllowAnonymous]
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -158,6 +159,80 @@ public sealed class LaboratoryController : Controller
             Form = form,
             Result = result,
             Reproducibility = Rcds005Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Displays the RCDS-006 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds006")]
+    public IActionResult Rcds006() => View();
+
+    /// <summary>Two-dimensional pair explorer: T₁(x, y) = a x + b y and T₂(x, y) = c x + d y (D1 to D5; P1 to P3).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds006/Pair")]
+    public IActionResult Pair()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x", "y", "a", "b", "c", "d"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds006PairResult> { Form = form });
+        }
+
+        bool valid = form.TryInteger("x", "x", Rcds006Limits.MaxStateMagnitude, out long x);
+        valid &= form.TryInteger("y", "y", Rcds006Limits.MaxStateMagnitude, out long y);
+        valid &= form.TryInteger("a", "a", Rcds006Limits.MaxCoefficientMagnitude, out long a);
+        valid &= form.TryInteger("b", "b", Rcds006Limits.MaxCoefficientMagnitude, out long b);
+        valid &= form.TryInteger("c", "c", Rcds006Limits.MaxCoefficientMagnitude, out long c);
+        valid &= form.TryInteger("d", "d", Rcds006Limits.MaxCoefficientMagnitude, out long d);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds006PairResult> { Form = form });
+        }
+
+        Rcds006PairResult result = Rcds006Laboratory.Pair(a, b, c, d, x, y);
+        return View(new LaboratoryPageViewModel<Rcds006PairResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds006Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Finite family explorer for integer matrices on R^n (D1 to D5; P1 to P3).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds006/Family")]
+    public IActionResult Family()
+    {
+        var form = new LaboratoryForm(Request.Query, ["n", "family", "v", "w"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds006FamilyResult> { Form = form });
+        }
+
+        // The family and the states are bounded by n, so they are parsed only once n is accepted; otherwise their
+        // submitted values are kept for redisplay.
+        if (!form.TryDimension("n", "n", out int n))
+        {
+            form.Retain("family", "Family", Rcds006Limits.MaxFamilyCharacters);
+            form.Retain("v", "v");
+            form.Retain("w", "w");
+            return View(new LaboratoryPageViewModel<Rcds006FamilyResult> { Form = form });
+        }
+
+        bool valid = form.TryFamily("family", "Family", n, out IReadOnlyList<IReadOnlyList<int[]>> observations);
+        valid &= form.TryState("v", "v", n, out long[] v);
+        valid &= form.TryOptionalState("w", "w", n, out long[]? w);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds006FamilyResult> { Form = form });
+        }
+
+        Rcds006FamilyResult result = Rcds006Laboratory.Family(n, observations, v, w);
+        return View(new LaboratoryPageViewModel<Rcds006FamilyResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds006Reproducibility.For(RequestFor(form), result),
         });
     }
 

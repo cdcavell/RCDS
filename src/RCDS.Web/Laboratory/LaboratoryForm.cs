@@ -79,6 +79,93 @@ public sealed class LaboratoryForm
                 error);
     }
 
+    /// <summary>Reads and parses an integer field within <paramref name="maxMagnitude"/> in absolute value.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="maxMagnitude">The largest accepted absolute value.</param>
+    /// <param name="value">The parsed integer, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted integer.</returns>
+    public bool TryInteger(string field, string label, int maxMagnitude, out long value)
+    {
+        value = 0;
+        if (!TryRead(field, label, out string? text))
+        {
+            return false;
+        }
+
+        bool accepted = LaboratoryInputParser.TryParseInteger(text!, maxMagnitude, out value, out string? reason);
+        return Record(field, accepted, $"{label}: {reason}");
+    }
+
+    /// <summary>Reads and parses an RCDS-006 domain dimension field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="dimension">The parsed dimension, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted dimension.</returns>
+    public bool TryDimension(string field, string label, out int dimension)
+    {
+        dimension = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds006InputParser.TryParseDimension(text!, label, out dimension, out string? error), error);
+    }
+
+    /// <summary>Reads and parses an RCDS-006 state vector field with exactly <paramref name="dimension"/> coordinates.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="dimension">The domain dimension.</param>
+    /// <param name="vector">The parsed vector, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted vector.</returns>
+    public bool TryState(string field, string label, int dimension, out long[] vector)
+    {
+        vector = [];
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds006InputParser.TryParseState(text!, label, dimension, out vector, out string? error), error);
+    }
+
+    /// <summary>
+    /// Reads an optional RCDS-006 state vector field. An absent or blank field means that no vector was supplied;
+    /// otherwise the vector must have exactly <paramref name="dimension"/> coordinates.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="dimension">The domain dimension.</param>
+    /// <param name="vector">The parsed vector, or <see langword="null"/> when none was supplied.</param>
+    /// <returns><see langword="true"/> when the field is blank, absent or holds an accepted vector.</returns>
+    public bool TryOptionalState(string field, string label, int dimension, out long[]? vector)
+    {
+        vector = null;
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out string? text, out string? readError))
+        {
+            return Record(field, false, readError);
+        }
+
+        if (text is null || text.Trim().Length == 0)
+        {
+            return true;
+        }
+
+        _values[field] = text;
+        bool accepted = Rcds006InputParser.TryParseState(text, label, dimension, out long[] parsed, out string? error);
+        vector = accepted ? parsed : null;
+        return Record(field, accepted, error);
+    }
+
+    /// <summary>Reads and parses an RCDS-006 family field, bounded by <see cref="Rcds006Limits.MaxFamilyCharacters"/>.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="dimension">The domain dimension.</param>
+    /// <param name="observations">The parsed matrices in original order.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted family.</returns>
+    public bool TryFamily(string field, string label, int dimension, out IReadOnlyList<IReadOnlyList<int[]>> observations)
+    {
+        observations = [];
+        return TryRead(field, label, Rcds006Limits.MaxFamilyCharacters, out string? text)
+            && Record(
+                field,
+                Rcds006InputParser.TryParseFamily(text!, label, dimension, out observations, out string? error),
+                error);
+    }
+
     /// <summary>Records an error when two accepted vectors have different lengths.</summary>
     /// <param name="field">The field the error is attached to.</param>
     /// <param name="first">The first vector.</param>
@@ -104,9 +191,18 @@ public sealed class LaboratoryForm
     /// </summary>
     /// <param name="field">The field name.</param>
     /// <param name="label">The label used in error messages.</param>
-    public void Retain(string field, string label)
+    public void Retain(string field, string label) => Retain(field, label, LaboratoryLimits.MaxFieldCharacters);
+
+    /// <summary>
+    /// Keeps a field's submitted value for redisplay without validating it, with an explicit character bound. A
+    /// repeated or over-long value is still rejected.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="maxCharacters">The largest accepted number of characters.</param>
+    public void Retain(string field, string label, int maxCharacters)
     {
-        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out string? text, out string? error))
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, maxCharacters, out string? text, out string? error))
         {
             _ = Record(field, false, error);
         }
@@ -121,9 +217,12 @@ public sealed class LaboratoryForm
     /// <returns>The submitted value.</returns>
     public string ValueOf(string field) => _values.TryGetValue(field, out string? value) ? value : string.Empty;
 
-    private bool TryRead(string field, string label, out string? text)
+    private bool TryRead(string field, string label, out string? text) =>
+        TryRead(field, label, LaboratoryLimits.MaxFieldCharacters, out text);
+
+    private bool TryRead(string field, string label, int maxCharacters, out string? text)
     {
-        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out text, out string? error))
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, maxCharacters, out text, out string? error))
         {
             return Record(field, false, error);
         }

@@ -225,8 +225,31 @@ code {
     border-radius: 0.5rem;
 }
 
-.lab-field-invalid input {
+.lab-field textarea {
+    width: 100%;
+    min-height: 7rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border: 1px solid #8c959f;
+    border-radius: 0.5rem;
+    resize: vertical;
+}
+
+.lab-field-invalid input,
+.lab-field-invalid textarea {
     border: 2px solid #cf222e;
+}
+
+.lab-fieldset {
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.lab-fieldset legend {
+    margin-bottom: 0.35rem;
+    font-weight: 700;
 }
 
 .lab-field-error {

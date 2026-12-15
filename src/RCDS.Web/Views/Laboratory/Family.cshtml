@@ -1,0 +1,95 @@
+@model LaboratoryPageViewModel<Rcds006FamilyResult>
+@{
+    ViewData["Title"] = "Finite observation family";
+    ViewData["Specimen"] = "RCDS-006";
+    Rcds006FamilyResult? result = Model.Result;
+    string? familyError = Model.ErrorFor("family");
+    string familyDescribedBy = familyError is null ? "family-hint" : "family-hint family-error";
+    string stateHint = $"Exactly n integers from -{Rcds006Limits.MaxStateMagnitude} to {Rcds006Limits.MaxStateMagnitude}, separated by commas; blank when n = 0.";
+    const string presetBase = "~/Laboratory/Rcds006/Family";
+}
+<p class="eyebrow">RCDS-006 · Explorer B</p>
+<h1>Finite observation family</h1>
+<p class="lead">
+    Enter a finite family of linear observations <span class="eq">T<sub>i</sub> : ℝ<sup>n</sup> → ℝ<sup>k<sub>i</sub></sup></span>, each an
+    integer matrix with k<sub>i</sub> rows of length n. The laboratory evaluates every observation at your state v, concatenates the
+    outputs into the joint observation T<sub>I</sub>(v), computes the exact common kernel K<sub>I</sub>, and traces a finite subfamily J
+    of original indices with K<sub>J</sub> = K<sub>I</sub> and |J| ≤ n − dim K<sub>I</sub>.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds006Section("definitions-and-assumptions")">D1–D5</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("p1-product-linearity-and-joint-injectivity")">P1</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("p2-finite-reduction-preserving-the-common-kernel")">P2</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("p3-individually-non-injective-observations-may-jointly-separate")">P3</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("exact-validation-cases-issue-82")">validation cases</a>,
+    <a href="@LaboratoryLinks.Rcds006Section("finite-c-checks-issue-91")">finite C# checks (#91)</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds006/Family" novalidate>
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("n", "Domain dimension n", Model.ValueOf("n", "2"), $"An integer from 0 to {Rcds006Limits.MaxDomainDimension}: the observations act on ℝ^n.", Model.ErrorFor("n"), "numeric")' />
+    <div class="lab-field@(familyError is null ? string.Empty : " lab-field-invalid")">
+        <label for="family">Observation family</label>
+        <p class="lab-hint" id="family-hint">
+            One observation per line, or separated by <code>;</code>, in original index order starting at 0. Separate the rows of one
+            matrix with <code>|</code> and the entries of a row with commas. Write <code>[]</code> for a map to the zero space ℝ<sup>0</sup>
+            and <code>()</code> for a row with no entries (only when n = 0). Leave the field blank for the empty family. At most
+            @Rcds006Limits.MaxObservations observations, @Rcds006Limits.MaxRowsPerObservation rows per observation,
+            @Rcds006Limits.MaxTotalRows rows in total, entries from -@Rcds006Limits.MaxCoefficientMagnitude to @Rcds006Limits.MaxCoefficientMagnitude,
+            @Rcds006Limits.MaxFamilyCharacters characters.
+        </p>
+        @if (familyError is not null)
+        {
+            <p class="lab-field-error" id="family-error">@familyError</p>
+        }
+        <textarea id="family" name="family" rows="5" autocomplete="off" spellcheck="false"
+                  maxlength="@Rcds006Limits.MaxFamilyCharacters"
+                  aria-describedby="@familyDescribedBy" aria-invalid="@(familyError is null ? "false" : "true")">@Model.ValueOf("family", "1,0\n0,1")</textarea>
+    </div>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("v", "State v", Model.ValueOf("v", "3, 5"), stateHint, Model.ErrorFor("v"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("w", "Optional comparison state w", Model.ValueOf("w", string.Empty), "Leave blank to skip the comparison. " + stateHint, Model.ErrorFor("w"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds006/Family">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record's validation cases</h2>
+    <ul>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=1,0;0,1&v=3,5")">Case 1 (P3): T₀ = x, T₁ = y on ℝ². Neither is injective; together they are. J = {0, 1}, bound 2.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=1,0;-2,0;3,0;1,0&v=3,5&w=3,9")">Case 2: x, −2x, 3x, x on ℝ². K<sub>I</sub> is spanned by (0, 1); J = {0}, bound 1; v and w collide.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=1,-3;1,-2;1,-1;1,0;1,1;1,2;1,3&v=3,5")">Case 3, a finite sample only: x + t y for t = −3, …, 3. Each map has kernel spanned by (−t, 1); J picks t = −3, −2.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=4&family=1,0,0,0;0,1,0,0;0,0,1,0;0,0,0,1&v=1,2,3,4")">Case 4 (sharpness): the 4 coordinate maps on ℝ⁴. All 4 are needed; J has the bound 4.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=0&family=%5B%5D;%5B()%5D;%5B()%7C()%5D&v=")">Case 6, V = {0}: maps from ℝ⁰ to ℝ⁰, ℝ¹ and ℝ². Every map is injective; J = ∅.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=&v=3,5&w=0,0")">Case 6, empty family on ℝ²: K<sub>∅</sub> = ℝ², not injective, J = ∅.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=0,0;0,0%7C0,0;%5B%5D&v=3,5")">Case 6, all zero maps (to ℝ¹, ℝ², ℝ⁰): K<sub>I</sub> = ℝ², J = ∅.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=1,1;1,1;1,1&v=3,5&w=4,4")">Case 6, a repeated map x + y three times: J = {0}; repetition adds no distinctions.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=2&family=1,0;1,0%7C0,1;0,1&v=3,5")">Case 6, one injective member: x, the identity, y. J = {0, 1} although the identity alone suffices: not minimal.</a></li>
+        <li><a href="@Url.Content(presetBase + "?n=3&family=1,0,0%7C0,1,0;0,1,1&v=1,2,3&w=1,2,4")">Multirow components on ℝ³: a two-row projection and one scalar map.</a></li>
+    </ul>
+    <p>
+        Validation case 5 (coordinate maps on the infinite-dimensional space of finitely supported sequences) cannot be entered
+        here: every family in this tool is finite and acts on ℝ<sup>n</sup>. See the
+        <a href="~/Laboratory/Rcds006">RCDS-006 explorer overview</a> and the record.
+    </p>
+</section>
+
+@if (result is not null)
+{
+    <partial name="_Rcds006FamilyResult" model="result" />
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Every family here is finite, acts on ℝ<sup>n</sup> with n ≤ @Rcds006Limits.MaxDomainDimension and has integer entries. P1–P3 also cover infinite index sets, arbitrary real codomains and real entries; a finite example verifies none of them.</li>
+        <li>Ranks and kernels are computed by exact rational row reduction in RCDS.Core (issue #91); no floating-point tolerance is used, and nothing shown is rounded.</li>
+        <li>The calculation concerns this explicitly entered family. It is not an effective procedure for arbitrary indexed or infinite families, and it reconstructs no state.</li>
+        <li>These are exact linear maps, not physical measurements, observers, horizons or causal boundaries.</li>
+    </ul>
+</section>

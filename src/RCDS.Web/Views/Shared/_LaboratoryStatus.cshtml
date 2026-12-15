@@ -1,16 +1,61 @@
-<aside class="lab-status" aria-label="Status">
-    <p class="lab-status-title">Finite-dimensional computational demonstration; independent human review pending (<a href="https://github.com/cdcavell/RCDS/issues/21">#21</a>)</p>
-    <dl>
-        <dt>Research status</dt>
-        <dd>
-            RCDS-005 is active and open for independent review. Its results are provisional pending issue #21.
-            The <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">investigation record</a> is the authority.
-        </dd>
-        <dt>Implementation status</dt>
-        <dd>
-            Laboratory Stage 1 (issue #93): a local, server-rendered demonstrator with bounded integer input and exact arithmetic.
-            It is not deployed publicly. A computed example illustrates a finite truncation; it proves nothing about
-            the infinite-dimensional statements and is not empirical validation.
-        </dd>
-    </dl>
-</aside>
+@{
+    string? specimen = ViewData["Specimen"] as string;
+}
+@if (specimen == "RCDS-006")
+{
+    <aside class="lab-status" aria-label="Status">
+        <p class="lab-status-title">Finite-dimensional exact linear demonstration; independent human review pending (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ReviewIssue">#89</a>)</p>
+        <dl>
+            <dt>Research status</dt>
+            <dd>
+                RCDS-006 is active and open for independent review. Its draft arguments for P1–P3 and its validation cases are provisional pending issue #89.
+                The <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006Record">investigation record</a> is the authority.
+            </dd>
+            <dt>Implementation status</dt>
+            <dd>
+                Laboratory Stage 3 (issue #94): a local, server-rendered interface to the finite C# artifact of
+                <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ArtifactIssue">issue #91</a>, with bounded integer input and exact arithmetic.
+                It is not deployed publicly. A computed example illustrates one finite family; it does not prove P1–P3,
+                does not cover infinite families or infinite-dimensional spaces, and is not empirical validation or independent review.
+            </dd>
+        </dl>
+    </aside>
+}
+else if (specimen == "RCDS-005")
+{
+    <aside class="lab-status" aria-label="Status">
+        <p class="lab-status-title">Finite-dimensional computational demonstration; independent human review pending (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.ReviewIssue">#21</a>)</p>
+        <dl>
+            <dt>Research status</dt>
+            <dd>
+                RCDS-005 is active and open for independent review. Its results are provisional pending issue #21.
+                The <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds005Record">investigation record</a> is the authority.
+            </dd>
+            <dt>Implementation status</dt>
+            <dd>
+                Laboratory Stage 1 (issue #93): a local, server-rendered demonstrator with bounded integer input and exact arithmetic.
+                It is not deployed publicly. A computed example illustrates a finite truncation; it proves nothing about
+                the infinite-dimensional statements and is not empirical validation.
+            </dd>
+        </dl>
+    </aside>
+}
+else
+{
+    <aside class="lab-status" aria-label="Status">
+        <p class="lab-status-title">Finite-dimensional computational demonstration; independent human review pending (RCDS-005: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.ReviewIssue">#21</a>; RCDS-006: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ReviewIssue">#89</a>)</p>
+        <dl>
+            <dt>Research status</dt>
+            <dd>
+                RCDS-005 and RCDS-006 are active and open for independent review; their results are provisional.
+                The investigation records are the authority.
+            </dd>
+            <dt>Implementation status</dt>
+            <dd>
+                A local, server-rendered demonstrator with bounded integer input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94).
+                It is not deployed publicly. A computed example illustrates a finite case; it proves nothing about
+                the infinite-dimensional statements and is not empirical validation.
+            </dd>
+        </dl>
+    </aside>
+}

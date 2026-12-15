@@ -40,6 +40,144 @@ public sealed class LaboratoryEndpointTests
         Assert.DoesNotContain("<script", body, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Theory]
+    [InlineData("/Laboratory/Rcds006")]
+    [InlineData("/Laboratory/Rcds006/Pair")]
+    [InlineData("/Laboratory/Rcds006/Family")]
+    public async Task Rcds006Pages_AreAnonymous_AndCarryTheirOwnStatusLabel(string path)
+    {
+        string body = await GetBodyAsync(path);
+
+        Assert.Contains("Finite-dimensional exact linear demonstration; independent human review pending", body, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/cdcavell/RCDS/issues/89", body, StringComparison.Ordinal);
+        Assert.Contains("docs/investigations/RCDS-006.md", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("https://github.com/cdcavell/RCDS/issues/21", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("<script", body, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task LandingPage_LinksBothSpecimens()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+
+        Assert.Contains("href=\"/Laboratory/Rcds005\"", body, StringComparison.Ordinal);
+        Assert.Contains("href=\"/Laboratory/Rcds006\"", body, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/cdcavell/RCDS/issues/89", body, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/cdcavell/RCDS/issues/91", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Rcds005Pages_KeepTheirOwnStatus()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds005/Norm?x=3,4,0,12");
+
+        Assert.Contains("Finite-dimensional computational demonstration; independent human review pending (<a href=\"https://github.com/cdcavell/RCDS/issues/21\">#21</a>)", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("issues/89", body, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("/Laboratory/Rcds006/Pair?x=3&y=5&a=1&b=0&c=0&d=1", "(3, 5)", "Jointly injective.")]
+    [InlineData("/Laboratory/Rcds006/Pair?x=3&y=5&a=1&b=0&c=2&d=0", "(3, 6)", "Not jointly injective.")]
+    [InlineData("/Laboratory/Rcds006/Pair?x=3&y=5&a=1&b=1&c=1&d=-1", "(8, -2)", "Jointly injective.")]
+    public async Task Pair_Presets_AreRecalculated(string path, string jointOutput, string verdict)
+    {
+        string body = await GetBodyAsync(path);
+
+        Assert.Contains("T_I(v) = " + jointOutput, body, StringComparison.Ordinal);
+        Assert.Contains(verdict, body, StringComparison.Ordinal);
+        Assert.Contains("Reproducibility details", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Pair_Redundant_ShowsTheComputedCollisionCertificate()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds006/Pair?x=3&y=5&a=1&b=0&c=2&d=0");
+
+        Assert.Contains("Collision certificate", body, StringComparison.Ordinal);
+        Assert.Contains("collision certificate: T_I(0) = (0, 0) = T_I((0, 1)) = (0, 0)", body, StringComparison.Ordinal);
+        Assert.Contains("It is not injective", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("the selected subfamily is itself injective", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Family_RedundantComparison_ShowsCollisionAndReductionTrace()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds006/Family?n=2&family=1,0;-2,0;3,0;1,0&v=3,5&w=3,9");
+
+        Assert.Contains("Reduction trace", body, StringComparison.Ordinal);
+        Assert.Contains("selected J (original indices, selection order) = (0) = {T0}", body, StringComparison.Ordinal);
+        Assert.Contains("T_I(v) = T_I(w): yes; v - w in K_I: yes", body, StringComparison.Ordinal);
+        Assert.Contains("Collision:", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Family_ZeroDomainAndEmptyFamily_AreHandledExplicitly()
+    {
+        string zero = await GetBodyAsync("/Laboratory/Rcds006/Family?n=0&family=%5B%5D;%5B()%5D;%5B()%7C()%5D&v=");
+        string empty = await GetBodyAsync("/Laboratory/Rcds006/Family?n=2&family=&v=3,5");
+
+        Assert.Contains("Zero-dimensional domain", zero, StringComparison.Ordinal);
+        Assert.Contains("T1 = [()] : R^0 -&gt; R^1", zero, StringComparison.Ordinal);
+        Assert.Contains("Jointly injective.", zero, StringComparison.Ordinal);
+        Assert.Contains("Empty family", empty, StringComparison.Ordinal);
+        Assert.Contains("Not jointly injective.", empty, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("/Laboratory/Rcds006/Pair?x=3&y=5&a=101&b=0&c=0&d=1", "outside the supported range -100 to 100")]
+    [InlineData("/Laboratory/Rcds006/Pair?x=3&a=1&b=0&c=0&d=1", "y is missing")]
+    [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0,0&v=3,5", "has 3 entries but the domain dimension is n = 2")]
+    [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0&v=3", "has 1 coordinate but the domain dimension is n = 2")]
+    [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0&v=3,5&w=1", "w has 1 coordinate")]
+    [InlineData("/Laboratory/Rcds006/Family?n=7&family=1,0&v=3,5", "between 0 and 6")]
+    [InlineData("/Laboratory/Rcds006/Family?n=2&family=1,0;;0,1&v=3,5", "is blank")]
+    [InlineData("/Laboratory/Rcds006/Family?n=1&family=1;1;1;1;1;1;1;1;1&v=1", "at most 8")]
+    [InlineData("/Laboratory/Rcds006/Family?n=2&v=3,5", "Family is missing")]
+    public async Task Rcds006InvalidInput_IsRejectedAccessibly_WithoutCalculating(string path, string expectedMessage)
+    {
+        string body = await GetBodyAsync(path);
+
+        Assert.Contains("role=\"alert\"", body, StringComparison.Ordinal);
+        Assert.Contains(expectedMessage, body, StringComparison.Ordinal);
+        Assert.Contains("aria-invalid=\"true\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"result-title\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("Reproducibility details", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Family_InvalidDimension_KeepsTheSubmittedFamily()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds006/Family?n=9&family=1,0%0A0,1&v=3,5");
+
+        Assert.Contains(">1,0&#xA;0,1</textarea>", body, StringComparison.Ordinal);
+        Assert.Contains("value=\"3,5\"", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Family_OverlongInput_IsRejectedBeforeParsing()
+    {
+        string overlong = string.Join(";", Enumerable.Repeat("1,0", 80));
+
+        string body = await GetBodyAsync("/Laboratory/Rcds006/Family?n=2&v=3,5&family=" + overlong);
+
+        Assert.Contains("longer than 300 characters", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Rcds006Presets_RespectApplicationPathBase()
+    {
+        using var original = CreateShippedConfigurationFactory();
+        using var factory = original.WithWebHostBuilder(builder =>
+            builder.ConfigureServices(services => services.AddSingleton<IStartupFilter, PathBaseStartupFilter>()));
+        using HttpClient client = factory.CreateHttpsClient();
+
+        string body = await client.GetStringAsync("/rcds/Laboratory/Rcds006/Family", TestContext.Current.CancellationToken);
+
+        Assert.Contains("href=\"/rcds/Laboratory/Rcds006/Family?n=2&amp;family=1,0;0,1&amp;v=3,5\"", body, StringComparison.Ordinal);
+        Assert.Contains("action=\"/rcds/Laboratory/Rcds006/Family\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("href=\"/Laboratory", body, StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task AnonymousAccess_IsLimitedToTheLaboratory()
     {

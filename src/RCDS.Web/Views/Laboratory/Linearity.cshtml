@@ -1,6 +1,7 @@
 @model LaboratoryPageViewModel<LinearityResult>
 @{
     ViewData["Title"] = "Linearity";
+    ViewData["Specimen"] = "RCDS-005";
     LinearityResult? result = Model.Result;
     const string vectorHint = "Even length 0 to 8; integers from -1000 to 1000, separated by commas. x and y must have the same length.";
     const string scalarHint = "An integer from -100 to 100.";
