@@ -10,13 +10,29 @@ namespace RCDS.Core.Rcds006;
 /// <param name="KernelMembershipChecks">Grid vectors for which <c>T_J(v) = 0</c> was compared with <c>v in K_J</c>.</param>
 /// <param name="OutputEqualityPairChecks">Grid pairs for which equal outputs were compared with the kernel test.</param>
 /// <param name="SubfamiliesChecked">Subfamilies whose common kernel was computed in the exhaustive check.</param>
+/// <param name="RankCertificates">
+/// Kernels re-checked without the row reduction: direct multiplication of each basis vector and nonzero minors by
+/// fraction-free elimination (rank-nullity).
+/// </param>
 public sealed record FiniteChecksReport(
     IReadOnlyList<CaseResult> Cases,
     RandomFamilySummary RandomFamilies,
     int KernelMembershipChecks,
     int OutputEqualityPairChecks,
-    int SubfamiliesChecked)
+    int SubfamiliesChecked,
+    int RankCertificates)
 {
+    /// <summary>The command that reproduces the report, from the repository root.</summary>
+    public const string RunCommand = "dotnet run --project src/RCDS.Rcds006.FiniteChecks --configuration Release";
+
+    /// <summary>The required environment, not a measurement of the executing machine; fixed for deterministic output.</summary>
+    public const string Environment =
+        "Environment requirements (not measured runtime metadata): .NET SDK pinned in global.json (rollForward latestPatch), target framework net10.0; no external process or other language runtime.";
+
+    /// <summary>How the pseudorandom families are generated.</summary>
+    public const string Generator =
+        "System.Random(seed); n in 0..4, 0..7 maps, codomain dimension 0..2; each entry 0 with probability 1/2, otherwise from {-2,-1,1,2}.";
+
     /// <summary>The fixed status written when every check passed.</summary>
     public const string Status = "passed";
 
@@ -26,7 +42,10 @@ public sealed record FiniteChecksReport(
         "Finite families of integer matrices on R^n only; P1 to P3 also cover infinite index sets and arbitrary real codomains.",
         "Validation case 3 is checked on the finite sample t = -3..3 of the infinite family, not on the family itself.",
         "Validation case 5 (an infinite-dimensional domain) cannot be represented and is not computed.",
-        "Kernels and the P2 construction use the same exact row reduction; grid checks compare it with direct evaluation on {-1,0,1}^n only.",
+        "Kernels, membership tests and the P2 construction use one exact row reduction. Kernel dimensions, rank-nullity and the final K_J = K_I are re-checked without it, by direct multiplication and nonzero minors computed by fraction-free (Bareiss) elimination.",
+        "The {-1,0,1}^n grid checks use direct evaluation as finite sanity cross-checks; exhaustive subfamily enumeration shares the kernel solver and is not an independent rank check. Neither is a proof of P1 or P2. Enumeration is capped at families of at most 10 maps.",
+        "The selected J is one deterministic choice within the bound n - dim K_I; it is not claimed to be minimal or unique. The smallest preserving subfamily size is reported for comparison only.",
+        "The random-family counts depend on the sequence of System.Random for a fixed seed; the named cases do not.",
         "Passing these checks is a computational finding, not a proof and not independent review.",
     ];
 
@@ -39,11 +58,14 @@ public sealed record FiniteChecksReport(
         JsonObject root = new()
         {
             ["investigation"] = "RCDS-006",
-            ["arithmetic"] = "exact rational (System.Numerics.BigInteger)",
+            ["arithmetic"] = "exact rational (System.Numerics.BigInteger); rank certificates by integer fraction-free elimination",
+            ["run_command"] = RunCommand,
+            ["environment"] = Environment,
             ["cases"] = new JsonArray([.. Cases.Select(item => (JsonNode?)ToJsonObject(item))]),
             ["random_families"] = new JsonObject
             {
                 ["seed"] = RandomFamilies.Seed,
+                ["generator"] = Generator,
                 ["families"] = RandomFamilies.Families,
                 ["max_domain_dimension"] = FiniteChecks.RandomMaxDomainDimension,
                 ["max_family_size"] = FiniteChecks.RandomMaxFamilySize,
@@ -59,6 +81,7 @@ public sealed record FiniteChecksReport(
                 ["kernel_membership_grid_checks"] = KernelMembershipChecks,
                 ["output_equality_pair_checks"] = OutputEqualityPairChecks,
                 ["subfamilies_checked"] = SubfamiliesChecked,
+                ["independent_rank_certificates"] = RankCertificates,
                 ["counterexamples"] = 0,
             },
             ["limitations"] = new JsonArray([.. Limitations.Select(limitation => (JsonNode?)limitation)]),
@@ -95,6 +118,8 @@ public sealed record FiniteChecksReport(
             ["non_injective_components"] = item.NonInjectiveComponents,
             ["selected_indices"] = new JsonArray([.. item.SelectedIndices.Select(index => (JsonNode?)index)]),
             ["minimum_preserving_subfamily_size"] = item.MinimumPreservingSubfamilySize,
+            ["matrices"] = new JsonArray([.. item.Matrices.Select(matrix => (JsonNode?)new JsonArray(
+                [.. matrix.Select(row => (JsonNode?)new JsonArray([.. row.Select(value => (JsonNode?)value)]))]))]),
         };
     }
 
@@ -142,7 +167,11 @@ public sealed record FiniteChecksReport(
 /// <param name="NonInjectiveComponents">How many individual observations are not injective.</param>
 /// <param name="SelectedIndices">The subfamily chosen by the P2 construction, in selection order.</param>
 /// <param name="MinimumPreservingSubfamilySize">
-/// The smallest size of a subfamily with <c>K_J = K_I</c>, found by exhaustive enumeration.
+/// The smallest size of a subfamily with <c>K_J = K_I</c>, found by exhaustive enumeration as a cross-check. The
+/// construction does not claim to attain it.
+/// </param>
+/// <param name="Matrices">
+/// The input: each observation's integer matrix in original index order, as rows of length <c>n</c>.
 /// </param>
 public sealed record CaseResult(
     string Name,
@@ -154,7 +183,8 @@ public sealed record CaseResult(
     bool JointlyInjective,
     int NonInjectiveComponents,
     IReadOnlyList<int> SelectedIndices,
-    int? MinimumPreservingSubfamilySize);
+    int? MinimumPreservingSubfamilySize,
+    IReadOnlyList<IReadOnlyList<IReadOnlyList<int>>> Matrices);
 
 /// <summary>Summary of the pseudorandom families.</summary>
 /// <param name="Seed">The <see cref="Random"/> seed.</param>
