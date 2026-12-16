@@ -6,11 +6,11 @@ RCDS is an open mathematical and computational research laboratory. It investiga
 
 Project site: <https://cdcavell.github.io/RCDS/> · [Interactive Laboratory](#rcds-interactive-laboratory)
 
-**About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme: neither of the two active investigations, RCDS-005 and RCDS-006, uses a notion of causality in its current mathematical scope.
+**About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme: none of the three active investigations, RCDS-003, RCDS-005 and RCDS-006, uses a notion of causality in its current mathematical scope.
 
 ## Start here: the current mathematical result
 
-RCDS has two active investigations, RCDS-005 and RCDS-006, and no validated findings. This section restates the [RCDS-005 record](docs/investigations/RCDS-005.md) as of 2026-12-15 for readers who want the mathematics first. The record is authoritative and wins on any difference. Everything below is provisional: **no person other than those who produced the arguments has checked them.**
+RCDS has three active investigations, RCDS-003, RCDS-005 and RCDS-006, and no validated findings. This section restates the [RCDS-005 record](docs/investigations/RCDS-005.md) as of 2026-12-15 for readers who want the mathematics first. The record is authoritative and wins on any difference. Everything below is provisional: **no person other than those who produced the arguments has checked them.**
 
 - **Question.** Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? ([Question](docs/investigations/RCDS-005.md#question))
 - **Construction.** On $\ell^2$ (real sequences indexed from $0$), $u(x) = ((x_0, x_2, x_4, \dots), (x_1, x_3, x_5, \dots))$, with the interleaving map $J$ as candidate inverse. $\ell^2 \times \ell^2$ carries the Hilbert direct-sum norm $\sqrt{\|y\|^2 + \|z\|^2}$. Two pairs of orders are compared: coordinatewise/product (primary) and lexicographic. These are recorded choices, not axioms. ([Definitions D1 to D8](docs/investigations/RCDS-005.md#definitions-and-assumptions))
@@ -27,7 +27,7 @@ To check it yourself: read the [question](docs/investigations/RCDS-005.md#questi
 
 ## RCDS Interactive Laboratory
 
-Explore the finite computational examples from both active investigations using your own numerical inputs. The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
+Explore the finite computational examples from RCDS-005 and RCDS-006 using your own numerical inputs. RCDS-003 has no explorer; any later illustration needs separate authorization ([issue #105](https://github.com/cdcavell/RCDS/issues/105)). The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
 
 | Explorer | What you can calculate | Research record |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The working question is whether a structure can be described by reversible recur
 | --- | --- | --- |
 | RCDS-001 | Causal morphisms and recursion | Planned |
 | RCDS-002 | Self-similarity and reversible composition | Planned |
-| RCDS-003 | Endofunctor fixed points | Planned |
+| RCDS-003 | [Endofunctor fixed points](docs/investigations/RCDS-003.md) | Active: bounded reproduction ([Issue #103](https://github.com/cdcavell/RCDS/issues/103)) |
 | RCDS-004 | Causal orders and spacetime | Planned |
 | RCDS-005 | [Ordered Hilbert-space unfolding](docs/investigations/RCDS-005.md) | Active: open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)) |
 | RCDS-006 | [Observation and horizons](docs/investigations/RCDS-006.md) | Active: open for independent review ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); bounded draft reproduction completed ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) |
@@ -61,11 +61,11 @@ The working question is whether a structure can be described by reversible recur
 
 These topics may turn out to be connected, but that connection is a motivation, not a result. Until investigations show it, the broader unification is not evidence for anything.
 
-To find the current document for each investigation, see [Investigation planning](RESEARCH_STATUS.md#investigation-planning) in the research status. It distinguishes the active RCDS-005 and RCDS-006 records from the five remaining preliminary planning drafts, which are not investigation records and state no findings. The RCDS-006 preparation document is retained as historical scope and source-check provenance.
+To find the current document for each investigation, see [Investigation planning](RESEARCH_STATUS.md#investigation-planning) in the research status. It distinguishes the active RCDS-003, RCDS-005 and RCDS-006 records from the four remaining preliminary planning drafts, which are not investigation records and state no findings. The RCDS-003 and RCDS-006 preparation documents are retained as historical scope and source-check provenance.
 
 ## Current maturity and what is not claimed
 
-RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); RCDS-006 is active and open for independent review of its completed bounded draft reproduction ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); the other investigations remain at the planning stage. At present the repository records:
+RCDS is at an early stage: RCDS-005 is active and open for independent review ([Issue #21](https://github.com/cdcavell/RCDS/issues/21)); RCDS-006 is active and open for independent review of its completed bounded draft reproduction ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); RCDS-003 is active for one bounded fixed-point reproduction with all proof obligations open ([Issue #103](https://github.com/cdcavell/RCDS/issues/103)); the other investigations remain at the planning stage. At present the repository records:
 
 - **No validated findings.**
 - **No original theorem**, and no claim that any project question is open in the wider literature.
@@ -75,11 +75,13 @@ RCDS is at an early stage: RCDS-005 is active and open for independent review ([
 
 Version `0.0.0-alpha-3` marks initial computational implementation: the existing RCDS-005 finite unfolding model, the bounded RCDS-006 reproduction with exact finite C# checks, and the local interactive laboratory for both investigations. See [GitHub Releases](https://github.com/cdcavell/RCDS/releases) for published pre-releases. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
 
-## Current priority: RCDS-006 independent review
+## Current priority: independent reviews and the RCDS-003 reproduction
 
 The repository has enough infrastructure to support serious work, so the next step is research, not more machinery. RCDS-005 remains active while it awaits independent human review; it did not block completion of the bounded RCDS-006 draft reproduction. Further RCDS-005 tests are frozen unless review or a defect exposes a need.
 
 RCDS-006 remains Active following completion of [issue #82](https://github.com/cdcavell/RCDS/issues/82), the bounded draft reproduction of exact joint injectivity and finite common-kernel reduction for finite-dimensional real linear observations. The preparation issue #78 is complete; source locators were verified by the maintainer. The [RCDS-006 record](docs/investigations/RCDS-006.md#results) contains draft P1–P3 arguments and exact validation cases; independent mathematical review is outstanding, requested under [issue #89](https://github.com/cdcavell/RCDS/issues/89), and no validated findings are claimed. Set-theoretic, approximate, operational, causal and physical questions remain separate and deferred. New workflows, release mechanisms, badges and governance documents remain frozen until an active research need exposes a gap. See the [current priority](RESEARCH_STATUS.md#current-priority), the [RCDS-005 record](docs/investigations/RCDS-005.md) and the [RCDS-006 preparation record](docs/rcds-006-preliminary-definitions.md).
+
+RCDS-003 was activated by the maintainer on 2026-12-16 for one bounded reproduction ([Issue #103](https://github.com/cdcavell/RCDS/issues/103)): in the category of sets and functions, the product endofunctor $P(X)=X\times X$, its initial algebra and terminal coalgebra, its finite fixed points, a fixed point on $\mathbb N$ that is neither initial nor terminal, and whether a canonical fixed point exists under Adámek, Milius and Moss's Definition 4.3, adopted as the local convention for this target only. The [RCDS-003 record](docs/investigations/RCDS-003.md) has six open proof obligations and no findings; independent review is tracked under [issue #104](https://github.com/cdcavell/RCDS/issues/104). No RCDS-005 or RCDS-006 result is imported. See the [RCDS-003 preparation record](docs/rcds-003-preliminary-definitions.md).
 
 ## Further reading
 

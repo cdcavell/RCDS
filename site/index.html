@@ -57,7 +57,7 @@
     <section id="start-here" class="section">
       <div class="wrap">
         <h2>Start here: the current mathematical result</h2>
-        <p>RCDS has two active investigations and no independently validated findings. RCDS-005 awaits independent review; RCDS-006 has completed its bounded draft reproduction, with <a href="docs/investigations/RCDS-006.html#results">draft arguments and exact validation cases</a> awaiting independent mathematical review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>). This summary restates the RCDS-005 <a href="docs/investigations/RCDS-005.html">record</a> as of 2026-12-15; the record is authoritative. Everything here is provisional: <strong>no person other than those who produced the arguments has checked them.</strong></p>
+        <p>RCDS has three active investigations and no independently validated findings. RCDS-003 began on 2026-12-16 with a bounded fixed-point reproduction whose <a href="docs/investigations/RCDS-003.html#proof-obligations">proof obligations</a> are all open (<a href="https://github.com/cdcavell/RCDS/issues/103">Issue #103</a>). RCDS-005 awaits independent review; RCDS-006 has completed its bounded draft reproduction, with <a href="docs/investigations/RCDS-006.html#results">draft arguments and exact validation cases</a> awaiting independent mathematical review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>). This summary restates the RCDS-005 <a href="docs/investigations/RCDS-005.html">record</a> as of 2026-12-15; the record is authoritative. Everything here is provisional: <strong>no person other than those who produced the arguments has checked them.</strong></p>
         <dl class="summary">
           <dt>Question</dt>
           <dd>Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? (<a href="docs/investigations/RCDS-005.html#question">question</a>)</dd>
@@ -81,7 +81,7 @@
     <section id="laboratory" class="section" aria-labelledby="laboratory-title">
       <div class="wrap">
         <h2 id="laboratory-title">RCDS Interactive Laboratory</h2>
-        <p>Explore the finite computational examples from both active investigations with your own numerical inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
+        <p>Explore the finite computational examples from RCDS-005 and RCDS-006 with your own numerical inputs. RCDS-003 has no explorer. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
         <div class="grid two">
           <div>
             <h3>RCDS-005 &mdash; Finite unfolding explorer</h3>
@@ -116,11 +116,11 @@ dotnet run --project src/RCDS.Web</code></pre>
           <div>
             <h3>Working formulation</h3>
             <p>The working object is a causal differentiable structure <em>D</em> that is isomorphic to its own unfolding <em>F(D)</em>, maintained by reversible recursive unfolding and composition, with no assumed absolute origin, terminal level or external time ordering.</p>
-            <p>The name is a working designation, not a claim of a new established theory. It is unrelated to robust conjugate direction search (RCDS), an optimization method used in accelerator tuning, and to Recursive Causal Discovery (package <code>rcd</code>). The word <em>causal</em> describes the wider programme; neither RCDS-005 nor RCDS-006 uses a notion of causality in its current mathematical scope.</p>
+            <p>The name is a working designation, not a claim of a new established theory. It is unrelated to robust conjugate direction search (RCDS), an optimization method used in accelerator tuning, and to Recursive Causal Discovery (package <code>rcd</code>). The word <em>causal</em> describes the wider programme; none of RCDS-003, RCDS-005 and RCDS-006 uses a notion of causality in its current mathematical scope.</p>
           </div>
           <div>
             <h3>Current status</h3>
-            <p>Early stage, established December 2026: RCDS-005 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>); RCDS-006 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>) following completion of the bounded draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/82">Issue #82</a>); the other investigations remain at the planning stage. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded. The RCDS-specific code implements finite RCDS-005 specimens and exact RCDS-006 finite observation checks, which do not prove the general mathematical statements.</p>
+            <p>Early stage, established December 2026: RCDS-005 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>); RCDS-006 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>) following completion of the bounded draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/82">Issue #82</a>); RCDS-003 is active for one bounded fixed-point reproduction (<a href="https://github.com/cdcavell/RCDS/issues/103">Issue #103</a>); the other investigations remain at the planning stage. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded. The RCDS-specific code implements finite RCDS-005 specimens and exact RCDS-006 finite observation checks, which do not prove the general mathematical statements.</p>
             <p>The guiding line above is a research motivation, not a proved universal statement.</p>
           </div>
         </div>
@@ -139,7 +139,7 @@ dotnet run --project src/RCDS.Web</code></pre>
             <tbody>
               <tr><td>RCDS-001</td><td>Causal morphisms and recursion</td><td><span class="tag">Planned</span></td></tr>
               <tr><td>RCDS-002</td><td>Self-similarity and reversible composition</td><td><span class="tag">Planned</span></td></tr>
-              <tr><td>RCDS-003</td><td>Endofunctor fixed points</td><td><span class="tag">Planned</span></td></tr>
+              <tr><td>RCDS-003</td><td><a href="docs/investigations/RCDS-003.html">Endofunctor fixed points</a></td><td><span class="tag accent">Active</span> bounded reproduction (<a href="https://github.com/cdcavell/RCDS/issues/103">Issue #103</a>)</td></tr>
               <tr><td>RCDS-004</td><td>Causal orders and spacetime</td><td><span class="tag">Planned</span></td></tr>
               <tr><td>RCDS-005</td><td><a href="docs/investigations/RCDS-005.html">Ordered Hilbert-space unfolding</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>)</td></tr>
               <tr><td>RCDS-006</td><td><a href="docs/investigations/RCDS-006.html">Observation and horizons</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>); bounded draft reproduction completed (<a href="https://github.com/cdcavell/RCDS/issues/82">Issue #82</a>)</td></tr>
@@ -148,7 +148,7 @@ dotnet run --project src/RCDS.Web</code></pre>
           </table>
         </div>
         <p class="note">Sources, next steps and status changes are tracked in <a href="research-status.html">RESEARCH_STATUS.md</a>.</p>
-        <p class="note"><a href="research-status.html#investigation-planning">Explore the seven-investigation research programme and current status</a>: the current document for each investigation, distinguishing the two active records (RCDS-005 and RCDS-006) from the five remaining preliminary planning drafts. The <a href="docs/rcds-006-preliminary-definitions.html">RCDS-006 preparation document</a> is retained as historical scope and source-check provenance.</p>
+        <p class="note"><a href="research-status.html#investigation-planning">Explore the seven-investigation research programme and current status</a>: the current document for each investigation, distinguishing the three active records (RCDS-003, RCDS-005 and RCDS-006) from the four remaining preliminary planning drafts. The <a href="docs/rcds-003-preliminary-definitions.html">RCDS-003</a> and <a href="docs/rcds-006-preliminary-definitions.html">RCDS-006</a> preparation documents are retained as historical scope and source-check provenance.</p>
       </div>
     </section>
 
@@ -177,7 +177,7 @@ dotnet run --project src/RCDS.Web</code></pre>
           <li><a href="research-status.html"><strong>Research status</strong><span>Investigation register, candidate questions and validation targets.</span></a></li>
           <li><a href="docs/research-methodology.html"><strong>Methodology</strong><span>Investigation lifecycle and claim classification.</span></a></li>
           <li><a href="docs/attribution-policy.html"><strong>Attribution policy</strong><span>How sources and contributions are credited.</span></a></li>
-          <li><a href="docs/investigations/"><strong>Investigation records</strong><span>The active RCDS-005 and RCDS-006 records and the investigation record template.</span></a></li>
+          <li><a href="docs/investigations/"><strong>Investigation records</strong><span>The active RCDS-003, RCDS-005 and RCDS-006 records and the investigation record template.</span></a></li>
           <li><a href="docs/paper/"><strong>Working paper</strong><span>The research manuscript, written as the investigations progress.</span></a></li>
           <li><a href="references.html"><strong>References</strong><span>Primary literature behind each investigation.</span></a></li>
           <li><a href="https://github.com/cdcavell/RCDS/blob/main/CITATION.cff"><strong>Cite RCDS</strong><span>Citation metadata for this project.</span></a></li>

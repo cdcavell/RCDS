@@ -1,6 +1,8 @@
 # RCDS-003: Preliminary fixed-point definitions (planning only)
 
-> **Deferred planning draft for [issue #58](https://github.com/cdcavell/RCDS/issues/58); not an active investigation record.** RCDS-003 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-003 under the [scope rule in AGENTS.md](../AGENTS.md#scope), select an RCDS model, or authorize substantive research. The [issue #101 preparation record](#issue-101-preparation-record-2026-12-16) (2026-12-16) adds checked sources and one proposed reproduction target for a separate maintainer decision; it does not activate RCDS-003.
+> **Historical planning and preparation record for [issues #58](https://github.com/cdcavell/RCDS/issues/58) and [#101](https://github.com/cdcavell/RCDS/issues/101); not an active investigation record.** Preparation is complete. The maintainer activated RCDS-003 on 2026-12-16 for the single target proposed in the [issue #101 preparation record](#issue-101-preparation-record-2026-12-16); the separately authorized [RCDS-003 investigation record](investigations/RCDS-003.md) governs that bounded reproduction ([issue #103](https://github.com/cdcavell/RCDS/issues/103)). The earlier planning text and preparation assessment below are preserved as history, not expanded scope or findings. See the [research register](../RESEARCH_STATUS.md) and the [maintainer disposition](#maintainer-disposition-2026-12-16).
+>
+> *Superseded 2026-12-16, kept as written:* Deferred planning draft for issue #58; not an active investigation record. RCDS-003 remains **Planned** in RESEARCH_STATUS.md. The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-003 under the scope rule in AGENTS.md, select an RCDS model, or authorize substantive research. The issue #101 preparation record (2026-12-16) adds checked sources and one proposed reproduction target for a separate maintainer decision; it does not activate RCDS-003.
 
 ## Bounded question
 
@@ -266,6 +268,8 @@ No physical causality, emergent time, universal RCDS claim, novelty claim, imple
 
 ### Activation checklist assessment
 
+Historical assessment as made during preparation; the [maintainer disposition](#maintainer-disposition-2026-12-16) below records the activation decision without rewriting it.
+
 None of the items in the proposed activation checklist below is marked complete. An item is not satisfied because an AI checked or suggested a source.
 
 | Item | Assessment |
@@ -281,6 +285,8 @@ None of the items in the proposed activation checklist below is marked complete.
 
 ## Proposed activation checklist
 
+Historical checklist as written for issue #58. The subsequent dated [maintainer disposition](#maintainer-disposition-2026-12-16) records the activation conditions without rewriting the original items.
+
 These are conditions for a separate maintainer decision, not steps completed under issue #58.
 
 - [ ] Any proposed use of RCDS-005 cites the exact statement and revision in [its record](investigations/RCDS-005.md) and inherits its provisional review status while issue #21 remains open.
@@ -293,6 +299,25 @@ These are conditions for a separate maintainer decision, not steps completed und
 - [ ] An authoritative investigation record and bounded obligations are created only through a separate authorized change, following the research methodology.
 
 Until then, RCDS-003 remains **Planned**. Completion of issue #58 means the planning package is prepared, not that an investigation has begun or any categorical result has been obtained. No code, simulations, diagrams, workflows, proof obligations, manuscript text or literature conclusions are introduced here.
+
+## Maintainer disposition (2026-12-16)
+
+The maintainer (Christopher D. Cavell) recorded source-locator verification on [PR #106](https://github.com/cdcavell/RCDS/pull/106#issuecomment-7775401356), closed preparation issue #101 as completed, and on 2026-12-16 explicitly authorized activation of RCDS-003 for the single target in the [issue #101 preparation record](#issue-101-preparation-record-2026-12-16), as recorded on the [activation gate issue #102](https://github.com/cdcavell/RCDS/issues/102#issuecomment-7777527552). The separate activation change (PR #109) creates the [authoritative investigation record](investigations/RCDS-003.md) and updates the register, effective on merge.
+
+Accepted decisions: the category of sets and functions; the endofunctor $P(X)=X\times X$, $P(f)=f\times f$; the six proposed statements as open proof obligations P1–P6; and Definition 4.3 of [@adamek2018fixedpoints] adopted as the local meaning of *canonical fixed point* for this RCDS-003 target only. Whether the Cantor pairing is proved locally or taken from a checked source is left to the reproduction ([issue #103](https://github.com/cdcavell/RCDS/issues/103)). No proof, result or claim classification is accepted by this decision.
+
+Activation checklist disposition (supersedes the historical unchecked assessment without deleting it):
+
+- [x] RCDS-005 use: none; the motivation-only classification is cited with its revision, and RCDS-005 remains provisional pending #21.
+- [x] Explicit maintainer authorization of this single activation and bounded scope.
+- [x] Primary literature checked with exact locators and recorded as verified by the maintainer on PR #106. The survey was read in the authors' preprint, not the journal version. Independent human technical review was not made a prerequisite for activation; it is tracked under [issue #104](https://github.com/cdcavell/RCDS/issues/104).
+- [x] Category and morphism class: sets and functions, with the Cartesian product and its universal property as a verification target.
+- [x] Endofunctor on objects and arrows, with functoriality as obligation P1.
+- [x] Structure-map directions kept separate; fixed point as a set with a specified bijection to $P(D)$; initiality and terminality quantified over all algebras and coalgebras.
+- [x] Dependencies on RCDS-005 traced: none.
+- [x] Separate change creates the record (PR #109, effective on merge).
+
+No other investigation is expanded, and no code, laboratory page ([issue #105](https://github.com/cdcavell/RCDS/issues/105)), simulation or manuscript change is included.
 
 ## Attribution and review status
 
@@ -311,3 +336,7 @@ Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's
 Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's request, after the maintainer's review checklist on PR #106: added the *fixed-point convention, piece by piece* paragraph naming the category, objects, arrows, $P$ on objects and arrows, the functor laws (statement 1, to be proved) and the meaning of $D$ and its isomorphism for the single selected instance. The other checklist items concern the RCDS-006 exact-arithmetic code and do not apply to this document. Its opening sentences were then reworded after the maintainer's follow-up review so that they no longer suggest an endofunctor for every investigation. No statement, source, status or review outcome changed.
 
 Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's request, in a final review of PR #106: the GDZ link now opens the scan viewer at the paper's first page, which is the copy that was read and that the maintainer verified, instead of a whole-volume PDF; the Hilbert-space row of the category comparison names the direct-sum inner product instead of an unspecified product norm. No statement, source, status or review outcome changed.
+
+Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's request, to synchronize this document with the activation change (PR #109): the opening note now describes this document as the historical planning and preparation record and points to the RCDS-003 investigation record, with the earlier note kept below it as superseded; the activation checklist assessment and the proposed activation checklist are marked historical; and a dated *maintainer disposition* records the activation decision, the accepted choices and the checklist disposition. No glossary entry, source, proposed statement or earlier assessment was rewritten, and no proof, finding or claim class was added.
+
+**Review status (2026-12-16):** the maintainer verified the source locators (PR #106) and authorized activation of this single target (issue #102). That is scope acceptance, not verification of any mathematical derivation. The synchronization revision above is not yet reviewed by the maintainer. Not independently reviewed by an external source.
