@@ -8,6 +8,7 @@ Records follow the [investigation lifecycle](../research-methodology.md#investig
 
 | ID | Record |
 | --- | --- |
+| RCDS-003 | [Endofunctor fixed points](RCDS-003.md) |
 | RCDS-005 | [Ordered Hilbert-space unfolding](RCDS-005.md) |
 | RCDS-006 | [Observation and horizons](RCDS-006.md) |
 
