@@ -21,6 +21,18 @@
             <ul class="lab-nav-groups">
                 <li>
                     <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-003" ? "lab-nav-active" : null)">RCDS-003 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds003" aria-current="@CurrentPage("Rcds003")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds003/Functor" aria-current="@CurrentPage("Functor")">Functor</a></li>
+                            <li><a href="~/Laboratory/Rcds003/Morphisms" aria-current="@CurrentPage("Morphisms")">Morphisms</a></li>
+                            <li><a href="~/Laboratory/Rcds003/FixedPoints" aria-current="@CurrentPage("FixedPoints")">Finite fixed points</a></li>
+                            <li><a href="~/Laboratory/Rcds003/Pairing" aria-current="@CurrentPage("Pairing")">Cantor pairing</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
                         <summary class="@(specimen == "RCDS-005" ? "lab-nav-active" : null)">RCDS-005 explorer</summary>
                         <ul>
                             <li><a href="~/Laboratory/Rcds005" aria-current="@CurrentPage("Rcds005")">Overview</a></li>
@@ -39,18 +51,6 @@
                             <li><a href="~/Laboratory/Rcds006" aria-current="@CurrentPage("Rcds006")">Overview</a></li>
                             <li><a href="~/Laboratory/Rcds006/Pair" aria-current="@CurrentPage("Pair")">Pair</a></li>
                             <li><a href="~/Laboratory/Rcds006/Family" aria-current="@CurrentPage("Family")">Family</a></li>
-                        </ul>
-                    </details>
-                </li>
-                <li>
-                    <details class="lab-nav-dropdown" name="laboratory-explorers">
-                        <summary class="@(specimen == "RCDS-003" ? "lab-nav-active" : null)">RCDS-003 explorer</summary>
-                        <ul>
-                            <li><a href="~/Laboratory/Rcds003" aria-current="@CurrentPage("Rcds003")">Overview</a></li>
-                            <li><a href="~/Laboratory/Rcds003/Functor" aria-current="@CurrentPage("Functor")">Functor</a></li>
-                            <li><a href="~/Laboratory/Rcds003/Morphisms" aria-current="@CurrentPage("Morphisms")">Morphisms</a></li>
-                            <li><a href="~/Laboratory/Rcds003/FixedPoints" aria-current="@CurrentPage("FixedPoints")">Finite fixed points</a></li>
-                            <li><a href="~/Laboratory/Rcds003/Pairing" aria-current="@CurrentPage("Pairing")">Cantor pairing</a></li>
                         </ul>
                     </details>
                 </li>
