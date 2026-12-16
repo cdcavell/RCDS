@@ -181,18 +181,13 @@ public static class Rcds003InputParser
         pairs = [];
         error = null;
         int position = 0;
-        while (true)
+        while (position < text.Length && char.IsWhiteSpace(text[position]))
         {
-            while (position < text.Length && (char.IsWhiteSpace(text[position]) || text[position] is ',' or ';'))
-            {
-                position++;
-            }
+            position++;
+        }
 
-            if (position == text.Length)
-            {
-                return true;
-            }
-
+        while (position < text.Length)
+        {
             if (text[position] != '(')
             {
                 error = $"{label}: expected \"(\" at character {position + 1}. Write pairs as (i, j), for example (0, 1), (1, 1).";
@@ -209,7 +204,41 @@ public static class Rcds003InputParser
 
             pairs.Add(text[(position + 1)..close]);
             position = close + 1;
+
+            // Between pairs, require whitespace or a single comma or semicolon.
+            int separatorStart = position;
+            while (position < text.Length && char.IsWhiteSpace(text[position]))
+            {
+                position++;
+            }
+
+            if (position == text.Length)
+            {
+                return true;
+            }
+
+            if (text[position] is ',' or ';')
+            {
+                position++;
+                while (position < text.Length && char.IsWhiteSpace(text[position]))
+                {
+                    position++;
+                }
+
+                if (position == text.Length)
+                {
+                    error = $"{label}: expected \"(\" after the separator.";
+                    return false;
+                }
+            }
+            else if (position == separatorStart)
+            {
+                error = $"{label}: expected a separator between pairs at character {position + 1}.";
+                return false;
+            }
         }
+
+        return true;
     }
 
     private static bool TryParseElement(string text, int size, out int element, out string? reason)
