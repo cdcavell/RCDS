@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- Interactive Laboratory: order the navigation dropdowns and landing-page specimen cards numerically (RCDS-003, RCDS-005, RCDS-006), with regression assertions for both. Existing routes, computations and research status remain unchanged. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
+
 ## [0.0.0-alpha-4] - 2026-12-16
 
 Initial simulation and experimental capabilities: the activation and bounded draft reproduction of RCDS-003 (the product endofunctor on sets and functions), its finite C# fixed-point checks in `RCDS.Core`, and the third investigation explorer in the local Interactive Laboratory (Stage 4, for RCDS-003), together with the audit of the RCDS-006 finite checks. RCDS-005, RCDS-006 and RCDS-003 remain Active and open for independent human review ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104)). This is a software milestone, not an independently validated mathematical finding or a public laboratory deployment.
