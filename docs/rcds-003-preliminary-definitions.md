@@ -317,7 +317,7 @@ Activation checklist disposition (supersedes the historical unchecked assessment
 - [x] Endofunctor on objects and arrows, with functoriality as obligation P1.
 - [x] Structure-map directions kept separate; fixed point as a set with a specified bijection to $P(D)$; initiality and terminality quantified over all algebras and coalgebras.
 - [x] Dependencies on RCDS-005 traced: none.
-- [x] Separate change creates the record (PR #109, effective on merge).
+- [x] Separate change creates the record (PR #109, merged into `main` on 2026-12-16 as `ec9435e`; activation is in effect).
 
 No other investigation is expanded, and no code, laboratory page ([issue #105](https://github.com/cdcavell/RCDS/issues/105)), simulation or manuscript change is included.
 
@@ -344,3 +344,5 @@ Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's
 **Review status (2026-12-16):** the maintainer verified the source locators (PR #106) and authorized activation of this single target (issue #102). That is scope acceptance, not verification of any mathematical derivation. The synchronization revision above is not yet reviewed by the maintainer. Not independently reviewed by an external source.
 
 **PR #109 follow-up (2026-12-16):** the historical-status note above was added with OpenAI ChatGPT assistance at the maintainer's request. Earlier preparation text is preserved; no claim, scope or review outcome changed.
+
+Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's request for issue #102: the last item of the activation checklist disposition now records that PR #109 was merged and activation is in effect. No other text changed.
