@@ -304,7 +304,7 @@ Until then, RCDS-003 remains **Planned**. Completion of issue #58 means the plan
 
 ## Maintainer disposition (2026-12-16)
 
-The maintainer (Christopher D. Cavell) recorded source-locator verification on [PR #106](https://github.com/cdcavell/RCDS/pull/106#issuecomment-7775401356), closed preparation issue #101 as completed, and on 2026-12-16 explicitly authorized activation of RCDS-003 for the single target in the [issue #101 preparation record](#issue-101-preparation-record-2026-12-16), as recorded on the [activation gate issue #102](https://github.com/cdcavell/RCDS/issues/102#issuecomment-7777527552). The separate activation change (PR #109) creates the [authoritative investigation record](investigations/RCDS-003.md) and updates the register, effective on merge.
+The maintainer (Christopher D. Cavell) recorded source-locator verification on [PR #106](https://github.com/cdcavell/RCDS/pull/106#issuecomment-7775401356), closed preparation issue #101 as completed, and on 2026-12-16 explicitly authorized activation of RCDS-003 for the single target in the [issue #101 preparation record](#issue-101-preparation-record-2026-12-16), as recorded on the [activation gate issue #102](https://github.com/cdcavell/RCDS/issues/102#issuecomment-7777527552). The separate activation change ([PR #109](https://github.com/cdcavell/RCDS/pull/109)) created the [authoritative investigation record](investigations/RCDS-003.md) and updated the register when it was merged into `main` on 2026-12-16 ([squash commit `ec9435e`](https://github.com/cdcavell/RCDS/commit/ec9435e8cd4a1d4c545106175817c35c5c0b2aca)). Activation is in effect.
 
 Accepted decisions: the category of sets and functions; the endofunctor $P(X)=X\times X$, $P(f)=f\times f$; the six proposed statements as open proof obligations P1–P6; and Definition 4.3 of [@adamek2018fixedpoints] adopted as the local meaning of *canonical fixed point* for this RCDS-003 target only. Whether the Cantor pairing is proved locally or taken from a checked source is left to the reproduction ([issue #103](https://github.com/cdcavell/RCDS/issues/103)). No proof, result or claim classification is accepted by this decision.
 
@@ -317,7 +317,7 @@ Activation checklist disposition (supersedes the historical unchecked assessment
 - [x] Endofunctor on objects and arrows, with functoriality as obligation P1.
 - [x] Structure-map directions kept separate; fixed point as a set with a specified bijection to $P(D)$; initiality and terminality quantified over all algebras and coalgebras.
 - [x] Dependencies on RCDS-005 traced: none.
-- [x] Separate change creates the record (PR #109, effective on merge).
+- [x] Separate change creates the record (PR #109, merged into `main` on 2026-12-16 as `ec9435e`; activation is in effect).
 
 No other investigation is expanded, and no code, laboratory page ([issue #105](https://github.com/cdcavell/RCDS/issues/105)), simulation or manuscript change is included.
 
@@ -344,3 +344,7 @@ Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's
 **Review status (2026-12-16):** the maintainer verified the source locators (PR #106) and authorized activation of this single target (issue #102). That is scope acceptance, not verification of any mathematical derivation. The synchronization revision above is not yet reviewed by the maintainer. Not independently reviewed by an external source.
 
 **PR #109 follow-up (2026-12-16):** the historical-status note above was added with OpenAI ChatGPT assistance at the maintainer's request. Earlier preparation text is preserved; no claim, scope or review outcome changed.
+
+Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's request for issue #102: the last item of the activation checklist disposition now records that PR #109 was merged and activation is in effect. No other text changed.
+
+**PR #110 follow-up (2026-12-16):** with OpenAI ChatGPT assistance at the maintainer's request, synchronized the opening paragraph of the maintainer disposition with the completed activation checklist and linked the merged activation PR and squash commit. The historical assessments, accepted scope, proof obligations and review outcomes are unchanged.
