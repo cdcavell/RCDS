@@ -120,8 +120,8 @@ public sealed class ObservationFamily
     /// the construction does not claim a minimal or unique subfamily.
     /// </remarks>
     /// <exception cref="InvalidOperationException">
-    /// No index separates the chosen vector, or more than <c>n</c> steps were taken. Either would contradict the P2
-    /// argument for this finite family.
+    /// No index separates the chosen vector, or <c>K_J != K_I</c> after <c>n - dim K_I</c> steps. Either would
+    /// contradict the P2 argument for this finite family.
     /// </exception>
     public FiniteReduction ReduceToFiniteSubfamily()
     {
@@ -130,14 +130,15 @@ public sealed class ObservationFamily
 
     private FiniteReduction ReduceWithCommonKernel(Subspace fullKernel)
     {
+        int bound = DomainDimension - fullKernel.Dimension;
         List<int> selected = [];
         List<int> kernelDimensions = [DomainDimension];
         var current = Subspace.Whole(DomainDimension);
         while (!current.IsSameSubspaceAs(fullKernel))
         {
-            if (selected.Count > DomainDimension)
+            if (selected.Count >= bound)
             {
-                throw new InvalidOperationException("The P2 construction did not terminate within n steps.");
+                throw new InvalidOperationException("The P2 construction did not reach K_I within n - dim K_I steps.");
             }
 
             IReadOnlyList<BigInteger> vector = current.Basis.First(candidate => !fullKernel.Contains(candidate));

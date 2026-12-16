@@ -60,7 +60,8 @@ public static class FiniteChecks
                 result.JointlyInjective,
                 result.NonInjectiveComponents,
                 result.Reduction.SelectedIndices,
-                result.MinimumPreservingSize));
+                result.MinimumPreservingSize,
+                Matrices(named.Family)));
         }
 
         RandomFamilySummary random = RunRandomFamilies(counters);
@@ -69,7 +70,8 @@ public static class FiniteChecks
             random,
             counters.KernelMembershipChecks,
             counters.OutputEqualityPairChecks,
-            counters.SubfamiliesChecked);
+            counters.SubfamiliesChecked,
+            counters.RankCertificates);
     }
 
     /// <summary>The validation-case families of the RCDS-006 record, with the expectations stated there.</summary>
@@ -227,11 +229,12 @@ public static class FiniteChecks
         Subspace fullKernel = family.CommonKernel();
         IReadOnlyList<int> all = family.AllIndices;
 
-        // P1: a nonzero kernel vector gives an explicit collision with 0 under direct evaluation.
-        foreach (IReadOnlyList<BigInteger> basisVector in fullKernel.Basis)
+        // P1: a nonzero kernel vector gives an explicit collision with 0 under direct evaluation. The certificate also
+        // re-checks dim K_I and rank-nullity without the row reduction that computed the basis.
+        CertifyKernel(family, all, fullKernel, "P1: K_I", counters);
+        for (int index = 0; index < family.Count; index++)
         {
-            Require(!FiniteSpace.IsZero(basisVector), "P1: kernel basis vector is zero");
-            Require(FiniteSpace.IsZero(family.JointApply(all, basisVector)), "P1: kernel basis vector has nonzero output");
+            CertifyKernel(family, [index], family.Observations[index].Kernel, $"P1: ker T_{index}", counters);
         }
 
         // P2: the construction of the record, step by step.
@@ -246,7 +249,9 @@ public static class FiniteChecks
         }
 
         int bound = n - fullKernel.Dimension;
+        Require(reduction.SelectedIndices.All(index => index >= 0 && index < family.Count), "P2: an index is outside the family");
         Require(reduction.SelectedIndices.Distinct().Count() == reduction.SelectedIndices.Count, "P2: an index was selected twice");
+        Require(reduction.KernelDimensions.Count == reduction.SelectedIndices.Count + 1, "P2: incorrect number of recorded stages");
         Require(reduction.KernelDimensions[0] == n, "P2: the construction must start at K_{} = R^n");
         for (int step = 1; step < reduction.KernelDimensions.Count; step++)
         {
@@ -257,7 +262,28 @@ public static class FiniteChecks
         Require(reduction.Kernel.IsSameSubspaceAs(fullKernel), "P2: K_J differs from K_I");
         Require(reduction.SelectedIndices.Count <= bound, "P2: |J| exceeds n - dim K_I");
 
-        // P1 on a finite grid: kernel membership against direct evaluation, for J = I and the selected J.
+        // P2 without the row reduction: each stage's kernel dimension is certified, and K_J = K_I follows from
+        // K_I in K_J (every basis vector of K_I has T_J output zero by direct multiplication) and equal certified
+        // dimensions.
+        for (int stage = 0; stage < reduction.KernelDimensions.Count; stage++)
+        {
+            int[] prefix = [.. reduction.SelectedIndices.Take(stage)];
+            // Certify the actual returned kernel at the final stage (including the empty selection).
+            Subspace stageKernel = stage == reduction.SelectedIndices.Count ? reduction.Kernel : family.CommonKernel(prefix);
+            Require(stageKernel.Dimension == reduction.KernelDimensions[stage], "P2: recorded stage dimension differs");
+            CertifyKernel(family, prefix, stageKernel, $"P2: K_J at stage {stage}", counters);
+        }
+
+        Require(reduction.Kernel.Dimension == fullKernel.Dimension, "P2: certified final dimension differs from dim K_I");
+        foreach (IReadOnlyList<BigInteger> basisVector in fullKernel.Basis)
+        {
+            Require(
+                FiniteSpace.IsZero(family.JointApply(reduction.SelectedIndices, basisVector)),
+                "P2: a vector of K_I is not in K_J by direct multiplication");
+        }
+
+        // Cross-check, not proof: on the finite grid {-1,0,1}^n, kernel membership against direct evaluation, for
+        // J = I and the selected J.
         if (n <= KernelGridMaxDimension)
         {
             foreach (BigInteger[] vector in FiniteSpace.EnumerateSigned(n))
@@ -272,8 +298,8 @@ public static class FiniteChecks
             }
         }
 
-        // P1 and P2 on finite pairs: equal outputs iff the difference is in K_I, and the selected J makes exactly the
-        // distinctions the full family makes.
+        // Cross-check, not proof: on finite grid pairs, equal outputs iff the difference is in K_I, and the selected J
+        // makes exactly the distinctions the full family makes.
         if (n <= PairGridMaxDimension)
         {
             List<BigInteger[]> grid = [.. FiniteSpace.EnumerateSigned(n)];
@@ -299,8 +325,9 @@ public static class FiniteChecks
             }
         }
 
-        // P2 against every subfamily: no subfamily beats the bound's guarantee falsely, and no subfamily separates
-        // more than the full family.
+        // Cross-check, not proof: exhaustive enumeration of every subfamily, capped separately at
+        // ExhaustiveMaxFamilySize. No subfamily separates more than the full family, and the smallest
+        // kernel-preserving subfamily is reported for comparison only; the construction does not claim it.
         int? minimum = null;
         bool anySubfamilyInjective = false;
         if (family.Count <= ExhaustiveMaxFamilySize)
@@ -404,6 +431,13 @@ public static class FiniteChecks
         return random.Next(2) == 0 ? -magnitude : magnitude;
     }
 
+    private static System.Collections.ObjectModel.ReadOnlyCollection<IReadOnlyList<IReadOnlyList<int>>> Matrices(ObservationFamily family)
+    {
+        return Array.AsReadOnly([.. family.Observations.Select(observation =>
+            (IReadOnlyList<IReadOnlyList<int>>)Array.AsReadOnly([.. observation.Rows.Select(row =>
+                (IReadOnlyList<int>)Array.AsReadOnly([.. row.Select(value => (int)value)]))]))]);
+    }
+
     private static ObservationFamily Family(int domainDimension, params LinearObservation[] observations)
     {
         return new ObservationFamily(domainDimension, observations);
@@ -415,6 +449,35 @@ public static class FiniteChecks
         {
             yield return [.. Enumerable.Range(0, count).Where(index => (mask & (1 << index)) != 0)];
         }
+    }
+
+    /// <summary>
+    /// Certifies <paramref name="kernel"/> as the kernel of the stacked matrix of <paramref name="indices"/> without
+    /// <see cref="ExactLinearAlgebra"/>: every basis vector is nonzero and has output zero by direct multiplication,
+    /// the basis has a nonzero <c>d x d</c> minor (so it is linearly independent), and the stacked matrix has a
+    /// nonzero <c>(n - d) x (n - d)</c> minor (so its rank is at least <c>n - d</c>). Together these give rank
+    /// exactly <c>n - d</c>, <c>dim ker = d</c> and a basis that spans the kernel.
+    /// </summary>
+    private static void CertifyKernel(
+        ObservationFamily family,
+        IReadOnlyList<int> indices,
+        Subspace kernel,
+        string label,
+        Counters counters)
+    {
+        int n = family.DomainDimension;
+        Require(kernel.AmbientDimension == n, label + ": incorrect ambient dimension");
+        Require(kernel.Dimension <= n, label + ": dimension exceeds ambient dimension");
+        foreach (IReadOnlyList<BigInteger> basisVector in kernel.Basis)
+        {
+            Require(!FiniteSpace.IsZero(basisVector), label + ": basis vector is zero");
+            Require(FiniteSpace.IsZero(family.JointApply(indices, basisVector)), label + ": basis vector has nonzero output");
+        }
+
+        IReadOnlyList<BigInteger>[] stacked = [.. indices.SelectMany(index => family.Observations[index].Rows)];
+        Require(IndependentRank.HasNonzeroMinor(kernel.Basis, n, kernel.Dimension), label + ": basis is not linearly independent");
+        Require(IndependentRank.HasNonzeroMinor(stacked, n, n - kernel.Dimension), label + ": rank is below n - dim kernel");
+        counters.RankCertificates++;
     }
 
     private static void RequireDegenerate(FamilyResult result, bool injective, string label)
@@ -461,5 +524,7 @@ public static class FiniteChecks
         public int OutputEqualityPairChecks { get; set; }
 
         public int SubfamiliesChecked { get; set; }
+
+        public int RankCertificates { get; set; }
     }
 }
