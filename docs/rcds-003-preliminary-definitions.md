@@ -195,6 +195,8 @@ Future reading checklist, subject to activation:
 
 ## Issue #101 preparation record (2026-12-16)
 
+**Historical status:** the preparation text below is retained as written before activation. The later [maintainer disposition](#maintainer-disposition-2026-12-16) supersedes its planned-status statements, conditional recommendation and open activation choices; the [authoritative investigation record](investigations/RCDS-003.md) governs the selected target after PR #109 merges.
+
 This section records the preparation work under [issue #101](https://github.com/cdcavell/RCDS/issues/101). It is a **preparation record**: it checks sources, selects one candidate reproduction target and proposes a decision. It does not prove anything, assign a claim class, activate RCDS-003 or create an investigation record. RCDS-003 remains **Planned**. The glossary, tables and checklists above are left as written; where this section refines them, it says so.
 
 ### Sources checked
@@ -340,3 +342,5 @@ Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's
 Revised 2026-12-16 with AI assistance (**Anthropic Claude**) at the maintainer's request, to synchronize this document with the activation change (PR #109): the opening note now describes this document as the historical planning and preparation record and points to the RCDS-003 investigation record, with the earlier note kept below it as superseded; the activation checklist assessment and the proposed activation checklist are marked historical; and a dated *maintainer disposition* records the activation decision, the accepted choices and the checklist disposition. No glossary entry, source, proposed statement or earlier assessment was rewritten, and no proof, finding or claim class was added.
 
 **Review status (2026-12-16):** the maintainer verified the source locators (PR #106) and authorized activation of this single target (issue #102). That is scope acceptance, not verification of any mathematical derivation. The synchronization revision above is not yet reviewed by the maintainer. Not independently reviewed by an external source.
+
+**PR #109 follow-up (2026-12-16):** the historical-status note above was added with OpenAI ChatGPT assistance at the maintainer's request. Earlier preparation text is preserved; no claim, scope or review outcome changed.
