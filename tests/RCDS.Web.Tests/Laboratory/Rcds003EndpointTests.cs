@@ -62,6 +62,7 @@ public sealed class Rcds003EndpointTests(Rcds003EndpointTests.ShippedApplication
         Assert.Contains("Every checked equation holds for these functions.", body, StringComparison.Ordinal);
         Assert.Contains("(0, 1): P(f) = (2, 0); P(g o f) = (0, 1); P(g) o P(f) = (0, 1)", body, StringComparison.Ordinal);
         Assert.Contains("g o f = [0, 1]", body, StringComparison.Ordinal);
+        Assert.Contains("Non-injective g, bijective composite", body, StringComparison.Ordinal);
         Assert.Contains("P(g o f) = P(g) o P(f): yes", body, StringComparison.Ordinal);
     }
 
@@ -183,6 +184,8 @@ public sealed class Rcds003EndpointTests(Rcds003EndpointTests.ShippedApplication
     [InlineData("/Laboratory/Rcds003/Morphisms?kind=coalgebra&s=1&sa=(0,0&t=0&ta=", "is not closed")]
     [InlineData("/Laboratory/Rcds003/Morphisms?kind=coalgebra&s=1&sa=(0,0,0)&t=0&ta=", "exactly two components")]
     [InlineData("/Laboratory/Rcds003/Morphisms?kind=algebra&s=1&sa=0&t=1&ta=0&h=0,0", "Candidate h needs exactly 1")]
+    [InlineData("/Laboratory/Rcds003/FixedPoints?size=0&delta=,", "expected \"(\"")]
+    [InlineData("/Laboratory/Rcds003/FixedPoints?size=2&delta=(0,1),,(1,0)", "expected \"(\"")]
     [InlineData("/Laboratory/Rcds003/FixedPoints?size=2&delta=(0,1)", "needs exactly 2 pair(s)")]
     [InlineData("/Laboratory/Rcds003/FixedPoints?size=2&delta=(0,1),(2,0)", "2 is not an element of the set")]
     [InlineData("/Laboratory/Rcds003/FixedPoints?size=-1", "must be a whole number from 0 to 4; -1 was entered")]
