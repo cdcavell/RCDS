@@ -27,6 +27,29 @@ public static class LaboratoryLinks
     /// <summary>The shared RCDS-006 C# artifact on the default branch.</summary>
     public const string Rcds006Source = "https://github.com/cdcavell/RCDS/tree/main/src/RCDS.Core/Rcds006";
 
+    /// <summary>The RCDS-003 investigation record on the default branch.</summary>
+    public const string Rcds003Record = "https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md";
+
+    /// <summary>The independent-review issue for RCDS-003.</summary>
+    public const string Rcds003ReviewIssue = "https://github.com/cdcavell/RCDS/issues/104";
+
+    /// <summary>The issue that reproduced the RCDS-003 statements P1 to P6.</summary>
+    public const string Rcds003ReproductionIssue = "https://github.com/cdcavell/RCDS/issues/103";
+
+    /// <summary>The issue that activated RCDS-003.</summary>
+    public const string Rcds003ActivationIssue = "https://github.com/cdcavell/RCDS/issues/102";
+
+    /// <summary>The laboratory Stage 4 issue.</summary>
+    public const string StageFourIssue = "https://github.com/cdcavell/RCDS/issues/105";
+
+    /// <summary>The shared RCDS-003 C# component on the default branch.</summary>
+    public const string Rcds003Source = "https://github.com/cdcavell/RCDS/tree/main/src/RCDS.Core/Rcds003";
+
+    /// <summary>Gets a link to a section of the RCDS-003 record.</summary>
+    /// <param name="anchor">The GitHub heading anchor, without the leading <c>#</c>.</param>
+    /// <returns>The link.</returns>
+    public static string Rcds003Section(string anchor) => Rcds003Record + "#" + anchor;
+
     /// <summary>Gets a link to a section of the RCDS-006 record.</summary>
     /// <param name="anchor">The GitHub heading anchor, without the leading <c>#</c>.</param>
     /// <returns>The link.</returns>

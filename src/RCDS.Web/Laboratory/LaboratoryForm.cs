@@ -1,3 +1,5 @@
+using RCDS.Core.Rcds003;
+
 namespace RCDS.Web.Laboratory;
 
 /// <summary>A validation error tied to one laboratory input field.</summary>
@@ -166,6 +168,137 @@ public sealed class LaboratoryForm
                 error);
     }
 
+    /// <summary>Reads and parses an RCDS-003 carrier size field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="size">The parsed size, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted size.</returns>
+    public bool TryCarrierSize(string field, string label, out int size)
+    {
+        size = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds003InputParser.TryParseSize(text!, label, out size, out string? error), error);
+    }
+
+    /// <summary>Reads and parses a natural-number field from 0 to <paramref name="max"/>.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="max">The largest accepted value.</param>
+    /// <param name="value">The parsed number, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted number.</returns>
+    public bool TryNatural(string field, string label, long max, out long value)
+    {
+        value = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds003InputParser.TryParseBoundedNatural(text!, label, max, out value, out string? error), error);
+    }
+
+    /// <summary>
+    /// Reads and parses an RCDS-003 function value table. An absent field is an error; a blank field is the empty
+    /// function, accepted only when <paramref name="sourceSize"/> is 0.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="sourceSize">The size of the source set.</param>
+    /// <param name="targetSize">The size of the target set.</param>
+    /// <param name="function">The parsed function, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted function.</returns>
+    public bool TryFunction(string field, string label, int sourceSize, int targetSize, out FiniteFunction? function)
+    {
+        function = null;
+        return TryRead(field, label, out string? text)
+            && Record(
+                field,
+                Rcds003InputParser.TryParseFunction(text!, label, sourceSize, targetSize, out function, out string? error),
+                error);
+    }
+
+    /// <summary>
+    /// Reads an optional RCDS-003 function value table: an absent or blank field means that none was supplied, except
+    /// that a blank field is the empty function when <paramref name="sourceSize"/> is 0.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="sourceSize">The size of the source set.</param>
+    /// <param name="targetSize">The size of the target set.</param>
+    /// <param name="function">The parsed function, or <see langword="null"/> when none was supplied.</param>
+    /// <returns><see langword="true"/> when the field is blank, absent or holds an accepted function.</returns>
+    public bool TryOptionalFunction(string field, string label, int sourceSize, int targetSize, out FiniteFunction? function)
+    {
+        function = null;
+        return TryReadOptional(field, label, out string? text)
+            && (text is null
+            || (text.Trim().Length == 0 && sourceSize > 0)
+            || Record(
+                field,
+                Rcds003InputParser.TryParseFunction(text, label, sourceSize, targetSize, out function, out string? error),
+                error));
+    }
+
+    /// <summary>
+    /// Reads and parses exactly <paramref name="count"/> ordered pairs of elements of a set of size
+    /// <paramref name="size"/>, as a function into <c>P(X)</c>. A blank field is the empty list.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="count">The required number of pairs.</param>
+    /// <param name="size">The size of the set the pair components belong to.</param>
+    /// <param name="function">The parsed function, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds accepted pairs.</returns>
+    public bool TryPairFunction(string field, string label, int count, int size, out FiniteFunction? function)
+    {
+        function = null;
+        return TryRead(field, label, out string? text)
+            && Record(
+                field,
+                Rcds003InputParser.TryParsePairFunction(text!, label, count, size, out function, out string? error),
+                error);
+    }
+
+    /// <summary>
+    /// Reads an optional list of ordered pairs: an absent or blank field means that none was supplied, except that a
+    /// blank field is the empty function when <paramref name="count"/> is 0.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="count">The required number of pairs.</param>
+    /// <param name="size">The size of the set the pair components belong to.</param>
+    /// <param name="function">The parsed function, or <see langword="null"/> when none was supplied.</param>
+    /// <returns><see langword="true"/> when the field is blank, absent or holds accepted pairs.</returns>
+    public bool TryOptionalPairFunction(string field, string label, int count, int size, out FiniteFunction? function)
+    {
+        function = null;
+        return TryReadOptional(field, label, out string? text)
+            && (text is null
+            || (text.Trim().Length == 0 && count > 0)
+            || Record(
+                field,
+                Rcds003InputParser.TryParsePairFunction(text, label, count, size, out function, out string? error),
+                error));
+    }
+
+    /// <summary>Reads a field that must hold one of <paramref name="choices"/> exactly.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="choices">The accepted values.</param>
+    /// <param name="choice">The accepted value.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted value.</returns>
+    public bool TryChoice(string field, string label, IReadOnlyList<string> choices, out string choice)
+    {
+        ArgumentNullException.ThrowIfNull(choices);
+
+        choice = string.Empty;
+        if (!TryRead(field, label, out string? text))
+        {
+            return false;
+        }
+
+        string trimmed = text!.Trim();
+        bool accepted = choices.Contains(trimmed, StringComparer.Ordinal);
+        choice = accepted ? trimmed : string.Empty;
+        return Record(field, accepted, $"{label} must be one of: {string.Join(", ", choices)}.");
+    }
+
     /// <summary>Records an error when two accepted vectors have different lengths.</summary>
     /// <param name="field">The field the error is attached to.</param>
     /// <param name="first">The first vector.</param>
@@ -233,6 +366,21 @@ public sealed class LaboratoryForm
         }
 
         _values[field] = text;
+        return true;
+    }
+
+    private bool TryReadOptional(string field, string label, out string? text)
+    {
+        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out text, out string? readError))
+        {
+            return Record(field, false, readError);
+        }
+
+        if (text is not null)
+        {
+            _values[field] = text;
+        }
+
         return true;
     }
 

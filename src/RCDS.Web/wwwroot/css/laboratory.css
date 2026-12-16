@@ -24,6 +24,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 summary:focus-visible,
 main:focus-visible {
     outline: 3px solid #0969da;
@@ -294,7 +295,18 @@ code {
     resize: vertical;
 }
 
+.lab-field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    border: 1px solid #8c959f;
+    border-radius: 0.5rem;
+    background: #ffffff;
+}
+
 .lab-field-invalid input,
+.lab-field-invalid select,
 .lab-field-invalid textarea {
     border: 2px solid #cf222e;
 }
@@ -484,4 +496,9 @@ thead th {
     .lab-values dt {
         margin-top: 0.5rem;
     }
+}
+
+.lab-pairs th,
+.lab-pairs td {
+    white-space: nowrap;
 }

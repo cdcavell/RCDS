@@ -1,0 +1,125 @@
+@model LaboratoryPageViewModel<Rcds003FunctorResult>
+@{
+    ViewData["Title"] = "Product functor on finite sets";
+    ViewData["Specimen"] = "RCDS-003";
+    Rcds003FunctorResult? result = Model.Result;
+    string sizeHint = $"A whole number from 0 to {Rcds003Limits.MaxCarrierSize}: the set is {{0, …, size − 1}}.";
+    string functionHint = "The values at inputs 0, 1, 2, … in order, comma-separated. Leave blank when the source is empty.";
+}
+<p class="eyebrow">RCDS-003 · Explorer A</p>
+<h1>Product functor on finite sets</h1>
+<p class="lead">
+    The object assignment is <span class="eq">P(X) = X × X</span>, the set of ordered pairs. The arrow assignment sends
+    <span class="eq">f : X → Y</span> to <span class="eq">P(f) : P(X) → P(Y)</span>, <span class="eq">(x, y) ↦ (f(x), f(y))</span>.
+    For a composable pair f : X → Y and g : Y → Z this page computes P(f), P(g ∘ f) and P(g) ∘ P(f) and compares whole tables.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds003Section("definitions-and-assumptions")">definitions</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("p1-the-product-functor-is-an-endofunctor")">P1</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds003/Functor" novalidate>
+    <fieldset class="lab-fieldset">
+        <legend>Sets X, Y, Z</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "|X|", Model.ValueOf("x", "2"), sizeHint, Model.ErrorFor("x"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "|Y|", Model.ValueOf("y", "3"), sizeHint, Model.ErrorFor("y"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("z", "|Z|", Model.ValueOf("z", "2"), sizeHint, Model.ErrorFor("z"), "numeric")' />
+        </div>
+    </fieldset>
+    <fieldset class="lab-fieldset">
+        <legend>Functions</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("f", "f : X → Y", Model.ValueOf("f", "2, 0"), functionHint, Model.ErrorFor("f"))' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("g", "g : Y → Z", Model.ValueOf("g", "1, 1, 0"), functionHint, Model.ErrorFor("g"))' />
+        </div>
+    </fieldset>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds003/Functor">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds003/Functor?x=2&amp;y=3&amp;z=2&amp;f=2,0&amp;g=1,1,0">Non-injective g, bijective composite: f = [2, 0], g = [1, 1, 0], g ∘ f = [0, 1]</a></li>
+        <li><a href="~/Laboratory/Rcds003/Functor?x=0&amp;y=2&amp;z=1&amp;f=&amp;g=0,0">Empty source: f is the empty function ∅ → {0, 1}, so P(f) is the empty function ∅ → P({0, 1}) (P(∅) = ∅)</a></li>
+        <li><a href="~/Laboratory/Rcds003/Functor?x=1&amp;y=1&amp;z=1&amp;f=0&amp;g=0">The one-point set: P(1) = {(0, 0)} has one element</a></li>
+        <li><a href="~/Laboratory/Rcds003/Functor?x=2&amp;y=2&amp;z=2&amp;f=1,0&amp;g=1,0">A bijection and its inverse: P sends the swap to a bijection of P({0, 1}), and P(g ∘ f) = P(id)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    FunctorLawCheck check = result.Check;
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        @if (check.AllHold)
+        {
+            <p class="lab-verdict lab-pass"><strong>Every checked equation holds for these functions.</strong> This is one finite instance of P1, not a proof for all sets.</p>
+        }
+        else
+        {
+            <p class="lab-verdict lab-fail"><strong>A functor law failed.</strong> This contradicts the record's P1 for finite sets; please report it with the reproducibility details.</p>
+        }
+
+        <dl class="lab-values">
+            <dt>Object assignment</dt>
+            <dd>|P(X)| = @result.SizeX² = @(result.SizeX * result.SizeX), |P(Y)| = @(result.SizeY * result.SizeY), |P(Z)| = @(result.SizeZ * result.SizeZ)</dd>
+            <dt>Typing</dt>
+            <dd>f : X → Y gives P(f) : P(X) → P(Y); g : Y → Z gives P(g) : P(Y) → P(Z); g ∘ f : X → Z gives P(g ∘ f) : P(X) → P(Z).</dd>
+            <dt>f, g and g ∘ f</dt>
+            <dd>f = @Rcds003Laboratory.Values(check.F); g = @Rcds003Laboratory.Values(check.G); g ∘ f = @Rcds003Laboratory.Values(check.Composite)</dd>
+        </dl>
+
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>Arrow assignment and the composition law at every element of P(X), in lexicographic order</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">(x, y) in P(X)</th>
+                        <th scope="col">P(f)(x, y)</th>
+                        <th scope="col">P(g ∘ f)(x, y)</th>
+                        <th scope="col">P(g)(P(f)(x, y))</th>
+                        <th scope="col">Equal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (result.Rows.Count == 0)
+                    {
+                        <tr><td colspan="5">P(X) is empty, so every function out of it is the empty function and both sides are equal.</td></tr>
+                    }
+                    @foreach (Rcds003FunctorRow row in result.Rows)
+                    {
+                        <tr>
+                            <th scope="row">@row.Input</th>
+                            <td>@row.MapF</td>
+                            <td>@row.MapOfComposite</td>
+                            <td>@row.CompositeOfMaps</td>
+                            <td>@(row.Agrees ? "yes" : "no")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <ul class="lab-notes">
+            <li>P(g ∘ f) = P(g) ∘ P(f) as functions P(X) → P(Z): <strong>@(check.PreservesComposition ? "yes" : "no")</strong>.</li>
+            <li>P(id<sub>X</sub>) = id<sub>P(X)</sub>, P(id<sub>Y</sub>) = id<sub>P(Y)</sub>, P(id<sub>Z</sub>) = id<sub>P(Z)</sub>: <strong>@(check.PreservesIdentityOnX ? "yes" : "no")</strong>, <strong>@(check.PreservesIdentityOnY ? "yes" : "no")</strong>, <strong>@(check.PreservesIdentityOnZ ? "yes" : "no")</strong>.</li>
+            <li>π₁ ∘ P(f) = f ∘ π₁ and π₂ ∘ P(f) = f ∘ π₂, so P(f) is the pairing ⟨f ∘ π₁, f ∘ π₂⟩ named in the P1 derivation: <strong>@(check.ProjectionsCommute ? "yes" : "no")</strong>.</li>
+            <li>P(f) is injective: @(check.MapF.IsInjective ? "yes" : "no"); surjective: @(check.MapF.IsSurjective ? "yes" : "no"). When f is a bijection, so is P(f) (consequence noted after P1).</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>P1 is argued for all sets and functions in the record from conventions C1 and C2. This page checks the equations for one composable pair of finite functions; it proves nothing for other or infinite sets.</li>
+        <li>The uniqueness half of the product universal property quantifies over all maps into X × X; it is argued in the record and not enumerated here.</li>
+    </ul>
+</section>

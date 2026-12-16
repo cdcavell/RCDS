@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "RCDS-003 explorer";
+    ViewData["Specimen"] = "RCDS-003";
+}
+<p class="eyebrow">RCDS-003 · Endofunctor fixed points (one bounded target)</p>
+<h1>RCDS-003 fixed-point explorer</h1>
+<p class="lead">
+    RCDS-003 studies one endofunctor on the category <strong>Set</strong> of sets and functions:
+    <span class="eq">P(X) = X × X</span> on objects and <span class="eq">P(f) = f × f</span>, <span class="eq">(x, y) ↦ (f(x), f(y))</span>, on arrows.
+    It asks which fixed points of P have the initial-algebra or terminal-coalgebra universal property, and whether a canonical fixed point
+    exists under the locally adopted Adámek–Milius–Moss Definition 4.3.
+    (<a href="@LaboratoryLinks.Rcds003Section("definitions-and-assumptions")">definitions and assumptions</a>)
+</p>
+
+<section aria-labelledby="statements-title">
+    <h2 id="statements-title">What the record states (provisional, review pending)</h2>
+    <ul>
+        <li><strong>P1.</strong> P is an endofunctor on Set: P(f) : P(X) → P(Y), P(id) = id and P(g ∘ f) = P(g) ∘ P(f). (<a href="@LaboratoryLinks.Rcds003Section("p1-the-product-functor-is-an-endofunctor")">P1</a>)</li>
+        <li><strong>P2.</strong> The empty algebra (∅, e), e = id<sub>∅</sub> : P(∅) = ∅ → ∅, is an initial P-algebra. (<a href="@LaboratoryLinks.Rcds003Section("p2-the-empty-algebra-is-initial")">P2</a>)</li>
+        <li><strong>P3.</strong> The one-point coalgebra (1, t), t(*) = (*, *), is a terminal P-coalgebra. (<a href="@LaboratoryLinks.Rcds003Section("p3-the-one-point-coalgebra-is-terminal")">P3</a>)</li>
+        <li><strong>P4.</strong> A finite set X admits a bijection X → P(X) exactly when |X| is 0 or 1. (<a href="@LaboratoryLinks.Rcds003Section("p4-finite-fixed-points")">P4</a>)</li>
+        <li><strong>P5.</strong> The inverse c of the Cantor pairing q(m, n) = T(m + n) + n is a bijection ℕ → P(ℕ); (ℕ, q) is not initial and (ℕ, c) is not terminal. (<a href="@LaboratoryLinks.Rcds003Section("p5-the-cantor-pairing-fixed-point-on-the-natural-numbers")">P5</a>)</li>
+        <li><strong>P6.</strong> P has no canonical fixed point under the adopted Definition 4.3: initiality forces an empty carrier and terminality a nonempty one. (<a href="@LaboratoryLinks.Rcds003Section("p6-no-canonical-fixed-point-under-definition-43")">P6</a>)</li>
+    </ul>
+    <p>
+        These are draft arguments in the <a href="@LaboratoryLinks.Rcds003Record">investigation record</a>, reproduced under
+        <a href="@LaboratoryLinks.Rcds003ReproductionIssue">issue #103</a> and provisional pending independent human review
+        (<a href="@LaboratoryLinks.Rcds003ReviewIssue">#104</a>). The finite-counting lemmas F1–F2 and Cantor-pairing bijectivity are
+        classified as provisional reproductions of standard results. This laboratory illustrates the statements on finite inputs; it does not prove them.
+    </p>
+</section>
+
+<section aria-labelledby="conventions-title">
+    <h2 id="conventions-title">Conventions used on every page</h2>
+    <ul>
+        <li>A finite set of size n is the carrier {0, 1, …, n − 1}, with 0 ≤ n ≤ @Rcds003Limits.MaxCarrierSize. The empty set has size 0; the one-point set 1 = {*} is written {0}, so * is the element 0.</li>
+        <li>P(X) is the set of ordered pairs (i, j), listed in lexicographic order (0, 0), (0, 1), …. A function is entered as its values at the inputs 0, 1, 2, … in order; a function into P(X) is entered as a list of pairs.</li>
+        <li>Functions are equal only when they have the same source, the same target and the same value at every input (record convention C2). In particular there is exactly one function ∅ → A for every A, and none from a nonempty set to ∅.</li>
+        <li>An algebra (A, a) has a : P(A) → A and a morphism h : (A, a) → (A′, a′) satisfies h ∘ a = a′ ∘ P(h). A coalgebra (B, b) has b : B → P(B) and a morphism k : (B, b) → (B′, b′) satisfies b′ ∘ k = P(k) ∘ b. No condition is placed on a or b.</li>
+        <li>
+            Every calculation runs in the shared C# component <a href="@LaboratoryLinks.Rcds003Source">src/RCDS.Core/Rcds003</a> with exact integer
+            arithmetic: whole value tables are compared, every function between two small carriers is enumerated, and the Cantor pairing uses
+            arbitrary-precision integers. Nothing is approximated.
+        </li>
+    </ul>
+</section>
+
+<section aria-labelledby="panels-title">
+    <h2 id="panels-title">Explorers</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds003/Functor">A. Functor</a></h3>
+            <p>Enter finite f : X → Y and g : Y → Z. See P(f) as a table of pairs, and check identities, composition and the projection equations (P1).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds003/Morphisms">B. Algebra and coalgebra morphisms</a></h3>
+            <p>Enter two finite algebras or coalgebras. Every function between the carriers is checked against the morphism equation (P2, P3, P6; validation cases 3 and 4).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds003/FixedPoints">C. Finite fixed points</a></h3>
+            <p>Enumerate every map X → P(X) for |X| ≤ @Rcds003Limits.MaxCarrierSize and count the bijections, or test your own candidate δ (P4; validation case 1).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds003/Pairing">D. Cantor pairing on ℕ</a></h3>
+            <p>Decode N, encode (m, n), tabulate c(0), …, c(K), and check the two coalgebra morphisms id and 0 that refute terminality of (ℕ, c) (P5; failed approach).</p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="cannot-title">
+    <h2 id="cannot-title">What finite checks cannot establish</h2>
+    <ul>
+        <li><strong>Initiality and terminality.</strong> They quantify over every algebra or coalgebra, including infinite ones. Explorer B counts morphisms between two given finite structures; exactly one morphism in every tried case is consistent with P2 and P3 but does not prove them. A count of zero or of two or more, however, is a complete counterexample to that one universal property.</li>
+        <li><strong>P4 for every finite size.</strong> Explorer C checks every function for |X| ≤ @Rcds003Limits.MaxCarrierSize only. The record's argument for all sizes uses the pigeonhole principle (F1) and the product rule (F2).</li>
+        <li><strong>Bijectivity of the Cantor pairing.</strong> Explorer D evaluates c and q exactly at the entered and tabulated numbers; the inverse identities for all of ℕ are argued in the record (Lemma C).</li>
+        <li><strong>P6.</strong> The absence of a canonical fixed point is a short argument about all algebras and coalgebras. Explorer B shows its two ingredients: no function 1 → ∅ exists, so (1, t<sup>−1</sup>) has no morphism to (∅, e) and (1, t) has none to (∅, e<sup>−1</sup>).</li>
+        <li>Nothing here concerns other categories, other functors, other notions of canonicality, recursion at all depths, limits or colimits, causality, spacetime, emergent time or physical interpretation. A working page is not a validated finding.</li>
+    </ul>
+</section>

@@ -42,6 +42,18 @@
                         </ul>
                     </details>
                 </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-003" ? "lab-nav-active" : null)">RCDS-003 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds003" aria-current="@CurrentPage("Rcds003")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds003/Functor" aria-current="@CurrentPage("Functor")">Functor</a></li>
+                            <li><a href="~/Laboratory/Rcds003/Morphisms" aria-current="@CurrentPage("Morphisms")">Morphisms</a></li>
+                            <li><a href="~/Laboratory/Rcds003/FixedPoints" aria-current="@CurrentPage("FixedPoints")">Finite fixed points</a></li>
+                            <li><a href="~/Laboratory/Rcds003/Pairing" aria-current="@CurrentPage("Pairing")">Cantor pairing</a></li>
+                        </ul>
+                    </details>
+                </li>
             </ul>
         </nav>
     </header>
@@ -51,7 +63,12 @@
     </main>
     <footer class="lab-footer">
         <p>
-            @if (specimen == "RCDS-006")
+            @if (specimen == "RCDS-003")
+            {
+                <text>Finite demonstration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003 record</a>; finite checks do not establish universal properties.</text>
+            }
+            else if (specimen == "RCDS-006")
             {
                 <text>Finite-dimensional exact linear demonstration of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006 record</a>.</text>
@@ -63,9 +80,10 @@
             }
             else
             {
-                <text>Finite-dimensional computational demonstrations of the
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a> and
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> records.</text>
+                <text>Finite computational demonstrations of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a>,
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> and
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003</a> records.</text>
             }
             Calculations run in C# (RCDS.Core @RCDS.Web.Laboratory.LaboratoryFormat.CoreVersion). Inputs are included in the URL and may appear in browser history or request logs. Do not enter sensitive data.
         </p>
