@@ -22,6 +22,7 @@ internal static class IndependentRank
         BigInteger[][] work = new BigInteger[size][];
         for (int row = 0; row < size; row++)
         {
+            ArgumentNullException.ThrowIfNull(matrix[row], nameof(matrix));
             if (matrix[row].Count != size)
             {
                 throw new ArgumentException("The matrix must be square.", nameof(matrix));
@@ -89,6 +90,7 @@ internal static class IndependentRank
         ArgumentOutOfRangeException.ThrowIfNegative(size);
         foreach (IReadOnlyList<BigInteger> row in rows)
         {
+            ArgumentNullException.ThrowIfNull(row, nameof(rows));
             if (row.Count != columns)
             {
                 throw new ArgumentException("Every matrix row must have the stated number of columns.", nameof(rows));

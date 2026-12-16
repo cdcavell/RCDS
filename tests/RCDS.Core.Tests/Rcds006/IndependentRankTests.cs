@@ -49,6 +49,15 @@ public sealed class IndependentRankTests
     }
 
     [Fact]
+    public void NullRows_AreRejectedExplicitly()
+    {
+        IReadOnlyList<BigInteger>[] withNull = [Vector(1, 0), null!];
+
+        Assert.Throws<ArgumentNullException>(() => IndependentRank.Determinant(withNull));
+        Assert.Throws<ArgumentNullException>(() => IndependentRank.HasNonzeroMinor(withNull, 2, 1));
+    }
+
+    [Fact]
     public void HasNonzeroMinor_DetectsRankFromBothSides()
     {
         IReadOnlyList<BigInteger>[] rankTwo = [Vector(2, 4, 6), Vector(3, 6, 9), Vector(1, 0, 1)];
