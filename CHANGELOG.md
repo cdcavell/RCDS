@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- RCDS-006 record: the *Review status* table now has rows for the finite C# checks (issue #91): the AI-assisted implementation and check, and the maintainer's review of the checks on 2026-12-16 (Christopher D. Cavell). The 0.0.0-alpha-3 entry's *not yet reviewed by the maintainer* is left as released, because it was accurate at release. The checks remain a *computational finding* that discharges no proof obligation and does not count toward the independent review in #89. No mathematical content, classification, obligation status or independent review outcome changed. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ## [0.0.0-alpha-3] - 2026-12-16
 
 Initial computational implementation: the bounded RCDS-006 joint-observation reproduction, exact finite C# checks, and the local Interactive Laboratory for RCDS-005 and RCDS-006. Both investigations remain Active and open for independent human review ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). This is a software milestone, not an independently validated mathematical finding or a public laboratory deployment.
