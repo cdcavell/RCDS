@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Status | Active: bounded reproduction ([Issue #103](https://github.com/cdcavell/RCDS/issues/103)) |
-| Classification | None: all mathematical obligations open |
-| Contributors | Christopher D. Cavell (maintainer and activation authority); Microsoft 365 Copilot (AI-assisted initial record drafting); Anthropic Claude (AI-assisted status synchronization and record corrections, PR #109); OpenAI ChatGPT (AI-assisted activation-record and synchronization review, PR #109) |
-| Review | Not independently mathematically reviewed; see [issue #104](https://github.com/cdcavell/RCDS/issues/104) |
+| Classification | Draft arguments for P1–P6 and the planned validation cases, all provisional; no independently validated finding. By part (details in [Results](#results)): *Derived from local definitions*: P1, P2, P3, P6 and the P4 boundary cases. *Unclassified: source pending* (lookup L1 open under [issue #103](https://github.com/cdcavell/RCDS/issues/103)): the finite-counting lemmas behind the $n\ge2$ direction of P4 and the Cantor-pairing bijection in P5. *Counterexample*: the P5 witnesses that $(\mathbb N,q)$ is not initial and $(\mathbb N,c)$ is not terminal, which also refute the converse of Lambek's lemma for $P$. |
+| Contributors | Christopher D. Cavell (maintainer and activation authority); Microsoft 365 Copilot (AI-assisted initial record drafting); Anthropic Claude (AI-assisted status synchronization and record corrections, PR #109; issue #103 draft derivations, validation cases and argument check); OpenAI ChatGPT (AI-assisted activation-record and synchronization review, PR #109) |
+| Review | Issue #103 draft derivations written and AI-checked; not independently mathematically reviewed; independent review requested under [issue #104](https://github.com/cdcavell/RCDS/issues/104) |
 
 ## Question
 
@@ -36,16 +36,16 @@ The sources anchor the definitions and general results. The six statements below
 
 ## Proof obligations
 
-Every obligation is **Open** at activation. The proposed statements must be proved, corrected or refuted in [issue #103](https://github.com/cdcavell/RCDS/issues/103); no outcome is inferred from the planning record.
+At activation every obligation was **Open** and no proof was included; the statements were to be proved, corrected or refuted in [issue #103](https://github.com/cdcavell/RCDS/issues/103). Issue #103 adds draft arguments and exact validation cases in [Results](#results); independent review remains outstanding under [issue #104](https://github.com/cdcavell/RCDS/issues/104).
 
 | ID | Proposed statement to prove or refute | Status | Evidence / required checks |
 | --- | --- | --- | --- |
-| P1 | $P$ is an endofunctor on $\mathbf{Set}$. | Open | Type $P(f)$; verify Cartesian-product mediating property, $P(\mathrm{id})=\mathrm{id}$ and $P(g\circ f)=P(g)\circ P(f)$. |
-| P2 | $(\varnothing,e)$ with $e:P(\varnothing)\to\varnothing$ is an initial $P$-algebra. | Open | Prove existence and uniqueness of the algebra morphism to **every** $P$-algebra, including the compatibility equation and empty conventions. |
-| P3 | $(1,t)$ with $t:1\to P(1)$ and $t(*)=(*,*)$ is a terminal $P$-coalgebra. | Open | Prove existence and uniqueness of the coalgebra morphism from **every** $P$-coalgebra; check compatibility and relate the invertible map to Lambek's Lemma without asserting its converse. |
-| P4 | A finite set admits a bijection $X\to P(X)$ exactly when $\lvert X\rvert$ is 0 or 1. | Open | Establish the finite cardinality condition and both boundary cases. |
-| P5 | The inverse of the specified Cantor pairing is a bijective $c:\mathbb N\to P(\mathbb N)$; $(\mathbb N,c^{-1})$ is not initial and $(\mathbb N,c)$ is not terminal. | Open | Prove pairing bijectivity or verify a checked source; show non-universality via appropriate uniqueness of initial/terminal structures, not simply by invertibility. |
-| P6 | $P$ has no canonical fixed point **under the adopted Definition 4.3**. | Open | Derive from P2, P3 and uniqueness up to compatible isomorphism; verify the incompatible carriers and state the definition's scope. |
+| P1 | $P$ is an endofunctor on $\mathbf{Set}$. | Argument drafted; independent review pending | [P1 derivation](#p1-the-product-functor-is-an-endofunctor). Planned check at activation: Type $P(f)$; verify Cartesian-product mediating property, $P(\mathrm{id})=\mathrm{id}$ and $P(g\circ f)=P(g)\circ P(f)$. |
+| P2 | $(\varnothing,e)$ with $e:P(\varnothing)\to\varnothing$ is an initial $P$-algebra. | Argument drafted; independent review pending | [P2 derivation](#p2-the-empty-algebra-is-initial). Planned check at activation: Prove existence and uniqueness of the algebra morphism to **every** $P$-algebra, including the compatibility equation and empty conventions. |
+| P3 | $(1,t)$ with $t:1\to P(1)$ and $t(*)=(*,*)$ is a terminal $P$-coalgebra. | Argument drafted; independent review pending | [P3 derivation](#p3-the-one-point-coalgebra-is-terminal). Planned check at activation: Prove existence and uniqueness of the coalgebra morphism from **every** $P$-coalgebra; check compatibility and relate the invertible map to Lambek's Lemma without asserting its converse. |
+| P4 | A finite set admits a bijection $X\to P(X)$ exactly when $\lvert X\rvert$ is 0 or 1. | Argument drafted; independent review pending | [P4 derivation](#p4-finite-fixed-points). Planned check at activation: Establish the finite cardinality condition and both boundary cases. The $n\ge2$ direction is source pending (lookup L1). |
+| P5 | The inverse of the specified Cantor pairing is a bijective $c:\mathbb N\to P(\mathbb N)$; $(\mathbb N,c^{-1})$ is not initial and $(\mathbb N,c)$ is not terminal. | Argument drafted; independent review pending | [P5 derivation](#p5-the-cantor-pairing-fixed-point-on-the-natural-numbers). Planned check at activation: Prove pairing bijectivity or verify a checked source; show non-universality via appropriate uniqueness of initial/terminal structures, not simply by invertibility. Pairing bijectivity is source pending (lookup L1). |
+| P6 | $P$ has no canonical fixed point **under the adopted Definition 4.3**. | Argument drafted; independent review pending | [P6 derivation](#p6-no-canonical-fixed-point-under-definition-43). Planned check at activation: Derive from P2, P3 and uniqueness up to compatible isomorphism; verify the incompatible carriers and state the definition's scope. |
 
 **Planned validation and negative outcomes.** Check the empty and singleton cases and a two-element set for P4; check the specified natural-number witness and both inverse identities for P5; distinguish the universal properties in P2 and P3 from invertibility, including non-invertible structure maps in the quantified classes; and test P6 against the adopted definition, not against an assumed coincidence of carriers. These are planned checks, not mathematical results. If a proposed statement fails, retain its formulation and record the precise failed hypothesis, counterexample or source-locator gap in the record rather than changing the category or functor to force a positive outcome.
 
@@ -53,24 +53,135 @@ Every obligation is **Open** at activation. The proposed statements must be prov
 
 ## Computational artifacts
 
-None authorized or produced at activation. Any later finite illustration requires separate authorization, must follow the repository's C# engine policy, and cannot establish universal quantifiers by bounded enumeration. [Interactive Laboratory issue #105](https://github.com/cdcavell/RCDS/issues/105) is downstream of the mathematical work and has its own gate.
+None authorized or produced at activation, and none produced by issue #103; all derivations are symbolic. Any later finite illustration requires separate authorization, must follow the repository's C# engine policy, and cannot establish universal quantifiers by bounded enumeration. [Interactive Laboratory issue #105](https://github.com/cdcavell/RCDS/issues/105) is downstream of the mathematical work and has its own gate.
 
 ## Results
 
-None yet. No mathematical proof, classification, original theorem, accepted conclusion or independent validation is claimed by creating this record.
+### Draft derivations (issue #103, 2026-12-16)
+
+The arguments below are the output of the authorized reproduction. They were written and checked for logical consistency by Anthropic Claude (AI) at the maintainer's request. They are provisional, not independently reviewed and not accepted research findings. The activation record contained only proposed statements; its original open status is kept in the revision history.
+
+**Local premises used throughout.** Besides the definitions above, the derivations use only the following conventions of the chosen setting, each recorded as a choice.
+
+- **C1 (ordered pairs).** $(a,b)=(a',b')$ exactly when $a=a'$ and $b=b'$; $X\times X$ is the set of all ordered pairs of elements of $X$, with projections $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$.
+- **C2 (functions).** A function $f:X\to Y$ assigns to each element of $X$ exactly one element of $Y$; two functions with the same source and target are equal when they agree on every input (the record's definition of $\mathbf{Set}$).
+- **C3 (finite size).** A set $X$ has size $n\in\mathbb N$ when there is a bijection $[n]\to X$, where $[n]=\{1,\ldots,n\}$ and $[0]=\varnothing$. This convention is introduced here for P4; the activation record did not define finiteness.
+- Ordinary arithmetic and induction on $\mathbb N$.
+
+Three consequences of C2 are used repeatedly. **(E1)** For every set $A$ there is exactly one function $\varnothing\to A$, the empty function $!_A$: it exists because the condition on inputs is vacuous, and any two such functions agree on all (no) inputs. **(E2)** If $A$ is nonempty there is no function $A\to\varnothing$, because an element of $A$ would need a value in $\varnothing$. **(E3)** For every set $B$ there is exactly one function $B\to1$, the constant map $!^B$, because $*$ is the only available value. In particular, any two functions with the same source and a one-element target are equal.
+
+### P1. The product functor is an endofunctor
+
+*Product property.* Let $u,v:Z\to X$ and put $\langle u,v\rangle(z)=(u(z),v(z))$. This is a function $Z\to X\times X$, and $\pi_1\circ\langle u,v\rangle=u$, $\pi_2\circ\langle u,v\rangle=v$ by evaluation. If $h:Z\to X\times X$ also satisfies $\pi_1\circ h=u$ and $\pi_2\circ h=v$, then for each $z$ the pair $h(z)$ has first component $u(z)$ and second component $v(z)$, so $h(z)=(u(z),v(z))$ by C1, and $h=\langle u,v\rangle$ by C2.
+
+*Typing.* For $f:X\to Y$, $P(f)=f\times f$ sends $(x,y)\in X\times X$ to $(f(x),f(y))\in Y\times Y$, so $P(f):P(X)\to P(Y)$. Equivalently $P(f)=\langle f\circ\pi_1,f\circ\pi_2\rangle$, the unique map with those projections.
+
+*Identities.* $P(\mathrm{id}_X)(x,y)=(x,y)$ for every pair, so $P(\mathrm{id}_X)=\mathrm{id}_{P(X)}$ by C2.
+
+*Composition.* For $f:X\to Y$ and $g:Y\to Z$,
+$$
+P(g\circ f)(x,y)=(g(f(x)),g(f(y)))=P(g)(f(x),f(y))=\bigl(P(g)\circ P(f)\bigr)(x,y),
+$$
+so $P(g\circ f)=P(g)\circ P(f)$, with both sides typed $X\times X\to Z\times Z$.
+
+Consequence used later: $P$ sends bijections to bijections, because $P(f^{-1})\circ P(f)=P(\mathrm{id})=\mathrm{id}$ and likewise in the other order.
+
+Classification: *derived from local definitions* C1, C2 and the record's definition of $\mathbf{Set}$, by evaluation and equality only. No external theorem is applied. No novelty is claimed.
+
+### P2. The empty algebra is initial
+
+By C1, $P(\varnothing)=\varnothing\times\varnothing=\varnothing$, since a pair needs a first component. So $e:P(\varnothing)\to\varnothing$ is a function $\varnothing\to\varnothing$; by E1 it exists and is unique, and $e=\mathrm{id}_\varnothing$, so it is invertible with $e^{-1}=\mathrm{id}_\varnothing$.
+
+Let $(A,a)$ be **any** $P$-algebra, $a:A\times A\to A$, with no condition on $a$ (it need not be injective, surjective or invertible, and $A$ may be empty). An algebra morphism $(\varnothing,e)\to(A,a)$ is a function $h:\varnothing\to A$ with $h\circ e=a\circ P(h)$. Both sides are functions $\varnothing\to A$: on the left $e:\varnothing\to\varnothing$ and $h:\varnothing\to A$; on the right $P(h):\varnothing\to A\times A$ and $a:A\times A\to A$. By E1 they are equal, so $h=!_A$ satisfies the equation. By E1 again, $!_A$ is the only function $\varnothing\to A$ at all, so the morphism is unique. Hence $(\varnothing,e)$ is initial.
+
+Classification: *derived from local definitions* (C1, C2 through E1, and the definitions of algebra and morphism). No external theorem is applied; in particular Lambek's lemma is not used. No novelty is claimed.
+
+### P3. The one-point coalgebra is terminal
+
+$P(1)=\{(*,*)\}$ has exactly one element, so $t(*)=(*,*)$ is the only function $1\to P(1)$, and it is a bijection with inverse $(*,*)\mapsto*$.
+
+Let $(B,b)$ be **any** $P$-coalgebra, $b:B\to B\times B$, again with no condition on $b$ and $B$ possibly empty. A coalgebra morphism $(B,b)\to(1,t)$ is a function $k:B\to1$ with $t\circ k=P(k)\circ b$. Both sides are functions $B\to P(1)$, a one-element set, so they are equal by E3 applied to $P(1)$. Hence $k=!^B$ is a morphism, and it is the only function $B\to1$ by E3, so the morphism is unique. Hence $(1,t)$ is terminal.
+
+*Relation to Lambek.* [@lambek1968fixpoint, Lemma 2.2, p. 153] says that the structure map of a terminal coalgebra is invertible. Here $t$ is invertible, as that lemma requires; the invertibility was checked directly above and the lemma was not used to prove terminality. The converse (an invertible structure map makes a coalgebra terminal) is not asserted; P5 shows it fails for $P$.
+
+Classification: *derived from local definitions* (C1, C2 through E3, and the definitions of coalgebra and morphism). The comparison with Lambek's lemma is a consistency remark, not part of the proof. No novelty is claimed.
+
+### P4. Finite fixed points
+
+**Lemma F1 (no injection from a larger finite set).** If $m>n$ there is no injection $[m]\to[n]$. *Proof by induction on $n$.* For $n=0$, $[m]$ is nonempty and E2 gives no function at all. Assume the claim for $n$ and let $f:[m]\to[n+1]$ be injective with $m>n+1$. If $n+1$ is not a value of $f$, then $f$ is an injection $[m]\to[n]$ with $m>n$, contrary to the hypothesis. Otherwise $f(k)=n+1$ for exactly one $k$ (injectivity); composing $f$ with the transposition of $k$ and $m$ on $[m]$ gives an injection $f'$ with $f'(m)=n+1$, and its restriction to $[m-1]$ takes values in $[n]$ and is injective, again with $m-1>n$. Contradiction.
+
+**Lemma F2 (size of $X\times X$).** If $X$ has size $n$ then $X\times X$ has size $n^2$. *Proof.* If $n=0$ then $X=\varnothing$ and $X\times X=\varnothing$, which has size $0$. If $n\ge1$, the map $[n]\times[n]\to[n^2]$, $(i,j)\mapsto(i-1)n+j$, has inverse $k\mapsto(\lfloor (k-1)/n\rfloor+1,\ (k-1)\bmod n+1)$ by division with remainder of $k-1$ by $n$, so it is a bijection. If $\beta:[n]\to X$ is a bijection, then $P(\beta):[n]\times[n]\to X\times X$ is a bijection by P1, and composing gives a bijection $[n^2]\to X\times X$.
+
+**P4.** Let $X$ have size $n$. If $n=0$, $P(\varnothing)=\varnothing$ and $\mathrm{id}_\varnothing$ is a bijection $X\to P(X)$. If $n=1$, say $X=\{x\}$, then $P(X)=\{(x,x)\}$ and $x\mapsto(x,x)$ is a bijection. If $n\ge2$, suppose $\delta:X\to X\times X$ were a bijection. With the bijections of C3 and F2 it would give a bijection $[n]\to[n^2]$, whose inverse is an injection $[n^2]\to[n]$ with $n^2>n$ (since $n^2-n=n(n-1)>0$), contrary to F1. So a finite set admits a bijection $X\to P(X)$ exactly when its size is 0 or 1, as proposed.
+
+*Two-element check.* For $X=\{x,y\}$ with $x\ne y$, $P(X)$ has the four distinct elements $(x,x),(x,y),(y,x),(y,y)$ by C1, and any function $X\to P(X)$ has at most two values, so none is surjective. This agrees with the general argument and does not depend on F1.
+
+Classification: the boundary cases $n=0$, $n=1$ and the two-element check are *derived from local definitions*. F1 is the pigeonhole principle and F2 is the product rule for finite sets, both standard named results. Their arguments are written out completely above, but under the [claim classification](../research-methodology.md#claim-classification) a standard named property is not *derived from local definitions*. F1, F2 and therefore the $n\ge2$ direction of P4 are *unclassified: source pending*, with lookup L1 open (see [Limitations and open steps](#limitations-and-open-steps)). No originality is claimed.
+
+### P5. The Cantor-pairing fixed point on the natural numbers
+
+**Bijectivity.** Write $T(s)=s(s+1)/2$. It is a natural number because one of $s$ and $s+1$ is even. $T(0)=0$ and $T(s+1)=T(s)+s+1$, so $T$ is strictly increasing and $T(s)\ge s$ for all $s$ (induction). The specified pairing is $q(m,n)=T(m+n)+n$.
+
+*Lemma C (unique diagonal).* For each $N\in\mathbb N$ there is exactly one $s\in\mathbb N$ with $T(s)\le N<T(s+1)$. Existence: $T(0)=0\le N$, and $T(s)\le N$ forces $s\le N$, so there is a largest $s$ with $T(s)\le N$, and then $N<T(s+1)$. Uniqueness: if $s<s'$ both qualify, then $T(s+1)\le T(s')\le N<T(s+1)$, a contradiction.
+
+Define $c(N)=(s-r,\ r)$, where $s$ is given by Lemma C and $r=N-T(s)$. Since $N<T(s)+s+1$, $r\le s$, so $s-r\in\mathbb N$ and $c:\mathbb N\to\mathbb N\times\mathbb N=P(\mathbb N)$ is a function.
+
+- $q\circ c=\mathrm{id}_{\mathbb N}$: $q(s-r,r)=T(s)+r=N$.
+- $c\circ q=\mathrm{id}_{P(\mathbb N)}$: given $(m,n)$, put $s=m+n$ and $N=T(s)+n$. Since $0\le n\le s$, $T(s)\le N\le T(s)+s<T(s+1)$, so Lemma C returns this $s$, $r=n$ and $c(N)=(s-n,n)=(m,n)$.
+
+So $c$ is a bijection with inverse $q$, and $(\mathbb N,c)$ is a fixed point of $P$, with coalgebra $(\mathbb N,c)$ and algebra $(\mathbb N,q)$, $q=c^{-1}$. First values: $c(0)=(0,0)$, $c(1)=(1,0)$, $c(2)=(0,1)$, $c(3)=(2,0)$, $c(4)=(1,1)$, $c(5)=(0,2)$; each satisfies $q(c(N))=N$ by direct substitution.
+
+**$(\mathbb N,q)$ is not an initial algebra.** Initiality requires an algebra morphism from $(\mathbb N,q)$ to every algebra, in particular to $(\varnothing,e)$. That would be a function $\mathbb N\to\varnothing$, which E2 rules out because $0\in\mathbb N$. This uses an explicit target algebra, not the uniqueness of initial algebras up to isomorphism.
+
+**$(\mathbb N,c)$ is not a terminal coalgebra.** Terminality requires that from every coalgebra there be **exactly one** morphism into $(\mathbb N,c)$. Take the source $(\mathbb N,c)$ itself. The identity is a morphism, since $c\circ\mathrm{id}=c=P(\mathrm{id})\circ c$ by P1. The constant map $z(N)=0$ is also a morphism: $c(z(N))=c(0)=(0,0)$ and $P(z)(c(N))=(z(m),z(n))=(0,0)$ where $c(N)=(m,n)$. Since $\mathrm{id}(1)=1\ne0=z(1)$, there are two distinct morphisms, and uniqueness fails. This uses an explicit witness pair, not the uniqueness of terminal coalgebras up to isomorphism.
+
+*Bearing on Lambek's lemma.* $c$ is invertible but $(\mathbb N,c)$ is not terminal, and $q$ is invertible but $(\mathbb N,q)$ is not initial. So for $P$ on $\mathbf{Set}$, an invertible structure map does not imply either universal property. This is consistent with [@lambek1968fixpoint, Lemma 2.2], which asserts only the forward direction.
+
+Classification: the bijectivity of the Cantor pairing is a standard named result. Its argument is written out completely above, but it is *unclassified: source pending* under lookup L1, not *derived from local definitions*. Given bijectivity, the two non-universality arguments are *counterexamples* built from explicit witnesses ($(\varnothing,e)$; the pair $\mathrm{id}$, $z$), using only E2, C1, C2 and P1. No originality is claimed.
+
+### P6. No canonical fixed point under Definition 4.3
+
+Under the local convention, a canonical fixed point is an algebra $(A,a)$ that is initial, whose structure map is invertible, and whose inverse coalgebra $(A,a^{-1})$ is terminal. Suppose $(A,a)$ were one.
+
+- Initiality gives an algebra morphism $(A,a)\to(\varnothing,e)$, in particular a function $A\to\varnothing$, so $A=\varnothing$ by E2.
+- Terminality gives a coalgebra morphism $(1,t)\to(A,a^{-1})$, in particular a function $1\to A$, so $A$ has an element.
+
+These conclusions contradict each other, so $P$ has no canonical fixed point in this sense. The argument needs only the existence of the test objects $(\varnothing,e)$ and $(1,t)$; it does not need P2 and P3, and it does not use the uniqueness of initial or terminal objects up to isomorphism. P2 and P3 explain the situation: the initial algebra and the terminal coalgebra both exist, but on the carriers $\varnothing$ and $1$, which admit no bijection. In particular $(1,t^{-1})$ is not an initial algebra (no function $1\to\varnothing$) and $(\varnothing,e^{-1})$ is not a terminal coalgebra (no function $1\to\varnothing$).
+
+*Scope of the conclusion.* The result depends on the adopted convention. It says nothing about other notions of canonical fixed point, other categories (for example ones where the empty set is excluded or where initial algebras and terminal coalgebras are known to coincide) or other functors. The wording of Definition 4.3 is taken from this record and the maintainer-verified locator; this derivation did not re-read the preprint.
+
+Classification: *derived from local definitions* (the adopted convention, the definitions of algebra, coalgebra and morphism, and E2). No external theorem is applied. No novelty is claimed.
 
 ## Counterexamples and failed approaches
 
-None yet. Preserve any failures and counterexamples with hypotheses, witnesses and revision history; do not silently replace a failed claim.
+### Exact validation cases (issue #103)
+
+These are symbolic checks with explicit witnesses, not executions of finite tests or computational evidence. All are provisional pending independent review. They are the cases planned at activation; no new target is introduced.
+
+1. **Empty, singleton and two-element sets (P4).** $\varnothing$ and $\{x\}$ admit bijections to $P(X)$; $\{x,y\}$ does not (two values cannot cover four pairs).
+2. **Natural-number witness (P5).** Both inverse identities $q\circ c=\mathrm{id}_{\mathbb N}$ and $c\circ q=\mathrm{id}_{P(\mathbb N)}$ are proved, and the first six values are listed. $(\mathbb N,c)$ is an infinite fixed point, so the finiteness hypothesis in P4 matters: without it, carriers other than $\varnothing$ and $1$ occur.
+3. **Non-invertible structure maps in the quantified classes (P2, P3).** The universal properties were proved for arbitrary structure maps, not only for fixed points. Examples: the algebra $(\{x,y\},\pi_1)$ with $\pi_1(u,v)=u$ is not injective, and the empty function is still its unique morphism from $(\varnothing,e)$; the coalgebra $(\{x,y\},d)$ with $d(u)=(u,u)$ is not surjective, and the constant map is still its unique morphism to $(1,t)$. The empty coalgebra $(\varnothing,!)$ is included, with unique morphism $!_1$ to $(1,t)$.
+4. **Invertibility without universality (P5, P6).** $(\mathbb N,c)$, $(\mathbb N,q)$, $(1,t^{-1})$ and $(\varnothing,e^{-1})$ all have invertible structure maps, and none has the other universal property. Invertibility is therefore not a substitute for initiality or terminality for this functor; this is a counterexample to the converse of Lambek's lemma for $P$, not to the lemma.
+
+### Failed approach: testing terminality against the one-point coalgebra alone
+
+A first attempt to refute terminality of $(\mathbb N,c)$ counted the morphisms from $(1,t)$. A morphism $k:1\to\mathbb N$ must satisfy $c(k(*))=(k(*),k(*))$, that is $q(N,N)=N$ for $N=k(*)$. Since $q(N,N)=T(2N)+N$, this means $T(2N)=0$, so $N=0$. There is **exactly one** such morphism, so this test does not refute terminality. Terminality quantifies over all coalgebras, and the refutation above uses the source $(\mathbb N,c)$ instead. The failed test is kept because it shows that checking a single convenient coalgebra is not enough.
+
+### Draft conclusion and stopping point
+
+Within the authorized scope the six proposed statements are supported by the draft arguments, with no statement corrected or refuted: $P$ is an endofunctor on $\mathbf{Set}$; $(\varnothing,e)$ is an initial algebra and $(1,t)$ a terminal coalgebra; the finite fixed-point carriers are exactly those of size 0 and 1; the Cantor-pairing fixed point on $\mathbb N$ is neither initial nor terminal; and $P$ has no canonical fixed point under the adopted Definition 4.3. The result is negative for canonicality and standard in character. The finite-counting lemmas and Cantor-pairing bijectivity remain *unclassified: source pending* until lookup L1 ends.
+
+The AI-assisted check covered typing of every map, the empty conventions, the direction of every structure map and compatibility equation, the universal quantifiers of initiality and terminality, both inverse identities and every witness. No discrepancy requiring a changed hypothesis, category or functor was found. This is not independent mathematical review. Stop here; the next steps are lookup L1 and independent scrutiny under [issue #104](https://github.com/cdcavell/RCDS/issues/104), not a second target.
 
 ## Limitations and open steps
 
 - The scope is **Set** and the single product functor $P$, not all categories, all fixed points or the RCDS programme as a whole.
 - The general classification of infinite carriers, choice-dependent cardinal arithmetic, recursive chains, limits, colimits and additional functors are excluded.
-- Initiality, terminality and canonicality cannot be inferred from a mere object-level bijection or invertible structure map.
+- Initiality, terminality and canonicality cannot be inferred from a mere object-level bijection or invertible structure map; P5 and the validation cases record this explicitly for $P$.
+- **Open lookup L1 (issue #103).** A checked source with exact locator is needed for: (a) the pigeonhole principle for finite sets (F1); (b) the size of a finite product (F2); (c) bijectivity of the Cantor pairing function. Attempts on 2026-12-16: Halmos, *Naive Set Theory* (1960), on the Internet Archive, where the item is access-restricted and the download host was not reachable from the assistant's environment; and Hammack, *Book of Proof*, 3rd edition, an openly licensed PDF whose download was not permitted in the assistant's environment. Neither was read and no locator is recorded. When L1 ends, F1, F2 and Cantor-pairing bijectivity become *reproductions* (with an exact locator and the independent check) or *proved, source not located*.
 - No RCDS-005 result is imported. Its even/odd unfolding is motivation only and remains provisional pending [#21](https://github.com/cdcavell/RCDS/issues/21). RCDS-006 independent review [#89](https://github.com/cdcavell/RCDS/issues/89) is separate.
 - No causal, temporal, cosmological, philosophical or physical inference is authorized.
-- Independent mathematical review is outstanding under [#104](https://github.com/cdcavell/RCDS/issues/104).
+- Independent mathematical review of P1–P6, the validation cases and their classifications is outstanding under [#104](https://github.com/cdcavell/RCDS/issues/104). Do not treat AI review as satisfying independent scrutiny.
 
 ## Review status
 
@@ -79,7 +190,8 @@ None yet. Preserve any failures and counterexamples with hypotheses, witnesses a
 | Primary-source locator preparation | Christopher D. Cavell (maintainer), with AI-assisted preparation | 2026-12-16 | Maintainer recorded locator verification on PR #106; not an independent mathematical review. |
 | Activation decision and initial record | Christopher D. Cavell (authorization); Microsoft 365 Copilot (AI-assisted drafting) | 2026-12-16 | Scope authorized; P1–P6 open; no proof reviewed. |
 | Activation record and synchronization review (PR #109) | OpenAI ChatGPT (AI-assisted review) | 2026-12-16 | Checked scope and source/authorization traceability; clarified typing, the existing witness and validation plan. No proof or independent mathematical review. |
-| Independent mathematical review | Not assigned; tracked in #104 | Not started | Pending. |
+| P1–P6, validation cases, claim classifications (issue #103) | Anthropic Claude | 2026-12-16 | AI-assisted drafting and argument check. The [draft derivations](#results), witnesses, failed approach and classifications were written and rechecked by the same assistant; no gap found. Not an independent check. |
+| Independent mathematical review | Not assigned; tracked in #104 | Not started | Pending. Requested for P1–P6, the validation cases, the claim classifications and lookup L1. |
 
 ## Manuscript sections
 
@@ -93,3 +205,4 @@ None. No working-paper integration authorized by activation.
 | 2026-12-16 | Status synchronization before merge of PR #109, with AI assistance (Anthropic Claude) at the maintainer's request: the Status field now gives the register wording *Active: bounded reproduction (issue #103)*; issue and pull-request links that pointed to a placeholder domain now point to github.com; the cardinality bars in P4 are written as `\lvert X\rvert` so that the Markdown table row is not split. No definition, source, scope, obligation statement or status, or review outcome changed. |
 | 2026-12-16 | PR #109 follow-up with OpenAI ChatGPT assistance at the maintainer's request: linked the explicit authorization, made the already selected Cantor-pairing witness and types explicit, and recorded the planned edge cases and negative-outcome criteria. All six obligations remain open; no scope, definition of canonicality, mathematical result or independent review outcome changed. |
 | 2026-12-16 | Activation took effect: the maintainer merged PR #109 into `main` on 2026-12-16 (squash commit `ec9435e`), so the register entry *Active: bounded reproduction (issue #103)* now applies. This entry, written with AI assistance (Anthropic Claude) at the maintainer's request, records the merge and completes activation gate [issue #102](https://github.com/cdcavell/RCDS/issues/102). No definition, scope, obligation statement or status, or review outcome changed; P1–P6 remain open. |
+| 2026-12-16 | Issue #103 draft reproduction, written with AI assistance (Anthropic Claude) at the maintainer's request: added draft derivations for P1–P6, local premises C1–C3, exact validation cases, a recorded failed approach (testing terminality against $(1,t)$ alone), a draft conclusion and provisional classifications; opened lookup L1 for the finite-counting lemmas and Cantor-pairing bijectivity. Obligation statuses changed from *Open* to *Argument drafted; independent review pending*; the activation-time statements, definitions, scope and adopted convention are unchanged, and no statement was corrected or refuted. Independent review under #104 is outstanding. |
