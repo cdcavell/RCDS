@@ -7,15 +7,15 @@ The milestones after the current release are proposals, not commitments. The res
 | 0.0.0-alpha-0 | Pristine software initialization | Released |
 | 0.0.0-alpha-1 | Research infrastructure, governance and archival foundation | Released |
 | 0.0.0-alpha-2 | Initial mathematical abstractions and domain modeling | Released |
-| 0.0.0-alpha-3 | Initial computational implementation | Milestone complete |
-| 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Current |
+| 0.0.0-alpha-3 | Initial computational implementation | Released |
+| 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Milestone complete |
 | 0.1.0-alpha | First integrated experimental research framework | Proposed |
 
 The [working paper](paper/README.md) grows alongside these milestones: notation and definitions as mathematical abstractions arrive, computational methods with the implementation, and findings and counterexamples with the experiments. Its sections are added only when investigations support them, so they follow the research rather than the version numbers.
 
 Under the [current priority](../RESEARCH_STATUS.md#current-priority), progress is measured by research work (independent reviews of RCDS-005 and of the completed bounded RCDS-006 and RCDS-003 draft reproductions) rather than by releases: no new infrastructure is added unless a research need exposes a gap, and the next milestone is reached through research work, not tooling.
 
-The alpha-3 GitHub milestone is closed and all open issues have moved to alpha-4. Release publication and archival status are tracked on [GitHub Releases](https://github.com/cdcavell/RCDS/releases); milestone closure alone does not publish a release. Alpha-4 is the current development milestone, not authorization to expand research scope.
+The alpha-4 software milestone is complete. The three independent human review issues ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104)) remain open; the working-paper issue ([#23](https://github.com/cdcavell/RCDS/issues/23)) remains deferred until accepted RCDS-005 findings suitable for publication are identified. All four remain on the alpha-4 GitHub milestone pending the maintainer's reassignment decision. Release publication and archival status are tracked on [GitHub Releases](https://github.com/cdcavell/RCDS/releases); milestone completion alone does not publish a release, and the next milestone is not authorization to expand research scope.
 
 A milestone describes the state of the software and its supporting infrastructure. Reaching one does not imply that any research claim has been established; see [RESEARCH_STATUS.md](../RESEARCH_STATUS.md).
 

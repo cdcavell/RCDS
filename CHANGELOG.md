@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-4] - 2026-12-16
+
+Initial simulation and experimental capabilities: the activation and bounded draft reproduction of RCDS-003 (the product endofunctor on sets and functions), its finite C# fixed-point checks in `RCDS.Core`, and the third investigation explorer in the local Interactive Laboratory (Stage 4, for RCDS-003), together with the audit of the RCDS-006 finite checks. RCDS-005, RCDS-006 and RCDS-003 remain Active and open for independent human review ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104)). This is a software milestone, not an independently validated mathematical finding or a public laboratory deployment.
+
 ### Added
 
 - RCDS Interactive Laboratory Stage 4 (issue #105): an RCDS-003 fixed-point explorer at `/Laboratory/Rcds003` with four pages (product functor on finite functions, algebra and coalgebra morphism census, finite fixed-point census for sets of size at most 4, Cantor pairing on ℕ with the id and constant-zero witness morphisms and the recorded failed approach), presets taken from the record's P1–P6 and validation cases, and copyable reproducibility details. All evaluation is in a new dependency-free C# component `src/RCDS.Core/Rcds003/` with exact integer arithmetic; inputs are typed and bounded before any enumeration. Every page carries a *finite categorical demonstration; independent human review pending (#104)* label and states what finite checks cannot establish (initiality, terminality, canonicality, bijectivity on ℕ). Laboratory landing page, navigation, `docs/software-laboratory.md`, README, `RESEARCH_STATUS.md` summary and project homepage updated. The RCDS-003 record links to the artifact; its mathematical claims and review status are unchanged; local only, no public hosting. Written with AI assistance (Anthropic Claude) at the maintainer's request. PR #114 follow-up with OpenAI ChatGPT assistance: reject malformed pair separators, add regression coverage, correct the functor preset description and link the artifact from the investigation record.
@@ -18,6 +22,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- Release preparation: set the version to `0.0.0-alpha-4`, synchronize the affected project-reference lock-file ranges and the README version description, and mark 0.0.0-alpha-4 *Milestone complete* in the roadmap. Open issues #21, #23, #89 and #104 carry forward unchanged. No mathematical claims, review outcomes, external package versions or baseline changes. Prepared with AI assistance (Anthropic Claude) at the maintainer's request. PR #115 follow-up with OpenAI ChatGPT assistance: clarify the number of investigation explorers and the deferred working-paper dependency in the roadmap.
 - RCDS-003 status (issue #104): after issue #103 was reconciled with the record and closed as completed, the status wherever shown (the record header, both RCDS-003 rows in `RESEARCH_STATUS.md`, the README register and the project homepage) reads *Active: open for independent review ([Issue #104](https://github.com/cdcavell/RCDS/issues/104)); bounded draft reproduction completed ([Issue #103](https://github.com/cdcavell/RCDS/issues/103))*, as for RCDS-006. The record's review field, stopping point and revision history, the current-priority summaries, and the priority lines in `AGENTS.md`, `CONTRIBUTING.md` and `docs/roadmap.md` are aligned. *Active* stays the register status; no definition, argument, case, classification, obligation status or review outcome changes, and #104 stays open. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 - RCDS-003 activation gate (issue #102): the record's revision history and the planning document's checklist disposition now record that PR #109 was merged into `main` on 2026-12-16 (`ec9435e`), so activation is in effect. P1–P6 remain open; no scope, claim or review-status change. Written with AI assistance (Anthropic Claude) at the maintainer's request.
 - RCDS-006 rank certificates: `IndependentRank.Determinant` and `HasNonzeroMinor` now reject a null row with `ArgumentNullException` instead of an incidental `NullReferenceException`, as the Microsoft 365 Copilot review of PR #107 suggested. No check, count or mathematical content changed. Written with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -170,7 +175,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-3...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-4...HEAD
+[0.0.0-alpha-4]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-3...v0.0.0-alpha-4
 [0.0.0-alpha-3]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-2...v0.0.0-alpha-3
 [0.0.0-alpha-2]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-1...v0.0.0-alpha-2
 [0.0.0-alpha-1]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-0...v0.0.0-alpha-1
