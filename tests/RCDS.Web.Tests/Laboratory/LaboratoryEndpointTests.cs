@@ -56,12 +56,18 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
-    public async Task LandingPage_LinksBothSpecimens()
+    public async Task LandingPage_LinksAllSpecimensInNumericalOrder()
     {
         string body = await GetBodyAsync("/Laboratory");
 
-        Assert.Contains("href=\"/Laboratory/Rcds005\"", body, StringComparison.Ordinal);
-        Assert.Contains("href=\"/Laboratory/Rcds006\"", body, StringComparison.Ordinal);
+        const string rcds003 = "<h3><a href=\"/Laboratory/Rcds003\">";
+        const string rcds005 = "<h3><a href=\"/Laboratory/Rcds005\">";
+        const string rcds006 = "<h3><a href=\"/Laboratory/Rcds006\">";
+        Assert.Contains(rcds003, body, StringComparison.Ordinal);
+        Assert.Contains(rcds005, body, StringComparison.Ordinal);
+        Assert.Contains(rcds006, body, StringComparison.Ordinal);
+        Assert.True(body.IndexOf(rcds003, StringComparison.Ordinal) < body.IndexOf(rcds005, StringComparison.Ordinal));
+        Assert.True(body.IndexOf(rcds005, StringComparison.Ordinal) < body.IndexOf(rcds006, StringComparison.Ordinal));
         Assert.Contains("https://github.com/cdcavell/RCDS/issues/89", body, StringComparison.Ordinal);
         Assert.Contains("https://github.com/cdcavell/RCDS/issues/91", body, StringComparison.Ordinal);
     }
@@ -82,9 +88,14 @@ public sealed class LaboratoryEndpointTests
         string navigation = body[start..end];
 
         Assert.Equal(3, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
-        Assert.Contains(">RCDS-005 explorer</summary>", navigation, StringComparison.Ordinal);
-        Assert.Contains(">RCDS-006 explorer</summary>", navigation, StringComparison.Ordinal);
-        Assert.Contains(">RCDS-003 explorer</summary>", navigation, StringComparison.Ordinal);
+        const string rcds003 = ">RCDS-003 explorer</summary>";
+        const string rcds005 = ">RCDS-005 explorer</summary>";
+        const string rcds006 = ">RCDS-006 explorer</summary>";
+        Assert.Contains(rcds003, navigation, StringComparison.Ordinal);
+        Assert.Contains(rcds005, navigation, StringComparison.Ordinal);
+        Assert.Contains(rcds006, navigation, StringComparison.Ordinal);
+        Assert.True(navigation.IndexOf(rcds003, StringComparison.Ordinal) < navigation.IndexOf(rcds005, StringComparison.Ordinal));
+        Assert.True(navigation.IndexOf(rcds005, StringComparison.Ordinal) < navigation.IndexOf(rcds006, StringComparison.Ordinal));
         Assert.Contains($"href=\"{current}\" aria-current=\"page\"", navigation, StringComparison.Ordinal);
         Assert.Equal(1, navigation.Split("aria-current=\"page\"", StringSplitOptions.None).Length - 1);
 
