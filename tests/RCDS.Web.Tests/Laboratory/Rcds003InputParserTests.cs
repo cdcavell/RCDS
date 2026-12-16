@@ -73,6 +73,7 @@ public sealed class Rcds003InputParserTests
 
     [Theory]
     [InlineData("(0, 1), (1, 1)")]
+    [InlineData("  (0, 1) ; (1, 1)  ")]
     [InlineData("(0,1);(1,1)")]
     [InlineData(" (0,1) (1,1) ")]
     public void TryParsePairFunction_AcceptsSeparators(string text)
@@ -92,10 +93,27 @@ public sealed class Rcds003InputParserTests
     [InlineData("(0), (1, 1)", "exactly two components")]
     [InlineData("(0, 2), (1, 1)", "2 is not an element")]
     [InlineData("(0, 1), (1, a)", "not an integer")]
+    [InlineData(",(0,1),(1,1)", "expected \"(\"")]
+    [InlineData(";(0,1),(1,1)", "expected \"(\"")]
+    [InlineData("(0,1),,(1,1)", "expected \"(\"")]
+    [InlineData("(0,1);;(1,1)", "expected \"(\"")]
+    [InlineData("(0,1),(1,1),", "expected \"(\" after the separator")]
+    [InlineData("(0,1);(1,1);  ", "expected \"(\" after the separator")]
+    [InlineData("(0,1)(1,1)", "expected a separator")]
     public void TryParsePairFunction_RejectsMalformedPairs(string text, string expected)
     {
         Assert.False(Rcds003InputParser.TryParsePairFunction(text, "b", 2, 2, out _, out string? error));
         Assert.Contains(expected, error, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(",")]
+    [InlineData(";")]
+    [InlineData(" , ; ")]
+    public void TryParsePairFunction_RejectsSeparatorOnlyInputForEmptySource(string text)
+    {
+        Assert.False(Rcds003InputParser.TryParsePairFunction(text, "b", 0, 0, out _, out string? error));
+        Assert.Contains("expected \"(\"", error, StringComparison.Ordinal);
     }
 
     [Fact]
