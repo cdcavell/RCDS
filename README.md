@@ -27,13 +27,13 @@ To check it yourself: read the [question](docs/investigations/RCDS-005.md#questi
 
 ## RCDS Interactive Laboratory
 
-Explore the finite computational examples from RCDS-005, RCDS-006 and RCDS-003 using your own inputs. The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
+Explore the finite computational examples from RCDS-003, RCDS-005 and RCDS-006 using your own inputs. The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
 
 | Explorer | What you can calculate | Research record |
 | --- | --- | --- |
+| RCDS-003 — Fixed points of P(X) = X × X (`/Laboratory/Rcds003`) | The product functor on finite functions, algebra and coalgebra morphism censuses between finite structures, every map X → X × X for small X, and the Cantor-pairing fixed point on ℕ with its two witness morphisms. Finite checks; they do not establish initiality, terminality or canonicality. | [RCDS-003](docs/investigations/RCDS-003.md) · [Independent review #104](https://github.com/cdcavell/RCDS/issues/104) |
 | RCDS-005 — Finite unfolding (`/Laboratory/Rcds005`) | Even/odd splitting and recomposition, squared-norm decomposition, linearity, coordinatewise and lexicographic order, and prefix observation collisions. | [RCDS-005](docs/investigations/RCDS-005.md) · [Independent review #21](https://github.com/cdcavell/RCDS/issues/21) |
 | RCDS-006 — Joint observation (`/Laboratory/Rcds006`) | Individual and joint outputs of finite families of integer matrices, exact ranks and common kernels, collision witnesses, and a finite subfamily preserving the common kernel. | [RCDS-006](docs/investigations/RCDS-006.md) · [Independent review #89](https://github.com/cdcavell/RCDS/issues/89) |
-| RCDS-003 — Fixed points of P(X) = X × X (`/Laboratory/Rcds003`) | The product functor on finite functions, algebra and coalgebra morphism censuses between finite structures, every map X → X × X for small X, and the Cantor-pairing fixed point on ℕ with its two witness morphisms. Finite checks; they do not establish initiality, terminality or canonicality. | [RCDS-003](docs/investigations/RCDS-003.md) · [Independent review #104](https://github.com/cdcavell/RCDS/issues/104) |
 
 **Run the laboratory locally** from the repository root with the SDK specified in `global.json`:
 
