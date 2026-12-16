@@ -41,6 +41,7 @@ public sealed class FiniteChecksTests
         JsonArray matrices = root["cases"]![0]!["matrices"]!.AsArray();
         Assert.Equal("[[[1,0]],[[0,1]]]", matrices.ToJsonString());
         Assert.Contains(FiniteChecksReport.Limitations, limitation => limitation.Contains("cross-checks", StringComparison.Ordinal));
+        Assert.Contains(FiniteChecksReport.Limitations, limitation => limitation.Contains("enumeration shares the kernel solver", StringComparison.Ordinal));
         Assert.Contains(FiniteChecksReport.Limitations, limitation => limitation.Contains("not claimed to be minimal", StringComparison.Ordinal));
     }
 

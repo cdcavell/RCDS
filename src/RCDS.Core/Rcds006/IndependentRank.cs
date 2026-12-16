@@ -59,9 +59,15 @@ internal static class IndependentRank
             {
                 for (int column = pivot + 1; column < size; column++)
                 {
-                    // Exact division: Bareiss's identity guarantees that previous divides the numerator.
-                    work[row][column] =
-                        ((work[row][column] * work[pivot][pivot]) - (work[row][pivot] * work[pivot][column])) / previous;
+                    // Bareiss's identity requires exact division; never silently truncate a certificate.
+                    BigInteger numerator = (work[row][column] * work[pivot][pivot]) - (work[row][pivot] * work[pivot][column]);
+                    BigInteger quotient = BigInteger.DivRem(numerator, previous, out BigInteger remainder);
+                    if (!remainder.IsZero)
+                    {
+                        throw new FiniteCheckFailedException("Rank certificate: non-exact Bareiss division.");
+                    }
+
+                    work[row][column] = quotient;
                 }
             }
 
@@ -79,7 +85,16 @@ internal static class IndependentRank
     public static bool HasNonzeroMinor(IReadOnlyList<IReadOnlyList<BigInteger>> rows, int columns, int size)
     {
         ArgumentNullException.ThrowIfNull(rows);
+        ArgumentOutOfRangeException.ThrowIfNegative(columns);
         ArgumentOutOfRangeException.ThrowIfNegative(size);
+        foreach (IReadOnlyList<BigInteger> row in rows)
+        {
+            if (row.Count != columns)
+            {
+                throw new ArgumentException("Every matrix row must have the stated number of columns.", nameof(rows));
+            }
+        }
+
         if (size > rows.Count || size > columns)
         {
             return false;

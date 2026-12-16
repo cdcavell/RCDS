@@ -25,6 +25,30 @@ public sealed class IndependentRankTests
     }
 
     [Fact]
+    public void Determinant_SwapsAtLaterPivotWithNegativePreviousPivot()
+    {
+        // Expansion on the first row: (-2) * (0*5 - 3*4) = 24.
+        Assert.Equal(new BigInteger(24), IndependentRank.Determinant([Vector(-2, 0, 0), Vector(0, 0, 3), Vector(0, 4, 5)]));
+    }
+
+    [Fact]
+    public void HasNonzeroMinor_SearchesBeyondFirstRowsAndColumns()
+    {
+        IReadOnlyList<BigInteger>[] rows = [Vector(0, 0, 0), Vector(0, 1, 0), Vector(0, 0, 2)];
+
+        Assert.True(IndependentRank.HasNonzeroMinor(rows, 3, 2));
+        Assert.False(IndependentRank.HasNonzeroMinor(rows, 3, 3));
+    }
+
+    [Fact]
+    public void HasNonzeroMinor_RejectsMalformedShapesEvenForEmptyMinor()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => IndependentRank.HasNonzeroMinor([], -1, 0));
+        Assert.Throws<ArgumentException>(() => IndependentRank.HasNonzeroMinor([Vector(1)], 2, 0));
+        Assert.Throws<ArgumentException>(() => IndependentRank.HasNonzeroMinor([Vector(1, 2), Vector(3)], 2, 2));
+    }
+
+    [Fact]
     public void HasNonzeroMinor_DetectsRankFromBothSides()
     {
         IReadOnlyList<BigInteger>[] rankTwo = [Vector(2, 4, 6), Vector(3, 6, 9), Vector(1, 0, 1)];

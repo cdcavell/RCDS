@@ -25,9 +25,9 @@ public sealed record FiniteChecksReport(
     /// <summary>The command that reproduces the report, from the repository root.</summary>
     public const string RunCommand = "dotnet run --project src/RCDS.Rcds006.FiniteChecks --configuration Release";
 
-    /// <summary>The environment the report depends on; fixed text, so that the report does not vary by machine.</summary>
+    /// <summary>The required environment, not a measurement of the executing machine; fixed for deterministic output.</summary>
     public const string Environment =
-        ".NET SDK pinned in global.json (rollForward latestPatch), target framework net10.0; no external process or other language runtime.";
+        "Environment requirements (not measured runtime metadata): .NET SDK pinned in global.json (rollForward latestPatch), target framework net10.0; no external process or other language runtime.";
 
     /// <summary>How the pseudorandom families are generated.</summary>
     public const string Generator =
@@ -43,7 +43,7 @@ public sealed record FiniteChecksReport(
         "Validation case 3 is checked on the finite sample t = -3..3 of the infinite family, not on the family itself.",
         "Validation case 5 (an infinite-dimensional domain) cannot be represented and is not computed.",
         "Kernels, membership tests and the P2 construction use one exact row reduction. Kernel dimensions, rank-nullity and the final K_J = K_I are re-checked without it, by direct multiplication and nonzero minors computed by fraction-free (Bareiss) elimination.",
-        "The {-1,0,1}^n grid checks and the exhaustive subfamily enumeration are independent finite sanity cross-checks of this implementation, not an implementation of P1 or P2 and not a global proof. Enumeration is capped at families of at most 10 maps.",
+        "The {-1,0,1}^n grid checks use direct evaluation as finite sanity cross-checks; exhaustive subfamily enumeration shares the kernel solver and is not an independent rank check. Neither is a proof of P1 or P2. Enumeration is capped at families of at most 10 maps.",
         "The selected J is one deterministic choice within the bound n - dim K_I; it is not claimed to be minimal or unique. The smallest preserving subfamily size is reported for comparison only.",
         "The random-family counts depend on the sequence of System.Random for a fixed seed; the named cases do not.",
         "Passing these checks is a computational finding, not a proof and not independent review.",

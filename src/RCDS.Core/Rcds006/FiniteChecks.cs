@@ -249,7 +249,9 @@ public static class FiniteChecks
         }
 
         int bound = n - fullKernel.Dimension;
+        Require(reduction.SelectedIndices.All(index => index >= 0 && index < family.Count), "P2: an index is outside the family");
         Require(reduction.SelectedIndices.Distinct().Count() == reduction.SelectedIndices.Count, "P2: an index was selected twice");
+        Require(reduction.KernelDimensions.Count == reduction.SelectedIndices.Count + 1, "P2: incorrect number of recorded stages");
         Require(reduction.KernelDimensions[0] == n, "P2: the construction must start at K_{} = R^n");
         for (int step = 1; step < reduction.KernelDimensions.Count; step++)
         {
@@ -266,11 +268,13 @@ public static class FiniteChecks
         for (int stage = 0; stage < reduction.KernelDimensions.Count; stage++)
         {
             int[] prefix = [.. reduction.SelectedIndices.Take(stage)];
-            Subspace stageKernel = family.CommonKernel(prefix);
+            // Certify the actual returned kernel at the final stage (including the empty selection).
+            Subspace stageKernel = stage == reduction.SelectedIndices.Count ? reduction.Kernel : family.CommonKernel(prefix);
             Require(stageKernel.Dimension == reduction.KernelDimensions[stage], "P2: recorded stage dimension differs");
             CertifyKernel(family, prefix, stageKernel, $"P2: K_J at stage {stage}", counters);
         }
 
+        Require(reduction.Kernel.Dimension == fullKernel.Dimension, "P2: certified final dimension differs from dim K_I");
         foreach (IReadOnlyList<BigInteger> basisVector in fullKernel.Basis)
         {
             Require(
@@ -462,6 +466,8 @@ public static class FiniteChecks
         Counters counters)
     {
         int n = family.DomainDimension;
+        Require(kernel.AmbientDimension == n, label + ": incorrect ambient dimension");
+        Require(kernel.Dimension <= n, label + ": dimension exceeds ambient dimension");
         foreach (IReadOnlyList<BigInteger> basisVector in kernel.Basis)
         {
             Require(!FiniteSpace.IsZero(basisVector), label + ": basis vector is zero");
