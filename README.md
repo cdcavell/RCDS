@@ -27,12 +27,13 @@ To check it yourself: read the [question](docs/investigations/RCDS-005.md#questi
 
 ## RCDS Interactive Laboratory
 
-Explore the finite computational examples from RCDS-005 and RCDS-006 using your own numerical inputs. RCDS-003 has no explorer; any later illustration needs separate authorization ([issue #105](https://github.com/cdcavell/RCDS/issues/105)). The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
+Explore the finite computational examples from RCDS-005, RCDS-006 and RCDS-003 using your own inputs. The explorers are educational interfaces to the shared, exact C# engine in `RCDS.Core`, with editable inputs, presets and copyable reproducibility details.
 
 | Explorer | What you can calculate | Research record |
 | --- | --- | --- |
 | RCDS-005 — Finite unfolding (`/Laboratory/Rcds005`) | Even/odd splitting and recomposition, squared-norm decomposition, linearity, coordinatewise and lexicographic order, and prefix observation collisions. | [RCDS-005](docs/investigations/RCDS-005.md) · [Independent review #21](https://github.com/cdcavell/RCDS/issues/21) |
 | RCDS-006 — Joint observation (`/Laboratory/Rcds006`) | Individual and joint outputs of finite families of integer matrices, exact ranks and common kernels, collision witnesses, and a finite subfamily preserving the common kernel. | [RCDS-006](docs/investigations/RCDS-006.md) · [Independent review #89](https://github.com/cdcavell/RCDS/issues/89) |
+| RCDS-003 — Fixed points of P(X) = X × X (`/Laboratory/Rcds003`) | The product functor on finite functions, algebra and coalgebra morphism censuses between finite structures, every map X → X × X for small X, and the Cantor-pairing fixed point on ℕ with its two witness morphisms. Finite checks; they do not establish initiality, terminality or canonicality. | [RCDS-003](docs/investigations/RCDS-003.md) · [Independent review #104](https://github.com/cdcavell/RCDS/issues/104) |
 
 **Run the laboratory locally** from the repository root with the SDK specified in `global.json`:
 
@@ -71,7 +72,7 @@ RCDS is at an early stage: RCDS-005 is active and open for independent review ([
 - **No original theorem**, and no claim that any project question is open in the wider literature.
 - **No physical prediction.** Mathematical consistency alone is not empirical confirmation.
 - **No independently validated reproduction** of a published result.
-- **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens and finite RCDS-006 checks on integer matrices, with tests, in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional RCDS-005 result or the general RCDS-006 statements. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics itself; since issue #93 it hosts a local [interactive laboratory](docs/software-laboratory.md#interactive-laboratory-issue-93) that presents `RCDS.Core` calculations for finite RCDS-005 examples and finite RCDS-006 observation families (see [inherited scaffold](#inherited-application-scaffold)).
+- **No independently validated computational implementation.** The RCDS-specific code implements finite RCDS-005 specimens, finite RCDS-006 checks on integer matrices and finite RCDS-003 specimens of the product functor, with tests, in `src/RCDS.Core`; they illustrate finite cases and prove nothing about the infinite-dimensional RCDS-005 result, the general RCDS-006 statements or the RCDS-003 universal properties. The ASP.NET Core application in this repository is inherited infrastructure and implements no RCDS mathematics itself; since issue #93 it hosts a local [interactive laboratory](docs/software-laboratory.md#interactive-laboratory-issue-93) that presents `RCDS.Core` calculations for finite RCDS-005 examples, finite RCDS-006 observation families and finite RCDS-003 fixed-point specimens (see [inherited scaffold](#inherited-application-scaffold)).
 
 Version `0.0.0-alpha-3` marks initial computational implementation: the existing RCDS-005 finite unfolding model, the bounded RCDS-006 reproduction with exact finite C# checks, and the local interactive laboratory for both investigations. See [GitHub Releases](https://github.com/cdcavell/RCDS/releases) for published pre-releases. A version number describes the state of the software, not of the research. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands.
 
@@ -129,7 +130,7 @@ Most of the code in this repository is not research. This section says where it 
 
 RCDS was generated from the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.15 scaffold, an ASP.NET Core application template with logging, security headers, authentication, data access, health checks, Docker support and tests. It gives the project a tested, secure host for future computational work, such as numerical specimens, experiments and an interface for exploring them, without building that infrastructure from scratch.
 
-The interactive laboratory (issues #93 and #94) is the first such use. Its pages present calculations made by `RCDS.Core`; the application itself still implements no RCDS mathematics. If the research does not come to need it, the application will be explicitly reduced to supporting infrastructure rather than presented as part of the research.
+The interactive laboratory (issues #93, #94 and #105) is the first such use. Its pages present calculations made by `RCDS.Core`; the application itself still implements no RCDS mathematics. If the research does not come to need it, the application will be explicitly reduced to supporting infrastructure rather than presented as part of the research.
 
 ### What is inherited and what is RCDS work
 

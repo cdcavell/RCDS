@@ -81,7 +81,7 @@
     <section id="laboratory" class="section" aria-labelledby="laboratory-title">
       <div class="wrap">
         <h2 id="laboratory-title">RCDS Interactive Laboratory</h2>
-        <p>Explore the finite computational examples from RCDS-005 and RCDS-006 with your own numerical inputs. RCDS-003 has no explorer. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
+        <p>Explore the finite computational examples from RCDS-005, RCDS-006 and RCDS-003 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
         <div class="grid two">
           <div>
             <h3>RCDS-005 &mdash; Finite unfolding explorer</h3>
@@ -93,6 +93,11 @@
             <p>Enter two scalar observations or a finite family of integer matrices. Inspect individual and joint outputs, exact ranks and common kernels, collision witnesses, and a finite kernel-preserving subfamily.</p>
             <p><a href="docs/investigations/RCDS-006.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/89">Independent review pending (#89)</a></p>
           </div>
+          <div>
+            <h3>RCDS-003 &mdash; Fixed-point explorer</h3>
+            <p>Apply P(X) = X &times; X to finite functions, count algebra and coalgebra morphisms between finite structures, search every map X &rarr; X &times; X for a bijection, and decode the Cantor pairing on &#8469;. Finite checks do not establish initiality, terminality or canonicality.</p>
+            <p><a href="docs/investigations/RCDS-003.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/104">Independent review pending (#104)</a></p>
+          </div>
         </div>
         <h3>Run locally</h3>
         <p>From the repository root, with the .NET SDK specified in <code>global.json</code>:</p>
@@ -101,7 +106,7 @@
 dotnet run --project src/RCDS.Web</code></pre>
         </div>
         <p>Open <code>/Laboratory</code> on the local address printed by the application. No sign-in is required for the laboratory pages.</p>
-        <p><strong>Availability and scope:</strong> GitHub Pages hosts this guide, not the calculators. The calculators run locally in RCDS.Web and are not publicly deployed. These are bounded, exact finite-dimensional mathematical demonstrations, not proofs of infinite-dimensional statements, independent mathematical review, empirical validation or physical models.</p>
+        <p><strong>Availability and scope:</strong> GitHub Pages hosts this guide, not the calculators. The calculators run locally in RCDS.Web and are not publicly deployed. These are bounded, exact finite mathematical demonstrations, not proofs of infinite-dimensional statements or universal properties, independent mathematical review, empirical validation or physical models.</p>
         <div class="actions">
           <a class="button primary" href="docs/software-laboratory.html#interactive-laboratory-issue-93">Laboratory instructions</a>
           <a class="button" href="https://github.com/cdcavell/RCDS#rcds-interactive-laboratory">Repository guide</a>
@@ -181,7 +186,7 @@ dotnet run --project src/RCDS.Web</code></pre>
           <li><a href="docs/paper/"><strong>Working paper</strong><span>The research manuscript, written as the investigations progress.</span></a></li>
           <li><a href="references.html"><strong>References</strong><span>Primary literature behind each investigation.</span></a></li>
           <li><a href="https://github.com/cdcavell/RCDS/blob/main/CITATION.cff"><strong>Cite RCDS</strong><span>Citation metadata for this project.</span></a></li>
-          <li><a href="#laboratory"><strong>Interactive laboratory</strong><span>RCDS-005 finite unfolding and RCDS-006 joint observation explorers. Local-run instructions; no public calculator. Independent reviews pending (#21 and #89).</span></a></li>
+          <li><a href="#laboratory"><strong>Interactive laboratory</strong><span>RCDS-005 finite unfolding, RCDS-006 joint observation and RCDS-003 fixed-point explorers. Local-run instructions; no public calculator. Independent reviews pending (#21, #89 and #104).</span></a></li>
           <li><a href="docs/roadmap.html"><strong>Roadmap</strong><span>Proposed milestones, driven by the research.</span></a></li>
           <li><a href="changelog.html"><strong>Changelog</strong><span>What changed in each release.</span></a></li>
           <li><a href="https://github.com/cdcavell/RCDS/releases"><strong>Releases</strong><span>Versioned pre-releases, archived on Zenodo.</span></a></li>

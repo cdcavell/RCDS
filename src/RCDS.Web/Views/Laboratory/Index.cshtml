@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "Interactive laboratory";
 }
-<p class="eyebrow">RCDS interactive laboratory · Stages 1 and 3</p>
+<p class="eyebrow">RCDS interactive laboratory · Stages 1, 3 and 4</p>
 <h1>Interactive laboratory</h1>
 <p class="lead">
     Enter your own numbers, reproduce the examples documented in the research record, and inspect every intermediate
@@ -35,15 +35,28 @@
                 Review: <a href="@LaboratoryLinks.Rcds006ReviewIssue">#89</a> (pending)
             </p>
         </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds003">RCDS-003: fixed points of P(X) = X × X</a></h3>
+            <p>
+                Apply the product functor to finite functions, count algebra and coalgebra morphisms between finite structures,
+                search every map X → X × X for a bijection, and decode the Cantor pairing on ℕ, all computed in C#. Finite
+                checks do not establish initiality, terminality or canonicality.
+            </p>
+            <p class="lab-meta">
+                Record: <a href="@LaboratoryLinks.Rcds003Record">docs/investigations/RCDS-003.md</a> ·
+                Reproduction: <a href="@LaboratoryLinks.Rcds003ReproductionIssue">#103</a> ·
+                Review: <a href="@LaboratoryLinks.Rcds003ReviewIssue">#104</a> (pending)
+            </p>
+        </article>
     </div>
 </section>
 
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8) and to the finite RCDS-006 artifact of issue #91. Every number is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
-        <li>It does not prove, verify or review any infinite-dimensional statement, and a computed example is not empirical evidence. Proofs live in the investigation record.</li>
-        <li>It does not model physics, causality, horizons or observers. RCDS is not presented here as a physical theory.</li>
+        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8), to the finite RCDS-006 artifact of issue #91 and to finite specimens of the RCDS-003 product functor (issue #105). Every result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
+        <li>It does not prove, verify or review any infinite-dimensional statement or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
+        <li>It does not model physics, causality, horizons, observers, spacetime or emergent time. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>
         <li>It runs locally from the repository. GitHub Pages serves only static files, so there is no public calculator link; public hosting is a separate decision.</li>
     </ul>

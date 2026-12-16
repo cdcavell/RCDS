@@ -72,6 +72,8 @@ public sealed class LaboratoryEndpointTests
     [InlineData("/Laboratory/Rcds005/Norm?x=3,4", "/Laboratory/Rcds005/Norm")]
     [InlineData("/Laboratory/Rcds006", "/Laboratory/Rcds006")]
     [InlineData("/Laboratory/Rcds006/Family", "/Laboratory/Rcds006/Family")]
+    [InlineData("/Laboratory/Rcds003", "/Laboratory/Rcds003")]
+    [InlineData("/Laboratory/Rcds003/Pairing?number=4&m=1&n=1&k=5", "/Laboratory/Rcds003/Pairing")]
     public async Task LaboratoryNavigation_GroupsAllRoutesAndMarksTheCurrentPage(string path, string current)
     {
         string body = await GetBodyAsync(path);
@@ -79,14 +81,16 @@ public sealed class LaboratoryEndpointTests
         int end = body.IndexOf("</nav>", start, StringComparison.Ordinal);
         string navigation = body[start..end];
 
-        Assert.Equal(2, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
+        Assert.Equal(3, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
         Assert.Contains(">RCDS-005 explorer</summary>", navigation, StringComparison.Ordinal);
         Assert.Contains(">RCDS-006 explorer</summary>", navigation, StringComparison.Ordinal);
+        Assert.Contains(">RCDS-003 explorer</summary>", navigation, StringComparison.Ordinal);
         Assert.Contains($"href=\"{current}\" aria-current=\"page\"", navigation, StringComparison.Ordinal);
         Assert.Equal(1, navigation.Split("aria-current=\"page\"", StringSplitOptions.None).Length - 1);
 
         string[] routes = ["/Rcds005", "/Rcds005/Unfold", "/Rcds005/Norm", "/Rcds005/Linearity", "/Rcds005/Order",
-            "/Rcds005/Observation", "/Rcds006", "/Rcds006/Pair", "/Rcds006/Family"];
+            "/Rcds005/Observation", "/Rcds006", "/Rcds006/Pair", "/Rcds006/Family", "/Rcds003", "/Rcds003/Functor",
+            "/Rcds003/Morphisms", "/Rcds003/FixedPoints", "/Rcds003/Pairing"];
         foreach (string route in routes)
         {
             Assert.Contains($"href=\"/Laboratory{route}\"", navigation, StringComparison.Ordinal);

@@ -1,19 +1,22 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RCDS.Core.Rcds003;
 using RCDS.Web.Laboratory;
 using RCDS.Web.Models;
 
 namespace RCDS.Web.Controllers;
 
 /// <summary>
-/// RCDS interactive laboratory: a landing page, the RCDS-005 finite unfolding explorer (Stage 1, issue #93) and the
-/// RCDS-006 joint observation explorer (Stage 3, issue #94).
+/// RCDS interactive laboratory: a landing page, the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the
+/// RCDS-006 joint observation explorer (Stage 3, issue #94) and the RCDS-003 fixed-point explorer (Stage 4,
+/// issue #105).
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
-/// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/> and
-/// <see cref="Rcds006Laboratory"/>, which call RCDS.Core. The views only present results.
+/// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/>,
+/// <see cref="Rcds006Laboratory"/> and <see cref="Rcds003Laboratory"/>, which call RCDS.Core. The views only present
+/// results.
 /// </remarks>
 [AllowAnonymous]
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -233,6 +236,167 @@ public sealed class LaboratoryController : Controller
             Form = form,
             Result = result,
             Reproducibility = Rcds006Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Displays the RCDS-003 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds003")]
+    public IActionResult Rcds003() => View();
+
+    /// <summary>Functor explorer: <c>P(f) = f × f</c>, identities and composition on finite sets (P1).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds003/Functor")]
+    public IActionResult Functor()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x", "y", "z", "f", "g"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003FunctorResult> { Form = form });
+        }
+
+        bool valid = form.TryCarrierSize("x", "|X|", out int x);
+        valid &= form.TryCarrierSize("y", "|Y|", out int y);
+        valid &= form.TryCarrierSize("z", "|Z|", out int z);
+
+        // f and g are typed by the sizes, so they are parsed only once all three sizes are accepted; otherwise their
+        // submitted values are kept for redisplay.
+        if (!valid)
+        {
+            form.Retain("f", "f");
+            form.Retain("g", "g");
+            return View(new LaboratoryPageViewModel<Rcds003FunctorResult> { Form = form });
+        }
+
+        valid &= form.TryFunction("f", "f", x, y, out FiniteFunction? f);
+        valid &= form.TryFunction("g", "g", y, z, out FiniteFunction? g);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003FunctorResult> { Form = form });
+        }
+
+        Rcds003FunctorResult result = Rcds003Laboratory.Functor(f!, g!);
+        return View(new LaboratoryPageViewModel<Rcds003FunctorResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds003Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Algebra and coalgebra morphism explorer (P2, P3, P6; validation cases 3 and 4).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds003/Morphisms")]
+    public IActionResult Morphisms()
+    {
+        var form = new LaboratoryForm(Request.Query, ["kind", "s", "sa", "t", "ta", "h"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003MorphismResult> { Form = form });
+        }
+
+        bool valid = form.TryChoice("kind", "Kind", Rcds003Laboratory.Kinds, out string kind);
+        valid &= form.TryCarrierSize("s", "Source carrier size", out int s);
+        valid &= form.TryCarrierSize("t", "Target carrier size", out int t);
+
+        // The structure maps and the candidate are typed by the kind and the sizes, so they are parsed only once those
+        // are accepted; otherwise their submitted values are kept for redisplay.
+        if (!valid)
+        {
+            form.Retain("sa", "Source structure map");
+            form.Retain("ta", "Target structure map");
+            form.Retain("h", "Candidate h");
+            return View(new LaboratoryPageViewModel<Rcds003MorphismResult> { Form = form });
+        }
+
+        bool isAlgebra = kind == "algebra";
+        FiniteFunction? source;
+        FiniteFunction? target;
+        if (isAlgebra)
+        {
+            valid &= form.TryFunction("sa", "Source structure map", s * s, s, out source);
+            valid &= form.TryFunction("ta", "Target structure map", t * t, t, out target);
+        }
+        else
+        {
+            valid &= form.TryPairFunction("sa", "Source structure map", s, s, out source);
+            valid &= form.TryPairFunction("ta", "Target structure map", t, t, out target);
+        }
+
+        valid &= form.TryOptionalFunction("h", "Candidate h", s, t, out FiniteFunction? candidate);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003MorphismResult> { Form = form });
+        }
+
+        Rcds003MorphismResult result = isAlgebra
+            ? Rcds003Laboratory.AlgebraMorphisms(source!, target!, candidate)
+            : Rcds003Laboratory.CoalgebraMorphisms(source!, target!, candidate);
+        return View(new LaboratoryPageViewModel<Rcds003MorphismResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds003Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Finite fixed-point explorer: bijections <c>X → P(X)</c> on a finite set (P4; validation case 1).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds003/FixedPoints")]
+    public IActionResult FixedPoints()
+    {
+        var form = new LaboratoryForm(Request.Query, ["size", "delta"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003FixedPointResult> { Form = form });
+        }
+
+        if (!form.TryCarrierSize("size", "|X|", out int size))
+        {
+            form.Retain("delta", "Candidate δ");
+            return View(new LaboratoryPageViewModel<Rcds003FixedPointResult> { Form = form });
+        }
+
+        if (!form.TryOptionalPairFunction("delta", "Candidate δ", size, size, out FiniteFunction? candidate))
+        {
+            return View(new LaboratoryPageViewModel<Rcds003FixedPointResult> { Form = form });
+        }
+
+        Rcds003FixedPointResult result = Rcds003Laboratory.FixedPoints(size, candidate);
+        return View(new LaboratoryPageViewModel<Rcds003FixedPointResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds003Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Cantor pairing explorer on the natural numbers (P5 and the recorded failed approach).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds003/Pairing")]
+    public IActionResult Pairing()
+    {
+        var form = new LaboratoryForm(Request.Query, ["number", "m", "n", "k"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003PairingResult> { Form = form });
+        }
+
+        bool valid = form.TryNatural("number", "N", Rcds003Limits.MaxPairingNumber, out long number);
+        valid &= form.TryNatural("m", "m", Rcds003Limits.MaxPairingComponent, out long m);
+        valid &= form.TryNatural("n", "n", Rcds003Limits.MaxPairingComponent, out long n);
+        valid &= form.TryNatural("k", "K", Rcds003Limits.MaxTableBound, out long k);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds003PairingResult> { Form = form });
+        }
+
+        Rcds003PairingResult result = Rcds003Laboratory.Pairing(number, m, n, (int)k);
+        return View(new LaboratoryPageViewModel<Rcds003PairingResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds003Reproducibility.For(RequestFor(form), result),
         });
     }
 

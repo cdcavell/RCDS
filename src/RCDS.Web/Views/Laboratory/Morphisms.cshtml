@@ -1,0 +1,226 @@
+@model LaboratoryPageViewModel<Rcds003MorphismResult>
+@{
+    ViewData["Title"] = "Algebra and coalgebra morphisms";
+    ViewData["Specimen"] = "RCDS-003";
+    Rcds003MorphismResult? result = Model.Result;
+    string kind = Model.ValueOf("kind", "algebra").Trim();
+    string? kindError = Model.ErrorFor("kind");
+    string kindDescribedBy = kindError is null ? "kind-hint" : "kind-hint kind-error";
+    string sizeHint = $"A whole number from 0 to {Rcds003Limits.MaxCarrierSize}.";
+    string structureHint =
+        "Algebra a : P(A) → A: |A|² values, one for each pair (0, 0), (0, 1), … in lexicographic order, comma-separated. "
+        + "Coalgebra b : B → P(B): |B| pairs (i, j), one for each element 0, 1, … in order. Leave blank for the empty carrier.";
+    string candidateHint = "Optional. The values h(0), h(1), … in order, comma-separated. Leave blank to skip (or for an empty source).";
+}
+<p class="eyebrow">RCDS-003 · Explorer B</p>
+<h1>Algebra and coalgebra morphisms</h1>
+<p class="lead">
+    A morphism of P-algebras <span class="eq">h : (A, a) → (A′, a′)</span> is a function with <span class="eq">h ∘ a = a′ ∘ P(h)</span>; a morphism of
+    P-coalgebras <span class="eq">k : (B, b) → (B′, b′)</span> is a function with <span class="eq">b′ ∘ k = P(k) ∘ b</span>. This page checks
+    <strong>every</strong> function between the two carriers against that equation and lists the morphisms.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds003Section("definitions-and-assumptions")">definitions</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("p2-the-empty-algebra-is-initial")">P2</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("p3-the-one-point-coalgebra-is-terminal")">P3</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("p6-no-canonical-fixed-point-under-definition-43")">P6</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("exact-validation-cases-issue-103")">validation cases</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds003/Morphisms" novalidate>
+    <div class="lab-field@(kindError is null ? string.Empty : " lab-field-invalid")">
+        <label for="kind">Kind</label>
+        <p class="lab-hint" id="kind-hint">Algebras have structure maps P(A) → A; coalgebras have structure maps B → P(B).</p>
+        @if (kindError is not null)
+        {
+            <p class="lab-field-error" id="kind-error">@kindError</p>
+        }
+        <select id="kind" name="kind" aria-describedby="@kindDescribedBy" aria-invalid="@(kindError is null ? "false" : "true")">
+            <option value="algebra" selected="@(kind == "algebra")">Algebras: h ∘ a = a′ ∘ P(h)</option>
+            <option value="coalgebra" selected="@(kind == "coalgebra")">Coalgebras: b′ ∘ k = P(k) ∘ b</option>
+        </select>
+    </div>
+    <fieldset class="lab-fieldset">
+        <legend>Source structure</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("s", "Source carrier size", Model.ValueOf("s", "0"), sizeHint, Model.ErrorFor("s"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("sa", "Source structure map", Model.ValueOf("sa", string.Empty), structureHint, Model.ErrorFor("sa"))' />
+        </div>
+    </fieldset>
+    <fieldset class="lab-fieldset">
+        <legend>Target structure</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("t", "Target carrier size", Model.ValueOf("t", "2"), sizeHint, Model.ErrorFor("t"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("ta", "Target structure map", Model.ValueOf("ta", "0, 0, 1, 1"), structureHint, Model.ErrorFor("ta"))' />
+        </div>
+    </fieldset>
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("h", "Candidate h (optional)", Model.ValueOf("h", string.Empty), candidateHint, Model.ErrorFor("h"))' />
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds003/Morphisms">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds003/Morphisms?kind=algebra&amp;s=0&amp;sa=&amp;t=2&amp;ta=0,0,1,1&amp;h=">(∅, e) → ({0, 1}, π₁): exactly one morphism, the empty function; π₁ is not injective (P2; validation case 3)</a></li>
+        <li><a href="~/Laboratory/Rcds003/Morphisms?kind=coalgebra&amp;s=2&amp;sa=(0,0),(1,1)&amp;t=1&amp;ta=(0,0)&amp;h=0,0">({0, 1}, d), d(u) = (u, u) → (1, t): exactly one morphism, the constant map; d is not surjective (P3; validation case 3)</a></li>
+        <li><a href="~/Laboratory/Rcds003/Morphisms?kind=coalgebra&amp;s=0&amp;sa=&amp;t=1&amp;ta=(0,0)&amp;h=">(∅, !) → (1, t): exactly one morphism, the empty function (P3; validation case 3)</a></li>
+        <li><a href="~/Laboratory/Rcds003/Morphisms?kind=algebra&amp;s=1&amp;sa=0&amp;t=0&amp;ta=">(1, t⁻¹) → (∅, e): no morphism, so (1, t⁻¹) is not initial although t⁻¹ is invertible (P6; validation case 4)</a></li>
+        <li><a href="~/Laboratory/Rcds003/Morphisms?kind=coalgebra&amp;s=1&amp;sa=(0,0)&amp;t=0&amp;ta=">(1, t) → (∅, e⁻¹): no morphism, so (∅, e⁻¹) is not terminal although e⁻¹ is invertible (P6; validation case 4)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    string equation = result.IsAlgebra ? "h ∘ a = a′ ∘ P(h)" : "b′ ∘ k = P(k) ∘ b";
+    string sourceName = result.IsAlgebra ? "(A, a)" : "(B, b)";
+    string targetName = result.IsAlgebra ? "(A′, a′)" : "(B′, b′)";
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        @if (result.MorphismCount == 1)
+        {
+            <p class="lab-verdict lab-neutral">
+                <strong>Exactly one @result.Kind morphism</strong> @sourceName → @targetName among the @result.CensusRows.Count function(s) between the carriers.
+                @if (result.IsAlgebra)
+                {
+                    <text>Initiality of the source would require this for <em>every</em> algebra, including infinite ones; this census checks one target.</text>
+                }
+                else
+                {
+                    <text>Terminality of the target would require this for <em>every</em> coalgebra, including infinite ones; this census checks one source.</text>
+                }
+            </p>
+        }
+        else
+        {
+            <p class="lab-verdict lab-fail">
+                <strong>@(result.MorphismCount == 0 ? "No" : result.MorphismCount.ToString(System.Globalization.CultureInfo.InvariantCulture)) @result.Kind morphism@(result.MorphismCount == 1 ? string.Empty : "s")</strong>
+                @sourceName → @targetName among the @result.CensusRows.Count function(s) between the carriers.
+                @if (result.IsAlgebra)
+                {
+                    <text>So the source algebra is <strong>not initial</strong>: initiality requires exactly one morphism to this target. This finite counterexample is complete for that property.</text>
+                }
+                else
+                {
+                    <text>So the target coalgebra is <strong>not terminal</strong>: terminality requires exactly one morphism from this source. This finite counterexample is complete for that property.</text>
+                }
+            </p>
+        }
+
+        <ul class="lab-notes">
+            @if (result.CensusRows.Count == 0)
+            {
+                <li>There is no function from a nonempty set to ∅ (record E2), so no candidate can satisfy the equation.</li>
+            }
+            @if (result.SourceSize == 0)
+            {
+                <li>The source carrier is empty: there is exactly one function out of it, the empty function (record E1), and both sides of the equation are empty functions.</li>
+            }
+            @if (!result.IsAlgebra && result.TargetSize == 1)
+            {
+                <li>The target is the one-point coalgebra (1, t): its only structure map is t(0) = (0, 0), and there is exactly one function into a one-element set (record E3).</li>
+            }
+            <li>Source structure map invertible: @(result.SourceStructureIsInvertible ? "yes" : "no"); target structure map invertible: @(result.TargetStructureIsInvertible ? "yes" : "no"). An invertible structure map is a fixed point, but it does not by itself give initiality or terminality (P5, validation case 4).</li>
+        </ul>
+
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>Structure maps</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Structure</th>
+                        <th scope="col">Input ↦ value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Source @sourceName, carrier size @result.SourceSize</th>
+                        <td>@(result.SourceStructure.Count == 0 ? "empty function" : string.Join("; ", result.SourceStructure.Select(row => row.Input + " ↦ " + row.Output)))</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Target @targetName, carrier size @result.TargetSize</th>
+                        <td>@(result.TargetStructure.Count == 0 ? "empty function" : string.Join("; ", result.TargetStructure.Select(row => row.Input + " ↦ " + row.Output)))</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>Census: every function between the carriers, written as its values [h(0), h(1), …], checked against @equation</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Function</th>
+                        <th scope="col">Morphism</th>
+                        <th scope="col">Inputs where the equation fails</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (result.CensusRows.Count == 0)
+                    {
+                        <tr><td colspan="3">There are no functions between these carriers.</td></tr>
+                    }
+                    @foreach (Rcds003CensusRow row in result.CensusRows)
+                    {
+                        <tr class="@(row.IsMorphism ? "lab-observed" : string.Empty)">
+                            <th scope="row">@row.Values</th>
+                            <td>@(row.IsMorphism ? "yes" : "no")</td>
+                            <td>@row.FailingInputs</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (result.Candidate is { } candidate)
+        {
+            <h3>Candidate @Rcds003Laboratory.Values(candidate.Map)</h3>
+            <p class="lab-verdict @(candidate.IsMorphism ? "lab-pass" : "lab-fail")">
+                <strong>@(candidate.IsMorphism ? "A morphism." : "Not a morphism.")</strong>
+                Both sides of @equation are compared at every @(result.IsAlgebra ? "pair in P(A)" : "element of B").
+            </p>
+            <div class="lab-table-wrap">
+                <table class="lab-pairs">
+                    <caption>Compatibility check for the candidate</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Input</th>
+                            <th scope="col">Left: @(result.IsAlgebra ? "h(a(x, y))" : "b′(k(x))")</th>
+                            <th scope="col">Right: @(result.IsAlgebra ? "a′(h(x), h(y))" : "P(k)(b(x))")</th>
+                            <th scope="col">Equal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (result.CandidateRows.Count == 0)
+                        {
+                            <tr><td colspan="4">No inputs: both sides are the empty function.</td></tr>
+                        }
+                        @foreach (Rcds003CompatibilityRow row in result.CandidateRows)
+                        {
+                            <tr>
+                                <th scope="row">@row.Input</th>
+                                <td>@row.Left</td>
+                                <td>@row.Right</td>
+                                <td>@(row.Holds ? "yes" : "no")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>A census decides the morphisms between two given finite structures. It never certifies initiality or terminality, which quantify over all algebras or coalgebras of Set; P2 and P3 are argued in the record for arbitrary, possibly infinite, structures.</li>
+        <li>A count other than one is a complete counterexample to the one universal property it bears on. That is how the record's P5 and P6 witnesses work; the infinite witness (ℕ, c) is on the <a href="~/Laboratory/Rcds003/Pairing">Cantor pairing page</a>.</li>
+        <li>Carriers are limited to @Rcds003Limits.MaxCarrierSize elements, so at most @(Rcds003Limits.MaxCarrierSize * Rcds003Limits.MaxCarrierSize * Rcds003Limits.MaxCarrierSize * Rcds003Limits.MaxCarrierSize) functions are checked.</li>
+    </ul>
+</section>

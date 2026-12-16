@@ -1,0 +1,115 @@
+@model LaboratoryPageViewModel<Rcds003FixedPointResult>
+@{
+    ViewData["Title"] = "Finite fixed points";
+    ViewData["Specimen"] = "RCDS-003";
+    Rcds003FixedPointResult? result = Model.Result;
+    string sizeHint = $"A whole number from 0 to {Rcds003Limits.MaxCarrierSize}: X = {{0, …, |X| − 1}}.";
+    string candidateHint = "Optional. One pair (i, j) for each element 0, 1, … of X in order, for example (0, 1), (1, 0). Leave blank to skip.";
+}
+<p class="eyebrow">RCDS-003 · Explorer C</p>
+<h1>Finite fixed points</h1>
+<p class="lead">
+    A fixed point of P is a set D with a bijection <span class="eq">δ : D → P(D) = D × D</span>. For a finite set X of size n, P(X) has n² elements.
+    This page enumerates <strong>every</strong> function X → P(X) and counts the bijections, and checks a candidate δ of your own.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds003Section("definitions-and-assumptions")">definitions</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("p4-finite-fixed-points")">P4</a>,
+    <a href="@LaboratoryLinks.Rcds003Section("exact-validation-cases-issue-103")">validation case 1</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds003/FixedPoints" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("size", "|X|", Model.ValueOf("size", "2"), sizeHint, Model.ErrorFor("size"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("delta", "Candidate δ : X → P(X) (optional)", Model.ValueOf("delta", "(0, 1), (1, 0)"), candidateHint, Model.ErrorFor("delta"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds003/FixedPoints">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds003/FixedPoints?size=0&amp;delta=">|X| = 0: P(∅) = ∅ and id<sub>∅</sub> is a bijection (P4 boundary case)</a></li>
+        <li><a href="~/Laboratory/Rcds003/FixedPoints?size=1&amp;delta=(0,0)">|X| = 1: x ↦ (x, x) is a bijection onto P(X) = {(0, 0)} (P4 boundary case)</a></li>
+        <li><a href="~/Laboratory/Rcds003/FixedPoints?size=2&amp;delta=(0,1),(1,0)">|X| = 2: two values cannot cover the four pairs; no bijection exists (validation case 1)</a></li>
+        <li><a href="~/Laboratory/Rcds003/FixedPoints?size=4&amp;delta=">|X| = 4: all 65,536 functions X → P(X) checked, none a bijection</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        @if (result.Census.HasFixedPoint)
+        {
+            <p class="lab-verdict lab-pass">
+                <strong>A bijection X → P(X) exists for |X| = @result.Size.</strong>
+                @result.Census.BijectionCount of the @result.Census.FunctionCount function(s) X → P(X) are bijections, consistent with P4.
+            </p>
+        }
+        else
+        {
+            <p class="lab-verdict lab-fail">
+                <strong>No bijection X → P(X) for |X| = @result.Size.</strong>
+                All @result.Census.FunctionCount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) functions X → P(X) were checked and none is a bijection, consistent with P4.
+            </p>
+        }
+
+        <dl class="lab-values">
+            <dt>Sizes</dt>
+            <dd>|X| = @result.Size; |P(X)| = @result.Size² = @result.PairCount</dd>
+            <dt>Functions enumerated</dt>
+            <dd>(n²)<sup>n</sup> = @result.Census.FunctionCount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) (with 0⁰ = 1: the empty function)</dd>
+            @if (result.FirstBijection is { } first)
+            {
+                <dt>First bijection found</dt>
+                <dd>@(first.Count == 0 ? "the empty function ∅ → ∅" : string.Join("; ", first.Select(row => row.Input + " ↦ " + row.Output)))</dd>
+            }
+        </dl>
+
+        @if (result.Candidate is { } candidate)
+        {
+            <h3>Candidate δ</h3>
+            <p class="lab-verdict @(candidate.IsBijection ? "lab-pass" : "lab-fail")">
+                <strong>@(candidate.IsBijection ? "A bijection: (X, δ) is a fixed point of P." : "Not a bijection.")</strong>
+                Injective: @(candidate.IsInjective ? "yes" : "no"); surjective: @(candidate.IsSurjective ? "yes" : "no").
+            </p>
+            <div class="lab-table-wrap">
+                <table class="lab-pairs">
+                    <caption>The candidate δ : X → P(X)</caption>
+                    <thead>
+                        <tr><th scope="col">x</th><th scope="col">δ(x)</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (result.CandidateTable!.Count == 0)
+                        {
+                            <tr><td colspan="2">X is empty, so δ is the empty function.</td></tr>
+                        }
+                        @foreach (Rcds003TableRow row in result.CandidateTable!)
+                        {
+                            <tr><th scope="row">@row.Input</th><td>@row.Output</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <ul class="lab-notes">
+                <li>Pairs hit more than once (injectivity fails): @(candidate.CollidingPairs.Count == 0 ? "none" : string.Join("; ", candidate.CollidingPairs.Select(pair => pair.Key + " from " + string.Join(", ", pair.Value))))</li>
+                <li>Pairs never hit (surjectivity fails): @(candidate.MissedPairs.Count == 0 ? "none" : string.Join(", ", candidate.MissedPairs))</li>
+            </ul>
+        }
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>The census is exhaustive only for |X| ≤ @Rcds003Limits.MaxCarrierSize. P4 for every finite size is argued in the record from lemmas F1 (pigeonhole) and F2 (size of X × X), provisional reproductions of standard results pending independent check (#104).</li>
+        <li>Infinite fixed points exist, for example (ℕ, c) on the <a href="~/Laboratory/Rcds003/Pairing">Cantor pairing page</a>; P4's finiteness hypothesis matters. A fixed point is not thereby initial or terminal (P5).</li>
+    </ul>
+</section>
