@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- Interactive Laboratory documentation: order the project homepage explorer descriptions, README table and software laboratory guide by investigation number (RCDS-003, RCDS-005, RCDS-006). Preserve chronological stage descriptions, research status and all existing links. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
 - Interactive Laboratory: order the navigation dropdowns and landing-page specimen cards numerically (RCDS-003, RCDS-005, RCDS-006), with regression assertions for both. Existing routes, computations and research status remain unchanged. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
 
 ## [0.0.0-alpha-4] - 2026-12-16
