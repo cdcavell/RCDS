@@ -26,6 +26,22 @@ public sealed class FiniteChecksTests
         Assert.Equal(48698, _report.KernelMembershipChecks);
         Assert.Equal(152581, _report.OutputEqualityPairChecks);
         Assert.Equal(31040, _report.SubfamiliesChecked);
+        Assert.Equal(6624, _report.RankCertificates);
+    }
+
+    [Fact]
+    public void Report_RecordsInputsRunCommandEnvironmentAndOmissions()
+    {
+        JsonNode root = JsonNode.Parse(_report.ToJson())!;
+
+        Assert.Equal(FiniteChecksReport.RunCommand, (string?)root["run_command"]);
+        Assert.Equal(FiniteChecksReport.Environment, (string?)root["environment"]);
+        Assert.Equal(6006, (int?)root["random_families"]!["seed"]);
+        Assert.NotNull(root["random_families"]!["generator"]);
+        JsonArray matrices = root["cases"]![0]!["matrices"]!.AsArray();
+        Assert.Equal("[[[1,0]],[[0,1]]]", matrices.ToJsonString());
+        Assert.Contains(FiniteChecksReport.Limitations, limitation => limitation.Contains("cross-checks", StringComparison.Ordinal));
+        Assert.Contains(FiniteChecksReport.Limitations, limitation => limitation.Contains("not claimed to be minimal", StringComparison.Ordinal));
     }
 
     [Fact]
