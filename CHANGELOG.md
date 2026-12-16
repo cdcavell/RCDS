@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-3] - 2026-12-16
+
+Initial computational implementation: the bounded RCDS-006 joint-observation reproduction, exact finite C# checks, and the local Interactive Laboratory for RCDS-005 and RCDS-006. Both investigations remain Active and open for independent human review ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). This is a software milestone, not an independently validated mathematical finding or a public laboratory deployment.
+
 ### Added
 
 - Interactive Laboratory navigation: group the existing RCDS-005 and RCDS-006 routes into keyboard-operable native disclosure menus, with overview links, current-page indicators and a stacked mobile layout. No JavaScript, mathematical or access-policy changes. AI-assisted by OpenAI ChatGPT at the maintainer's request.
@@ -22,6 +26,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- Release preparation: set the version to `0.0.0-alpha-3`, synchronize affected project-reference lock-file ranges and the README/research-status descriptions, and align the roadmap with the closed alpha-3 milestone and current alpha-4 milestone. Open issues #21, #23 and #89 have moved to alpha-4. No mathematical claims, review outcomes, dependency versions, or baseline changes. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
 - RCDS-006 status (issue #89): wherever the status is shown (the record header, both RCDS-006 rows in `RESEARCH_STATUS.md`, the README register and the project homepage), it now reads *Active: open for independent review ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); bounded draft reproduction completed ([Issue #82](https://github.com/cdcavell/RCDS/issues/82))*. The record's review field, next-step limitation and pending independent-review row, the current-priority summaries in `RESEARCH_STATUS.md`, README and homepage, and the priority lines in `AGENTS.md` and `CONTRIBUTING.md` also point to #89. *Active* stays the register status; no definition, argument, case, classification, obligation status or review outcome changes, no reviewer is assigned and #89 stays open. The current-priority wording in `docs/roadmap.md` is also aligned with the completed execution issue and open review. Prepared with AI assistance (Anthropic Claude and OpenAI ChatGPT) at the maintainer's request.
 - `docs/roadmap.md`: 0.0.0-alpha-2 is marked Released and 0.0.0-alpha-3 Current, matching the published v0.0.0-alpha-2 pre-release and the new 0.0.0-alpha-3 GitHub milestone, to which the open issues (#21, #23, #82) were moved. Milestones after the current release remain proposals. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 - RCDS-006 record (issue #82): draft P1–P3 derivations, exact validation cases, counterexamples, source mapping, provisional classifications and review status; synchronized current research-status, README and homepage descriptions. No independent mathematical review, validated finding, code, or scope expansion. Drafted and checked with OpenAI ChatGPT assistance at the maintainer's request. PR #85 review revisions (Anthropic Claude, AI-assisted): P1 wording on preserved distinctions and the classification of Axler 3.13 as an established result used, after GitHub Copilot review; no mathematical content or scope changed.
@@ -146,7 +151,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-2...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-3...HEAD
+[0.0.0-alpha-3]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-2...v0.0.0-alpha-3
 [0.0.0-alpha-2]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-1...v0.0.0-alpha-2
 [0.0.0-alpha-1]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-0...v0.0.0-alpha-1
 [0.0.0-alpha-0]: https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-alpha-0
