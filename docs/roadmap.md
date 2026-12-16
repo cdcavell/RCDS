@@ -13,7 +13,7 @@ The milestones after the current release are proposals, not commitments. The res
 
 The [working paper](paper/README.md) grows alongside these milestones: notation and definitions as mathematical abstractions arrive, computational methods with the implementation, and findings and counterexamples with the experiments. Its sections are added only when investigations support them, so they follow the research rather than the version numbers.
 
-Under the [current priority](../RESEARCH_STATUS.md#current-priority), progress is measured by research work (independent reviews of RCDS-005 and the completed bounded RCDS-006 draft reproduction, and the bounded RCDS-003 reproduction) rather than by releases: no new infrastructure is added unless a research need exposes a gap, and the next milestone is reached through research work, not tooling.
+Under the [current priority](../RESEARCH_STATUS.md#current-priority), progress is measured by research work (independent reviews of RCDS-005 and of the completed bounded RCDS-006 and RCDS-003 draft reproductions) rather than by releases: no new infrastructure is added unless a research need exposes a gap, and the next milestone is reached through research work, not tooling.
 
 The alpha-3 GitHub milestone is closed and all open issues have moved to alpha-4. Release publication and archival status are tracked on [GitHub Releases](https://github.com/cdcavell/RCDS/releases); milestone closure alone does not publish a release. Alpha-4 is the current development milestone, not authorization to expand research scope.
 
