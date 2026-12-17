@@ -102,6 +102,7 @@ public sealed class Rcds001EndpointTests(Rcds001EndpointTests.ShippedApplication
         Assert.Contains("No section of the counit exists.", body, StringComparison.Ordinal);
         Assert.Contains("f is not prefix-causal.", body, StringComparison.Ordinal);
         Assert.Contains("The inputs 00 and 01 agree on their first 1 letter(s), but f gives 00 and 10", body, StringComparison.Ordinal);
+        Assert.Contains("that last-stage equality is not a limit map of a chain morphism", body, StringComparison.Ordinal);
         Assert.Contains("families s_i : R^i -> R^N enumerated 16384; natural 4; pointwise splittings 16; sections 0", body, StringComparison.Ordinal);
     }
 
