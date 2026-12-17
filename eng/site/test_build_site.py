@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import build_site as b
 
@@ -335,6 +337,18 @@ class LivingPreprintTests(unittest.TestCase):
 
     def test_published_at_the_canonical_url(self) -> None:
         self.assertIn('<link rel="canonical" href="https://cdcavell.github.io/RCDS/docs/paper/preprint.html">', self.html)
+
+    def test_source_permalink_uses_main_build_commit(self) -> None:
+        page = b.Page("docs/paper/preprint.md", self.PAGE)
+        sha = "a" * 40
+        with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/main", "GITHUB_SHA": sha}):
+            self.assertEqual(b.page_html("{source_url}", page, "Title", "", ""),
+                             f"{b.REPO_URL}/blob/{sha}/docs/paper/preprint.md")
+        for env in ({}, {"GITHUB_REF": "refs/pull/135/merge", "GITHUB_SHA": sha},
+                    {"GITHUB_REF": "refs/heads/main", "GITHUB_SHA": "invalid"}):
+            with patch.dict(os.environ, env, clear=True):
+                self.assertEqual(b.page_html("{source_url}", page, "Title", "", ""),
+                                 f"{b.REPO_URL}/blob/main/docs/paper/preprint.md")
 
     def test_reachable_from_navigation(self) -> None:
         self.assertIn('href="docs/paper/preprint.html"', (self.out / "index.html").read_text(encoding="utf-8"))
