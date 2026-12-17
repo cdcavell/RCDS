@@ -40,10 +40,10 @@ Explore the finite computational examples from RCDS-001, RCDS-003, RCDS-005 and 
 
 ```powershell
 dotnet restore --locked-mode
-dotnet run --project src/RCDS.Web
+dotnet run --project src/RCDS.Web --launch-profile https
 ```
 
-Open `/Laboratory` on the local address printed by the application. No sign-in is required for the laboratory pages. See the [software laboratory guide](docs/software-laboratory.md#interactive-laboratory-issue-93) for example routes, input limits and configuration.
+Open `https://localhost:7209/Laboratory` once the application is listening (the `https` profile also binds `http://localhost:5195`). For HTTP-only startup use `dotnet run --project src/RCDS.Web --launch-profile http` and open `http://localhost:5195/Laboratory`. On Windows or macOS, if the HTTPS development certificate is not trusted, run `dotnet dev-certs https --trust` and restart the application. Use the actual listening address if your local configuration overrides the default. No sign-in is required for the laboratory pages. See the [software laboratory guide](docs/software-laboratory.md#interactive-laboratory-issue-93) for example routes, input limits and configuration.
 
 **Scope and availability.** These are bounded, exact finite-dimensional mathematical demonstrations, not proofs of infinite-dimensional statements, independent mathematical review, empirical validation or physical models. The NCAT-derived ASP.NET Core application on `main` hosts the calculators locally; GitHub Pages provides documentation only. No public calculator is deployed.
 
@@ -116,10 +116,10 @@ To build and test everything, including the inherited application, and run that 
 ```powershell
 dotnet build --configuration Release
 dotnet test --configuration Release
-dotnet run --project src/RCDS.Web
+dotnet run --project src/RCDS.Web --launch-profile https
 ```
 
-With the application running, open `/Laboratory` for the [RCDS Interactive Laboratory](#rcds-interactive-laboratory).
+With the application running, open `https://localhost:7209/Laboratory` (or the actual listening address) for the [RCDS Interactive Laboratory](#rcds-interactive-laboratory).
 
 The [software laboratory](docs/software-laboratory.md) document covers the inherited scaffold in full: template options, authentication and endpoint access, data access and migrations, Docker Compose, configuration and health checks. The [project site README](site/README.md) explains how to build the site locally, and [repository controls](eng/repository-controls/README.md) cover the branch model and rulesets.
 
