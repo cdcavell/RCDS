@@ -46,6 +46,7 @@ public static class GuardedFeedbackChecks
     public static T[][] GuardedSolutionPrefixes<T>(IReadOnlyList<T> input, Func<T, T, T> letterOperation, T initialLetter)
     {
         ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(letterOperation);
         var stages = new T[input.Count + 1][];
         stages[0] = [];
         for (int j = 0; j < input.Count; j++)
@@ -64,14 +65,35 @@ public static class GuardedFeedbackChecks
     public static bool SatisfiesGuardedEquation<T>(IReadOnlyList<T> x, IReadOnlyList<T> y, Func<T, T, T> letterOperation, T initialLetter)
         where T : IEquatable<T>
     {
-        T[] fed = PositionWise(x, y, letterOperation);
+        ArgumentNullException.ThrowIfNull(x);
+        ArgumentNullException.ThrowIfNull(y);
+        ArgumentNullException.ThrowIfNull(letterOperation);
+        if (x.Count != y.Count)
+        {
+            throw new ArgumentException("Both words must have the same length.", nameof(y));
+        }
+
         if (y.Count == 0)
         {
             return true;
         }
 
-        T[] expected = [initialLetter, .. fed.Take(y.Count - 1)];
-        return expected.SequenceEqual(y);
+        var comparer = EqualityComparer<T>.Default;
+        if (!comparer.Equals(y[0], initialLetter))
+        {
+            return false;
+        }
+
+        // The guard discards the final feedback letter. Evaluate only the retained prefix.
+        for (int k = 1; k < y.Count; k++)
+        {
+            if (!comparer.Equals(y[k], letterOperation(x[k - 1], y[k - 1])))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /// <summary>Whether <c>y = h(x, y)</c> at one stage: the unguarded equation.</summary>
@@ -92,6 +114,8 @@ public static class GuardedFeedbackChecks
     /// Counts, among all chain maps <c>s : σ → σ</c> on the truncated chain over <c>{0, …, a−1}</c>, those that satisfy
     /// the guarded equation (<paramref name="guarded"/> true, initial letter <paramref name="initialLetter"/>) or the
     /// unguarded equation <c>s = h ∘ ⟨id, s⟩</c> at every stage and on every word.
+    /// The operation must map pairs of alphabet letters to alphabet letters. At positive depth its finite table
+    /// is validated and captured once before enumeration. At depth zero there are no letters to evaluate.
     /// </summary>
     public static FeedbackSolutionCensus SolutionCensus(
         int alphabetSize, int depth, Func<int, int, int> letterOperation, bool guarded, int initialLetter = 0)
@@ -105,6 +129,30 @@ public static class GuardedFeedbackChecks
 
         int[] domains = TruncatedPrefixChecks.CensusDomains(alphabetSize, depth);
         TruncatedPrefixChecks.GuardCandidateCount(domains, domains);
+
+        if (depth == 0)
+        {
+            // Both equations on the single terminal stage hold for the only map.
+            return new FeedbackSolutionCensus(alphabetSize, depth, 1, 1);
+        }
+
+        // Positive depth and the preflight bound keep the table small.
+        var table = new int[alphabetSize * alphabetSize];
+        for (int x = 0; x < alphabetSize; x++)
+        {
+            for (int y = 0; y < alphabetSize; y++)
+            {
+                int value = letterOperation(x, y);
+                if (value < 0 || value >= alphabetSize)
+                {
+                    throw new ArgumentException("The feedback operation must return a letter in the alphabet.", nameof(letterOperation));
+                }
+
+                table[(x * alphabetSize) + y] = value;
+            }
+        }
+
+        int Feedback(int x, int y) => table[(x * alphabetSize) + y];
 
         long chainMaps = 0;
         long solutions = 0;
@@ -124,8 +172,8 @@ public static class GuardedFeedbackChecks
                     int[] x = Decode(alphabetSize, n, w);
                     int[] y = Decode(alphabetSize, n, s[n][w]);
                     solves = guarded
-                        ? SatisfiesGuardedEquation(x, y, letterOperation, initialLetter)
-                        : SatisfiesUnguardedEquation(x, y, letterOperation);
+                        ? SatisfiesGuardedEquation(x, y, Feedback, initialLetter)
+                        : SatisfiesUnguardedEquation(x, y, Feedback);
                 }
             }
 
@@ -139,11 +187,19 @@ public static class GuardedFeedbackChecks
     public static int[] Decode(int alphabetSize, int length, int code)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(alphabetSize, 1);
+        ArgumentOutOfRangeException.ThrowIfNegative(length);
+        ArgumentOutOfRangeException.ThrowIfNegative(code);
+        int remaining = code;
         var letters = new int[length];
         for (int k = length - 1; k >= 0; k--)
         {
-            letters[k] = code % alphabetSize;
-            code /= alphabetSize;
+            letters[k] = remaining % alphabetSize;
+            remaining /= alphabetSize;
+        }
+
+        if (remaining != 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(code), "The code does not fit in the requested word length.");
         }
 
         return letters;
