@@ -1,6 +1,6 @@
 # RCDS-001: Preliminary causality terminology (planning only)
 
-> **Historical status (2026-12-17):** RCDS-001 is now **Active** for one bounded reproduction under [issue #120](https://github.com/cdcavell/RCDS/issues/120); the [authoritative investigation record](investigations/RCDS-001.md) governs it. This document is retained as planning and source-audit provenance; its planned-status statements are superseded by the [maintainer disposition](#maintainer-disposition-2026-12-17).
+> **Historical status (2026-12-17):** RCDS-001 was activated for one bounded reproduction under [issue #120](https://github.com/cdcavell/RCDS/issues/120), now closed as completed. RCDS-001 remains **Active** and open for [independent review (issue #122)](https://github.com/cdcavell/RCDS/issues/122); the [authoritative investigation record](investigations/RCDS-001.md) governs it. This document is retained as planning and source-audit provenance; its planned-status statements are superseded by the [maintainer disposition](#maintainer-disposition-2026-12-17).
 >
 > **Deferred planning draft for [issue #56](https://github.com/cdcavell/RCDS/issues/56); not an active investigation record.** RCDS-001 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). Issue #118 authorizes the bounded RCDS-001 source audit below; issue #119 is a separate scope-selection and activation gate. This draft does not open or expand RCDS-001 under the [scope rule in AGENTS.md](../AGENTS.md#scope), authorize a reproduction, or establish any finding.
 
