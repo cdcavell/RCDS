@@ -114,6 +114,7 @@ None yet.
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
 | Source locators (issue #118) | Christopher D. Cavell (maintainer) | 2026-12-17 | Source links and all 12 evidence-table locators verified ([PR #123 comment](https://github.com/cdcavell/RCDS/pull/123#issuecomment-7811455562); [PR #124 attestation](https://github.com/cdcavell/RCDS/pull/124#issuecomment-7812039916)). Placement only; not a review of paraphrases or mathematics. |
+| Cited-source links (issue #119) | Christopher D. Cavell (maintainer) | 2026-12-17 | Links to Hansen, Kupke and Rutten [7], Pous and Rot [14] and Joyal, Street and Verity verified ([PR #125 comment](https://github.com/cdcavell/RCDS/pull/125#issuecomment-7813273918)). Joyal, Street and Verity was not read (publisher access only) and is not needed: the trace axioms are excluded. |
 | Construction selection and activation (issue #119) | Christopher D. Cavell (selection and authorization); Anthropic Claude (AI-assisted drafting) | 2026-12-17 | K2 selected; Q1–Q6 open; no proof reviewed. |
 | Independent mathematical review | Not assigned; tracked in #122 | Not started | Pending. |
 
