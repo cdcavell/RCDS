@@ -30,10 +30,16 @@ The generated solution includes a production-oriented baseline for common web ap
 
 ```powershell
 dotnet restore --locked-mode
-dotnet run --project src/RCDS.Web
+dotnet run --project src/RCDS.Web --launch-profile https
 ```
 
-Then open `/Laboratory` on the local address the application prints (the development launch profile uses `https://localhost:7209` or `http://localhost:5195`). The laboratory routes are reachable without signing in; the application landing page and sign-in page link to the laboratory. Other routes keep their existing scaffold access policies.
+Once the application is listening, open `https://localhost:7209/Laboratory`. The explicit `https` profile binds HTTPS port 7209 and HTTP port 5195 by default. On Windows or macOS, if the HTTPS development certificate is not trusted, run `dotnet dev-certs https --trust` and restart the application. For HTTP-only startup, stop the application and run:
+
+```powershell
+dotnet run --project src/RCDS.Web --launch-profile http
+```
+
+Then open `http://localhost:5195/Laboratory`. Running without a launch profile normally selects the first profile (`http`), so the HTTPS port may refuse connections. If local configuration overrides these defaults, use the actual listening address with `/Laboratory`. The laboratory routes are reachable without signing in; the application landing page and sign-in page link to the laboratory. Other routes keep their existing scaffold access policies.
 
 ### RCDS-001 guarded feedback explorer (issue #121)
 
@@ -209,10 +215,10 @@ dotnet test --configuration Release
 ## Run Locally
 
 ```powershell
-dotnet run --project src/RCDS.Web
+dotnet run --project src/RCDS.Web --launch-profile https
 ```
 
-The local development profile may choose an available HTTPS or HTTP port depending on launch settings and environment. Docker Compose uses the fixed local port documented below.
+The explicit `https` profile binds `https://localhost:7209` and `http://localhost:5195` by default; see [Run it locally](#interactive-laboratory-issue-93) above for development certificate setup and the HTTP-only alternative. Docker Compose uses the fixed local port documented below.
 
 ## Run with Docker Compose
 
