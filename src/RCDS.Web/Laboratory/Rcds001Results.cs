@@ -90,14 +90,14 @@ public sealed record Rcds001CausalityWitness(int Length, string First, string Se
 /// <param name="Witness">A pair of inputs that refutes causality, when <c>f</c> is not prefix-causal.</param>
 /// <param name="Inverse">The stages of the prefix-extension family <c>X(f)_i(u) = f(u · letter^(N − i))↾i</c>.</param>
 /// <param name="InverseIsChainMap">Whether the prefix-extension family commutes with truncation.</param>
-/// <param name="LimitRecoversFunction">Whether the last stage of the prefix-extension family is <c>f</c> itself.</param>
+/// <param name="LastStageMatchesFunction">Whether the last stage of the prefix-extension family is <c>f</c> itself. This equality alone does not establish a chain map.</param>
 public sealed record Rcds001CausalCheck(
     IReadOnlyList<Rcds003TableRow> Function,
     bool IsPrefixCausal,
     Rcds001CausalityWitness? Witness,
     IReadOnlyList<Rcds001StageTable> Inverse,
     bool InverseIsChainMap,
-    bool LimitRecoversFunction);
+    bool LastStageMatchesFunction);
 
 /// <summary>The result of the chain explorer (record Q2 and the section obstruction).</summary>
 /// <param name="AlphabetSize">The alphabet size <c>a</c>.</param>
