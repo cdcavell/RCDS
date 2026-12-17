@@ -53,7 +53,7 @@ The maintainer reconciles the response in the investigation's authoritative revi
 
 The notation $F_{\mathcal C}$ is a **card heading**, not a common functor assumed across RCDS. The cards summarize the exact bounded release records and distinguish a genuine endofunctor from a local map or a family of maps. No new categorical structure, universal property or claim is asserted. Open the pinned record for the full definitions and proof obligations.
 
-### RCDS-001 — stream endofunctor and guarded feedback
+### RCDS-001: stream endofunctor and guarded feedback
 
 | Field | Alpha-5 scope |
 | --- | --- |
@@ -63,10 +63,10 @@ The notation $F_{\mathcal C}$ is a **card heading**, not a common functor assume
 | Arrow rule | $S(f)=\mathrm{id}_R\times f$ for $f:X\to Y$; chain arrows are natural transformations commuting with truncation. |
 | Conventions | $R^0=1$, prefixes of length $i$, $\alpha=\omega$, fixed $r\in R$, one raw feedback wire and exactly one guard (A1). |
 | Isomorphism witness | Q1 identifies $\nu S\cong R^\omega$ via prefix projections; the stream coalgebra splits head and tail, with prefixing its inverse. Q2 gives a direct bijection of chain maps and prefix-causal functions in the bounded instance. |
-| Universal property | Q1 drafts finality for the stream coalgebra; Q4 drafts unique guarded solution. Neither claims general trace axioms or a canonical fixed point in arbitrary categories. Q2 records failure of Theorem 4's section hypothesis for alphabets with at least two letters; not a refutation of the theorem. |
+| Universal property | Q1 drafts finality of the chain $(T,\mathrm{obs})$ as a $\blacktriangleright\circ\overleftarrow S$-coalgebra and, separately, of the head-tail stream coalgebra on $R^\omega$; Q4 drafts unique guarded solution. Neither claims general trace axioms or a canonical fixed point in arbitrary categories. Q2 records failure of Theorem 4's section hypothesis for alphabets with at least two letters; not a refutation of the theorem. |
 | Finite-truncation boundary | Finite chain $1\leftarrow R\leftarrow\cdots\leftarrow R^N$ has last-stage limit $R^N$, not the infinite stream limit; depth zero and finite alphabet cases do not establish the infinite claim. |
 
-### RCDS-003 — product endofunctor
+### RCDS-003: product endofunctor
 
 | Field | Alpha-5 scope |
 | --- | --- |
@@ -79,7 +79,7 @@ The notation $F_{\mathcal C}$ is a **card heading**, not a common functor assume
 | Universal property | Draft P2: empty initial algebra; P3: singleton terminal coalgebra; P6: no canonical fixed point under the adopted definition. Invertibility alone is not universality. |
 | Finite-truncation boundary | Finite carrier sizes 0–4 for censuses, separate bounded Cantor-pairing examples; no finite enumeration proves uniqueness for all sets or the infinite pairing. |
 
-### RCDS-005 — even/odd splitting, not an asserted endofunctor
+### RCDS-005: even/odd splitting, not an asserted endofunctor
 
 | Field | Alpha-5 scope |
 | --- | --- |
@@ -92,7 +92,7 @@ The notation $F_{\mathcal C}$ is a **card heading**, not a common functor assume
 | Universal property | None claimed; no categorical product, universal solution, iteration or fixed-point identification inferred. |
 | Finite-truncation boundary | Matched finite split on $\mathbb R^N$, exhaustive vectors from $\{-1,0,1\}^N$ for $0\le N\le6$, plus the recorded bounded generated cases. Finite recovery can differ from infinite coordinate recovery. |
 
-### RCDS-006 — joint linear observation, not an asserted endofunctor
+### RCDS-006: joint linear observation, not an asserted endofunctor
 
 | Field | Alpha-5 scope |
 | --- | --- |
@@ -122,7 +122,7 @@ dotnet run --project src/RCDS.Web
 
 Confirm the HEAD equals the pinned SHA above; open `/Laboratory` on the local address printed by ASP.NET Core. The [laboratory guide at the tag](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/software-laboratory.md) explains usage; GitHub Pages hosts documentation, not the executable calculators.
 
-The RCDS-001 core and laboratory tests may be selected with the filter recorded in the [computational artifacts](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#computational-artifacts) section: `dotnet test -c Release --filter "FullyQualifiedName~Rcds001"`. For this tagged solution's Microsoft.Testing.Platform runner, the full command above is the release verification path; consult the runner help if the filtered selection syntax differs in your environment.
+The RCDS-001 core and laboratory tests may be selected with the filter recorded in the [computational artifacts](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#computational-artifacts) section: `dotnet test -c Release --filter "FullyQualifiedName~Rcds001"`. At the tag, with SDK 10.0.404, this filter selects 137 tests (all pass) and the full command above runs 1,148 tests (all pass); the full command is the release verification path.
 
 ### New RCDS-001 finite cases
 
@@ -141,4 +141,4 @@ Source: [tagged core tests](https://github.com/cdcavell/RCDS/tree/22d081370aa143
 
 ## Attribution
 
-Prepared with AI assistance (OpenAI ChatGPT) at Christopher D. Cavell's request from the tagged investigation records. No new derivation or independent review is asserted. The records and [attribution policy](attribution-policy.md) govern. This packet is a post-alpha-5 editorial aid: it does not modify the tag, archive, research classification or frozen RCDS-005 record.
+Prepared with AI assistance (OpenAI ChatGPT) at Christopher D. Cavell's request from the tagged investigation records. Checked against the tagged records, and its reproduction commands run at the tag, with AI assistance (Anthropic Claude) on 2026-12-17; that check is not independent review. No new derivation or independent review is asserted. The records and [attribution policy](attribution-policy.md) govern. This packet is a post-alpha-5 editorial aid: it does not modify the tag, archive, research classification or frozen RCDS-005 record.
