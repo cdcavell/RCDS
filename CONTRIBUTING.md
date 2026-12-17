@@ -10,7 +10,7 @@ The rules in [AGENTS.md](AGENTS.md) apply to every contributor, human or AI. In 
 - Record each convention, such as a chosen order or norm, as a choice and state what depends on it.
 - Never edit a recorded result to improve it after the fact; add a new entry and mark the old one as superseded.
 - Say what you verified and what you inferred.
-- Follow the [current priority](RESEARCH_STATUS.md#current-priority): RCDS-005 remains active for independent review, RCDS-006 is active and open for independent review (issue #89) after completion of the bounded draft reproduction (issue #82), RCDS-003 is active and open for independent review (issue #104) after completion of its bounded draft reproduction (issue #103), and new infrastructure is frozen unless a research need exposes a gap.
+- Follow the [current priority](RESEARCH_STATUS.md#current-priority): RCDS-005 remains active for independent review, RCDS-006 is active and open for independent review (issue #89) after completion of the bounded draft reproduction (issue #82), RCDS-003 is active and open for independent review (issue #104) after completion of its bounded draft reproduction (issue #103), RCDS-001 is active for one bounded reproduction (issue #120), and new infrastructure is frozen unless a research need exposes a gap.
 - Ask the maintainer before any outward-facing or irreversible action, such as tags, releases, Zenodo archival or ruleset changes.
 - Any comment, review, issue, pull request description or commit message that an AI posted, drafted or wrote must say so in the text itself, even when a human requested it, edited it or posts it.
 

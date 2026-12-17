@@ -1,5 +1,7 @@
 # RCDS-001: Preliminary causality terminology (planning only)
 
+> **Historical status (2026-12-17):** RCDS-001 is now **Active** for one bounded reproduction under [issue #120](https://github.com/cdcavell/RCDS/issues/120); the [authoritative investigation record](investigations/RCDS-001.md) governs it. This document is retained as planning and source-audit provenance; its planned-status statements are superseded by the [maintainer disposition](#maintainer-disposition-2026-12-17).
+>
 > **Deferred planning draft for [issue #56](https://github.com/cdcavell/RCDS/issues/56); not an active investigation record.** RCDS-001 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). Issue #118 authorizes the bounded RCDS-001 source audit below; issue #119 is a separate scope-selection and activation gate. This draft does not open or expand RCDS-001 under the [scope rule in AGENTS.md](../AGENTS.md#scope), authorize a reproduction, or establish any finding.
 
 ## Bounded question
@@ -257,6 +259,10 @@ Stopping point: the source's definitions and candidate constructions were locate
 
 This audit introduces no proof obligation, theorem, reproduction, claim classification, computation, physical interpretation or novelty claim, and changes no other investigation's scope or status.
 
+## Maintainer disposition (2026-12-17)
+
+Under [issue #119](https://github.com/cdcavell/RCDS/issues/119), the maintainer (Christopher D. Cavell) accepted the recommended candidate **K2** (one feedback loop) from the [shortlist](#shortlist-of-candidate-constructions-no-selection) on 2026-12-17 and requested activation. The selected instance, proof obligations Q1–Q6, failure checks, ambiguity A1 and lookup L1 are set out in the [RCDS-001 investigation record](investigations/RCDS-001.md), which governs from the merge of the activation pull request. K1, K3, K4 and K5 were not selected. The open source-check questions listed above are carried into that record only so far as the selected instance needs them. The glossary, checklists and audit above are unchanged.
+
 ## Proposed activation checklist
 
 This planning document is complete as a terminology and scope draft only; it does not authorize research. Before creating or activating an authoritative `docs/investigations/RCDS-001.md` record:
@@ -286,3 +292,5 @@ Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's
 **Revision (2026-12-17, maintainer source-link verification):** recorded the maintainer's verified source-link list, with AI assistance (**Anthropic Claude and OpenAI ChatGPT**) at the maintainer's request. The PR #124 review distinguished that list from an explicit page-and-item locator attestation; at that point human locator, formula, uniqueness and section-hypothesis questions remained open. No candidate was selected, no source result reproduced and no investigation status changed.
 
 **Revision (2026-12-17, maintainer locator attestation):** recorded the maintainer's explicit confirmation of all 12 evidence-table page and item locators against the published edition, supported by rendered-page screenshots ([PR #124 confirmation](https://github.com/cdcavell/RCDS/pull/124#issuecomment-7812039916)), with AI assistance (**OpenAI ChatGPT**) at the maintainer's request. All twelve evidence-table statuses now reflect this limited verification. The metric, feedback formula, guarded-solution uniqueness and section-hypothesis questions remain open. No candidate was selected, no source result reproduced, and no investigation status changed.
+
+**Revision (2026-12-17, issue #119):** added a historical-status note and the [maintainer disposition](#maintainer-disposition-2026-12-17) recording the selection of K2 and the activation of RCDS-001, with AI assistance (**Anthropic Claude**) at the maintainer's request. No audit content, locator or glossary entry changed.
