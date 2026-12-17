@@ -1,5 +1,3 @@
-using System.Numerics;
-
 namespace RCDS.Core.Rcds001;
 
 /// <summary>
@@ -54,6 +52,9 @@ public static class TruncatedPrefixChecks
 {
     /// <summary>The largest number of candidates any single census may enumerate.</summary>
     public const long MaxCandidates = 1_000_000;
+
+    /// <summary>The maximum census depth, including for degenerate alphabets with only one candidate.</summary>
+    public const int MaxDepth = 64;
 
     /// <summary>The number of words of length <paramref name="length"/>, <c>a^length</c> (with <c>0^0 = 1</c>).</summary>
     public static int WordCount(int alphabetSize, int length)
@@ -137,7 +138,7 @@ public static class TruncatedPrefixChecks
 
     /// <summary>
     /// The prefix-extension inverse: <c>X(f)_i(u) = (f(u padded with letter)) restricted to i</c>. The padding family is a
-    /// pointwise splitting of the projections; it is not itself a chain map when <c>a ≥ 2</c>.
+    /// pointwise splitting of the projections; it is not itself a chain map when <c>a ≥ 2</c> and <c>N ≥ 1</c>.
     /// </summary>
     public static int[][] PrefixExtensionInverse(int alphabetSize, int depth, IReadOnlyList<int> function, int letter)
     {
@@ -178,9 +179,8 @@ public static class TruncatedPrefixChecks
     public static PrefixCorrespondenceCensus CorrespondenceCensus(int alphabetSize, int depth)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(alphabetSize, 1);
-        ArgumentOutOfRangeException.ThrowIfNegative(depth);
-        int top = WordCount(alphabetSize, depth);
-        int[] domains = Enumerable.Range(0, depth + 1).Select(i => WordCount(alphabetSize, i)).ToArray();
+        int[] domains = CensusDomains(alphabetSize, depth);
+        int top = domains[^1];
         GuardCandidateCount(domains, domains);
         GuardCandidateCount([top], [top]);
 
@@ -212,7 +212,9 @@ public static class TruncatedPrefixChecks
             }
 
             causal++;
-            for (int letter = 0; letter < alphabetSize; letter++)
+            // At depth zero every padding letter gives exactly the same empty word.
+            int paddingLetters = depth == 0 ? 1 : alphabetSize;
+            for (int letter = 0; letter < paddingLetters; letter++)
             {
                 int[][] inverse = PrefixExtensionInverse(alphabetSize, depth, f, letter);
                 roundTrips &= IsChainMap(alphabetSize, inverse) && inverse[depth].SequenceEqual(f);
@@ -226,9 +228,8 @@ public static class TruncatedPrefixChecks
     public static SectionCensus SectionSearch(int alphabetSize, int depth)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(alphabetSize);
-        ArgumentOutOfRangeException.ThrowIfNegative(depth);
-        int top = WordCount(alphabetSize, depth);
-        int[] domains = Enumerable.Range(0, depth + 1).Select(i => WordCount(alphabetSize, i)).ToArray();
+        int[] domains = CensusDomains(alphabetSize, depth);
+        int top = domains[^1];
         int[] codomains = Enumerable.Repeat(top, depth + 1).ToArray();
         GuardCandidateCount(domains, codomains);
 
@@ -317,18 +318,51 @@ public static class TruncatedPrefixChecks
         }
     }
 
-    private static void GuardCandidateCount(int[] domains, int[] codomains)
+    private static int[] CensusDomains(int alphabetSize, int depth)
     {
-        BigInteger total = BigInteger.One;
-        for (int i = 0; i < domains.Length; i++)
+        ArgumentOutOfRangeException.ThrowIfNegative(depth);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(depth, MaxDepth);
+        var domains = new int[depth + 1];
+        domains[0] = 1;
+        for (int i = 1; i <= depth; i++)
         {
-            total *= BigInteger.Pow(codomains[i], domains[i]);
+            long count = (long)domains[i - 1] * alphabetSize;
+            if (count > MaxCandidates)
+            {
+                throw new ArgumentOutOfRangeException(nameof(alphabetSize), "The stage size exceeds the census bound.");
+            }
+
+            domains[i] = (int)count;
         }
 
-        if (total > MaxCandidates)
+        return domains;
+    }
+
+    private static void GuardCandidateCount(int[] domains, int[] codomains)
+    {
+        long total = 1;
+        for (int i = 0; i < domains.Length; i++)
         {
-            throw new ArgumentOutOfRangeException(
-                nameof(domains), $"The census would enumerate {total} candidates; the bound is {MaxCandidates}.");
+            if (domains[i] == 0 || codomains[i] == 1)
+            {
+                continue;
+            }
+
+            if (codomains[i] == 0)
+            {
+                return; // A nonempty domain into the empty set gives no families.
+            }
+
+            for (int k = 0; k < domains[i]; k++)
+            {
+                if (total > MaxCandidates / codomains[i])
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(domains), $"The census would exceed the bound of {MaxCandidates} candidates.");
+                }
+
+                total *= codomains[i];
+            }
         }
     }
 
