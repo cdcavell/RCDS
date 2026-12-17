@@ -752,7 +752,9 @@ Findings: stale limitations wording and P3 status (7662147380); provenance of th
 
 ## Manuscript sections
 
-None.
+- [Living preprint, §6](../paper/preprint.md#6-unfolding-a-sequence-space-rcds-005) and the matching rows of its [claim-evidence crosswalk](../paper/preprint.md#appendix-a-claim-evidence-crosswalk), revision 1 (2026-12-17, issue #131). The preprint is a provisional synthesis that cites this record; this record remains authoritative, and nothing in the preprint changes a definition, argument, classification, obligation status or review outcome here. It is not the integration of accepted RCDS-005 findings, which remains with [issue #23](https://github.com/cdcavell/RCDS/issues/23).
+
+**Superseded 2026-12-17:** this entry read "None."
 
 ## Revision history
 
@@ -790,3 +792,4 @@ None.
 | 2026-12-15 | Maintainer decision after issue #22: accepted the draft conclusion summary and programme comparison provisionally; clarified that *proved, source not located* describes the bounded search outcome for an elementary standard construction and implies no originality; kept issue #21 open; froze further RCDS-005 test and broad-search expansion absent a finding or defect; removed RCDS-005 as the programme-wide gate; authorized bounded RCDS-006 preparation without activation; and retained the infrastructure freeze. Drafted with AI assistance (OpenAI Codex) at the maintainer's request; not an independent mathematical review. |
 | 2026-12-15 | Dated *Superseded 2026-12-15* notes added beside two sentences that RCDS-006 activation ([PR #84](https://github.com/cdcavell/RCDS/pull/84)) made out of date: that RCDS-006 has no record (programme comparison) and that it remains *Exploratory* (maintainer decision). The original sentences are kept unchanged. No result, classification, obligation status or review status changed. Drafted with AI assistance (Anthropic Claude) at the maintainer's request. |
 | 2026-12-16 | PR #109 synchronization: marked the historical RCDS-003 register-only comparison as superseded by its separate activation record; RCDS-005 remains motivation only and #21 remains open. No mathematical or review-status change. Revised with OpenAI ChatGPT assistance at the maintainer's request. |
+| 2026-12-17 | Living preprint (issues #130 and #131), with AI assistance (Anthropic Claude) at the maintainer's request: the [Manuscript sections](#manuscript-sections) entry now points to the preprint section that summarizes this record; the earlier entry is kept as superseded. Navigation only: no definition, argument, scope, classification, obligation status or review outcome changed. |

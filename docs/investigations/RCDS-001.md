@@ -289,7 +289,9 @@ The first plan for Q2 was to take the pointwise splittings $e_i$ of the limit pr
 
 ## Manuscript sections
 
-None. No working-paper integration is authorized by activation.
+- [Living preprint, §4](../paper/preprint.md#4-feedback-and-recursion-rcds-001) and the matching rows of its [claim-evidence crosswalk](../paper/preprint.md#appendix-a-claim-evidence-crosswalk), revision 1 (2026-12-17, issue #131). The preprint is a provisional synthesis that cites this record; this record remains authoritative, and nothing in the preprint changes a definition, argument, classification, obligation status or review outcome here.
+
+**Superseded 2026-12-17:** this entry read "None. No working-paper integration is authorized by activation."
 
 ## Revision history
 
@@ -308,3 +310,4 @@ None. No working-paper integration is authorized by activation.
 | 2026-12-17 | Maintainer decision recorded with AI assistance (Anthropic Claude) at the maintainer's request: [issue #120](https://github.com/cdcavell/RCDS/issues/120) closed as completed after PRs #126 and #127 merged, and the status moved from *Active: bounded reproduction (#120)* to *Active: open for independent review (#122); bounded draft reproduction completed (#120)*. No obligation, classification or definition changed; all arguments remain provisional pending independent review. |
 | 2026-12-17 | Issue #121 laboratory specimen, with AI assistance (Anthropic Claude) at the maintainer's request, after the maintainer approved the two-page scope: linked the RCDS-001 guarded feedback explorer, its finite limits, what it can and cannot test, and its reproduction command under [Computational artifacts](#computational-artifacts). No definition, argument, scope, classification, obligation status or review outcome changed; #122 remains open. |
 | 2026-12-17 | PR #129 review with OpenAI ChatGPT assistance at the maintainer's request: consolidated the finite causality-witness search in the existing core check, rejected malformed function tables, clarified finite diagnostics, stage-zero and last-stage wording, and added regression coverage. No mathematical result, scope, classification or review status changed. |
+| 2026-12-17 | Living preprint (issues #130 and #131), with AI assistance (Anthropic Claude) at the maintainer's request: the [Manuscript sections](#manuscript-sections) entry now points to the preprint section that summarizes this record; the earlier entry is kept as superseded. Navigation only: no definition, argument, scope, classification, obligation status or review outcome changed. |

@@ -95,7 +95,7 @@ After [Start here](#start-here-the-current-mathematical-result):
 2. [Research methodology](docs/research-methodology.md): the investigation lifecycle, the traceability chain from question to manuscript, and claim classification.
 3. [RCDS-005 record](docs/investigations/RCDS-005.md): the full record, including prior literature, the arguments, revision history and review log.
 4. [Bibliography](literature/bibliography.bib) and [attribution policy](docs/attribution-policy.md).
-5. [Working paper](docs/paper/README.md): the manuscript, which holds no text until investigations support it.
+5. [Living preprint](docs/paper/preprint.md) (canonical URL <https://cdcavell.github.io/RCDS/docs/paper/preprint.html>): a provisional synthesis of the four active investigation records, revised as they change; not peer reviewed or independently reviewed, and no finalized paper exists yet. Its rules and revision lifecycle are in the [working paper guide](docs/paper/README.md).
 6. [Contributing](CONTRIBUTING.md) and [roadmap](docs/roadmap.md).
 
 ## Development environment

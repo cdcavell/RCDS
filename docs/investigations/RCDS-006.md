@@ -235,7 +235,9 @@ The argument audit checked the product and empty conventions, existence of each 
 
 ## Manuscript sections
 
-None.
+- [Living preprint, §7](../paper/preprint.md#7-joint-observation-rcds-006) and the matching rows of its [claim-evidence crosswalk](../paper/preprint.md#appendix-a-claim-evidence-crosswalk), revision 1 (2026-12-17, issue #131). The preprint is a provisional synthesis that cites this record; this record remains authoritative, and nothing in the preprint changes a definition, argument, classification, obligation status or review outcome here.
+
+**Superseded 2026-12-17:** this entry read "None."
 
 ## Revision history
 
@@ -251,3 +253,4 @@ None.
 | 2026-12-16 | Review status table: added two rows for the finite C# checks of [issue #91](https://github.com/cdcavell/RCDS/issues/91), which were recorded only under *Computational artifacts* and in this history: the AI-assisted implementation and check (2026-12-15), and the maintainer's review, confirmed by the maintainer on 2026-12-16. Both state that the checks are a *computational finding* that discharges no obligation and does not count toward issue #89. No definition, argument, case, classification, obligation status or independent review outcome changed. Revised with AI assistance (Anthropic Claude) at the maintainer's request. |
 | 2026-12-16 | Finite C# checks audited against the maintainer's review list (exactness, reduction claims, edge cases, cross-checks, determinism). Added independent rank certificates (direct multiplication and nonzero minors by fraction-free elimination) for $K_I$, each component kernel and every stage of the P2 construction, and an independent check of $K_J=K_I$. The construction now stops with an error at the bound $n-\dim K_I$ instead of $n$. The grid checks and exhaustive enumeration are labelled as finite cross-checks. The report now records inputs, generator, run command and environment. Tests were added for scaled kernel witnesses, zero-row components, the already-equal case, one injective member among others, and repeated maps. No definition, derivation, case, claim classification, obligation status or review outcome changed. This does not count toward issue #89. Written and run by Anthropic Claude (AI) at the maintainer's request. |
 | 2026-12-16 | PR #107 review follow-up: certify the actual returned final kernel, validate reduction stage count and matrix dimensions, reject non-exact determinant division, add determinant and shape regression tests, clarify shared-solver limitations and preserve historical run provenance. No definition, derivation, classification, obligation or independent review status changed. Revised with OpenAI ChatGPT assistance at the maintainer's request; current execution verification pending. |
+| 2026-12-17 | Living preprint (issues #130 and #131), with AI assistance (Anthropic Claude) at the maintainer's request: the [Manuscript sections](#manuscript-sections) entry now points to the preprint section that summarizes this record; the earlier entry is kept as superseded. Navigation only: no definition, argument, scope, classification, obligation status or review outcome changed. |
