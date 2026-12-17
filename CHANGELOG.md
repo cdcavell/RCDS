@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-5] - 2026-12-17
+
+RCDS-001 causal morphisms and recursion: the primary-source audit of Basold and Ralaivaosaona (2023), the activation and bounded draft reproduction of RCDS-001 (prefix-causal stream functions and one guarded feedback loop on sets and functions), its finite C# checks in `RCDS.Core`, and the fourth investigation explorer in the local Interactive Laboratory, together with the first revision of the living preprint. RCDS-001, RCDS-003, RCDS-005 and RCDS-006 remain Active and open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#104](https://github.com/cdcavell/RCDS/issues/104), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). This is a software milestone, not an independently validated mathematical finding, a finalized paper or a public laboratory deployment.
+
 ### Added
 
 - Living preprint (issue #130, with work packages #131, #132 and #133), at the maintainer's request: `docs/paper/preprint.md`, *Recursive Causal Differentiable Structure (RCDS): A Living Mathematical Preprint*, revision 1, published by the existing site builder at the canonical URL https://cdcavell.github.io/RCDS/docs/paper/preprint.html. It opens with the provisional-status disclaimer and summarizes the four active records (RCDS-001, RCDS-003, RCDS-005, RCDS-006) as pinned at commit `b6be09a`, with per-investigation status, negative findings, limits, cross-investigation questions (no claimed result or unification), a claim-evidence crosswalk, citation guidance, revision history and a *Finalized research paper* section stating that none exists (#134; no PDF link or placeholder). `docs/paper/README.md` records the maintainer's decision, the four manuscript layers, the disclaimer convention and the revision, correction, review-update and maintenance lifecycle with a labelled hypothetical correction scenario. `RESEARCH_STATUS.md` records the 2026-12-17 decision; roadmap and README point to the preprint. Site: *Preprint* added to the primary navigation of the homepage and generated pages, a homepage button and resources entry, print styles, and site tests for the canonical URL, navigation, disclaimer, absence of a PDF link and resolution of every internal link and anchor on the preprint page. Each active record's *Manuscript sections* entry now points to its preprint section (earlier entry kept as superseded); no definition, argument, classification, obligation status or review outcome changed. Issue #23, the four review issues and the scope and infrastructure freeze are unchanged; no DOI, release, tag or archive. Written with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -28,6 +32,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- Release preparation: set the version to `0.0.0-alpha-5`, synchronize the affected project-reference lock-file ranges and the README version description, mark 0.0.0-alpha-4 *Released* and 0.0.0-alpha-5 *Milestone complete* in the roadmap, add 0.0.0-alpha-6 as *Proposed*, and record that the open review and publication issues (#21, #23, #89, #104, #122, #134) now sit on the 0.0.0-alpha-6 GitHub milestone. No mathematical claims, review outcomes, external package versions or baseline changes. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 - Interactive Laboratory documentation: order the project homepage explorer descriptions, README table and software laboratory guide by investigation number (RCDS-003, RCDS-005, RCDS-006). Preserve chronological stage descriptions, research status and all existing links. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
 - Interactive Laboratory: order the navigation dropdowns and landing-page specimen cards numerically (RCDS-003, RCDS-005, RCDS-006), with regression assertions for both. Existing routes, computations and research status remain unchanged. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
 
@@ -198,7 +203,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-4...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-5...HEAD
+[0.0.0-alpha-5]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-4...v0.0.0-alpha-5
 [0.0.0-alpha-4]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-3...v0.0.0-alpha-4
 [0.0.0-alpha-3]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-2...v0.0.0-alpha-3
 [0.0.0-alpha-2]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-1...v0.0.0-alpha-2
