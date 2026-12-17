@@ -194,7 +194,7 @@ public sealed class Rcds001LaboratoryTests
         Assert.True(candidate.IsPrefixCausal);
         Assert.Null(candidate.Witness);
         Assert.True(candidate.InverseIsChainMap);
-        Assert.True(candidate.LimitRecoversFunction);
+        Assert.True(candidate.LastStageMatchesFunction);
         Assert.Equal(["00", "00", "01", "01"], candidate.Function.Select(row => row.Output));
         Assert.Equal(3, candidate.Inverse.Count);
         Assert.Equal("⟨⟩", candidate.Inverse[0].Rows[0].Input);
@@ -209,7 +209,7 @@ public sealed class Rcds001LaboratoryTests
         Assert.False(candidate.IsPrefixCausal);
         Assert.Equal(new Rcds001CausalityWitness(1, "00", "01", "00", "10"), candidate.Witness);
         Assert.False(candidate.InverseIsChainMap);
-        Assert.True(candidate.LimitRecoversFunction);
+        Assert.True(candidate.LastStageMatchesFunction);
     }
 
     [Fact]
