@@ -1,0 +1,69 @@
+@{
+    ViewData["Title"] = "RCDS-001 explorer";
+    ViewData["Specimen"] = "RCDS-001";
+}
+<p class="eyebrow">RCDS-001 · Causal morphisms and recursion (one bounded instance, K2)</p>
+<h1>RCDS-001 guarded feedback explorer</h1>
+<p class="lead">
+    RCDS-001 reproduces one construction of Basold and Ralaivaosaona (CALCO 2023) in the category <strong>Set</strong>:
+    streams over an inhabited set R, the chain <span class="eq">1 ← R ← R² ← R³ ← ⋯</span> of finite prefixes, and one feedback loop
+    closed with the guard <span class="eq">i<sup>r</sup> ∘ next</span>, which puts a fixed letter r in front and drops the last feedback letter.
+    It asks whether that loop has exactly one solution and whether the traced map is causal.
+    (<a href="@LaboratoryLinks.Rcds001Section("definitions-and-assumptions")">definitions and assumptions</a>)
+</p>
+
+<section aria-labelledby="statements-title">
+    <h2 id="statements-title">What the record states (provisional, review pending)</h2>
+    <ul>
+        <li><strong>Q1.</strong> The final chain of S(X) = R × X has stages R<sup>i</sup> with truncation, and its limit is the set of streams R<sup>ω</sup> with prefix projections. (<a href="@LaboratoryLinks.Rcds001Section("q1-the-final-chain-of-the-stream-functor")">Q1</a>)</li>
+        <li><strong>Q2.</strong> Chain maps correspond exactly to prefix-causal stream functions. The section that Theorem 4 assumes exists only when |R| = 1, so the record proves the correspondence directly. (<a href="@LaboratoryLinks.Rcds001Section("q2-chain-maps-and-causal-stream-functions")">Q2</a>)</li>
+        <li><strong>Q3.</strong> For each letter r, <span class="eq">i<sup>r</sup>(u) = r · u</span> is an initial value, the one Proposition 12 gives for the point x ↦ (r, x). (<a href="@LaboratoryLinks.Rcds001Section("q3-the-initial-value-from-a-fixed-letter")">Q3</a>)</li>
+        <li><strong>Q4.</strong> For every chain map h, Equation (1) has exactly one solution, <span class="eq">s<sub>j+1</sub>(x) = r · h<sub>j</sub>(x↾j, s<sub>j</sub>(x↾j))</span>. (<a href="@LaboratoryLinks.Rcds001Section("q4-exactly-one-guarded-solution")">Q4</a>)</li>
+        <li><strong>Q5.</strong> The traced map <span class="eq">Tr(f) = f<sub>out</sub> ∘ ⟨id, s(h)⟩</span> is a chain map, so its limit is a causal stream function. (<a href="@LaboratoryLinks.Rcds001Section("q5-the-traced-map-is-causal")">Q5</a>)</li>
+        <li><strong>Q6.</strong> With R = ℤ, r = 0 and f<sub>out</sub> = h = x + y, the solution is the strict running sum and the traced map the running sum. (<a href="@LaboratoryLinks.Rcds001Section("q6-running-sums")">Q6</a>)</li>
+        <li><strong>Failure checks.</strong> Without the guard, y = h(x, y) has every chain map as a solution for h = y and no solution for h = y + 1. (<a href="@LaboratoryLinks.Rcds001Section("failure-checks-without-the-guard")">failure checks</a>)</li>
+    </ul>
+    <p>
+        These are draft arguments in the <a href="@LaboratoryLinks.Rcds001Record">investigation record</a>, written under
+        <a href="@LaboratoryLinks.Rcds001ReproductionIssue">issue #120</a> and provisional pending independent human review
+        (<a href="@LaboratoryLinks.Rcds001ReviewIssue">#122</a>). This laboratory illustrates them on finite prefixes and truncated chains; it does not prove them.
+    </p>
+</section>
+
+<section aria-labelledby="conventions-title">
+    <h2 id="conventions-title">Conventions used on every page</h2>
+    <ul>
+        <li>Words are written first letter first. <span class="eq">w↾i</span> is the prefix of length i, <span class="eq">r · u</span> puts the letter r in front of u, and ⟨⟩ is the empty word, the only element of R⁰ = 1.</li>
+        <li>The feedback explorer uses R = ℤ on a finite input prefix of at most @Rcds001Limits.MaxInputLength letters, with exact integer arithmetic. The operations h and f<sub>out</sub> act position-wise on (x, y), which makes them chain maps.</li>
+        <li>The censuses use a finite alphabet R = {0, …, a − 1}, 1 ≤ a ≤ @Rcds001Limits.MaxAlphabetSize, on the <strong>truncated</strong> chain 1 ← R ← ⋯ ← R<sup>N</sup>, whose limit is its last stage R<sup>N</sup>. Words of length N over a ≤ 4 letters are written as digit strings, for example 01. Operations on ℤ are taken modulo a.</li>
+        <li>
+            Every calculation runs in the shared C# component <a href="@LaboratoryLinks.Rcds001Source">src/RCDS.Core/Rcds001</a>, the same code
+            that the record's finite illustrations use. Every census enumerates all candidates and does not use the record's formulas. Nothing is approximated.
+        </li>
+    </ul>
+</section>
+
+<section aria-labelledby="panels-title">
+    <h2 id="panels-title">Explorers</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds001/Feedback">A. Guarded feedback</a></h3>
+            <p>Enter an integer input prefix, a letter r and the operations h and f<sub>out</sub>. See the guarded solution and the traced output stage by stage, test a candidate solution of your own, and count guarded and unguarded solutions on a small alphabet (Q3–Q6; failure checks).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds001/Chains">B. Chain maps and causal functions</a></h3>
+            <p>Count chain maps and prefix-causal functions on a truncated chain, search every family for a section of Theorem 4, and test a function R<sup>N</sup> → R<sup>N</sup> of your own for causality (Q2; section obstruction).</p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="cannot-title">
+    <h2 id="cannot-title">What finite checks cannot establish</h2>
+    <ul>
+        <li><strong>Statements about streams.</strong> Q1, Q2 and Q5 concern infinite streams and the ω-chain. A truncated chain has a last stage, so its limit is R<sup>N</sup>, not R<sup>ω</sup>. Explorer B illustrates the correspondence of Q2 at small depths; the record argues it for every stage.</li>
+        <li><strong>Uniqueness for every h.</strong> Q4 quantifies over every chain map h and every input. Explorer A counts solutions for four position-wise operations on alphabets of at most @Rcds001Limits.MaxAlphabetSize letters and depths of at most 4; exactly one guarded solution in every tried case is consistent with Q4 but does not prove it. A count other than one would require checking the implementation and mathematical argument before claiming a counterexample.</li>
+        <li><strong>The stage formula.</strong> Explorer A computes the guarded solution with the Q4 formula and then checks Equation (1) letter by letter. That confirms arithmetic and consistency, not the derivation. The census is the independent check.</li>
+        <li><strong>Unbounded integers.</strong> The feedback explorer uses C# 64-bit integers on bounded input. That is exact for every accepted input, but it is not an implementation of integer streams.</li>
+        <li>Nothing here concerns other categories, other functors, other ordinals, more than one feedback loop, the trace axioms, Theorem 16 in general, physical causality, spacetime or emergent time. Stream positions are indices, not physical time. A working page is not a validated finding.</li>
+    </ul>
+</section>

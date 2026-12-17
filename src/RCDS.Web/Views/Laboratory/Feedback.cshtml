@@ -1,0 +1,197 @@
+@model LaboratoryPageViewModel<Rcds001FeedbackResult>
+@{
+    ViewData["Title"] = "Guarded feedback";
+    ViewData["Specimen"] = "RCDS-001";
+    Rcds001FeedbackResult? result = Model.Result;
+    string feedbackKey = Model.ValueOf("h", "sum").Trim();
+    string outputKey = Model.ValueOf("out", "sum").Trim();
+    string? feedbackError = Model.ErrorFor("h");
+    string? outputError = Model.ErrorFor("out");
+    string inputHint = $"Up to {Rcds001Limits.MaxInputLength} comma-separated integers from −{Rcds001Limits.MaxLetterMagnitude} to {Rcds001Limits.MaxLetterMagnitude}, first letter first. Blank is the empty prefix.";
+    string letterHint = $"An integer from −{Rcds001Limits.MaxLetterMagnitude} to {Rcds001Limits.MaxLetterMagnitude}: the first letter of every solution.";
+    string candidateHint = $"Optional. One integer per letter of x, from −{Rcds001Limits.MaxLetterMagnitude} to {Rcds001Limits.MaxLetterMagnitude}. Leave blank to skip (at stage 0, a submitted blank is the empty word). The computed solution can exceed this candidate-input bound.";
+    string alphabetHint = $"A whole number from 1 to {Rcds001Limits.MaxAlphabetSize}: R = {{0, …, a − 1}}.";
+    string depthHint = "The last stage N of the truncated chain: at most 4 for a = 1, 2 for a = 2 and 1 for a = 3 or 4.";
+    string Word(IEnumerable<long> word) => LaboratoryFormat.Vector(word);
+}
+<p class="eyebrow">RCDS-001 · Explorer A</p>
+<h1>Guarded feedback</h1>
+<p class="lead">
+    A feedback loop feeds its own output y back in beside the input x. Equation (1) closes the loop with a guard:
+    <span class="eq">s = i<sup>r</sup> ∘ next ∘ h ∘ ⟨id, s⟩</span>, which on nonempty prefixes reads <span class="eq">y = r · (h(x, y)↾(n − 1))</span>. At stage 0 the only solution is the empty word.
+    The guard puts the fixed letter r first and drops the last feedback letter, so each letter of y depends only on earlier letters.
+    This page computes the solution stage by stage and checks it, and counts guarded and unguarded solutions on a small alphabet.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds001Section("q3-the-initial-value-from-a-fixed-letter")">Q3</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("q4-exactly-one-guarded-solution")">Q4</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("q5-the-traced-map-is-causal")">Q5</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("q6-running-sums")">Q6</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("failure-checks-without-the-guard")">failure checks</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds001/Feedback" novalidate>
+    <fieldset class="lab-fieldset">
+        <legend>Feedback loop on R = ℤ</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "Input x", Model.ValueOf("x", "3, -1, 4, 1, -5, 9, -2, 6"), inputHint, Model.ErrorFor("x"))' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("r", "Initial letter r", Model.ValueOf("r", "0"), letterHint, Model.ErrorFor("r"), "numeric")' />
+        </div>
+        <div class="lab-field-row">
+            <div class="lab-field@(feedbackError is null ? string.Empty : " lab-field-invalid")">
+                <label for="h">Feedback h(x, y)</label>
+                <p class="lab-hint" id="h-hint">The raw feedback, applied position-wise before the guard.</p>
+                @if (feedbackError is not null)
+                {
+                    <p class="lab-field-error" id="h-error">@feedbackError</p>
+                }
+                <select id="h" name="h" aria-describedby="@(feedbackError is null ? "h-hint" : "h-hint h-error")" aria-invalid="@(feedbackError is null ? "false" : "true")">
+                    @foreach (Rcds001Operation operation in Rcds001Laboratory.Operations)
+                    {
+                        <option value="@operation.Key" selected="@(feedbackKey == operation.Key)">@operation.Formula</option>
+                    }
+                </select>
+            </div>
+            <div class="lab-field@(outputError is null ? string.Empty : " lab-field-invalid")">
+                <label for="out">Output f<sub>out</sub>(x, y)</label>
+                <p class="lab-hint" id="out-hint">The traced output, applied position-wise to x and the solution.</p>
+                @if (outputError is not null)
+                {
+                    <p class="lab-field-error" id="out-error">@outputError</p>
+                }
+                <select id="out" name="out" aria-describedby="@(outputError is null ? "out-hint" : "out-hint out-error")" aria-invalid="@(outputError is null ? "false" : "true")">
+                    @foreach (Rcds001Operation operation in Rcds001Laboratory.Operations)
+                    {
+                        <option value="@operation.Key" selected="@(outputKey == operation.Key)">@operation.Formula</option>
+                    }
+                </select>
+            </div>
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("y", "Candidate solution y (optional)", Model.ValueOf("y", ""), candidateHint, Model.ErrorFor("y"))' />
+        </div>
+    </fieldset>
+    <fieldset class="lab-fieldset">
+        <legend>Census on a finite alphabet</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("alphabet", "Alphabet size a", Model.ValueOf("alphabet", "2"), alphabetHint, Model.ErrorFor("alphabet"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("depth", "Depth N", Model.ValueOf("depth", "2"), depthHint, Model.ErrorFor("depth"), "numeric")' />
+        </div>
+    </fieldset>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds001/Feedback">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds001/Feedback?x=3,-1,4,1,-5,9,-2,6&amp;r=0&amp;h=sum&amp;out=sum&amp;y=0,3,2,6,7,2,11,9&amp;alphabet=2&amp;depth=2">Running sums: s = (0, 3, 2, 6, 7, 2, 11, 9) and Tr = (3, 2, 6, 7, 2, 11, 9, 15) (Q6)</a></li>
+        <li><a href="~/Laboratory/Rcds001/Feedback?x=3,-1,4,1,-5,9,-2,6&amp;r=0&amp;h=sum&amp;out=sum&amp;y=3,2,6,7,2,11,9,15&amp;alphabet=2&amp;depth=2">Invalid candidate: the running sums themselves, without the guard's shift, fail Equation (1)</a></li>
+        <li><a href="~/Laboratory/Rcds001/Feedback?x=1,2,3&amp;r=0&amp;h=feedback&amp;out=input&amp;y=1,2,3&amp;alphabet=2&amp;depth=2">h = y: y = x solves y = h(x, y) but not the guarded equation; every chain map solves the unguarded one (failure check)</a></li>
+        <li><a href="~/Laboratory/Rcds001/Feedback?x=5,5,5,5&amp;r=0&amp;h=successor&amp;out=feedback&amp;y=0,1,2,3&amp;alphabet=3&amp;depth=1">h = y + 1: the guarded solution is 0, 1, 2, …; without the guard there is no solution (failure check)</a></li>
+        <li><a href="~/Laboratory/Rcds001/Feedback?x=1,1,1&amp;r=7&amp;h=sum&amp;out=sum&amp;y=&amp;alphabet=4&amp;depth=1">Another initial letter: r = 7 starts every solution with 7 (Q3)</a></li>
+        <li><a href="~/Laboratory/Rcds001/Feedback?x=&amp;r=0&amp;h=sum&amp;out=sum&amp;y=&amp;alphabet=1&amp;depth=4">Empty input: only stage 0, where the solution is the empty word; one-letter alphabet at depth 4</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    Rcds001FeedbackStage last = result.Last;
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(result.AllStagesHold && result.TracedCrossCheck ? "lab-pass" : "lab-fail")">
+            @if (result.AllStagesHold && result.TracedCrossCheck)
+            {
+                <strong>The guarded solution satisfies Equation (1) at every stage 0 to @last.Stage.</strong>
+                <text>Each stage truncates to the one before, as for a chain map, and the traced output agrees with RCDS.Core's traced prefix.</text>
+            }
+            else
+            {
+                <strong>A stage check failed.</strong>
+                <text>Please report it with the reproducibility record below so the implementation and argument can be checked.</text>
+            }
+        </p>
+
+        <dl class="lab-values">
+            <dt>Loop</dt>
+            <dd>h(x, y) = @result.Feedback.Formula; f<sub>out</sub>(x, y) = @result.Output.Formula; r = @LaboratoryFormat.Number(result.InitialLetter)</dd>
+            <dt>Solution s<sub>@last.Stage</sub>(x)</dt>
+            <dd>@Word(last.Solution)</dd>
+            <dt>Traced output Tr(f)<sub>@last.Stage</sub>(x)</dt>
+            <dd>@Word(last.Traced)</dd>
+            <dt>Does s also solve the unguarded y = h(x, y)?</dt>
+            <dd>@(result.SolutionSatisfiesUnguarded ? "yes" : "no")@(last.Stage == 0 ? " (at stage 0 both equations hold for the empty word)" : string.Empty)</dd>
+        </dl>
+
+        <div class="lab-table-wrap">
+            <table>
+                <caption>Stage by stage: s<sub>j+1</sub>(x) = r · h<sub>j</sub>(x↾j, s<sub>j</sub>(x↾j)) and Tr<sub>j</sub>(x) = f<sub>out</sub>(x↾j, s<sub>j</sub>(x↾j))</caption>
+                <thead>
+                    <tr><th scope="col">j</th><th scope="col">x↾j</th><th scope="col">s<sub>j</sub>(x↾j)</th><th scope="col">Equation (1)</th><th scope="col">Truncates to stage j − 1</th><th scope="col">Tr<sub>j</sub>(x↾j)</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Rcds001FeedbackStage stage in result.Stages)
+                    {
+                        <tr>
+                            <th scope="row">@stage.Stage</th>
+                            <td>@Word(stage.Prefix)</td>
+                            <td>@Word(stage.Solution)</td>
+                            <td>@(stage.SatisfiesEquation ? "holds" : "fails")</td>
+                            <td>@(stage.Stage == 0 ? "–" : stage.TruncationHolds ? "yes" : "no")</td>
+                            <td>@Word(stage.Traced)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (result.Candidate is { } candidate)
+        {
+            <h3>Candidate y</h3>
+            <p class="lab-verdict @(candidate.SatisfiesGuarded ? "lab-pass" : "lab-fail")">
+                <strong>@(candidate.SatisfiesGuarded ? "y satisfies Equation (1) at stage " + last.Stage + "." : "y does not satisfy Equation (1) at stage " + last.Stage + ".")</strong>
+                @(candidate.EqualsSolution ? "It equals the guarded solution, as uniqueness (Q4) requires." : "It differs from the guarded solution at position(s) " + string.Join(", ", candidate.DifferingPositions) + ".")
+            </p>
+            <dl class="lab-values">
+                <dt>Candidate y</dt>
+                <dd>@Word(candidate.Candidate)</dd>
+                <dt>Guarded solution s(x)</dt>
+                <dd>@Word(last.Solution)</dd>
+                <dt>Unguarded equation y = h(x, y)</dt>
+                <dd>@(candidate.SatisfiesUnguarded ? "holds" : "fails")</dd>
+            </dl>
+        }
+
+        <h3>Solution census</h3>
+        @{
+            Rcds001FeedbackCensus census = result.Census;
+            long unguarded = census.Unguarded.SolutionCount;
+        }
+        <p class="lab-verdict @(census.Guarded.SolutionCount == 1 ? "lab-pass" : "lab-fail")">
+            <strong>Guarded: @census.Guarded.SolutionCount of @census.Guarded.ChainMapCount chain map(s) solve Equation (1).</strong>
+            @(census.Guarded.SolutionCount == 1 ? "Exactly one, consistent with Q4 for this case." : "Not exactly one in this census: please report the reproducibility details so the implementation and argument can be checked.")
+            Unguarded: @unguarded solve y = h(x, y)@(unguarded == 0 ? ", so existence fails without the guard" : unguarded > 1 ? ", so uniqueness fails without the guard" : ", exactly one in this case").
+        </p>
+        <dl class="lab-values">
+            <dt>Chain</dt>
+            <dd>R = {@string.Join(", ", Enumerable.Range(0, census.AlphabetSize))}, truncated at depth N = @census.Depth</dd>
+            <dt>Feedback on R</dt>
+            <dd>h(x, y) = @result.Feedback.Formula, taken mod @census.AlphabetSize; r mod @census.AlphabetSize = @census.InitialLetter</dd>
+            <dt>Candidates</dt>
+            <dd>every chain map s : σ → σ on the truncated chain (@census.Guarded.ChainMapCount), checked at every stage and on every word without using the Q4 formula</dd>
+        </dl>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>The stage table evaluates the Q4 formula and then checks Equation (1) and truncation letter by letter. It confirms arithmetic and consistency for this prefix, not the derivation. The census is the independent finite check.</li>
+        <li>The census covers four position-wise operations, alphabets of at most @Rcds001Limits.MaxAlphabetSize letters and depths of at most 4. Q4 states uniqueness for every chain map h on every input; the record argues it by induction on the stage.</li>
+        <li>Position-wise operations are only some of the chain maps σ × σ → σ; h(x, y) at position k could also depend on earlier positions. They are not checked here.</li>
+        <li>On a finite prefix, Tr(f) is shown stage by stage; causality of its limit on streams (Q5) follows from the chain-map property and the argument of Q2, not from this table.</li>
+    </ul>
+</section>

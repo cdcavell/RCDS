@@ -81,8 +81,13 @@
     <section id="laboratory" class="section" aria-labelledby="laboratory-title">
       <div class="wrap">
         <h2 id="laboratory-title">RCDS Interactive Laboratory</h2>
-        <p>Explore the finite computational examples from RCDS-003, RCDS-005 and RCDS-006 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
+        <p>Explore the finite computational examples from RCDS-001, RCDS-003, RCDS-005 and RCDS-006 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
         <div class="grid two">
+          <div>
+            <h3>RCDS-001 &mdash; Guarded feedback explorer</h3>
+            <p>Close one feedback loop on an integer input prefix with the guard of Basold and Ralaivaosaona, see the unique solution and the traced output stage by stage, count guarded and unguarded solutions, and compare chain maps with causal functions on truncated chains. Finite checks do not establish statements about streams.</p>
+            <p><a href="docs/investigations/RCDS-001.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/122">Independent review pending (#122)</a></p>
+          </div>
           <div>
             <h3>RCDS-003 &mdash; Fixed-point explorer</h3>
             <p>Apply P(X) = X &times; X to finite functions, count algebra and coalgebra morphisms between finite structures, search every map X &rarr; X &times; X for a bijection, and decode the Cantor pairing on &#8469;. Finite checks do not establish initiality, terminality or canonicality.</p>
@@ -186,7 +191,7 @@ dotnet run --project src/RCDS.Web</code></pre>
           <li><a href="docs/paper/"><strong>Working paper</strong><span>The research manuscript, written as the investigations progress.</span></a></li>
           <li><a href="references.html"><strong>References</strong><span>Primary literature behind each investigation.</span></a></li>
           <li><a href="https://github.com/cdcavell/RCDS/blob/main/CITATION.cff"><strong>Cite RCDS</strong><span>Citation metadata for this project.</span></a></li>
-          <li><a href="#laboratory"><strong>Interactive laboratory</strong><span>RCDS-005 finite unfolding, RCDS-006 joint observation and RCDS-003 fixed-point explorers. Local-run instructions; no public calculator. Independent reviews pending (#21, #89 and #104).</span></a></li>
+          <li><a href="#laboratory"><strong>Interactive laboratory</strong><span>RCDS-001 guarded feedback, RCDS-003 fixed-point, RCDS-005 finite unfolding and RCDS-006 joint observation explorers. Local-run instructions; no public calculator. Independent reviews pending (#122, #104, #21 and #89).</span></a></li>
           <li><a href="docs/roadmap.html"><strong>Roadmap</strong><span>Proposed milestones, driven by the research.</span></a></li>
           <li><a href="changelog.html"><strong>Changelog</strong><span>What changed in each release.</span></a></li>
           <li><a href="https://github.com/cdcavell/RCDS/releases"><strong>Releases</strong><span>Versioned pre-releases, archived on Zenodo.</span></a></li>

@@ -1,0 +1,150 @@
+@model LaboratoryPageViewModel<Rcds001ChainsResult>
+@{
+    ViewData["Title"] = "Chain maps and causal functions";
+    ViewData["Specimen"] = "RCDS-001";
+    Rcds001ChainsResult? result = Model.Result;
+    string alphabetHint = $"A whole number from 1 to {Rcds001Limits.MaxAlphabetSize}: R = {{0, …, a − 1}}.";
+    string depthHint = "The last stage N of the truncated chain: at most 4 for a = 1, 2 for a = 2 and 1 for a = 3 or 4.";
+    string letterHint = "A letter of R: the letter used to pad a prefix to a full word.";
+    string functionHint = "Optional, N ≥ 1. One word of length N for each input, inputs in lexicographic order; for a = N = 2 the inputs are 00, 01, 10, 11. Leave blank to skip.";
+    string N(long value) => value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+}
+<p class="eyebrow">RCDS-001 · Explorer B</p>
+<h1>Chain maps and causal functions</h1>
+<p class="lead">
+    A chain map is a family of maps <span class="eq">g<sub>i</sub> : R<sup>i</sup> → R<sup>i</sup></span>, one per prefix length, that commute with truncation.
+    A function f on words is <em>prefix-causal</em> when inputs that agree on their first i letters give outputs that agree on their first i letters.
+    Q2 says the two correspond exactly. This page enumerates <strong>every</strong> candidate on a truncated chain
+    <span class="eq">1 ← R ← ⋯ ← R<sup>N</sup></span> and counts both, searches every family for the section that Theorem 4 assumes,
+    and tests a function of your own.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds001Section("q2-chain-maps-and-causal-stream-functions")">Q2</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("exact-validation-cases-for-q1-and-q2-issue-120")">validation cases</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("failed-approach-reading-p-186-as-supplying-theorem-4s-section")">failed approach</a>,
+    <a href="@LaboratoryLinks.Rcds001Section("computational-artifacts")">computational artifacts</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds001/Chains" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("alphabet", "Alphabet size a", Model.ValueOf("alphabet", "2"), alphabetHint, Model.ErrorFor("alphabet"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("depth", "Depth N", Model.ValueOf("depth", "2"), depthHint, Model.ErrorFor("depth"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("letter", "Padding letter", Model.ValueOf("letter", "0"), letterHint, Model.ErrorFor("letter"), "numeric")' />
+    </div>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("f", "Candidate f : R^N → R^N (optional)", Model.ValueOf("f", "00, 00, 01, 01"), functionHint, Model.ErrorFor("f"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds001/Chains">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds001/Chains?alphabet=2&amp;depth=2&amp;letter=0&amp;f=00,00,01,01">a = N = 2: 64 chain maps and 64 causal functions; the delay u ↦ 0 · (u↾1) is causal (validation case)</a></li>
+        <li><a href="~/Laboratory/Rcds001/Chains?alphabet=2&amp;depth=2&amp;letter=0&amp;f=00,10,01,11">Not causal: swapping the two letters lets the first output letter depend on the second input letter</a></li>
+        <li><a href="~/Laboratory/Rcds001/Chains?alphabet=2&amp;depth=2&amp;letter=1&amp;f=00,11,00,11">Not causal: a look-ahead that copies the second letter; the prefix-extension family then depends on the padding letter</a></li>
+        <li><a href="~/Laboratory/Rcds001/Chains?alphabet=1&amp;depth=4&amp;letter=0&amp;f=0000">One letter, a = 1: every stage has one word, and the section of Theorem 4 exists</a></li>
+        <li><a href="~/Laboratory/Rcds001/Chains?alphabet=3&amp;depth=1&amp;letter=2&amp;f=1,2,0">a = 3, N = 1: 27 chain maps; no section, and the padding splitting is not natural</a></li>
+        <li><a href="~/Laboratory/Rcds001/Chains?alphabet=2&amp;depth=0&amp;letter=0&amp;f=">Depth N = 0: the whole chain is 1, so the section exists for every alphabet</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    PrefixCorrespondenceCensus c = result.Correspondence;
+    SectionCensus s = result.Sections;
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(c.RoundTripsHold && c.ChainMapCount == c.CausalFunctionCount ? "lab-pass" : "lab-fail")">
+            <strong>@N(c.ChainMapCount) chain map(s) and @N(c.CausalFunctionCount) prefix-causal function(s) R<sup>@result.Depth</sup> → R<sup>@result.Depth</sup>.</strong>
+            @(c.RoundTripsHold && c.ChainMapCount == c.CausalFunctionCount ? "The limit map and the prefix-extension inverse are mutually inverse on all of them, for every padding letter, consistent with Q2 for this truncated chain." : "The census counts or a round trip disagree. Please report the reproducibility details so the computation and argument can be checked.")
+        </p>
+        <dl class="lab-values">
+            <dt>Chain</dt>
+            <dd>R = {@string.Join(", ", Enumerable.Range(0, result.AlphabetSize))}; stages R<sup>0</sup>, …, R<sup>@result.Depth</sup></dd>
+            <dt>Stage families g<sub>i</sub> : R<sup>i</sup> → R<sup>i</sup> enumerated</dt>
+            <dd>@N(c.StageFamilyCount), of which @N(c.ChainMapCount) commute with truncation</dd>
+            <dt>Functions R<sup>N</sup> → R<sup>N</sup> enumerated</dt>
+            <dd>@N(c.FunctionCount), of which @N(c.CausalFunctionCount) are prefix-causal</dd>
+        </dl>
+
+        <h3>The section that Theorem 4 assumes</h3>
+        <p class="lab-verdict @(s.SectionCount > 0 ? "lab-pass" : "lab-fail")">
+            <strong>@(s.SectionCount > 0 ? N(s.SectionCount) + " section(s) of the counit exist." : "No section of the counit exists.")</strong>
+            A section is a family s<sub>i</sub> : R<sup>i</sup> → R<sup>N</sup> that is natural (a chain map into the constant chain) and splits every projection.
+            @(s.SectionCount > 0 ? "Here every stage is a retract of the one-point stage 0." : "Natural families are constant, because stage 0 has one word; a constant family cannot split the projection at stage 1 when R has at least two letters.")
+        </p>
+        <dl class="lab-values">
+            <dt>Families enumerated</dt>
+            <dd>@N(s.FamilyCount)</dd>
+            <dt>Natural (chain maps into the constant chain)</dt>
+            <dd>@N(s.NaturalFamilyCount)</dd>
+            <dt>Splittings p<sub>i</sub> ∘ s<sub>i</sub> = id (pointwise only)</dt>
+            <dd>@N(s.SplittingFamilyCount)</dd>
+            <dt>Both: sections</dt>
+            <dd>@N(s.SectionCount)</dd>
+            <dt>Padding splitting e<sub>i</sub>(u) = u · @result.Letter<sup>N − i</sup> natural?</dt>
+            <dd>@(result.PaddingIsNatural ? "yes" : "no: it splits each projection, but not naturally")</dd>
+        </dl>
+
+        @if (result.Candidate is { } candidate)
+        {
+            <h3>Candidate f</h3>
+            <p class="lab-verdict @(candidate.IsPrefixCausal ? "lab-pass" : "lab-fail")">
+                <strong>@(candidate.IsPrefixCausal ? "f is prefix-causal." : "f is not prefix-causal.")</strong>
+                @if (candidate.Witness is { } witness)
+                {
+                    <text>The inputs @witness.First and @witness.Second agree on their first @witness.Length letter(s), but f gives @witness.FirstValue and @witness.SecondValue, which differ there.</text>
+                }
+                The prefix-extension family X(f)<sub>i</sub>(u) = f(u · @result.Letter<sup>N − i</sup>)↾i
+                @(candidate.InverseIsChainMap ? "is a chain map" : "is not a chain map")
+                and its last stage @(candidate.LastStageMatchesFunction ? "is f." : "is not f.")
+                When the family is not a chain map, that last-stage equality is not a limit map of a chain morphism.
+            </p>
+            <div class="lab-table-wrap">
+                <table class="lab-pairs">
+                    <caption>The candidate f : R<sup>@result.Depth</sup> → R<sup>@result.Depth</sup></caption>
+                    <thead>
+                        <tr><th scope="col">u</th><th scope="col">f(u)</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Rcds003TableRow row in candidate.Function)
+                        {
+                            <tr><th scope="row">@row.Input</th><td>@row.Output</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="lab-table-wrap">
+                <table>
+                    <caption>The prefix-extension family X(f), stage by stage</caption>
+                    <thead>
+                        <tr><th scope="col">i</th><th scope="col">u ↦ X(f)<sub>i</sub>(u)</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Rcds001StageTable stage in candidate.Inverse)
+                        {
+                            <tr><th scope="row">@stage.Stage</th><td>@string.Join("; ", stage.Rows.Select(row => row.Input + " ↦ " + row.Output))</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>The truncated chain has a last stage, so its limit is R<sup>N</sup>, not the set of streams R<sup>ω</sup>. These counts illustrate Q2 and the section obstruction; the record argues both for the ω-chain.</li>
+        <li>Each census enumerates every candidate, within 10<sup>6</sup> candidates, for a ≤ @Rcds001Limits.MaxAlphabetSize and the depths above. Equal counts in every tried case are consistent with Q2 but do not prove it for other alphabets or depths.</li>
+        <li>The empty alphabet is outside the record's hypothesis (R inhabited) and is not offered here; the record notes it only to show where inhabitation is used.</li>
+        <li>The missing section is a source-method obstacle to Theorem 4's hypothesis in this instance, not a counterexample to Theorem 4 or to Q2.</li>
+    </ul>
+</section>

@@ -41,6 +41,14 @@ public sealed record SectionCensus(
     long SplittingFamilyCount,
     long SectionCount);
 
+/// <summary>A pair of input words with equal prefixes but unequal output prefixes for a finite candidate function.</summary>
+/// <param name="Length">The prefix length at which causality fails.</param>
+/// <param name="First">The first encoded input word.</param>
+/// <param name="Second">The second encoded input word.</param>
+/// <param name="FirstValue">The encoded output at the first input.</param>
+/// <param name="SecondValue">The encoded output at the second input.</param>
+public sealed record PrefixCausalityWitness(int Length, int First, int Second, int FirstValue, int SecondValue);
+
 /// <summary>
 /// Finite illustrations for RCDS-001 Q2 on a <b>truncated</b> analogue of the stream chain. Words of length <c>i</c> over
 /// <c>{0, …, a−1}</c> are encoded as integers in base <c>a</c>, first letter most significant, so truncation to a prefix is
@@ -94,12 +102,24 @@ public static class TruncatedPrefixChecks
         return word;
     }
 
-    /// <summary>Whether <c>f : R^N → R^N</c> is prefix-causal: inputs with equal length-<c>i</c> prefixes give outputs with equal length-<c>i</c> prefixes, for every <c>i ≤ N</c>.</summary>
-    public static bool IsPrefixCausal(int alphabetSize, int depth, IReadOnlyList<int> function)
+    /// <summary>Whether <c>f : R^N → R^N</c> is prefix-causal: equal input prefixes give equal output prefixes at every length.</summary>
+    public static bool IsPrefixCausal(int alphabetSize, int depth, IReadOnlyList<int> function) =>
+        FindPrefixCausalityWitness(alphabetSize, depth, function) is null;
+
+    /// <summary>
+    /// Finds the first witness of noncausality in prefix-length and input-code order, or returns null for a causal function.
+    /// The input table must define a total function on the finite word set.
+    /// </summary>
+    public static PrefixCausalityWitness? FindPrefixCausalityWitness(int alphabetSize, int depth, IReadOnlyList<int> function)
     {
         ArgumentNullException.ThrowIfNull(function);
         int words = WordCount(alphabetSize, depth);
-        for (int i = 0; i <= depth; i++)
+        if (function.Count != words || function.Any(value => value < 0 || value >= words))
+        {
+            throw new ArgumentException("The function must have one in-range output code for every input word.", nameof(function));
+        }
+
+        for (int i = 1; i < depth; i++)
         {
             for (int u = 0; u < words; u++)
             {
@@ -108,13 +128,13 @@ public static class TruncatedPrefixChecks
                     if (Truncate(alphabetSize, depth, u, i) == Truncate(alphabetSize, depth, v, i)
                         && Truncate(alphabetSize, depth, function[u], i) != Truncate(alphabetSize, depth, function[v], i))
                     {
-                        return false;
+                        return new PrefixCausalityWitness(i, u, v, function[u], function[v]);
                     }
                 }
             }
         }
 
-        return true;
+        return null;
     }
 
     /// <summary>Whether a stage family <c>g_i : R^i → R^i</c> commutes with truncation by one letter at every stage.</summary>

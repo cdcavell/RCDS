@@ -114,4 +114,31 @@ public sealed class TruncatedPrefixTests
         Assert.Throws<ArgumentOutOfRangeException>(() => TruncatedPrefixChecks.CorrespondenceCensus(int.MaxValue, 1));
         Assert.Throws<ArgumentOutOfRangeException>(() => TruncatedPrefixChecks.SectionSearch(1, TruncatedPrefixChecks.MaxDepth + 1));
     }
+
+    [Fact]
+    public void Q2_NonCausalFunction_ReturnsAnExactWitness()
+    {
+        int[] function = [0, 2, 1, 3];
+
+        PrefixCausalityWitness witness = Assert.IsType<PrefixCausalityWitness>(
+            TruncatedPrefixChecks.FindPrefixCausalityWitness(2, 2, function));
+
+        Assert.Equal(new PrefixCausalityWitness(1, 0, 1, 0, 2), witness);
+        Assert.False(TruncatedPrefixChecks.IsPrefixCausal(2, 2, function));
+    }
+
+    [Fact]
+    public void Q2_CausalAndZeroDepthFunctions_HaveNoWitness()
+    {
+        Assert.Null(TruncatedPrefixChecks.FindPrefixCausalityWitness(2, 2, [0, 0, 1, 1]));
+        Assert.Null(TruncatedPrefixChecks.FindPrefixCausalityWitness(2, 0, [0]));
+    }
+
+    [Fact]
+    public void Q2_MistypedFunctionCannotBeClassifiedAsCausal()
+    {
+        Assert.Throws<ArgumentException>(() => TruncatedPrefixChecks.FindPrefixCausalityWitness(2, 1, [0]));
+        Assert.Throws<ArgumentException>(() => TruncatedPrefixChecks.FindPrefixCausalityWitness(2, 1, [0, 2]));
+        Assert.Throws<ArgumentException>(() => TruncatedPrefixChecks.IsPrefixCausal(2, 1, [-1, 1]));
+    }
 }

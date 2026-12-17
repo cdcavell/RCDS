@@ -1,7 +1,27 @@
 @{
     string? specimen = ViewData["Specimen"] as string;
 }
-@if (specimen == "RCDS-003")
+@if (specimen == "RCDS-001")
+{
+    <aside class="lab-status" aria-label="Status">
+        <p class="lab-status-title">Finite guarded-feedback demonstration; independent human review pending (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001ReviewIssue">#122</a>)</p>
+        <dl>
+            <dt>Research status</dt>
+            <dd>
+                RCDS-001 is active and open for independent review. Its draft arguments for Q1–Q6 and the failure checks are provisional
+                pending issue #122. The <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001Record">investigation record</a> is the authority.
+            </dd>
+            <dt>Implementation status</dt>
+            <dd>
+                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001LaboratoryIssue">issue #121</a>: a local, server-rendered interface
+                to the finite C# component <code>RCDS.Core.Rcds001</code> of issue #120, with bounded input and exact integer arithmetic. It is not deployed publicly.
+                A finite prefix or truncated chain illustrates one case; it does not establish statements about streams, the ω-chain or every causal map,
+                and it is not empirical validation or independent review.
+            </dd>
+        </dl>
+    </aside>
+}
+else if (specimen == "RCDS-003")
 {
     <aside class="lab-status" aria-label="Status">
         <p class="lab-status-title">Finite categorical demonstration; independent human review pending (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds003ReviewIssue">#104</a>)</p>
@@ -62,16 +82,16 @@ else if (specimen == "RCDS-005")
 else
 {
     <aside class="lab-status" aria-label="Status">
-        <p class="lab-status-title">Finite-dimensional computational demonstration; independent human review pending (RCDS-005: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.ReviewIssue">#21</a>; RCDS-006: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ReviewIssue">#89</a>; RCDS-003: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds003ReviewIssue">#104</a>)</p>
+        <p class="lab-status-title">Finite computational demonstration; independent human review pending (RCDS-001: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001ReviewIssue">#122</a>; RCDS-003: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds003ReviewIssue">#104</a>; RCDS-005: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.ReviewIssue">#21</a>; RCDS-006: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ReviewIssue">#89</a>)</p>
         <dl>
             <dt>Research status</dt>
             <dd>
-                RCDS-005, RCDS-006 and RCDS-003 are active; their results are provisional pending independent review.
+                RCDS-001, RCDS-003, RCDS-005 and RCDS-006 are active; their results are provisional pending independent review.
                 The investigation records are the authority.
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                A local, server-rendered demonstrator with bounded input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94; Stage 4, issue #105).
+                A local, server-rendered demonstrator with bounded input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94; Stage 4, issue #105; RCDS-001 specimen, issue #121).
                 It is not deployed publicly. A computed example illustrates a finite case; it proves nothing about
                 infinite-dimensional statements or universal properties and is not empirical validation.
             </dd>

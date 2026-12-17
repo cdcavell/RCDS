@@ -7,15 +7,15 @@ using RCDS.Web.Models;
 namespace RCDS.Web.Controllers;
 
 /// <summary>
-/// RCDS interactive laboratory: a landing page, the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the
-/// RCDS-006 joint observation explorer (Stage 3, issue #94) and the RCDS-003 fixed-point explorer (Stage 4,
-/// issue #105).
+/// RCDS interactive laboratory: a landing page, the RCDS-001 guarded feedback explorer (issue #121), the RCDS-005
+/// finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint observation explorer (Stage 3, issue #94) and the
+/// RCDS-003 fixed-point explorer (Stage 4, issue #105).
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
-/// authorization fallback policy. All calculations run in C# through <see cref="Rcds005Laboratory"/>,
-/// <see cref="Rcds006Laboratory"/> and <see cref="Rcds003Laboratory"/>, which call RCDS.Core. The views only present
+/// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>,
+/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/> and <see cref="Rcds003Laboratory"/>, which call RCDS.Core. The views only present
 /// results.
 /// </remarks>
 [AllowAnonymous]
@@ -236,6 +236,109 @@ public sealed class LaboratoryController : Controller
             Form = form,
             Result = result,
             Reproducibility = Rcds006Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Displays the RCDS-001 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds001")]
+    public IActionResult Rcds001() => View();
+
+    /// <summary>Guarded feedback explorer: stage formula, Equation (1), traced map and solution census (Q3–Q6, failure checks).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds001/Feedback")]
+    public IActionResult Feedback()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x", "r", "h", "out", "y", "alphabet", "depth"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds001FeedbackResult> { Form = form });
+        }
+
+        bool valid = form.TryPrefix("x", "Input x", out long[] input);
+        valid &= form.TryInteger("r", "Initial letter r", Rcds001Limits.MaxLetterMagnitude, out long initialLetter);
+        valid &= form.TryChoice("h", "Feedback h", Rcds001Laboratory.OperationKeys, out string feedback);
+        valid &= form.TryChoice("out", "Output f_out", Rcds001Laboratory.OperationKeys, out string output);
+        bool alphabetValid = form.TryAlphabetSize("alphabet", "Census alphabet size a", out int alphabetSize);
+        valid &= alphabetValid;
+
+        // The candidate's length depends on x and the depth bound on a, so each is parsed only once its dependency is
+        // accepted; otherwise the submitted value is kept for redisplay.
+        int depth = 0;
+        if (alphabetValid)
+        {
+            valid &= form.TryDepth("depth", "Census depth N", alphabetSize, out depth);
+        }
+        else
+        {
+            form.Retain("depth", "Census depth N");
+        }
+
+        if (!valid)
+        {
+            form.Retain("y", "Candidate y");
+            return View(new LaboratoryPageViewModel<Rcds001FeedbackResult> { Form = form });
+        }
+
+        if (!form.TryOptionalPrefix("y", "Candidate y", input.Length, out long[]? candidate))
+        {
+            return View(new LaboratoryPageViewModel<Rcds001FeedbackResult> { Form = form });
+        }
+
+        Rcds001FeedbackResult result = Rcds001Laboratory.Feedback(
+            input,
+            initialLetter,
+            Rcds001Laboratory.Operation(feedback),
+            Rcds001Laboratory.Operation(output),
+            candidate,
+            alphabetSize,
+            depth);
+        return View(new LaboratoryPageViewModel<Rcds001FeedbackResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds001Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Chain explorer: chain maps, prefix-causal functions and sections on the truncated chain (Q2).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds001/Chains")]
+    public IActionResult Chains()
+    {
+        var form = new LaboratoryForm(Request.Query, ["alphabet", "depth", "letter", "f"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds001ChainsResult> { Form = form });
+        }
+
+        if (!form.TryAlphabetSize("alphabet", "Alphabet size a", out int alphabetSize))
+        {
+            form.Retain("depth", "Depth N");
+            form.Retain("letter", "Padding letter");
+            form.Retain("f", "Candidate f");
+            return View(new LaboratoryPageViewModel<Rcds001ChainsResult> { Form = form });
+        }
+
+        bool valid = form.TryLetter("letter", "Padding letter", alphabetSize, out int letter);
+        if (!form.TryDepth("depth", "Depth N", alphabetSize, out int depth))
+        {
+            form.Retain("f", "Candidate f");
+            return View(new LaboratoryPageViewModel<Rcds001ChainsResult> { Form = form });
+        }
+
+        valid &= form.TryOptionalWordFunction("f", "Candidate f", alphabetSize, depth, out int[]? function);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds001ChainsResult> { Form = form });
+        }
+
+        Rcds001ChainsResult result = Rcds001Laboratory.Chains(alphabetSize, depth, letter, function);
+        return View(new LaboratoryPageViewModel<Rcds001ChainsResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds001Reproducibility.For(RequestFor(form), result),
         });
     }
 
