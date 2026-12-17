@@ -9,7 +9,7 @@
     string? outputError = Model.ErrorFor("out");
     string inputHint = $"Up to {Rcds001Limits.MaxInputLength} comma-separated integers from −{Rcds001Limits.MaxLetterMagnitude} to {Rcds001Limits.MaxLetterMagnitude}, first letter first. Blank is the empty prefix.";
     string letterHint = $"An integer from −{Rcds001Limits.MaxLetterMagnitude} to {Rcds001Limits.MaxLetterMagnitude}: the first letter of every solution.";
-    string candidateHint = "Optional. One integer for each letter of x, for example 0, 3, 2. Leave blank to skip.";
+    string candidateHint = $"Optional. One integer per letter of x, from −{Rcds001Limits.MaxLetterMagnitude} to {Rcds001Limits.MaxLetterMagnitude}. Leave blank to skip (at stage 0, a submitted blank is the empty word). The computed solution can exceed this candidate-input bound.";
     string alphabetHint = $"A whole number from 1 to {Rcds001Limits.MaxAlphabetSize}: R = {{0, …, a − 1}}.";
     string depthHint = "The last stage N of the truncated chain: at most 4 for a = 1, 2 for a = 2 and 1 for a = 3 or 4.";
     string Word(IEnumerable<long> word) => LaboratoryFormat.Vector(word);
@@ -18,7 +18,7 @@
 <h1>Guarded feedback</h1>
 <p class="lead">
     A feedback loop feeds its own output y back in beside the input x. Equation (1) closes the loop with a guard:
-    <span class="eq">s = i<sup>r</sup> ∘ next ∘ h ∘ ⟨id, s⟩</span>, which on prefixes reads <span class="eq">y = r · (h(x, y)↾(n − 1))</span>.
+    <span class="eq">s = i<sup>r</sup> ∘ next ∘ h ∘ ⟨id, s⟩</span>, which on nonempty prefixes reads <span class="eq">y = r · (h(x, y)↾(n − 1))</span>. At stage 0 the only solution is the empty word.
     The guard puts the fixed letter r first and drops the last feedback letter, so each letter of y depends only on earlier letters.
     This page computes the solution stage by stage and checks it, and counts guarded and unguarded solutions on a small alphabet.
 </p>
@@ -110,7 +110,7 @@
             else
             {
                 <strong>A stage check failed.</strong>
-                <text>This would contradict Q4 for this input. Please report it with the reproducibility record below.</text>
+                <text>Please report it with the reproducibility record below so the implementation and argument can be checked.</text>
             }
         </p>
 
@@ -171,7 +171,7 @@
         }
         <p class="lab-verdict @(census.Guarded.SolutionCount == 1 ? "lab-pass" : "lab-fail")">
             <strong>Guarded: @census.Guarded.SolutionCount of @census.Guarded.ChainMapCount chain map(s) solve Equation (1).</strong>
-            @(census.Guarded.SolutionCount == 1 ? "Exactly one, consistent with Q4 for this case." : "Not exactly one: this would be a counterexample to Q4. Please report it.")
+            @(census.Guarded.SolutionCount == 1 ? "Exactly one, consistent with Q4 for this case." : "Not exactly one in this census: please report the reproducibility details so the implementation and argument can be checked.")
             Unguarded: @unguarded solve y = h(x, y)@(unguarded == 0 ? ", so existence fails without the guard" : unguarded > 1 ? ", so uniqueness fails without the guard" : ", exactly one in this case").
         </p>
         <dl class="lab-values">
