@@ -197,11 +197,8 @@ public static class GuardedFeedbackChecks
             remaining /= alphabetSize;
         }
 
-        if (remaining != 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(code), "The code does not fit in the requested word length.");
-        }
-
-        return letters;
+        return remaining != 0
+            ? throw new ArgumentOutOfRangeException(nameof(code), "The code does not fit in the requested word length.")
+            : letters;
     }
 }
