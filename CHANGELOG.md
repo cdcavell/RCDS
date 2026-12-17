@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- Alpha-5 independent mathematical review packet with 21 scoped obligation targets pinned to the exact software tag commit, four typed construction cards, reproduction commands and RCDS-001 finite input bounds. Added explicit pending independent-review outcome to each living-preprint crosswalk row, with no change to classifications, mathematical statements, evidence snapshot or review disposition. Recorded the maintainer's 2026-12-17 approval of parallel RCDS-002 preparation and separately approved bounded activation while the four full independent-review issues remain open. Clarified tag/milestone naming in the roadmap. No investigation record (including frozen RCDS-005), release tag, archive, code or infrastructure changed. Written with AI assistance (OpenAI ChatGPT) at the maintainer's request.
+
 ## [0.0.0-alpha-5] - 2026-12-17
 
 RCDS-001 causal morphisms and recursion: the primary-source audit of Basold and Ralaivaosaona (2023), the activation and bounded draft reproduction of RCDS-001 (prefix-causal stream functions and one guarded feedback loop on sets and functions), its finite C# checks in `RCDS.Core`, and the fourth investigation explorer in the local Interactive Laboratory, together with the first revision of the living preprint. RCDS-001, RCDS-003, RCDS-005 and RCDS-006 remain Active and open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#104](https://github.com/cdcavell/RCDS/issues/104), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). This is a software milestone, not an independently validated mathematical finding, a finalized paper or a public laboratory deployment.
