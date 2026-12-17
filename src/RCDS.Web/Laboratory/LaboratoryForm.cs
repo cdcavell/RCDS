@@ -277,6 +277,118 @@ public sealed class LaboratoryForm
                 error));
     }
 
+    /// <summary>Reads and parses an RCDS-001 integer prefix field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="prefix">The parsed prefix, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted prefix.</returns>
+    public bool TryPrefix(string field, string label, out long[] prefix)
+    {
+        prefix = [];
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds001InputParser.TryParsePrefix(text!, label, out prefix, out string? error), error);
+    }
+
+    /// <summary>
+    /// Reads an optional RCDS-001 integer prefix field that must have exactly <paramref name="length"/> letters. An
+    /// absent or blank field means that none was supplied, except that a blank field is the empty prefix when
+    /// <paramref name="length"/> is 0.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="length">The required length.</param>
+    /// <param name="prefix">The parsed prefix, or <see langword="null"/> when none was supplied.</param>
+    /// <returns><see langword="true"/> when the field is blank, absent or holds an accepted prefix.</returns>
+    public bool TryOptionalPrefix(string field, string label, int length, out long[]? prefix)
+    {
+        prefix = null;
+        if (!TryReadOptional(field, label, out string? text))
+        {
+            return false;
+        }
+
+        if (text is null || (text.Trim().Length == 0 && length > 0))
+        {
+            return true;
+        }
+
+        if (!Record(field, Rcds001InputParser.TryParsePrefix(text, label, out long[] parsed, out string? error), error))
+        {
+            return false;
+        }
+
+        prefix = parsed;
+        return Record(
+            field,
+            parsed.Length == length,
+            $"{label} has length {parsed.Length} but the input x has length {length}. Enter one letter for each input letter, or leave the field blank.");
+    }
+
+    /// <summary>Reads and parses an RCDS-001 alphabet size field.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="alphabetSize">The parsed size, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted size.</returns>
+    public bool TryAlphabetSize(string field, string label, out int alphabetSize)
+    {
+        alphabetSize = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds001InputParser.TryParseAlphabetSize(text!, label, out alphabetSize, out string? error), error);
+    }
+
+    /// <summary>Reads and parses an RCDS-001 census depth field, bounded by the alphabet size.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="alphabetSize">The accepted alphabet size.</param>
+    /// <param name="depth">The parsed depth, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted depth.</returns>
+    public bool TryDepth(string field, string label, int alphabetSize, out int depth)
+    {
+        depth = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds001InputParser.TryParseDepth(text!, label, alphabetSize, out depth, out string? error), error);
+    }
+
+    /// <summary>Reads and parses a letter of the alphabet <c>{0, …, a − 1}</c>.</summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="alphabetSize">The accepted alphabet size.</param>
+    /// <param name="letter">The parsed letter, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted letter.</returns>
+    public bool TryLetter(string field, string label, int alphabetSize, out int letter)
+    {
+        letter = 0;
+        return TryRead(field, label, out string? text)
+            && Record(field, Rcds001InputParser.TryParseLetter(text!, label, alphabetSize, out letter, out string? error), error);
+    }
+
+    /// <summary>
+    /// Reads an optional RCDS-001 function <c>R^N → R^N</c> on words. An absent or blank field means that none was supplied.
+    /// </summary>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="alphabetSize">The accepted alphabet size.</param>
+    /// <param name="depth">The accepted depth.</param>
+    /// <param name="function">The parsed value codes, or <see langword="null"/> when none was supplied.</param>
+    /// <returns><see langword="true"/> when the field is blank, absent or holds an accepted function.</returns>
+    public bool TryOptionalWordFunction(string field, string label, int alphabetSize, int depth, out int[]? function)
+    {
+        function = null;
+        if (!TryReadOptional(field, label, out string? text))
+        {
+            return false;
+        }
+
+        if (text is null || text.Trim().Length == 0)
+        {
+            return true;
+        }
+
+        bool accepted = Rcds001InputParser.TryParseWordFunction(text, label, alphabetSize, depth, out int[] parsed, out string? error);
+        function = accepted ? parsed : null;
+        return Record(field, accepted, error);
+    }
+
     /// <summary>Reads a field that must hold one of <paramref name="choices"/> exactly.</summary>
     /// <param name="field">The field name.</param>
     /// <param name="label">The label used in error messages.</param>

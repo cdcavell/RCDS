@@ -21,6 +21,16 @@
             <ul class="lab-nav-groups">
                 <li>
                     <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-001" ? "lab-nav-active" : null)">RCDS-001 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds001" aria-current="@CurrentPage("Rcds001")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds001/Feedback" aria-current="@CurrentPage("Feedback")">Guarded feedback</a></li>
+                            <li><a href="~/Laboratory/Rcds001/Chains" aria-current="@CurrentPage("Chains")">Chain maps</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
                         <summary class="@(specimen == "RCDS-003" ? "lab-nav-active" : null)">RCDS-003 explorer</summary>
                         <ul>
                             <li><a href="~/Laboratory/Rcds003" aria-current="@CurrentPage("Rcds003")">Overview</a></li>
@@ -63,7 +73,12 @@
     </main>
     <footer class="lab-footer">
         <p>
-            @if (specimen == "RCDS-003")
+            @if (specimen == "RCDS-001")
+            {
+                <text>Finite demonstration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-001.md">RCDS-001 record</a>; finite prefixes and truncated chains do not establish statements about streams.</text>
+            }
+            else if (specimen == "RCDS-003")
             {
                 <text>Finite demonstration of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003 record</a>; finite checks do not establish universal properties.</text>
@@ -81,9 +96,10 @@
             else
             {
                 <text>Finite computational demonstrations of the
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a>,
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> and
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003</a> records.</text>
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-001.md">RCDS-001</a>,
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003</a>,
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a> and
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> records.</text>
             }
             Calculations run in C# (RCDS.Core @RCDS.Web.Laboratory.LaboratoryFormat.CoreVersion). Inputs are included in the URL and may appear in browser history or request logs. Do not enter sensitive data.
         </p>

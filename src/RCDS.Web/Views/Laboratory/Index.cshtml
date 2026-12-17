@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "Interactive laboratory";
 }
-<p class="eyebrow">RCDS interactive laboratory · Stages 1, 3 and 4</p>
+<p class="eyebrow">RCDS interactive laboratory · Stages 1, 3 and 4 and the RCDS-001 specimen</p>
 <h1>Interactive laboratory</h1>
 <p class="lead">
     Enter your own numbers, reproduce the examples documented in the research record, and inspect every intermediate
@@ -11,6 +11,19 @@
 <section aria-labelledby="specimens-title">
     <h2 id="specimens-title">Specimens</h2>
     <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds001">RCDS-001: one guarded feedback loop on streams</a></h3>
+            <p>
+                Close a feedback loop on an integer input prefix with the guard of Basold and Ralaivaosaona, see the unique solution and the
+                traced output stage by stage, count guarded and unguarded solutions, and compare chain maps with causal functions on a
+                truncated chain, all computed in C#. Finite prefixes do not establish statements about streams.
+            </p>
+            <p class="lab-meta">
+                Record: <a href="@LaboratoryLinks.Rcds001Record">docs/investigations/RCDS-001.md</a> ·
+                Reproduction: <a href="@LaboratoryLinks.Rcds001ReproductionIssue">#120</a> ·
+                Review: <a href="@LaboratoryLinks.Rcds001ReviewIssue">#122</a> (pending)
+            </p>
+        </article>
         <article class="lab-card">
             <h3><a href="~/Laboratory/Rcds003">RCDS-003: fixed points of P(X) = X × X</a></h3>
             <p>
@@ -54,9 +67,9 @@
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8), to the finite RCDS-006 artifact of issue #91 and to finite specimens of the RCDS-003 product functor (issue #105). Every result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
-        <li>It does not prove, verify or review any infinite-dimensional statement or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
-        <li>It does not model physics, causality, horizons, observers, spacetime or emergent time. RCDS is not presented here as a physical theory.</li>
+        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8), to the finite RCDS-006 artifact of issue #91 and to finite specimens of the RCDS-003 product functor (issue #105) and to finite prefixes and truncated chains of the RCDS-001 feedback instance (issue #121). Every result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
+        <li>It does not prove, verify or review any infinite-dimensional statement, statement about infinite streams or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
+        <li>It does not model physics, physical causality, horizons, observers, spacetime or emergent time. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>
         <li>It runs locally from the repository. GitHub Pages serves only static files, so there is no public calculator link; public hosting is a separate decision.</li>
     </ul>
