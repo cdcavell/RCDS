@@ -121,4 +121,59 @@ public sealed class GuardedFeedbackTests
         Assert.Equal(_decoded, GuardedFeedbackChecks.Decode(3, 3, 21));
         Assert.Empty(GuardedFeedbackChecks.Decode(2, 0, 0));
     }
+
+    [Fact]
+    public void Q4_GuardedEquation_DoesNotEvaluateDiscardedFeedbackLetter()
+    {
+        // The last unguarded sum would overflow; it does not contribute to the guarded prefix.
+        Assert.True(GuardedFeedbackChecks.SatisfiesGuardedEquation<long>(
+            [1, long.MaxValue], [0, 1], (x, y) => checked(x + y), 0));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Q4_ZeroDepth_HasOneSolutionWithoutEvaluatingFeedback(bool guarded)
+    {
+        FeedbackSolutionCensus census = GuardedFeedbackChecks.SolutionCensus(
+            int.MaxValue, 0, (x, y) => throw new InvalidOperationException("No letters at depth zero."), guarded);
+
+        Assert.Equal(1, census.ChainMapCount);
+        Assert.Equal(1, census.SolutionCount);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void Census_RejectsFeedbackOutsideTheAlphabet(int invalidLetter)
+    {
+        Assert.Throws<ArgumentException>(() =>
+            GuardedFeedbackChecks.SolutionCensus(2, 1, (x, y) => invalidLetter, guarded: true));
+    }
+
+    [Fact]
+    public void Census_AboveTheBound_IsRefused()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            GuardedFeedbackChecks.SolutionCensus(2, 3, (x, y) => y, guarded: true));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            GuardedFeedbackChecks.SolutionCensus(1, TruncatedPrefixChecks.MaxDepth + 1, (x, y) => y, guarded: false));
+    }
+
+    [Theory]
+    [InlineData(2, 0, 1)]
+    [InlineData(2, 1, 2)]
+    [InlineData(2, 2, -1)]
+    [InlineData(1, 3, 1)]
+    [InlineData(2, -1, 0)]
+    public void Decode_RejectsInvalidWordCodes(int alphabet, int length, int code)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => GuardedFeedbackChecks.Decode(alphabet, length, code));
+    }
+
+    [Fact]
+    public void Q4_EmptyPrefix_StillRequiresAFeedbackOperation()
+    {
+        Assert.Throws<ArgumentNullException>(() => GuardedFeedbackChecks.GuardedSolutionPrefixes<int>([], null!, 0));
+    }
 }
