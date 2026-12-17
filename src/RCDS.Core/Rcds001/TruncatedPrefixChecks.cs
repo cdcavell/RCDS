@@ -296,7 +296,7 @@ public static class TruncatedPrefixChecks
         }
     }
 
-    private static IEnumerable<int[][]> AllFamilies(int[] domains, int[] codomains)
+    internal static IEnumerable<int[][]> AllFamilies(int[] domains, int[] codomains)
     {
         return Build(0, []);
 
@@ -318,7 +318,7 @@ public static class TruncatedPrefixChecks
         }
     }
 
-    private static int[] CensusDomains(int alphabetSize, int depth)
+    internal static int[] CensusDomains(int alphabetSize, int depth)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(depth);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(depth, MaxDepth);
@@ -338,7 +338,7 @@ public static class TruncatedPrefixChecks
         return domains;
     }
 
-    private static void GuardCandidateCount(int[] domains, int[] codomains)
+    internal static void GuardCandidateCount(int[] domains, int[] codomains)
     {
         long total = 1;
         for (int i = 0; i < domains.Length; i++)
