@@ -10,6 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Clarified the local laboratory launch commands in the repository README, software laboratory guide, project homepage and alpha-5 review packet: explicitly select `--launch-profile https`, document the HTTP-only alternative and development certificate setup, and distinguish the default HTTP port from the HTTPS port. No launch settings, code, mathematical records, tag or review gates changed. Written with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 - Alpha-5 independent mathematical review packet with 21 scoped obligation targets pinned to the exact software tag commit, four typed construction cards, reproduction commands and RCDS-001 finite input bounds. Added explicit pending independent-review outcome to each living-preprint crosswalk row, with no change to classifications, mathematical statements, evidence snapshot or review disposition. Recorded the maintainer's 2026-12-17 approval of parallel RCDS-002 preparation and separately approved bounded activation while the four full independent-review issues remain open. Clarified tag/milestone naming in the roadmap. No investigation record (including frozen RCDS-005), release tag, archive, code or infrastructure changed. Written with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 
 ## [0.0.0-alpha-5] - 2026-12-17
