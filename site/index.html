@@ -110,9 +110,9 @@
         <p>From the repository root, with the .NET SDK specified in <code>global.json</code>:</p>
         <div class="prose">
           <pre><code>dotnet restore --locked-mode
-dotnet run --project src/RCDS.Web</code></pre>
+dotnet run --project src/RCDS.Web --launch-profile https</code></pre>
         </div>
-        <p>Open <code>/Laboratory</code> on the local address printed by the application. No sign-in is required for the laboratory pages.</p>
+        <p>Once the application is listening, open <code>https://localhost:7209/Laboratory</code>. The <code>https</code> profile also binds HTTP port 5195. For HTTP-only startup use <code>dotnet run --project src/RCDS.Web --launch-profile http</code> and open <code>http://localhost:5195/Laboratory</code>. On Windows or macOS, if the development certificate is not trusted, run <code>dotnet dev-certs https --trust</code> and restart the application. Use the actual listening address if local configuration overrides the defaults. No sign-in is required for the laboratory pages.</p>
         <p><strong>Availability and scope:</strong> GitHub Pages hosts this guide, not the calculators. The calculators run locally in RCDS.Web and are not publicly deployed. These are bounded, exact finite mathematical demonstrations, not proofs of infinite-dimensional statements or universal properties, independent mathematical review, empirical validation or physical models.</p>
         <div class="actions">
           <a class="button primary" href="docs/software-laboratory.html#interactive-laboratory-issue-93">Laboratory instructions</a>
