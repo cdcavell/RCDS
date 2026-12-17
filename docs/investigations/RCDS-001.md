@@ -105,7 +105,7 @@ A finite computation illustrates; it never discharges Q1–Q5.
 
 ### Draft derivations for Q1 and Q2 (issue #120, 2026-12-17)
 
-At the maintainer's request, issue #120 starts with Q1 and Q2, the final chain and the correspondence between chain maps and causal maps. Q3–Q6 and the failure checks are still open. The arguments below were written and checked for logical consistency by Anthropic Claude (AI) at the maintainer's request. They are provisional, not independently reviewed and not accepted research findings.
+At the maintainer's request, issue #120 started with Q1 and Q2, the final chain and the correspondence between chain maps and causal maps. Q3–Q6 and the failure checks were open at this stage of drafting; their subsequent drafts are recorded below. The arguments below were written and checked for logical consistency by Anthropic Claude (AI) at the maintainer's request. They are provisional, not independently reviewed and not accepted research findings.
 
 **Local premises.** Besides the definitions above, the derivations use only the following.
 
@@ -227,7 +227,7 @@ Within the authorized scope, all six proposed statements are supported by the dr
 - the traced map is causal (Q5);
 - the validation case gives running sums (Q6).
 
-The failure checks show that both existence and uniqueness can fail without the guard. The result is standard in character and no novelty is claimed. This is not independent mathematical review, which is pending under [issue #122](https://github.com/cdcavell/RCDS/issues/122). Stop here under the stop rule. On 2026-12-17 the maintainer closed issue #120 as completed and moved the record to independent review under issue #122.
+The failure checks show that both existence and uniqueness can fail without the guard. The result is standard in character and no novelty is claimed. This is not independent mathematical review, which is pending under [issue #122](https://github.com/cdcavell/RCDS/issues/122). Stop here under the stop rule. On 2026-12-17 the maintainer closed [issue #120](https://github.com/cdcavell/RCDS/issues/120) as completed after [PR #126](https://github.com/cdcavell/RCDS/pull/126) and [PR #127](https://github.com/cdcavell/RCDS/pull/127) merged and moved the record to independent review under [issue #122](https://github.com/cdcavell/RCDS/issues/122). Before review begins, pin the exact reviewed commit and source edition in #122. The conditional laboratory evaluation in [issue #121](https://github.com/cdcavell/RCDS/issues/121) is separate and is not a prerequisite for review; it does not authorize implementation or expansion of the research scope.
 
 ## Counterexamples and failed approaches
 
