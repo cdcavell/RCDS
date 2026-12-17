@@ -117,10 +117,10 @@ dotnet --version
 dotnet restore ./RCDS.slnx --locked-mode
 dotnet build ./RCDS.slnx --configuration Release --no-restore -warnaserror
 dotnet test --solution ./RCDS.slnx --configuration Release --no-build
-dotnet run --project src/RCDS.Web
+dotnet run --project src/RCDS.Web --launch-profile https
 ```
 
-Confirm the HEAD equals the pinned SHA above; open `/Laboratory` on the local address printed by ASP.NET Core. The [laboratory guide at the tag](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/software-laboratory.md) explains usage; GitHub Pages hosts documentation, not the executable calculators.
+Confirm the HEAD equals the pinned SHA above; once the application is listening, open `https://localhost:7209/Laboratory`. The `https` launch profile also binds `http://localhost:5195` by default. On Windows or macOS, if the HTTPS development certificate is not trusted, run `dotnet dev-certs https --trust` and restart. For HTTP-only startup use `dotnet run --project src/RCDS.Web --launch-profile http` and open `http://localhost:5195/Laboratory`; without an explicit profile the first (`http`) profile normally runs. Use the actual listening address if local configuration overrides the defaults. The [laboratory guide at the tag](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/software-laboratory.md) explains usage; GitHub Pages hosts documentation, not the executable calculators.
 
 The RCDS-001 core and laboratory tests may be selected with the filter recorded in the [computational artifacts](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#computational-artifacts) section: `dotnet test -c Release --filter "FullyQualifiedName~Rcds001"`. At the tag, with SDK 10.0.404, this filter selects 137 tests (all pass) and the full command above runs 1,148 tests (all pass); the full command is the release verification path.
 
@@ -141,4 +141,4 @@ Source: [tagged core tests](https://github.com/cdcavell/RCDS/tree/22d081370aa143
 
 ## Attribution
 
-Prepared with AI assistance (OpenAI ChatGPT) at Christopher D. Cavell's request from the tagged investigation records. Checked against the tagged records, and its reproduction commands run at the tag, with AI assistance (Anthropic Claude) on 2026-12-17; that check is not independent review. No new derivation or independent review is asserted. The records and [attribution policy](attribution-policy.md) govern. This packet is a post-alpha-5 editorial aid: it does not modify the tag, archive, research classification or frozen RCDS-005 record.
+Prepared with AI assistance (OpenAI ChatGPT) at Christopher D. Cavell's request from the tagged investigation records. Checked against the tagged records, and its reproduction commands run at the tag, with AI assistance (Anthropic Claude) on 2026-12-17; that check is not independent review. No new derivation or independent review is asserted. The launch-profile clarification was prepared with AI assistance (OpenAI ChatGPT) at the maintainer's request on 2026-12-17, checked against the tagged launch settings (not a new execution of the laboratory). The records and [attribution policy](attribution-policy.md) govern. This packet is a post-alpha-5 editorial aid: it does not modify the tag, archive, research classification or frozen RCDS-005 record.
