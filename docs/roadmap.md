@@ -11,7 +11,7 @@ The milestones after the current release are proposals, not commitments. The res
 | 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Milestone complete |
 | 0.1.0-alpha | First integrated experimental research framework | Proposed |
 
-The [working paper](paper/README.md) grows alongside these milestones: notation and definitions as mathematical abstractions arrive, computational methods with the implementation, and findings and counterexamples with the experiments. Its sections are added only when investigations support them, so they follow the research rather than the version numbers.
+The [working paper](paper/README.md) grows alongside these milestones. Since 2026-12-17 it is a [living preprint](paper/preprint.md) that summarizes the active investigation records, labelled as provisional, and is revised as the records change. Its sections follow the research rather than the version numbers; a revision of the living preprint is not a release, and a finalized PDF ([#134](https://github.com/cdcavell/RCDS/issues/134)) is a separate, deferred deliverable.
 
 Under the [current priority](../RESEARCH_STATUS.md#current-priority), progress is measured by research work (independent reviews of RCDS-005 and of the completed bounded RCDS-006, RCDS-003 and RCDS-001 draft reproductions) rather than by releases: no new infrastructure is added unless a research need exposes a gap, and the next milestone is reached through research work, not tooling.
 

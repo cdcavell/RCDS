@@ -205,7 +205,9 @@ The AI-assisted check covered typing of every map, the empty conventions, the di
 
 ## Manuscript sections
 
-None. No working-paper integration authorized by activation.
+- [Living preprint, §5](../paper/preprint.md#5-fixed-points-of-a-functor-rcds-003) and the matching rows of its [claim-evidence crosswalk](../paper/preprint.md#appendix-a-claim-evidence-crosswalk), revision 1 (2026-12-17, issue #131). The preprint is a provisional synthesis that cites this record; this record remains authoritative, and nothing in the preprint changes a definition, argument, classification, obligation status or review outcome here.
+
+**Superseded 2026-12-17:** this entry read "None. No working-paper integration authorized by activation."
 
 ## Revision history
 
@@ -221,3 +223,4 @@ None. No working-paper integration authorized by activation.
 | 2026-12-16 | PR #112 follow-up with OpenAI ChatGPT assistance at the maintainer's request: linked the explicit L1 verification disposition where source verification is asserted and distinguished administrative closure of #103 after merge from independent mathematical review under #104. No mathematical statement, scope, classification or review outcome changed. |
 | 2026-12-16 | Status after closure of issue #103, written with AI assistance (Anthropic Claude) at the maintainer's request. After the maintainer merged PR #112 (`2100b95`), the issue #103 execution disposition was reconciled with this record, no discrepancy was found, and #103 was [closed as completed](https://github.com/cdcavell/RCDS/issues/103#issuecomment-7780396082). At the maintainer's choice the Status field now reads *Active: open for independent review (issue #104); bounded draft reproduction completed (issue #103)*, as was done for RCDS-006; the Review field and stopping point note the closure. *Active* stays the register status. No definition, argument, validation case, classification, obligation status, scope or review outcome changed; #104 stays open, no reviewer is assigned and no independent review is claimed. |
 | 2026-12-16 | PR #114 follow-up with OpenAI ChatGPT assistance at the maintainer's request: linked the separately authorized Stage 4 laboratory artifact under #105, its tests and finite limits. No definition, argument, scope, classification, obligation status or review outcome changed; #104 remains open. |
+| 2026-12-17 | Living preprint (issues #130 and #131), with AI assistance (Anthropic Claude) at the maintainer's request: the [Manuscript sections](#manuscript-sections) entry now points to the preprint section that summarizes this record; the earlier entry is kept as superseded. Navigation only: no definition, argument, scope, classification, obligation status or review outcome changed. |

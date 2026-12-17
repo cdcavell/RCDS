@@ -6,7 +6,7 @@ RCDS is an open mathematical and computational research laboratory. It investiga
 
 Project site: <https://cdcavell.github.io/RCDS/> · [Interactive Laboratory](#rcds-interactive-laboratory)
 
-**About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme: none of the three active investigations, RCDS-003, RCDS-005 and RCDS-006, uses a notion of causality in its current mathematical scope.
+**About the name.** In this repository RCDS means *Recursive Causal Differentiable Structure*. It is unrelated to robust conjugate direction search (RCDS), an online optimization method used in accelerator tuning ([Huang, Corbett, Safranek and Wu, IPAC 2013](https://proceedings.jacow.org/IPAC2013/papers/tupwo064.pdf)), and to Recursive Causal Discovery, a causal-discovery method whose Python package is named `rcd` ([Mokhtarian, Elahi, Akbari and Kiyavash, JMLR 26, 2025](https://jmlr.org/papers/v26/24-0384.html)). Both are listed in the [bibliography](literature/bibliography.bib). When citing this project, use the full name. The word *causal* in the name describes the wider programme. RCDS-001 uses a categorical notion of causality, expressed on streams by prefix dependence; RCDS-003, RCDS-005 and RCDS-006 do not use a notion of causality in their current mathematical scopes. None establishes a physical causal or spacetime claim.
 
 ## Start here: the current mathematical result
 
@@ -95,7 +95,7 @@ After [Start here](#start-here-the-current-mathematical-result):
 2. [Research methodology](docs/research-methodology.md): the investigation lifecycle, the traceability chain from question to manuscript, and claim classification.
 3. [RCDS-005 record](docs/investigations/RCDS-005.md): the full record, including prior literature, the arguments, revision history and review log.
 4. [Bibliography](literature/bibliography.bib) and [attribution policy](docs/attribution-policy.md).
-5. [Working paper](docs/paper/README.md): the manuscript, which holds no text until investigations support it.
+5. [Living preprint](docs/paper/preprint.md) (canonical URL <https://cdcavell.github.io/RCDS/docs/paper/preprint.html>): a provisional synthesis of the four active investigation records, revised as they change; not peer reviewed or independently reviewed, and no finalized paper exists yet. Its rules and revision lifecycle are in the [working paper guide](docs/paper/README.md).
 6. [Contributing](CONTRIBUTING.md) and [roadmap](docs/roadmap.md).
 
 ## Development environment

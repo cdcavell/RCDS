@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import posixpath
 import re
 import shutil
@@ -398,6 +399,14 @@ def first_paragraph(text: str) -> str:
 
 
 def page_html(template: str, page: Page, title: str, description: str, body: str) -> str:
+    # On a main-branch Actions build, cite the exact deployed manuscript,
+    # not the moving main branch or the earlier evidence snapshot.
+    source_ref = "main"
+    sha = os.environ.get("GITHUB_SHA", "")
+    if (page.source == "docs/paper/preprint.md"
+            and os.environ.get("GITHUB_REF") == "refs/heads/main"
+            and re.fullmatch(r"[0-9a-f]{40}", sha)):
+        source_ref = sha
     return render_template(
         template,
         title=html.escape(title),
@@ -405,7 +414,7 @@ def page_html(template: str, page: Page, title: str, description: str, body: str
         canonical=SITE_URL + page.output,
         root=root_prefix(page.output),
         body=body,
-        source_url=f"{REPO_URL}/blob/main/{page.source}",
+        source_url=f"{REPO_URL}/blob/{source_ref}/{page.source}",
         source_path=html.escape(page.source),
     )
 

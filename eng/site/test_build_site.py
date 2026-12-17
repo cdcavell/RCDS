@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import build_site as b
 
@@ -319,6 +321,69 @@ class OutputSafetyTests(unittest.TestCase):
         bib.write_text("@article{a, title={Fixed}}")
         b.build(self.repo, out)
         self.assertIn("Fixed", (out / b.REFERENCES_PAGE).read_text())
+
+
+class LivingPreprintTests(unittest.TestCase):
+    """Checks on the real repository's living preprint (issues #130 to #132)."""
+
+    PAGE = "docs/paper/preprint.html"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(Path(__file__).resolve().parents[2], cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+
+    def test_published_at_the_canonical_url(self) -> None:
+        self.assertIn('<link rel="canonical" href="https://cdcavell.github.io/RCDS/docs/paper/preprint.html">', self.html)
+
+    def test_source_permalink_uses_main_build_commit(self) -> None:
+        page = b.Page("docs/paper/preprint.md", self.PAGE)
+        sha = "a" * 40
+        with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/main", "GITHUB_SHA": sha}):
+            self.assertEqual(b.page_html("{source_url}", page, "Title", "", ""),
+                             f"{b.REPO_URL}/blob/{sha}/docs/paper/preprint.md")
+        for env in ({}, {"GITHUB_REF": "refs/pull/135/merge", "GITHUB_SHA": sha},
+                    {"GITHUB_REF": "refs/heads/main", "GITHUB_SHA": "invalid"}):
+            with patch.dict(os.environ, env, clear=True):
+                self.assertEqual(b.page_html("{source_url}", page, "Title", "", ""),
+                                 f"{b.REPO_URL}/blob/main/docs/paper/preprint.md")
+
+    def test_reachable_from_navigation(self) -> None:
+        self.assertIn('href="docs/paper/preprint.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="../../docs/paper/preprint.html">Preprint</a>', (self.out / "docs/investigations/RCDS-005.html").read_text(encoding="utf-8"))
+
+    def test_status_disclaimer_and_no_finalized_paper_link(self) -> None:
+        self.assertIn("Living research preprint.", self.html)
+        self.assertIn("have not undergone independent human mathematical review", self.html)
+        self.assertIn('id="finalized-research-paper"', self.html)
+        self.assertIn("No finalized research paper is available.", self.html)
+        self.assertNotRegex(self.html.lower(), r'href="[^"]*\.pdf"')
+        self.assertNotIn('href=""', self.html)
+
+    def test_every_citation_is_rendered(self) -> None:
+        # A bracket whose items are not all @keys is left as text, not rejected, so check for leftovers.
+        self.assertNotIn("[@", self.html)
+        self.assertNotIn("[-@", self.html)
+
+    def test_internal_links_and_anchors_resolve(self) -> None:
+        import html as html_module
+        import posixpath
+        import re
+        from urllib.parse import unquote, urlsplit
+
+        for href in re.findall(r'href="([^"]*)"', self.html):
+            parts = urlsplit(html_module.unescape(href))
+            if parts.scheme or parts.netloc:
+                continue
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(self.PAGE), unquote(parts.path))) if parts.path else self.PAGE
+            target = self.out / path
+            if target.is_dir():
+                target = target / "index.html"
+            self.assertTrue(target.is_file(), href)
+            if parts.fragment:
+                self.assertIn(f'id="{parts.fragment}"', target.read_text(encoding="utf-8"), href)
 
 
 if __name__ == "__main__":
