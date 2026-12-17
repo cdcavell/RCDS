@@ -18,8 +18,7 @@ public sealed record Rcds001Operation(string Key, string Formula, Func<long, lon
 /// <summary>
 /// Runs the RCDS-001 laboratory calculations (issue #121) through the shared RCDS.Core component
 /// <c>RCDS.Core.Rcds001</c>: <see cref="GuardedFeedbackChecks"/> and <see cref="TruncatedPrefixChecks"/>. This class only
-/// arranges inputs and outputs for display; it holds no state and makes no mathematical decision of its own, except
-/// for the causality witness, which it finds by direct search to explain a negative answer.
+/// arranges inputs and outputs for display; the core checks causality and supplies any witness explaining a negative answer.
 /// </summary>
 /// <remarks>
 /// Finite demonstrations only. Q1–Q6 concern streams, the infinite chain and every causal map; the record argues them
@@ -149,7 +148,7 @@ public static class Rcds001Laboratory
     private static Rcds001CausalCheck CheckFunction(int alphabetSize, int depth, int letter, int[] function)
     {
         int count = TruncatedPrefixChecks.WordCount(alphabetSize, depth);
-        bool causal = TruncatedPrefixChecks.IsPrefixCausal(alphabetSize, depth, function);
+        PrefixCausalityWitness? witness = TruncatedPrefixChecks.FindPrefixCausalityWitness(alphabetSize, depth, function);
         int[][] inverse = TruncatedPrefixChecks.PrefixExtensionInverse(alphabetSize, depth, function, letter);
         List<Rcds001StageTable> tables =
         [
@@ -160,37 +159,16 @@ public static class Rcds001Laboratory
 
         return new Rcds001CausalCheck(
             [.. Enumerable.Range(0, count).Select(u => new Rcds003TableRow(Word(alphabetSize, depth, u), Word(alphabetSize, depth, function[u])))],
-            causal,
-            causal ? null : FindWitness(alphabetSize, depth, function),
+            witness is null,
+            witness is null ? null : new Rcds001CausalityWitness(
+                witness.Length,
+                Word(alphabetSize, depth, witness.First),
+                Word(alphabetSize, depth, witness.Second),
+                Word(alphabetSize, depth, witness.FirstValue),
+                Word(alphabetSize, depth, witness.SecondValue)),
             tables,
             TruncatedPrefixChecks.IsChainMap(alphabetSize, inverse),
             inverse[depth].SequenceEqual(function));
     }
 
-    private static Rcds001CausalityWitness? FindWitness(int alphabetSize, int depth, int[] function)
-    {
-        int count = TruncatedPrefixChecks.WordCount(alphabetSize, depth);
-        for (int i = 1; i <= depth; i++)
-        {
-            for (int u = 0; u < count; u++)
-            {
-                for (int v = u + 1; v < count; v++)
-                {
-                    if (TruncatedPrefixChecks.Truncate(alphabetSize, depth, u, i) == TruncatedPrefixChecks.Truncate(alphabetSize, depth, v, i)
-                        && TruncatedPrefixChecks.Truncate(alphabetSize, depth, function[u], i)
-                            != TruncatedPrefixChecks.Truncate(alphabetSize, depth, function[v], i))
-                    {
-                        return new Rcds001CausalityWitness(
-                            i,
-                            Word(alphabetSize, depth, u),
-                            Word(alphabetSize, depth, v),
-                            Word(alphabetSize, depth, function[u]),
-                            Word(alphabetSize, depth, function[v]));
-                    }
-                }
-            }
-        }
-
-        return null;
-    }
 }
