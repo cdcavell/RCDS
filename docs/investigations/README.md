@@ -6,12 +6,14 @@ Records follow the [investigation lifecycle](../research-methodology.md#investig
 
 ## Records
 
-| ID | Record |
-| --- | --- |
-| RCDS-001 | [Causal morphisms and recursion](RCDS-001.md) |
-| RCDS-003 | [Endofunctor fixed points](RCDS-003.md) |
-| RCDS-005 | [Ordered Hilbert-space unfolding](RCDS-005.md) |
-| RCDS-006 | [Observation and horizons](RCDS-006.md) |
+For a review of one proof obligation at the immutable alpha-5 release commit, see the [independent mathematical review packet](../alpha-5-review-packet.md). Its typed construction cards summarize each record's category, object and arrow rules (or absence of an asserted endofunctor), conventions, witnesses, universal-property limits and finite boundaries. The authoritative records, including the frozen RCDS-005 record, are unchanged by these summaries.
+
+| ID | Record | Alpha-5 typed construction card |
+| --- | --- | --- |
+| RCDS-001 | [Causal morphisms and recursion](RCDS-001.md) | [Card](../alpha-5-review-packet.md#rcds-001-stream-endofunctor-and-guarded-feedback) |
+| RCDS-003 | [Endofunctor fixed points](RCDS-003.md) | [Card](../alpha-5-review-packet.md#rcds-003-product-endofunctor) |
+| RCDS-005 | [Ordered Hilbert-space unfolding](RCDS-005.md) | [Card](../alpha-5-review-packet.md#rcds-005-evenodd-splitting-not-an-asserted-endofunctor) |
+| RCDS-006 | [Observation and horizons](RCDS-006.md) | [Card](../alpha-5-review-packet.md#rcds-006-joint-linear-observation-not-an-asserted-endofunctor) |
 
 ## Record template
 

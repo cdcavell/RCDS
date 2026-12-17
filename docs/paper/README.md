@@ -60,7 +60,7 @@ A corrected, superseded, unresolved or refuted claim is not deleted from the pre
 
 ### Claim-evidence crosswalk
 
-The preprint's appendix maps each manuscript claim to its record anchor, its source edition and locator, its recorded classification and its review issue. It is copied from the records and holds no parallel mathematical data. When a record anchor, locator or classification changes, the crosswalk row changes in the same revision.
+The preprint's appendix maps each manuscript claim to its record anchor, its source edition and locator, its recorded classification, its explicit obligation-level independent-review outcome (pending or the outcome actually recorded, with reviewed commit when available) and its review issue. It is copied from the records and holds no parallel mathematical data. When a record anchor, locator, classification or independent-review outcome changes, the crosswalk row changes in the same revision. One-obligation reviews are recorded with their exact scope; a partial favorable review does not close an investigation-wide review issue. The [alpha-5 review packet](../alpha-5-review-packet.md) supplies pinned review targets without changing the living preprint's evidence snapshot.
 
 ### Independent review
 
