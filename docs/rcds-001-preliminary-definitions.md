@@ -101,7 +101,7 @@ The initial source is named by the research register. The following metadata is 
 
 Henning Basold and Tanjona Ralaivaosaona (2023), *Composition and Recursion for Causal Structures*, 10th Conference on Algebra and Coalgebra in Computer Science (CALCO 2023), Leibniz International Proceedings in Informatics, volume 270, pages 18:1–18:17, Schloss Dagstuhl – Leibniz-Zentrum für Informatik. DOI: [10.4230/LIPIcs.CALCO.2023.18](https://doi.org/10.4230/LIPIcs.CALCO.2023.18).
 
-This is a reading target, not a citation in support of any proposed definition. The paper has not been checked as part of this planning work. No theorem, construction, exact definition locator or literature conclusion is attributed to it here. The existing bibliography entry is unchanged.
+This is a reading target, not a citation in support of any proposed definition. The paper has not been checked as part of this planning work. No theorem, construction, exact definition locator or literature conclusion is attributed to it here. The existing bibliography entry is unchanged. The later [issue #118 primary-source audit](#issue-118-primary-source-audit-2026-12-17) records the edition, located definitions and candidate constructions; its locators await human verification.
 
 ### Items to locate later
 
@@ -142,6 +142,115 @@ No construction is selected, reconstructed or tested here. The future investigat
 8. Does the then-current RCDS-005 outcome affect the scope? No mathematical dependency on its definitions, results, order choices or computational observations is assumed in this draft.
 9. Would a negative answer, failed reconstruction or lack of relevant source terminology require revising or abandoning the proposed scope?
 
+## Issue #118 primary-source audit (2026-12-17)
+
+This section records the primary-source audit under [issue #118](https://github.com/cdcavell/RCDS/issues/118). It is a **preparation record**: it locates the source's own definitions and candidate constructions and proposes a shortlist for the maintainer. It does not prove anything, assign a claim class, select a construction, activate RCDS-001 or create an investigation record. RCDS-001 remains **Planned**. The glossary, tables and checklists above are left as written; where this section refines them, it says so. Construction selection and activation belong to [issue #119](https://github.com/cdcavell/RCDS/issues/119).
+
+### How the source was read, and what is unchecked
+
+**Every locator and paraphrase in this section is unchecked by a human.** The published PDF on DROPS could not be opened directly from the working environment (the host was refused by its network policy). It was read only through an automated web-fetch tool that converts the PDF to text and answers questions about it through a separate language model. That tool did not return verbatim text; it returned paraphrases and locators taken from the running heads of the extracted text, and it flagged some displayed formulas (the metric of Definition 7 and the second component of a $k$-feedback morphism in Definition 13) as garbled in extraction. The locators below are therefore **located, not verified**. Each must be checked against the rendered pages of the published edition before any is relied on; until then each row of the evidence table carries the status *unchecked: automated extraction*. Nothing is quoted; all statements are paraphrased.
+
+### Edition checked
+
+| Item | Value | How obtained |
+| --- | --- | --- |
+| Authors | Henning Basold and Tanjona Ralaivaosaona (LIACS, Leiden University) | DROPS landing page and PDF front matter (automated) |
+| Title | *Composition and Recursion for Causal Structures* | Same |
+| Venue | 10th Conference on Algebra and Coalgebra in Computer Science (CALCO 2023), LIPIcs volume 270, Article 18, pages 18:1–18:17; volume editors Paolo Baldan and Valeria de Paiva | Same |
+| Publication date | 2023-09-02 | DROPS landing page (automated) |
+| DOI / URN | [10.4230/LIPIcs.CALCO.2023.18](https://doi.org/10.4230/LIPIcs.CALCO.2023.18) / `urn:nbn:de:0030-drops-188157` | Same |
+| Licence | CC BY 4.0 | Same |
+| Keywords listed | Causal morphisms; final coalgebras; final chains; metric maps; guarded recursion; traced symmetric monoidal category | Same |
+| Related versions, errata | None listed on the landing page | Same |
+| Repository bibliography | The existing `basold2023causal` entry agrees on authors, title, booktitle, series, volume, pages, year, publisher and DOI; it omits the editors. Left unchanged. | Compared by hand with the rows above |
+
+**A second version exists and differs.** The first author's web page hosts an [authors' copy](https://liacs.leidenuniv.nl/~basoldh/research/causal-traced-monoidal-calco23.pdf) with pages 18:1–18:21 and an appendix *A Complete Proof of Theorem 16* (pp. 18:17–18:21), which the published 17-page version does not contain. The automated reading reported that numbered items up to Theorem 16 match, but that the later numbering differs (for example a Corollary 17 and Theorem 19 in the authors' copy where the published version has Remark 17, Corollary 18 and Theorem 20). This was not checked. **All locators below are for the published LIPIcs version**; the authors' copy is not cited for any locator.
+
+### What the source works with
+
+Paraphrased from the automated reading; unchecked.
+
+- **Ambient setting (§2.2, p. 18:4).** A Cartesian closed category $\mathcal C$; a limit ordinal $\alpha$; $\mathcal C$ has the limits of $\alpha^{\mathrm{op}}$-chains (and certain further limits indexed below each stage); a strong endofunctor $F$ on $\mathcal C$ that preserves $\alpha^{\mathrm{op}}$-limits. The final coalgebra $\nu F$ exists by that continuity (p. 18:3). No polynomial or analytic condition is assumed.
+- **Chains (§2.1, pp. 18:3–18:4).** A chain is a functor $\sigma:\alpha^{\mathrm{op}}\to\mathcal C$; chains and natural transformations form a category written $\overleftarrow{\mathcal C}$. The later modality $\blacktriangleright$ takes at stage $i$ the limit of the stages below $i$, with a natural transformation $\mathrm{next}:\mathrm{Id}\to\blacktriangleright$. $L$ takes the limit of a chain and $K$ is the constant-chain functor, $K\dashv L$. The final chain $\Phi F$ is given by Lemma 2 (p. 18:4), and $\nu F=L(\Phi F)$, with limit projections $p_i:\nu F\to(\Phi F)_i$.
+- **Objects, arrows, equality, identities, composition.** Those of $\mathcal C$ and of $\overleftarrow{\mathcal C}$; the source adds no separate equality. Causality is a **property of arrows** $\nu F\to\nu F$, not extra data on objects.
+- **Causal morphism (Definition 3, p. 18:5).** An arrow $f:\nu F\to\nu F$ is causal when, for every object $X$, every pair of generalized elements $e_1,e_2:X\to\nu F$ and every $i<\alpha$, agreement $p_i\circ e_1=p_i\circ e_2$ implies $p_i\circ f\circ e_1=p_i\circ f\circ e_2$.
+- **Three presentations of causality (§3).** (a) Definition 3; (b) chain maps $\Phi F\to\Phi F$: Theorem 4 (pp. 18:5–18:6) gives a map from chain maps to causal maps, $g\mapsto Lg$, which is an isomorphism when the counit at $\Phi F$ has a section; (c) metric maps: under the further hypotheses of §3.1 ($\mathcal C$ locally small with a generator, $F$ continuous for $\omega^{\mathrm{op}}$-chains), Theorem 8 (p. 18:7) states that causal maps are exactly the non-expansive maps (Definition 7) for a metric built from powers $2^{-i}$ and the projections.
+- **Composition (§4).** Section 4 fixes a chain $\sigma$ and builds the PROP $H_\sigma$ and the category $P_\sigma$ over the base $\overleftarrow{\mathcal C}$; Theorem 10 (p. 18:8) states that the general construction $P_v$ is an enriched, tensored symmetric monoidal category. Sequential composition is composition there; parallel composition is the monoidal product, which the reading identified as the Cartesian product (the source does not state this explicitly in §4; unchecked).
+- **Recursion (§4).** Recursion is a **trace operator built from feedback**, relative to a chosen *initial value* $i:\blacktriangleright\sigma\to\sigma$ (Definition 11, p. 18:9). A $k$-feedback morphism (Definition 13, pp. 18:9–18:10) has an output component and a feedback component; its solution $s(h)$ is characterized by Equation (1) (p. 18:10), which places $\mathrm{next}$ and the initial value in front of the feedback. Theorem 16 (p. 18:11) defines $\mathrm{Tr}^k$ from that solution and states that it satisfies the trace axioms of Joyal, Street and Verity **except that dinaturality holds only for $i$-compatible morphisms**; Remark 17 (p. 18:12) states that dinaturality fails without compatibility; Corollary 18 (p. 18:13) gives a trace operator on $H_\sigma$ when all relevant morphisms are $i$-compatible. Proposition 12 (p. 18:9) obtains an initial value from a pointed functor.
+- **Guardedness.** The later modality and contractive morphisms of the form $g\circ(\mathrm{id}\times\mathrm{next})$, whose fixed points exist (pp. 18:3–18:4), are the guarding device. The reading reported that the uniqueness of $s(h)$ is asserted with Equation (1) by appeal to this fixed-point machinery, not proved in a separate lemma. Unchecked; this is a point the reproduction would have to settle.
+- **Examples and applications.** Example 5 (p. 18:6): in sets and functions, streams of reals via $S(X)=\mathbb R\times X$ with $\alpha=\omega$; the final chain has stages $\mathbb R^i$; causality says that output index $k$ depends only on input indices up to $k$; the inverse direction of Theorem 4 needs $\mathbb R$ inhabited. Example 6 (p. 18:6): partial computations, $N(X)=X+1$. Example 9 (p. 18:7). §5.1: Definition 19 and Theorem 20 (p. 18:14) state that every linear stream operator is causal; no worked feedback circuit is given. §5.2 (p. 18:15): probabilistic computations, with a stated **negative observation**: the construction there is not compatible with the initial value induced by the unit of the distribution monad.
+- **Stated limits and future work (§6, p. 18:16).** Other Cartesian closed categories (for example $G$-sets, nominal sets, quasi-Borel spaces), monoidal closed rather than Cartesian closed settings, more general continuity properties, causal algebras.
+
+**Meaning of *causal*.** The introduction (pp. 18:1–18:2) describes causality as the property that a system's output at a given time depends only on past and present inputs, and uses streams, linear circuits and registers as motivating examples. In the formal sections, the "time" is the stage index $i<\alpha$ of a chain. The source does not discuss physical, spacetime or relativistic causality. Under the type-separation checklist above, the source's notion is **categorical** (a property of arrows defined by projections onto a final chain) with a **computational** reading (stream index dependence); it is **not relational** in the sense of an order on a carrier, and **not physical**. The checklist's prohibitions apply unchanged: a stream index is not physical time, and a trace is not a physical causal loop.
+
+### Terms in the glossary above
+
+"Not observed" means the automated reading did not report the term; this is not a verified absence.
+
+| Glossary term | Draft status | What the source uses | Locator (unchecked) |
+| --- | --- | --- | --- |
+| Causal morphism | source-dependent | Property of arrows $\nu F\to\nu F$ defined by limit projections | Definition 3, p. 18:5 |
+| Causal category | source-dependent | Not observed as a defined term. The nearest structures are $H_\sigma$ and $P_\sigma$ with the relative trace. | §4; Theorem 10, p. 18:8 |
+| Causal structure | source-dependent | Appears in the title; not observed as a defined term. Do not identify it with any single structure. | Title |
+| Category, object, morphism, composition, identity | local candidate | Ordinary; no source-specific change | — |
+| Recursion | local candidate | Trace operator from solutions of feedback equations, relative to an initial value | Definitions 11, 13; Equation (1); Theorem 16, pp. 18:9–18:11 |
+| Iteration | local candidate | Not observed | — |
+| Feedback | local candidate | $k$-feedback morphism | Definition 13, pp. 18:9–18:10 |
+| Acyclicity | deferred | Not observed | — |
+| Guardedness | deferred | Later modality; contractive morphisms; keyword *guarded recursion* | §2, pp. 18:3–18:4 |
+| Productivity | deferred | Not observed | — |
+| Operational interpretation | deferred | Informal only: registers, linear circuits, stream circuits | Introduction; §5.1 |
+| Causal order, spacetime causal relation | source-dependent | Not used | — |
+
+### Evidence table
+
+| Term or construction | Locator (published version) | Hypotheses | Source status | Relevance to RCDS-001 | Outstanding ambiguity |
+| --- | --- | --- | --- | --- | --- |
+| Assumptions | §2.2, p. 18:4 | CCC $\mathcal C$; limit ordinal $\alpha$; $\alpha^{\mathrm{op}}$-limits; strong $F$ preserving them | unchecked: automated extraction | Fixes the ambient setting for every candidate | The exact form of the additional limits required |
+| Final chain $\Phi F$, later modality | Lemma 2 and §2.1, pp. 18:3–18:4 | As above | unchecked: automated extraction | Needed by every candidate | — |
+| Causal morphism | Definition 3, p. 18:5 | As above | unchecked: automated extraction | The source's definition of *causal* | — |
+| Causal maps as chain maps | Theorem 4, pp. 18:5–18:6 | Isomorphism needs a section of the counit at $\Phi F$ | unchecked: automated extraction | Composition of causal maps reduces to composition of chain maps | When the section exists outside $\mathbf{Set}$ |
+| Stream example | Example 5, p. 18:6 | $\mathbf{Set}$, $S(X)=\mathbb R\times X$, $\alpha=\omega$; $\mathbb R$ inhabited for the inverse | unchecked: automated extraction | Concrete, hand-checkable instance | Whether $\mathbb R$ matters or any inhabited set works |
+| Causal = non-expansive | Definition 7, Theorem 8, p. 18:7 | Locally small $\mathcal C$ with a generator; $F$ $\omega^{\mathrm{op}}$-continuous | unchecked: automated extraction | Third presentation of causality | The metric formula was garbled in extraction |
+| Enriched SMC $P_v$ | Theorem 10, p. 18:8 | Closed symmetric monoidal base | unchecked: automated extraction | Setting for sequential and parallel composition | Whether the tensor in §4 is the Cartesian product |
+| Initial value; from pointed functor | Definition 11, Proposition 12, p. 18:9 | Pointed $F$ for Proposition 12 | unchecked: automated extraction | Required input to recursion | Choice of initial value is extra data |
+| $k$-feedback morphism; solution $s(h)$ | Definition 13, Equation (1), pp. 18:9–18:10 | Initial value fixed | unchecked: automated extraction | The source's feedback | Feedback component garbled in extraction; how uniqueness of $s(h)$ is justified |
+| Relative trace | Theorem 16, p. 18:11; Remark 17, p. 18:12; Corollary 18, p. 18:13 | Initial value; dinaturality only for $i$-compatible morphisms | unchecked: automated extraction | The source's recursion; central to the bounded question | Proof in the published version is brief; the authors' copy has a full appendix (not used) |
+| Linear stream operators are causal | Definition 19, Theorem 20, p. 18:14 | Rational streams as coefficients | unchecked: automated extraction | Simple causal examples | Coefficient ring as stated in the source |
+| Probabilistic incompatibility | §5.2, p. 18:15 | Distribution monad | unchecked: automated extraction | A source-stated limitation | Out of scope for a first target |
+
+### Shortlist of candidate constructions (no selection)
+
+All candidates would be stated in $\mathbf{Set}$ with the stream functor of Example 5, $\alpha=\omega$, to keep them checkable by hand. Whether to use $\mathbb R$ or another inhabited set is a choice for issue #119.
+
+- **K1. Causal maps on streams compose and are closed under parallel product.** Definition 3, Theorem 4 and Example 5, restricted to sequential and parallel composition. Smallest candidate; reproduces *composition* but not *recursion*.
+- **K2. One feedback loop.** Definition 11 (initial value from Proposition 12 with a fixed element), Definition 13 with $k=1$, Equation (1) and the trace of Theorem 16, applied to a single feedback on streams; check that the traced map is causal and that its solution exists and is unique. **Most directly relevant** to the bounded question, since it is where the source relates composition and recursion; heavier, and must face the uniqueness and dinaturality points in the evidence table.
+- **K3. Causal equals non-expansive on streams.** Definition 7 and Theorem 8 in Example 5. Relates two presentations of causality; does not involve recursion.
+- **K4. Linear stream operators are causal.** Definition 19 and Theorem 20. Easy, but it reproduces an application rather than the composition-and-recursion result.
+- **K5. None fits.** Acceptable if the maintainer judges that every candidate either misses the bounded question or cannot be stated with checked locators.
+
+A possible staging, for the maintainer to accept or reject, is K1 as a prerequisite of K2. No candidate is selected here.
+
+### Search record and stopping point
+
+- Repository: the existing `basold2023causal` bibliography entry and this draft.
+- Web search for the title with the authors' names, and for *erratum OR correction* with the title: found the DROPS landing page and PDF, the authors' copy, and a workshop abstract. No erratum or correction found.
+- DROPS landing page: no related versions, errata or corrections listed.
+- Subsequent work by the same authors, found by web search and read only through the same automated tool: a workshop abstract by T. Ralaivaosaona with H. Basold, *Composition and Recursion for Causal and Uniformly Continuous Structures* ([abstract](https://progetto-itaca.github.io/ItaCa-23/assets/abstracts/ralaivaosaona.pdf) hosted on the ItaCa-23 workshop site; no date or venue printed on the page), which cites this paper as background and extends the scope to uniform and Lipschitz continuity; and talk slides by H. Basold, T. Ralaivaosaona and J. Rot, *Fan-Causality and Uniform Continuity on Final Coalgebras* ([RAMiCS 2026](https://ramics-conf.github.io/2026/talks/TuA/6_Basold_ramics26_fan-causality.pdf)), which cite this paper for the equivalence of causal, non-expansive and chain maps and generalize it. Neither states a correction. Neither is cited for any definition here.
+- Rejected after a quick look: Stein and Széles, *Combs, Causality and Contractions in Atomic Markov Categories* (arXiv 2404.02017), which the automated reading did not connect to this paper.
+- Not reached: arXiv, dblp and the DOI resolver were refused by the working environment's network policy; a citation index was not searched.
+
+Stopping point: the source's definitions and candidate constructions were located with locators, the edition was identified, and a bounded search found no correction. The search did not attempt a full survey of later citing work, of categorical causality in general, or of traced monoidal categories; none is needed to choose among K1–K5. No novelty is claimed or inferred.
+
+### Outstanding before issue #119
+
+1. A human check of every locator in the evidence table against the rendered published PDF, recording any that fail.
+2. The exact metric of Definition 7 and the exact feedback component of Definition 13, both garbled in extraction.
+3. How the published text justifies uniqueness of $s(h)$ in Equation (1); whether the authors' copy's appendix is needed, and if so whether it may be cited alongside the published version.
+4. Maintainer selection among K1–K5 under issue #119, with the reproduction boundary stated there.
+
+This audit introduces no proof obligation, theorem, reproduction, claim classification, computation, physical interpretation or novelty claim, and changes no other investigation's scope or status.
+
 ## Proposed activation checklist
 
 This planning document is complete as a terminology and scope draft only; it does not authorize research. Before creating or activating an authoritative `docs/investigations/RCDS-001.md` record:
@@ -163,3 +272,5 @@ Revised 2026-12-14 with AI assistance (**Anthropic Claude**) at the maintainer's
 **Review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source.
 
 **Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. RCDS-001 remains deferred; RCDS-005 settlement is no longer an activation prerequisite, but any later dependency must cite the exact RCDS-005 statement and inherit its provisional review status. No source was checked and no finding or status changed.
+
+**Revision (2026-12-17):** added the [issue #118 primary-source audit](#issue-118-primary-source-audit-2026-12-17) with AI assistance (**Anthropic Claude**) at the maintainer's request: edition and metadata, the source's ambient setting and definitions, a reconciliation of the glossary placeholders, an evidence table, a candidate shortlist K1–K5 with no selection, and a search record. The source was read only through an automated text-extraction tool, so every locator is marked unchecked pending human verification. RCDS-001 remains **Planned**; no definition above was replaced, and no finding, claim classification or status changed.

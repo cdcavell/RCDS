@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- RCDS-001 planning document (issue #118): primary-source audit of Basold and Ralaivaosaona (2023): published edition and metadata (an authors' copy with a proof appendix and different later numbering is noted, not used), the source's ambient setting, its definitions of causal morphism, feedback and relative trace, a reconciliation of the glossary placeholders, an evidence table with locators, a candidate shortlist K1–K5 including *none fits* (no selection), and a bounded search record (no correction found). The source was read only through an automated text-extraction tool; every locator is marked unchecked pending human verification. RCDS-001 remains Planned; selection and activation stay with issue #119. Written with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ### Changed
 
 - Interactive Laboratory documentation: order the project homepage explorer descriptions, README table and software laboratory guide by investigation number (RCDS-003, RCDS-005, RCDS-006). Preserve chronological stage descriptions, research status and all existing links. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
