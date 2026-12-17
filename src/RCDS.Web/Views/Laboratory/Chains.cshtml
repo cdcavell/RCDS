@@ -62,7 +62,7 @@
         <h2 id="result-title">Result</h2>
         <p class="lab-verdict @(c.RoundTripsHold && c.ChainMapCount == c.CausalFunctionCount ? "lab-pass" : "lab-fail")">
             <strong>@N(c.ChainMapCount) chain map(s) and @N(c.CausalFunctionCount) prefix-causal function(s) R<sup>@result.Depth</sup> → R<sup>@result.Depth</sup>.</strong>
-            @(c.RoundTripsHold ? "The limit map and the prefix-extension inverse are mutually inverse on all of them, for every padding letter, consistent with Q2 for this truncated chain." : "A round trip failed: this would contradict Q2 for this truncated chain. Please report it.")
+            @(c.RoundTripsHold && c.ChainMapCount == c.CausalFunctionCount ? "The limit map and the prefix-extension inverse are mutually inverse on all of them, for every padding letter, consistent with Q2 for this truncated chain." : "The census counts or a round trip disagree. Please report the reproducibility details so the computation and argument can be checked.")
         </p>
         <dl class="lab-values">
             <dt>Chain</dt>
@@ -77,7 +77,7 @@
         <p class="lab-verdict @(s.SectionCount > 0 ? "lab-pass" : "lab-fail")">
             <strong>@(s.SectionCount > 0 ? N(s.SectionCount) + " section(s) of the counit exist." : "No section of the counit exists.")</strong>
             A section is a family s<sub>i</sub> : R<sup>i</sup> → R<sup>N</sup> that is natural (a chain map into the constant chain) and splits every projection.
-            @(s.SectionCount > 0 ? "Here every stage is a retract of the one-point stage 0." : "Natural families are constant, because stage 0 has one word; a constant family cannot split the projection at stage 1 when R has two letters.")
+            @(s.SectionCount > 0 ? "Here every stage is a retract of the one-point stage 0." : "Natural families are constant, because stage 0 has one word; a constant family cannot split the projection at stage 1 when R has at least two letters.")
         </p>
         <dl class="lab-values">
             <dt>Families enumerated</dt>
@@ -103,7 +103,8 @@
                 }
                 The prefix-extension family X(f)<sub>i</sub>(u) = f(u · @result.Letter<sup>N − i</sup>)↾i
                 @(candidate.InverseIsChainMap ? "is a chain map" : "is not a chain map")
-                and its last stage @(candidate.LimitRecoversFunction ? "is f." : "is not f.")
+                and its last stage @(candidate.LastStageMatchesFunction ? "is f." : "is not f.")
+                When the family is not a chain map, that last-stage equality is not a limit map of a chain morphism.
             </p>
             <div class="lab-table-wrap">
                 <table class="lab-pairs">
