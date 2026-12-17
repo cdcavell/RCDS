@@ -75,7 +75,7 @@ public static class Rcds001Reproducibility
 
             lines.AddRange(candidate.Inverse.Select(stage =>
                 $"X(f)_{stage.Stage}: " + string.Join("; ", stage.Rows.Select(row => row.Input + " -> " + row.Output))));
-            lines.Add($"X(f) is a chain map: {YesNo(candidate.InverseIsChainMap)}; X(f)_N = f: {YesNo(candidate.LimitRecoversFunction)}");
+            lines.Add($"X(f) is a chain map: {YesNo(candidate.InverseIsChainMap)}; X(f)_N = f: {YesNo(candidate.LastStageMatchesFunction)}");
         }
 
         return Build(request, "Chain maps, causal functions and sections on the truncated chain (Q2)", lines);
