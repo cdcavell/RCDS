@@ -45,12 +45,13 @@ public sealed class TruncatedPrefixTests
 
     [Theory]
     [InlineData(0, 0, 1, 1, 1, 1)]
+    [InlineData(2, 0, 1, 1, 1, 1)]
     [InlineData(0, 1, 0, 0, 0, 0)]
     [InlineData(1, 3, 1, 1, 1, 1)]
     [InlineData(2, 1, 8, 2, 2, 0)]
     [InlineData(2, 2, 16_384, 4, 16, 0)]
     [InlineData(3, 1, 81, 3, 3, 0)]
-    public void Q2_SectionOfCounit_ExistsOnlyForTheSingletonAlphabet(
+    public void Q2_SectionOfCounit_ExistsForSingletonAlphabetOrDepthZero(
         int alphabet, int depth, long families, long natural, long splitting, long sections)
     {
         SectionCensus census = TruncatedPrefixChecks.SectionSearch(alphabet, depth);
@@ -63,10 +64,11 @@ public sealed class TruncatedPrefixTests
 
     [Theory]
     [InlineData(1, 3, true)]
+    [InlineData(2, 0, true)]
     [InlineData(2, 1, false)]
     [InlineData(2, 3, false)]
     [InlineData(3, 2, false)]
-    public void Q2_PaddingSplitting_IsNaturalOnlyForTheSingletonAlphabet(int alphabet, int depth, bool natural)
+    public void Q2_PaddingSplitting_IsNaturalForSingletonAlphabetOrDepthZero(int alphabet, int depth, bool natural)
     {
         for (int letter = 0; letter < alphabet; letter++)
         {
@@ -108,5 +110,8 @@ public sealed class TruncatedPrefixTests
     public void Census_AboveTheBound_IsRefused()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => TruncatedPrefixChecks.CorrespondenceCensus(2, 3));
+        Assert.Throws<ArgumentOutOfRangeException>(() => TruncatedPrefixChecks.SectionSearch(2, 3));
+        Assert.Throws<ArgumentOutOfRangeException>(() => TruncatedPrefixChecks.CorrespondenceCensus(int.MaxValue, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => TruncatedPrefixChecks.SectionSearch(1, TruncatedPrefixChecks.MaxDepth + 1));
     }
 }
