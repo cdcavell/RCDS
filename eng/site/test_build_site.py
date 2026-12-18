@@ -514,6 +514,11 @@ class ConstructionDiagramTests(unittest.TestCase):
                 self.assertIn(f'href="{self.PINNED}{record}.md#definitions-and-assumptions"', section)
                 self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', section)
                 self.assertIn("Provisional", section)
+                if record == "RCDS-006":
+                    source = (self.repo / "site" / "assets" / "diagrams" / name).read_text(encoding="utf-8")
+                    self.assertIn("nonempty", source)
+                    self.assertIn("no strict step occurs", source)
+                    self.assertIn("no strict step occurs", section)
 
     def test_homepage_and_readme_link_each_diagram(self) -> None:
         home = (self.out / "index.html").read_text(encoding="utf-8")

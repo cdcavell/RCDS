@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 470" width="460" height="470" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 496" width="460" height="496" role="img" aria-labelledby="title desc">
 <title id="title">RCDS-006: joint linear observation and common kernel</title>
-<desc id="desc">Panel a: linear maps T_1, T_2, ..., T_i from one finite-dimensional real vector space V of dimension n to spaces W_i, for i in an index set I that may be empty or infinite. Inside V a dashed region marks the common kernel K_I, the intersection of the kernels of the T_i. The joint map T_I sends v to the tuple (T_i(v)) in the product of the W_i, and its kernel is K_I (P1). T_I is injective exactly when K_I is zero; this is not automatic: for T_i(x, y) = a_i x with every a_i nonzero, K_I is the y-axis. Panel b: P2 adds one index of I at a time, giving a strictly descending chain V = K_empty, K_J1, ..., K_J = K_I; each step drops the dimension, so the finite set J has at most n minus dim K_I elements. The selected family has the same kernel as the full family, not necessarily an injective joint map. Provisional, independent review pending in issue 89.</desc>
+<desc id="desc">Panel a: linear maps T_1, T_2, ..., T_i from one finite-dimensional real vector space V of dimension n to spaces W_i, for i in an index set I that may be empty or infinite. Inside V a dashed region marks the common kernel K_I, the intersection of the kernels of the T_i. The joint map T_I sends v to the tuple (T_i(v)) in the product of the W_i, and its kernel is K_I (P1). T_I is injective exactly when K_I is zero; this is not automatic: for a nonempty family T_i(x, y) = a_i x with every a_i nonzero, K_I is the y-axis. Panel b: when K_I is a proper subspace of V, P2 adds one index of I at a time, giving a strictly descending chain V = K_empty, K_J1, ..., K_J = K_I; each selected step drops the dimension, so the finite set J has at most n minus dim K_I elements. If K_I equals V, J is empty and no strict step occurs. The selected family has the same kernel as the full family, not necessarily an injective joint map. Provisional, independent review pending in issue 89.</desc>
 <style>
   .bg { fill: #ffffff; stroke: #ddd8cc; }
   .ink { fill: #1d1f24; }
@@ -28,7 +28,7 @@
     <path class="ink" d="M0,0 L10,5 L0,10 z"/>
   </marker>
 </defs>
-<rect class="bg" x="0.5" y="0.5" width="459" height="469" rx="8"/>
+<rect class="bg" x="0.5" y="0.5" width="459" height="495" rx="8"/>
 <text class="head" x="20" y="28">RCDS-006: joint linear observation and common kernel</text>
 <text x="20" y="56" text-anchor="start" class="note">(a) a family of linear maps out of one finite-dimensional <tspan class="i">V</tspan></text>
 <rect class="box" x="24" y="70" width="150" height="150" rx="8"/>
@@ -53,19 +53,21 @@
 <text x="386" y="196" text-anchor="start" class="note"><tspan class="i">i</tspan> ∈ <tspan class="i">I</tspan></text>
 <text x="386" y="214" text-anchor="start" class="note">any size</text>
 <text x="20" y="252" text-anchor="start"><tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> = (<tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan>)<tspan dy="4" font-size="12"><tspan class="i">i</tspan>∈<tspan class="i">I</tspan></tspan><tspan dy="-4"></tspan> : <tspan class="i">V</tspan> → ∏ <tspan class="i">W</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan>,  ker <tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> = <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan>  (P1)</text>
-<text x="20" y="276" text-anchor="start"><tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> injective  ⇔  <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> = {0}.  Not automatic: for</text>
-<text x="20" y="300" text-anchor="start"><tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan>(<tspan class="i">x</tspan>, <tspan class="i">y</tspan>) = <tspan class="i">a</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan><tspan class="i">x</tspan>, <tspan class="i">a</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan> ≠ 0, <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> is the <tspan class="i">y</tspan>-axis.</text>
-<text x="20" y="336" text-anchor="start" class="note">(b) P2: add one index of <tspan class="i">I</tspan> at a time</text>
-<rect class="box" x="24" y="352.0" width="110" height="64" rx="5"/>
-<text x="79.0" y="389" text-anchor="middle"><tspan class="i">K</tspan><tspan dy="4" font-size="12">∅</tspan><tspan dy="-4">​</tspan> = <tspan class="i">V</tspan></text>
-<rect class="box" x="150" y="358.0" width="70" height="52" rx="5"/>
-<text x="185.0" y="389" text-anchor="middle"><tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">J</tspan><tspan dy="4" font-size="12">1</tspan><tspan dy="-4">​</tspan></tspan><tspan dy="-4">​</tspan></text>
-<text x="266.0" y="389" text-anchor="middle">⋯</text>
-<rect class="box" x="310" y="369.0" width="120" height="30" rx="5"/>
-<text x="370.0" y="389" text-anchor="middle"><tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">J</tspan></tspan><tspan dy="-4">​</tspan> = <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan></text>
-<text x="142" y="389" text-anchor="middle">⊋</text>
-<text x="228" y="389" text-anchor="middle">⊋</text>
-<text x="296" y="389" text-anchor="middle">⊋</text>
-<text x="20" y="438" text-anchor="start" class="note">Each step lowers dim by ≥ 1; |<tspan class="i">J</tspan>| ≤ <tspan class="i">n</tspan> − dim <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan>. Equal kernels, not</text>
-<text x="20" y="456" text-anchor="start" class="note">injectivity. Provisional; independent review pending (#89).</text>
+<text x="20" y="276" text-anchor="start"><tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> injective  ⇔  <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> = {0}.</text>
+<text x="20" y="298" text-anchor="start" class="note">Not automatic: for nonempty <tspan class="i">I</tspan>, let <tspan class="i">T</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan>(<tspan class="i">x</tspan>, <tspan class="i">y</tspan>) = <tspan class="i">a</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan><tspan class="i">x</tspan>, every <tspan class="i">a</tspan><tspan dy="4" font-size="12"><tspan class="i">i</tspan></tspan><tspan dy="-4">​</tspan> ≠ 0;</text>
+<text x="20" y="318" text-anchor="start" class="note">then <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> is the <tspan class="i">y</tspan>-axis.</text>
+<text x="20" y="346" text-anchor="start" class="note">(b) P2: when <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> ⊊ <tspan class="i">V</tspan>, add one index of <tspan class="i">I</tspan> at a time</text>
+<rect class="box" x="24" y="360" width="110" height="64" rx="5"/>
+<text x="79" y="397" text-anchor="middle"><tspan class="i">K</tspan><tspan dy="4" font-size="12">∅</tspan><tspan dy="-4">​</tspan> = <tspan class="i">V</tspan></text>
+<rect class="box" x="150" y="366" width="70" height="52" rx="5"/>
+<text x="185" y="397" text-anchor="middle"><tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">J</tspan><tspan dy="4" font-size="12">1</tspan><tspan dy="-4">​</tspan></tspan><tspan dy="-4">​</tspan></text>
+<text x="266" y="397" text-anchor="middle">⋯</text>
+<rect class="box" x="310" y="377" width="120" height="30" rx="5"/>
+<text x="370" y="397" text-anchor="middle"><tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">J</tspan></tspan><tspan dy="-4">​</tspan> = <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan></text>
+<text x="142" y="397" text-anchor="middle">⊋</text>
+<text x="228" y="397" text-anchor="middle">⊋</text>
+<text x="296" y="397" text-anchor="middle">⊋</text>
+<text x="20" y="446" text-anchor="start" class="note">Each selected step lowers dim by ≥ 1; |<tspan class="i">J</tspan>| ≤ <tspan class="i">n</tspan> − dim <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan>.</text>
+<text x="20" y="466" text-anchor="start" class="note">If <tspan class="i">K</tspan><tspan dy="4" font-size="12"><tspan class="i">I</tspan></tspan><tspan dy="-4">​</tspan> = <tspan class="i">V</tspan>, <tspan class="i">J</tspan> = ∅ and no strict step occurs. Equal kernels, not injectivity.</text>
+<text x="20" y="486" text-anchor="start" class="note">Provisional; independent review pending (#89).</text>
 </svg>
