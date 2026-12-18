@@ -105,8 +105,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .nav a:hover { color: var(--fg); }
 
-/* On narrow screens the header wraps; let it scroll away instead of covering content. */
-@media (max-width: 40rem) {
+/* Let the header scroll away when the full primary navigation can wrap,
+   so homepage and document anchor targets stay visible. */
+@media (max-width: 60rem) {
   .site-header { position: static; }
   [id] { scroll-margin-top: 0; }
 }
