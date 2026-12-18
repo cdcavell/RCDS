@@ -146,7 +146,7 @@ public sealed class Rcds002EndpointTests(Rcds002EndpointTests.ShippedApplication
         string body = await GetBodyAsync($"/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&depth={depth}&{query}");
 
         Assert.Contains($"all {depth} checked squares commute: yes (finite check; no infinite map is inferred)", body, StringComparison.Ordinal);
-        Assert.Contains("Finitely many squares are not a map of infinite complexes", body, StringComparison.Ordinal);
+        Assert.Contains("Finitely many commuting squares do not establish a map of infinite complexes", body, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -163,7 +163,8 @@ public sealed class Rcds002EndpointTests(Rcds002EndpointTests.ShippedApplication
     {
         string body = await GetBodyAsync("/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&depth=3&target=%5B1%2F2%2C1%5D+(%5B0%2C1%2F2%5D)&arrows=(id0)");
 
-        Assert.Contains("k = 1: ill typed (f_(k-1) = id1, f_k = id0); later squares are not defined", body, StringComparison.Ordinal);
+        Assert.Contains("k = 1: ill typed (f_(k-1) = id1, f_k = id0); later squares were not checked", body, StringComparison.Ordinal);
+        Assert.Contains("inspected 1 of 3 requested squares; candidate is ill typed", body, StringComparison.Ordinal);
         Assert.DoesNotContain("k = 2:", body, StringComparison.Ordinal);
     }
 
@@ -199,12 +200,25 @@ public sealed class Rcds002EndpointTests(Rcds002EndpointTests.ShippedApplication
         Assert.Contains("t dyadic: no", body, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public async Task Digits_DyadicPoint_StaysDyadicUnderDoublingAndHalving()
+    [Theory]
+    [InlineData("7%2F16", "7/8", "7/32")]
+    [InlineData("3%2F4", "3/2", "3/8")]
+    public async Task Digits_DyadicPoint_StaysDyadicUnderDoublingAndHalving(string t, string doubled, string halved)
     {
-        string body = await GetBodyAsync("/Laboratory/Rcds002/Digits?t=7%2F16");
+        string body = await GetBodyAsync($"/Laboratory/Rcds002/Digits?t={t}");
 
-        Assert.Contains("t dyadic: yes; 2t = 7/8 dyadic: yes; t/2 = 7/32 dyadic: yes", body, StringComparison.Ordinal);
+        Assert.Contains($"t dyadic: yes; 2t = {doubled} dyadic: yes; t/2 = {halved} dyadic: yes", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Digits_LongCycle_IsAbbreviatedOnlyInTheTable()
+    {
+        const string cycle = "0000001010001000110111110000110010101100010110110011111101011101110010000011110011010100111010010011";
+        string body = await GetBodyAsync("/Laboratory/Rcds002/Digits?t=1%2F101");
+
+        Assert.Contains($"0.({cycle[..48]}… (100 digits))", body, StringComparison.Ordinal);
+        Assert.Contains($"left choice: 0.({cycle}); value 1/101", body, StringComparison.Ordinal);
+        Assert.Contains($"right choice: 0.({cycle}); value 1/101", body, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -295,6 +309,8 @@ public sealed class Rcds002EndpointTests(Rcds002EndpointTests.ShippedApplication
     [InlineData("/Laboratory/Rcds002/Coalgebras?x0=1&x1=3&u=0&v=2&xi0=0&xi1=L0%2C+Q2%2C+R2", "entry for x = 1: write L or R")]
     [InlineData("/Laboratory/Rcds002/Coalgebras?x0=1&x1=3&u=0&v=2&xi0=0&xi1=L0%2C+L3%2C+R2", "entry for x = 1: write L or R")]
     [InlineData("/Laboratory/Rcds002/Coalgebras?x0=1&x1=3&u=0&v=2&xi0=1&xi1=L0%2C+L2%2C+R2", "ξ0, value at input 0:")]
+    [InlineData("/Laboratory/Rcds002/Coalgebras?x0=1&x1=1&u=0&v=0&xi0=0&xi0=0&xi1=L0", "ξ0 was supplied more than once")]
+    [InlineData("/Laboratory/Rcds002/Coalgebras?x0=1&x1=1&u=0&v=0&xi0=0&xi1=L0&xi1=L0", "ξ1 was supplied more than once")]
     [InlineData("/Laboratory/Rcds002/Comparisons?x=1,1,0", "x")]
     public async Task InvalidInput_IsRejectedAccessibly_WithoutCalculating(string path, string expectedMessage)
     {
@@ -302,6 +318,18 @@ public sealed class Rcds002EndpointTests(Rcds002EndpointTests.ShippedApplication
 
         Assert.Contains("role=\"alert\"", body, StringComparison.Ordinal);
         Assert.Contains(expectedMessage, body, StringComparison.Ordinal);
+        Assert.Contains("aria-invalid=\"true\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"result-title\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("Reproducibility details", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ExcludedCarrier_OverlongStructureField_IsRejected()
+    {
+        string body = await GetBodyAsync($"/Laboratory/Rcds002/Coalgebras?x0=1&x1=1&u=0&v=0&xi0=0&xi1={new string('0', 101)}");
+
+        Assert.Contains("role=\"alert\"", body, StringComparison.Ordinal);
+        Assert.Contains("ξ1 is longer than 100 characters", body, StringComparison.Ordinal);
         Assert.Contains("aria-invalid=\"true\"", body, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"result-title\"", body, StringComparison.Ordinal);
         Assert.DoesNotContain("Reproducibility details", body, StringComparison.Ordinal);

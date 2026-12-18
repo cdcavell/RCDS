@@ -8,7 +8,7 @@
 <p class="eyebrow">RCDS-002 · Explorer C1</p>
 <h1>Digits of rational points</h1>
 <p class="lead">
-    The structure map ι of (I, ι) doubles: ι<sub>1</sub>(t) = 2t lies in the first copy of [0, 1] when 2t ≤ 1 (digit 0, next point 2t) and in the
+    Under the identification G(I)<sub>1</sub> ≅ [0, 2], the structure map ι of (I, ι) doubles: ι<sub>1</sub>(t) = 2t lies in the first copy of [0, 1] when 2t ≤ 1 (digit 0, next point 2t) and in the
     second when 2t ≥ 1 (digit 1, next point 2t − 1). At 2t = 1 it lies in both, and a choice is made. Iterating gives the binary digits that
     G4 uses to build the unique map into (I, ι). For a rational t the orbit is eventually periodic, so the digits and their value are exact.
 </p>
@@ -77,7 +77,7 @@
             <dd>2t = @Rcds002Laboratory.Rational(result.Doubled) (dyadic: @(result.Doubled.IsDyadic ? "yes" : "no")); t/2 = @Rcds002Laboratory.Rational(result.Halved) (dyadic: @(result.Halved.IsDyadic ? "yes" : "no"))</dd>
         </dl>
         <ul class="lab-notes">
-            <li>The dyadic rationals in [0, 1] are closed under doubling and halving, so they carry a fixed point (J, ι<sub>J</sub>) of G. It is not terminal: any map (I, ι) → (J, ι<sub>J</sub>) would have to send t to its digit value, and for t = 1/3 that value, 1/3, is not dyadic.</li>
+            <li>Doubling gives a bijection from the dyadic rationals in [0, 1] to those in [0, 2], with inverse halving. The digit-map step returns to [0, 1] by using 2t on the left or 2t − 1 on the right. The restricted interval therefore carries a fixed point (J, ι<sub>J</sub>) of G. It is not terminal: any map (I, ι) → (J, ι<sub>J</sub>) would have to send t to its digit value, and for t = 1/3 that value, 1/3, is not dyadic.</li>
             <li>A single rational orbit shows one value of the digit map; it is not the uniqueness or existence argument of G4.</li>
         </ul>
     </section>
@@ -88,6 +88,6 @@
     <h2 id="limits-title">Limitations</h2>
     <ul>
         <li>Only rational t with denominator at most @Rcds002Limits.MaxDenominator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture). Irrational points have aperiodic digits and are covered by the record's argument only.</li>
-        <li>Long repeating groups are shown to @Rcds002Limits.MaxShownDigits digits; the exact value always uses the whole group.</li>
+        <li>Long repeating groups are abbreviated to @Rcds002Limits.MaxShownDigits digits in the table; the reproducibility details include the complete group, and the exact value always uses it.</li>
     </ul>
 </section>

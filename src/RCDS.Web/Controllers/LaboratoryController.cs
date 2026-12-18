@@ -607,9 +607,14 @@ public sealed class LaboratoryController : Controller
         Rcds002CoalgebraResult result;
         if (!carrier!.IsInC)
         {
-            // ξ is typed by G(X), which the record defines as a coalgebra target only on objects of C.
+            // This explorer does not interpret ξ outside C, but the submitted fields must still be bounded and single-valued.
             form.Retain("xi0", "ξ0");
             form.Retain("xi1", "ξ1");
+            if (!form.IsValid)
+            {
+                return View(new LaboratoryPageViewModel<Rcds002CoalgebraResult> { Form = form });
+            }
+
             result = Rcds002Laboratory.CoalgebraOutsideC(carrier);
         }
         else

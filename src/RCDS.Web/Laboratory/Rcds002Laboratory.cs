@@ -185,14 +185,15 @@ public static class Rcds002Laboratory
         return enclosure.IsSingleton ? "{" + Rational(enclosure.Low) + "}" : "[" + Rational(enclosure.Low) + ", " + Rational(enclosure.High) + "]";
     }
 
-    /// <summary>Writes eventually periodic digits as <c>0.p₁…p_k(c₁…c_l)</c>, abbreviating a long repeating group.</summary>
+    /// <summary>Writes eventually periodic digits as <c>0.p₁…p_k(c₁…c_l)</c>, optionally abbreviating a long repeating group.</summary>
     /// <param name="digits">The digits.</param>
+    /// <param name="abbreviate">Whether a long repeating group should be abbreviated for display.</param>
     /// <returns>The digits as text.</returns>
-    public static string DigitString(EventuallyPeriodicDigits digits)
+    public static string DigitString(EventuallyPeriodicDigits digits, bool abbreviate = true)
     {
         ArgumentNullException.ThrowIfNull(digits);
         string prefix = string.Concat(digits.Prefix);
-        string cycle = digits.Cycle.Count <= Rcds002Limits.MaxShownDigits
+        string cycle = !abbreviate || digits.Cycle.Count <= Rcds002Limits.MaxShownDigits
             ? string.Concat(digits.Cycle)
             : string.Concat(digits.Cycle.Take(Rcds002Limits.MaxShownDigits)) + $"… ({digits.Cycle.Count} digits)";
         return "0." + prefix + "(" + cycle + ")";

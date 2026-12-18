@@ -57,7 +57,9 @@ public static class Rcds002Reproducibility
             if (result.Squares is { } squares)
             {
                 lines.AddRange(squares.Select(SquareLine));
-                lines.Add($"all {result.Depth} checked squares commute: {YesNo(result.AllSquaresCommute)} (finite check; no infinite map is inferred)");
+                lines.Add(squares.Count < result.Depth
+                    ? $"inspected {squares.Count} of {result.Depth} requested squares; candidate is ill typed; later squares were not checked"
+                    : $"all {result.Depth} checked squares commute: {YesNo(result.AllSquaresCommute)} (finite check; no infinite map is inferred)");
             }
         }
 
@@ -76,8 +78,8 @@ public static class Rcds002Reproducibility
             "Digits of rational points of (I, iota) (G4, G5(ii))",
             [
                 $"t = {Rcds002Laboratory.Rational(result.Value)}",
-                $"left choice: {Rcds002Laboratory.DigitString(result.Left.Digits)}; value {Rcds002Laboratory.Rational(result.Left.Digits.Value)}",
-                $"right choice: {Rcds002Laboratory.DigitString(result.Right.Digits)}; value {Rcds002Laboratory.Rational(result.Right.Digits.Value)}",
+                $"left choice: {Rcds002Laboratory.DigitString(result.Left.Digits, abbreviate: false)}; value {Rcds002Laboratory.Rational(result.Left.Digits.Value)}",
+                $"right choice: {Rcds002Laboratory.DigitString(result.Right.Digits, abbreviate: false)}; value {Rcds002Laboratory.Rational(result.Right.Digits.Value)}",
                 $"choices differ: {YesNo(result.ChoicesDiffer)}; both values equal t: {YesNo(result.BothValuesEqualInput)}",
                 $"t dyadic: {YesNo(result.Value.IsDyadic)}; 2t = {Rcds002Laboratory.Rational(result.Doubled)} dyadic: {YesNo(result.Doubled.IsDyadic)}; "
                     + $"t/2 = {Rcds002Laboratory.Rational(result.Halved)} dyadic: {YesNo(result.Halved.IsDyadic)}",
@@ -111,8 +113,8 @@ public static class Rcds002Reproducibility
         if (result.IsMapInC)
         {
             lines.AddRange(result.Rows.Select(row =>
-                $"x = {row.Element}: xi1(x) = {row.Image} ({row.Representations}); left {Rcds002Laboratory.DigitString(row.Left)}, "
-                    + $"right {Rcds002Laboratory.DigitString(row.Right)}; f1(x) = {Rcds002Laboratory.Rational(row.Value)}"));
+                $"x = {row.Element}: xi1(x) = {row.Image} ({row.Representations}); left {Rcds002Laboratory.DigitString(row.Left, abbreviate: false)}, "
+                    + $"right {Rcds002Laboratory.DigitString(row.Right, abbreviate: false)}; f1(x) = {Rcds002Laboratory.Rational(row.Value)}"));
             lines.Add($"choice independent: {YesNo(result.ChoiceIndependent == true)}; morphism into (I, iota): {YesNo(result.IsMorphism == true)}; "
                 + $"xi invertible (fixed point): {YesNo(result.IsInvertible == true)}");
         }
@@ -172,7 +174,7 @@ public static class Rcds002Reproducibility
                 + $"{Rcds002InputParser.SectorName(square.Left!.Value)}; f_(k-1) . m = {Rcds002InputParser.ArrowName(square.Previous)} . "
                 + $"{Rcds002InputParser.SectorName(square.Source)} = {Rcds002InputParser.SectorName(square.Right!.Value)}; commutes: {YesNo(square.Commutes)}"
             : $"  k = {square.Index}: ill typed (f_(k-1) = {Rcds002InputParser.ArrowName(square.Previous)}, f_k = {Rcds002InputParser.ArrowName(square.Current)}); "
-                + "later squares are not defined";
+                + "later squares were not checked";
 
     private static string Build(string request, string demonstration, IEnumerable<string> lines)
     {

@@ -69,11 +69,11 @@
             else
             {
                 <p class="lab-verdict @(result.AllSquaresCommute ? "lab-pass" : "lab-fail")">
-                    <strong>@(result.AllSquaresCommute ? $"All {result.Depth} checked squares commute." : "A checked square fails.")</strong>
+                    <strong>@(result.AllSquaresCommute ? $"All {result.Depth} checked squares commute." : squares.Any(square => !square.IsTyped) ? "The candidate map is ill typed." : "A checked square fails.")</strong>
                     Arrows @Rcds002Laboratory.Sequence(result.Arrows!), with f<sub>0</sub> = id<sub>1</sub>. Each square is m′<sub>k</sub> · f<sub>k</sub> = f<sub>k−1</sub> · m<sub>k</sub> (pp. 35, 71).
                     @if (result.AllSquaresCommute)
                     {
-                        <text>Finitely many squares are not a map of infinite complexes; the record checks every index by hand for (29)–(33).</text>
+                        <text>Finitely many commuting squares do not establish a map of infinite complexes; the record checks every index by hand for (29)–(33).</text>
                     }
                 </p>
                 <div class="lab-table-wrap">
@@ -95,7 +95,7 @@
                                     }
                                     else
                                     {
-                                        <td colspan="3">Ill typed: f<sub>k−1</sub> = @Rcds002InputParser.ArrowName(square.Previous) and f<sub>k</sub> = @Rcds002InputParser.ArrowName(square.Current) do not have the domains and codomains this square needs; later squares are not defined.</td>
+                                        <td colspan="3">Ill typed: f<sub>k−1</sub> = @Rcds002InputParser.ArrowName(square.Previous) and f<sub>k</sub> = @Rcds002InputParser.ArrowName(square.Current) do not have the domains and codomains this square needs; subsequent squares were not checked.</td>
                                     }
                                 </tr>
                             }

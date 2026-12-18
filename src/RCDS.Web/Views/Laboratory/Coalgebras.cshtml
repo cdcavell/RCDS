@@ -15,7 +15,7 @@
 <p class="lead">
     A G-coalgebra (X, ξ) is an object X of C with a map ξ : X → G(X) in C: ξ<sub>0</sub> : X<sub>0</sub> → X<sub>0</sub> and
     ξ<sub>1</sub> : X<sub>1</sub> → G(X)<sub>1</sub> with ξ<sub>1</sub>(u a) = i<sub>L</sub>(u(ξ<sub>0</sub> a)) and ξ<sub>1</sub>(v a) = i<sub>R</sub>(v(ξ<sub>0</sub> a)).
-    Reading which copy each iterate of ξ<sub>1</sub> lands in gives binary digits, and G4 shows that their value f<sub>1</sub>(x) = Σ d<sub>n</sub> 2<sup>−n</sup>
+    At each step choose a representative ξ<sub>1</sub>(x) = i<sub>L</sub>(y) or i<sub>R</sub>(y), record digit 0 or 1 respectively, and continue from y. G4 shows that the digits' value f<sub>1</sub>(x) = Σ d<sub>n</sub> 2<sup>−n</sup>
     defines the unique coalgebra map into (I, ι).
 </p>
 <p class="lab-sources">
@@ -49,7 +49,7 @@
         <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=3&amp;u=0&amp;v=2&amp;xi0=0&amp;xi1=L0%2C+L2%2C+R2">Overlap: ξ<sub>1</sub>(1) = i<sub>L</sub>(2) = i<sub>R</sub>(0); digits 0111… and 1000…, f<sub>1</sub>(1) = 1/2 both ways (G6)</a></li>
         <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=4&amp;u=0&amp;v=3&amp;xi0=0&amp;xi1=L0%2C+L2%2C+R1%2C+R3">Two-cycle: f<sub>1</sub> = (0, 1/3, 2/3, 1) (G6)</a></li>
         <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=0&amp;x1=0&amp;u=&amp;v=&amp;xi0=&amp;xi1=">E = (∅ ⇉ ∅): the one coalgebra structure is invertible, a fixed point that is not terminal (G5(i))</a></li>
-        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=1&amp;u=0&amp;v=0&amp;xi0=0&amp;xi1=L0">T = ({⋆} ⇉ {⋆}): excluded from C; G(T) ≅ T is terminal among all diagrams instead (G5(iii))</a></li>
+        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=1&amp;u=0&amp;v=0&amp;xi0=0&amp;xi1=L0">T = ({⋆} ⇉ {⋆}): excluded from C; in the larger category, T and G(T) are terminal diagrams, and the unique structure map makes T a terminal G-coalgebra (G5(iii))</a></li>
         <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=3&amp;u=0&amp;v=2&amp;xi0=0&amp;xi1=R0%2C+L2%2C+R2">Not a map in C: ξ<sub>1</sub>(u ⋆) must be i<sub>L</sub>(0), not i<sub>R</sub>(0)</a></li>
     </ul>
 </section>
