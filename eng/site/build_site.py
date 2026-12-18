@@ -76,6 +76,10 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS-002 review packet: Freyd's interval theorem in sets (Leinster 2011, Theorem 2.1), Lemma P, "
         "G1–G6 and two bounded comparisons. Provisional draft arguments; independent human review invited (#141)."
     ),
+    "docs/rcds-003-review-packet.md": (
+        "Commit-pinned RCDS-003 review packet: product endofunctor on sets, P1–P6, source locators, fixed "
+        "points and universal properties. Provisional draft arguments; independent human review invited (#104)."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."

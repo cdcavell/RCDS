@@ -640,6 +640,26 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertIn("https://github.com/cdcavell/RCDS/issues/141", text)
         assert_internal_links_resolve(self, self.out, page)
 
+    def test_rcds003_packet(self) -> None:
+        page = "docs/rcds-003-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = self.PINNED + "RCDS-003.md"
+        for anchor in ("definitions-and-assumptions", "prior-literature",
+                       "draft-derivations-issue-103-2026-12-16", "p1-the-product-functor-is-an-endofunctor",
+                       "p2-the-empty-algebra-is-initial", "p3-the-one-point-coalgebra-is-terminal",
+                       "p4-finite-fixed-points", "p5-the-cantor-pairing-fixed-point-on-the-natural-numbers",
+                       "p6-no-canonical-fixed-point-under-definition-43", "exact-validation-cases-issue-103",
+                       "failed-approach-testing-terminality-against-the-one-point-coalgebra-alone",
+                       "draft-conclusion-and-stopping-point", "limitations-and-open-steps", "review-status"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/104"', html_text)
+        self.assertIn('href="rcds-003-review-packet.html"', self.html)
+        self.assertIn('href="rcds-003-review-packet.html#how-to-submit-a-review"', self.html)
+        self.assertIn('href="docs/rcds-003-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        assert_internal_links_resolve(self, self.out, page)
+
     def test_states_provisional_status_and_what_does_not_count(self) -> None:
         text = " ".join(self.html.split())
         for phrase in ("No RCDS finding has been independently validated", "AI assistance", "partial coverage",
