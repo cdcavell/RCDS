@@ -24,7 +24,7 @@
       <nav aria-label="Primary">
         <ul class="nav">
           <li><a href="#start-here">Start here</a></li>
-          <li><a href="docs/alpha-5-review-packet.html">Review</a></li>
+          <li><a href="#review-in-15-minutes">Review</a></li>
           <li><a href="#investigations">Investigations</a></li>
           <li><a href="docs/paper/preprint.html">Preprint</a></li>
           <li><a href="#laboratory">Laboratory</a></li>
@@ -50,11 +50,81 @@
         <p class="status-note"><strong>Current status:</strong> four active investigations and no independently validated findings. Every mathematical outcome summarized on this site is provisional; <strong>the required independent human mathematical review remains outstanding</strong>. The formula and the guiding line above are research motivation, not established results.</p>
         <div class="actions">
           <a class="button primary" href="#start-here">Start here</a>
-          <a class="button" href="docs/alpha-5-review-packet.html">Review one obligation</a>
+          <a class="button" href="#review-in-15-minutes">Review one obligation</a>
           <a class="button" href="research-status.html">Research status</a>
           <a class="button" href="docs/paper/preprint.html">Living preprint</a>
           <a class="button" href="#laboratory">Laboratory guide</a>
           <a class="button" href="https://github.com/cdcavell/RCDS">View the repository</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="review-in-15-minutes" class="section alt" aria-labelledby="review-in-15-minutes-title">
+      <div class="wrap">
+        <h2 id="review-in-15-minutes-title">Review one obligation in 15 minutes</h2>
+        <p>You do not need to read the whole programme, install anything or run any software to start an independent mathematical review. Each route below is one bounded proof obligation in the commit-pinned <a href="docs/alpha-5-review-packet.html">alpha-5 review packet</a> (snapshot <a href="https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960"><code>22d0813</code></a>, tag <a href="https://github.com/cdcavell/RCDS/tree/v0.0.0-alpha-5"><code>v0.0.0-alpha-5</code></a>); the obligation links are immutable permalinks to that commit. The packet lists every other obligation if none of these fits.</p>
+        <div class="grid two pairs">
+          <article>
+            <h3>RCDS-001 Q4: guarded stream recursion</h3>
+            <dl class="summary">
+              <dt>Background needed</dt>
+              <dd>Elementary category theory: natural transformations between descending chains of sets (chain maps), stream coalgebras, proof by induction.</dd>
+              <dt>Read first</dt>
+              <dd><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#definitions-and-assumptions">RCDS-001 definitions</a>: the chain with stages <em>R</em><sup><em>i</em></sup>, truncation and the guard A1; then Q1 (<code>next</code>) and Q2 (chain maps as prefix-causal stream functions).</dd>
+              <dt>Check</dt>
+              <dd>Stage-zero base, inductive construction and naturality, uniqueness, the single guard (A1) and the stream-level solution. Not the general trace axioms.</dd>
+            </dl>
+            <p><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q4-exactly-one-guarded-solution">RCDS-001 Q4 at the pinned commit</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/122">Review issue #122</a></p>
+          </article>
+          <article>
+            <h3>RCDS-003 P2: initial algebra</h3>
+            <dl class="summary">
+              <dt>Background needed</dt>
+              <dd>Elementary category theory: algebras for an endofunctor, initial objects; empty-set and empty-function conventions.</dd>
+              <dt>Read first</dt>
+              <dd><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#definitions-and-assumptions">RCDS-003 definitions</a>: conventions C1, C2 and E1, algebra and algebra morphism.</dd>
+              <dt>Check</dt>
+              <dd>Existence and uniqueness of a morphism from the empty algebra to every algebra, including an empty carrier.</dd>
+            </dl>
+            <p><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p2-the-empty-algebra-is-initial">RCDS-003 P2 at the pinned commit</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/104">Review issue #104</a></p>
+          </article>
+          <article>
+            <h3>RCDS-005 P2: norm preservation</h3>
+            <dl class="summary">
+              <dt>Background needed</dt>
+              <dd>Functional analysis: the sequence space &#8467;<sup>2</sup>, convergent series and subsequences, Hilbert direct sums.</dd>
+              <dt>Read first</dt>
+              <dd><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#definitions-and-assumptions">RCDS-005 definitions</a>: D2 to D4 and background B2; then P1 (square summability).</dd>
+              <dt>Check</dt>
+              <dd>Partial-sum argument under the direct-sum norm, the auxiliary inner-product argument and the counterexample for the other product norms. No originality is asserted.</dd>
+            </dl>
+            <p><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p2-norm-preservation">RCDS-005 P2 at the pinned commit</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/21">Review issue #21</a></p>
+          </article>
+          <article>
+            <h3>RCDS-006 P2: finite common-kernel reduction</h3>
+            <dl class="summary">
+              <dt>Background needed</dt>
+              <dd>Finite-dimensional linear algebra: subspaces, kernels, dimension.</dd>
+              <dt>Read first</dt>
+              <dd><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#definitions-and-assumptions">RCDS-006 definitions</a>: D1 to D4; then P1 (joint injectivity) and the cited Axler 2.37 and 2.39.</dd>
+              <dt>Check</dt>
+              <dd>Strict dimension descent, termination, exact common kernel and the bound dim&nbsp;<em>V</em> &minus; dim&nbsp;<em>K</em>; boundary cases (empty family, <em>K</em> = <em>V</em>) and sharpness.</dd>
+            </dl>
+            <p><a href="https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel">RCDS-006 P2 at the pinned commit</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/89">Review issue #89</a></p>
+          </article>
+        </div>
+        <h3>Steps</h3>
+        <ol class="steps">
+          <li>Pick one obligation: a route above or any row of the packet.</li>
+          <li>Read only the definitions, earlier obligations and source locators that it cites. Nothing else in the programme is needed.</li>
+          <li>Inspect the argument: hypotheses, each step, boundary cases and the limits it states.</li>
+          <li>Post a scoped disposition on the review issue, as the packet's <a href="docs/alpha-5-review-packet.html#how-to-submit-a-review">How to submit a review</a> section describes: reviewed commit and obligation, your qualifications and independence, outcome with reasoning, limitations and what you left unchecked, and disclosure of any AI assistance. That section is the only statement of the submission requirements.</li>
+        </ol>
+        <p class="note"><strong>About the estimate.</strong> Fifteen minutes is an orientation estimate for choosing an obligation and starting to read it. It is not a promise that a review can be completed, or would be adequate, in that time. Proof-reading needs no software; reproduce the finite checks only if they help (see the packet). Posting on an issue needs a GitHub account; the packet says how to arrange a review privately instead.</p>
+        <p class="note"><strong>What a review counts as.</strong> A one-obligation review is recorded as partial coverage. It does not close or accept the investigation, and the four full review gates stay open. Supported, corrected, unresolved and refuted outcomes are equally welcome: a correction, a gap or a refutation is a useful research result.</p>
+        <div class="actions">
+          <a class="button primary" href="docs/alpha-5-review-packet.html">Alpha-5 review packet</a>
+          <a class="button" href="contributing.html">How to contribute</a>
         </div>
       </div>
     </section>
@@ -114,11 +184,7 @@
           </article>
         </div>
         <h3 id="review-route">Review route</h3>
-        <p>Independent human review is the current priority. Choose <strong>one</strong> proof obligation from the commit-pinned review packet, which gives a scoped target for every obligation, typed construction cards and reproduction commands, and report on that investigation's review issue. A one-obligation review counts as partial coverage, not acceptance; positive, negative, corrected and inconclusive outcomes are all welcome.</p>
-        <div class="actions">
-          <a class="button primary" href="docs/alpha-5-review-packet.html">Alpha-5 review packet</a>
-          <a class="button" href="contributing.html">How to contribute</a>
-        </div>
+        <p>Independent human review is the current priority. Start with <a href="#review-in-15-minutes">Review one obligation in 15 minutes</a> above, or choose any obligation from the commit-pinned <a href="docs/alpha-5-review-packet.html">alpha-5 review packet</a>, which also has typed construction cards and reproduction commands.</p>
       </div>
     </section>
 

@@ -397,6 +397,34 @@ class HomepageTests(unittest.TestCase):
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
         self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 4)
 
+    def test_fifteen_minute_review_routes(self) -> None:
+        """Issue #146: four pinned routes near the top of the homepage and README, checked against the packet."""
+        repo = Path(__file__).resolve().parents[2]
+        packet = (repo / "docs" / "alpha-5-review-packet.md").read_text(encoding="utf-8")
+        readme = (repo / "README.md").read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/"
+        routes = (("RCDS-001", "q4-exactly-one-guarded-solution", 122), ("RCDS-003", "p2-the-empty-algebra-is-initial", 104),
+                  ("RCDS-005", "p2-norm-preservation", 21), ("RCDS-006", "p2-finite-reduction-preserving-the-common-kernel", 89))
+        start = self.html.index('id="review-in-15-minutes"')
+        self.assertLess(start, self.html.index('id="start-here"'))
+        section = self.html[start:self.html.index("</section>", start)]
+        readme_start = readme.index("## Review one obligation in 15 minutes")
+        self.assertLess(readme_start, readme.index("## Start here"))
+        readme_section = readme[readme_start:readme.index("## Start here")]
+        for page, text in (("index.html", section), ("README.md", readme_section)):
+            for record, anchor, issue in routes:
+                with self.subTest(page=page, record=record):
+                    obligation = f"{pinned}{record}.md#{anchor}"
+                    review = f"https://github.com/cdcavell/RCDS/issues/{issue}"
+                    self.assertIn(obligation, packet)
+                    self.assertIn(review, packet)
+                    self.assertIn(obligation, text)
+                    self.assertIn(review, text)
+            for phrase in ("orientation estimate", "partial coverage", "How to submit a review", "AI assistance"):
+                self.assertIn(phrase, text, (page, phrase))
+        self.assertIn('href="docs/alpha-5-review-packet.html#how-to-submit-a-review"', section)
+        self.assertIn("(docs/alpha-5-review-packet.md#how-to-submit-a-review)", readme_section)
+
     def test_internal_links_and_anchors_resolve(self) -> None:
         for page in ("index.html", "docs/software-laboratory.html"):
             with self.subTest(page=page):
