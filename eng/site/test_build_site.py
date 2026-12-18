@@ -644,6 +644,36 @@ class IndependentReviewTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
+class BrowserLaboratoryAssessmentTests(unittest.TestCase):
+    """Issue #150: publish the decision record without implying implementation."""
+
+    PAGE = "docs/browser-laboratory-assessment.html"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+
+    def test_published_and_linked(self) -> None:
+        self.assertIn('href="browser-laboratory-assessment.html"',
+                      (self.out / "docs" / "software-laboratory.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{self.PAGE}</loc>",
+                      (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+    def test_assessment_and_evidence_boundary(self) -> None:
+        text = " ".join(self.html.split())
+        self.assertIn("Assessment only.", text)
+        self.assertIn("No change now (option C).", text)
+        self.assertIn("not independently reproduced checks", text)
+        self.assertIn("not evidence that installation is not a barrier", text)
+        self.assertIn("No error/input-limit parity or all-four-explorer parity was demonstrated.", text)
+        self.assertIn("https://github.com/cdcavell/RCDS/commit/c81fa38a9b0c4b4783b78b0068802336e9f0c308", text)
+
+
 def assert_internal_links_resolve(test: unittest.TestCase, out: Path, page: str) -> None:
     """Assert that every relative link on a built page reaches a file and, if given, an anchor."""
     import html as html_module
