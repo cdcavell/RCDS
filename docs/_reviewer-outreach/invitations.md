@@ -61,6 +61,26 @@ Common facts used below, all taken from the [alpha-5 review packet](../alpha-5-r
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
+## RCDS-002 (category theory and coalgebra)
+
+Not sent; use only after the maintainer authorizes a channel. Links point to commit `f4b8594c9d176745653d5eb707d5103fb7f588cd`.
+
+> **Subject:** Request for independent review of a reproduction of Freyd's interval theorem (terminal coalgebras in Set)
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-002, reproduces Theorem 2.1 of Leinster's *A general theory of self-similarity* (attributed there to Freyd): in the category of sets, the unit interval with its two endpoints and the doubling map is the terminal coalgebra for the gluing functor on pairs of sets with two disjoint injective endpoint maps. The record also contains two bounded comparisons with other RCDS constructions. I am looking for someone independent to check one or more parts.
+>
+> - Review packet, with every part as a pinned link, what to check and what is excluded: <https://cdcavell.github.io/RCDS/docs/rcds-002-review-packet.html>
+> - Suggested start: G4, terminality by binary digits, with a separate uniqueness argument: <https://github.com/cdcavell/RCDS/blob/f4b8594c9d176745653d5eb707d5103fb7f588cd/docs/investigations/RCDS-002.md#g4-terminality-theorem-21>
+> - Review issue: <https://github.com/cdcavell/RCDS/issues/141>
+>
+> **Background expected:** functors, coalgebras and terminal objects, pushouts of sets, binary expansions. No software is needed.
+>
+> **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. The result is expected to be standard; no originality is claimed. Corrections, refutations and inconclusive reviews are all welcome and are recorded as results.
+>
+> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; the packet's *How to submit a review* section has the details, including a private alternative.
+>
+> Thank you for considering it. *(This message was drafted with AI assistance.)*
+
 ## General version
 
 For people the maintainer already knows, or a seminar or reading-group list the maintainer belongs to.

@@ -10,7 +10,7 @@ The milestones after the current release are proposals, not commitments. The res
 | 0.0.0-alpha-3 | Initial computational implementation | Released |
 | 0.0.0-alpha-4 | Initial simulation and experimental capabilities | Released |
 | 0.0.0-alpha-5 | RCDS-001 causal morphisms and recursion | Milestone complete |
-| 0.0.0-alpha-6 | RCDS-002 self-similarity and reversible composition | In progress: activated 2026-12-18 for one bounded reproduction (#138) |
+| 0.0.0-alpha-6 | RCDS-002 self-similarity and reversible composition | In progress: activated 2026-12-18; bounded draft reproduction (#138) complete; open for independent review (#141) |
 | 0.1.0-alpha | First integrated experimental research framework | Proposed |
 
 The [working paper](paper/README.md) grows alongside these milestones. Since 2026-12-17 it is a [living preprint](paper/preprint.md) that summarizes the active investigation records, labelled as provisional, and is revised as the records change. Its sections follow the research rather than the version numbers; a revision of the living preprint is not a release, and a finalized PDF ([#134](https://github.com/cdcavell/RCDS/issues/134)) is a separate, deferred deliverable.

@@ -68,6 +68,10 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS alpha-5 review packet: 21 bounded proof obligations, typed construction cards and "
         "reproduction commands. Provisional draft results; independent human review invited."
     ),
+    "docs/rcds-002-review-packet.md": (
+        "Commit-pinned RCDS-002 review packet: Freyd's interval theorem in sets (Leinster 2011, Theorem 2.1), Lemma P, "
+        "G1–G6 and two bounded comparisons. Provisional draft arguments; independent human review invited (#141)."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."

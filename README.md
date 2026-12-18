@@ -71,7 +71,7 @@ Independent review is the current priority. Start with [Review one obligation in
 | ID | Investigation | Status |
 | --- | --- | --- |
 | RCDS-001 | [Causal morphisms and recursion](docs/investigations/RCDS-001.md) | Active: open for independent review ([#122](https://github.com/cdcavell/RCDS/issues/122)); bounded draft reproduction completed |
-| RCDS-002 | [Self-similarity and reversible composition](docs/investigations/RCDS-002.md) | Active: bounded reproduction ([#138](https://github.com/cdcavell/RCDS/issues/138)); G1–G6 drafted, provisional |
+| RCDS-002 | [Self-similarity and reversible composition](docs/investigations/RCDS-002.md) | Active: open for independent review ([#141](https://github.com/cdcavell/RCDS/issues/141)); G1–G6 drafted, provisional |
 | RCDS-003 | [Endofunctor fixed points](docs/investigations/RCDS-003.md) | Active: open for independent review ([#104](https://github.com/cdcavell/RCDS/issues/104)); bounded draft reproduction completed |
 | RCDS-004 | Causal orders and spacetime | Planned |
 | RCDS-005 | [Ordered Hilbert-space unfolding](docs/investigations/RCDS-005.md) | Active: open for independent review ([#21](https://github.com/cdcavell/RCDS/issues/21)) |
@@ -80,7 +80,7 @@ Independent review is the current priority. Start with [Review one obligation in
 
 The [register](RESEARCH_STATUS.md#investigation-register) sets these statuses and lists sources and next steps. [Investigation planning](RESEARCH_STATUS.md#investigation-planning) gives the current document for each investigation: the five active records, and the two remaining preliminary planning drafts, which are not investigation records and state no findings. The [RCDS-001](docs/rcds-001-preliminary-definitions.md), [RCDS-002](docs/rcds-002-preliminary-definitions.md), [RCDS-003](docs/rcds-003-preliminary-definitions.md) and [RCDS-006](docs/rcds-006-preliminary-definitions.md) preparation documents are retained as historical scope and source-check provenance.
 
-**Gates.** The four investigations already open for independent review keep their full independent human review gates (#122, #104, #21, #89), and accepted findings reach the working paper only through a separate integration step (for RCDS-005, issue #23). RCDS-002 is active for one bounded reproduction approved by the maintainer on 2026-12-18 (#138; its review gate is #141), in parallel with the reviews; no review or acceptance gate is waived. Infrastructure stays frozen unless an active research need exposes a gap. The decisions behind each gate, including activation dates, verified source locators and what each investigation imports, are in the [current priority](RESEARCH_STATUS.md#current-priority).
+**Gates.** All five active investigations keep their full independent human review gates (#122, #104, #21, #89 and, for RCDS-002, #141), and accepted findings reach the working paper only through a separate integration step (for RCDS-005, issue #23). RCDS-002, activated by the maintainer on 2026-12-18 for one bounded reproduction (#138), completed its draft arguments and is now open for independent review under #141, with its own [review packet](docs/rcds-002-review-packet.md); no review or acceptance gate is waived. Infrastructure stays frozen unless an active research need exposes a gap. The decisions behind each gate, including activation dates, verified source locators and what each investigation imports, are in the [current priority](RESEARCH_STATUS.md#current-priority).
 
 **What is not claimed.** At present the repository records:
 

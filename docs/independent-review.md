@@ -2,7 +2,7 @@
 
 > **Invitation.** RCDS asks for independent human review of single, bounded proof obligations. **No RCDS finding has been independently validated**: the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by the maintainer, none of which has supplied an attributable independent human assessment in the investigation records. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is not a claim of peer review.
 
-RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from the four investigations with draft results in the alpha-5 review packet. RCDS-002 is active for a bounded reproduction and now has provisional draft arguments; its future independent review is tracked under [#141](https://github.com/cdcavell/RCDS/issues/141) and is not part of this call. This page is the stable address for that request: it points to the current commit-pinned review packet and the four review issues, and is updated as the review status changes or a new packet replaces the current one.
+RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from the four investigations with draft results in the alpha-5 review packet. RCDS-002, activated after alpha-5, is open for independent review under [#141](https://github.com/cdcavell/RCDS/issues/141) with its own commit-pinned packet; see [RCDS-002 review](#rcds-002-review) below. This page is the stable address for that request: it points to the current commit-pinned review packet and the four review issues, and is updated as the review status changes or a new packet replaces the current one.
 
 ## Current review packet
 
@@ -43,6 +43,10 @@ RCDS-001, review issue [#122](https://github.com/cdcavell/RCDS/issues/122), and 
 RCDS-006, review issue [#89](https://github.com/cdcavell/RCDS/issues/89). Background: finite-dimensional real vector spaces, linear maps, kernels and dimension.
 
 [P2 finite reduction preserving the common kernel](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel) · [P1](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p1-product-linearity-and-joint-injectivity) · [P3](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p3-individually-non-injective-observations-may-jointly-separate)
+
+## RCDS-002 review
+
+RCDS-002 reproduces Freyd's interval theorem in the category of sets: the unit interval with its endpoints and the doubling map is the universal solution (terminal coalgebra) of Freyd's interval system, Leinster (2011), Theorem 2.1. It came after the alpha-5 release, so it has its own packet: the [RCDS-002 independent mathematical review packet](rcds-002-review-packet.md), pinned to commit [`f4b8594`](https://github.com/cdcavell/RCDS/commit/f4b8594c9d176745653d5eb707d5103fb7f588cd). It lists Lemma P, G1–G6 and the two bounded comparisons (with RCDS-005 and RCDS-003) as separately reviewable parts, with exclusions and questions for the reviewer. Background: categories and functors, coalgebras and terminal objects, pushouts of sets, binary expansions of reals. Review issue: [#141](https://github.com/cdcavell/RCDS/issues/141). Submission and independence requirements are the same as for the alpha-5 packet.
 
 ## What a review counts as
 
