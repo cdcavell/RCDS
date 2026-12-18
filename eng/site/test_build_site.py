@@ -602,7 +602,7 @@ class IndependentReviewTests(unittest.TestCase):
         for rendered in (packet, self.html):
             self.assertIn(f'href="{disposition}"', rendered)
             self.assertIn("reproduction (provisional)", rendered)
-        self.assertIn("At the alpha-5 snapshot", packet)
+        self.assertIn("Provisional at the alpha-5 snapshot", packet)
         record_page = "docs/investigations/RCDS-006.html"
         record = (self.out / record_page).read_text(encoding="utf-8")
         self.assertIn('href="https://github.com/cdcavell/RCDS/actions/runs/49834395313"', record)
