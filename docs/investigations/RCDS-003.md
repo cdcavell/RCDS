@@ -203,6 +203,8 @@ The AI-assisted check covered typing of every map, the empty conventions, the di
 | L1 verification-record review (PR #112) | OpenAI ChatGPT (AI-assisted review) | 2026-12-16 | Compared the recorded locators, coordinate convention and maintainer verification against the reference and disposition comments on #103; clarified direct links and the remaining administrative step. Not independent mathematical review. |
 | Independent mathematical review | Not assigned; tracked in #104 | Not started | Pending. Requested for P1–P6, the validation cases, the claim classifications and lookup L1. The [RCDS-003 review packet](../rcds-003-review-packet.md) identifies the exact alpha-5 snapshot and the full A–D review scope. |
 
+**Review-gap note (2026-12-18, issue #104).** As of this date no independent human reviewer has reported under [issue #104](https://github.com/cdcavell/RCDS/issues/104); independent coverage remains pending and the gap is recorded as the issue's acceptance criteria require. No outcome, obligation, classification, status or review gate changes. Recorded with AI assistance (OpenAI ChatGPT) at the maintainer's request.
+
 ## Manuscript sections
 
 - [Living preprint, §5](../paper/preprint.md#5-fixed-points-of-a-functor-rcds-003) and the matching rows of its [claim-evidence crosswalk](../paper/preprint.md#appendix-a-claim-evidence-crosswalk), revision 1 (2026-12-17, issue #131). The preprint is a provisional synthesis that cites this record; this record remains authoritative, and nothing in the preprint changes a definition, argument, classification, obligation status or review outcome here.

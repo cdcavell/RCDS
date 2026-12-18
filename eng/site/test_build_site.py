@@ -322,8 +322,8 @@ class OutputSafetyTests(unittest.TestCase):
     def test_failed_build_can_be_retried(self) -> None:
         for name in ("site", "docs", "literature", "eng/site"):
             (self.repo / name).mkdir(parents=True, exist_ok=True)
-        (self.repo / "site" / "index.html").write_text("<p>home</p>")
-        (self.repo / "eng" / "site" / "page.html").write_text("{title}{description}{canonical}{root}{body}{source_url}{source_path}")
+        (self.repo / "site" / "index.html").write_text('  <header class="site-header">\n    <a href="./">Home</a>\n  </header>\n<p>home</p>')
+        (self.repo / "eng" / "site" / "page.html").write_text("{site_header}{title}{description}{canonical}{root}{body}{source_url}{source_path}")
         bib = self.repo / "literature" / "bibliography.bib"
         bib.write_text("@article{a, title={unclosed")
         out = self.repo / "_site"
@@ -392,6 +392,60 @@ class HomepageTests(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls.out.parent)
         b.build(Path(__file__).resolve().parents[2], cls.out)
         cls.html = (cls.out / "index.html").read_text(encoding="utf-8")
+
+    def test_primary_navigation_consistent_across_all_public_pages(self) -> None:
+        from urllib.parse import urljoin, urlsplit
+
+        expected = (
+            ("Start here", "#start-here"),
+            ("Review", "docs/independent-review.html"),
+            ("Investigations", "#investigations"),
+            ("Preprint", "docs/paper/preprint.html"),
+            ("Laboratory", "#laboratory"),
+            ("About", "#about"),
+            ("Method", "#method"),
+            ("Resources", "#resources"),
+            ("GitHub", b.REPO_URL),
+        )
+        # Exercise an arbitrary project subpath, not just the live hostname.
+        root = "https://example.test/project/"
+        repo = Path(__file__).resolve().parents[2]
+        pages = ["index.html", b.REFERENCES_PAGE] + [page.output for page in b.discover_pages(repo)]
+        for page in pages:
+            with self.subTest(page=page):
+                rendered = (self.out / page).read_text(encoding="utf-8")
+                headers = re.findall(r'<header class="site-header">.*?</header>', rendered, re.S)
+                self.assertEqual(len(headers), 1)
+                header = headers[0]
+                brand = re.findall(r'<a class="brand" href="([^"]+)" aria-label="RCDS home">RCDS</a>', header)
+                self.assertEqual(len(brand), 1)
+                url = root if page == "index.html" else root + page
+                self.assertEqual(urljoin(url, brand[0]), root)
+                nav = re.findall(r'<nav aria-label="Primary">\s*<ul class="nav">(.*?)</ul>\s*</nav>', header, re.S)
+                self.assertEqual(len(nav), 1)
+                links = re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', nav[0])
+                self.assertEqual([(label, urljoin(url, href)) for href, label in links],
+                                 [(label, urljoin(root, href)) for label, href in expected])
+                for href, _ in links:
+                    target_url = urlsplit(urljoin(url, href))
+                    if target_url.netloc != "example.test":
+                        continue
+                    self.assertTrue(target_url.path.startswith("/project/"))
+                    target = self.out / target_url.path.removeprefix("/project/")
+                    if target.is_dir():
+                        target = target / "index.html"
+                    self.assertTrue(target.is_file(), href)
+                    if target_url.fragment:
+                        self.assertIn(f'id="{target_url.fragment}"', target.read_text(encoding="utf-8"), href)
+
+    def test_primary_navigation_retains_resource_destinations(self) -> None:
+        resources = self.html[self.html.index('id="resources"'):]
+        for href in ("research-status.html", "references.html", "docs/research-methodology.html",
+                     "docs/investigations/", "docs/paper/", "docs/independent-review.html",
+                     "docs/paper/preprint.html"):
+            self.assertIn(f'href="{href}"', resources)
+        lab = self.html[self.html.index('id="laboratory"'):self.html.index('id="method"')]
+        self.assertIn('href="docs/software-laboratory.html#interactive-laboratory-issue-93"', lab)
 
     def test_status_qualification_and_review_route_near_the_top(self) -> None:
         start = self.html.index('id="start-here"')
