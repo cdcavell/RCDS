@@ -31,6 +31,19 @@
                 </li>
                 <li>
                     <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-002" ? "lab-nav-active" : null)">RCDS-002 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds002" aria-current="@CurrentPage("Rcds002")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds002/Gluing" aria-current="@CurrentPage("Gluing")">Interval gluing</a></li>
+                            <li><a href="~/Laboratory/Rcds002/Sectors" aria-current="@CurrentPage("Sectors")">Sector complexes</a></li>
+                            <li><a href="~/Laboratory/Rcds002/Digits" aria-current="@CurrentPage("Digits")">Digits of rational points</a></li>
+                            <li><a href="~/Laboratory/Rcds002/Coalgebras" aria-current="@CurrentPage("Coalgebras")">Coalgebras and controls</a></li>
+                            <li><a href="~/Laboratory/Rcds002/Comparisons" aria-current="@CurrentPage("Comparisons")">Structural comparisons</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
                         <summary class="@(specimen == "RCDS-003" ? "lab-nav-active" : null)">RCDS-003 explorer</summary>
                         <ul>
                             <li><a href="~/Laboratory/Rcds003" aria-current="@CurrentPage("Rcds003")">Overview</a></li>
@@ -78,6 +91,11 @@
                 <text>Finite demonstration of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-001.md">RCDS-001 record</a>; finite prefixes and truncated chains do not establish statements about streams.</text>
             }
+            else if (specimen == "RCDS-002")
+            {
+                <text>Finite demonstration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-002.md">RCDS-002 record</a>; finite diagrams, rational points and truncations do not establish terminality or identify infinite complexes.</text>
+            }
             else if (specimen == "RCDS-003")
             {
                 <text>Finite demonstration of the
@@ -97,6 +115,7 @@
             {
                 <text>Finite computational demonstrations of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-001.md">RCDS-001</a>,
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-002.md">RCDS-002</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a> and
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> records.</text>

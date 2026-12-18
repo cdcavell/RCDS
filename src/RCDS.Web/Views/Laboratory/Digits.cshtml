@@ -1,0 +1,93 @@
+@model LaboratoryPageViewModel<Rcds002DigitsResult>
+@{
+    ViewData["Title"] = "Digits of rational points";
+    ViewData["Specimen"] = "RCDS-002";
+    Rcds002DigitsResult? result = Model.Result;
+    string tHint = $"A fraction p/q from 0 to 1 with denominator at most {Rcds002Limits.MaxDenominator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)}, for example 7/16, or 0 or 1.";
+}
+<p class="eyebrow">RCDS-002 · Explorer C1</p>
+<h1>Digits of rational points</h1>
+<p class="lead">
+    Under the identification G(I)<sub>1</sub> ≅ [0, 2], the structure map ι of (I, ι) doubles: ι<sub>1</sub>(t) = 2t lies in the first copy of [0, 1] when 2t ≤ 1 (digit 0, next point 2t) and in the
+    second when 2t ≥ 1 (digit 1, next point 2t − 1). At 2t = 1 it lies in both, and a choice is made. Iterating gives the binary digits that
+    G4 uses to build the unique map into (I, ι). For a rational t the orbit is eventually periodic, so the digits and their value are exact.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds002Section("g4-terminality-theorem-21")">G4</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("g5-controls")">G5(ii)</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("g6-exact-validation-cases")">G6</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds002/Digits" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("t", "t ∈ [0, 1]", Model.ValueOf("t", "1/2"), tHint, Model.ErrorFor("t"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds002/Digits">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds002/Digits?t=1%2F2">1/2: digits 0111… and 1000…, value 1/2 both ways (the overlap)</a></li>
+        <li><a href="~/Laboratory/Rcds002/Digits?t=1%2F3">1/3: digits (01)<sup>∞</sup> with no overlap; 1/3 is not dyadic, so no coalgebra map (I, ι) → (J, ι<sub>J</sub>) exists (G5(ii))</a></li>
+        <li><a href="~/Laboratory/Rcds002/Digits?t=7%2F16">7/16: a dyadic point; the two choices differ only after the overlap is reached</a></li>
+        <li><a href="~/Laboratory/Rcds002/Digits?t=5%2F7">5/7: a periodic non-dyadic point</a></li>
+        <li><a href="~/Laboratory/Rcds002/Digits?t=1">1: the endpoint v(⋆), digits 1111…</a></li>
+        <li><a href="~/Laboratory/Rcds002/Digits?t=3%2F2">Rejected: 3/2 is not in [0, 1]</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(result.BothValuesEqualInput ? "lab-pass" : "lab-fail")">
+            <strong>@(result.BothValuesEqualInput ? $"Both digit sequences have value {Rcds002Laboratory.Rational(result.Value)}." : "A digit value differs from t.")</strong>
+            G4 predicts that the only coalgebra map (I, ι) → (I, ι) is the identity, so the digit value of t must be t for every choice.
+            @(result.ChoicesDiffer ? "The two choices give different digits here: an overlap point was met." : "Both choices give the same digits: the orbit never meets the overlap.")
+        </p>
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>Digits of t = @Rcds002Laboratory.Rational(result.Value)</caption>
+                <thead>
+                    <tr><th scope="col">Overlap choice</th><th scope="col">Digits 0.prefix(cycle)</th><th scope="col">Exact value</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Rcds002DigitRow row in new[] { result.Left, result.Right })
+                    {
+                        <tr>
+                            <th scope="row">@(row.Choice == RCDS.Core.Rcds002.OverlapChoice.Left ? "first copy (digit 0)" : "second copy (digit 1)")</th>
+                            <td>@Rcds002Laboratory.DigitString(row.Digits)</td>
+                            <td>@Rcds002Laboratory.Rational(row.Digits.Value)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <h3>Dyadic control (G5(ii))</h3>
+        <dl class="lab-values">
+            <dt>t dyadic (denominator a power of 2)</dt>
+            <dd>@(result.Value.IsDyadic ? "yes" : "no")</dd>
+            <dt>Doubling 2t and halving t/2</dt>
+            <dd>2t = @Rcds002Laboratory.Rational(result.Doubled) (dyadic: @(result.Doubled.IsDyadic ? "yes" : "no")); t/2 = @Rcds002Laboratory.Rational(result.Halved) (dyadic: @(result.Halved.IsDyadic ? "yes" : "no"))</dd>
+        </dl>
+        <ul class="lab-notes">
+            <li>Doubling gives a bijection from the dyadic rationals in [0, 1] to those in [0, 2], with inverse halving. The digit-map step returns to [0, 1] by using 2t on the left or 2t − 1 on the right. The restricted interval therefore carries a fixed point (J, ι<sub>J</sub>) of G. It is not terminal: any map (I, ι) → (J, ι<sub>J</sub>) would have to send t to its digit value, and for t = 1/3 that value, 1/3, is not dyadic.</li>
+            <li>A single rational orbit shows one value of the digit map; it is not the uniqueness or existence argument of G4.</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Only rational t with denominator at most @Rcds002Limits.MaxDenominator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture). Irrational points have aperiodic digits and are covered by the record's argument only.</li>
+        <li>Long repeating groups are abbreviated to @Rcds002Limits.MaxShownDigits digits in the table; the reproducibility details include the complete group, and the exact value always uses it.</li>
+    </ul>
+</section>

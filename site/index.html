@@ -219,12 +219,17 @@
     <section id="laboratory" class="section" aria-labelledby="laboratory-title">
       <div class="wrap">
         <h2 id="laboratory-title">RCDS Interactive Laboratory</h2>
-        <p>Explore the finite computational examples from RCDS-001, RCDS-003, RCDS-005 and RCDS-006 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
+        <p>Explore the finite computational examples from RCDS-001, RCDS-002, RCDS-003, RCDS-005 and RCDS-006 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
         <div class="grid two">
           <div>
             <h3>RCDS-001 &mdash; Guarded feedback explorer</h3>
             <p>Close one feedback loop on an integer input prefix with the guard of Basold and Ralaivaosaona, see the unique solution and the traced output stage by stage, count guarded and unguarded solutions, and compare chain maps with causal functions on truncated chains. Finite checks do not establish statements about streams.</p>
             <p><a href="docs/investigations/RCDS-001.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/122">Independent review pending (#122)</a></p>
+          </div>
+          <div>
+            <h3>RCDS-002 &mdash; Freyd interval explorer</h3>
+            <p>Glue finite diagrams end to end and compare the pushout with the coend M &otimes; X, read exact dyadic enclosures of sector complexes and check connecting-map squares, follow the binary digits of finite coalgebras and rational points, and inspect the witnesses behind the RCDS-005 and RCDS-003 comparisons. Finite checks do not establish terminality or identify infinite complexes.</p>
+            <p><a href="docs/investigations/RCDS-002.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/141">Independent review pending (#141)</a></p>
           </div>
           <div>
             <h3>RCDS-003 &mdash; Fixed-point explorer</h3>
@@ -271,7 +276,7 @@ dotnet run --project src/RCDS.Web --launch-profile https</code></pre>
           <div>
             <h3>Current status</h3>
             <p>Early stage, established December 2026. RCDS-001, RCDS-003, RCDS-005 and RCDS-006 are active and open for independent review; RCDS-001, RCDS-003 and RCDS-006 have completed their bounded draft reproductions. RCDS-002 is active for one bounded reproduction, with provisional draft arguments for all its obligations; RCDS-004 and RCDS-007 remain at the planning stage. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded.</p>
-            <p>The RCDS-specific C# code implements finite checks for all five active investigations. The local Interactive Laboratory presents four of them; RCDS-002 has computational checks but no dedicated specimen. These finite examples do not prove the general mathematical statements, including the RCDS-001 stream-level claims. Gates, decisions and dates are in the <a href="research-status.html#current-priority">current priority</a>.</p>
+            <p>The RCDS-specific C# code implements finite checks for all five active investigations. The local Interactive Laboratory presents all five; the RCDS-002 explorer (issue #140) came after the alpha-5 release. These finite examples do not prove the general mathematical statements, including the RCDS-001 stream-level claims. Gates, decisions and dates are in the <a href="research-status.html#current-priority">current priority</a>.</p>
             <p>The guiding line above is a research motivation, not a proved universal statement.</p>
           </div>
         </div>

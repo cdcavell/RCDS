@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "RCDS-002 explorer";
+    ViewData["Specimen"] = "RCDS-002";
+}
+<p class="eyebrow">RCDS-002 · Self-similarity and reversible composition (one bounded target)</p>
+<h1>RCDS-002 Freyd interval explorer</h1>
+<p class="lead">
+    RCDS-002 reproduces one theorem from Leinster's <em>A general theory of self-similarity</em> (arXiv v2): Freyd's description of the unit interval.
+    In <strong>Set</strong>, the interval [0, 1] with its two endpoints and the doubling map is the terminal coalgebra of the functor G that
+    glues two copies of an interval end to end (Theorem 2.1, p. 12). Within the record, that universal property is what <em>self-similar</em> means.
+    (<a href="@LaboratoryLinks.Rcds002Section("definitions-and-assumptions")">definitions and assumptions</a>)
+</p>
+
+<section aria-labelledby="statements-title">
+    <h2 id="statements-title">What the record states (provisional, review pending)</h2>
+    <ul>
+        <li><strong>Lemma P.</strong> G(X)<sub>1</sub> is two copies of X<sub>1</sub> glued by v(a)<sub>L</sub> ≈ u(a)<sub>R</sub>; for X in C the copy maps are injective, glued elements pair up one to one, and |G(X)<sub>1</sub>| = 2|X<sub>1</sub>| − |X<sub>0</sub>| when finite. (<a href="@LaboratoryLinks.Rcds002Section("lemma-p-the-pushout")">Lemma P</a>)</li>
+        <li><strong>G1–G2.</strong> Freyd's module M is an equational system, and M ⊗ − is naturally isomorphic to G through an explicit map η. (<a href="@LaboratoryLinks.Rcds002Section("g1-freyds-module-is-an-equational-system")">G1</a>, <a href="@LaboratoryLinks.Rcds002Section("g2-the-tensor-endofunctor-is-naturally-isomorphic-to-g")">G2</a>)</li>
+        <li><strong>G3–G4.</strong> (I, ι) is a fixed point of G, and it is terminal: every coalgebra has exactly one map to it, given by binary digits. (<a href="@LaboratoryLinks.Rcds002Section("g3-the-interval-coalgebra-is-a-fixed-point")">G3</a>, <a href="@LaboratoryLinks.Rcds002Section("g4-terminality-theorem-21")">G4</a>)</li>
+        <li><strong>G5.</strong> Controls: the empty object and the dyadic interval are fixed points that are not terminal; without injectivity and disjointness the one-point collapse T is terminal instead. (<a href="@LaboratoryLinks.Rcds002Section("g5-controls")">G5</a>)</li>
+        <li><strong>G6.</strong> Exact validation cases, including the Example 6.4 complexes for 7/16, 2/3 and the five representations (29)–(33) of 1/2. (<a href="@LaboratoryLinks.Rcds002Section("g6-exact-validation-cases")">G6</a>)</li>
+        <li><strong>Comparisons.</strong> With RCDS-005: <em>partial analogy (provisional)</em>. With RCDS-003: <em>no material connection (provisional)</em> for the declared correspondence, with a partial-analogy reading flagged for review. (<a href="@LaboratoryLinks.Rcds002Section("bounded-comparison-with-rcds-005-issue-139-2026-12-18")">#139</a>, <a href="@LaboratoryLinks.Rcds002Section("bounded-comparison-with-rcds-003-issue-163-2026-12-18")">#163</a>)</li>
+    </ul>
+    <p>
+        These are draft arguments in the <a href="@LaboratoryLinks.Rcds002Record">investigation record</a>, provisional pending independent human
+        review (<a href="@LaboratoryLinks.Rcds002ReviewIssue">#141</a>). This laboratory illustrates them on finite and rational inputs; it does not prove them.
+    </p>
+</section>
+
+<section aria-labelledby="conventions-title">
+    <h2 id="conventions-title">Conventions used on every page</h2>
+    <ul>
+        <li>A diagram X = (X<sub>0</sub> ⇉ X<sub>1</sub>) has finite sets X<sub>0</sub> = {0, …, |X<sub>0</sub>| − 1} (endpoints) and X<sub>1</sub> = {0, …, |X<sub>1</sub>| − 1} (interval points), and two functions u = Xσ and v = Xτ (convention C-1), entered as their values in order. Bounds: |X<sub>0</sub>| ≤ @Rcds002Limits.MaxEndpointSize, |X<sub>1</sub>| ≤ @Rcds002Limits.MaxIntervalSize.</li>
+        <li>The category C (p. 11) contains the diagrams whose u and v are injective with disjoint images. A well-formed diagram outside C is <em>excluded</em>, not malformed: the pages show which condition fails. Input that does not define two functions X<sub>0</sub> → X<sub>1</sub> is <em>malformed</em> and is rejected before any calculation.</li>
+        <li>An element of G(X)<sub>1</sub> is written by the copies it comes from: y<sub>L</sub> is i<sub>L</sub>(y) in the first copy, z<sub>R</sub> is i<sub>R</sub>(z) in the second, and a glued element is written 1<sub>L</sub> = 0<sub>R</sub>.</li>
+        <li>Sectors keep the source's names: id, 0, 1/2, 1, [0,1/2] and [1/2,1] are labels of Freyd's module (p. 16), not numbers or intervals. A complex is listed from the sector m<sub>1</sub> nearest a<sub>0</sub> = 1 outward.</li>
+        <li>
+            Every calculation runs in the shared C# component <a href="@LaboratoryLinks.Rcds002Source">src/RCDS.Core/Rcds002</a> with exact
+            rational arithmetic (System.Numerics.BigInteger). Nothing is approximated.
+        </li>
+    </ul>
+</section>
+
+<section aria-labelledby="panels-title">
+    <h2 id="panels-title">Explorers</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds002/Gluing">A. Interval gluing</a></h3>
+            <p>Enter a finite diagram. See the pushout G(X) with its copy maps and identified pairs, the size law, membership in C, and the coend M ⊗ X compared with G(X) through η (Lemma P, G2).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds002/Sectors">B. Sector complexes</a></h3>
+            <p>Enter a complex of sectors. See its typing and the exact dyadic enclosure at every truncation depth, and check the squares of a candidate connecting map (G6; Example 6.4).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds002/Digits">C1. Digits of rational points</a></h3>
+            <p>Enter t in [0, 1]. See its binary digits under (I, ι) with both overlap choices, and the dyadic control for 1/3 (G4, G5(ii)).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds002/Coalgebras">C2. Finite coalgebras and controls</a></h3>
+            <p>Enter a finite G-coalgebra. Check its structure map, read the digit map, see whether it is invertible, and see why the collapse T is excluded (G4, G5).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds002/Comparisons">D. Structural comparisons</a></h3>
+            <p>The RCDS-005 joint-covering witness (1, 1, 0, …), the RCDS-003 witness at Y<sub>0</sub>, and the bounded census of PR #164 (#139, #163).</p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="cannot-title">
+    <h2 id="cannot-title">What finite checks cannot establish</h2>
+    <ul>
+        <li><strong>Terminality (G4).</strong> It quantifies over every coalgebra, including infinite ones. A finite coalgebra whose digit map is a morphism is consistent with G4 but does not prove it; uniqueness and existence are argued in the record.</li>
+        <li><strong>The natural isomorphism (G2).</strong> η is checked on the entered diagram and, within a bound, at its endomaps. Naturality on all of C is argued in the record.</li>
+        <li><strong>Connected components (Example 6.4).</strong> A finite truncation gives only an enclosure; it never identifies an infinite complex or its connected component (Warning 6.2), and finitely many commuting squares are not a map of infinite complexes.</li>
+        <li><strong>The comparison outcomes.</strong> The witnesses show where a proposed correspondence fails. They do not rule out relationships under other functors, categories or definitions, and the outcomes stay provisional.</li>
+        <li>Nothing here concerns topology or metric self-similarity (Theorem 2.2 is excluded), physical spacetime, causality or emergent time. A working page is not a validated finding.</li>
+    </ul>
+</section>

@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "Interactive laboratory";
 }
-<p class="eyebrow">RCDS interactive laboratory · Stages 1, 3 and 4 and the RCDS-001 specimen</p>
+<p class="eyebrow">RCDS interactive laboratory · Stages 1, 3 and 4 and the RCDS-001 and RCDS-002 specimens</p>
 <h1>Interactive laboratory</h1>
 <p class="lead">
     Enter your own numbers, reproduce the examples documented in the research record, and inspect every intermediate
@@ -22,6 +22,19 @@
                 Record: <a href="@LaboratoryLinks.Rcds001Record">docs/investigations/RCDS-001.md</a> ·
                 Reproduction: <a href="@LaboratoryLinks.Rcds001ReproductionIssue">#120</a> ·
                 Review: <a href="@LaboratoryLinks.Rcds001ReviewIssue">#122</a> (pending)
+            </p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds002">RCDS-002: Freyd's self-similar interval</a></h3>
+            <p>
+                Glue finite diagrams end to end, compare the pushout with the coend M ⊗ X, read exact enclosures of sector complexes, follow the
+                binary digits of finite coalgebras and rational points, and inspect the witnesses behind the RCDS-005 and RCDS-003 comparisons,
+                all computed in C#. Finite checks do not establish terminality or identify infinite complexes.
+            </p>
+            <p class="lab-meta">
+                Record: <a href="@LaboratoryLinks.Rcds002Record">docs/investigations/RCDS-002.md</a> ·
+                Reproduction: <a href="@LaboratoryLinks.Rcds002ReproductionIssue">#138</a> ·
+                Review: <a href="@LaboratoryLinks.Rcds002ReviewIssue">#141</a> (pending)
             </p>
         </article>
         <article class="lab-card">
@@ -67,7 +80,7 @@
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8), to the finite RCDS-006 artifact of issue #91 and to finite specimens of the RCDS-003 product functor (issue #105) and to finite prefixes and truncated chains of the RCDS-001 feedback instance (issue #121). Every result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
+        <li>It is an educational interface to the finite truncations defined in RCDS-005 (D8), to the finite RCDS-006 artifact of issue #91 and to finite specimens of the RCDS-003 product functor (issue #105), to finite prefixes and truncated chains of the RCDS-001 feedback instance (issue #121) and to finite diagrams, coalgebras and truncated complexes of the RCDS-002 Freyd interval system (issue #140). Every result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
         <li>It does not prove, verify or review any infinite-dimensional statement, statement about infinite streams or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
         <li>It does not model physics, physical causality, horizons, observers, spacetime or emergent time. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>

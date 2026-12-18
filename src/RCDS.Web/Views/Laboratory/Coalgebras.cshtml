@@ -1,0 +1,162 @@
+@using RCDS.Core.Rcds002
+@model LaboratoryPageViewModel<Rcds002CoalgebraResult>
+@{
+    ViewData["Title"] = "Finite coalgebras and controls";
+    ViewData["Specimen"] = "RCDS-002";
+    Rcds002CoalgebraResult? result = Model.Result;
+    string x0Hint = $"A whole number from 0 to {Rcds002Limits.MaxEndpointSize}.";
+    string x1Hint = $"A whole number from 0 to {Rcds002Limits.MaxIntervalSize}.";
+    const string mapHint = "One value in X1 for each element of X0, comma-separated; blank when X0 is empty.";
+    const string xi0Hint = "ξ0 : X0 → X0, one value for each element of X0; blank when X0 is empty.";
+    const string xi1Hint = "ξ1 : X1 → G(X)1, one entry per element of X1: L2 means i_L(2) in the first copy, R0 means i_R(0) in the second.";
+}
+<p class="eyebrow">RCDS-002 · Explorer C2</p>
+<h1>Finite coalgebras and controls</h1>
+<p class="lead">
+    A G-coalgebra (X, ξ) is an object X of C with a map ξ : X → G(X) in C: ξ<sub>0</sub> : X<sub>0</sub> → X<sub>0</sub> and
+    ξ<sub>1</sub> : X<sub>1</sub> → G(X)<sub>1</sub> with ξ<sub>1</sub>(u a) = i<sub>L</sub>(u(ξ<sub>0</sub> a)) and ξ<sub>1</sub>(v a) = i<sub>R</sub>(v(ξ<sub>0</sub> a)).
+    At each step choose a representative ξ<sub>1</sub>(x) = i<sub>L</sub>(y) or i<sub>R</sub>(y), record digit 0 or 1 respectively, and continue from y. G4 shows that the digits' value f<sub>1</sub>(x) = Σ d<sub>n</sub> 2<sup>−n</sup>
+    defines the unique coalgebra map into (I, ι).
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds002Section("g4-terminality-theorem-21")">G4</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("g5-controls")">G5</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("g6-exact-validation-cases")">G6</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds002/Coalgebras" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x0", "|X0|", Model.ValueOf("x0", "1"), x0Hint, Model.ErrorFor("x0"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x1", "|X1|", Model.ValueOf("x1", "3"), x1Hint, Model.ErrorFor("x1"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("u", "u : X0 → X1", Model.ValueOf("u", "0"), mapHint, Model.ErrorFor("u"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("v", "v : X0 → X1", Model.ValueOf("v", "2"), mapHint, Model.ErrorFor("v"))' />
+    </div>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("xi0", "ξ0", Model.ValueOf("xi0", "0"), xi0Hint, Model.ErrorFor("xi0"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("xi1", "ξ1", Model.ValueOf("xi1", "L0, L2, R2"), xi1Hint, Model.ErrorFor("xi1"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds002/Coalgebras">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=3&amp;u=0&amp;v=2&amp;xi0=0&amp;xi1=L0%2C+L2%2C+R2">Overlap: ξ<sub>1</sub>(1) = i<sub>L</sub>(2) = i<sub>R</sub>(0); digits 0111… and 1000…, f<sub>1</sub>(1) = 1/2 both ways (G6)</a></li>
+        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=4&amp;u=0&amp;v=3&amp;xi0=0&amp;xi1=L0%2C+L2%2C+R1%2C+R3">Two-cycle: f<sub>1</sub> = (0, 1/3, 2/3, 1) (G6)</a></li>
+        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=0&amp;x1=0&amp;u=&amp;v=&amp;xi0=&amp;xi1=">E = (∅ ⇉ ∅): the one coalgebra structure is invertible, a fixed point that is not terminal (G5(i))</a></li>
+        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=1&amp;u=0&amp;v=0&amp;xi0=0&amp;xi1=L0">T = ({⋆} ⇉ {⋆}): excluded from C; in the larger category, T and G(T) are terminal diagrams, and the unique structure map makes T a terminal G-coalgebra (G5(iii))</a></li>
+        <li><a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=3&amp;u=0&amp;v=2&amp;xi0=0&amp;xi1=R0%2C+L2%2C+R2">Not a map in C: ξ<sub>1</sub>(u ⋆) must be i<sub>L</sub>(0), not i<sub>R</sub>(0)</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    IntervalDiagram x = result.Carrier.Diagram;
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <dl class="lab-values">
+            <dt>Carrier</dt>
+            <dd>|X<sub>0</sub>| = @x.Size0; |X<sub>1</sub>| = @x.Size1; u = @Rcds002Laboratory.Values(x.U); v = @Rcds002Laboratory.Values(x.V)</dd>
+            <dt>G(X)<sub>1</sub> (@result.GluedSize element(s))</dt>
+            <dd>@(result.Elements.Count == 0 ? "empty" : string.Join("; ", result.Elements.Select(element => element.Name)))</dd>
+        </dl>
+        @if (!result.Carrier.IsInC)
+        {
+            <p class="lab-verdict lab-neutral">
+                <strong>The carrier is outside C, so it is excluded from the coalgebra argument.</strong>
+                G-coalgebras in the record's sense live in C; no structure map is interpreted and no digit map is computed.
+            </p>
+            <ul class="lab-notes">
+                @foreach (DiagramConstraintViolation violation in result.Carrier.Violations)
+                {
+                    <li>Violated: @Rcds002Laboratory.Describe(violation).</li>
+                }
+                @if (result.Carrier.IsCollapse)
+                {
+                    <li>
+                        This is T of G5(iii). In the category of all diagrams, T is terminal and G(T) has the single point shown above, so (T, ξ<sub>T</sub>)
+                        is the terminal G-coalgebra there, as p. 12 says. There is no map T → I at all, since it would send ⋆ to both 0 and 1. So with
+                        the hypotheses of C dropped, the conclusion "(I, ι) is terminal" fails. This is a separate proof setting, not a counterexample to Theorem 2.1.
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <h3>Structure map ξ</h3>
+            <p>ξ<sub>0</sub> = @Rcds002Laboratory.Values(result.Xi0!); ξ<sub>1</sub> = [@string.Join(", ", result.Xi1!.Select(c => result.Elements[c].Name))]</p>
+            @if (result.EndpointSquares.Count > 0)
+            {
+                <div class="lab-table-wrap">
+                    <table class="lab-pairs">
+                        <caption>Endpoint equations of ξ</caption>
+                        <thead>
+                            <tr><th scope="col">a</th><th scope="col">ξ<sub>1</sub>(u a)</th><th scope="col">i<sub>L</sub>(u(ξ<sub>0</sub> a))</th><th scope="col">ξ<sub>1</sub>(v a)</th><th scope="col">i<sub>R</sub>(v(ξ<sub>0</sub> a))</th><th scope="col">Hold</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Rcds002EndpointSquare square in result.EndpointSquares)
+                            {
+                                <tr><th scope="row">@square.Endpoint</th><td>@square.UpperLeft</td><td>@square.UpperRight</td><td>@square.LowerLeft</td><td>@square.LowerRight</td><td>@(square.Holds ? "yes" : "no")</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @if (!result.IsMapInC)
+            {
+                <p class="lab-verdict lab-fail"><strong>ξ is not a map in C</strong>, so (X, ξ) is not a G-coalgebra and no digit map is computed.</p>
+            }
+            else
+            {
+                <p class="lab-verdict @(result.ChoiceIndependent == true && result.IsMorphism == true ? "lab-pass" : "lab-fail")">
+                    <strong>@(result.ChoiceIndependent == true && result.IsMorphism == true ? "The digit map is a coalgebra morphism into (I, ι), independent of the overlap choice." : "The digit map check fails here.")</strong>
+                    Checked: f<sub>1</sub>(u a) = 0, f<sub>1</sub>(v a) = 1, and 2 f<sub>1</sub>(x) = d + f<sub>1</sub>(y) for every representation ξ<sub>1</sub>(x) = i<sub>d</sub>(y), in exact arithmetic.
+                </p>
+                <div class="lab-table-wrap">
+                    <table class="lab-pairs">
+                        <caption>Digits of each x ∈ X<sub>1</sub></caption>
+                        <thead>
+                            <tr><th scope="col">x</th><th scope="col">ξ<sub>1</sub>(x)</th><th scope="col">Representations</th><th scope="col">First-copy digits</th><th scope="col">Second-copy digits</th><th scope="col">f<sub>1</sub>(x)</th></tr>
+                        </thead>
+                        <tbody>
+                            @if (result.Rows.Count == 0)
+                            {
+                                <tr><td colspan="6">X<sub>1</sub> is empty, so the digit map is the empty function.</td></tr>
+                            }
+                            @foreach (Rcds002CoalgebraRow row in result.Rows)
+                            {
+                                <tr><th scope="row">@row.Element</th><td>@row.Image</td><td>@row.Representations</td><td>@Rcds002Laboratory.DigitString(row.Left)</td><td>@Rcds002Laboratory.DigitString(row.Right)</td><td>@Rcds002Laboratory.Rational(row.Value)</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Fixed point or not</h3>
+                <p class="lab-verdict lab-neutral">
+                    <strong>ξ is @(result.IsInvertible == true ? "invertible: (X, ξ) is a fixed point of G" : "not invertible: (X, ξ) is not a fixed point of G").</strong>
+                    @if (result.IsInvertible == true)
+                    {
+                        <text>Being a fixed point does not make it terminal. E is a fixed point, and (I, ι) has no map to it at all, because there is no function {⋆} → ∅ (G5(i)).</text>
+                    }
+                    else
+                    {
+                        <text>Within the bounded census on the comparisons page, only the empty object carries an invertible structure map (Lemma F). Terminality is a universal property, not invertibility.</text>
+                    }
+                </p>
+            }
+        }
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Finite carriers only, |X<sub>0</sub>| ≤ @Rcds002Limits.MaxEndpointSize and |X<sub>1</sub>| ≤ @Rcds002Limits.MaxIntervalSize. A finite coalgebra whose digit map is a morphism is consistent with G4; it is not the proof of terminality, which covers every coalgebra.</li>
+        <li>The dyadic interval J, a fixed point that is not terminal (G5(ii)), is infinite; see the <a href="~/Laboratory/Rcds002/Digits?t=1%2F3">1/3 digit control</a>.</li>
+    </ul>
+</section>

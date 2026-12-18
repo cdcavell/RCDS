@@ -177,10 +177,28 @@ public static class SectorComplexes
     /// <returns>Whether every checked square is typed and commutes.</returns>
     public static bool CheckComplexMap(Func<int, Sector> source, Func<int, Sector> target, Func<int, IntervalArrow> arrows, int depth)
     {
+        IReadOnlyList<ComplexSquare> squares = ComplexMapSquares(source, target, arrows, depth);
+        return squares.Count == depth && squares.All(square => square.Commutes);
+    }
+
+    /// <summary>
+    /// The first <paramref name="depth"/> squares of a candidate map of complexes, as in <see cref="CheckComplexMap"/>, with both sides
+    /// of each square. The list stops after the first square that is ill typed or uses an undefined sector or arrow, since the
+    /// later squares are then not defined; it is shorter than <paramref name="depth"/> exactly in that case.
+    /// </summary>
+    /// <param name="source">The source complex <c>k ↦ mₖ</c>.</param>
+    /// <param name="target">The target complex <c>k ↦ m'ₖ</c>.</param>
+    /// <param name="arrows">The vertical arrows <c>k ↦ fₖ</c> (<c>k ≥ 1</c>); <c>f₀ = id₁</c> is fixed.</param>
+    /// <param name="depth">How many squares to compute (at least one).</param>
+    /// <returns>The squares <c>k = 1, 2, …</c>.</returns>
+    public static IReadOnlyList<ComplexSquare> ComplexMapSquares(
+        Func<int, Sector> source, Func<int, Sector> target, Func<int, IntervalArrow> arrows, int depth)
+    {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(target);
         ArgumentNullException.ThrowIfNull(arrows);
         ArgumentOutOfRangeException.ThrowIfLessThan(depth, 1);
+        var squares = new List<ComplexSquare>(depth);
         IntervalArrow fPrevious = IntervalArrow.Identity1;
         for (int k = 1; k <= depth; k++)
         {
@@ -189,27 +207,52 @@ public static class SectorComplexes
             IntervalArrow fk = arrows(k);
             if (!Enum.IsDefined(m) || !Enum.IsDefined(mPrime) || !Enum.IsDefined(fk))
             {
-                return false;
+                squares.Add(new ComplexSquare(k, m, mPrime, fPrevious, fk, false, null, null));
+                break;
             }
 
             bool typed = FreydSystem.Domain(fk) == TypeOf(m) && FreydSystem.Codomain(fk) == TypeOf(mPrime)
                 && FreydSystem.Domain(fPrevious) == TargetOf(m) && FreydSystem.Codomain(fPrevious) == TargetOf(mPrime);
             if (!typed)
             {
-                return false;
+                squares.Add(new ComplexSquare(k, m, mPrime, fPrevious, fk, false, null, null));
+                break;
             }
 
             // m'ₖ · fₖ ∈ M(aₖ, a'ₖ₋₁) and fₖ₋₁ · mₖ ∈ M(aₖ, a'ₖ₋₁).
             int left = FreydSystem.ActContravariant(fk, TargetOf(mPrime), IndexOf(mPrime));
             int right = FreydSystem.ActCovariant(fPrevious, TypeOf(m), IndexOf(m));
-            if (left != right)
-            {
-                return false;
-            }
-
+            int b = FreydSystem.Domain(fk);
+            int a = FreydSystem.Codomain(fPrevious);
+            squares.Add(new ComplexSquare(k, m, mPrime, fPrevious, fk, true, FromIndex(b, a, left), FromIndex(b, a, right)));
             fPrevious = fk;
         }
 
-        return true;
+        return squares;
     }
+}
+
+/// <summary>
+/// One square <c>m'ₖ · fₖ = fₖ₋₁ · mₖ</c> of a candidate map of complexes ending at object 1 (pp. 35, 71).
+/// </summary>
+/// <param name="Index">The index <c>k ≥ 1</c>.</param>
+/// <param name="Source">The source sector <c>mₖ : aₖ ⇸ aₖ₋₁</c>.</param>
+/// <param name="Target">The target sector <c>m'ₖ : a'ₖ ⇸ a'ₖ₋₁</c>.</param>
+/// <param name="Previous">The arrow <c>fₖ₋₁ : aₖ₋₁ → a'ₖ₋₁</c> (<c>f₀ = id₁</c>).</param>
+/// <param name="Current">The arrow <c>fₖ : aₖ → a'ₖ</c>.</param>
+/// <param name="IsTyped">Whether all four are defined and the arrows have the domains and codomains the square needs.</param>
+/// <param name="Left">The sector <c>m'ₖ · fₖ</c>, when typed.</param>
+/// <param name="Right">The sector <c>fₖ₋₁ · mₖ</c>, when typed.</param>
+public sealed record ComplexSquare(
+    int Index,
+    Sector Source,
+    Sector Target,
+    IntervalArrow Previous,
+    IntervalArrow Current,
+    bool IsTyped,
+    Sector? Left,
+    Sector? Right)
+{
+    /// <summary>Whether the square is typed and both sides are the same sector.</summary>
+    public bool Commutes => IsTyped && Left == Right;
 }

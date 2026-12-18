@@ -1,0 +1,122 @@
+@model LaboratoryPageViewModel<Rcds002ComparisonResult>
+@{
+    ViewData["Title"] = "Structural comparisons";
+    ViewData["Specimen"] = "RCDS-002";
+    Rcds002ComparisonResult? result = Model.Result;
+    Rcds002Rcds003Witness y0 = Rcds002Laboratory.Rcds003Witness;
+    Rcds002Census census = Rcds002Laboratory.Census;
+    string xHint = $"Comma-separated integers, even length up to {LaboratoryLimits.MaxVectorLength}: a finite truncation of a vector in ℓ² (RCDS-005 D8).";
+}
+<p class="eyebrow">RCDS-002 · Explorer D</p>
+<h1>Structural comparisons</h1>
+<p class="lead">
+    The record compares the Freyd interval construction with two other records, each under a declared correspondence and a fixed rubric.
+    This page shows the finite witnesses those comparisons rely on. The outcomes are rubric judgments, provisional pending independent
+    review; the witnesses show where a proposed correspondence fails, not that no relationship of any kind exists.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds002Section("bounded-comparison-with-rcds-005-issue-139-2026-12-18")">comparison with RCDS-005 (#139)</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("bounded-comparison-with-rcds-003-issue-163-2026-12-18")">comparison with RCDS-003 (#163)</a>.
+</p>
+
+<section aria-labelledby="rcds005-title">
+    <h2 id="rcds005-title">RCDS-005: partial analogy (provisional)</h2>
+    <p>
+        RCDS-005 splits x ∈ ℓ² into its even places E<sub>5</sub>x and odd places O<sub>5</sub>x. Its copy maps a and b put a vector back on the
+        even or the odd places. Like the interval's two halves, the two images meet in one point (here 0; condition K4). Unlike the interval,
+        they do <strong>not</strong> cover the carrier as a set (K5): x is recovered as the <em>sum</em> a(E<sub>5</sub>x) + b(O<sub>5</sub>x), which uses vector addition,
+        whereas [0, 1] is the <em>union</em> [0, 1/2] ∪ [1/2, 1] glued at one point. The two composition operations are different.
+    </p>
+
+    <partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+    <form class="lab-form" method="get" action="~/Laboratory/Rcds002/Comparisons" novalidate>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x", "x (finite truncation)", Model.ValueOf("x", "1,1,0,0"), xHint, Model.ErrorFor("x"))' />
+        </div>
+        <div class="lab-actions">
+            <button type="submit">Calculate</button>
+            <a class="lab-button-secondary" href="~/Laboratory/Rcds002/Comparisons">Reset</a>
+        </div>
+    </form>
+    <ul class="lab-presets">
+        <li><a href="~/Laboratory/Rcds002/Comparisons?x=1,1,0,0">w = (1, 1, 0, 0): the K5 failure witness, in neither image</a></li>
+        <li><a href="~/Laboratory/Rcds002/Comparisons?x=3,0,5,0">(3, 0, 5, 0): in the even image only</a></li>
+        <li><a href="~/Laboratory/Rcds002/Comparisons?x=0,0,0,0">0: the single common point of the two images</a></li>
+    </ul>
+
+    @if (result is not null)
+    {
+        Rcds002Rcds005Witness w = result.Rcds005;
+        <section class="lab-result" aria-labelledby="result-title">
+            <h3 id="result-title">Result for x = @LaboratoryFormat.Vector(w.Vector)</h3>
+            <p class="lab-verdict @(w.InEvenImage || w.InOddImage ? "lab-neutral" : "lab-fail")">
+                <strong>
+                    @if (w.InEvenImage && w.InOddImage)
+                    {
+                        <text>x is in both images: it is the common point 0.</text>
+                    }
+                    else if (w.InEvenImage || w.InOddImage)
+                    {
+                        <text>x is in the @(w.InEvenImage ? "even" : "odd") image only.</text>
+                    }
+                    else
+                    {
+                        <text>x is in neither image: as a set, the two copies do not cover it (K5 fails at this x).</text>
+                    }
+                </strong>
+                Sum a(E<sub>5</sub>x) + b(O<sub>5</sub>x) = x: @(w.SumRecomposes ? "yes" : "no").
+            </p>
+            <dl class="lab-values">
+                <dt>E<sub>5</sub>x and O<sub>5</sub>x</dt>
+                <dd>@LaboratoryFormat.Vector(w.Even) and @LaboratoryFormat.Vector(w.Odd)</dd>
+                <dt>a(E<sub>5</sub>x) and b(O<sub>5</sub>x)</dt>
+                <dd>@LaboratoryFormat.Vector(w.EvenCopy) and @LaboratoryFormat.Vector(w.OddCopy)</dd>
+                <dt>Coordinatewise sum</dt>
+                <dd>@LaboratoryFormat.Vector(w.Sum)</dd>
+            </dl>
+            <p>Computed with the shared RCDS-005 C# engine (<code>RCDS.Core.Unfolding</code>); see also the <a href="~/Laboratory/Rcds005/Unfold?x=@LaboratoryFormat.FormValue(w.Vector)">RCDS-005 unfold explorer</a>.</p>
+        </section>
+        <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+    }
+</section>
+
+<section aria-labelledby="rcds003-title">
+    <h2 id="rcds003-title">RCDS-003: no material connection (provisional)</h2>
+    <p>
+        RCDS-003 studies P(X) = X × X on Set, whose terminal coalgebra is the one-point (1, t). The comparison sends a diagram to its endpoint set
+        (ev<sub>0</sub>) or its interval set (ev<sub>1</sub>). For the declared correspondence it records no material connection; an alternative
+        partial-analogy reading is flagged for independent review.
+    </p>
+    <h3>Gluing against the Cartesian square at Y<sub>0</sub> (V3, V5)</h3>
+    <p class="lab-verdict lab-fail">
+        <strong>|G(Y<sub>0</sub>)<sub>1</sub>| = @y0.Glued.Diagram.Size1, but |Y<sub>0,1</sub> × Y<sub>0,1</sub>| = @y0.SquareSize.</strong>
+        In G(Y<sub>0</sub>)<sub>1</sub> = {@string.Join("; ", y0.Elements.Select(element => element.Name))}, i<sub>L</sub>(1) = i<sub>R</sub>(0): @(y0.OverlapPointShared ? "yes" : "no").
+    </p>
+    <ul class="lab-notes">
+        <li>Y<sub>0</sub> = ({•} ⇉ {0, 1}) with u(•) = 0 and v(•) = 1 is in C, computed by the same engine as <a href="~/Laboratory/Rcds002/Gluing?x0=1&amp;x1=2&amp;u=0&amp;v=1">explorer A</a>.</li>
+        <li>A natural λ : ev<sub>1</sub> ∘ G ⇒ P ∘ ev<sub>1</sub> would have to restrict to the diagonal on each copy (Lemma N). The glued point 1<sub>L</sub> = 0<sub>R</sub> would then go to both (1, 1) and (0, 0), which are different pairs. The argument is about naturality in the record; this finite witness is not an enumeration of all possible comparisons.</li>
+    </ul>
+
+    <h3>Bounded census from PR #164 (Lemmas F and Z)</h3>
+    <dl class="lab-values">
+        <dt>Objects of C with |X<sub>0</sub>| ≤ 2, |X<sub>1</sub>| ≤ 4</dt>
+        <dd>@census.Objects (recorded: 49)</dd>
+        <dt>Finite G-coalgebras on them</dt>
+        <dd>@census.Coalgebras.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) (recorded: 5,047)</dd>
+        <dt>Carriers with an invertible structure map</dt>
+        <dd>@string.Join(", ", census.InvertibleCarriers.Select(c => $"(|X0|, |X1|) = ({c.Size0}, {c.Size1})")): only the empty object E, as Lemma F states for every finite object</dd>
+        <dt>Objects receiving exactly one map from both Y<sub>0</sub> and Y<sub>1</sub> = (∅ ⇉ {•})</dt>
+        <dd>@census.ObjectsWithUniqueMapsFromBoth: no candidate terminal object in this range (Lemma Z)</dd>
+        <dt>Sizes |X| ≤ 3 with a bijection X → X × X (RCDS-003 census)</dt>
+        <dd>@string.Join(" and ", census.ProductFixedPointSizes): the finite fixed points of P have sizes 0 and 1 (003-P4)</dd>
+    </dl>
+    <p>These counts come from the existing tested enumerators. A bounded census illustrates Lemmas F and Z; it does not prove them for every finite object.</p>
+
+    <h3>What the evaluations keep and lose (V6, V9)</h3>
+    <ul>
+        <li><strong>V6, endpoint evaluation.</strong> ev<sub>0</sub> ∘ G = ev<sub>0</sub>, and the only comparison is the diagonal. It sends (I, ι) to a one-point coalgebra isomorphic to the terminal (1, t), but it sends the non-terminal dyadic fixed point (J, ι<sub>J</sub>) to the same place. So it does not reflect terminality, and it discards X<sub>1</sub>, where the interval and the digits live.</li>
+        <li><strong>V9, boundary case.</strong> The RCDS-003 mechanism appears inside RCDS-002 only as the collapse T of G5(iii): with the hypotheses of C dropped, T and G(T) are terminal, just as 1 and P(1) are. T is excluded from C (see <a href="~/Laboratory/Rcds002/Coalgebras?x0=1&amp;x1=1&amp;u=0&amp;v=0&amp;xi0=0&amp;xi1=L0">explorer C2</a>), so this relates RCDS-003 to a control, not to the reproduced construction.</li>
+        <li>Neither comparison rules out other functors, categories or definitions, adds a proof obligation, or changes the RCDS-003 or RCDS-005 records.</li>
+    </ul>
+</section>

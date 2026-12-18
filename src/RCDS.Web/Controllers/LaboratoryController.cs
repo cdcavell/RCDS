@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RCDS.Core.Rcds002;
 using RCDS.Core.Rcds003;
 using RCDS.Web.Laboratory;
 using RCDS.Web.Models;
@@ -7,14 +8,14 @@ using RCDS.Web.Models;
 namespace RCDS.Web.Controllers;
 
 /// <summary>
-/// RCDS interactive laboratory: a landing page, the RCDS-001 guarded feedback explorer (issue #121), the RCDS-005
-/// finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint observation explorer (Stage 3, issue #94) and the
-/// RCDS-003 fixed-point explorer (Stage 4, issue #105).
+/// RCDS interactive laboratory: a landing page, the RCDS-001 guarded feedback explorer (issue #121), the RCDS-002 Freyd
+/// interval explorer (issue #140), the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint
+/// observation explorer (Stage 3, issue #94) and the RCDS-003 fixed-point explorer (Stage 4, issue #105).
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
-/// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>,
+/// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>, <see cref="Rcds002Laboratory"/>,
 /// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/> and <see cref="Rcds003Laboratory"/>, which call RCDS.Core. The views only present
 /// results.
 /// </remarks>
@@ -501,6 +502,215 @@ public sealed class LaboratoryController : Controller
             Result = result,
             Reproducibility = Rcds003Reproducibility.For(RequestFor(form), result),
         });
+    }
+
+    /// <summary>Displays the RCDS-002 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds002")]
+    public IActionResult Rcds002() => View();
+
+    /// <summary>Interval gluing explorer: the pushout <c>G(X)</c>, the coend <c>M ⊗ X</c> and <c>η_X</c> (Lemma P, G2).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds002/Gluing")]
+    public IActionResult Gluing()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x0", "x1", "u", "v"]);
+        if (!form.Submitted || !TryReadDiagram(form, out IntervalDiagram? diagram))
+        {
+            return View(new LaboratoryPageViewModel<Rcds002GluingResult> { Form = form });
+        }
+
+        Rcds002GluingResult result = Rcds002Laboratory.Gluing(diagram!);
+        return View(new LaboratoryPageViewModel<Rcds002GluingResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds002Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Sector complex explorer: typed truncations, exact enclosures and connecting-map squares (G6).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds002/Sectors")]
+    public IActionResult Sectors()
+    {
+        var form = new LaboratoryForm(Request.Query, ["complex", "depth", "target", "arrows"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds002SectorsResult> { Form = form });
+        }
+
+        bool valid = form.TryParse("complex", "Complex", Rcds002InputParser.TryParseSectors, out Rcds002Sequence<Sector>? source);
+        valid &= form.TryParse("depth", "Depth n", Rcds002InputParser.TryParseDepth, out int depth);
+        valid &= form.TryParseOptional("target", "Target complex", Rcds002InputParser.TryParseSectors, out Rcds002Sequence<Sector>? target, out bool hasTarget);
+        valid &= form.TryParseOptional("arrows", "Arrows f", Rcds002InputParser.TryParseArrows, out Rcds002Sequence<IntervalArrow>? arrows, out bool hasArrows);
+        if (valid && hasTarget != hasArrows)
+        {
+            valid = false;
+            form.AddError(
+                hasTarget ? "arrows" : "target",
+                "A candidate map needs both a target complex and its arrows f. Enter both, or leave both blank.");
+        }
+
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds002SectorsResult> { Form = form });
+        }
+
+        Rcds002SectorsResult result = Rcds002Laboratory.Sectors(depth, source!, target, arrows);
+        return View(new LaboratoryPageViewModel<Rcds002SectorsResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds002Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Digit explorer: binary digits of rational points of <c>(I, ι)</c> under both overlap choices (G4, G5(ii)).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds002/Digits")]
+    public IActionResult Digits()
+    {
+        var form = new LaboratoryForm(Request.Query, ["t"]);
+        if (!form.Submitted || !form.TryParse("t", "t", Rcds002InputParser.TryParseUnitRational, out Fraction t))
+        {
+            return View(new LaboratoryPageViewModel<Rcds002DigitsResult> { Form = form });
+        }
+
+        Rcds002DigitsResult result = Rcds002Laboratory.Digits(t);
+        return View(new LaboratoryPageViewModel<Rcds002DigitsResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds002Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Finite coalgebra explorer: structure maps, digit maps, invertibility and the excluded collapse case (G4, G5).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds002/Coalgebras")]
+    public IActionResult Coalgebras()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x0", "x1", "u", "v", "xi0", "xi1"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds002CoalgebraResult> { Form = form });
+        }
+
+        if (!TryReadDiagram(form, out IntervalDiagram? carrier))
+        {
+            form.Retain("xi0", "ξ0");
+            form.Retain("xi1", "ξ1");
+            return View(new LaboratoryPageViewModel<Rcds002CoalgebraResult> { Form = form });
+        }
+
+        Rcds002CoalgebraResult result;
+        if (!carrier!.IsInC)
+        {
+            // This explorer does not interpret ξ outside C, but the submitted fields must still be bounded and single-valued.
+            form.Retain("xi0", "ξ0");
+            form.Retain("xi1", "ξ1");
+            if (!form.IsValid)
+            {
+                return View(new LaboratoryPageViewModel<Rcds002CoalgebraResult> { Form = form });
+            }
+
+            result = Rcds002Laboratory.CoalgebraOutsideC(carrier);
+        }
+        else
+        {
+            GluedObject glued = GluingAndTensor.Glue(carrier);
+            bool valid = form.TryParse(
+                "xi0",
+                "ξ0",
+                (text, label, out value, out error) =>
+                    Rcds002InputParser.TryParseMap(text, label, carrier.Size0, carrier.Size0, out value, out error),
+                out int[]? xi0);
+            valid &= form.TryParse(
+                "xi1",
+                "ξ1",
+                (text, label, out value, out error) =>
+                    Rcds002InputParser.TryParseCopyElements(text, label, carrier.Size1, glued, out value, out error),
+                out int[]? xi1);
+            if (!valid)
+            {
+                return View(new LaboratoryPageViewModel<Rcds002CoalgebraResult> { Form = form });
+            }
+
+            result = Rcds002Laboratory.Coalgebra(carrier, xi0!, xi1!);
+        }
+
+        return View(new LaboratoryPageViewModel<Rcds002CoalgebraResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds002Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Structural comparisons: the RCDS-005 joint-covering witness and the RCDS-003 finite witnesses (#139, #163).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds002/Comparisons")]
+    public IActionResult Comparisons()
+    {
+        var form = new LaboratoryForm(Request.Query, ["x"]);
+        if (!form.Submitted || !form.TryVector("x", "x", out long[] x))
+        {
+            return View(new LaboratoryPageViewModel<Rcds002ComparisonResult> { Form = form });
+        }
+
+        Rcds002ComparisonResult result = Rcds002Laboratory.Comparison(x);
+        return View(new LaboratoryPageViewModel<Rcds002ComparisonResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds002Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    private static bool TryReadDiagram(LaboratoryForm form, out IntervalDiagram? diagram)
+    {
+        diagram = null;
+        bool valid = form.TryParse(
+            "x0",
+            "|X0|",
+            (text, label, out value, out error) =>
+                Rcds002InputParser.TryParseSize(text, label, Rcds002Limits.MaxEndpointSize, out value, out error),
+            out int size0);
+        valid &= form.TryParse(
+            "x1",
+            "|X1|",
+            (text, label, out value, out error) =>
+                Rcds002InputParser.TryParseSize(text, label, Rcds002Limits.MaxIntervalSize, out value, out error),
+            out int size1);
+
+        // u and v are typed by the sizes, so they are parsed only once both sizes are accepted.
+        if (!valid)
+        {
+            form.Retain("u", "u");
+            form.Retain("v", "v");
+            return false;
+        }
+
+        valid &= form.TryParse(
+            "u",
+            "u",
+            (text, label, out value, out error) =>
+                Rcds002InputParser.TryParseMap(text, label, size0, size1, out value, out error),
+            out int[]? u);
+        valid &= form.TryParse(
+            "v",
+            "v",
+            (text, label, out value, out error) =>
+                Rcds002InputParser.TryParseMap(text, label, size0, size1, out value, out error),
+            out int[]? v);
+        if (!valid)
+        {
+            return false;
+        }
+
+        diagram = new IntervalDiagram(size0, size1, u!, v!);
+        return true;
     }
 
     private string RequestFor(LaboratoryForm form) =>

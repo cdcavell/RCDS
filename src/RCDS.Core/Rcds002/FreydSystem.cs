@@ -87,6 +87,57 @@ public sealed record IntervalDiagram(int Size0, int Size1, IReadOnlyList<int> U,
         }
     }
 
+    /// <summary>
+    /// Lists every violation of the conditions defining the category <c>C</c> (p. 11) by a well-formed diagram: pairs
+    /// <c>a ≠ a'</c> with <c>u(a) = u(a')</c> or <c>v(a) = v(a')</c>, and pairs with <c>u(a) = v(a')</c> (shared images). The list
+    /// is empty exactly when <see cref="IsInC"/> holds. Each unordered pair is listed once for injectivity, with <c>a &lt; a'</c>.
+    /// </summary>
+    /// <returns>The violations, in the order: <c>u</c> injectivity, <c>v</c> injectivity, disjointness.</returns>
+    /// <exception cref="InvalidOperationException">The diagram is not well formed.</exception>
+    public IReadOnlyList<DiagramConstraintViolation> ConstraintViolations()
+    {
+        if (!IsWellFormed)
+        {
+            throw new InvalidOperationException("Constraint violations are defined only for a well-formed diagram.");
+        }
+
+        var violations = new List<DiagramConstraintViolation>();
+        for (int a = 0; a < Size0; a++)
+        {
+            for (int b = a + 1; b < Size0; b++)
+            {
+                if (U[a] == U[b])
+                {
+                    violations.Add(new DiagramConstraintViolation(DiagramConstraint.UInjective, a, b, U[a]));
+                }
+            }
+        }
+
+        for (int a = 0; a < Size0; a++)
+        {
+            for (int b = a + 1; b < Size0; b++)
+            {
+                if (V[a] == V[b])
+                {
+                    violations.Add(new DiagramConstraintViolation(DiagramConstraint.VInjective, a, b, V[a]));
+                }
+            }
+        }
+
+        for (int a = 0; a < Size0; a++)
+        {
+            for (int b = 0; b < Size0; b++)
+            {
+                if (U[a] == V[b])
+                {
+                    violations.Add(new DiagramConstraintViolation(DiagramConstraint.DisjointImages, a, b, U[a]));
+                }
+            }
+        }
+
+        return violations;
+    }
+
     /// <summary>Enumerates every well-formed diagram with <c>|X0| ≤ maxSize0</c> and <c>|X1| ≤ maxSize1</c>.</summary>
     /// <param name="maxSize0">The largest size of <c>X0</c>.</param>
     /// <param name="maxSize1">The largest size of <c>X1</c>.</param>
@@ -110,6 +161,26 @@ public sealed record IntervalDiagram(int Size0, int Size1, IReadOnlyList<int> U,
         }
     }
 }
+
+/// <summary>A condition in the definition of the category <c>C</c> (p. 11).</summary>
+public enum DiagramConstraint
+{
+    /// <summary><c>u = Xσ</c> is injective.</summary>
+    UInjective,
+
+    /// <summary><c>v = Xτ</c> is injective.</summary>
+    VInjective,
+
+    /// <summary>The images of <c>u</c> and <c>v</c> are disjoint.</summary>
+    DisjointImages,
+}
+
+/// <summary>One violation of a condition defining <c>C</c>.</summary>
+/// <param name="Constraint">The violated condition.</param>
+/// <param name="First">The first element of <c>X0</c>: <c>a</c>.</param>
+/// <param name="Second">The second element of <c>X0</c>: <c>a'</c> (for disjointness, the element whose <c>v</c>-image is shared).</param>
+/// <param name="Image">The shared element of <c>X1</c>.</param>
+public sealed record DiagramConstraintViolation(DiagramConstraint Constraint, int First, int Second, int Image);
 
 /// <summary>Enumeration of all functions between finite sets <c>{0 … n−1} → {0 … m−1}</c>, as arrays.</summary>
 internal static class FiniteFunctions

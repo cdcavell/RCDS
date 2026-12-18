@@ -1,0 +1,118 @@
+@using RCDS.Core.Rcds002
+@model LaboratoryPageViewModel<Rcds002SectorsResult>
+@{
+    ViewData["Title"] = "Sector complexes";
+    ViewData["Specimen"] = "RCDS-002";
+    Rcds002SectorsResult? result = Model.Result;
+    const string complexHint = "Sectors from m1 outward, separated by spaces: [0,1/2], [1/2,1], 0, 1/2, 1 or id. End with the repeating group in parentheses, for example [0,1/2] [1/2,1] [1/2,1] 1/2 (id).";
+    string depthHint = $"How many sectors to keep: a whole number from 1 to {Rcds002Limits.MaxDepth}.";
+    const string targetHint = "Optional. A second complex, the target of a candidate map. Leave blank to skip.";
+    const string arrowsHint = "Optional. The arrows f1, f2, … (f0 = id1 is fixed): sigma, tau, id0 or id1, ending with a repeating group, for example (sigma).";
+}
+<p class="eyebrow">RCDS-002 · Explorer B</p>
+<h1>Sector complexes</h1>
+<p class="lead">
+    Example 6.4 (pp. 37–38) describes points of [0, 1] by complexes ··· ⇸ a<sub>2</sub> ⇸ a<sub>1</sub> ⇸ a<sub>0</sub> = 1 of sectors
+    m<sub>k</sub> : a<sub>k</sub> ⇸ a<sub>k−1</sub>. A truncation m<sub>1</sub>, …, m<sub>n</sub> determines only an <strong>enclosure</strong>
+    φ<sub>m<sub>1</sub></sub> ∘ ⋯ ∘ φ<sub>m<sub>n</sub></sub>(I(a<sub>n</sub>)), where φ<sub>[0,1/2]</sub>(t) = t/2, φ<sub>[1/2,1]</sub>(t) = (t + 1)/2
+    and a point sector c sends ⋆ to c. Composition runs right to left: the sector nearest a<sub>0</sub> is applied last.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds002Section("g6-exact-validation-cases")">G6 and the connecting maps for (29)–(33)</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("definitions-and-assumptions")">transcribed Example 6.4</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds002/Sectors" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("complex", "Complex m1, m2, …", Model.ValueOf("complex", "[0,1/2] [1/2,1] [1/2,1] 1/2 (id)"), complexHint, Model.ErrorFor("complex"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("depth", "Depth n", Model.ValueOf("depth", "6"), depthHint, Model.ErrorFor("depth"), "numeric")' />
+    </div>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("target", "Target complex m′1, m′2, … (optional)", Model.ValueOf("target", string.Empty), targetHint, Model.ErrorFor("target"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("arrows", "Arrows f1, f2, … (optional)", Model.ValueOf("arrows", string.Empty), arrowsHint, Model.ErrorFor("arrows"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds002/Sectors">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=%5B0%2C1%2F2%5D+%5B1%2F2%2C1%5D+%5B1%2F2%2C1%5D+1%2F2+(id)&amp;depth=6">7/16: enclosures [0, 1/2], [1/4, 1/2], [3/8, 1/2], then {7/16} from depth 4 (p. 38)</a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=(%5B1%2F2%2C1%5D+%5B0%2C1%2F2%5D)&amp;depth=12">2/3: every enclosure contains 2/3 and halves in width, never a single point</a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&amp;depth=4&amp;target=%5B1%2F2%2C1%5D+(%5B0%2C1%2F2%5D)&amp;arrows=(sigma)">(29) → (30) with f<sub>k</sub> = σ: the source's connecting squares</a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&amp;depth=4&amp;target=%5B0%2C1%2F2%5D+(%5B1%2F2%2C1%5D)&amp;arrows=(tau)">(29) → (31) with f<sub>k</sub> = τ</a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&amp;depth=6&amp;target=%5B0%2C1%2F2%5D+%5B1%2F2%2C1%5D+%5B1%2F2%2C1%5D+1+(id)&amp;arrows=tau+tau+tau+(id0)">(29) → (32) with n = 2: τ for k ≤ 3, then id<sub>0</sub> (a case "left to the reader")</a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&amp;depth=5&amp;target=%5B1%2F2%2C1%5D+%5B0%2C1%2F2%5D+0+(id)&amp;arrows=sigma+sigma+(id0)">(29) → (33) with n = 1: σ for k ≤ 2, then id<sub>0</sub></a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&amp;depth=4&amp;target=%5B1%2F2%2C1%5D+(%5B0%2C1%2F2%5D)&amp;arrows=(tau)">Wrong arrows (29) → (30) with τ: the first square fails</a></li>
+        <li><a href="~/Laboratory/Rcds002/Sectors?complex=%5B0%2C1%2F2%5D+(id)&amp;depth=3">Ill typed: [0,1/2] has type 1, but id has target 0</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        @await Html.PartialAsync("_Rcds002Complex", (Name: "Complex", Summary: result.Source, result.Depth))
+        @if (result.Target is { } target)
+        {
+            @await Html.PartialAsync("_Rcds002Complex", (Name: "Target complex", Summary: target, result.Depth))
+            <h3>Candidate map of complexes</h3>
+            @if (result.Squares is not { } squares)
+            {
+                <p class="lab-verdict lab-neutral"><strong>Squares not checked:</strong> both complexes must be typed before a map between them is defined.</p>
+            }
+            else
+            {
+                <p class="lab-verdict @(result.AllSquaresCommute ? "lab-pass" : "lab-fail")">
+                    <strong>@(result.AllSquaresCommute ? $"All {result.Depth} checked squares commute." : squares.Any(square => !square.IsTyped) ? "The candidate map is ill typed." : "A checked square fails.")</strong>
+                    Arrows @Rcds002Laboratory.Sequence(result.Arrows!), with f<sub>0</sub> = id<sub>1</sub>. Each square is m′<sub>k</sub> · f<sub>k</sub> = f<sub>k−1</sub> · m<sub>k</sub> (pp. 35, 71).
+                    @if (result.AllSquaresCommute)
+                    {
+                        <text>Finitely many commuting squares do not establish a map of infinite complexes; the record checks every index by hand for (29)–(33).</text>
+                    }
+                </p>
+                <div class="lab-table-wrap">
+                    <table class="lab-pairs">
+                        <caption>Squares k = 1 to @squares.Count</caption>
+                        <thead>
+                            <tr><th scope="col">k</th><th scope="col">m′<sub>k</sub> · f<sub>k</sub></th><th scope="col">f<sub>k−1</sub> · m<sub>k</sub></th><th scope="col">Commutes</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (ComplexSquare square in squares)
+                            {
+                                <tr>
+                                    <th scope="row">@square.Index</th>
+                                    @if (square.IsTyped)
+                                    {
+                                        <td>@Rcds002InputParser.SectorName(square.Target) · @Rcds002InputParser.ArrowName(square.Current) = @Rcds002InputParser.SectorName(square.Left!.Value)</td>
+                                        <td>@Rcds002InputParser.ArrowName(square.Previous) · @Rcds002InputParser.SectorName(square.Source) = @Rcds002InputParser.SectorName(square.Right!.Value)</td>
+                                        <td>@(square.Commutes ? "yes" : "no")</td>
+                                    }
+                                    else
+                                    {
+                                        <td colspan="3">Ill typed: f<sub>k−1</sub> = @Rcds002InputParser.ArrowName(square.Previous) and f<sub>k</sub> = @Rcds002InputParser.ArrowName(square.Current) do not have the domains and codomains this square needs; subsequent squares were not checked.</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li><strong>Enclosure, truncation, complex, component.</strong> An enclosure is an interval of rationals computed from a finite truncation. A complex is the whole infinite sequence, entered here as a finite list and a repeating group. Example 6.4 identifies points of [0, 1] with connected components of the category of complexes; no enclosure identifies a complex or its component (Warning 6.2).</li>
+        <li>Reading enclosures in [0, 1] follows Example 6.4 itself; the general identification of components with the interval goes through condition S and §7, which the record does not reproduce.</li>
+        <li>Depth at most @Rcds002Limits.MaxDepth and at most @Rcds002Limits.MaxSequenceTokens entries per sequence. Typing is checked for every index, because the prefix, one period and the next entry contain every adjacent pair.</li>
+    </ul>
+</section>
