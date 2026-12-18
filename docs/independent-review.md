@@ -1,0 +1,59 @@
+# Independent mathematical review
+
+> **Invitation.** RCDS asks for independent human review of single, bounded proof obligations. **No RCDS finding has been independently validated**: the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by the maintainer, none of which has supplied an attributable independent human assessment in the investigation records. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is not a claim of peer review.
+
+RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from its four active investigations. This page is the stable address for that request: it points to the current commit-pinned review packet and the four review issues, and is updated as the review status changes or a new packet replaces the current one.
+
+## Current review packet
+
+- **Packet:** [alpha-5 independent mathematical review packet](alpha-5-review-packet.md), pinned to tag [`v0.0.0-alpha-5`](https://github.com/cdcavell/RCDS/tree/v0.0.0-alpha-5), commit [`22d0813`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960). Its [obligation table](alpha-5-review-packet.md#choose-one-obligation) lists all 21 obligations as immutable commit permalinks, each with a suggested bounded scope.
+- **Quickest start:** [Review one obligation in 15 minutes](https://cdcavell.github.io/RCDS/#review-in-15-minutes) on the project homepage gives four suggested routes, each with the background needed and what to read first.
+- **How to respond:** the packet's [How to submit a review](alpha-5-review-packet.md#how-to-submit-a-review) section is the only statement of the submission and independence requirements, including the private alternative to posting publicly.
+
+## Review issues
+
+Each investigation has one review issue. All four are open, and at the pinned snapshot no obligation has been independently reviewed.
+
+| Investigation | Bounded construction | Obligations at alpha-5 | Review issue |
+| --- | --- | --- | --- |
+| RCDS-001 | One guarded feedback loop on streams in the category of sets | Q1–Q6 | [#122](https://github.com/cdcavell/RCDS/issues/122) |
+| RCDS-003 | Fixed points of the product endofunctor $X\mapsto X\times X$ on sets | P1–P6 | [#104](https://github.com/cdcavell/RCDS/issues/104) |
+| RCDS-005 | Even/odd splitting of real square-summable sequences $\ell^2$ | P1–P6 | [#21](https://github.com/cdcavell/RCDS/issues/21) |
+| RCDS-006 | Joint linear observation on a finite-dimensional real vector space | P1–P3 | [#89](https://github.com/cdcavell/RCDS/issues/89) |
+
+## Choose by background
+
+Each list below links the obligations at the pinned commit. The first one named is the suggested starting point from the [15-minute routes](https://cdcavell.github.io/RCDS/#review-in-15-minutes). Choosing an obligation and starting to read it is estimated at about fifteen minutes; that is an orientation estimate, not an estimate of how long a careful review takes. No software is needed to review an argument.
+
+### Functional analysis
+
+RCDS-005, review issue [#21](https://github.com/cdcavell/RCDS/issues/21). Background: the sequence space $\ell^2$, convergent series, Hilbert direct sums, bounded linear maps and Fréchet derivatives, order theory for P5.
+
+[P2 norm preservation](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p2-norm-preservation) · [P1](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p1-square-summability) · [P3](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p3-inverse-identities) · [P4](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p4-smoothness) · [P5](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p5-order) · [P6](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p6-observation-comparison)
+
+### Category theory and coalgebra
+
+RCDS-001, review issue [#122](https://github.com/cdcavell/RCDS/issues/122), and RCDS-003, review issue [#104](https://github.com/cdcavell/RCDS/issues/104). Background: functors, natural transformations, algebras and coalgebras for an endofunctor, initial and final objects; for RCDS-001 also descending chains of sets and stream coalgebras.
+
+- RCDS-001: [Q4 exactly one guarded solution](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q4-exactly-one-guarded-solution) · [Q1](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q1-the-final-chain-of-the-stream-functor) · [Q2](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q2-chain-maps-and-causal-stream-functions) · [Q3](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q3-the-initial-value-from-a-fixed-letter) · [Q5](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q5-the-traced-map-is-causal) · [Q6](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q6-running-sums)
+- RCDS-003: [P2 the empty algebra is initial](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p2-the-empty-algebra-is-initial) · [P1](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p1-the-product-functor-is-an-endofunctor) · [P3](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p3-the-one-point-coalgebra-is-terminal) · [P4](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p4-finite-fixed-points) · [P5](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p5-the-cantor-pairing-fixed-point-on-the-natural-numbers) · [P6](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p6-no-canonical-fixed-point-under-definition-43)
+
+### Linear algebra
+
+RCDS-006, review issue [#89](https://github.com/cdcavell/RCDS/issues/89). Background: finite-dimensional real vector spaces, linear maps, kernels and dimension.
+
+[P2 finite reduction preserving the common kernel](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel) · [P1](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p1-product-linearity-and-joint-injectivity) · [P3](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p3-individually-non-injective-observations-may-jointly-separate)
+
+## What a review counts as
+
+- A one-obligation review is recorded as partial coverage. It does not close or accept an investigation; each review issue keeps its own coverage requirement.
+- The maintainer reconciles each response in the investigation record's review log, as the packet describes. A correction, a gap or a refutation is a useful research result and is recorded as such.
+- AI-generated assessments alone and maintainer self-review do not count as independent review. A qualified independent human reviewer may disclose AI support while distinguishing their own mathematical assessment from generated output, subject to the packet and the individual review issue's requirements. Page visits, stars, forks and watchers are not evidence of correctness, and no review issue is closed on such a basis.
+
+## Earlier request for RCDS-005
+
+The earlier public request for RCDS-005, [AsiBackbone organization Discussion #89](https://github.com/orgs/AsiBackbone/discussions/89) (2026-12-13), offers four scopes at an earlier snapshot, commit `c8e53ee`; at that snapshot the finite artifact was a Python script, since replaced by C# checks. It remains open and its scopes remain valid for that snapshot. Findings posted there should also be linked from [#21](https://github.com/cdcavell/RCDS/issues/21). For a new review, the alpha-5 packet above is preferred because it pins the current release.
+
+---
+
+Drafted with AI assistance (Anthropic Claude) at the maintainer's request, issue [#151](https://github.com/cdcavell/RCDS/issues/151). The packet and the investigation records govern wherever this page differs from them.

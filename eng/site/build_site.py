@@ -50,6 +50,46 @@ ROOT_DOCUMENTS = {
     "CONTRIBUTING.md": "contributing.html",
 }
 
+# Page descriptions (meta description and Open Graph) for pages whose first
+# paragraph is not a good summary, for example because it holds TeX or a
+# table of contents. Other pages use their first paragraph. Keep each one
+# accurate and bounded: no finding is independently validated.
+PAGE_DESCRIPTIONS = {
+    "RESEARCH_STATUS.md": (
+        "Authoritative register of the RCDS (Recursive Causal Differentiable Structure) investigations: status, "
+        "current priority and what is not claimed. No finding is independently validated."
+    ),
+    "docs/independent-review.md": (
+        "Independent human review is invited for single bounded proof obligations in RCDS (Recursive Causal "
+        "Differentiable Structure): functional analysis, category theory and coalgebra, finite-dimensional linear "
+        "algebra. No finding is independently validated."
+    ),
+    "docs/alpha-5-review-packet.md": (
+        "Commit-pinned RCDS alpha-5 review packet: 21 bounded proof obligations, typed construction cards and "
+        "reproduction commands. Provisional draft results; independent human review invited."
+    ),
+    "docs/paper/preprint.md": (
+        "Living preprint synthesizing the four active RCDS (Recursive Causal Differentiable Structure) investigations. "
+        "Provisional; not peer reviewed and not independently reviewed."
+    ),
+    "docs/investigations/RCDS-001.md": (
+        "RCDS-001 record: one guarded feedback loop on streams in the category of sets, following Basold and "
+        "Ralaivaosaona (2023). Provisional draft results; independent human review pending (issue #122)."
+    ),
+    "docs/investigations/RCDS-003.md": (
+        "RCDS-003 record: fixed points of the product endofunctor X ↦ X × X on sets, initial algebras and terminal "
+        "coalgebras. Provisional draft results; independent human review pending (issue #104)."
+    ),
+    "docs/investigations/RCDS-005.md": (
+        "RCDS-005 record: even/odd splitting of real square-summable sequences ℓ², norms, smoothness and orders. "
+        "Provisional draft results; independent human review pending (issue #21)."
+    ),
+    "docs/investigations/RCDS-006.md": (
+        "RCDS-006 record: joint linear observation on a finite-dimensional real vector space and finite reduction "
+        "preserving the common kernel. Provisional draft results; independent human review pending (issue #89)."
+    ),
+}
+
 # Files in site/ that document the site itself rather than belong on it.
 SITE_EXCLUDE = {"README.md"}
 
@@ -398,6 +438,8 @@ def strip_fenced_code(text: str) -> str:
 def first_paragraph(text: str) -> str:
     for block in re.split(r"\n\s*\n", strip_fenced_code(text)):
         block = block.strip()
+        if block == "[TOC]":
+            continue
         if block and not block.startswith(("#", ">", "|", "-", "*", "+", "<", "`", "~")) and not re.match(r"^\d+[.)]", block):
             plain = plain_text(block)
             return plain if len(plain) <= 200 else plain[:197].rsplit(" ", 1)[0] + "..."
@@ -453,7 +495,8 @@ def build_markdown_page(
     title = first_heading(text, Path(page.source).stem)
     target = out / page.output
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(page_html(template, page, title, first_paragraph(text), body), encoding="utf-8")
+    description = PAGE_DESCRIPTIONS.get(page.source) or first_paragraph(text)
+    target.write_text(page_html(template, page, title, description, body), encoding="utf-8")
 
 
 # --- BibTeX ---------------------------------------------------------------

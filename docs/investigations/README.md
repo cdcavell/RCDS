@@ -6,7 +6,7 @@ Records follow the [investigation lifecycle](../research-methodology.md#investig
 
 ## Records
 
-For a review of one proof obligation at the immutable alpha-5 release commit, see the [independent mathematical review packet](../alpha-5-review-packet.md). Its typed construction cards summarize each record's category, object and arrow rules (or absence of an asserted endofunctor), conventions, witnesses, universal-property limits and finite boundaries. The authoritative records, including the frozen RCDS-005 record, are unchanged by these summaries.
+For a review of one proof obligation at the immutable alpha-5 release commit, see the [independent mathematical review packet](../alpha-5-review-packet.md); the [independent mathematical review](../independent-review.md) page is the stable entry point and groups the obligations by background. The packet's typed construction cards summarize each record's category, object and arrow rules (or absence of an asserted endofunctor), conventions, witnesses, universal-property limits and finite boundaries. The authoritative records, including the frozen RCDS-005 record, are unchanged by these summaries.
 
 | ID | Record | Alpha-5 typed construction card |
 | --- | --- | --- |

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -558,6 +559,86 @@ class ConstructionDiagramTests(unittest.TestCase):
             with self.subTest(anchor=anchor):
                 self.assertIn(f'href="docs/alpha-5-review-packet.html#{anchor}"', home)
                 self.assertIn(f"(docs/alpha-5-review-packet.md#{anchor})", readme)
+
+    def test_internal_links_and_anchors_resolve(self) -> None:
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+class IndependentReviewTests(unittest.TestCase):
+    """Issue #151: one durable review destination, discoverability metadata and unpublished outreach drafts."""
+
+    PAGE = "docs/independent-review.html"
+    PINNED = "https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+
+    def test_links_every_packet_obligation_and_review_issue(self) -> None:
+        packet = (self.repo / "docs" / "alpha-5-review-packet.md").read_text(encoding="utf-8")
+        table = packet[packet.index("## Choose one obligation"):packet.index("## How to submit a review")]
+        obligations = set(re.findall(re.escape(self.PINNED) + r"RCDS-\d{3}\.md#[a-z0-9-]+", table))
+        self.assertEqual(len(obligations), 21)
+        linked = set(re.findall(re.escape(self.PINNED) + r"RCDS-\d{3}\.md#[a-z0-9-]+", self.html))
+        self.assertEqual(obligations, linked)
+        for obligation in obligations:
+            self.assertIn(f'href="{obligation}"', self.html, obligation)
+        for issue in (122, 104, 21, 89):
+            self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', self.html)
+        for href in ('href="alpha-5-review-packet.html"', 'href="alpha-5-review-packet.html#how-to-submit-a-review"',
+                     'href="https://cdcavell.github.io/RCDS/#review-in-15-minutes"'):
+            self.assertIn(href, self.html)
+        self.assertIn('id="review-in-15-minutes"', (self.out / "index.html").read_text(encoding="utf-8"))
+        for anchor in ("functional-analysis", "category-theory-and-coalgebra", "linear-algebra"):
+            self.assertIn(f'id="{anchor}"', self.html)
+
+    def test_states_provisional_status_and_what_does_not_count(self) -> None:
+        text = " ".join(self.html.split())
+        for phrase in ("No RCDS finding has been independently validated", "AI assistance", "partial coverage",
+                       "stars, forks and watchers are not evidence of correctness", "orientation estimate",
+                       "AI-generated assessments alone and maintainer self-review do not count as independent review",
+                       "distinguishing their own mathematical assessment from generated output"):
+            self.assertIn(phrase, text)
+
+    def test_reachable_from_homepage_readme_and_generated_pages(self) -> None:
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<li><a href="docs/independent-review.html">Review</a></li>', home)
+        self.assertLess(home.index('class="button" href="docs/independent-review.html"'), home.index('id="review-in-15-minutes"'))
+        readme = (self.repo / "README.md").read_text(encoding="utf-8")
+        self.assertLess(readme.index("](docs/independent-review.md)"), readme.index("## Review one obligation in 15 minutes"))
+        for page, href in (("docs/paper/preprint.html", "../independent-review.html"),
+                           ("docs/investigations/index.html", "../independent-review.html"),
+                           ("docs/investigations/RCDS-005.html", "../../docs/independent-review.html")):
+            with self.subTest(page=page):
+                self.assertTrue(f'href="{href}"' in (self.out / page).read_text(encoding="utf-8"), href)
+
+    def test_metadata_names_project_topics_and_invitation(self) -> None:
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        description = re.search(r'<meta name="description" content="([^"]*)">', home).group(1)
+        for phrase in ("Recursive Causal Differentiable Structure", "Provisional", "independent human review invited"):
+            self.assertIn(phrase, description)
+        for page in ("docs/independent-review.html", "docs/paper/preprint.html", "docs/investigations/RCDS-005.html", "research-status.html"):
+            with self.subTest(page=page):
+                html_text = (self.out / page).read_text(encoding="utf-8")
+                description = re.search(r'<meta name="description" content="([^"]*)">', html_text).group(1)
+                self.assertNotIn("[TOC]", description)
+                self.assertNotIn("$", description)
+                self.assertIn(f'<meta property="og:description" content="{description}">', html_text)
+                self.assertIn(f'<meta property="og:url" content="{b.SITE_URL}{page}">', html_text)
+                self.assertIn('<meta property="og:title" content="', html_text)
+        for source in b.PAGE_DESCRIPTIONS:
+            self.assertTrue((self.repo / source).is_file(), source)
+
+    def test_sitemap_lists_review_page_but_not_outreach_drafts(self) -> None:
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<loc>{b.SITE_URL}{self.PAGE}</loc>", sitemap)
+        self.assertTrue((self.repo / "docs" / "_reviewer-outreach" / "invitations.md").is_file())
+        self.assertNotIn("outreach", sitemap)
+        self.assertFalse((self.out / "docs" / "_reviewer-outreach").exists())
 
     def test_internal_links_and_anchors_resolve(self) -> None:
         assert_internal_links_resolve(self, self.out, self.PAGE)
