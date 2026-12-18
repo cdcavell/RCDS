@@ -10,4 +10,4 @@
 
 New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).
 
-See [What is inherited and what is RCDS work](../README.md#what-is-inherited-and-what-is-rcds-work) in the README.
+See [What is inherited and what is RCDS work](../docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work) in the software laboratory guide.

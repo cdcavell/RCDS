@@ -6,4 +6,4 @@
 
 The project site builder has its own tests in [`eng/site/test_build_site.py`](../eng/site/test_build_site.py).
 
-See [What is inherited and what is RCDS work](../README.md#what-is-inherited-and-what-is-rcds-work) in the README.
+See [What is inherited and what is RCDS work](../docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work) in the software laboratory guide.

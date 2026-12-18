@@ -32,4 +32,4 @@ These results concern finite explicitly supplied matrices, not arbitrary indexed
 
 Further RCDS research code goes into `RCDS.Core`, or into separate, clearly named projects listed here as RCDS work. A finite computation is a computational finding, never a proof. Inherited code must not be presented as research output.
 
-See [What is inherited and what is RCDS work](../README.md#what-is-inherited-and-what-is-rcds-work) in the README and the [software laboratory](../docs/software-laboratory.md) document for the scaffold's configuration. The pristine scaffold is kept on the `ncat-baseline` branch.
+See [What is inherited and what is RCDS work](../docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work) in the software laboratory guide and the [software laboratory](../docs/software-laboratory.md) document for the scaffold's configuration. The pristine scaffold is kept on the `ncat-baseline` branch.
