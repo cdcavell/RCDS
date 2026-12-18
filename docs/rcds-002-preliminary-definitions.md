@@ -1,5 +1,7 @@
 # RCDS-002: Preliminary self-similarity and reversible composition terminology (planning only)
 
+> **Historical status (2026-12-18):** RCDS-002 is now **Active** for one bounded reproduction under [issue #138](https://github.com/cdcavell/RCDS/issues/138); the [authoritative investigation record](investigations/RCDS-002.md) governs it. This document is retained as planning and source-audit provenance; its planned-status statements are superseded by the [maintainer disposition](#maintainer-disposition-2026-12-18).
+>
 > **Deferred planning draft for [issue #59](https://github.com/cdcavell/RCDS/issues/59); not an active investigation record.** RCDS-002 remains **Planned** in [RESEARCH_STATUS.md](../RESEARCH_STATUS.md). The 2026-12-15 priority change authorizes bounded RCDS-006 preparation only. This draft does not open or expand RCDS-002 under the [scope rule in AGENTS.md](../AGENTS.md#scope), reproduce any gluing construction or universal solution, call any RCDS object self-similar, or authorize substantive research.
 
 ## Bounded question
@@ -330,6 +332,10 @@ OpenAI ChatGPT consulted the [journal article record](https://www.sciencedirect.
 
 This audit introduces no proof obligation, theorem, reproduction, claim classification, computation, physical interpretation or novelty claim, and changes no investigation's scope or status.
 
+## Maintainer disposition (2026-12-18)
+
+Under [issue #137](https://github.com/cdcavell/RCDS/issues/137), the maintainer (Christopher D. Cavell) selected the recommended candidate **C1** (the Freyd interval system in Set) on 2026-12-18 and requested activation; C0 and keeping RCDS-002 Planned were the other options offered. The selected target, conventions C-1 to C-3, ambiguity A1, proof obligations G1–G6 and lookups L1 (rendered-page transcriptions of diagram (20) and the other pages used) and L2 (maintainer verification of the evidence-table locators above) are set out in the [RCDS-002 investigation record](investigations/RCDS-002.md), which governs from the merge of the activation pull request. Items (a)–(e) of the candidate construction are carried into that record. Outstanding items 1 and 2 above were carried there as L2 and L1; the maintainer confirmed both on 2026-12-18 against the rendered arXiv v2 PDF ([PR #159 confirmation](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)), keeping arXiv v2 as the locator edition. This verifies placement and transcription, not the paraphrases' mathematics. The evidence-table status lines above are left as written. The glossary, checklists and audit above are unchanged.
+
 ## Proposed activation checklist
 
 These are conditions for a separate maintainer decision, not steps completed under issue #59.
@@ -357,3 +363,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision (2026-12-18):** added the [issue #136 primary-source audit](#issue-136-primary-source-audit-2026-12-18) with AI assistance (**Anthropic Claude**) at the maintainer's request. Locators were taken from the extracted text of arXiv v2 and are pending maintainer verification; the published version could not be opened. One candidate construction (C1, the Freyd interval system in Set) is identified with a fallback (C0); none is selected. RCDS-002 remains Planned, and no finding, claim class or status changed. Not independently reviewed.
 
 **Revision (2026-12-18, follow-up):** OpenAI ChatGPT (AI) added direct arXiv v2 page links, recorded supplementary published-text and author-preprint checks and corrected the hypotheses, finite-check boundary and comparison-class wording. No source edition change, target selection, reproduction or independent review; maintainer locator verification pending.
+
+**Revision (2026-12-18, issue #137):** added a historical-status note and the [maintainer disposition](#maintainer-disposition-2026-12-18) recording the selection of C1 and the activation of RCDS-002, with AI assistance (**Anthropic Claude**) at the maintainer's request. No audit content, locator or glossary entry changed.
