@@ -81,15 +81,11 @@ public sealed record FiniteCoalgebra(IntervalDiagram Carrier, GluedObject Glued,
 
             // The record uses the canonical class labels of Glue(Carrier), not an arbitrary quotient.
             GluedObject expected = GluingAndTensor.Glue(Carrier);
-            if (!Glued.Diagram.IsWellFormed || Glued.Diagram.Size0 != expected.Diagram.Size0
-                || Glued.Diagram.Size1 != expected.Diagram.Size1
-                || !Glued.Diagram.U.SequenceEqual(expected.Diagram.U) || !Glued.Diagram.V.SequenceEqual(expected.Diagram.V)
-                || !Glued.Left.SequenceEqual(expected.Left) || !Glued.Right.SequenceEqual(expected.Right))
-            {
-                return false;
-            }
-
-            return new DiagramMap(Xi0, Xi1).IsNatural(Carrier, Glued.Diagram);
+            return Glued.Diagram.IsWellFormed && Glued.Diagram.Size0 == expected.Diagram.Size0
+                && Glued.Diagram.Size1 == expected.Diagram.Size1
+                && Glued.Diagram.U.SequenceEqual(expected.Diagram.U) && Glued.Diagram.V.SequenceEqual(expected.Diagram.V)
+                && Glued.Left.SequenceEqual(expected.Left) && Glued.Right.SequenceEqual(expected.Right)
+                && new DiagramMap(Xi0, Xi1).IsNatural(Carrier, Glued.Diagram);
         }
     }
 
@@ -170,12 +166,9 @@ public static class IntervalCoalgebras
 
         ArgumentOutOfRangeException.ThrowIfNegative(x);
         ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(x, coalgebra.Carrier.Size1);
-        if (!Enum.IsDefined(choice))
-        {
-            throw new ArgumentOutOfRangeException(nameof(choice));
-        }
-
-        return DigitsCore(coalgebra, x, choice);
+        return Enum.IsDefined(choice)
+            ? DigitsCore(coalgebra, x, choice)
+            : throw new ArgumentOutOfRangeException(nameof(choice));
     }
 
     private static EventuallyPeriodicDigits DigitsCore(FiniteCoalgebra coalgebra, int x, OverlapChoice choice)
