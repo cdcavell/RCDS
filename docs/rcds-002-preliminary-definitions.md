@@ -191,6 +191,141 @@ Nothing in this section claims that the source applies to RCDS, that RCDS contri
 - Which precisely cited RCDS-005 statements, if any, are inputs, what is their review status, and which checklist steps would each leave open?
 - What would count as a negative, unresolved or failed outcome, and how would it be recorded?
 
+## Issue #136 primary-source audit (2026-12-18)
+
+This section records the primary-source audit under [issue #136](https://github.com/cdcavell/RCDS/issues/136). It is a **preparation record**: it identifies the edition read, locates the source's own definitions and constructions, reconciles the glossary above with the source's terminology and identifies one candidate construction for the maintainer. It does not prove anything, assign a claim class, select a construction, activate RCDS-002 or create an investigation record. RCDS-002 remains **Planned**. The glossary, tables and checklists above are left as written, including the statement in *Candidate literature preparation* that no paper had been checked when they were drafted; where this section refines them, it says so. Construction selection and activation belong to [issue #137](https://github.com/cdcavell/RCDS/issues/137).
+
+### How the source was read, and what is unchecked
+
+- **Text read.** Both arXiv versions of the paper ([arXiv:1010.4474](https://arxiv.org/abs/1010.4474)) were downloaded from arxiv.org on 2026-12-18: v1 (890,659 bytes, SHA-256 `e0331f93e07014d594cbc562a052268d7b4483c31ad2cd0c069f951c9bcf3b0f`) and v2 (890,586 bytes, SHA-256 `d2386c714e0d2a17cf1bcd7b5c0fc84363672b104d64be1655794c3807c08647`), each 81 A4 pages. Their text was extracted with `pdftotext` (Poppler) and read by Anthropic Claude directly from the extracted text, section by section: the introduction, §1–§3, the parts of §4–§6 used below, the statements of the main results of §7–§9, the examples of §10 cited below and Appendices A–B. It was not read through an AI summary. §7–§8 proofs, most of §4 and Appendix C were not read beyond the statements located.
+- **Page numbers.** The printed page number of arXiv v2 equals its PDF page index (checked on pages 2, 7, 8, 12 and 18). All page locators below are printed pages of arXiv v2.
+- **Extraction limits.** Commutative diagrams, the crossed arrows used for module elements and some displayed formulas are scrambled in extracted text. They were read in context, but no diagram or formula transcribed here has been compared with the rendered page. Displayed formulas below are reading aids, not quotations. Nothing is quoted; all statements are paraphrased.
+- **Published version not read.** The DOI resolves to the ScienceDirect article page (PII `S0001870810003713`). Opened in a browser on 2026-12-18, that page returned an automated-access challenge (a CAPTCHA, HTTP 403). The challenge was not attempted, and the published PDF was not read.
+- **Status of every locator below:** *AI-checked in the extracted text of arXiv v2; maintainer verification pending.* Neither this reading nor a later maintainer locator check is independent mathematical review.
+
+### Publication metadata and edition
+
+| Item | Value | How obtained |
+| --- | --- | --- |
+| Author | Tom Leinster (School of Mathematics and Statistics, University of Glasgow, in the arXiv v2 footnote) | arXiv v2 p. 1; Crossref |
+| Title | *A general theory of self-similarity* (sentence case in Crossref and on arXiv) | Crossref; arXiv abstract page |
+| Journal | Advances in Mathematics, volume 226, issue 4, pages 2935–3017; print issue dated March 2011 | [Crossref record](https://api.crossref.org/works/10.1016/j.aim.2010.10.009), read 2026-12-18 |
+| DOI / PII | [10.1016/j.aim.2010.10.009](https://doi.org/10.1016/j.aim.2010.10.009) / `S0001870810003713` | Crossref; DOI redirect |
+| Licence | Crossref lists Elsevier's text-and-data-mining licence from 2011-03-01 and Elsevier's open-access user licence for the version of record from 2015-03-01 (open archive). Not confirmed on the publisher page, which could not be opened. | Crossref |
+| Corrections | None registered: a Crossref query for works that update this DOI returned no results on 2026-12-18 | Crossref `filter=updates:` query |
+| arXiv versions | 1010.4474 [math.CT]; v1 2010-10-21, v2 2010-11-09. Comment line: 81 pages; supersedes arXiv:math/0411344 and arXiv:math/0411345; to appear in Advances in Mathematics | arXiv abstract page |
+| Repository bibliography | The `leinster2011selfsimilarity` entry agrees on author, title (apart from capitalization), journal, volume, number, pages, year and DOI. Its `note` now records this check and the edition used for locators. | Compared by hand with the rows above |
+
+**Edition used for every locator: arXiv v2** (2010-11-09). It is the latest authors' copy, posted on the day the Crossref record was created and marked as to appear in the journal; it is the only full text read. A word-level comparison of the extracted text of v1 and v2 shows changes only on the title page (arXiv stamp), p. 40 (letter case in the proof of Proposition 7.3), p. 53 (layout), p. 63 (the proof of Proposition 10.3 now invokes condition (c) rather than (b) of Theorem 9.4), p. 70 (a cross-reference to where categories of elements are defined) and p. 79 (line breaking in the references). **Not established:** that v2 agrees with the published version in text or in the numbering of sections, definitions and theorems. The published page range covers 83 pages against 81 A4 pages, so page locators do not transfer; numbered-item locators may, but this is unchecked.
+
+### What the source works with
+
+Paraphrased from arXiv v2; status as stated above.
+
+- **Meaning of *self-similarity* (Introduction, p. 3).** The source uses the word in a *global* sense: an object (or each member of a family of objects) is homeomorphic to a gluing-together of copies of itself (or of members of the family). It contrasts this with *local* statements about small patterns recurring at all scales, which it does not treat. It also describes the subject as a theory of recursive decomposition. The term *self-similar* is motivation, not a numbered definition; the formal notions are equational system and universal solution below.
+- **Gluing (p. 4; §2, p. 11).** The source takes the general notion of gluing to be the categorical notion of colimit. Discrete systems use only coproducts (disjoint unions); general systems use colimits.
+- **Ambient categories.** Sets and topological spaces only (p. 3). Variables are functors $X:\mathcal A\to\mathbf{Set}$ or $\mathbf{Top}$ on a small category $\mathcal A$, restricted to *nondegenerate* (componentwise flat) functors: Definition 2.3 (p. 15), written $\langle\mathcal A,\mathbf{Set}\rangle$ and $\langle\mathcal A,\mathbf{Top}\rangle$; in the topological case each $Xf$ must also be a closed map. Theorem 4.11 (p. 24) makes nondegeneracy equivalent to the explicit conditions ND1 and ND2 (pp. 20–21); for the two-arrow category of the interval example these say exactly that the two maps are injections with disjoint images (Example 4.2, p. 21). On a discrete $\mathcal A$ every functor is nondegenerate (Example 4.5, p. 22).
+- **Modules and $M\otimes X$.** A module $M:\mathcal B\nrightarrow\mathcal A$ is a functor $\mathcal B^{\mathrm{op}}\times\mathcal A\to\mathbf{Set}$ (p. 5); its elements $m\in M(b,a)$ are *sectors of type $b$ in $a$*, informally the copies of the $b$-th space used in the gluing formula for the $a$-th space (pp. 9, 16). $M\otimes X$ is the coend, equivalently a colimit over the category of elements of $M(-,a)$ (Appendix A, pp. 70–71); maps out of it are families $\psi_m$ indexed by sectors subject to a naturality condition (p. 71).
+- **Equational system (Definitions 2.6–2.8, p. 17).** A small category $\mathcal A$ with a module $M:\mathcal A\nrightarrow\mathcal A$ that is *finite* (each presheaf $M(-,a)$ has a finite category of elements) and *nondegenerate* (each $M(b,-)$ is nondegenerate). Discrete equational systems (Definition 1.4, p. 8) are the case of discrete $\mathcal A$; there $M$ is a family of finite sets and $(M\otimes X)_a$ is a finite coproduct of copies of the $X_b$ (equation (7), p. 8).
+- **Coalgebra, fixed point, universal solution.** For an endofunctor $G$, a $G$-coalgebra is an object with a map $\xi:X\to G(X)$ (Definition 1.1, p. 7); a *fixed point* is a coalgebra whose structure map is an isomorphism (p. 7). An $M$-coalgebra is a coalgebra for $M\otimes-$ on $\langle\mathcal A,\mathbf{Set}\rangle$ or $\langle\mathcal A,\mathbf{Top}\rangle$, and a **universal solution** is a terminal $M$-coalgebra (Definition 2.9, p. 18; discrete case Definition 1.7, p. 9). That $M\otimes-$ preserves nondegeneracy is Proposition 5.4 (p. 30, Set) and Proposition 5.8 (p. 32, Top).
+- **Existence, uniqueness, solution.** Universal solutions are unique up to isomorphism when they exist (pp. 10, 18). By Lambek's lemma (Lemma 1.3, p. 7) the structure map of a universal solution is an isomorphism, so it is a fixed point; the source stresses that the converse fails, since the empty family is always a fixed point and usually not the universal solution (p. 10; again p. 56). Theorem B.1 (p. 72): a universal solution exists in Set if and only if one exists in Top, if and only if the explicit solvability condition S (§6, p. 34) holds; the Set solution is then the underlying coalgebra of the Top one (also Proposition 5.9, p. 33).
+- **Construction (§6, pp. 35–37).** Complexes are infinite chains of sectors ending at $a$ (§5, p. 28). $I(a)$ is the set of connected components of the category of complexes ending at $a$, with structure map $\iota$ peeling off the first sector (pp. 36–37) and a topology generated by declaring certain sets closed (p. 37). Theorem 7.12 (p. 45) and Theorem 8.11 (p. 54) state that $(I,\iota)$ is the universal solution in Set and in Top under condition S; Corollary 7.10 (p. 44) that $\iota$ is an isomorphism.
+- **Recognition (§9).** Theorem 9.4 (Precise Recognition Theorem, p. 57) gives conditions under which a fixed point in Top is the universal solution: being *occupied* (p. 56: $J(a)$ nonempty whenever $I(a)$ is nonempty), compactness and a metric or intersection condition. Corollary 9.7 (Crude Recognition Theorem, p. 60) gives sufficient conditions for finite $\mathcal A$ using contractions.
+- **Iteration and finite truncations (Warning 6.2, pp. 35–36).** The set $I(a)$ is in general **not** the limit of the sets of components of its finite truncations: the comparison map need not be injective, and a sequential limit of connected categories need not be connected. The source names discrete $\mathcal A$ as an exception. Proposition 7.3 (p. 40) gives the corrective condition in terms of a uniform bound on distances.
+- **Examples used below.** The one-variable discrete system with two sectors, whose universal solution is the Cantor set (Examples 1.5 and 1.8, pp. 9–10; Example 10.1, p. 61); and the Freyd interval system (§2, pp. 11–12; Example 2.4, p. 16; Example 6.4, pp. 37–38; Example 10.5, p. 63), with Theorems 2.1 (Set) and 2.2 (Top) on p. 12, attributed to Freyd.
+- **Stated limits.** Only sets and topological spaces are treated (p. 3); the Julia-set example is conjectural (Conjecture 2.11, p. 18); finitely realizable spaces are left open (p. 20); in the Julia-set example only intrinsic topology is considered, not embedding, metric or conformal structure (p. 14).
+
+### Terms in the glossary above
+
+"Not used" means the term was not found in the parts of the source read; it is not a verified absence from the whole paper.
+
+| Glossary term | Draft status | What the source uses | Locator (arXiv v2) |
+| --- | --- | --- | --- |
+| Self-similar object | source-dependent | Informal, global sense only: homeomorphic to a gluing-together of copies of itself or of family members. The formal counterpart is a universal solution of an equational system; a space occurring as some $I(a)$ is *realizable* (Definition 2.10). No definition of *self-similar object* as such. | p. 3; Definition 2.9, p. 18; Definition 2.10, p. 18 |
+| Nontrivial self-similarity | deferred | No nontriviality criterion for self-similarity. The nearest source notions: *occupied* (excludes empty values where the universal solution is nonempty), the statement that fixed points need not be universal, and the remark that without injectivity and disjointness in the interval example the terminal coalgebra degenerates to a point. | pp. 10, 12, 56 |
+| Formal / geometric, fractal or physical self-similarity | local candidate / deferred | Topological, not metric: the source considers intrinsic topology only and treats iterated function systems as related but different because they live in a fixed ambient space. No physical content. | pp. 4, 14 |
+| Component | local candidate | **Terminology clash.** In the source *component* means a connected component (of a category or functor; $\Pi_0$) or the component $\iota_a$ of a natural transformation. The pieces in a gluing formula are **sectors** $m:b\nrightarrow a$; the induced maps into the glued object are the $\psi_m$ (or coprojections). Use *sector* when reading the source. | pp. 9, 16, 35, 55 |
+| Copy | local candidate | Informal: a sector is a copy of the $b$-th space in the formula for the $a$-th. Copies are indexed by sectors, so repeated occurrences are distinguished, as the draft requires. | p. 16 |
+| Part, subobject | deferred / source-dependent | Not used as defined terms. Subspaces appear informally (closed sets, images of injections). | — |
+| Decomposition | local candidate | *Recursive decomposition* is informal motivation; the formal object is the isomorphism $\iota:I\to M\otimes I$ of a fixed point. | p. 3; Corollary 7.10, p. 44 |
+| Categorical composition | local candidate | Ordinary composition of arrows; separately, the motivating *composition of paths* in the interval example, which is not composition of arrows in the source's category. | p. 2 |
+| Product, coproduct, direct sum | source-dependent | Coproduct (written as sum) is the gluing of discrete systems. Products appear only in §10 as products of equational systems (pp. 18–19) and of their universal solutions (Proposition 10.8, p. 65). Direct sums are not used. | pp. 4, 8, 18–19, 65 |
+| Gluing | source-dependent | Colimit; in $M\otimes X$, the coend over sectors. | p. 4; Appendix A, pp. 70–71 |
+| Recursive substitution | deferred | Not used. The source iterates the structure map (resolutions, complexes), not substitution. | §5, pp. 27–28 |
+| R1 invertible morphism | local candidate | Isomorphisms in $\langle\mathcal A,\mathbf{Set}\rangle$ or $\langle\mathcal A,\mathbf{Top}\rangle$; in Top, homeomorphisms. | throughout |
+| R2 recoverability of components | local candidate | No recovery map in the source. The nearest notion is a *resolution* of an element, a choice of sector representations at each step. In the discrete case resolutions are unique (Example 5.10); in general they are unique only up to connectedness (Proposition 5.2), and an element of $[0,1]$ can have infinitely many representations as a complex (p. 38). This bears on any later R2 reading but is not an R2 result. | pp. 27–30, 33, 38 |
+| R3 whole-composite isomorphism | local candidate | The fixed-point isomorphism $\iota:I\cong M\otimes I$. The source states that being a fixed point does not make a coalgebra the universal solution. | p. 7; p. 10; Corollary 7.10, p. 44 |
+| Reversibility at every depth | deferred | Not used. See Warning 6.2 on finite truncations. | pp. 35–36 |
+| Equality, isomorphism | local candidate | The equations of a system are isomorphisms, not equalities (p. 6); universal solutions are unique up to (canonical) isomorphism (pp. 10, 18). | pp. 6, 10, 18 |
+| Equivalence | deferred | Not used for objects; equivalence relations appear in coends. | p. 70 |
+| Gluing datum | source-dependent | The finite nondegenerate module $M$ of an equational system; informally, the right-hand sides of the equations. | Definitions 2.6–2.8, p. 17 |
+| Compatibility condition | source-dependent | No single term. Candidates in the source: the module axioms (p. 5), the naturality condition on $\psi_m$ (pp. 55, 71), nondegeneracy (Definitions 2.3, 2.7) and finiteness (Definition 2.6), and the solvability condition S (p. 34). Each is a hypothesis to check, as the draft says. | as given |
+| Universal property, universal solution | source-dependent | Terminal object in the category of $M$-coalgebras: for every coalgebra a unique coalgebra map into it. The comparison class is all $M$-coalgebras in $\langle\mathcal A,\mathbf{Set}\rangle$ (or Top). | Definition 2.9, p. 18 |
+| Iteration, limit or colimit of iterates, bidirectional family | local candidate / source-dependent / deferred | Complexes are infinite chains; the truncations $I_n(a)$ do not in general determine $I(a)$ as a limit of sets. No bidirectional family. | p. 28; Warning 6.2, pp. 35–36 |
+
+### Evidence table
+
+All locators are arXiv v2 printed pages. Status for every row: AI-checked in extracted text; maintainer verification pending.
+
+| Source item | Locator | Hypotheses | Relevance to RCDS-002 | Outstanding ambiguity |
+| --- | --- | --- | --- | --- |
+| Global self-similarity; gluing as colimit | Introduction, pp. 3–4 | — | Fixes what the source means by self-similarity | Informal; not a numbered definition |
+| Coalgebra, fixed point, Lambek's lemma | Definition 1.1, Lemma 1.3, p. 7 | Any category and endofunctor | R3 reading; fixed point versus universal solution | Lambek's lemma is stated without proof and cited to [Lam]; primary not checked |
+| Discrete equational system; $M\otimes X$ | Definition 1.4 and equation (7), p. 8 | $\sum_b M_{b,a}$ finite; target with finite sums | Simplest setting | — |
+| Universal solution (discrete) | Definition 1.7, p. 9 | As above | Definition used for the fallback candidate | — |
+| Explicit discrete solution | pp. 10 and 37 (Example 6.3) | Discrete $\mathcal A$ | Sequences of sectors; profinite topology | Universality is deferred there to Theorems 7.12 and 8.11 |
+| Freyd interval system | §2, pp. 11–12; Example 2.4, p. 16 | Injections with disjoint images (closed in Top) | Candidate below | The module action on arrows is given in a diagram (20), p. 16, scrambled in extraction |
+| Theorems 2.1 and 2.2 (Freyd) | p. 12 | As above | Candidate's expected result | Attributed to Freyd [Fre2, Fre3], not checked; for the proof route see the candidate below |
+| Nondegenerate functor | Definition 2.3, p. 15; ND1, ND2, pp. 20–21; Theorem 4.11, p. 24 | Small $\mathcal A$ | Defines the ambient categories | Theorem 4.11 proof (§4) not read |
+| Nondegeneracy on the interval category | Example 4.2, p. 21 | Assumes Theorem 4.11 | Identifies $\langle\mathcal A,\mathbf{Set}\rangle$ with injections with disjoint images | — |
+| Equational system | Definitions 2.6–2.8, p. 17 | Finite, nondegenerate module | Gluing datum | — |
+| $M$-coalgebra; universal solution | Definition 2.9, p. 18 | As above | Source definition of *universal solution* | — |
+| Endofunctor restricts | Proposition 5.4, p. 30; Proposition 5.8, p. 32 | Nondegenerate $M$ (5.4); equational system (5.8) | Makes Definition 2.9 well typed | Proofs not read |
+| Top versus Set | Proposition 5.9, p. 33 | Equational system | Set solution from Top solution | — |
+| Condition S; construction of $(I,\iota)$ | §6, pp. 34–37 | — | General construction | — |
+| Truncations do not give a limit | Warning 6.2, pp. 35–36; Proposition 7.3, p. 40 | General $\mathcal A$; discrete is an exception | Matches the methodology's finite-iteration versus limit distinction | Proposition 7.3 proof not read |
+| Interval complexes; representations of 1/2 | Example 6.4, pp. 37–38 | Freyd system | Finite, checkable data for the candidate | Some connectedness claims are left to the reader (p. 38) |
+| Fixed point; universal solution in Set and Top | Corollary 7.10, p. 44; Theorem 7.12, p. 45; Theorem 8.11, p. 54 | Condition S | Main results | Proofs (§7–§8) not read |
+| Occupied; Precise and Crude Recognition | p. 56; Theorem 9.4, p. 57; Corollary 9.7, p. 60 | Top; compactness, metrics | How the source proves its examples | Proofs only partly read |
+| Cantor set examples | Example 10.1, p. 61; Proposition 10.3, p. 62 | $\vert M\vert\ge 2$ for the homeomorphism claim | Fallback candidate | — |
+| Interval proof | Example 10.5, p. 63 | Crude Recognition Theorem | Proof of Theorem 2.2 | — |
+| Products of systems | Lemma 2.12, pp. 18–19; Proposition 10.8, p. 65 | Universal solutions in Top | Where *product* appears | Not a candidate |
+| Existence criterion | Theorem B.1, p. 72 | — | Existence if and only if S | Appendix B proof not read beyond Lemma B.2 |
+
+### Candidate construction (identified, not selected)
+
+**Identified candidate C1: the Freyd interval system in Set.** Source: §2 (pp. 11–12), Example 2.4 (p. 16), Example 4.2 (p. 21), Example 6.4 (pp. 37–38), Theorem 2.1 (p. 12).
+
+- **Data.** $\mathcal A$ has objects $0,1$ and two parallel arrows $\sigma,\tau:0\to1$. The module $M$ has $M(0,0)$ one element, $M(0,1)$ three elements (named $0,\tfrac12,1$), $M(1,0)$ empty and $M(1,1)$ two elements (named $[0,\tfrac12]$ and $[\tfrac12,1]$), with the action on arrows given in diagram (20), p. 16.
+- **Ambient category.** $\langle\mathcal A,\mathbf{Set}\rangle$: pairs of injections $X_0\rightrightarrows X_1$ with disjoint images, and pairs of functions commuting with both (p. 11; Example 4.2).
+- **Claimed result.** The coalgebra with $I_0$ a point, $I_1=[0,1]$ with endpoints $0$ and $1$, and structure map given by doubling into the gluing of two copies end to end, is the terminal coalgebra (Theorem 2.1).
+- **Why it is suitable.** It is the source's own motivating example and the smallest case with genuine gluing (a pushout of two copies along a point), so it exercises gluing, sectors, the coalgebra structure, fixed point versus universal solution and the role of the disjointness hypothesis (without it the terminal coalgebra degenerates, p. 12). $\mathcal A$ and $M$ are finite, so finiteness, the module axioms, nondegeneracy and condition S are finite checks, and Example 6.4 supplies explicit complexes and representations to test.
+- **What a reproduction would have to face, recorded now rather than discovered later.** (a) Condition S for this system is said to be easily verified (p. 37) but no verification is printed. (b) That $M\otimes-$ restricted to $\langle\mathcal A,\mathbf{Set}\rangle$ is the pushout functor $G$ of equation (13) is said to follow from later theory (p. 16); it is not a numbered result. (c) The printed proof of Theorem 2.1 is a sketch (p. 12); the full proof route is through Example 10.5 (the topological Theorem 2.2, via the Crude Recognition Theorem) and Proposition 5.9 or the last sentence of Theorem B.1, an inference that should be checked and not assumed. (d) Universality quantifies over all coalgebras, so finite computation can check data, hypotheses and explicit instances but cannot by itself establish terminality. (e) The real interval is not a finite object; any computational check would be restricted to finite data such as dyadic complexes and truncations, and Warning 6.2 forbids reading truncations as a limit.
+
+**Fallback C0: the one-variable discrete system with two sectors (Cantor set).** Source: Examples 1.5 and 1.8 (pp. 9–10), the explicit construction (p. 10), Example 6.3 (p. 37), Example 10.1 (p. 61). In Set the universal solution is the set of infinite sequences over the two sectors, with structure map splitting off the first entry. It is smaller and its truncations do form a limit (the discrete exception in Warning 6.2), but it involves no gluing, so it would reproduce the coproduct case only. The source calls discrete systems severely limited for specifying spaces (p. 10).
+
+**Considered and not proposed for a first target:** the Julia-set example (conjectural, Conjecture 2.11), barycentric and edgewise subdivision of simplices (Examples 10.12 and 10.13; large module), products of systems (Proposition 10.8), realizability (Appendix C) and the general theorems 7.12, 8.11 and B.1 (too broad for a bounded reproduction).
+
+A **no-fit outcome** remains acceptable under issue #137. Nothing here relates C1 or C0 to RCDS-005, RCDS-003 or any RCDS object; in particular the coproduct $X+X$ of C0 is not the product assignment $X\mapsto X\times X$ of the RCDS-003 target, and no comparison is attempted.
+
+### Search record and stopping point
+
+- Repository: the `leinster2011selfsimilarity` bibliography entry and this draft.
+- arXiv abstract page and both versions' PDFs; the comment line names the superseded preprints arXiv:math/0411344 and arXiv:math/0411345 (not read; superseded by the author's statement, so not used for any locator).
+- Crossref work record and a Crossref query for registered updates (none). The DOI resolver redirected to ScienceDirect, where an automated-access challenge prevented reading the published version.
+- Works the source names but which were not read: Freyd [Fre2, Fre3], Lambek [Lam], the author's short survey [Lei3] and the later work of Karazeris, Matzaris and Velebil [KMV] (p. 4). They are not cited for any definition here.
+- Not attempted: a citation-index search for later corrections or critiques, and the author's web page (its host was refused by the working environment's network policy).
+
+Stopping point: the edition, the source's definitions of equational system and universal solution, the terms needed by the glossary and one candidate construction were located with locators. The search did not survey later literature on terminal coalgebras or self-similarity; none is needed to decide issue #137. No novelty is claimed or inferred.
+
+### Outstanding before issue #137
+
+1. **Maintainer locator check:** confirm the evidence-table locators against the rendered arXiv v2 PDF, and say whether the published version may be used instead (it is listed as open archive by Crossref but could not be opened here). If the published version is chosen, every locator must be re-taken from it.
+2. **Rendered-page transcription:** diagram (20) on p. 16 (the module's action on arrows) and the complexes (29)–(33) on p. 38, before any reproduction relies on them.
+3. **Selection** under issue #137: C1, C0 or no fit, with the reproduction boundary, acceptance criterion and the items (a)–(e) above stated there.
+
+This audit introduces no proof obligation, theorem, reproduction, claim classification, computation, physical interpretation or novelty claim, and changes no investigation's scope or status.
+
 ## Proposed activation checklist
 
 These are conditions for a separate maintainer decision, not steps completed under issue #59.
@@ -214,3 +349,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision (2026-12-14):** OpenAI ChatGPT refined component and copy terminology, separated coproduct and direct-sum formation, clarified the recovery interface and the R1/R3 relationship, deferred the operative universal-property definition, made the comparison rubric target-specific, and removed the summary of unsettled RCDS-005 claims. The original draft and its recorded review remain attributed above. This revision was reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The initial draft's review does not automatically extend to this revision. No primary literature was checked and no research result or status is changed.
 
 **Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. RCDS-002 remains deferred; RCDS-005 settlement is no longer an activation prerequisite, but any later comparison must cite exact statements and carry their review status. No source was checked and no finding or status changed.
+
+**Revision (2026-12-18):** added the [issue #136 primary-source audit](#issue-136-primary-source-audit-2026-12-18) with AI assistance (**Anthropic Claude**) at the maintainer's request. Locators were taken from the extracted text of arXiv v2 and are pending maintainer verification; the published version could not be opened. One candidate construction (C1, the Freyd interval system in Set) is identified with a fallback (C0); none is selected. RCDS-002 remains Planned, and no finding, claim class or status changed. Not independently reviewed.
