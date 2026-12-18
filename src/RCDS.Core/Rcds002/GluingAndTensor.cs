@@ -40,7 +40,7 @@ public sealed record EtaCheck(bool WellDefined, bool Bijective, bool CommutesWit
 /// <param name="F1">The component at object 1.</param>
 public sealed record DiagramMap(IReadOnlyList<int> F0, IReadOnlyList<int> F1)
 {
-    /// <summary>Whether the pair commutes with <c>u</c> and <c>v</c>, that is, is a natural transformation.</summary>
+    /// <summary>Whether both diagrams and component functions are well formed and the pair commutes with <c>u</c> and <c>v</c>.</summary>
     /// <param name="source">The domain <c>X</c>.</param>
     /// <param name="target">The codomain <c>Y</c>.</param>
     /// <returns>Whether <c>f1 ∘ u = u' ∘ f0</c> and <c>f1 ∘ v = v' ∘ f0</c>.</returns>
@@ -48,6 +48,13 @@ public sealed record DiagramMap(IReadOnlyList<int> F0, IReadOnlyList<int> F1)
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(target);
+        if (!source.IsWellFormed || !target.IsWellFormed
+            || F0 is null || F1 is null || F0.Count != source.Size0 || F1.Count != source.Size1
+            || F0.Any(a => a < 0 || a >= target.Size0) || F1.Any(b => b < 0 || b >= target.Size1))
+        {
+            return false;
+        }
+
         for (int a = 0; a < source.Size0; a++)
         {
             if (F1[source.U[a]] != target.U[F0[a]] || F1[source.V[a]] != target.V[F0[a]])
@@ -72,6 +79,11 @@ public static class GluingAndTensor
     public static GluedObject Glue(IntervalDiagram x)
     {
         ArgumentNullException.ThrowIfNull(x);
+        if (!x.IsWellFormed)
+        {
+            throw new ArgumentException("The diagram must be well formed.", nameof(x));
+        }
+
         int n1 = x.Size1;
         var classes = new UnionFind(2 * n1);
         for (int a = 0; a < x.Size0; a++)
@@ -93,6 +105,11 @@ public static class GluingAndTensor
     public static TensorObject Tensor(IntervalDiagram x)
     {
         ArgumentNullException.ThrowIfNull(x);
+        if (!x.IsWellFormed)
+        {
+            throw new ArgumentException("The diagram must be well formed.", nameof(x));
+        }
+
         int[] at0 = CoendClasses(x, 0, out int count0);
         int[] at1 = CoendClasses(x, 1, out int count1);
 
@@ -224,6 +241,16 @@ public static class GluingAndTensor
     {
         ArgumentNullException.ThrowIfNull(x);
         ArgumentNullException.ThrowIfNull(y);
+        if (!x.IsWellFormed)
+        {
+            throw new ArgumentException("The diagram must be well formed.", nameof(x));
+        }
+
+        if (!y.IsWellFormed)
+        {
+            throw new ArgumentException("The diagram must be well formed.", nameof(y));
+        }
+
         foreach (int[] f0 in FiniteFunctions.All(x.Size0, y.Size0))
         {
             foreach (int[] f1 in FiniteFunctions.All(x.Size1, y.Size1))

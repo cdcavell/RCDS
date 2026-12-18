@@ -124,7 +124,53 @@ public sealed class FreydSystemTests
             }
         }
 
-        Assert.True(maps > 500, $"only {maps} maps checked");
+        Assert.Equal(929, maps);
+    }
+
+    [Fact]
+    public void MalformedDiagrams_AreRejectedBeforeCategoryOrQuotientChecks()
+    {
+        IntervalDiagram[] malformed =
+        [
+            new(-1, 2, [], []),
+            new(0, -1, [], []),
+            new(1, 2, [], [1]),
+            new(0, 2, [0], []),
+            new(1, 2, [-1], [1]),
+            new(1, 2, [0], [2]),
+        ];
+        var valid = new IntervalDiagram(1, 2, [0], [1]);
+        var identity = new DiagramMap([0], [0, 1]);
+        foreach (IntervalDiagram diagram in malformed)
+        {
+            Assert.False(diagram.IsWellFormed);
+            Assert.False(diagram.IsInC);
+            Assert.False(identity.IsNatural(diagram, valid));
+            Assert.False(identity.IsNatural(valid, diagram));
+            Assert.Throws<ArgumentException>(() => GluingAndTensor.Glue(diagram));
+            Assert.Throws<ArgumentException>(() => GluingAndTensor.Tensor(diagram));
+            Assert.Throws<ArgumentException>(() => FreydSystem.CheckNondegeneracyConditions(diagram));
+            Assert.Throws<ArgumentException>(() => GluingAndTensor.NaturalMaps(diagram, valid).ToArray());
+        }
+    }
+
+    [Fact]
+    public void NaturalMaps_RejectInvalidComponentLengthsAndRangesEvenWithNoEndpoints()
+    {
+        var source = new IntervalDiagram(0, 2, [], []);
+        var target = new IntervalDiagram(0, 1, [], []);
+        Assert.True(new DiagramMap([], [0, 0]).IsNatural(source, target));
+        Assert.False(new DiagramMap([0], [0, 0]).IsNatural(source, target));
+        Assert.False(new DiagramMap([], [0]).IsNatural(source, target));
+        Assert.False(new DiagramMap([], [0, 0, 0]).IsNatural(source, target));
+        Assert.False(new DiagramMap([], [-1, 0]).IsNatural(source, target));
+        Assert.False(new DiagramMap([], [0, 1]).IsNatural(source, target));
+        Assert.Throws<ArgumentException>(() => GluingAndTensor.CheckEtaNaturality(source, target, new DiagramMap([], [0, 1])));
+
+        var endpointObject = new IntervalDiagram(1, 2, [0], [1]);
+        Assert.False(new DiagramMap([], [0, 1]).IsNatural(endpointObject, endpointObject));
+        Assert.False(new DiagramMap([1], [0, 1]).IsNatural(endpointObject, endpointObject));
+        Assert.False(new DiagramMap([0], [1, 0]).IsNatural(endpointObject, endpointObject));
     }
 
     [Fact]

@@ -78,7 +78,7 @@ PAGE_DESCRIPTIONS = {
     ),
     "docs/investigations/RCDS-002.md": (
         "RCDS-002 record: Freyd's interval system in the category of sets and its universal solution (Leinster 2011, "
-        "Theorem 2.1). Activated 2026-12-18; all proof obligations open; no result established."
+        "Theorem 2.1). Provisional draft arguments for G1–G6; independent mathematical review not yet completed (#141)."
     ),
     "docs/investigations/RCDS-003.md": (
         "RCDS-003 record: fixed points of the product endofunctor X ↦ X × X on sets, initial algebras and terminal "

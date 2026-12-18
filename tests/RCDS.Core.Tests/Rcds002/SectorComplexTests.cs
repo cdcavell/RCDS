@@ -146,6 +146,22 @@ public sealed class SectorComplexTests
         }
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void G6_NonpositiveMapDepth_IsRejected(int depth)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => SectorComplexes.CheckComplexMap(Family29, Family30, _ => IntervalArrow.Sigma, depth));
+    }
+
+    [Fact]
+    public void G6_InvalidSectorAndArrowValues_AreRejected()
+    {
+        Assert.False(SectorComplexes.IsWellTyped([(Sector)99]));
+        Assert.False(SectorComplexes.CheckComplexMap(_ => (Sector)99, Family30, _ => IntervalArrow.Sigma, 1));
+        Assert.False(SectorComplexes.CheckComplexMap(Family29, Family30, _ => (IntervalArrow)99, 1));
+    }
+
     [Fact]
     public void G6_WrongVerticalArrows_DoNotGiveMaps()
     {

@@ -24,7 +24,34 @@ public sealed class IntervalCoalgebraTests
             }
         }
 
-        Assert.True(coalgebras > 1000, $"only {coalgebras} coalgebras checked");
+        Assert.Equal(5047, coalgebras);
+    }
+
+    [Fact]
+    public void MalformedCoalgebras_AreRejectedBeforeDigitChecks()
+    {
+        var carrier = new IntervalDiagram(0, 1, [], []);
+        GluedObject glued = GluingAndTensor.Glue(carrier);
+        var valid = new FiniteCoalgebra(carrier, glued, [], [0]);
+        Assert.True(valid.IsMapInC);
+        FiniteCoalgebra[] malformed =
+        [
+            valid with { Xi0 = [0] },
+            valid with { Xi1 = [] },
+            valid with { Xi1 = [2] },
+            valid with { Xi1 = [-1] },
+            valid with { Glued = glued with { Left = [1], Right = [0] } },
+            valid with { Carrier = new IntervalDiagram(1, 1, [0], [0]) },
+        ];
+        foreach (FiniteCoalgebra coalgebra in malformed)
+        {
+            Assert.False(coalgebra.IsMapInC);
+            Assert.Throws<ArgumentException>(() => IntervalCoalgebras.CheckDigitMap(coalgebra));
+            Assert.Throws<ArgumentException>(() => IntervalCoalgebras.Digits(coalgebra, 0, OverlapChoice.Left));
+        }
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => IntervalCoalgebras.Digits(valid, 1, OverlapChoice.Left));
+        Assert.Throws<ArgumentOutOfRangeException>(() => IntervalCoalgebras.UnitIntervalDigits(Fraction.Half, (OverlapChoice)99));
     }
 
     [Fact]

@@ -73,15 +73,23 @@ public sealed record FiniteCoalgebra(IntervalDiagram Carrier, GluedObject Glued,
     {
         get
         {
-            for (int a = 0; a < Carrier.Size0; a++)
+            if (Carrier is null || !Carrier.IsInC || Glued is null || Glued.Diagram is null
+                || Glued.Left is null || Glued.Right is null)
             {
-                if (Xi1[Carrier.U[a]] != Glued.Diagram.U[Xi0[a]] || Xi1[Carrier.V[a]] != Glued.Diagram.V[Xi0[a]])
-                {
-                    return false;
-                }
+                return false;
             }
 
-            return true;
+            // The record uses the canonical class labels of Glue(Carrier), not an arbitrary quotient.
+            GluedObject expected = GluingAndTensor.Glue(Carrier);
+            if (!Glued.Diagram.IsWellFormed || Glued.Diagram.Size0 != expected.Diagram.Size0
+                || Glued.Diagram.Size1 != expected.Diagram.Size1
+                || !Glued.Diagram.U.SequenceEqual(expected.Diagram.U) || !Glued.Diagram.V.SequenceEqual(expected.Diagram.V)
+                || !Glued.Left.SequenceEqual(expected.Left) || !Glued.Right.SequenceEqual(expected.Right))
+            {
+                return false;
+            }
+
+            return new DiagramMap(Xi0, Xi1).IsNatural(Carrier, Glued.Diagram);
         }
     }
 
@@ -127,7 +135,8 @@ public sealed record FiniteCoalgebra(IntervalDiagram Carrier, GluedObject Glued,
             foreach (int[] xi1 in FiniteFunctions.All(carrier.Size1, glued.Diagram.Size1))
             {
                 var coalgebra = new FiniteCoalgebra(carrier, glued, xi0, xi1);
-                if (coalgebra.IsMapInC)
+                // The carrier and glued object were validated above; only the generated map needs checking.
+                if (new DiagramMap(xi0, xi1).IsNatural(carrier, glued.Diagram))
                 {
                     yield return coalgebra;
                 }
@@ -154,6 +163,23 @@ public static class IntervalCoalgebras
     public static EventuallyPeriodicDigits Digits(FiniteCoalgebra coalgebra, int x, OverlapChoice choice)
     {
         ArgumentNullException.ThrowIfNull(coalgebra);
+        if (!coalgebra.IsMapInC)
+        {
+            throw new ArgumentException("The coalgebra must be a well-formed map in C.", nameof(coalgebra));
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegative(x);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(x, coalgebra.Carrier.Size1);
+        if (!Enum.IsDefined(choice))
+        {
+            throw new ArgumentOutOfRangeException(nameof(choice));
+        }
+
+        return DigitsCore(coalgebra, x, choice);
+    }
+
+    private static EventuallyPeriodicDigits DigitsCore(FiniteCoalgebra coalgebra, int x, OverlapChoice choice)
+    {
         var firstSeen = new Dictionary<int, int>();
         var digits = new List<int>();
         int state = x;
@@ -180,13 +206,18 @@ public static class IntervalCoalgebras
     public static (bool ChoiceIndependent, bool IsMorphism, IReadOnlyList<Fraction> Values) CheckDigitMap(FiniteCoalgebra coalgebra)
     {
         ArgumentNullException.ThrowIfNull(coalgebra);
+        if (!coalgebra.IsMapInC)
+        {
+            throw new ArgumentException("The coalgebra must be a well-formed map in C.", nameof(coalgebra));
+        }
+
         int n1 = coalgebra.Carrier.Size1;
         var values = new Fraction[n1];
         bool independent = true;
         for (int x = 0; x < n1; x++)
         {
-            values[x] = Digits(coalgebra, x, OverlapChoice.Left).Value;
-            independent &= Digits(coalgebra, x, OverlapChoice.Right).Value == values[x];
+            values[x] = DigitsCore(coalgebra, x, OverlapChoice.Left).Value;
+            independent &= DigitsCore(coalgebra, x, OverlapChoice.Right).Value == values[x];
         }
 
         bool morphism = true;
@@ -220,6 +251,11 @@ public static class IntervalCoalgebras
         if (t < Fraction.Zero || t > Fraction.One)
         {
             throw new ArgumentOutOfRangeException(nameof(t), "The input must lie in [0, 1].");
+        }
+
+        if (!Enum.IsDefined(choice))
+        {
+            throw new ArgumentOutOfRangeException(nameof(choice));
         }
 
         var firstSeen = new Dictionary<Fraction, int>();

@@ -49,9 +49,9 @@ public sealed record IntervalDiagram(int Size0, int Size1, IReadOnlyList<int> U,
         };
     }
 
-    /// <summary>Whether every value of <see cref="U"/> and <see cref="V"/> lies in <c>X1</c>.</summary>
+    /// <summary>Whether the sizes, lengths and ranges define functions <c>X0 → X1</c> for both endpoints.</summary>
     public bool IsWellFormed =>
-        Size0 >= 0 && Size1 >= 0 && U.Count == Size0 && V.Count == Size0
+        Size0 >= 0 && Size1 >= 0 && U is not null && V is not null && U.Count == Size0 && V.Count == Size0
         && U.All(x => x >= 0 && x < Size1) && V.All(x => x >= 0 && x < Size1);
 
     /// <summary>
@@ -61,6 +61,11 @@ public sealed record IntervalDiagram(int Size0, int Size1, IReadOnlyList<int> U,
     {
         get
         {
+            if (!IsWellFormed)
+            {
+                return false;
+            }
+
             var seen = new HashSet<int>();
             for (int a = 0; a < Size0; a++)
             {
@@ -88,6 +93,8 @@ public sealed record IntervalDiagram(int Size0, int Size1, IReadOnlyList<int> U,
     /// <returns>All such diagrams, each once.</returns>
     public static IEnumerable<IntervalDiagram> EnumerateAll(int maxSize0, int maxSize1)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(maxSize0);
+        ArgumentOutOfRangeException.ThrowIfNegative(maxSize1);
         for (int n0 = 0; n0 <= maxSize0; n0++)
         {
             for (int n1 = 0; n1 <= maxSize1; n1++)
@@ -393,6 +400,11 @@ public static class FreydSystem
     public static (bool Nd1, bool Nd2, string? Failure) CheckNondegeneracyConditions(IntervalDiagram x)
     {
         ArgumentNullException.ThrowIfNull(x);
+        if (!x.IsWellFormed)
+        {
+            throw new ArgumentException("The diagram must be well formed.", nameof(x));
+        }
+
         string? failure = null;
         bool nd1 = true;
         foreach (IntervalArrow f in Arrows)

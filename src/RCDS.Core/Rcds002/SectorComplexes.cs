@@ -113,7 +113,7 @@ public static class SectorComplexes
         int expectedTarget = 1;
         foreach (Sector sector in sectors)
         {
-            if (TargetOf(sector) != expectedTarget)
+            if (!Enum.IsDefined(sector) || TargetOf(sector) != expectedTarget)
             {
                 return false;
             }
@@ -167,25 +167,31 @@ public static class SectorComplexes
     }
 
     /// <summary>
-    /// Checks the first <paramref name="depth"/> squares of a map of complexes in <c>I(1)</c> (pp. 35, 71): arrows
+    /// Checks the first <paramref name="depth"/> squares of a map in the category of complexes ending at object 1 (pp. 35, 71): arrows
     /// <c>fₖ : aₖ → a'ₖ</c> with <c>f₀ = id₁</c> such that <c>m'ₖ · fₖ = fₖ₋₁ · mₖ</c> for <c>1 ≤ k ≤ depth</c>.
     /// </summary>
     /// <param name="source">The source complex <c>k ↦ mₖ</c>.</param>
     /// <param name="target">The target complex <c>k ↦ m'ₖ</c>.</param>
     /// <param name="arrows">The vertical arrows <c>k ↦ fₖ</c> (<c>k ≥ 1</c>); <c>f₀ = id₁</c> is fixed.</param>
-    /// <param name="depth">How many squares to check.</param>
+    /// <param name="depth">How many squares to check (at least one).</param>
     /// <returns>Whether every checked square is typed and commutes.</returns>
     public static bool CheckComplexMap(Func<int, Sector> source, Func<int, Sector> target, Func<int, IntervalArrow> arrows, int depth)
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(target);
         ArgumentNullException.ThrowIfNull(arrows);
+        ArgumentOutOfRangeException.ThrowIfLessThan(depth, 1);
+        IntervalArrow fPrevious = IntervalArrow.Identity1;
         for (int k = 1; k <= depth; k++)
         {
             Sector m = source(k);
             Sector mPrime = target(k);
             IntervalArrow fk = arrows(k);
-            IntervalArrow fPrevious = k == 1 ? IntervalArrow.Identity1 : arrows(k - 1);
+            if (!Enum.IsDefined(m) || !Enum.IsDefined(mPrime) || !Enum.IsDefined(fk))
+            {
+                return false;
+            }
+
             bool typed = FreydSystem.Domain(fk) == TypeOf(m) && FreydSystem.Codomain(fk) == TypeOf(mPrime)
                 && FreydSystem.Domain(fPrevious) == TargetOf(m) && FreydSystem.Codomain(fPrevious) == TargetOf(mPrime);
             if (!typed)
@@ -200,6 +206,8 @@ public static class SectorComplexes
             {
                 return false;
             }
+
+            fPrevious = fk;
         }
 
         return true;
