@@ -14,7 +14,7 @@ Reports are handled on a best-effort basis by the single maintainer. There is no
 
 In scope:
 
-- Code, build files and configuration in this repository, including the inherited ASP.NET Core scaffold in `src/RCDS.Web` and `src/RCDS.Infrastructure` (see [what is inherited and what is RCDS work](README.md#what-is-inherited-and-what-is-rcds-work)).
+- Code, build files and configuration in this repository, including the inherited ASP.NET Core scaffold in `src/RCDS.Web` and `src/RCDS.Infrastructure` (see [what is inherited and what is RCDS work](docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work)).
 - GitHub Actions workflows under `.github/workflows/`.
 - The static [project site](https://cdcavell.github.io/RCDS/) and the builder in `eng/site/`.
 

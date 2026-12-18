@@ -24,12 +24,13 @@
       <nav aria-label="Primary">
         <ul class="nav">
           <li><a href="#start-here">Start here</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="docs/alpha-5-review-packet.html">Review</a></li>
           <li><a href="#investigations">Investigations</a></li>
           <li><a href="docs/paper/preprint.html">Preprint</a></li>
+          <li><a href="#laboratory">Laboratory</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#method">Method</a></li>
           <li><a href="#resources">Resources</a></li>
-          <li><a href="#laboratory">Laboratory</a></li>
           <li><a href="https://github.com/cdcavell/RCDS">GitHub</a></li>
         </ul>
       </nav>
@@ -46,12 +47,14 @@
           <p>Recursivity is a property of the structure. The horizon is a property of our relationship with it.</p>
         </blockquote>
         <p class="lede">RCDS is an open mathematical and computational research laboratory investigating existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons and relational time.</p>
+        <p class="status-note"><strong>Current status:</strong> four active investigations and no independently validated findings. Every mathematical outcome summarized on this site is provisional; <strong>the required independent human mathematical review remains outstanding</strong>. The formula and the guiding line above are research motivation, not established results.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/cdcavell/RCDS">View the repository</a>
-          <a class="button" href="#start-here">Current result</a>
+          <a class="button primary" href="#start-here">Start here</a>
+          <a class="button" href="docs/alpha-5-review-packet.html">Review one obligation</a>
           <a class="button" href="research-status.html">Research status</a>
           <a class="button" href="docs/paper/preprint.html">Living preprint</a>
           <a class="button" href="#laboratory">Laboratory guide</a>
+          <a class="button" href="https://github.com/cdcavell/RCDS">View the repository</a>
         </div>
       </div>
     </section>
@@ -59,24 +62,88 @@
     <section id="start-here" class="section">
       <div class="wrap">
         <h2>Start here: the current mathematical result</h2>
-        <p>RCDS has four active investigations and no independently validated findings. RCDS-001 began on 2026-12-17 and has completed its bounded draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/120">Issue #120</a>), a single feedback loop on streams; all six of its <a href="docs/investigations/RCDS-001.html#proof-obligations">proof obligations</a> and the planned failure checks have <a href="docs/investigations/RCDS-001.html#results">provisional draft arguments</a> awaiting independent review (<a href="https://github.com/cdcavell/RCDS/issues/122">Issue #122</a>). RCDS-003 began on 2026-12-16 and has completed its bounded fixed-point draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/103">Issue #103</a>), with <a href="docs/investigations/RCDS-003.html#results">draft arguments for all six proof obligations</a> awaiting independent mathematical review (<a href="https://github.com/cdcavell/RCDS/issues/104">Issue #104</a>). RCDS-005 awaits independent review; RCDS-006 has completed its bounded draft reproduction, with <a href="docs/investigations/RCDS-006.html#results">draft arguments and exact validation cases</a> awaiting independent mathematical review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>). This summary restates the RCDS-005 <a href="docs/investigations/RCDS-005.html">record</a> as of 2026-12-15; the record is authoritative. Everything here is provisional: <strong>no person other than those who produced the arguments has checked them.</strong></p>
-        <dl class="summary">
-          <dt>Question</dt>
-          <dd>Is the even/odd coordinate splitting of real square-summable sequences a smooth order isomorphism, and which of its properties survive in finite computational tests? (<a href="docs/investigations/RCDS-005.html#question">question</a>)</dd>
-          <dt>Construction</dt>
-          <dd>On &#8467;<sup>2</sup> (real sequences indexed from 0), <em>u</em>(<em>x</em>) = ((<em>x</em><sub>0</sub>, <em>x</em><sub>2</sub>, <em>x</em><sub>4</sub>, &hellip;), (<em>x</em><sub>1</sub>, <em>x</em><sub>3</sub>, <em>x</em><sub>5</sub>, &hellip;)), with the interleaving map <em>J</em> as candidate inverse, the Hilbert direct-sum norm on &#8467;<sup>2</sup> &times; &#8467;<sup>2</sup>, and two pairs of orders compared: coordinatewise/product and lexicographic. These are recorded choices, not axioms. (<a href="docs/investigations/RCDS-005.html#definitions-and-assumptions">definitions</a>)</dd>
-          <dt>Provisional result</dt>
-          <dd>If the arguments are correct, <em>u</em> is a linear bijection with inverse <em>J</em> that preserves the direct-sum norm (not the max or sum norms), is Fr&eacute;chet <em>C</em><sup>&infin;</sup> with a <em>C</em><sup>&infin;</sup> inverse, and is an order isomorphism for the coordinatewise/product orders. For the lexicographic orders it neither preserves nor reflects order (counterexample). None of this is put forward as new. (<a href="docs/investigations/RCDS-005.html#draft-conclusions-issue-22-provisional">draft conclusions</a>)</dd>
-          <dt>How each claim is classified</dt>
-          <dd>P1 and P4 are provisional reproductions of results in Dieudonn&eacute;. P2, P3 and the coordinatewise part of P5 are <em>proved, source not located</em>, with no originality inferred. That phrase records the bounded search outcome for an elementary standard construction; it does not suggest that the result is absent from the literature. The positive part of P6 is <em>derived from local definitions</em>, and the failures are counterexamples. (<a href="docs/investigations/RCDS-005.html#proof-obligations">proof obligations</a>, <a href="docs/research-methodology.html#claim-classification">claim classification</a>)</dd>
-          <dt>What remains unverified</dt>
-          <dd>Reviews so far are maintainer self-reviews and AI reviews; independent review by a person is open (<a href="https://github.com/cdcavell/RCDS/issues/21">issue #21</a>). The finite checks (exhaustive on &#123;&minus;1, 0, 1&#125;<sup><em>N</em></sup> for <em>N</em> &le; 6, targeted boundary tests, and 1,000 fixed-seed generated cases per property for even lengths up to 64) illustrate the results without proving them. (<a href="docs/investigations/RCDS-005.html#review-status">review status</a>)</dd>
-          <dt>What would overturn it</dt>
-          <dd>An error found in any argument, or a concrete counterexample to a stated property. A negative, modest or already-known outcome is recorded as a valid completion.</dd>
-          <dt>What it does not show</dt>
-          <dd>Novelty, or any physical, causal, temporal or philosophical claim. The coordinatewise order is a partial order on sequences, not a causal order. The maintainer accepted that RCDS-005 supplies RCDS-006 with a provisional mathematical example only, offers motivation only for RCDS-003 until new obligations exist, and has no material connection to RCDS-007.</dd>
-        </dl>
-        <p class="note">Why study a construction that may already be known: it is small enough to run the whole process on one map, from definitions and literature to proofs, counterexamples, finite checks and review, and it separates properties that are easy to run together, such as norm, smoothness and order. See the <a href="https://github.com/cdcavell/RCDS#start-here-the-current-mathematical-result">README</a> for the full summary.</p>
+        <p>Four investigations are active, each on one small construction chosen in its record. <strong>The four constructions are separate</strong>: they do not share one functor, none is presented as an instance of D&nbsp;&cong;&nbsp;F(D), and whether the topics connect is an open question. Each summary below is provisional and restates its <a href="docs/investigations/">investigation record</a>, which is authoritative; <a href="research-status.html">RESEARCH_STATUS.md</a> sets every status. Finite computations illustrate cases and prove nothing.</p>
+        <div class="grid two pairs">
+          <article>
+            <h3>RCDS-001: one guarded feedback loop on streams</h3>
+            <dl class="summary">
+              <dt>Construction</dt>
+              <dd>In the category of sets, streams over a fixed inhabited set <em>R</em>, the stream functor <em>S</em>(<em>X</em>) = <em>R</em> &times; <em>X</em>, and one feedback loop closed with the relative trace of Basold and Ralaivaosaona (2023), with one guard. <em>Causal</em> means the source's categorical property of stream maps, not physical causality.</dd>
+              <dt>Provisional draft outcome</dt>
+              <dd>The guarded loop has exactly one solution and the traced map is causal. Without the guard a solution can fail to exist or be unique (counterexamples). The section hypothesis of the source's Theorem 4 fails here for alphabets with two or more letters, while its conclusion still holds by a direct argument.</dd>
+              <dt>Not shown</dt>
+              <dd>Other categories or functors, several feedback wires, the general trace axioms, or any physical or temporal reading. No novelty is claimed.</dd>
+            </dl>
+            <p><a href="docs/investigations/RCDS-001.html">Record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/122">Independent review pending (#122)</a></p>
+          </article>
+          <article>
+            <h3>RCDS-003: fixed points of the product functor</h3>
+            <dl class="summary">
+              <dt>Construction</dt>
+              <dd>In the category of sets, <em>P</em>(<em>X</em>) = <em>X</em> &times; <em>X</em> with <em>P</em>(<em>f</em>) = <em>f</em> &times; <em>f</em>; <em>canonical fixed point</em> follows Ad&aacute;mek, Milius and Moss (2018), Definition 4.3, adopted for this target only.</dd>
+              <dt>Provisional draft outcome</dt>
+              <dd>The empty set is an initial algebra and the one-point set a terminal coalgebra; a finite set is a fixed point exactly when it has 0 or 1 elements; the Cantor pairing makes &#8469; a fixed point that is neither initial nor terminal; so there is no canonical fixed point under the adopted definition.</dd>
+              <dt>Not shown</dt>
+              <dd>Other functors or categories, a classification of infinite fixed points, or any causal, temporal or physical reading. Negative for canonicality and standard in character. No RCDS-005 or RCDS-006 result is imported.</dd>
+            </dl>
+            <p><a href="docs/investigations/RCDS-003.html">Record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/104">Independent review pending (#104)</a></p>
+          </article>
+          <article>
+            <h3>RCDS-005: even/odd splitting of a sequence space</h3>
+            <dl class="summary">
+              <dt>Construction</dt>
+              <dd>On real square-summable sequences &#8467;<sup>2</sup>, <em>u</em>(<em>x</em>) = ((<em>x</em><sub>0</sub>, <em>x</em><sub>2</sub>, &hellip;), (<em>x</em><sub>1</sub>, <em>x</em><sub>3</sub>, &hellip;)) with interleaving <em>J</em> as candidate inverse, the Hilbert direct-sum norm, and two pairs of orders: coordinatewise/product and lexicographic. Recorded choices, not axioms; no endofunctor is asserted.</dd>
+              <dt>Provisional draft outcome</dt>
+              <dd>A linear bijection with inverse <em>J</em> that preserves the direct-sum norm (not the max or sum norms), is Fr&eacute;chet <em>C</em><sup>&infin;</sup> with a <em>C</em><sup>&infin;</sup> inverse, and is an order isomorphism for the coordinatewise/product orders but not the lexicographic ones (counterexample). No finite family of coordinates recovers every sequence (counterexample).</dd>
+              <dt>Not shown</dt>
+              <dd>Novelty, iterates of <em>u</em>, other orders or norms, or any physical, causal or temporal reading. P2, P3 and the coordinatewise part of P5 are <em>proved, source not located</em>: that records the bounded search outcome for an elementary construction, not originality. The record is frozen except for review outcomes and corrections.</dd>
+            </dl>
+            <p><a href="docs/investigations/RCDS-005.html">Record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/21">Independent review pending (#21)</a> &middot; <a href="https://github.com/cdcavell/RCDS#rcds-005-in-detail">Detailed summary</a></p>
+          </article>
+          <article>
+            <h3>RCDS-006: joint linear observation</h3>
+            <dl class="summary">
+              <dt>Construction</dt>
+              <dd>A family of linear maps <em>T</em><sub><em>i</em></sub> : <em>V</em> &rarr; <em>W</em><sub><em>i</em></sub> on a finite-dimensional real space <em>V</em>, its joint map and its common kernel. <em>Observation</em> and <em>horizon</em> are programme vocabulary; nothing physical is modelled, and no endofunctor is asserted.</dd>
+              <dt>Provisional draft outcome</dt>
+              <dd>The family separates all states exactly when its common kernel is zero; a finite subfamily of at most dim&nbsp;<em>V</em> &minus; dim&nbsp;<em>K</em> maps keeps the same common kernel <em>K</em>; individually non-injective maps can be jointly injective. Finite dimension cannot be dropped (counterexample).</dd>
+              <dt>Not shown</dt>
+              <dd>Nonlinear or approximate observation, recovery as a separate target, causal boundaries or physical horizons. No RCDS-005 result is imported.</dd>
+            </dl>
+            <p><a href="docs/investigations/RCDS-006.html">Record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/89">Independent review pending (#89)</a></p>
+          </article>
+        </div>
+        <h3 id="review-route">Review route</h3>
+        <p>Independent human review is the current priority. Choose <strong>one</strong> proof obligation from the commit-pinned review packet, which gives a scoped target for every obligation, typed construction cards and reproduction commands, and report on that investigation's review issue. A one-obligation review counts as partial coverage, not acceptance; positive, negative, corrected and inconclusive outcomes are all welcome.</p>
+        <div class="actions">
+          <a class="button primary" href="docs/alpha-5-review-packet.html">Alpha-5 review packet</a>
+          <a class="button" href="contributing.html">How to contribute</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="investigations" class="section alt">
+      <div class="wrap">
+        <h2>Investigations</h2>
+        <p>Identifiers are local research labels. These are project questions; their status as open problems in the wider literature has not been established.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Investigation</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>RCDS-001</td><td><a href="docs/investigations/RCDS-001.html">Causal morphisms and recursion</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/122">Issue #122</a>); bounded draft reproduction completed</td></tr>
+              <tr><td>RCDS-002</td><td>Self-similarity and reversible composition</td><td><span class="tag">Planned</span></td></tr>
+              <tr><td>RCDS-003</td><td><a href="docs/investigations/RCDS-003.html">Endofunctor fixed points</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/104">Issue #104</a>); bounded draft reproduction completed</td></tr>
+              <tr><td>RCDS-004</td><td>Causal orders and spacetime</td><td><span class="tag">Planned</span></td></tr>
+              <tr><td>RCDS-005</td><td><a href="docs/investigations/RCDS-005.html">Ordered Hilbert-space unfolding</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>)</td></tr>
+              <tr><td>RCDS-006</td><td><a href="docs/investigations/RCDS-006.html">Observation and horizons</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>); bounded draft reproduction completed</td></tr>
+              <tr><td>RCDS-007</td><td>Relational time</td><td><span class="tag muted">Exploratory</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Sources, next steps and status changes are tracked in <a href="research-status.html">RESEARCH_STATUS.md</a>.</p>
+        <p class="note"><a href="research-status.html#investigation-planning">Explore the seven-investigation research programme and current status</a>: the current document for each investigation, distinguishing the four active records (RCDS-001, RCDS-003, RCDS-005 and RCDS-006) from the three remaining preliminary planning drafts. The <a href="docs/rcds-001-preliminary-definitions.html">RCDS-001</a>, <a href="docs/rcds-003-preliminary-definitions.html">RCDS-003</a> and <a href="docs/rcds-006-preliminary-definitions.html">RCDS-006</a> preparation documents are retained as historical scope and source-check provenance.</p>
       </div>
     </section>
 
@@ -127,44 +194,20 @@ dotnet run --project src/RCDS.Web --launch-profile https</code></pre>
         <div class="grid two">
           <div>
             <h3>Working formulation</h3>
-            <p>The working object is a causal differentiable structure <em>D</em> that is isomorphic to its own unfolding <em>F(D)</em>, maintained by reversible recursive unfolding and composition, with no assumed absolute origin, terminal level or external time ordering.</p>
+            <p>The working object is a causal differentiable structure <em>D</em> that is isomorphic to its own unfolding <em>F(D)</em>, maintained by reversible recursive unfolding and composition, with no assumed absolute origin, terminal level or external time ordering. This is the programme's motivation, not an established result, and no active investigation is presented as an instance of it.</p>
             <p>The name is a working designation, not a claim of a new established theory. It is unrelated to robust conjugate direction search (RCDS), an optimization method used in accelerator tuning, and to Recursive Causal Discovery (package <code>rcd</code>). The word <em>causal</em> describes the wider programme. RCDS-001 uses a categorical notion of causality, expressed on streams by prefix dependence; RCDS-003, RCDS-005 and RCDS-006 do not use a notion of causality in their current mathematical scopes. None establishes a physical causal or spacetime claim.</p>
           </div>
           <div>
             <h3>Current status</h3>
-            <p>Early stage, established December 2026: RCDS-005 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>); RCDS-006 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>) following completion of the bounded draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/82">Issue #82</a>); RCDS-003 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/104">Issue #104</a>) following completion of the bounded draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/103">Issue #103</a>); RCDS-001 is active and open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/122">Issue #122</a>) following completion of the bounded draft reproduction (<a href="https://github.com/cdcavell/RCDS/issues/120">Issue #120</a>); the other investigations remain at the planning stage. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded. The RCDS-specific code implements finite RCDS-005 specimens, exact RCDS-006 finite observation checks, finite RCDS-003 fixed-point specimens, and finite RCDS-001 truncated-chain and feedback checks. These do not prove the general mathematical statements. The local Interactive Laboratory now includes the completed bounded RCDS-001 specimen (<a href="https://github.com/cdcavell/RCDS/issues/121">Issue #121</a>); its finite examples do not establish the stream-level claims.</p>
+            <p>Early stage, established December 2026. RCDS-001, RCDS-003, RCDS-005 and RCDS-006 are active and open for independent review; RCDS-001, RCDS-003 and RCDS-006 have completed their bounded draft reproductions. The other investigations remain at the planning stage. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded.</p>
+            <p>The RCDS-specific C# code implements finite checks for all four active investigations, and the local Interactive Laboratory presents them. These finite examples do not prove the general mathematical statements, including the RCDS-001 stream-level claims. Gates, decisions and dates are in the <a href="research-status.html#current-priority">current priority</a>.</p>
             <p>The guiding line above is a research motivation, not a proved universal statement.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="investigations" class="section">
-      <div class="wrap">
-        <h2>Investigations</h2>
-        <p>Identifiers are local research labels. These are project questions; their status as open problems in the wider literature has not been established.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th scope="col">ID</th><th scope="col">Investigation</th><th scope="col">Status</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>RCDS-001</td><td><a href="docs/investigations/RCDS-001.html">Causal morphisms and recursion</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/122">Issue #122</a>); bounded draft reproduction completed (<a href="https://github.com/cdcavell/RCDS/issues/120">Issue #120</a>)</td></tr>
-              <tr><td>RCDS-002</td><td>Self-similarity and reversible composition</td><td><span class="tag">Planned</span></td></tr>
-              <tr><td>RCDS-003</td><td><a href="docs/investigations/RCDS-003.html">Endofunctor fixed points</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/104">Issue #104</a>); bounded draft reproduction completed (<a href="https://github.com/cdcavell/RCDS/issues/103">Issue #103</a>)</td></tr>
-              <tr><td>RCDS-004</td><td>Causal orders and spacetime</td><td><span class="tag">Planned</span></td></tr>
-              <tr><td>RCDS-005</td><td><a href="docs/investigations/RCDS-005.html">Ordered Hilbert-space unfolding</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/21">Issue #21</a>)</td></tr>
-              <tr><td>RCDS-006</td><td><a href="docs/investigations/RCDS-006.html">Observation and horizons</a></td><td><span class="tag accent">Active</span> open for independent review (<a href="https://github.com/cdcavell/RCDS/issues/89">Issue #89</a>); bounded draft reproduction completed (<a href="https://github.com/cdcavell/RCDS/issues/82">Issue #82</a>)</td></tr>
-              <tr><td>RCDS-007</td><td>Relational time</td><td><span class="tag muted">Exploratory</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">Sources, next steps and status changes are tracked in <a href="research-status.html">RESEARCH_STATUS.md</a>.</p>
-        <p class="note"><a href="research-status.html#investigation-planning">Explore the seven-investigation research programme and current status</a>: the current document for each investigation, distinguishing the four active records (RCDS-001, RCDS-003, RCDS-005 and RCDS-006) from the three remaining preliminary planning drafts. The <a href="docs/rcds-001-preliminary-definitions.html">RCDS-001</a>, <a href="docs/rcds-003-preliminary-definitions.html">RCDS-003</a> and <a href="docs/rcds-006-preliminary-definitions.html">RCDS-006</a> preparation documents are retained as historical scope and source-check provenance.</p>
-      </div>
-    </section>
-
-    <section id="method" class="section alt">
+    <section id="method" class="section">
       <div class="wrap">
         <h2>Method</h2>
         <p>RCDS follows the mathematics wherever it leads. Each investigation moves through the same lifecycle, and every claim is classified by the evidence behind it.</p>
@@ -181,11 +224,12 @@ dotnet run --project src/RCDS.Web --launch-profile https</code></pre>
       </div>
     </section>
 
-    <section id="resources" class="section">
+    <section id="resources" class="section alt">
       <div class="wrap">
         <h2>Resources</h2>
         <ul class="cards">
           <li><a href="https://github.com/cdcavell/RCDS"><strong>Source repository</strong><span>Code, documentation and history on GitHub.</span></a></li>
+          <li><a href="docs/alpha-5-review-packet.html"><strong>Review packet</strong><span>Commit-pinned alpha-5 obligations, construction cards and how to submit a review.</span></a></li>
           <li><a href="research-status.html"><strong>Research status</strong><span>Investigation register, candidate questions and validation targets.</span></a></li>
           <li><a href="docs/research-methodology.html"><strong>Methodology</strong><span>Investigation lifecycle and claim classification.</span></a></li>
           <li><a href="docs/attribution-policy.html"><strong>Attribution policy</strong><span>How sources and contributions are credited.</span></a></li>

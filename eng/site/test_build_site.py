@@ -368,23 +368,60 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertNotIn("[-@", self.html)
 
     def test_internal_links_and_anchors_resolve(self) -> None:
-        import html as html_module
-        import posixpath
-        import re
-        from urllib.parse import unquote, urlsplit
+        assert_internal_links_resolve(self, self.out, self.PAGE)
 
-        for href in re.findall(r'href="([^"]*)"', self.html):
-            parts = urlsplit(html_module.unescape(href))
-            if parts.scheme or parts.netloc:
-                continue
-            path = posixpath.normpath(posixpath.join(posixpath.dirname(self.PAGE), unquote(parts.path))) if parts.path else self.PAGE
-            target = self.out / path
-            if target.is_dir():
-                target = target / "index.html"
-            self.assertTrue(target.is_file(), href)
-            if parts.fragment:
-                self.assertIn(f'id="{parts.fragment}"', target.read_text(encoding="utf-8"), href)
 
+class HomepageTests(unittest.TestCase):
+    """Checks on the real repository's landing page and provenance guide (issue #147)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(Path(__file__).resolve().parents[2], cls.out)
+        cls.html = (cls.out / "index.html").read_text(encoding="utf-8")
+
+    def test_status_qualification_and_review_route_near_the_top(self) -> None:
+        start = self.html.index('id="start-here"')
+        for text in ("no independently validated findings", "the required independent human mathematical review remains outstanding",
+                     'href="docs/alpha-5-review-packet.html"'):
+            self.assertLess(self.html.index(text), start, text)
+
+    def test_four_parallel_construction_summaries(self) -> None:
+        start = self.html.index('id="start-here"')
+        end = self.html.index("</section>", start)
+        section = self.html[start:end]
+        self.assertIn("do not share one functor", section)
+        for record, review in (("RCDS-001", 122), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89)):
+            self.assertIn(f'href="docs/investigations/{record}.html"', section)
+            self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
+        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 4)
+
+    def test_internal_links_and_anchors_resolve(self) -> None:
+        for page in ("index.html", "docs/software-laboratory.html"):
+            with self.subTest(page=page):
+                assert_internal_links_resolve(self, self.out, page)
+
+
+def assert_internal_links_resolve(test: unittest.TestCase, out: Path, page: str) -> None:
+    """Assert that every relative link on a built page reaches a file and, if given, an anchor."""
+    import html as html_module
+    import posixpath
+    import re
+    from urllib.parse import unquote, urlsplit
+
+    text = (out / page).read_text(encoding="utf-8")
+    for href in re.findall(r'href="([^"]*)"', text):
+        parts = urlsplit(html_module.unescape(href))
+        if parts.scheme or parts.netloc:
+            continue
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(page), unquote(parts.path))) if parts.path else page
+        target = out / path
+        if target.is_dir():
+            target = target / "index.html"
+        test.assertTrue(target.is_file(), href)
+        if parts.fragment:
+            test.assertIn(f'id="{parts.fragment}"', target.read_text(encoding="utf-8"), href)
 
 if __name__ == "__main__":
     unittest.main()
