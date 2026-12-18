@@ -609,6 +609,16 @@ class IndependentReviewTests(unittest.TestCase):
                        "exact-validation-cases-for-q1-and-q2-issue-120", "draft-conclusion-for-q1q6",
                        "limitations-and-open-steps", "review-status"):
             self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        for anchor in ("source-locator-map", "coverage-and-evidence-reconciliation"):
+            self.assertIn(f'id="{anchor}"', html_text)
+            self.assertIn(f'href="rcds-001-review-packet.html#{anchor}"', self.html)
+        for url in ("https://lmcs.episciences.org/3118/pdf", "https://lmcs.episciences.org/5680/pdf",
+                    "https://github.com/cdcavell/RCDS/pull/124#issuecomment-7812039916",
+                    "https://github.com/cdcavell/RCDS/pull/125#issuecomment-7813624057",
+                    "https://github.com/cdcavell/RCDS/pull/126#issuecomment-7815017249",
+                    "https://github.com/cdcavell/RCDS/pull/127#issuecomment-7815370924"):
+            self.assertIn(f'href="{url}"', html_text)
+        self.assertIn("all twelve parts remain pending", html_text)
         self.assertIn("d1503e9672c799106c5d98150c771448d4fcfa985d49a2145d50bf04575c21e5", html_text)
         self.assertIn('href="rcds-001-review-packet.html"', self.html)
         self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
