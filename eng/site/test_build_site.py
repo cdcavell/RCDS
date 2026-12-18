@@ -596,6 +596,26 @@ class IndependentReviewTests(unittest.TestCase):
         for anchor in ("functional-analysis", "category-theory-and-coalgebra", "linear-algebra"):
             self.assertIn(f'id="{anchor}"', self.html)
 
+    def test_rcds001_packet(self) -> None:
+        page = "docs/rcds-001-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md"
+        for anchor in ("definitions-and-assumptions", "proof-obligations",
+                       "draft-derivations-for-q1-and-q2-issue-120-2026-12-17",
+                       "q1-the-final-chain-of-the-stream-functor", "q2-chain-maps-and-causal-stream-functions",
+                       "failed-approach-reading-p-186-as-supplying-theorem-4s-section",
+                       "q3-the-initial-value-from-a-fixed-letter", "q4-exactly-one-guarded-solution",
+                       "q5-the-traced-map-is-causal", "q6-running-sums", "failure-checks-without-the-guard",
+                       "exact-validation-cases-for-q1-and-q2-issue-120", "draft-conclusion-for-q1q6",
+                       "limitations-and-open-steps", "review-status"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn("d1503e9672c799106c5d98150c771448d4fcfa985d49a2145d50bf04575c21e5", html_text)
+        self.assertIn('href="rcds-001-review-packet.html"', self.html)
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        self.assertIn('href="docs/rcds-001-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, page)
+
     def test_rcds002_packet_and_quick_route(self) -> None:
         page = "docs/rcds-002-review-packet.html"
         html_text = (self.out / page).read_text(encoding="utf-8")

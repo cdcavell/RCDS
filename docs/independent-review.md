@@ -2,14 +2,15 @@
 
 > **Invitation.** RCDS asks for independent human review of single, bounded proof obligations. **No RCDS finding has been independently validated**: the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by the maintainer, none of which has supplied an attributable independent human assessment in the investigation records. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is not a claim of peer review.
 
-RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from the four investigations with draft results in the alpha-5 review packet. RCDS-002, activated after alpha-5, is open for independent review under [#141](https://github.com/cdcavell/RCDS/issues/141) with its own commit-pinned packet; see [RCDS-002 review](#rcds-002-review) below. This page is the stable address for that request: it points to both commit-pinned review packets and all five review issues, and is updated as the review status changes or a new packet replaces the current one.
+RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from the four investigations with draft results in the alpha-5 review packet. RCDS-002, activated after alpha-5, is open for independent review under [#141](https://github.com/cdcavell/RCDS/issues/141) with its own commit-pinned packet; see [RCDS-002 review](#rcds-002-review) below. RCDS-001 also has a dedicated packet at the alpha-5 commit that lists every part of its review scope separately; see [RCDS-001 review](#rcds-001-review). This page is the stable address for that request: it points to the three commit-pinned review packets and all five review issues, and is updated as the review status changes or a new packet replaces the current one.
 
 ## Current review packets
 
 - **Packet:** [alpha-5 independent mathematical review packet](alpha-5-review-packet.md), pinned to tag [`v0.0.0-alpha-5`](https://github.com/cdcavell/RCDS/tree/v0.0.0-alpha-5), commit [`22d0813`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960). Its [obligation table](alpha-5-review-packet.md#choose-one-obligation) lists all 21 obligations as immutable commit permalinks, each with a suggested bounded scope.
+- **RCDS-001 packet:** [RCDS-001 independent mathematical review packet](rcds-001-review-packet.md), pinned to the same alpha-5 commit [`22d0813`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960). It lists the transcriptions and reading A1, the local premises, Q1–Q6, the Q2 section obstruction, the failure checks, the validation cases and the classifications as separately reviewable parts.
 - **RCDS-002 packet:** [RCDS-002 independent mathematical review packet](rcds-002-review-packet.md), pinned to [`f4b8594`](https://github.com/cdcavell/RCDS/commit/f4b8594c9d176745653d5eb707d5103fb7f588cd).
 - **Quickest start:** [Review one obligation in 15 minutes](https://cdcavell.github.io/RCDS/#review-in-15-minutes) on the project homepage gives five suggested routes, each with the background needed and what to read first.
-- **How to respond:** the applicable packet's submission and independence requirements govern: [alpha-5](alpha-5-review-packet.md#how-to-submit-a-review) or [RCDS-002](rcds-002-review-packet.md#how-to-submit-a-review), including the private alternative to posting publicly.
+- **How to respond:** the applicable packet's submission and independence requirements govern: [alpha-5](alpha-5-review-packet.md#how-to-submit-a-review), [RCDS-001](rcds-001-review-packet.md#how-to-submit-a-review) or [RCDS-002](rcds-002-review-packet.md#how-to-submit-a-review), including the private alternative to posting publicly.
 
 ## Review issues
 
@@ -35,7 +36,7 @@ RCDS-005, review issue [#21](https://github.com/cdcavell/RCDS/issues/21). Backgr
 
 ### Category theory and coalgebra
 
-For RCDS-002, see the [separate review route](#rcds-002-review) below.
+For RCDS-002, see the [separate review route](#rcds-002-review) below. For the full RCDS-001 review scope, see [RCDS-001 review](#rcds-001-review).
 
 RCDS-001, review issue [#122](https://github.com/cdcavell/RCDS/issues/122), and RCDS-003, review issue [#104](https://github.com/cdcavell/RCDS/issues/104). Background: functors, natural transformations, algebras and coalgebras for an endofunctor, initial and final objects; for RCDS-001 also descending chains of sets and stream coalgebras.
 
@@ -47,6 +48,10 @@ RCDS-001, review issue [#122](https://github.com/cdcavell/RCDS/issues/122), and 
 RCDS-006, review issue [#89](https://github.com/cdcavell/RCDS/issues/89). Background: finite-dimensional real vector spaces, linear maps, kernels and dimension.
 
 [P2 finite reduction preserving the common kernel](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel) · [P1](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p1-product-linearity-and-joint-injectivity) · [P3](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p3-individually-non-injective-observations-may-jointly-separate)
+
+## RCDS-001 review
+
+RCDS-001 provisionally reproduces one guarded feedback loop on streams over an inhabited set in the category of sets, closed with the relative trace of Basold and Ralaivaosaona (CALCO 2023): the loop has exactly one solution and the traced map is causal in the source's categorical sense. The [RCDS-001 independent mathematical review packet](rcds-001-review-packet.md) is pinned to the alpha-5 commit [`22d0813`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960), where the record is identical to the current one. It adds to the alpha-5 obligation table the source edition and its checksum, the transcriptions and reading A1, the local premises, the Q2 section obstruction, the failure checks, the validation cases and the classifications as separately reviewable parts, with questions from issue #122 and exclusions. Suggested start: [Q4, exactly one guarded solution](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q4-exactly-one-guarded-solution). Review issue: [#122](https://github.com/cdcavell/RCDS/issues/122). Submission and independence requirements are the same as for the alpha-5 packet.
 
 ## RCDS-002 review
 
@@ -64,4 +69,4 @@ The earlier public request for RCDS-005, [AsiBackbone organization Discussion #8
 
 ---
 
-Drafted with AI assistance (Anthropic Claude) at the maintainer's request, issue [#151](https://github.com/cdcavell/RCDS/issues/151). Follow-up editorial review with AI assistance (OpenAI ChatGPT). The applicable packets and investigation records govern wherever this page differs from them.
+Drafted with AI assistance (Anthropic Claude) at the maintainer's request, issue [#151](https://github.com/cdcavell/RCDS/issues/151). Follow-up editorial review with AI assistance (OpenAI ChatGPT). RCDS-001 packet pointers added with AI assistance (Anthropic Claude) under issue [#122](https://github.com/cdcavell/RCDS/issues/122). The applicable packets and investigation records govern wherever this page differs from them.

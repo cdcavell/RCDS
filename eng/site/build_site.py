@@ -68,6 +68,10 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS alpha-5 review packet: 21 bounded proof obligations, typed construction cards and "
         "reproduction commands. Provisional draft results; independent human review invited."
     ),
+    "docs/rcds-001-review-packet.md": (
+        "Commit-pinned RCDS-001 review packet: one guarded feedback loop on streams in sets (Basold and Ralaivaosaona "
+        "2023), Q1–Q6, the Theorem 4 section obstruction and failure checks. Provisional; independent review invited (#122)."
+    ),
     "docs/rcds-002-review-packet.md": (
         "Commit-pinned RCDS-002 review packet: Freyd's interval theorem in sets (Leinster 2011, Theorem 2.1), Lemma P, "
         "G1–G6 and two bounded comparisons. Provisional draft arguments; independent human review invited (#141)."
