@@ -596,6 +596,20 @@ class IndependentReviewTests(unittest.TestCase):
         for anchor in ("functional-analysis", "category-theory-and-coalgebra", "linear-algebra"):
             self.assertIn(f'id="{anchor}"', self.html)
 
+    def test_post_alpha5_review_preparation(self) -> None:
+        packet = (self.out / "docs/alpha-5-review-packet.html").read_text(encoding="utf-8")
+        disposition = "https://github.com/cdcavell/RCDS/blob/64cf1a347702a2b2930ec61d076d1ad20b46c0d3/docs/investigations/RCDS-005.md#maintainer-locator-verification-and-p2-disposition-2026-12-18"
+        for rendered in (packet, self.html):
+            self.assertIn(f'href="{disposition}"', rendered)
+            self.assertIn("reproduction (provisional)", rendered)
+        self.assertIn("Provisional at the alpha-5 snapshot", packet)
+        record_page = "docs/investigations/RCDS-006.html"
+        record = (self.out / record_page).read_text(encoding="utf-8")
+        self.assertIn('href="https://github.com/cdcavell/RCDS/actions/runs/49834395313"', record)
+        self.assertIn('href="../independent-review.html#linear-algebra"', record)
+        self.assertIn("6,624 rank certificates", record)
+        assert_internal_links_resolve(self, self.out, record_page)
+
     def test_rcds001_packet(self) -> None:
         page = "docs/rcds-001-review-packet.html"
         html_text = (self.out / page).read_text(encoding="utf-8")
