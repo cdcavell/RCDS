@@ -39,28 +39,28 @@ The working question is whether a structure can be described by reversible recur
 - **Construction.** In the category of sets and functions, streams over a fixed inhabited set $R$, the stream functor $S(X) = R \times X$, and one feedback loop closed with the relative trace of Basold and Ralaivaosaona (2023), with one guard on the raw feedback component. *Causal* here is the source's categorical property of stream maps (output position $k$ depends only on input positions up to $k$), not physical causality.
 - **Provisional draft outcome.** The guarded loop has exactly one solution and the traced map is causal (Q1–Q6). Without the guard a solution can fail to exist or fail to be unique (counterexamples). The section hypothesis of the source's Theorem 4 fails in this instance for alphabets with two or more letters, while the theorem's conclusion still holds here by a direct argument; this is not a counterexample to the theorem.
 - **Not shown.** Other categories, ordinals or functors, more than one feedback wire, the general trace axioms, and any physical or temporal reading. No novelty is claimed.
-- **Record and review.** [RCDS-001 record](docs/investigations/RCDS-001.md) · independent review open in [issue #122](https://github.com/cdcavell/RCDS/issues/122)
+- **Record and review.** [RCDS-001 record](docs/investigations/RCDS-001.md) · independent review open in [issue #122](https://github.com/cdcavell/RCDS/issues/122) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-001-guarded-feedback-loop)
 
 ### RCDS-003: fixed points of the product functor
 
 - **Construction.** In the category of sets and functions, the product endofunctor $P(X) = X \times X$, $P(f) = f \times f$; *canonical fixed point* follows Adámek, Milius and Moss (2018), Definition 4.3, adopted as the local convention for this target only.
 - **Provisional draft outcome.** The empty set is an initial algebra and the one-point set a terminal coalgebra (P1–P3); a finite set is a fixed point exactly when it has 0 or 1 elements (P4); the Cantor pairing makes $\mathbb N$ a fixed point that is neither initial nor terminal (P5); so $P$ has no canonical fixed point under the adopted definition (P6). Invertibility alone is not universality.
 - **Not shown.** Other functors or categories, a classification of infinite fixed points, and any causal, temporal or physical reading. The outcome is negative for canonicality and standard in character. No RCDS-005 or RCDS-006 result is imported.
-- **Record and review.** [RCDS-003 record](docs/investigations/RCDS-003.md) · independent review open in [issue #104](https://github.com/cdcavell/RCDS/issues/104)
+- **Record and review.** [RCDS-003 record](docs/investigations/RCDS-003.md) · independent review open in [issue #104](https://github.com/cdcavell/RCDS/issues/104) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-003-arrow-action-and-morphism-conditions)
 
 ### RCDS-005: even/odd splitting of a sequence space
 
 - **Construction.** On real square-summable sequences $\ell^2$, the splitting $u(x) = ((x_0, x_2, \dots), (x_1, x_3, \dots))$ with the interleaving map $J$ as candidate inverse, the Hilbert direct-sum norm on $\ell^2 \times \ell^2$, and two pairs of orders compared: coordinatewise/product and lexicographic. These are recorded choices, not axioms. No endofunctor is asserted.
 - **Provisional draft outcome.** $u$ is a linear bijection with inverse $J$, preserves the direct-sum norm but not the max or sum product norms (counterexample), is Fréchet $C^\infty$ with a $C^\infty$ inverse, and is an order isomorphism for the coordinatewise/product orders but neither preserves nor reflects the lexicographic orders (counterexample). No finite family of coordinate projections recovers every sequence (counterexample).
 - **Not shown.** Novelty, iterates of $u$, other orders, norms or index sets, and any physical, causal or temporal reading. The record is frozen except for review outcomes and corrections. More detail is in [RCDS-005 in detail](#rcds-005-in-detail) below.
-- **Record and review.** [RCDS-005 record](docs/investigations/RCDS-005.md) · independent review open in [issue #21](https://github.com/cdcavell/RCDS/issues/21)
+- **Record and review.** [RCDS-005 record](docs/investigations/RCDS-005.md) · independent review open in [issue #21](https://github.com/cdcavell/RCDS/issues/21) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-005-splitting-and-interleaving)
 
 ### RCDS-006: joint linear observation
 
 - **Construction.** A family of linear maps $T_i : V \to W_i$ on a finite-dimensional real vector space $V$, its joint map into the product and its common kernel $K = \bigcap_i \ker T_i$. *Observation* and *horizon* are programme vocabulary; no observer, measurement or physical horizon is modelled. No endofunctor is asserted.
 - **Provisional draft outcome.** The family separates all states exactly when its common kernel is zero (P1); a finite subfamily of at most $\dim V - \dim K$ maps keeps exactly the same common kernel (P2); maps that are each non-injective can be jointly injective (P3). A nonzero common kernel means no subfamily separates states, and the finite-dimension hypothesis cannot be dropped (counterexamples).
 - **Not shown.** Set-theoretic or nonlinear observation, recovery as a separate target, approximate or stable recovery, operational observation, causal boundaries or physical horizons. No RCDS-005 result is imported.
-- **Record and review.** [RCDS-006 record](docs/investigations/RCDS-006.md) · independent review open in [issue #89](https://github.com/cdcavell/RCDS/issues/89)
+- **Record and review.** [RCDS-006 record](docs/investigations/RCDS-006.md) · independent review open in [issue #89](https://github.com/cdcavell/RCDS/issues/89) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-006-common-kernel-and-finite-reduction)
 
 ### Review route
 

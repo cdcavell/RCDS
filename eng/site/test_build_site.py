@@ -139,6 +139,17 @@ class LinkRewriteTests(unittest.TestCase):
         self.assertEqual(r("../LICENSE.txt?plain=1#L2"), f"{b.REPO_URL}/blob/main/LICENSE.txt?plain=1#L2")
         self.assertEqual(r("img.png", raw=True), f"{b.REPO_URL}/raw/main/docs/img.png")
 
+    def test_site_files_map_to_their_published_copy(self) -> None:
+        """Issue #148: a document can show an image from site/ with one relative path on GitHub and the site."""
+        (self.repo / "site" / "assets").mkdir(parents=True)
+        (self.repo / "site" / "assets" / "d.svg").write_text("<svg/>", encoding="utf-8")
+        (self.repo / "site" / "README.md").write_text("x", encoding="utf-8")
+        r = self.rewriter.rewrite
+        self.assertEqual(r("../site/assets/d.svg", raw=True), "../assets/d.svg")
+        self.assertEqual(r("../site/assets/d.svg#x"), "../assets/d.svg#x")
+        self.assertEqual(r("../site/assets/missing.svg", raw=True), f"{b.REPO_URL}/raw/main/site/assets/missing.svg")
+        self.assertEqual(r("../site/README.md"), f"{b.REPO_URL}/blob/main/site/README.md")
+
 
 class MarkdownTextTests(unittest.TestCase):
     def test_title_and_description(self) -> None:
@@ -439,6 +450,86 @@ class HomepageTests(unittest.TestCase):
         for page in ("index.html", "docs/software-laboratory.html"):
             with self.subTest(page=page):
                 assert_internal_links_resolve(self, self.out, page)
+
+
+class ConstructionDiagramTests(unittest.TestCase):
+    """Checks on the construction diagrams in the alpha-5 review packet (issue #148)."""
+
+    PAGE = "docs/alpha-5-review-packet.html"
+    PINNED = "https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/"
+    DIAGRAMS = (
+        ("rcds-001-guarded-feedback.svg", "diagram-rcds-001-guarded-feedback-loop", "RCDS-001", 122),
+        ("rcds-003-product-functor.svg", "diagram-rcds-003-arrow-action-and-morphism-conditions", "RCDS-003", 104),
+        ("rcds-005-even-odd-splitting.svg", "diagram-rcds-005-splitting-and-interleaving", "RCDS-005", 21),
+        ("rcds-006-joint-observation.svg", "diagram-rcds-006-common-kernel-and-finite-reduction", "RCDS-006", 89),
+    )
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+
+    def test_assets_are_local_accessible_svg(self) -> None:
+        import xml.etree.ElementTree as ElementTree
+
+        ns = "{http://www.w3.org/2000/svg}"
+        for name, _anchor, record, issue in self.DIAGRAMS:
+            with self.subTest(name=name):
+                source = (self.repo / "site" / "assets" / "diagrams" / name).read_text(encoding="utf-8")
+                self.assertEqual(source, (self.out / "assets" / "diagrams" / name).read_text(encoding="utf-8"))
+                root = ElementTree.fromstring(source)
+                self.assertEqual(root.tag, f"{ns}svg")
+                self.assertEqual(root.get("role"), "img")
+                labelled = {e.get("id"): "".join(e.itertext()).strip() for e in root.iter() if e.get("id")}
+                for ref in root.get("aria-labelledby", "").split():
+                    self.assertTrue(labelled.get(ref), ref)
+                self.assertTrue(root.find(f"{ns}title").text.startswith(record))
+                self.assertIn(f"issue {issue}", root.find(f"{ns}desc").text)
+                self.assertIn("@media (prefers-color-scheme: dark)", source)
+                # Self-contained: no scripts, embedded documents or external references.
+                for tag in ("script", "image", "foreignObject", "a", "use"):
+                    self.assertIsNone(root.find(f".//{ns}{tag}"), tag)
+                self.assertNotRegex(source, r"https?://(?!www\.w3\.org/2000/svg)")
+                self.assertNotIn("@import", source)
+                self.assertNotIn("commut", source.lower())
+
+    def test_packet_shows_each_diagram_with_caption_and_text_equivalent(self) -> None:
+        import re
+
+        for name, anchor, record, issue in self.DIAGRAMS:
+            with self.subTest(name=name):
+                start = self.html.index(f'id="{anchor}"')
+                end = self.html.index("<h", start + 1)
+                section = self.html[start:end]
+                image = re.search(r'<img alt="([^"]+)" src="([^"]+)"', section)
+                self.assertIsNotNone(image)
+                self.assertEqual(image.group(2), f"../assets/diagrams/{name}")
+                self.assertGreater(len(image.group(1)), 40)
+                self.assertIn(f'href="../assets/diagrams/{name}"', section)
+                self.assertIn("<strong>Caption.</strong>", section)
+                self.assertIn("<strong>Text equivalent.</strong>", section)
+                self.assertIn(f'href="{self.PINNED}{record}.md#definitions-and-assumptions"', section)
+                self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', section)
+                self.assertIn("Provisional", section)
+                if record == "RCDS-006":
+                    source = (self.repo / "site" / "assets" / "diagrams" / name).read_text(encoding="utf-8")
+                    self.assertIn("nonempty", source)
+                    self.assertIn("no strict step occurs", source)
+                    self.assertIn("no strict step occurs", section)
+
+    def test_homepage_and_readme_link_each_diagram(self) -> None:
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        readme = (self.repo / "README.md").read_text(encoding="utf-8")
+        for _name, anchor, _record, _issue in self.DIAGRAMS:
+            with self.subTest(anchor=anchor):
+                self.assertIn(f'href="docs/alpha-5-review-packet.html#{anchor}"', home)
+                self.assertIn(f"(docs/alpha-5-review-packet.md#{anchor})", readme)
+
+    def test_internal_links_and_anchors_resolve(self) -> None:
+        assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
 def assert_internal_links_resolve(test: unittest.TestCase, out: Path, page: str) -> None:
