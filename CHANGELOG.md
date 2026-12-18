@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Public site primary navigation (issue #168): reuse the homepage's canonical nine-item header on every generated page, resolving homepage anchors and document links from each output depth; keep the existing resources, brand, focus and responsive design, with the non-sticky header breakpoint adjusted for a wrapping menu. Add navigation regression checks for all generated pages and a dated RCDS-003 review-gap note. No mathematical result, review gate, preprint revision or local ASP.NET laboratory navigation changes. Drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request.
+
 - Consolidated external-review preparation reconciliation (issues #21, #89, #104, #122 and #141): link the current RCDS-005 P2 source disposition alongside the pinned alpha-5 packet, record RCDS-006's historical successful PR #107 CI and link its public review route, and add site navigation regressions. All five review issues remain open for independent human review; the archived evidence, proofs, claim classifications and research scope are unchanged. Drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 
 - RCDS-001 review preparation follow-up (issue #122): consolidate previously recorded source editions and locators, link maintainer attestations, clarify the pinned-versus-current record distinction, and provide an explicit pending coverage and evidence-reconciliation checklist with a scoped report template. Regression checks cover the added navigation and source links. No new proof, source verification, classification or independent review; #122 remains open. Drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request.
