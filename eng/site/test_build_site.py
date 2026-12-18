@@ -399,15 +399,15 @@ class HomepageTests(unittest.TestCase):
                      'href="docs/alpha-5-review-packet.html"'):
             self.assertLess(self.html.index(text), start, text)
 
-    def test_four_parallel_construction_summaries(self) -> None:
+    def test_five_parallel_construction_summaries(self) -> None:
         start = self.html.index('id="start-here"')
         end = self.html.index("</section>", start)
         section = self.html[start:end]
         self.assertIn("do not share one functor", section)
-        for record, review in (("RCDS-001", 122), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89)):
+        for record, review in (("RCDS-001", 122), ("RCDS-002", 141), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89)):
             self.assertIn(f'href="docs/investigations/{record}.html"', section)
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
-        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 4)
+        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 5)
 
     def test_fifteen_minute_review_routes(self) -> None:
         """Issue #146: four pinned routes near the top of the homepage and README, checked against the packet."""
@@ -587,7 +587,7 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertEqual(obligations, linked)
         for obligation in obligations:
             self.assertIn(f'href="{obligation}"', self.html, obligation)
-        for issue in (122, 104, 21, 89):
+        for issue in (122, 141, 104, 21, 89):
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', self.html)
         for href in ('href="alpha-5-review-packet.html"', 'href="alpha-5-review-packet.html#how-to-submit-a-review"',
                      'href="https://cdcavell.github.io/RCDS/#review-in-15-minutes"'):
@@ -595,6 +595,30 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn('id="review-in-15-minutes"', (self.out / "index.html").read_text(encoding="utf-8"))
         for anchor in ("functional-analysis", "category-theory-and-coalgebra", "linear-algebra"):
             self.assertIn(f'id="{anchor}"', self.html)
+
+    def test_rcds002_packet_and_quick_route(self) -> None:
+        page = "docs/rcds-002-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/f4b8594c9d176745653d5eb707d5103fb7f588cd/docs/investigations/RCDS-002.md"
+        for anchor in ("lemma-p-the-pushout", "g1-freyds-module-is-an-equational-system",
+                       "g2-the-tensor-endofunctor-is-naturally-isomorphic-to-g",
+                       "g3-the-interval-coalgebra-is-a-fixed-point", "g4-terminality-theorem-21",
+                       "g5-controls", "g6-exact-validation-cases", "condition-by-condition-table",
+                       "condition-by-condition-table-1", "supporting-derivations", "outcome", "outcome-1"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn('href="https://arxiv.org/pdf/1010.4474v2"', html_text)
+        self.assertIn('href="rcds-002-review-packet.html"', self.html)
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        readme = (self.repo / "README.md").read_text(encoding="utf-8")
+        home_start = home.index('id="review-in-15-minutes"')
+        readme_start = readme.index("## Review one obligation in 15 minutes")
+        for text in (home[home_start:home.index("</section>", home_start)],
+                     readme[readme_start:readme.index("## Start here")]):
+            self.assertIn(f"{pinned}#g3-the-interval-coalgebra-is-a-fixed-point", text)
+            self.assertIn("https://github.com/cdcavell/RCDS/issues/141", text)
+        assert_internal_links_resolve(self, self.out, page)
 
     def test_states_provisional_status_and_what_does_not_count(self) -> None:
         text = " ".join(self.html.split())

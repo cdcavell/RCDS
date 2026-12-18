@@ -1,6 +1,6 @@
 # Draft invitations (not sent)
 
-> **Status: drafts for the maintainer, nothing sent.** See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. Links point to the commit `22d081370aa14358bfd7f8542fbb06445638f960` (tag `v0.0.0-alpha-5`) or to the stable review page.
+> **Status: drafts for the maintainer, nothing sent.** See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. Links point to the alpha-5 commit `22d081370aa14358bfd7f8542fbb06445638f960`, the separate RCDS-002 commit `f4b8594c9d176745653d5eb707d5103fb7f588cd`, or the stable review page.
 
 Common facts used below, all taken from the [alpha-5 review packet](../alpha-5-review-packet.md) and the [independent mathematical review](../independent-review.md) page:
 
@@ -12,7 +12,7 @@ Common facts used below, all taken from the [alpha-5 review packet](../alpha-5-r
 
 > **Subject:** Request for independent review of one bounded proof obligation (stream coalgebras / endofunctor fixed points)
 >
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. Two of its four investigations concern bounded category-theoretic constructions, and I am looking for someone independent to check a single proof obligation from either of them:
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. Two investigations in its alpha-5 packet concern bounded category-theoretic constructions, and I am looking for someone independent to check a single proof obligation from either of them:
 >
 > - **RCDS-001:** one guarded feedback loop on streams over an inhabited set in **Set**, using the relative trace of Basold and Ralaivaosaona (CALCO 2023). Suggested start: Q4, exactly one guarded solution: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q4-exactly-one-guarded-solution> (review issue <https://github.com/cdcavell/RCDS/issues/122>).
 > - **RCDS-003:** fixed points of the product endofunctor X ↦ X × X on **Set**. Suggested start: P2, the empty algebra is initial: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p2-the-empty-algebra-is-initial> (review issue <https://github.com/cdcavell/RCDS/issues/104>).
@@ -67,7 +67,7 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 
 > **Subject:** Request for independent review of a reproduction of Freyd's interval theorem (terminal coalgebras in Set)
 >
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-002, reproduces Theorem 2.1 of Leinster's *A general theory of self-similarity* (attributed there to Freyd): in the category of sets, the unit interval with its two endpoints and the doubling map is the terminal coalgebra for the gluing functor on pairs of sets with two disjoint injective endpoint maps. The record also contains two bounded comparisons with other RCDS constructions. I am looking for someone independent to check one or more parts.
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-002, provisionally reproduces Theorem 2.1 of Leinster's *A general theory of self-similarity* (attributed there to Freyd): in the category of sets, the unit interval with its two endpoints and the doubling map is the terminal coalgebra for the gluing functor on pairs of sets with two disjoint injective endpoint maps. The record also contains two bounded comparisons with other RCDS constructions. I am looking for someone independent to check one or more parts.
 >
 > - Review packet, with every part as a pinned link, what to check and what is excluded: <https://cdcavell.github.io/RCDS/docs/rcds-002-review-packet.html>
 > - Suggested start: G4, terminality by binary digits, with a separate uniqueness argument: <https://github.com/cdcavell/RCDS/blob/f4b8594c9d176745653d5eb707d5103fb7f588cd/docs/investigations/RCDS-002.md#g4-terminality-theorem-21>
@@ -85,7 +85,7 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 
 For people the maintainer already knows, or a seminar or reading-group list the maintainer belongs to.
 
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with four small, bounded investigations: guarded recursion on streams and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), and common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra). The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with five small, bounded investigations: guarded recursion on streams, Freyd's interval system and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), and common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra). The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
 >
 > Would you, or someone you know, be willing to check just one proof obligation? Each takes about fifteen minutes to orient to and needs no software. Any outcome is useful, including "this step is wrong". Everything is here, grouped by background: <https://cdcavell.github.io/RCDS/docs/independent-review.html>
 >
