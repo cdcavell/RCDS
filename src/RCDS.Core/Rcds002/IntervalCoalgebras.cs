@@ -89,6 +89,24 @@ public sealed record FiniteCoalgebra(IntervalDiagram Carrier, GluedObject Glued,
         }
     }
 
+    /// <summary>
+    /// Whether <c>ξ</c> is invertible in <c>C</c>, that is whether <c>(X, ξ)</c> is a fixed point of <c>G</c>: <c>ξ0</c> is a bijection of
+    /// <c>X0</c> and <c>ξ1</c> a bijection <c>X1 → G(X)1</c>. Defined only for a well-formed map in <c>C</c> (<see cref="IsMapInC"/>). A
+    /// bijective map in <c>C</c> has an inverse that is again a map in <c>C</c>, because both squares can be inverted componentwise.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The coalgebra is not a well-formed map in <c>C</c>.</exception>
+    public bool IsInvertible
+    {
+        get
+        {
+            return !IsMapInC
+                ? throw new InvalidOperationException("Invertibility is defined only for a well-formed map in C.")
+                : Xi0.Distinct().Count() == Carrier.Size0
+                    && Glued.Diagram.Size1 == Carrier.Size1
+                    && Xi1.Distinct().Count() == Carrier.Size1;
+        }
+    }
+
     /// <summary>All representations <c>ξ1(x) = i_d(y)</c>, as pairs (digit <c>d</c>, element <c>y</c>).</summary>
     /// <param name="x">An element of <c>X1</c>.</param>
     /// <returns>One or two representations.</returns>

@@ -1,0 +1,150 @@
+@using RCDS.Core.Rcds002
+@model LaboratoryPageViewModel<Rcds002GluingResult>
+@{
+    ViewData["Title"] = "Interval gluing";
+    ViewData["Specimen"] = "RCDS-002";
+    Rcds002GluingResult? result = Model.Result;
+    string x0Hint = $"A whole number from 0 to {Rcds002Limits.MaxEndpointSize}: X0 = {{0, …, |X0| − 1}}.";
+    string x1Hint = $"A whole number from 0 to {Rcds002Limits.MaxIntervalSize}: X1 = {{0, …, |X1| − 1}}.";
+    const string mapHint = "One value in X1 for each element 0, 1, … of X0, comma-separated. Leave blank when X0 is empty.";
+}
+<p class="eyebrow">RCDS-002 · Explorer A</p>
+<h1>Interval gluing</h1>
+<p class="lead">
+    The functor G glues two copies of X<sub>1</sub> end to end: the v-end v(a) of the first copy is identified with the u-end u(a) of the second,
+    for every endpoint a ∈ X<sub>0</sub> (pp. 11–12, diagram (13)). This page computes the pushout G(X)<sub>1</sub>, its copy maps i<sub>L</sub> and
+    i<sub>R</sub>, and, independently, the coend M ⊗ X of Appendix A, and checks the record's explicit map η<sub>X</sub> : M ⊗ X → G(X).
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds002Section("lemma-p-the-pushout")">Lemma P</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("g2-the-tensor-endofunctor-is-naturally-isomorphic-to-g")">G2</a>,
+    <a href="@LaboratoryLinks.Rcds002Section("g6-exact-validation-cases")">G6</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds002/Gluing" novalidate>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x0", "|X0|", Model.ValueOf("x0", "1"), x0Hint, Model.ErrorFor("x0"), "numeric")' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("x1", "|X1|", Model.ValueOf("x1", "2"), x1Hint, Model.ErrorFor("x1"), "numeric")' />
+    </div>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("u", "u = Xσ : X0 → X1", Model.ValueOf("u", "0"), mapHint, Model.ErrorFor("u"))' />
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("v", "v = Xτ : X0 → X1", Model.ValueOf("v", "1"), mapHint, Model.ErrorFor("v"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds002/Gluing">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=1&amp;x1=2&amp;u=0&amp;v=1">Y<sub>0</sub> = P = ({•} ⇉ {0, 1}): three glued points, with 1<sub>L</sub> = 0<sub>R</sub> (G6; V3, V5)</a></li>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=1&amp;x1=3&amp;u=0&amp;v=2">({⋆} ⇉ {0, 1, 2}): the carrier of the overlap example, five glued points</a></li>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=2&amp;x1=4&amp;u=0,1&amp;v=2,3">Two endpoints: two identifications, |G(X)<sub>1</sub>| = 2·4 − 2 = 6</a></li>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=0&amp;x1=0&amp;u=&amp;v=">E = (∅ ⇉ ∅): G(E) = E (G5(i))</a></li>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=1&amp;x1=1&amp;u=0&amp;v=0">T = ({⋆} ⇉ {⋆}): excluded from C because u(⋆) = v(⋆); G(T) has one point (G5(iii))</a></li>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=2&amp;x1=3&amp;u=0,0&amp;v=1,2">u not injective: excluded from C, with the failing pair named</a></li>
+        <li><a href="~/Laboratory/Rcds002/Gluing?x0=1&amp;x1=2&amp;u=0&amp;v=2">Malformed: v(0) = 2 is not an element of X<sub>1</sub> = {0, 1}</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    IntervalDiagram x = result.Input.Diagram;
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        @if (result.Input.IsInC)
+        {
+            <p class="lab-verdict lab-pass">
+                <strong>X is an object of C:</strong> u and v are injective with disjoint images.
+                |G(X)<sub>1</sub>| = @result.GluedSize = 2·@x.Size1 − @x.Size0, as Lemma P predicts for objects of C.
+            </p>
+        }
+        else
+        {
+            <p class="lab-verdict lab-neutral">
+                <strong>X is a well-formed diagram outside C</strong>, so Lemma P's conclusions P1–P3 and the size law are not claimed for it.
+                The pushout itself is still defined on all diagrams (Lemma P, first paragraph): |G(X)<sub>1</sub>| = @result.GluedSize, while 2|X<sub>1</sub>| − |X<sub>0</sub>| = @result.PredictedSize.
+            </p>
+            <ul class="lab-notes">
+                @foreach (DiagramConstraintViolation violation in result.Input.Violations)
+                {
+                    <li>Violated: @Rcds002Laboratory.Describe(violation).</li>
+                }
+                <li>ND1: @(result.Input.Nd1 ? "holds" : "fails"); ND2: @(result.Input.Nd2 ? "holds" : "fails") (Example 4.2: both hold exactly on C).</li>
+                @if (result.Input.IsCollapse)
+                {
+                    <li>This is the collapse T of G5(iii): G(T) ≅ T, and (T, ξ<sub>T</sub>) is terminal among all diagrams, which is why the hypotheses of C matter (p. 12).</li>
+                }
+            </ul>
+        }
+
+        <dl class="lab-values">
+            <dt>Diagram</dt>
+            <dd>|X<sub>0</sub>| = @x.Size0; |X<sub>1</sub>| = @x.Size1; u = @Rcds002Laboratory.Values(x.U); v = @Rcds002Laboratory.Values(x.V)</dd>
+            <dt>Generating identifications v(a)<sub>L</sub> ≈ u(a)<sub>R</sub></dt>
+            <dd>@(result.Identifications.Count == 0 ? "none: X0 is empty, so G(X)1 is two disjoint copies of X1" : string.Join("; ", result.Identifications.Select(i => $"a = {i.Endpoint}: {i.LeftElement}_L ≈ {i.RightElement}_R")))</dd>
+            <dt>G(X) in C</dt>
+            <dd>@(result.GluedSummary.IsInC ? "yes" : "no: " + string.Join("; ", result.GluedSummary.Violations.Select(Rcds002Laboratory.Describe)))</dd>
+        </dl>
+
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>The elements of G(X)<sub>1</sub> and the copy maps</caption>
+                <thead>
+                    <tr><th scope="col">Element</th><th scope="col">From the first copy (i<sub>L</sub>)</th><th scope="col">From the second copy (i<sub>R</sub>)</th><th scope="col">In the overlap</th></tr>
+                </thead>
+                <tbody>
+                    @if (result.Elements.Count == 0)
+                    {
+                        <tr><td colspan="4">G(X)<sub>1</sub> is empty.</td></tr>
+                    }
+                    @foreach (Rcds002GluedElement element in result.Elements)
+                    {
+                        <tr>
+                            <th scope="row">@element.Name</th>
+                            <td>@(element.FromLeft.Count == 0 ? "—" : string.Join(", ", element.FromLeft))</td>
+                            <td>@(element.FromRight.Count == 0 ? "—" : string.Join(", ", element.FromRight))</td>
+                            <td>@(element.IsInOverlap ? "yes" : "no")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p>
+            New endpoint maps of G(X): u′ = i<sub>L</sub> ∘ u = [@string.Join(", ", result.Glued.Diagram.U.Select(c => result.Elements[c].Name))];
+            v′ = i<sub>R</sub> ∘ v = [@string.Join(", ", result.Glued.Diagram.V.Select(c => result.Elements[c].Name))].
+        </p>
+
+        <h3>The coend M ⊗ X and the map η<sub>X</sub> (G2)</h3>
+        <p class="lab-verdict @(result.Eta.IsIsomorphism ? "lab-pass" : "lab-fail")">
+            <strong>@(result.Eta.IsIsomorphism ? "η_X is an isomorphism of diagrams M ⊗ X → G(X) here." : "η_X is not an isomorphism here.")</strong>
+            Well defined on coend classes: @(result.Eta.WellDefined ? "yes" : "no"); bijective: @(result.Eta.Bijective ? "yes" : "no");
+            commutes with the endpoint maps: @(result.Eta.CommutesWithEndpoints ? "yes" : "no").
+        </p>
+        <ul class="lab-notes">
+            <li>M ⊗ X was computed from the generators M(b, a) × X(b) and the relations (m · g, x) ~ (m, g x) of Appendix A, without using the pushout: sizes @result.Tensor.Diagram.Size0 and @result.Tensor.Diagram.Size1.</li>
+            @if (result.NaturalEndomaps is int maps)
+            {
+                <li>Naturality: η is natural at all @maps natural map(s) X → X: @(result.EtaNaturalOnAll == true ? "yes" : "no"). (@result.NaturalityCandidates.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) candidate component pairs enumerated.)</li>
+            }
+            else
+            {
+                <li>Naturality at endomaps was not run: @result.NaturalityCandidates.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) candidate component pairs exceed the bound of @Rcds002Limits.MaxNaturalityCandidates.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).</li>
+            }
+            <li>The coend computation does not need injectivity or disjointness, so η is checked outside C too, as in G6.</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>One finite diagram at a time, with |X<sub>0</sub>| ≤ @Rcds002Limits.MaxEndpointSize and |X<sub>1</sub>| ≤ @Rcds002Limits.MaxIntervalSize. The interval object I = ({⋆} ⇉ [0, 1]) is infinite and is not entered here; Lemma P and G2 are argued for all diagrams in the record.</li>
+        <li>An isomorphism at one diagram, or naturality at its endomaps, illustrates G2; it does not establish the natural isomorphism M ⊗ − ≅ G on all of C.</li>
+    </ul>
+</section>

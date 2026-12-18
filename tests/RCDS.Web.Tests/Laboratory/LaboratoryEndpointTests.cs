@@ -60,7 +60,7 @@ public sealed class LaboratoryEndpointTests
         string body = await GetBodyAsync("/Laboratory");
 
         Assert.Contains("Finite computational demonstration; independent human review pending", body, StringComparison.Ordinal);
-        foreach (string issue in new[] { "122", "104", "21", "89" })
+        foreach (string issue in new[] { "122", "141", "104", "21", "89" })
         {
             Assert.Contains($"https://github.com/cdcavell/RCDS/issues/{issue}\"", body, StringComparison.Ordinal);
         }
@@ -75,14 +75,17 @@ public sealed class LaboratoryEndpointTests
         string body = await GetBodyAsync("/Laboratory");
 
         const string rcds001 = "<h3><a href=\"/Laboratory/Rcds001\">";
+        const string rcds002 = "<h3><a href=\"/Laboratory/Rcds002\">";
         const string rcds003 = "<h3><a href=\"/Laboratory/Rcds003\">";
         const string rcds005 = "<h3><a href=\"/Laboratory/Rcds005\">";
         const string rcds006 = "<h3><a href=\"/Laboratory/Rcds006\">";
         Assert.Contains(rcds001, body, StringComparison.Ordinal);
+        Assert.Contains(rcds002, body, StringComparison.Ordinal);
         Assert.Contains(rcds003, body, StringComparison.Ordinal);
         Assert.Contains(rcds005, body, StringComparison.Ordinal);
         Assert.Contains(rcds006, body, StringComparison.Ordinal);
-        Assert.True(body.IndexOf(rcds001, StringComparison.Ordinal) < body.IndexOf(rcds003, StringComparison.Ordinal));
+        Assert.True(body.IndexOf(rcds001, StringComparison.Ordinal) < body.IndexOf(rcds002, StringComparison.Ordinal));
+        Assert.True(body.IndexOf(rcds002, StringComparison.Ordinal) < body.IndexOf(rcds003, StringComparison.Ordinal));
         Assert.True(body.IndexOf(rcds003, StringComparison.Ordinal) < body.IndexOf(rcds005, StringComparison.Ordinal));
         Assert.True(body.IndexOf(rcds005, StringComparison.Ordinal) < body.IndexOf(rcds006, StringComparison.Ordinal));
         Assert.Contains("https://github.com/cdcavell/RCDS/issues/89", body, StringComparison.Ordinal);
@@ -99,6 +102,8 @@ public sealed class LaboratoryEndpointTests
     [InlineData("/Laboratory/Rcds003/Pairing?number=4&m=1&n=1&k=5", "/Laboratory/Rcds003/Pairing")]
     [InlineData("/Laboratory/Rcds001", "/Laboratory/Rcds001")]
     [InlineData("/Laboratory/Rcds001/Chains?alphabet=2&depth=1&letter=0", "/Laboratory/Rcds001/Chains")]
+    [InlineData("/Laboratory/Rcds002", "/Laboratory/Rcds002")]
+    [InlineData("/Laboratory/Rcds002/Sectors?complex=1%2F2+(id)&depth=2", "/Laboratory/Rcds002/Sectors")]
     public async Task LaboratoryNavigation_GroupsAllRoutesAndMarksTheCurrentPage(string path, string current)
     {
         string body = await GetBodyAsync(path);
@@ -106,16 +111,19 @@ public sealed class LaboratoryEndpointTests
         int end = body.IndexOf("</nav>", start, StringComparison.Ordinal);
         string navigation = body[start..end];
 
-        Assert.Equal(4, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
+        Assert.Equal(5, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
         const string rcds001 = ">RCDS-001 explorer</summary>";
+        const string rcds002 = ">RCDS-002 explorer</summary>";
         const string rcds003 = ">RCDS-003 explorer</summary>";
         const string rcds005 = ">RCDS-005 explorer</summary>";
         const string rcds006 = ">RCDS-006 explorer</summary>";
         Assert.Contains(rcds001, navigation, StringComparison.Ordinal);
+        Assert.Contains(rcds002, navigation, StringComparison.Ordinal);
         Assert.Contains(rcds003, navigation, StringComparison.Ordinal);
         Assert.Contains(rcds005, navigation, StringComparison.Ordinal);
         Assert.Contains(rcds006, navigation, StringComparison.Ordinal);
-        Assert.True(navigation.IndexOf(rcds001, StringComparison.Ordinal) < navigation.IndexOf(rcds003, StringComparison.Ordinal));
+        Assert.True(navigation.IndexOf(rcds001, StringComparison.Ordinal) < navigation.IndexOf(rcds002, StringComparison.Ordinal));
+        Assert.True(navigation.IndexOf(rcds002, StringComparison.Ordinal) < navigation.IndexOf(rcds003, StringComparison.Ordinal));
         Assert.True(navigation.IndexOf(rcds003, StringComparison.Ordinal) < navigation.IndexOf(rcds005, StringComparison.Ordinal));
         Assert.True(navigation.IndexOf(rcds005, StringComparison.Ordinal) < navigation.IndexOf(rcds006, StringComparison.Ordinal));
         Assert.Contains($"href=\"{current}\" aria-current=\"page\"", navigation, StringComparison.Ordinal);
@@ -123,7 +131,8 @@ public sealed class LaboratoryEndpointTests
 
         string[] routes = ["/Rcds005", "/Rcds005/Unfold", "/Rcds005/Norm", "/Rcds005/Linearity", "/Rcds005/Order",
             "/Rcds005/Observation", "/Rcds006", "/Rcds006/Pair", "/Rcds006/Family", "/Rcds003", "/Rcds003/Functor",
-            "/Rcds003/Morphisms", "/Rcds003/FixedPoints", "/Rcds003/Pairing", "/Rcds001", "/Rcds001/Feedback", "/Rcds001/Chains"];
+            "/Rcds003/Morphisms", "/Rcds003/FixedPoints", "/Rcds003/Pairing", "/Rcds001", "/Rcds001/Feedback", "/Rcds001/Chains",
+            "/Rcds002", "/Rcds002/Gluing", "/Rcds002/Sectors", "/Rcds002/Digits", "/Rcds002/Coalgebras", "/Rcds002/Comparisons"];
         foreach (string route in routes)
         {
             Assert.Contains($"href=\"/Laboratory{route}\"", navigation, StringComparison.Ordinal);

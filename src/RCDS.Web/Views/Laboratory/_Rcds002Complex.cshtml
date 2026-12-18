@@ -1,0 +1,35 @@
+@model (string Name, RCDS.Web.Laboratory.Rcds002ComplexSummary Summary, int Depth)
+@{
+    Rcds002ComplexSummary summary = Model.Summary;
+}
+<h3>@Model.Name: @Rcds002Laboratory.Sequence(summary.Sequence)</h3>
+@if (!summary.IsTyped)
+{
+    <p class="lab-verdict lab-fail">
+        <strong>Ill typed at k = @summary.FirstIllTypedIndex.</strong>
+        A complex ending at a<sub>0</sub> = 1 needs m<sub>1</sub> to have target 1 and each m<sub>k+1</sub> to have target equal to the type of m<sub>k</sub>
+        (0 for id, 0, 1/2 and 1; 1 for [0,1/2] and [1/2,1]). No enclosure is computed for an ill-typed sequence.
+    </p>
+}
+else
+{
+    Rcds002EnclosureRow last = summary.Rows[^1];
+    <p class="lab-verdict lab-neutral">
+        <strong>Typed at every index.</strong> At depth @Model.Depth the enclosure is @Rcds002Laboratory.Enclosure(last.Enclosure)@(last.Enclosure.IsSingleton ? ", a single point" : $", of width {Rcds002Laboratory.Rational(last.Enclosure.High - last.Enclosure.Low)}").
+        This describes the truncation, not the infinite complex.
+    </p>
+    <div class="lab-table-wrap">
+        <table class="lab-pairs">
+            <caption>@Model.Name: enclosure of m<sub>1</sub>, …, m<sub>n</sub> for n = 1 to @Model.Depth</caption>
+            <thead>
+                <tr><th scope="col">Depth n</th><th scope="col">m<sub>n</sub></th><th scope="col">Enclosure</th></tr>
+            </thead>
+            <tbody>
+                @foreach (Rcds002EnclosureRow row in summary.Rows)
+                {
+                    <tr><th scope="row">@row.Depth</th><td>@Rcds002InputParser.SectorName(row.Sector)</td><td>@Rcds002Laboratory.Enclosure(row.Enclosure)</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

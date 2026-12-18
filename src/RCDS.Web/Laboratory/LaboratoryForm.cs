@@ -7,6 +7,15 @@ namespace RCDS.Web.Laboratory;
 /// <param name="Message">The actionable error message.</param>
 public sealed record LaboratoryFieldError(string Field, string Message);
 
+/// <summary>Parses one bounded field value, returning an actionable error message on rejection.</summary>
+/// <typeparam name="T">The parsed type.</typeparam>
+/// <param name="text">The raw field value, already bounded in length.</param>
+/// <param name="label">The field label used in error messages.</param>
+/// <param name="value">The parsed value, when accepted.</param>
+/// <param name="error">The error message, when rejected.</param>
+/// <returns><see langword="true"/> when the value is accepted.</returns>
+public delegate bool LaboratoryParser<T>(string text, string label, out T? value, out string? error);
+
 /// <summary>
 /// Reads one laboratory form submission from the query string. The form is stateless: every value comes from the
 /// current request, and nothing is stored.
@@ -410,6 +419,58 @@ public sealed class LaboratoryForm
         choice = accepted ? trimmed : string.Empty;
         return Record(field, accepted, $"{label} must be one of: {string.Join(", ", choices)}.");
     }
+
+    /// <summary>Reads a required field and parses it with a specimen parser (used by the RCDS-002 explorer).</summary>
+    /// <typeparam name="T">The parsed type.</typeparam>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="parser">The parser, which returns an actionable error on rejection.</param>
+    /// <param name="value">The parsed value, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted value.</returns>
+    public bool TryParse<T>(string field, string label, LaboratoryParser<T> parser, out T? value)
+    {
+        ArgumentNullException.ThrowIfNull(parser);
+
+        value = default;
+        return TryRead(field, label, out string? text)
+            && Record(field, parser(text!, label, out value, out string? error), error);
+    }
+
+    /// <summary>
+    /// Reads an optional field and parses it with a specimen parser. An absent or blank field means that no value was
+    /// supplied, and is accepted with <paramref name="supplied"/> set to <see langword="false"/>.
+    /// </summary>
+    /// <typeparam name="T">The parsed type.</typeparam>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="parser">The parser, which returns an actionable error on rejection.</param>
+    /// <param name="value">The parsed value, when supplied and accepted.</param>
+    /// <param name="supplied">Whether a nonblank value was supplied.</param>
+    /// <returns><see langword="true"/> when the field is blank, absent or holds an accepted value.</returns>
+    public bool TryParseOptional<T>(string field, string label, LaboratoryParser<T> parser, out T? value, out bool supplied)
+    {
+        ArgumentNullException.ThrowIfNull(parser);
+
+        value = default;
+        supplied = false;
+        if (!TryReadOptional(field, label, out string? text))
+        {
+            return false;
+        }
+
+        if (text is null || text.Trim().Length == 0)
+        {
+            return true;
+        }
+
+        supplied = true;
+        return Record(field, parser(text, label, out value, out string? error), error);
+    }
+
+    /// <summary>Records an error that involves more than one field, attached to <paramref name="field"/>.</summary>
+    /// <param name="field">The field the error is attached to.</param>
+    /// <param name="message">The actionable error message.</param>
+    public void AddError(string field, string message) => _ = Record(field, false, message);
 
     /// <summary>Records an error when two accepted vectors have different lengths.</summary>
     /// <param name="field">The field the error is attached to.</param>
