@@ -127,6 +127,12 @@ class LinkRewriter(Treeprocessor):
         if target in self.published and not raw:
             return relative_url(self.page.output, self.published[target]) + fragment
         query = f"?{parts.query}" if parts.query else ""
+        # Files in site/ are copied to the site root, so a document can show a
+        # local asset such as a diagram (../site/assets/...) on GitHub and on
+        # the site alike.
+        site_path = posixpath.relpath(target, "site") if target.startswith("site/") else None
+        if site_path and site_path not in SITE_EXCLUDE and (self.repo / target).is_file():
+            return relative_url(self.page.output, site_path) + query + fragment
         if target == ".":
             return REPO_URL + query + fragment
         kind = "raw" if raw else "tree" if (self.repo / target).is_dir() else "blob"

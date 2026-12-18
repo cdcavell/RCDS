@@ -271,6 +271,9 @@ td:first-child { font-family: var(--mono); font-size: 0.9rem; white-space: nowra
 /* Long URLs written out as link text wrap instead of widening the page. */
 .prose a { overflow-wrap: anywhere; }
 .prose td:first-child { font-family: inherit; font-size: inherit; white-space: normal; }
+/* Construction diagrams (issue #148): local SVGs with their own light and dark styles. */
+.prose img { max-width: 100%; height: auto; }
+.prose img[src*="assets/diagrams/"] { display: block; width: 100%; max-width: 30rem; margin: 1rem 0; }
 .prose code {
   font-family: var(--mono);
   font-size: 0.9em;
