@@ -405,6 +405,12 @@ class HomepageTests(unittest.TestCase):
         pinned = "https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/"
         routes = (("RCDS-001", "q4-exactly-one-guarded-solution", 122), ("RCDS-003", "p2-the-empty-algebra-is-initial", 104),
                   ("RCDS-005", "p2-norm-preservation", 21), ("RCDS-006", "p2-finite-reduction-preserving-the-common-kernel", 89))
+        prerequisites = (("RCDS-001", "q1-the-final-chain-of-the-stream-functor"),
+                         ("RCDS-001", "q2-chain-maps-and-causal-stream-functions"),
+                         ("RCDS-001", "q3-the-initial-value-from-a-fixed-letter"),
+                         ("RCDS-003", "p1-the-product-functor-is-an-endofunctor"),
+                         ("RCDS-005", "p1-square-summability"),
+                         ("RCDS-006", "p1-product-linearity-and-joint-injectivity"))
         start = self.html.index('id="review-in-15-minutes"')
         self.assertLess(start, self.html.index('id="start-here"'))
         section = self.html[start:self.html.index("</section>", start)]
@@ -422,6 +428,10 @@ class HomepageTests(unittest.TestCase):
                     self.assertIn(review, text)
             for phrase in ("orientation estimate", "partial coverage", "How to submit a review", "AI assistance"):
                 self.assertIn(phrase, text, (page, phrase))
+            for record, anchor in prerequisites:
+                prerequisite = f"{pinned}{record}.md#{anchor}"
+                self.assertIn(prerequisite, packet)
+                self.assertIn(prerequisite, text)
         self.assertIn('href="docs/alpha-5-review-packet.html#how-to-submit-a-review"', section)
         self.assertIn("(docs/alpha-5-review-packet.md#how-to-submit-a-review)", readme_section)
 
