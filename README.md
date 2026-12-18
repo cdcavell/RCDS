@@ -32,7 +32,7 @@ You do not need to read the whole programme, install anything or run any softwar
 
 ## Start here: the current mathematical result
 
-The working question is whether a structure can be described by reversible recursive unfolding and composition, with no absolute origin, terminal level or external time ordering, and what mathematics already says about such structures. The [investigation register](RESEARCH_STATUS.md#investigation-register) breaks it into seven bounded investigations. Five are active, each on one small construction chosen in its record; RCDS-002, activated on 2026-12-18, has no draft results yet and is not summarized below. **The five constructions are separate**: they do not share one functor, none is presented as an instance of the working formulation $D \cong F(D)$, and that formulation is a motivation, not an established result. Whether the topics connect is itself an open question; the broader unification is not evidence for anything.
+The working question is whether a structure can be described by reversible recursive unfolding and composition, with no absolute origin, terminal level or external time ordering, and what mathematics already says about such structures. The [investigation register](RESEARCH_STATUS.md#investigation-register) breaks it into seven bounded investigations. Five are active, each on one small construction chosen in its record; RCDS-002, activated on 2026-12-18, now has provisional draft arguments for all its obligations ([issue #138](https://github.com/cdcavell/RCDS/issues/138)) and is not yet summarized below. **The five constructions are separate**: they do not share one functor, none is presented as an instance of the working formulation $D \cong F(D)$, and that formulation is a motivation, not an established result. Whether the topics connect is itself an open question; the broader unification is not evidence for anything.
 
 ### RCDS-001: one guarded feedback loop on streams
 
@@ -71,7 +71,7 @@ Independent review is the current priority. Start with [Review one obligation in
 | ID | Investigation | Status |
 | --- | --- | --- |
 | RCDS-001 | [Causal morphisms and recursion](docs/investigations/RCDS-001.md) | Active: open for independent review ([#122](https://github.com/cdcavell/RCDS/issues/122)); bounded draft reproduction completed |
-| RCDS-002 | [Self-similarity and reversible composition](docs/investigations/RCDS-002.md) | Active: bounded reproduction ([#138](https://github.com/cdcavell/RCDS/issues/138)); all obligations open |
+| RCDS-002 | [Self-similarity and reversible composition](docs/investigations/RCDS-002.md) | Active: bounded reproduction ([#138](https://github.com/cdcavell/RCDS/issues/138)); G1–G6 drafted, provisional |
 | RCDS-003 | [Endofunctor fixed points](docs/investigations/RCDS-003.md) | Active: open for independent review ([#104](https://github.com/cdcavell/RCDS/issues/104)); bounded draft reproduction completed |
 | RCDS-004 | Causal orders and spacetime | Planned |
 | RCDS-005 | [Ordered Hilbert-space unfolding](docs/investigations/RCDS-005.md) | Active: open for independent review ([#21](https://github.com/cdcavell/RCDS/issues/21)) |
