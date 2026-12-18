@@ -6,11 +6,11 @@ RCDS is an open mathematical and computational research laboratory. It investiga
 
 **Current status.** Five investigations are active and **no findings are independently validated**. Every mathematical outcome summarized below is provisional: **the required independent human mathematical review remains outstanding**, and the finite computations illustrate cases without proving anything. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands, and each investigation record wins over any summary here.
 
-[Project site](https://cdcavell.github.io/RCDS/) · [Research status](RESEARCH_STATUS.md) · [Independent mathematical review](docs/independent-review.md) · [Alpha-5 review packet](docs/alpha-5-review-packet.md) · [RCDS-001 review packet](docs/rcds-001-review-packet.md) · [RCDS-002 review packet](docs/rcds-002-review-packet.md) · [Living preprint](docs/paper/preprint.md) · [Interactive Laboratory](#rcds-interactive-laboratory) · [Cite](CITATION.cff)
+[Project site](https://cdcavell.github.io/RCDS/) · [Research status](RESEARCH_STATUS.md) · [Independent mathematical review](docs/independent-review.md) · [Alpha-5 review packet](docs/alpha-5-review-packet.md) · [RCDS-001 review packet](docs/rcds-001-review-packet.md) · [RCDS-002 review packet](docs/rcds-002-review-packet.md) · [RCDS-003 review packet](docs/rcds-003-review-packet.md) · [Living preprint](docs/paper/preprint.md) · [Interactive Laboratory](#rcds-interactive-laboratory) · [Cite](CITATION.cff)
 
 ## Review one obligation in 15 minutes
 
-You do not need to read the whole programme, install anything or run any software to start an independent mathematical review. The original four routes below are bounded proof obligations in the commit-pinned [alpha-5 review packet](docs/alpha-5-review-packet.md) (snapshot [`22d0813`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960), tag [`v0.0.0-alpha-5`](https://github.com/cdcavell/RCDS/tree/v0.0.0-alpha-5)); the obligation links are immutable permalinks to that commit. The alpha-5 packet lists the other obligations at that release. RCDS-002 has its own [commit-pinned packet](docs/rcds-002-review-packet.md) at `f4b8594`.
+You do not need to read the whole programme, install anything or run any software to start an independent mathematical review. The original four routes below are bounded proof obligations in the commit-pinned [alpha-5 review packet](docs/alpha-5-review-packet.md) (snapshot [`22d0813`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960), tag [`v0.0.0-alpha-5`](https://github.com/cdcavell/RCDS/tree/v0.0.0-alpha-5)); the obligation links are immutable permalinks to that commit. The alpha-5 packet lists the other obligations at that release. The dedicated [RCDS-003 packet](docs/rcds-003-review-packet.md) provides the full review scope at the same snapshot. RCDS-002 has its own [commit-pinned packet](docs/rcds-002-review-packet.md) at `f4b8594`.
 
 | Route | Background needed | Read first | Check | Review issue |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ You do not need to read the whole programme, install anything or run any softwar
 
 **Steps.**
 
-1. Pick one obligation: a route above or any row of either packet.
+1. Pick one obligation: a route above or any row of the applicable packet.
 2. Read only the definitions, earlier obligations and source locators that it cites. Nothing else in the programme is needed.
 3. Inspect the argument: hypotheses, each step, boundary cases and the limits it states.
 4. Post a scoped disposition on the review issue, as the packet's [How to submit a review](docs/alpha-5-review-packet.md#how-to-submit-a-review) section describes: reviewed commit and obligation, your qualifications and independence, outcome with reasoning, limitations and what you left unchecked, and disclosure of any AI assistance. For RCDS-002, use the [corresponding submission instructions](docs/rcds-002-review-packet.md#how-to-submit-a-review) with its own pinned commit and review issue.
@@ -55,7 +55,7 @@ The working question is whether a structure can be described by reversible recur
 - **Construction.** In the category of sets and functions, the product endofunctor $P(X) = X \times X$, $P(f) = f \times f$; *canonical fixed point* follows Adámek, Milius and Moss (2018), Definition 4.3, adopted as the local convention for this target only.
 - **Provisional draft outcome.** The empty set is an initial algebra and the one-point set a terminal coalgebra (P1–P3); a finite set is a fixed point exactly when it has 0 or 1 elements (P4); the Cantor pairing makes $\mathbb N$ a fixed point that is neither initial nor terminal (P5); so $P$ has no canonical fixed point under the adopted definition (P6). Invertibility alone is not universality.
 - **Not shown.** Other functors or categories, a classification of infinite fixed points, and any causal, temporal or physical reading. The outcome is negative for canonicality and standard in character. No RCDS-005 or RCDS-006 result is imported.
-- **Record and review.** [RCDS-003 record](docs/investigations/RCDS-003.md) · independent review open in [issue #104](https://github.com/cdcavell/RCDS/issues/104) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-003-arrow-action-and-morphism-conditions)
+- **Record and review.** [RCDS-003 record](docs/investigations/RCDS-003.md) · [review packet](docs/rcds-003-review-packet.md) · independent review open in [issue #104](https://github.com/cdcavell/RCDS/issues/104) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-003-arrow-action-and-morphism-conditions)
 
 ### RCDS-005: even/odd splitting of a sequence space
 
