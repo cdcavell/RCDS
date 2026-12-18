@@ -383,7 +383,7 @@ class HomepageTests(unittest.TestCase):
 
     def test_status_qualification_and_review_route_near_the_top(self) -> None:
         start = self.html.index('id="start-here"')
-        for text in ("no validated findings", "no person other than those who produced the arguments has checked",
+        for text in ("no independently validated findings", "the required independent human mathematical review remains outstanding",
                      'href="docs/alpha-5-review-packet.html"'):
             self.assertLess(self.html.index(text), start, text)
 

@@ -4,7 +4,7 @@
 
 RCDS is an open mathematical and computational research laboratory. It investigates existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons and relational time. The guiding line above is a research motivation, not a proved universal statement, and the name RCDS is a working designation, not a claim of an established theory.
 
-**Current status.** Four investigations are active and **no findings are validated**. Every mathematical statement below is a provisional draft: **no person other than those who produced the arguments has checked it**, and the finite computations illustrate cases without proving anything. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands, and each investigation record wins over any summary here.
+**Current status.** Four investigations are active and **no findings are independently validated**. Every mathematical outcome summarized below is provisional: **the required independent human mathematical review remains outstanding**, and the finite computations illustrate cases without proving anything. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands, and each investigation record wins over any summary here.
 
 [Project site](https://cdcavell.github.io/RCDS/) · [Research status](RESEARCH_STATUS.md) · [Review packet](docs/alpha-5-review-packet.md) · [Living preprint](docs/paper/preprint.md) · [Interactive Laboratory](#rcds-interactive-laboratory) · [Cite](CITATION.cff)
 
