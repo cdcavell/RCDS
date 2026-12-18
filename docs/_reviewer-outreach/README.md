@@ -1,6 +1,6 @@
 # Reviewer outreach plan (draft for maintainer approval)
 
-> **Status: draft, not approved, nothing sent.** This folder holds planning material for issue [#151](https://github.com/cdcavell/RCDS/issues/151). No message has been sent, no post published, no service subscribed to and no named person contacted. Each of those needs the maintainer's separate authorization, channel by channel. The folder name starts with `_`, so the site builder does not publish it; it is visible only in the repository.
+> **Status: draft, not approved, nothing sent.** This folder holds planning material for issue [#151](https://github.com/cdcavell/RCDS/issues/151). No message has been sent, no post published, no service subscribed to and no named person contacted. Each of those needs the maintainer's separate authorization, channel by channel. The folder name starts with `_`, so the site builder does not publish it; the drafts remain publicly visible on GitHub because this repository is public. Exclusion from Pages is not access control. Never commit private correspondence, contact details, private response links, or privately supplied identities or qualifications.
 
 ## Purpose
 
@@ -21,7 +21,7 @@ Everything here leads to one destination, the [independent mathematical review](
 - Say plainly that the arguments were drafted with AI assistance, that no finding is independently validated, and that the result is not claimed to be new.
 - Ask for one bounded obligation, not the programme. Welcome negative, corrected and inconclusive outcomes.
 - Point to the packet's [How to submit a review](../alpha-5-review-packet.md#how-to-submit-a-review) section for the requirements, including the private alternative. Do not restate or change them in the message.
-- One post per channel; no repeated bumps, cross-posting in quick succession, mass mailing or unsolicited messages to named individuals.
+- Use AI-drafted messages only where the channel explicitly permits that use; disclosure does not override a prohibition. One post per channel; no repeated bumps, cross-posting in quick succession, mass mailing or unsolicited messages to named individuals.
 - Follow each channel's own rules. Read them again just before posting: the notes below were checked on 2026-12-18 only as far as stated, and rules change.
 - Do not describe RCDS as peer reviewed, validated, novel or a theory, and do not lead with the motivation (the motto or $D\cong F(D)$) in a technical channel.
 
@@ -33,21 +33,21 @@ The maintainer chooses whether to use any of these, and in what order. "Fit" is 
 | --- | --- | --- | --- |
 | Category theory and coalgebra | Category Theory Community Server (Zulip, `categorytheory.zulipchat.com`); its public archive shows streams such as `community: our work` (sharing one's own work) and `learning: questions` | Good fit for RCDS-001 and RCDS-003. Post once, in the stream whose description fits a request to check one's own draft (probably `community: our work`); read the welcome and code-of-conduct posts first. Needs an account | [Category theory and coalgebra](invitations.md#category-theory-and-coalgebra) |
 | Category theory | The moderated `categories` mailing list | Possible fit only if its current moderation policy accepts requests of this kind; check before submitting, and expect it may not | [Category theory and coalgebra](invitations.md#category-theory-and-coalgebra), shortened |
-| Functional analysis, linear algebra | Mathematics Stack Exchange, one self-contained question with the `solution-verification` tag | Only for one obligation written out in full in the post (a link alone is not acceptable there). The network restricts AI-generated content, so check the current Mathematics Stack Exchange policy first; an AI-drafted argument may be unsuitable, in which case do not post. Answers there are not attributable reviews unless the answerer also posts on the review issue | [Single-obligation question](invitations.md#single-obligation-question-template) |
+| Functional analysis, linear algebra | Mathematics Stack Exchange | Not recommended for these drafts: its [generative AI policy](https://math.meta.stackexchange.com/questions/35342/what-is-our-policy-on-ai-generated-content/35347) prohibits using generative AI to draft questions or answers. Do not copy the AI-assisted arguments or invitation templates there | None |
 | Research mathematicians | MathOverflow | Not recommended: it is for research-level questions, and requests to check a proof are generally off topic there | None |
 | Existing RCDS-005 audience | [AsiBackbone Discussion #89](https://github.com/orgs/AsiBackbone/discussions/89) (pinned, 2026-12-13) | Already public. A maintainer comment can point to the alpha-5 packet without opening a duplicate request | [Discussion #89 update](invitations.md#update-comment-for-asibackbone-discussion-89) |
 | People the maintainer already knows | Direct messages to colleagues, a department seminar list or a reading group the maintainer belongs to | Often the most likely route to an attributable review. Contacting a named individual needs separate maintainer authorization for that person | [General version](invitations.md#general-version) |
-| GitHub visitors | Pinning the four review issues in the RCDS repository | Optional maintainer setting; no message is sent | None |
+| GitHub visitors | Pin selected review issues in the RCDS repository (GitHub [allows up to three pins](https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/pinning-an-issue-to-your-repository)); the stable review page links all four | Optional maintainer setting; no message is sent | None |
 
 Not proposed: paid promotion, advertising, newsletters, social-media campaigns, analytics or tracking links, and any automation that posts or messages.
 
 ## Suggested sequence
 
 1. Maintainer approves (or edits) the [independent mathematical review](../independent-review.md) page and the drafts.
-2. Lowest-cost step first: the Discussion #89 update comment and, optionally, pinning the four review issues.
+2. Lowest-cost step first: the Discussion #89 update comment and, optionally, pinning selected review issues within the available slots.
 3. One audience channel at a time, starting with the best fit (category theory Zulip for RCDS-001 and RCDS-003). Wait for responses before the next channel.
-4. Record each actual inquiry or disposition in the [engagement log](engagement-log.md) and reconcile dispositions in the investigation record's review log, as the packet describes.
-5. If a new release replaces alpha-5, update the review page and the drafts to the new packet before any further outreach.
+4. Record public or consented, non-sensitive summaries in the [engagement log](engagement-log.md) and reconcile dispositions in the investigation record's review log as the packet describes. Arrange secure handling of private evidence with the maintainer; do not publish it by default.
+5. Before further outreach, verify links, status and metadata against the authoritative records and issues; if a new release replaces alpha-5, update the review page and drafts to the new packet.
 
 ## Maintainer approval checklist
 

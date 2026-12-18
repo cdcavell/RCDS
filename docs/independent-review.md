@@ -1,8 +1,8 @@
 # Independent mathematical review
 
-> **Invitation.** RCDS asks for independent human review of single, bounded proof obligations. **No RCDS finding has been independently validated**: the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by the maintainer, neither of which counts as independent review in the investigation records. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is not a claim of peer review.
+> **Invitation.** RCDS asks for independent human review of single, bounded proof obligations. **No RCDS finding has been independently validated**: the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by the maintainer, none of which has supplied an attributable independent human assessment in the investigation records. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is not a claim of peer review.
 
-RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from its four active investigations. This page is the stable address for that request: it points to the current commit-pinned review packet and the four review issues, and is updated when a new packet replaces the current one.
+RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, or finite-dimensional linear algebra to check one bounded proof obligation from its four active investigations. This page is the stable address for that request: it points to the current commit-pinned review packet and the four review issues, and is updated as the review status changes or a new packet replaces the current one.
 
 ## Current review packet
 
@@ -48,7 +48,7 @@ RCDS-006, review issue [#89](https://github.com/cdcavell/RCDS/issues/89). Backgr
 
 - A one-obligation review is recorded as partial coverage. It does not close or accept an investigation; each review issue keeps its own coverage requirement.
 - The maintainer reconciles each response in the investigation record's review log, as the packet describes. A correction, a gap or a refutation is a useful research result and is recorded as such.
-- AI-assisted reviews and maintainer self-review are recorded but are not independent review. Page visits, stars, forks and watchers are not evidence of correctness, and no review issue is closed on such a basis.
+- AI-generated assessments alone and maintainer self-review do not count as independent review. A qualified independent human reviewer may disclose AI support while distinguishing their own mathematical assessment from generated output, subject to the packet and the individual review issue's requirements. Page visits, stars, forks and watchers are not evidence of correctness, and no review issue is closed on such a basis.
 
 ## Earlier request for RCDS-005
 

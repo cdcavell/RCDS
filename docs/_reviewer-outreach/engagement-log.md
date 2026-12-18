@@ -2,6 +2,8 @@
 
 > **Status: not started.** No outreach has been sent (issue [#151](https://github.com/cdcavell/RCDS/issues/151)). Start this log on the date of the first approved post; see the [outreach plan](README.md).
 
+This file is in a public repository, even though it is excluded from GitHub Pages. Record only public responses or non-sensitive summaries approved for publication by the responder. Never commit private correspondence, contact details, private URLs, or identities or qualifications supplied in confidence. The maintainer handles any private evidence securely outside the public repository; a private review may be reconciled only under the packet's requirements and an agreed disclosure arrangement.
+
 ## What to record
 
 Record only actual technical engagement:
@@ -12,11 +14,11 @@ Record only actual technical engagement:
 
 Do not record page visits, clicks, stars, forks, watchers, follower counts, likes or reposts. They are not evidence of correctness and are not tracked.
 
-For each entry, note whether the responder is independent of the production of the argument and whether AI assistance was disclosed. An AI-assisted or maintainer review is logged with that label and never counts as independent review. The authoritative outcome of a disposition is the investigation record's review log; this log only traces where engagement came from.
+For each entry, note whether the responder is independent of the production of the argument and whether AI assistance was disclosed. AI-generated assessments alone and maintainer self-review do not count as independent review. A qualified independent human assessment with disclosed AI support must distinguish the human's own reasoning from generated output and satisfy the packet and relevant review issue. The authoritative outcome of a disposition is the investigation record's review log; this log only traces where engagement came from.
 
 ## Log
 
-| Date | Channel and outreach item | Link to the response | Type | Obligation(s) | Independent of the argument? AI assistance disclosed? | Reconciled in the record (PR or commit) |
+| Date | Channel and outreach item | Public response link (if applicable) | Type | Obligation(s) | Independent of the argument? AI assistance disclosed? | Reconciled in the record (PR or commit) |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 

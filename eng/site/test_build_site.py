@@ -583,6 +583,8 @@ class IndependentReviewTests(unittest.TestCase):
         table = packet[packet.index("## Choose one obligation"):packet.index("## How to submit a review")]
         obligations = set(re.findall(re.escape(self.PINNED) + r"RCDS-\d{3}\.md#[a-z0-9-]+", table))
         self.assertEqual(len(obligations), 21)
+        linked = set(re.findall(re.escape(self.PINNED) + r"RCDS-\d{3}\.md#[a-z0-9-]+", self.html))
+        self.assertEqual(obligations, linked)
         for obligation in obligations:
             self.assertIn(f'href="{obligation}"', self.html, obligation)
         for issue in (122, 104, 21, 89):
@@ -590,13 +592,16 @@ class IndependentReviewTests(unittest.TestCase):
         for href in ('href="alpha-5-review-packet.html"', 'href="alpha-5-review-packet.html#how-to-submit-a-review"',
                      'href="https://cdcavell.github.io/RCDS/#review-in-15-minutes"'):
             self.assertIn(href, self.html)
+        self.assertIn('id="review-in-15-minutes"', (self.out / "index.html").read_text(encoding="utf-8"))
         for anchor in ("functional-analysis", "category-theory-and-coalgebra", "linear-algebra"):
             self.assertIn(f'id="{anchor}"', self.html)
 
     def test_states_provisional_status_and_what_does_not_count(self) -> None:
         text = " ".join(self.html.split())
         for phrase in ("No RCDS finding has been independently validated", "AI assistance", "partial coverage",
-                       "stars, forks and watchers are not evidence of correctness", "orientation estimate"):
+                       "stars, forks and watchers are not evidence of correctness", "orientation estimate",
+                       "AI-generated assessments alone and maintainer self-review do not count as independent review",
+                       "distinguishing their own mathematical assessment from generated output"):
             self.assertIn(phrase, text)
 
     def test_reachable_from_homepage_readme_and_generated_pages(self) -> None:
