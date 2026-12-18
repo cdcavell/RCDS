@@ -6,7 +6,7 @@ RCDS is an open mathematical and computational research laboratory. It investiga
 
 **Current status.** Five investigations are active and **no findings are independently validated**. Every mathematical outcome summarized below is provisional: **the required independent human mathematical review remains outstanding**, and the finite computations illustrate cases without proving anything. [RESEARCH_STATUS.md](RESEARCH_STATUS.md) is the authoritative statement of where each investigation stands, and each investigation record wins over any summary here.
 
-[Project site](https://cdcavell.github.io/RCDS/) · [Research status](RESEARCH_STATUS.md) · [Independent mathematical review](docs/independent-review.md) · [Alpha-5 review packet](docs/alpha-5-review-packet.md) · [RCDS-002 review packet](docs/rcds-002-review-packet.md) · [Living preprint](docs/paper/preprint.md) · [Interactive Laboratory](#rcds-interactive-laboratory) · [Cite](CITATION.cff)
+[Project site](https://cdcavell.github.io/RCDS/) · [Research status](RESEARCH_STATUS.md) · [Independent mathematical review](docs/independent-review.md) · [Alpha-5 review packet](docs/alpha-5-review-packet.md) · [RCDS-001 review packet](docs/rcds-001-review-packet.md) · [RCDS-002 review packet](docs/rcds-002-review-packet.md) · [Living preprint](docs/paper/preprint.md) · [Interactive Laboratory](#rcds-interactive-laboratory) · [Cite](CITATION.cff)
 
 ## Review one obligation in 15 minutes
 
@@ -41,7 +41,7 @@ The working question is whether a structure can be described by reversible recur
 - **Construction.** In the category of sets and functions, streams over a fixed inhabited set $R$, the stream functor $S(X) = R \times X$, and one feedback loop closed with the relative trace of Basold and Ralaivaosaona (2023), with one guard on the raw feedback component. *Causal* here is the source's categorical property of stream maps (output position $k$ depends only on input positions up to $k$), not physical causality.
 - **Provisional draft outcome.** The guarded loop has exactly one solution and the traced map is causal (Q1–Q6). Without the guard a solution can fail to exist or fail to be unique (counterexamples). The section hypothesis of the source's Theorem 4 fails in this instance for alphabets with two or more letters, while the theorem's conclusion still holds here by a direct argument; this is not a counterexample to the theorem.
 - **Not shown.** Other categories, ordinals or functors, more than one feedback wire, the general trace axioms, and any physical or temporal reading. No novelty is claimed.
-- **Record and review.** [RCDS-001 record](docs/investigations/RCDS-001.md) · independent review open in [issue #122](https://github.com/cdcavell/RCDS/issues/122) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-001-guarded-feedback-loop)
+- **Record and review.** [RCDS-001 record](docs/investigations/RCDS-001.md) · [review packet](docs/rcds-001-review-packet.md) · independent review open in [issue #122](https://github.com/cdcavell/RCDS/issues/122) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-001-guarded-feedback-loop)
 
 ### RCDS-002: Freyd's interval system
 
@@ -73,7 +73,7 @@ The working question is whether a structure can be described by reversible recur
 
 ### Review route
 
-Independent review is the current priority. Start with [Review one obligation in 15 minutes](#review-one-obligation-in-15-minutes) above, or choose any obligation from the commit-pinned [alpha-5 review packet](docs/alpha-5-review-packet.md), which also has typed construction cards and reproduction commands. The [independent mathematical review](docs/independent-review.md) page is the stable address to share: it points to both pinned packets, all five review issues and the obligations grouped by background. Errors can be reported as issues; see [contributing](CONTRIBUTING.md). To run the finite checks, see [Development environment](#development-environment).
+Independent review is the current priority. Start with [Review one obligation in 15 minutes](#review-one-obligation-in-15-minutes) above, or choose any obligation from the commit-pinned [alpha-5 review packet](docs/alpha-5-review-packet.md), which also has typed construction cards and reproduction commands. The [independent mathematical review](docs/independent-review.md) page is the stable address to share: it points to all three pinned packets, all five review issues and the obligations grouped by background. Errors can be reported as issues; see [contributing](CONTRIBUTING.md). To run the finite checks, see [Development environment](#development-environment).
 
 ## Status, gates and what is not claimed
 

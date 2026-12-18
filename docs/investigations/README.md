@@ -10,7 +10,7 @@ For a review of one proof obligation at the immutable alpha-5 release commit, se
 
 | ID | Record | Alpha-5 typed construction card |
 | --- | --- | --- |
-| RCDS-001 | [Causal morphisms and recursion](RCDS-001.md) | [Card](../alpha-5-review-packet.md#rcds-001-stream-endofunctor-and-guarded-feedback) |
+| RCDS-001 | [Causal morphisms and recursion](RCDS-001.md) | [Card](../alpha-5-review-packet.md#rcds-001-stream-endofunctor-and-guarded-feedback). See also the [RCDS-001 review packet](../rcds-001-review-packet.md) (same commit, full review scope) |
 | RCDS-002 | [Self-similarity and reversible composition](RCDS-002.md) | None (activated after alpha-5; not in the packet). See the separate [RCDS-002 review packet](../rcds-002-review-packet.md) |
 | RCDS-003 | [Endofunctor fixed points](RCDS-003.md) | [Card](../alpha-5-review-packet.md#rcds-003-product-endofunctor) |
 | RCDS-005 | [Ordered Hilbert-space unfolding](RCDS-005.md) | [Card](../alpha-5-review-packet.md#rcds-005-evenodd-splitting-not-an-asserted-endofunctor) |
