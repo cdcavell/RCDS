@@ -57,7 +57,7 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
 
         Assert.All(ReadBlocks(), block =>
         {
-            Assert.Single(block.Where(line => line.StartsWith(_versionPrefix, StringComparison.Ordinal)));
+            Assert.Single(block, line => line.StartsWith(_versionPrefix, StringComparison.Ordinal));
             Assert.Equal(_archivedVersion, block[^1]);
         });
         Assert.Contains("Archived examples, not a calculator.", page, StringComparison.Ordinal);
@@ -81,7 +81,7 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
         Assert.True(reproducibility.Success, "The laboratory page has no reproducibility text.");
         string[] current = SplitLines(WebUtility.HtmlDecode(reproducibility.Groups["text"].Value));
 
-        Assert.Single(current.Where(line => line.StartsWith(_versionPrefix, StringComparison.Ordinal)));
+        Assert.Single(current, line => line.StartsWith(_versionPrefix, StringComparison.Ordinal));
         Assert.StartsWith(_versionPrefix, current[^1], StringComparison.Ordinal);
         Assert.Equal(archived[..^1], current[..^1]);
     }
