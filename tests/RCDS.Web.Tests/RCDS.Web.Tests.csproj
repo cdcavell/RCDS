@@ -28,4 +28,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Issue #149: the archived example page is checked against the laboratory output. -->
+    <None Include="..\..\docs\archived-finite-examples.md" Link="Laboratory\archived-finite-examples.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

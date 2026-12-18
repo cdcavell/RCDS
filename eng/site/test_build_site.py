@@ -452,6 +452,37 @@ class HomepageTests(unittest.TestCase):
                 assert_internal_links_resolve(self, self.out, page)
 
 
+class ArchivedFiniteExamplesTests(unittest.TestCase):
+    """Checks on the published archived finite examples page (issue #149)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(Path(__file__).resolve().parents[2], cls.out)
+        cls.html = (cls.out / "docs" / "archived-finite-examples.html").read_text(encoding="utf-8")
+
+    def test_disclaimer_comes_before_the_first_example(self) -> None:
+        first = self.html.index("RCDS interactive laboratory, ")
+        for text in ("Archived examples, not a calculator.", "not a proof", 'href="alpha-5-review-packet.html"'):
+            self.assertLess(self.html.index(text), first, text)
+
+    def test_snapshot_and_two_examples_per_investigation(self) -> None:
+        self.assertIn("22d081370aa14358bfd7f8542fbb06445638f960", self.html)
+        self.assertIn("10.0.404", self.html)
+        for investigation in ("Rcds001", "Rcds003", "Rcds005", "Rcds006"):
+            with self.subTest(investigation=investigation):
+                self.assertEqual(self.html.count(f"Request: /Laboratory/{investigation}/"), 2)
+
+    def test_linked_from_homepage_and_laboratory_guide(self) -> None:
+        self.assertIn('href="docs/archived-finite-examples.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        guide = (self.out / "docs" / "software-laboratory.html").read_text(encoding="utf-8")
+        self.assertIn('href="archived-finite-examples.html"', guide)
+
+    def test_internal_links_and_anchors_resolve(self) -> None:
+        assert_internal_links_resolve(self, self.out, "docs/archived-finite-examples.html")
+
+
 class ConstructionDiagramTests(unittest.TestCase):
     """Checks on the construction diagrams in the alpha-5 review packet (issue #148)."""
 

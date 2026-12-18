@@ -120,6 +120,8 @@ Explore the finite computational examples from RCDS-001, RCDS-003, RCDS-005 and 
 | RCDS-005 — Finite unfolding (`/Laboratory/Rcds005`) | Even/odd splitting and recomposition, squared-norm decomposition, linearity, coordinatewise and lexicographic order, and prefix observation collisions. | [RCDS-005](docs/investigations/RCDS-005.md) · [Independent review #21](https://github.com/cdcavell/RCDS/issues/21) |
 | RCDS-006 — Joint observation (`/Laboratory/Rcds006`) | Individual and joint outputs of finite families of integer matrices, exact ranks and common kernels, collision witnesses, and a finite subfamily preserving the common kernel. | [RCDS-006](docs/investigations/RCDS-006.md) · [Independent review #89](https://github.com/cdcavell/RCDS/issues/89) |
 
+**No installation?** The [archived finite examples](docs/archived-finite-examples.md) show eight exact laboratory outputs, a representative case and a failure or boundary case for each of the four investigations, recorded at tag `v0.0.0-alpha-5`. They are archived outputs for fixed inputs, not a calculator and not a proof, and a C# test keeps them equal to what the laboratory prints.
+
 **Run the laboratory locally** from the repository root with the SDK specified in `global.json`:
 
 ```powershell
