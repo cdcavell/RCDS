@@ -69,12 +69,16 @@ PAGE_DESCRIPTIONS = {
         "reproduction commands. Provisional draft results; independent human review invited."
     ),
     "docs/paper/preprint.md": (
-        "Living preprint synthesizing the four active RCDS (Recursive Causal Differentiable Structure) investigations. "
+        "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."
     ),
     "docs/investigations/RCDS-001.md": (
         "RCDS-001 record: one guarded feedback loop on streams in the category of sets, following Basold and "
         "Ralaivaosaona (2023). Provisional draft results; independent human review pending (issue #122)."
+    ),
+    "docs/investigations/RCDS-002.md": (
+        "RCDS-002 record: Freyd's interval system in the category of sets and its universal solution (Leinster 2011, "
+        "Theorem 2.1). Activated 2026-12-18; all proof obligations open; no result established."
     ),
     "docs/investigations/RCDS-003.md": (
         "RCDS-003 record: fixed points of the product endofunctor X ↦ X × X on sets, initial algebras and terminal "
