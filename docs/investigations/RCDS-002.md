@@ -5,7 +5,7 @@
 | Status | Active: bounded reproduction ([Issue #138](https://github.com/cdcavell/RCDS/issues/138)) |
 | Classification | None. All proof obligations are open; no result is established by activation. |
 | Contributors | Christopher D. Cavell (maintainer and activation authority); Anthropic Claude (AI-assisted activation record and transcriptions, issue #137) |
-| Review | Not reviewed. Transcriptions (lookup L1) and the source locators carried over from the issue #136 audit (lookup L2) await maintainer confirmation. No independent human mathematical review has occurred. |
+| Review | The maintainer confirmed the transcriptions (lookup L1) and the issue #136 locators (lookup L2) on 2026-12-18 ([maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)); this covers transcription and placement, not mathematics. No independent human mathematical review has occurred. |
 
 ## Question
 
@@ -32,7 +32,7 @@ Of the planning document's candidate meanings of *reversible composition*, only 
 
 **Ambient setting.** Only $\mathbf{Set}$: sets, functions with stated domain and codomain, equality of functions by agreement on every element. The topological version (Theorem 2.2) is excluded except as a cited proof route (see G4).
 
-**Transcribed source data.** Read by Anthropic Claude on 2026-12-18 from 130 dpi renderings of pp. 11, 12, 16, 37, 38 and 63 of the edition above, and paraphrased with the source's symbols. Lookup L1 asks the maintainer to confirm them.
+**Transcribed source data.** Read by Anthropic Claude on 2026-12-18 from 130 dpi renderings of pp. 11, 12, 16, 37, 38 and 63 of the edition above, and paraphrased with the source's symbols. The maintainer confirmed them on 2026-12-18 (lookup L1).
 
 - *The category (p. 16, Example 2.4).* $\mathbb A$ has two objects $0,1$ and, besides identities, two parallel arrows $\sigma,\tau:0\to1$. There are no other composites.
 - *The module (p. 16, Example 2.4 and diagram (20)).* $M:\mathbb A^{\mathrm{op}}\times\mathbb A\to\mathbf{Set}$ with
@@ -61,7 +61,7 @@ Of the planning document's candidate meanings of *reversible composition*, only 
 
 ## Prior literature
 
-- [@leinster2011selfsimilarity, Thm. 2.1, p. 12], arXiv v2: §2 pp. 11–12 (the interval system, $G$, Theorems 2.1 and 2.2); Definition 1.1 and Lemma 1.3 p. 7 (coalgebras, fixed points, Lambek's lemma); Definition 2.3 p. 15 and Example 4.2 p. 21 with Theorem 4.11 p. 24 (nondegeneracy); Example 2.4 and diagram (20) p. 16 (the module); Definitions 2.6–2.8 p. 17 and Definition 2.9 p. 18 (equational system, universal solution); Proposition 5.4 p. 30 and Proposition 5.9 p. 33 ($M\otimes-$ preserves nondegeneracy; Set from Top); §6 pp. 34–37 (condition S, the construction of $(I,\iota)$); Warning 6.2 pp. 35–36; Example 6.4 pp. 37–38; Theorem 7.12 p. 45; Corollary 9.7 p. 60; Example 10.5 p. 63; Theorem B.1 p. 72; Appendix A pp. 70–71. The full evidence table, with its hypotheses and ambiguities, is in the [issue #136 audit](../rcds-002-preliminary-definitions.md#evidence-table). Status of these locators: AI-checked in the extracted text and, for the transcribed pages, in renderings; maintainer verification pending (L2).
+- [@leinster2011selfsimilarity, Thm. 2.1, p. 12], arXiv v2: §2 pp. 11–12 (the interval system, $G$, Theorems 2.1 and 2.2); Definition 1.1 and Lemma 1.3 p. 7 (coalgebras, fixed points, Lambek's lemma); Definition 2.3 p. 15 and Example 4.2 p. 21 with Theorem 4.11 p. 24 (nondegeneracy); Example 2.4 and diagram (20) p. 16 (the module); Definitions 2.6–2.8 p. 17 and Definition 2.9 p. 18 (equational system, universal solution); Proposition 5.4 p. 30 and Proposition 5.9 p. 33 ($M\otimes-$ preserves nondegeneracy; Set from Top); §6 pp. 34–37 (condition S, the construction of $(I,\iota)$); Warning 6.2 pp. 35–36; Example 6.4 pp. 37–38; Theorem 7.12 p. 45; Corollary 9.7 p. 60; Example 10.5 p. 63; Theorem B.1 p. 72; Appendix A pp. 70–71. The full evidence table, with its hypotheses and ambiguities, is in the [issue #136 audit](../rcds-002-preliminary-definitions.md#evidence-table). Status of these locators: AI-checked in the extracted text and, for the transcribed pages, in renderings; verified by the maintainer against arXiv v2 on 2026-12-18 (L2, [maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)). This covers placement, not the paraphrases or the correctness of any statement.
 - Freyd's own papers [Fre2, Fre3], to which the source attributes Theorems 2.1 and 2.2, and Lambek's lemma [Lam], were **not read**. They are not cited for any definition or step. If G4 needs one of them, that is a new lookup.
 
 No literature conclusion is drawn: the statement is the source's, and the reproduction checks it in one instance.
@@ -85,9 +85,9 @@ At activation every obligation is **Open**.
 
 **Stop rule.** Stop when G1–G6 are written up and checked, or when one fails and the failure is recorded. Stop and return to the maintainer for a scope decision if lookup L1 finds the transcribed data wrong in a way that changes the system, if G2 fails, or if G4 cannot be completed by either route without assuming the conclusion. Anything beyond the exclusions below needs a new maintainer decision.
 
-**Lookup L1 (open).** The transcriptions in [Definitions and assumptions](#definitions-and-assumptions) were made by Anthropic Claude from 130 dpi renderings of arXiv v2 pp. 11, 12, 16, 37, 38 and 63 (the PDF whose checksum is given above, downloaded from arxiv.org on 2026-12-18). This discharges the issue #136 outstanding item *rendered-page transcription* only once the maintainer confirms it, in particular diagram (20) and conventions C-1 and C-2. The [Edinburgh author preprint](https://www.pure.ed.ac.uk/ws/files/16950020/A_general_theory_of_self_similarity.pdf) was not used.
+**Lookup L1 (closed 2026-12-18).** The transcriptions in [Definitions and assumptions](#definitions-and-assumptions) were made by Anthropic Claude from 130 dpi renderings of arXiv v2 pp. 11, 12, 16, 37, 38 and 63 (the PDF whose checksum is given above, downloaded from arxiv.org on 2026-12-18). On 2026-12-18 the maintainer checked these pages against the rendered arXiv v2 PDF and confirmed the transcriptions, including diagram (20) and the diagram reading behind convention C-1 ([maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)). This discharges the issue #136 outstanding item *rendered-page transcription*. It confirms transcriptions, not any mathematics. The [Edinburgh author preprint](https://www.pure.ed.ac.uk/ws/files/16950020/A_general_theory_of_self_similarity.pdf) was not used.
 
-**Lookup L2 (open).** Maintainer verification of the evidence-table locators of the issue #136 audit against the rendered arXiv v2 PDF (outstanding item 1 of that audit). The published version was not read; if the maintainer prefers it, every locator in this record must be re-taken from it.
+**Lookup L2 (closed 2026-12-18).** The maintainer verified the evidence-table locators of the issue #136 audit against the rendered arXiv v2 PDF ([maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)), discharging outstanding item 1 of that audit with arXiv v2 kept as the locator edition. The published version was not read; page locators do not transfer to it.
 
 ## Computational artifacts
 
@@ -119,9 +119,10 @@ None yet.
 
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
-| Primary-source audit (issue #136) | Anthropic Claude; OpenAI ChatGPT follow-up | 2026-12-18 | AI-checked locators in arXiv v2; maintainer locator verification pending (L2). Not a review of mathematics. |
+| Primary-source audit (issue #136) | Anthropic Claude; OpenAI ChatGPT follow-up | 2026-12-18 | AI-checked locators in arXiv v2. Not a review of mathematics. |
+| Source locators (L2) | Christopher D. Cavell (maintainer) | 2026-12-18 | Evidence-table locators verified against arXiv v2 ([maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)). Placement only; not a review of paraphrases or mathematics. |
 | Construction selection and activation (issue #137) | Christopher D. Cavell (selection and authorization); Anthropic Claude (AI-assisted drafting) | 2026-12-18 | C1 selected; G1–G6 open; no proof reviewed. |
-| Transcriptions (L1) | Pending maintainer confirmation | — | Not started. |
+| Transcriptions (L1) | Christopher D. Cavell (maintainer) | 2026-12-18 | Transcriptions of pp. 11, 12, 16, 37, 38 and 63, including diagram (20), confirmed ([maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)). Not a review of G1–G6. |
 | Independent mathematical review | Not assigned; tracked in #141 | Not started | Pending. |
 
 ## Manuscript sections
@@ -133,3 +134,4 @@ The [living preprint](../paper/preprint.md) lists RCDS-002 as active with its bo
 | Date | Change |
 | --- | --- |
 | 2026-12-18 | Initial record (issue #137), written with AI assistance (Anthropic Claude) at the maintainer's request after the maintainer selected candidate C1. Transcribes the interval system from rendered pages of arXiv v2 (pp. 11, 12, 16, 37, 38, 63), including diagram (20); records conventions C-1 to C-3 and ambiguity A1; distinguishes universal solution from fixed point, underlying-set bijection, product and truncation; lists G1–G6 and lookups L1 (transcriptions) and L2 (locators). All obligations are open. Activation takes effect in the register when the maintainer merges the activation pull request. |
+| 2026-12-18 | Maintainer confirmation recorded with AI assistance (Anthropic Claude) at the maintainer's request: L1 (transcriptions) and L2 (issue #136 locators) closed ([maintainer confirmation on PR #159](https://github.com/cdcavell/RCDS/pull/159#issuecomment-7846285237)); review-status rows added. No obligation, scope or definition changed; G1–G6 remain open. |
