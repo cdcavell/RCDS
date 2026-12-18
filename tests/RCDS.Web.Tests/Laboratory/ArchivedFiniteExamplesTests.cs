@@ -6,7 +6,7 @@ namespace RCDS.Web.Tests.Laboratory;
 /// <summary>
 /// Consistency checks for the issue #149 page <c>docs/archived-finite-examples.md</c>: every archived example block must
 /// equal, line for line, the reproducibility text that the laboratory prints today for the same request, so the page
-/// cannot drift from the C# engine. Only the engine version line, which names the build's own commit, is not compared.
+/// cannot drift from the C# engine. Only the final engine version line, which names the build's own commit, is not compared.
 /// </summary>
 /// <remarks>
 /// The page is copied into the test output by the project file. The tests share one application instance through
@@ -44,6 +44,10 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
         }
 
         Assert.Equal(blocks.Count, blocks.Select(RequestOf).Distinct(StringComparer.Ordinal).Count());
+
+        string[] displayedPaths = DisplayedRequestPath().Matches(ReadPage().ReplaceLineEndings("\n"))
+            .Select(match => match.Groups["path"].Value).ToArray();
+        Assert.Equal(blocks.Select(RequestOf).ToArray(), displayedPaths);
     }
 
     [Fact]
@@ -51,7 +55,11 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
     {
         string page = ReadPage();
 
-        Assert.All(ReadBlocks(), block => Assert.Equal(_archivedVersion, block[^1]));
+        Assert.All(ReadBlocks(), block =>
+        {
+            Assert.Single(block.Where(line => line.StartsWith(_versionPrefix, StringComparison.Ordinal)));
+            Assert.Equal(_archivedVersion, block[^1]);
+        });
         Assert.Contains("Archived examples, not a calculator.", page, StringComparison.Ordinal);
         Assert.Contains("not a proof", page, StringComparison.Ordinal);
         Assert.Contains("22d081370aa14358bfd7f8542fbb06445638f960", page, StringComparison.Ordinal);
@@ -73,8 +81,9 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
         Assert.True(reproducibility.Success, "The laboratory page has no reproducibility text.");
         string[] current = SplitLines(WebUtility.HtmlDecode(reproducibility.Groups["text"].Value));
 
+        Assert.Single(current.Where(line => line.StartsWith(_versionPrefix, StringComparison.Ordinal)));
         Assert.StartsWith(_versionPrefix, current[^1], StringComparison.Ordinal);
-        Assert.Equal(WithoutVersion(archived), WithoutVersion(current));
+        Assert.Equal(archived[..^1], current[..^1]);
     }
 
     private static string ReadPage() =>
@@ -99,10 +108,10 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
     private static string RequestOf(string[] block) =>
         block.Single(line => line.StartsWith(_requestPrefix, StringComparison.Ordinal))[_requestPrefix.Length..];
 
-    private static string[] WithoutVersion(string[] lines) =>
-        [.. lines.Where(line => !line.StartsWith(_versionPrefix, StringComparison.Ordinal))];
-
     private static string[] SplitLines(string text) => text.ReplaceLineEndings("\n").TrimEnd('\n').Split('\n');
+
+    [GeneratedRegex(@"^Request path: `(?<path>[^`\r\n]+)`$", RegexOptions.Multiline)]
+    private static partial Regex DisplayedRequestPath();
 
     [GeneratedRegex(@"^```text\n(?<text>.*?)\n```$", RegexOptions.Singleline | RegexOptions.Multiline)]
     private static partial Regex FencedTextBlock();

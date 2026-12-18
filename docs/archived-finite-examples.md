@@ -1,6 +1,6 @@
 # Archived finite examples: no installation needed
 
-> **Archived examples, not a calculator.** Each example below is the exact output that the RCDS laboratory printed for one fixed input at tag `v0.0.0-alpha-5`, copied verbatim. Nothing on this page computes anything. It is not a computation on inputs of your choice, not an independent reproduction by you, and not a proof. A finite example illustrates or refutes; it never discharges a statement about infinite objects. The investigation records and their claim classifications govern, and every result they record remains provisional pending independent human review (#122, #104, #21, #89).
+> **Archived examples, not a calculator.** Each example below is the exact output that the RCDS laboratory printed for one fixed input at tag `v0.0.0-alpha-5`, copied verbatim. Nothing on this page computes anything. It is not a computation on inputs of your choice, not an independent reproduction by you, and not a proof. A finite example illustrates or refutes; it never discharges a statement about infinite objects. The investigation records and their claim classifications govern, and the RCDS draft arguments at this snapshot remain provisional pending independent human review (#122, #104, #21, #89). The archived status lines describe the alpha-5 snapshot, not a later review disposition.
 
 These eight examples let you inspect a representative input, its exact output and a failure or boundary case for each of RCDS-001, RCDS-003, RCDS-005 and RCDS-006 in an ordinary browser, without cloning the repository or installing .NET. To compute your own inputs, run the [local laboratory](software-laboratory.md#interactive-laboratory-issue-93). To review the mathematics, start from the commit-pinned [alpha-5 review packet](alpha-5-review-packet.md), whose obligations need no software at all.
 
@@ -11,7 +11,7 @@ These eight examples let you inspect a representative input, its exact output an
 | Tag | [`v0.0.0-alpha-5`](https://github.com/cdcavell/RCDS/tree/v0.0.0-alpha-5) |
 | Commit | [`22d081370aa14358bfd7f8542fbb06445638f960`](https://github.com/cdcavell/RCDS/commit/22d081370aa14358bfd7f8542fbb06445638f960) |
 | .NET SDK | 10.0.404 (as pinned by `global.json` at the tag) |
-| Command | `dotnet run --project src/RCDS.Web --launch-profile http`, then open `http://localhost:5195` followed by the example's request path |
+| Command | After the locked-mode Release build below, `dotnet run --project src/RCDS.Web --configuration Release --no-build --launch-profile http`, then open `http://localhost:5195` followed by the example's request path |
 | Output | The laboratory's *Reproducibility details* text for that request, unedited; its last line names the engine version and commit |
 | Arithmetic | Exact integers and rationals from the C# engine in `RCDS.Core`; no floating point is shown |
 | Randomness | None. Every example is deterministic, so no seed applies |
@@ -68,7 +68,7 @@ RCDS.Core version: 0.0.0-alpha-5+22d081370aa14358bfd7f8542fbb06445638f960
 
 ### RCDS-001: successor feedback without the guard
 
-**Shows.** For $h(x, y) = y + 1$ the guarded equation has exactly one solution, $0, 1, 2, 3$, whatever the input, while the census on $\{0, 1, 2\}$ at depth 1 finds no chain map that solves the unguarded equation. This is the record's [failure check](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#failure-checks-without-the-guard): in this instance the guard is what gives existence.
+**Shows.** For $h(x, y) = y + 1$, the recorded four-position input with $r=0$ gives the guarded solution $(0, 1, 2, 3)$ (the feedback does not depend on the input letters), while the census on $\{0, 1, 2\}$ at depth 1 finds no chain map that solves the unguarded equation. This is the record's [failure check](https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#failure-checks-without-the-guard): in this instance the guard is what gives existence.
 
 **Does not show.** The symbolic impossibility on $\mathbb Z$, which the record argues directly; the census uses $y + 1$ modulo 3 on a truncated chain.
 
@@ -260,15 +260,15 @@ RCDS.Core version: 0.0.0-alpha-5+22d081370aa14358bfd7f8542fbb06445638f960
 
 ## Regenerate and check
 
-**At the snapshot.** Follow [Reproduce the tagged software](alpha-5-review-packet.md#reproduce-the-tagged-software) in the review packet, start the laboratory with the `http` profile, and open `http://localhost:5195` followed by an example's request path. The *Reproducibility details* box should match the block above line for line, including the last line `RCDS.Core version: 0.0.0-alpha-5+22d081370aa14358bfd7f8542fbb06445638f960`.
+**At the snapshot.** Follow [Reproduce the tagged software](alpha-5-review-packet.md#reproduce-the-tagged-software) through its locked-mode restore, Release build and tests at the exact tagged commit. Use SDK 10.0.404 for the recorded environment (the SDK policy permits later patches, which should be identified if used). Instead of the packet's final launch command, start that Release build with `dotnet run --project src/RCDS.Web --configuration Release --no-build --launch-profile http`, and open `http://localhost:5195` followed by an example's request path. The *Reproducibility details* box should match the block above line for line, including the last line `RCDS.Core version: 0.0.0-alpha-5+22d081370aa14358bfd7f8542fbb06445638f960`.
 
-**On a later commit.** The test class `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` reads this page, requests every request path above from the laboratory in process, and fails unless the laboratory's output equals the archived block line for line. Only the version line, which names the build's own commit, is left out of the comparison. It runs with the normal test command, or alone with:
+**On a later commit.** The test class `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` reads this page, requests every request path above from the laboratory in process, and fails unless the laboratory's output equals the archived block line for line. Only the final version line, which names the build's own commit, is left out of the comparison. The test also checks that the request path printed above each block matches the archived request, and that every archived version line identifies alpha-5. It runs with the normal test command, or alone with:
 
 ```bash
 dotnet test -c Release --filter "FullyQualifiedName~ArchivedFiniteExamples"
 ```
 
-If the engine or the laboratory output changes, that test fails. The fix is to regenerate the affected blocks from the laboratory at a new tagged snapshot and update the snapshot table, never to edit numbers by hand. No downloadable JSON or CSV is offered: it would need a separate generator, and the blocks above are already plain text that can be copied.
+If the engine or the laboratory output changes, that test fails. Investigate the discrepancy first; a genuine regression should be fixed in the implementation. For an intentional change (including a review-status or presentation change), retain the alpha-5 blocks and their original commit provenance. Record and review the difference, then revise the current-output consistency check explicitly as appropriate; if a newer archived snapshot is wanted, generate it from the existing C# laboratory at a separately approved tagged commit, preserve the alpha-5 snapshot and identify the new one distinctly. Do not edit archived numbers or status lines by hand, silently replace the historical snapshot, or require a premature release to restore CI. No downloadable JSON or CSV is offered: it would need a separate generator, and the blocks above are already plain text that can be copied.
 
 ## Limitations
 
@@ -278,4 +278,4 @@ If the engine or the laboratory output changes, that test fails. The fix is to r
 
 ## Attribution
 
-Prepared under issue #149 with AI assistance (Anthropic Claude) at Christopher D. Cavell's request on 2026-12-18. The example blocks were produced by running the laboratory built from tag `v0.0.0-alpha-5` and copied without editing; the descriptions were written from the pinned investigation records. This page is not an independent review; the records and the [attribution policy](attribution-policy.md) govern.
+Prepared under issue #149 with AI assistance (Anthropic Claude) at Christopher D. Cavell's request on 2026-12-18. The example blocks were produced by running the laboratory built from tag `v0.0.0-alpha-5` and copied without editing; the descriptions were written from the pinned investigation records. The reproduction command, snapshot-status qualifications and consistency-check maintenance instructions were clarified with AI assistance (OpenAI ChatGPT) during PR #155 review; none of the archived output blocks was edited. This page is not an independent review; the records and the [attribution policy](attribution-policy.md) govern.
