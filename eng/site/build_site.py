@@ -96,6 +96,10 @@ PAGE_DESCRIPTIONS = {
         "RCDS-003 record: fixed points of the product endofunctor X ↦ X × X on sets, initial algebras and terminal "
         "coalgebras. Provisional draft results; independent human review pending (issue #104)."
     ),
+    "docs/investigations/RCDS-004.md": (
+        "RCDS-004 record: finite sets of events in a causal spacetime with the induced causal relation, as causal sets "
+        "in the sense of Bombelli et al. (1987), embedding condition (1) only. Activated 2026-12-19; all obligations open (#184)."
+    ),
     "docs/investigations/RCDS-005.md": (
         "RCDS-005 record: even/odd splitting of real square-summable sequences ℓ², norms, smoothness and orders. "
         "Provisional draft results; independent human review pending (issue #21)."
