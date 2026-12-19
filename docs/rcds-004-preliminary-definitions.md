@@ -173,7 +173,7 @@ This section records the primary-source audit under [issue #182](https://github.
 | Item | Value | How obtained | Check status |
 | --- | --- | --- | --- |
 | Authors | Luca Bombelli, Joohan Lee, David Meyer, Rafael D. Sorkin, in that order | Printed letter p. 521; Crossref; PDF metadata | Agrees with the repository bibliography |
-| Affiliations | Department of Physics, Syracuse University; Department of Mathematics, Syracuse University; Institute for Advanced Study, Princeton (assignment of authors to affiliations not transcribed: the superscript markers are illegible in the text layer and were not checked on the image) | Printed letter p. 521 | Partly checked |
+| Affiliations | Bombelli and Lee: (1) Department of Physics, Syracuse University; Meyer: (2) Department of Mathematics, Syracuse University; Sorkin: (1) and (3) Institute for Advanced Study, Princeton | Printed letter p. 521, read on page screenshots the maintainer supplied on 2026-12-19 | Checked on the page image |
 | Title | *Space-Time as a Causal Set* in the printed heading; *Space-time as a causal set* in Crossref and the PDF metadata | Printed letter p. 521; Crossref | Agrees with the bibliography |
 | Journal | Physical Review Letters (American Physical Society), volume 59, number 5, pages 521–524 | Printed running heads and page numbers; Crossref | Agrees with the bibliography |
 | Dates | Received 8 April 1987; issue dated 3 August 1987 | Printed letter p. 521 and running heads; Crossref online date 1987-08-03 | Checked |
