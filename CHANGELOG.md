@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- RCDS-004 primary-source audit (issue #182): a new section in `docs/rcds-004-preliminary-definitions.md` records that the full text of Bombelli et al. (1987) could not be opened (publisher and Crossref unreachable; no legitimate open copy located), so no locator, convention or candidate construction is taken from it and every source item is an explicit blocker. Publication metadata is compared with secondary indexes (errata unresolved), the planning glossary's terms are listed with their reconciliation status, and one prerequisite source on spacetime causal relations (Minguzzi and Sánchez, arXiv:gr-qc/0609119 v3) is checked with locators, separating source statements from inferences such as antisymmetry of the causal relation in causal spacetimes. Bibliography note and entry added. RCDS-004 remains Planned; no target selected, nothing activated; #182 stays open. Drafted with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ## [0.0.0-alpha-6] - 2026-12-19
 
 RCDS-002 self-similarity and reversible composition: the primary-source audit and bounded activation of Freyd's interval system, provisional draft arguments for G1–G6, exact finite C# checks, two bounded cross-investigation comparisons, the fifth explorer in the local Interactive Laboratory, a dedicated review packet, living-preprint revisions and reviewer-enablement material. RCDS-001, RCDS-002, RCDS-003, RCDS-005 and RCDS-006 remain Active and open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#104](https://github.com/cdcavell/RCDS/issues/104), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). This is a software milestone, not an independently validated mathematical finding, a finalized paper or a public laboratory deployment.

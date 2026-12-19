@@ -156,6 +156,96 @@ These are conditions for a separate maintainer decision, not steps completed und
 
 Until then, RCDS-004 remains **Planned**. Completion of issue #60 means the planning package is prepared, not that an investigation has begun. This document introduces no causal-set reproduction, spacetime claim, claim that an RCDS order is physical, simulation, code, cosmological interpretation, novelty claim, proof obligation, literature conclusion, manuscript text or investigation record. It does not change any other investigation's scope or status.
 
+## Issue #182 primary-source audit (2026-12-19)
+
+This section records the primary-source audit under [issue #182](https://github.com/cdcavell/RCDS/issues/182). It is a **preparation record**. Its main finding is a **blocker**: the full text of the registered reading target, Bombelli, Lee, Meyer and Sorkin (1987), could not be opened from the environment used for this audit, so **no locator, axiom, convention or candidate construction is taken from that source here**. The section records the publication metadata that could be checked, how the source was searched for, a separately checked prerequisite source on spacetime causal relations, the reconciliation status of each term that issue #182 lists, and what remains open. It does not prove anything, assign a claim class, select a construction, activate RCDS-004 or create an investigation record. RCDS-004 remains **Planned**. The glossary, tables and checklists above are left as written. Construction selection and activation belong to [issue #183](https://github.com/cdcavell/RCDS/issues/183).
+
+### How the source was searched for, and what is unchecked
+
+- **Publisher full text not read.** The publisher's article page (`journals.aps.org`) and the Crossref API (`api.crossref.org`) are not reachable from the audit environment (connections refused by its network policy on 2026-12-19). The DOI landing page was read only through an automated web-fetch tool, which returned a summary, not the page text. *Physical Review Letters* is a subscription journal; whether this article has a free-to-read version of record was not established.
+- **No legitimate open copy located.** Web searches on 2026-12-19 for the title, authors and citation found the APS abstract page, an INIS record (IAEA), a Scilit record and many later papers that cite the letter, but no authors' copy, preprint or other freely accessible version of the 1987 text. An Internet Archive full-text search for "causal set" with "Bombelli" returned only four later arXiv papers. The letter predates arXiv. Later reviews and papers that paraphrase it were **not** used as substitutes: a paraphrase is not a locator, and the [planning draft](#causal-and-spacetime-vocabulary) forbids reconstructing the definition from secondary memory.
+- **Abstract only through automated extraction.** The INIS record's abstract was read through the same automated web-fetch tool. Its returned fragments say that the authors propose that space-time at the smallest scales is a causal set, described as a locally finite set of elements endowed with a partial order, and that an appropriate action could reproduce general relativity in the classical limit. These fragments are **unchecked** (automated extraction of an abstract, not the article) and are recorded only to fix search terms. They do not settle the strict or non-strict convention, the interval convention or the exact local finiteness condition, and they are not locators.
+- **Status of every BLMS item below:** *not read; unresolved blocker.* Nothing about the letter's content is claimed beyond the unchecked abstract fragments above.
+
+### Publication metadata
+
+| Item | Value | How obtained | Check status |
+| --- | --- | --- | --- |
+| Authors | Luca Bombelli, Joohan Lee, David Meyer, Rafael D. Sorkin, in that order | [Scilit record](https://scilit.com/publications/484d58b5d9f9e219753712f6aad72fbe), read through automated fetch 2026-12-19 | Agrees with the repository bibliography; publisher page not read |
+| Affiliation | Department of Physics, Syracuse University, Syracuse, New York 13244 | [INIS record](https://inis.iaea.org/records/384jt-wvb41), automated fetch | Secondary index |
+| Title | *Space-time as a causal set* (sentence case in INIS and Scilit; the bibliography uses title case) | INIS; Scilit | Agrees apart from capitalization |
+| Journal | Physical Review Letters, volume 59, issue 5, pages 521–524 (ISSN 0031-9007, CODEN PRLTA) | INIS; Scilit | Agrees with the bibliography |
+| Dates | Received 8 April 1987; published 3 August 1987 | Received: APS abstract page via automated fetch. Published: INIS and Scilit | Secondary indexes and an automated summary |
+| DOI | [10.1103/PhysRevLett.59.521](https://doi.org/10.1103/PhysRevLett.59.521) | APS abstract page via automated fetch; INIS; Scilit | Agrees with the bibliography |
+| PubMed identifier | 10035795 | Scilit only | Not checked against PubMed |
+| Errata, comments, replies | None listed on the INIS or Scilit records | INIS; Scilit | **Unresolved.** Neither the APS article page nor a Crossref query for updates could be run. Absence from two secondary indexes is not evidence of no erratum. |
+| Version differences | Only the version of record is known. No preprint or other version was located. | Searches above | No comparison possible |
+
+**Locator authority:** proposed as the published version of record in *Physical Review Letters* (the letter's own page numbers 521–524, with column and paragraph or equation numbers within a page). This is a proposal only: no locator has been taken from it, and the maintainer should confirm it once a legitimate copy is available.
+
+### Reconciliation with the planning draft
+
+Every term that issue #182 asks to reconcile is listed. "Blocked" means the source could not be read; the planning draft's local candidates stay local, and no discrepancy or agreement with BLMS is claimed.
+
+| Term | Planning-draft status | BLMS (1987) | Prerequisite source | Disposition |
+| --- | --- | --- | --- | --- |
+| Strict versus non-strict order | Local candidate; translation conventions proposed | Blocked | For spacetimes, see the prerequisite table: the source defines both $<$ and $\le$ | Unresolved for BLMS |
+| Interval convention | Local candidate (closed intervals in $\le$) | Blocked | Not checked | Unresolved |
+| Local finiteness | Source-dependent | Blocked; the unchecked abstract uses the phrase *locally finite* without a definition | Not applicable (continuum spacetimes) | Unresolved; the reading aid in the glossary is not confirmed |
+| Causal set (axioms) | Source-dependent | Blocked | — | Unresolved |
+| Causal order | Source-dependent | Blocked | — | Unresolved |
+| Continuum spacetime | Source-dependent | Blocked | Checked: Minguzzi and Sánchez, Definitions 2.1 and 2.5 | Prerequisite definition located; BLMS's own convention unresolved |
+| Spacetime causal relation | Source-dependent | Blocked | Checked: Minguzzi and Sánchez, §2.3 | Prerequisite definition and order properties located; see below |
+| Faithful embedding | Source-dependent | Blocked | — | Unresolved |
+| Approximation of a continuum | Deferred | Blocked; the unchecked abstract mentions approximation by a Lorentzian manifold without a definition | — | Unresolved |
+| Geometric quantity | Source-dependent | Blocked | — | Unresolved |
+| Physical observable | Source-dependent | Blocked | — | Unresolved |
+| Kinematics and dynamics | Deferred | Blocked; the unchecked abstract mentions an action and a classical limit | — | Unresolved; whether the letter's dynamics is a result, a proposal or a speculation is not known |
+
+### Prerequisite source: causal relations of a spacetime
+
+One separately checked prerequisite source was read for the spacetime side, because it is openly available and states its conventions with minimal hypotheses: E. Minguzzi and M. Sánchez, *The causal hierarchy of spacetimes*, [arXiv:gr-qc/0609119](https://arxiv.org/abs/gr-qc/0609119) v3 (24 April 2008, 63 pages), downloaded from arxiv.org on 2026-12-19 (SHA-256 `0f8f2f6897c913f870f9a2c4b1a39c44881f7b9f5fde24e1e142298bae96bfe7`). Its arXiv journal reference is H. Baum and D. Alekseevsky (eds.), *Recent developments in pseudo-Riemannian geometry*, ESI Lectures in Mathematics and Physics, European Mathematical Society, 2008, pp. 299–358; the arXiv comment says v3 matches the version to be published. The published volume was not read, so **page locators below are printed pages of arXiv v3** (the printed page equals the PDF page index; checked on pp. 8, 21 and 43) and do not transfer to the book's pages. Status of each row: *AI-checked in the extracted text of arXiv v3; maintainer verification pending.* Nothing is quoted; statements are paraphrased.
+
+| Item | What the source says (paraphrase) | Locator (arXiv v3) | Classification as presented | Evidence type |
+| --- | --- | --- | --- | --- |
+| Lorentzian manifold | Smooth manifold of dimension at least 2 with a non-degenerate metric of signature $(-,+,\dots,+)$; smooth means $C^{r}$ with $r$ from 3 to $\infty$; Hausdorff and paracompact assumed | Definition 2.1, p. 3 | Definition | Careful paraphrase |
+| Spacetime | A time-oriented, connected Lorentzian manifold; its points are called events | Definition 2.5, p. 5 | Definition | Careful paraphrase |
+| Chronological, strict causal, causal relations | $p\ll q$, $p<q$, $p\le q$ if there is a future-directed timelike, causal, or causal-or-constant curve from $p$ to $q$; as subsets of $M\times M$, $I^+$ and $J^+$ | §2.3, p. 7 | Definition | Careful paraphrase |
+| Reflexivity of $\le$ | Built into the definition by allowing constant curves | §2.3, p. 7 | Definition | Mathematical inference from the definition (not stated as a property) |
+| Transitivity | $\ll$ and $\le$ are transitive, by joining curves | p. 8 | Stated as obvious | Careful paraphrase |
+| Local topology | In a convex neighbourhood $U$, $J^+$ is closed in $U\times U$ and $J^+(p,U)$ is the closure of $I^+(p,U)$ in $U$ | Proposition 2.10, items 3 and 4, p. 8 | Result (cited from O'Neill) | Careful paraphrase |
+| Closure is not transitive in general | The closure of $J^+$ in $M\times M$ need not be a transitive relation | Remark 2.20, p. 11 | Remark | Careful paraphrase |
+| Chronological spacetime | Equivalently: no timelike loop; $\ll$ irreflexive | Definition 3.5, p. 21 | Definition | Careful paraphrase |
+| Causal spacetime | Equivalently: no causal loop; $<$ irreflexive | Definition 3.7, p. 21 | Definition | Careful paraphrase |
+| Antisymmetry of $\le$ | **Not stated** in the parts read (no occurrence of *antisymmetric*). In a causal spacetime, $p\le q\le p$ with $p\ne q$ would join two non-constant causal curves into a causal loop, so $\le$ is antisymmetric there | Uses Definition 3.7 and p. 8 | — | **Mathematical inference**, not a source statement; pending human check |
+| Causally simple | Causal, with $J^+(p)$ and $J^-(p)$ closed for every $p$ | Definition 3.63, p. 40 | Definition | Careful paraphrase |
+| Globally hyperbolic | Causal, with $J^+(p)\cap J^-(q)$ compact for all $p,q$ | Definition 3.70, p. 42 | Definition | Careful paraphrase |
+
+**Hypotheses for the order properties used.** On the spacetime side, the draft's B4 comparisons would use $\le$ as a partial order and $<$ as a strict order. From the rows above: $\le$ is reflexive and transitive on every spacetime (definition and p. 8); antisymmetry of $\le$ and irreflexivity of $<$ need at least the **causal** condition (Definition 3.7), and antisymmetry is an inference, not a source statement. Whether, in a causal spacetime, $p<q$ holds exactly when $p\le q$ and $p\ne q$ (the planning draft's candidate translation) is also an inference from the definitions and Definition 3.7, not checked against a source. Compactness of causal intervals $J^+(p)\cap J^-(q)$ is not a consequence of being causal; it is part of global hyperbolicity (Definition 3.70). No spacetime class is selected, and whether BLMS assumes any of these conditions is unknown while the letter is unread.
+
+**Order-theory prerequisite.** No checked order-theory source was read. The repository bibliography holds `birkhoff1948lattice`, but it was not consulted for this audit. The order-theoretic rows of the glossary therefore remain local candidates.
+
+### Candidate construction for possible reproduction
+
+**None identified.** Issue #182 asks for at most one manageable source-defined result or construction. Because the letter could not be read, no candidate can be taken from it, and none is supplied from memory or from later literature. **Disposition: unavailable**, pending access to the source. Rejected substitutes, retained as negative findings:
+
+- **Constructions from later causal-set literature** (reviews, later papers on embeddings, sprinkling or dimension estimators). Rejected for this issue: they are not the registered target, and choosing one would substitute an unchecked target for the registered one.
+- **A construction from the prerequisite source alone** (for example, an order-theoretic property of $J^+$ in a specified spacetime). Not proposed: it would be a spacetime-geometry reproduction, not a reading of the registered causal-set source, and would change RCDS-004's registered focus without a maintainer decision.
+
+### Blockers, open items and how to discharge them
+
+1. **Full text of BLMS (1987).** Discharged when a legitimate copy is available to the audit, for example a PDF the maintainer can access through a subscription or library and supplies, or permission for the audit environment to reach the publisher. Then: record the locator authority, the causal-set definition and its convention, local finiteness and interval conventions, any embedding, approximation or order-to-geometry statement, and the classification of each item exactly as the letter presents it.
+2. **Errata and corrections.** Discharged by reading the APS article page (which lists linked errata and comments) and a Crossref query for updates.
+3. **Antisymmetry inference.** The inference that $\le$ is antisymmetric in a causal spacetime needs either a checked source statement or human review.
+4. **Order-theory source.** Needed only if the glossary's local order candidates are to be adopted with a citation.
+5. **Candidate target.** Cannot be identified until item 1 is discharged. Issue #183 cannot proceed until then.
+
+### Effect on the issue #182 acceptance criteria
+
+- Every source-dependent definition now has either a checked prerequisite locator (continuum spacetime, spacetime causal relation) or an **explicit unresolved blocker** (all BLMS items). No candidate-target claim is made.
+- The tables distinguish careful paraphrase, mathematical inference and the unchecked abstract fragments; no source text is quoted and no physical interpretation is offered.
+- The locator authority is proposed, not established, and no candidate target exists, so the third criterion is **not met**. Issue #182 should stay open until blocker 1 is discharged.
+
 ## Attribution and review status
 
 Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D. Cavell's request, following the scope of issue #60 (original issue drafted by Microsoft 365 Copilot). The initial draft was committed on `issue_60_work` at `fef67940b593e9c3b59e6d499a3e4dc4907822d5`; its history remains available in Git. The research register, agent guidelines, methodology, attribution policy, bibliography and the RCDS-001, RCDS-003 and RCDS-006 planning drafts were used as scope and terminology references. The RCDS-005 record was consulted for its active status, its D5 orders, its provisional draft conclusions (including the statement that the coordinatewise order is not a causal order) and the open independent review (issue #21); no result is imported. The order-theoretic definitions are proposed local candidates, not verified quotations; primary literature was not checked. The maintainer retains responsibility for review, acceptance, corrections and any later activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
@@ -167,3 +257,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision review status:** reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The initial draft's review does not automatically extend to this revision.
 
 **Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. RCDS-004 remains deferred; the accepted RCDS-005 comparison adds no RCDS-004 connection, and any later dependency must cite exact statements and carry their review status. No source was checked and no finding or status changed.
+
+**Revision (2026-12-19):** added the [issue #182 primary-source audit](#issue-182-primary-source-audit-2026-12-19) with AI assistance (**Anthropic Claude**) at the maintainer's request. The full text of Bombelli et al. (1987) could not be opened, so no locator, convention or candidate construction is taken from it; this is recorded as a blocker. Publication metadata was compared with secondary indexes, and one prerequisite source on spacetime causal relations (Minguzzi and Sánchez, arXiv v3) was checked in extracted text, pending maintainer verification. RCDS-004 remains Planned, and no finding, claim class or status changed. Not independently reviewed.
