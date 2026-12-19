@@ -183,7 +183,7 @@ RCDS uses C# and .NET for all engine functionality and engine tests. Other langu
 
 ## What is inherited and what is RCDS work
 
-Most of the code in this repository is not research. RCDS was generated from the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.15 ASP.NET Core scaffold, whose application now hosts the local laboratory pages but implements no RCDS mathematics. The RCDS research code is [`src/RCDS.Core`](src/RCDS.Core/), the finite-check runners and [`tests/RCDS.Core.Tests`](tests/RCDS.Core.Tests/); the research record is `RESEARCH_STATUS.md`, `docs/` and the bibliography. The pristine scaffold is kept on the `ncat-baseline` branch and the `ncat/v2.11.15` tag.
+Most of the code in this repository is not research. RCDS was generated from the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.17 ASP.NET Core scaffold, whose application now hosts the local laboratory pages but implements no RCDS mathematics. The RCDS research code is [`src/RCDS.Core`](src/RCDS.Core/), the finite-check runners and [`tests/RCDS.Core.Tests`](tests/RCDS.Core.Tests/); the research record is `RESEARCH_STATUS.md`, `docs/` and the bibliography. The pristine scaffold is kept on the `ncat-baseline` branch and the `ncat/v2.11.17` tag.
 
 The full provenance table, why the application is here and what happens to it if the research does not need it are in the [software laboratory guide](docs/software-laboratory.md#inherited-scaffold-and-rcds-work); the projects are listed in [`src/`](src/README.md) and [`tests/`](tests/README.md).
 

@@ -8,7 +8,7 @@ This folder holds exports of the GitHub rulesets that protect the RCDS repositor
 | --- | --- | --- |
 | `main` | RCDS: the research lab, its documentation and its software | All development and all quality gates |
 | `ncat-baseline` | Only pristine, unmodified [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) releases | Immutable reference copy of the upstream scaffold |
-| `ncat/vX.Y.Z` tags | One tag per NCAT release imported to `ncat-baseline` (currently `ncat/v2.11.15`) | Fixed pointer to each imported release |
+| `ncat/vX.Y.Z` tags | One tag per NCAT release imported to `ncat-baseline` (currently `ncat/v2.11.17`) | Fixed pointer to each imported release |
 
 `ncat-baseline` is a vendor branch. Nothing written for RCDS is ever committed there, and NCAT releases are never edited there. Its only job is to record exactly what each upstream release contained, so that RCDS changes can always be compared against an untouched baseline.
 

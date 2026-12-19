@@ -65,10 +65,15 @@ RCDS-001 causal morphisms and recursion: the primary-source audit of Basold and 
 
 ### Changed
 
+- Inherited scaffold refreshed from NCAT v2.11.15 to v2.11.17 (baseline tag `ncat/v2.11.17`). RCDS version metadata, research projects, laboratory changes and newer dependency-managed image state remain intact. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 - PR #143 review: aligned the release-facing homepage with the completed local RCDS-001 laboratory specimen (#121), clarified the provisional draft status in the README, and linked the closed alpha-5 and planned alpha-6 milestones and work packages in the roadmap. No mathematical record, acceptance status, dependency, tag, release or archival change. Written with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 - Release preparation: set the version to `0.0.0-alpha-5`, synchronize the affected project-reference lock-file ranges and the README version description, mark 0.0.0-alpha-4 *Released* and 0.0.0-alpha-5 *Milestone complete* in the roadmap, add 0.0.0-alpha-6 as *Proposed*, and record that the open review and publication issues (#21, #23, #89, #104, #122, #134) now sit on the 0.0.0-alpha-6 GitHub milestone. No mathematical claims, review outcomes, external package versions or baseline changes. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 - Interactive Laboratory documentation: order the project homepage explorer descriptions, README table and software laboratory guide by investigation number (RCDS-003, RCDS-005, RCDS-006). Preserve chronological stage descriptions, research status and all existing links. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
 - Interactive Laboratory: order the navigation dropdowns and landing-page specimen cards numerically (RCDS-003, RCDS-005, RCDS-006), with regression assertions for both. Existing routes, computations and research status remain unchanged. Prepared with OpenAI ChatGPT assistance at the maintainer's request.
+
+### Dependencies
+
+- Runtime container installs the exact Azure Linux security builds from NCAT v2.11.17 for `expat`, `pcre2` and `zstd-libs`, addressing CVE-2026-141595, CVE-2026-103111 and CVE-2026-124851 while retaining the pinned Microsoft ASP.NET 10.0 Azure Linux 3.0 base image. See the [NCAT v2.11.17 release notes](https://github.com/AsiBackbone/NetCoreApplicationTemplate/releases/tag/v2.11.17).
 
 ## [0.0.0-alpha-4] - 2026-12-16
 
