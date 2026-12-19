@@ -266,7 +266,7 @@ For each case the tests check that the induced relation equals the expected matr
 
 ## Manuscript sections
 
-The [living preprint](../paper/preprint.md) listed RCDS-004 as active with its bounded target and no results in revision 9. Revision 10 (issue #184) summarizes the provisional draft outcome in its status table, abstract and limitations, with an evidence pin to this record; it adds no RCDS-004 section. A full reconciliation with the outcome belongs to [issue #188](https://github.com/cdcavell/RCDS/issues/188).
+The [living preprint](../paper/preprint.md) listed RCDS-004 as active with its bounded target and no results in revision 9. Revision 10 (issue #184) summarizes the provisional draft outcome in its status table, abstract and limitations. Revisions 11 and 12 record the L1 route decision and L5 source; revision 13 re-pins the evidence after the L1, L3 and L4 source follow-up. No RCDS-004 section is added. A full reconciliation with the outcome belongs to [issue #188](https://github.com/cdcavell/RCDS/issues/188).
 
 ## Revision history
 
