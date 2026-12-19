@@ -89,8 +89,8 @@ Each step of K1 is mapped to the [bridge premises checklist](../rcds-004-prelimi
 
 ## Outcomes
 
-- **Agrees** (the issue's *faithful* reproduction): E1–E4 are each supported by a written, checked argument from the stated source definitions, every hypothesis used is listed (in particular, causality is used in E3 and nowhere else), and E5 and E6 are reconciled with the result, including any blocked parts and their reasons.
-- **Partial:** E1, E2 and E4 are supported but E3 holds only under an inference that cannot be checked against a source or reviewed (L4), or a control in E5 is blocked (for example by L1). The record states which parts stand.
+- **Agrees** (the issue's *faithful* reproduction): E1–E4 are each supported by a written, checked argument from the stated source definitions, every hypothesis used is listed (in particular, among E1–E3, causality is used only in E3; E4 inherits that dependence through E3), and E5 and E6 are reconciled with the result, including any blocked parts and their reasons.
+- **Partial:** E1 and E2 and the local-finiteness and condition-(1) parts of E4 are supported, but E3 holds only under an inference that cannot be checked against a source or reviewed (L4), so E4's causal-set conclusion remains unresolved; or a control in E5 is blocked (for example by L1). The record states which parts stand.
 - **Fails:** an axiom fails for some finite set in some causal spacetime, condition (1) fails for the inclusion under C-1 and C-2, or a control contradicts a stated obligation. The failing case is kept with its wording.
 - **Inapplicable:** the letter's definitions cannot be applied as stated, for example if its reflexive convention and condition (1) cannot be made consistent with any reading of $J^-$ that the checked sources support. Record the mismatch; do not change C-1 or C-2 to force agreement.
 
