@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-6] - 2026-12-19
+
+RCDS-002 self-similarity and reversible composition: the primary-source audit and bounded activation of Freyd's interval system, provisional draft arguments for G1–G6, exact finite C# checks, two bounded cross-investigation comparisons, the fifth explorer in the local Interactive Laboratory, a dedicated review packet, living-preprint revisions and reviewer-enablement material. RCDS-001, RCDS-002, RCDS-003, RCDS-005 and RCDS-006 remain Active and open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#104](https://github.com/cdcavell/RCDS/issues/104), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). This is a software milestone, not an independently validated mathematical finding, a finalized paper or a public laboratory deployment.
+
 ### Added
 
 - Public site primary navigation (issue #168): reuse the homepage's canonical nine-item header on every generated page, resolving homepage anchors and document links from each output depth; keep the existing resources, brand, focus and responsive design, with the non-sticky header breakpoint adjusted for a wrapping menu. Add navigation regression checks for all generated pages and a dated RCDS-003 review-gap note. No mathematical result, review gate, preprint revision or local ASP.NET laboratory navigation changes. Drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request.
@@ -65,6 +69,7 @@ RCDS-001 causal morphisms and recursion: the primary-source audit of Basold and 
 
 ### Changed
 
+- Release preparation: set the version to `0.0.0-alpha-6`, synchronize the affected project-reference lock-file ranges and README version description, mark 0.0.0-alpha-5 *Released* and 0.0.0-alpha-6 *Milestone complete* in the roadmap, and preserve the eight open alpha-6 milestone issues as outstanding review, publication and site work. No mathematical claim, review outcome, external package version or NCAT baseline changes. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 - Inherited scaffold refreshed from NCAT v2.11.15 to v2.11.17 (baseline tag `ncat/v2.11.17`). RCDS version metadata, research projects, laboratory changes and newer dependency-managed image state remain intact. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 - PR #143 review: aligned the release-facing homepage with the completed local RCDS-001 laboratory specimen (#121), clarified the provisional draft status in the README, and linked the closed alpha-5 and planned alpha-6 milestones and work packages in the roadmap. No mathematical record, acceptance status, dependency, tag, release or archival change. Written with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 - Release preparation: set the version to `0.0.0-alpha-5`, synchronize the affected project-reference lock-file ranges and the README version description, mark 0.0.0-alpha-4 *Released* and 0.0.0-alpha-5 *Milestone complete* in the roadmap, add 0.0.0-alpha-6 as *Proposed*, and record that the open review and publication issues (#21, #23, #89, #104, #122, #134) now sit on the 0.0.0-alpha-6 GitHub milestone. No mathematical claims, review outcomes, external package versions or baseline changes. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -242,7 +247,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-5...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-6...HEAD
+[0.0.0-alpha-6]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-5...v0.0.0-alpha-6
 [0.0.0-alpha-5]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-4...v0.0.0-alpha-5
 [0.0.0-alpha-4]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-3...v0.0.0-alpha-4
 [0.0.0-alpha-3]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-2...v0.0.0-alpha-3
