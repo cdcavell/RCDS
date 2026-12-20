@@ -491,7 +491,7 @@ Not audited as a route. Used only to state the setting (classification, §2.3) a
 
 No candidate is selected. Each is a conditional construction; none would count as an order-free derivation of time.
 
-**T1. Modular flow of a faithful state on a finite matrix algebra.**
+#### T1. Modular flow of a faithful state on a finite matrix algebra
 
 - *Domain:* mathematical (operator algebras).
 - *Checked source:* Connes–Rovelli arXiv v1, §2.1, Eqs. (6)–(8), and §4.1, Eqs. (27)–(44). All locators are arXiv v1 pages; the journal version was not read.
@@ -507,7 +507,7 @@ No candidate is selected. Each is a conditional construction; none would count a
 - *Stop rule:* stop after one declared finite matrix algebra and faithful state have been checked against the construction and group law. Do not move to another algebra class, a Gibbs/Hamiltonian base, a theorem survey or the thermal-time interpretation to rescue an outcome.
 - *Why one bounded target:* one checked source, one finite algebra/state pair and one formal automorphism-group construction are tested; no general operator-algebra theorem or physical interpretation is the target.
 
-**T2. Page–Wootters conditional expectation in clock time (non-interacting clock).**
+#### T2. Page–Wootters conditional expectation in clock time (non-interacting clock)
 
 - *Domain:* quantum mechanics; finite-dimensional models are within the original's general derivation.
 - *Checked source:* Page and Wootters (1983), §III, p. 2890, Eqs. (25)–(29), with the §II spin example (pp. 2886–2888) as a finite model; Höhn–Smith–Lock, §IV.A and §V.A.1, Eqs. (23)–(26) and (35)–(39), as a checked cross-check for continuous-spectrum clocks; Isham §6.2.3 for the recorded criticisms.
@@ -523,7 +523,7 @@ No candidate is selected. Each is a conditional construction; none would count a
 - *Stop rule:* test only the 1983 §III identity in one declared instance of the §II finite spin model. Stop after the conditional expression and its dependence on the clock/rest split, clock, zero state and available readings are recorded. Do not switch to an ideal, continuous-spectrum or interacting clock, the Höhn–Smith–Lock reconstruction, or another source to rescue the result.
 - *Why one bounded target:* one checked original, one finite spin instance and one conditional-expectation identity are tested; criticisms, interpretations and alternative clock formalisms are exclusions rather than a survey programme.
 
-**T3. Distinguished time label from a reparametrization-invariant action.**
+#### T3. Distinguished time label from a reparametrization-invariant action
 
 - *Domain:* classical mechanics.
 - *Checked source:* Barbour and Bertotti (1982), §3, pp. 300–301, Eqs. (3.1)–(3.4) (zero-energy gravitational case). Barbour–Foster–Ó Murchadha, §II, Eqs. (2.1)–(2.8), remains a checked comparison for the general-energy form, not an alternative target.

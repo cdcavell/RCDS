@@ -382,11 +382,20 @@ class LivingPreprintTests(unittest.TestCase):
     def test_internal_links_and_anchors_resolve(self) -> None:
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
+    def test_revision_metadata(self) -> None:
+        self.assertIn("Revision 20, 2026-12-20", self.html)
+
+    def test_investigation_record_links_resolve(self) -> None:
+        # A preprint section insertion can renumber anchors used by authoritative records.
+        for number in range(1, 8):
+            page = f"docs/investigations/RCDS-{number:03d}.html"
+            with self.subTest(page=page):
+                assert_internal_links_resolve(self, self.out, page)
+
     def test_rcds004_reconciliation_section_and_single_pin(self) -> None:
         # Issue #188: one RCDS-004 section, and every RCDS-004 evidence link pinned to one record commit.
         self.assertIn('id="9-causal-orders-and-spacetime-rcds-004"', self.html)
         self.assertIn('id="94-bounded-bridge-to-rcds-005"', self.html)
-        self.assertIn("Revision 20, 2026-12-20", self.html)
         self.assertIn("up to order isomorphism", self.html)
         self.assertIn("establishing none of E1–E5 or L1", self.html)
         pinned = "https://github.com/cdcavell/RCDS/blob/1c06ffc6763705364cea84e10997af5bde6dffd8/docs/investigations/RCDS-004.md"
