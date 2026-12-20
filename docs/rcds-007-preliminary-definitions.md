@@ -205,6 +205,232 @@ These are conditions for a separate maintainer decision, not steps completed und
 
 Until then, RCDS-007 remains **Exploratory**. Completion of issue #57 means the planning package is prepared, not that an investigation has begun. This document introduces no temporal measure, emergence theorem, arrow-of-time claim, equation presented as a derivation, physical model, cosmological or consciousness interpretation, code, novelty claim, proof obligation, literature conclusion, working-paper text or investigation record. It does not change any investigation's scope or status.
 
+## Issue #201 primary-source audit and route comparison (2026-12-20)
+
+This section records the bounded primary-source audit under [issue #201](https://github.com/cdcavell/RCDS/issues/201). It is a **preparation record**. It identifies the copies that were read, records metadata and locators, paraphrases what each source states with its own status, applies the [non-circularity audit](#non-circularity-audit) route by route with the [target-relative fields](#target-relative-audit-procedure), and lists at most three candidate targets together with an explicit no-fit option. It does not define time, select a target, create proof obligations, assign a claim class under the research methodology, activate RCDS-007 or create an investigation record. RCDS-007 remains **Exploratory**. The glossary, tables and checklists above are left as written, including the statement in *Candidate literature preparation* that no paper, author, definition or claim had been checked when they were drafted; where this section refines them, it says so. Target selection, revision, deferral or retirement belongs to [issue #202](https://github.com/cdcavell/RCDS/issues/202).
+
+### How the sources were read, and what is unchecked
+
+- **Copies read.** Each open copy below was downloaded from arxiv.org on 2026-12-20, its SHA-256 recorded, and its text extracted with `pdftotext`. Formulas were read in the extracted text; none of the locators below depends on a symbol that the text layer rendered ambiguously, but they have not yet been compared with page images or checked by a human. The files are not redistributed by this repository.
+- **Metadata.** For every source, title, authors, journal data and correction status were checked against the [Crossref](https://api.crossref.org/) record of its DOI on 2026-12-20, and the arXiv abstract page was read for version, date and journal reference. No registered correction (Crossref `update-to` or `relation` entries) was found for any DOI in this section.
+- **Not accessible.** The APS full text of Page and Wootters (1983) answered HTTP 403 to automated access; this was not worked around. The Royal Society full text of Barbour and Bertotti (1982) is on a host outside the audit environment's allow-list and was not requested. Both are recorded below with Crossref metadata only, and **nothing in this section rests on their content**.
+- **Supplied leads and earlier drafts.** The leads named in issue #201 were used only as search terms. Four AI-assisted preliminary drafts posted on #201 on 2026-12-20 (their own disclosures name Microsoft 365 Copilot and Grok for the first two; the other two name no tool) were read as leads. Their claims were not adopted; every statement below was checked in the copy named, and where a draft's reading differs from the checked text this section follows the text.
+- **Status of every locator below:** *AI-checked in the extracted text of the copy identified by checksum; not yet confirmed by the maintainer.* Paraphrases are careful paraphrases unless a phrase is in quotation marks. Neither this reading nor a later locator check is independent review.
+
+### Source and locator table
+
+| Route or role | Source and edition read | Metadata check | Locators used | Type and domain | Unread dependencies |
+| --- | --- | --- | --- | --- | --- |
+| Route 2: state-selected flow | A. Connes and C. Rovelli, *Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories*, Classical and Quantum Gravity 11 (12), 2899–2917 (1 December 1994), DOI [10.1088/0264-9381/11/12/007](https://doi.org/10.1088/0264-9381/11/12/007). Read: [arXiv:gr-qc/9406019](https://arxiv.org/abs/gr-qc/9406019) v1 (14 June 1994), 25 pages, SHA-256 `82c43e2a66c3964cd1a1b286a9006691b6bff49651969c96ccfd5e5a1a292dd6`. | Crossref, 2026-12-20. Discrepancies kept: the arXiv title reads "general covariant", Crossref "generally covariant"; the arXiv journal reference gives pp. 2899–2918, Crossref 2899–2917. The date "November 26, 2024" printed on p. 1 of the downloaded PDF is a rebuild date, not the paper's date. Two subsections are both numbered 4.3 (pp. 19 and 21). | arXiv v1 PDF page (= printed page), section and equation. Journal pages not read. | Primary research paper; mathematics (operator algebras) with a physical postulate | Tomita–Takesaki theorem (Takesaki 1970, ref. [14]); Cocycle Radon–Nikodym theorem (Connes 1973, ref. [12]); Haag–Hugenholtz–Winnink 1967 (ref. [19]); Bisognano–Wichmann 1975–76 (ref. [21]); Rovelli 1993 (refs. [4], [11]) |
+| Route 1: subsystem clock (checked modern treatment) | P. A. Höhn, A. R. H. Smith and M. P. E. Lock, *Trinity of relational quantum dynamics*, Physical Review D 104 (6), 066001 (2021), DOI [10.1103/PhysRevD.104.066001](https://doi.org/10.1103/PhysRevD.104.066001). Read: [arXiv:1912.00033](https://arxiv.org/abs/1912.00033) v3 (13 April 2021), 53 pages, SHA-256 `44d95290533f69f7fae4627c0c3a4615cae63bf65878e9ec5d6befefcb803204`. | Crossref, 2026-12-20. The arXiv v3 title has a leading "The"; the arXiv comment says v3 addresses the Unruh–Wald non-monotonicity issue and expands the comparison with resolutions of Kuchař's criticisms. Whether v3 matches the published version was not checked. | arXiv v3 PDF page (= printed page), section and equation. | Modern technical treatment and reconstruction; mathematical physics (constrained quantum theory) | Page and Wootters 1983 (ref. [44]); Wootters 1984 (ref. [45]); Kuchař 2011 reprint (ref. [10]); Unruh–Wald (ref. [77]); compact-clock follow-up "in preparation" (ref. [84]); group-averaging literature (refs. [3], [107]) |
+| Route 1: original | D. N. Page and W. K. Wootters, *Evolution without evolution: Dynamics described by stationary observables*, Physical Review D 27 (12), 2885–2892 (15 June 1983), DOI [10.1103/PhysRevD.27.2885](https://doi.org/10.1103/PhysRevD.27.2885). | Crossref, 2026-12-20. | **None: full text not accessible (APS, HTTP 403).** | Primary research paper; quantum foundations | The whole paper |
+| Route 3: relational dynamics (closely related source) | J. Barbour, B. Z. Foster and N. Ó Murchadha, *Relativity without relativity*, Classical and Quantum Gravity 19 (12), 3217–3248 (2002), DOI [10.1088/0264-9381/19/12/308](https://doi.org/10.1088/0264-9381/19/12/308). Read: [arXiv:gr-qc/0012089](https://arxiv.org/abs/gr-qc/0012089) v3 (9 May 2002, "accepted for publication"), 25 pages, SHA-256 `fdf8d4fed17e7eb446dca84b70197b250f3a24cc771f10cf4eb36446ab75be09`. | Crossref, 2026-12-20 (Crossref renders the third author's name with a broken accent entity). Whether v3 matches the published version was not checked. | arXiv v3 PDF page, section and equation. Only §I and §II (pp. 1–7) and the thin-sandwich remark on p. 10 were read closely. | Primary research paper; classical mechanics and gravitation | Barbour and Bertotti 1982 and Barbour 1994 (ref. [6]), cited for the timeless motivation and for ephemeris time; Lanczos (ref. [8]) for Jacobi's principle; thin-sandwich literature (ref. [15]) |
+| Route 3: original | J. B. Barbour and B. Bertotti, *Mach's principle and the structure of dynamical theories*, Proceedings of the Royal Society of London A 382 (1783), 295–306 (9 August 1982), DOI [10.1098/rspa.1982.0102](https://doi.org/10.1098/rspa.1982.0102). | Crossref, 2026-12-20. | **None: full text not read.** | Primary research paper; classical mechanics | The whole paper |
+| Route 4: order as primitive (control) | L. Bombelli, J. Lee, D. Meyer and R. D. Sorkin, *Space-time as a causal set*, Physical Review Letters 59, 521–524 (1987), bibliography key `bombelli1987causalset`. Read: the maintainer-supplied publisher PDF in the project files, SHA-256 `597e072bade99a2a88d019d275b3374fcbd95b3d16d7c5d7f9cec18c712a2614`, the same file as the [issue #182 audit](rcds-004-preliminary-definitions.md#issue-182-primary-source-audit-2026-12-19). | Checked for issue #182 (Crossref and the APS page; one comment, Moore 1988). Checksum re-verified 2026-12-20. | p. 522, left column, last paragraph (partial order, Alexandroff set, local finiteness) and right column, first sentence (causal set); placement re-found in the text layer on 2026-12-20; locators and symbol readings already confirmed by the maintainer for #182 (PR 189). | Primary physical proposal; order theory with a physical reading | Later causal-set literature (Sorkin; Rideout–Sorkin) not used |
+| Route 5: problem-of-time context | C. J. Isham, *Canonical quantum gravity and the problem of time*, [arXiv:gr-qc/9210011](https://arxiv.org/abs/gr-qc/9210011) v1 (21 October 1992; report Imperial/TP/91-92/25), 125 pages, SHA-256 `2a736c76a07caa2f3808d55b62a5ee2da92662943871b93f8a425505276934f3`. | arXiv record only. A proceedings publication (Springer, Dordrecht, 1993, pp. 157–287) is given by Höhn–Smith–Lock's ref. [11]; it was not checked and its pages are not used. | Printed page of arXiv v1 (= PDF page − 1), section and equation. | Review lectures; physics and interpretation | Kuchař 1992b (cited in §6.2.3); Page and Wootters 1983 and later Page papers |
+
+**Not used.** E. Anderson's arXiv survey (1009.2157 v3) was opened but not used, so that only one context survey is relied on. Sorkin's causal-set lecture notes (gr-qc/0309009) were opened but not needed for the control disposition, which rests on the 1987 letter. Kuchař, Unruh–Wald, Rovelli (1991, 1996, 2009), Giovannetti–Lloyd–Maccone, Rideout–Sorkin and Earman were not opened and remain **unchecked leads**. Whether the issue's "2021 Page–Wootters treatment" lead refers to Höhn–Smith–Lock (published 2021) was not established.
+
+### What each source states, by item
+
+Classifications follow each source's own framing (for example *hypothesis*, *postulate*, *theorem*, *we argue*). They are not research-methodology claim classes.
+
+**Connes and Rovelli (arXiv v1).**
+
+| Item | Paraphrase | Locator | As presented |
+| --- | --- | --- | --- |
+| Setting | A $C^\ast$-algebra $\mathcal A$ and a preferred state $\omega$; the GNS construction gives a representation, and the von Neumann algebra $\mathcal R$ is the weak closure determined by the folium of $\omega$. | §2.1, pp. 6–7, Eqs. (1)–(5) | Recalled background |
+| Modular group | For a von Neumann algebra $\mathcal R$ with a cyclic and separating vector $\Psi$, the operator $S$ with $SA\Psi=A^\ast\Psi$ has a polar decomposition $S=J\Delta^{1/2}$, and $\alpha_t A=\Delta^{-it}A\Delta^{it}$ is a one-parameter group of automorphisms of $\mathcal R$ (Tomita–Takesaki). The theorem also applies to any faithful state on an abstract $C^\ast$-algebra via GNS. | §2.1, p. 7, Eqs. (6)–(8) | Cited theorem, not proved in the paper |
+| Sign convention | The authors reverse the usual sign of $t$ "to make contact with standard physics usage". | Footnote 3, p. 7 | Convention |
+| Outer automorphisms | Modular groups of two states are inner-equivalent (Cocycle Radon–Nikodym), so all states give the same one-parameter group in $\mathrm{Out}(\mathcal R)$. | §2.1, pp. 7–8, Eqs. (9)–(10); second §4.3, p. 21 | Cited theorem and its consequence |
+| KMS link | Any faithful state is a KMS state at $\beta=1$ with respect to its own modular group; for finitely many degrees of freedom the KMS condition reduces to the Gibbs form $\omega=Ne^{-\beta H}$. | §3.1, pp. 13–14, Eqs. (20)–(24) | Cited results (refs. [14], [19]) |
+| Thermal time hypothesis | "The physical time depends on the state. When the system is in a state $\omega$, the physical time is given by the modular group $\alpha_t$ of $\omega$." | §3.1, p. 14 | **Hypothesis** (also called a postulate, pp. 3–4) |
+| Direction not claimed | What is ascribed to thermodynamics "is not the versus of the time flow", only which variable plays the role of time. | §3.1, p. 13 | Authors' scope statement |
+| Finite Gibbs example | For $\omega=Ne^{-\beta H}$ on a finite-dimensional system, the modular group is computed explicitly in the Hilbert–Schmidt representation ($k_0=\omega^{1/2}$, $J$ and $\Delta^{1/2}$ given by Eqs. (39)–(40)) and equals $\alpha_t A=e^{i\beta tH}Ae^{-i\beta tH}$, that is $\alpha_t=\gamma_{\beta t}$. | §4.1, pp. 16–18, Eqs. (27)–(44) | Worked construction, plus an alternative argument by "uniqueness of the KMS flow of a given state" (p. 16), cited without proof |
+| Scale not fixed | The thermal state determines the flow only up to the constant factor $\beta$, which depends on the unit of time. | §1, p. 3; §3.1, p. 14 | Remark |
+| Classical limit | Formally, the modular flow becomes the Hamiltonian flow of $H=-\ln\rho$. | §4.2, pp. 18–19, Eqs. (45)–(50) | Formal limit ("the formal classical limit") |
+| Admitted vagueness | No precise definition of physical time is given; the hypothesis is "deliberately" left vague; whether all states are on the same footing is left open. | §5, p. 23 | Authors' limitation |
+
+**Höhn, Smith and Lock (arXiv v3).**
+
+| Item | Paraphrase | Locator | As presented |
+| --- | --- | --- | --- |
+| Scope of equivalence | The three relational dynamics are shown equivalent under conditions amounting to a "well-behaved" clock that does not couple to the evolving degrees of freedom. | §I, p. 3 | Claim of the paper |
+| Clock POVM | A covariant time observable of clock $C$ is a POVM covariant under $U_C(t)=e^{-i\hat H_C t}$; clock states carry a free real function $g(\varepsilon)$; the time operator need not be self-adjoint. Covariance is said to resolve the Unruh–Wald objection. | §III.B, pp. 8–10, Eqs. (6)–(18) | Definitions and stated results |
+| Compact versus noncompact clocks | A continuous-spectrum clock generates $G=\mathbb R$; a covariant POVM of the kind used cannot be built for a discrete spectrum with noncompact $G$; for a compact $G$ the spectrum must be rational. Periodic (compact) clocks are deferred to a follow-up. | §III.B, pp. 8–10; ref. [84] ("in preparation") | Stated results and deferral |
+| Assumptions for Dynamics I | Kinematical Hilbert space $\mathcal H_C\otimes\mathcal H_S$; self-adjoint, non-degenerate $\hat H_C$ with continuous spectrum; a chosen system observable algebra with factor-ordering choices. | §IV.A, p. 12 | Stated assumptions |
+| Constraint and physical states | $(\hat H_C\otimes I_S+I_C\otimes\hat H_S)\psi_{\rm phys}=0$, solved by group averaging; a new physical inner product; physical states called "clock-neutral" rather than "timeless". | §IV.A, p. 12, Eqs. (23)–(26) | Construction and interpretation |
+| Page–Wootters conditional probability | Probability of outcome $f$ given clock reading $\tau$, Eq. (35), which the authors label a postulate pending their gauge-invariance result. | §V.A.1, p. 17, Eq. (35) | Postulate as used in the literature |
+| Conditional states | $\psi_S(\tau)=(\langle\tau\vert\otimes I_S)\psi_{\rm phys}$ satisfies the Schrödinger equation in $\tau$, derived from clock covariance (Eq. (10)) and the constraint (Eq. (23)). Permissible system observables are restricted to those preserving $\mathcal H_S^{\rm phys}$. | §V.A.1, p. 17, Eqs. (36)–(39) | Derivation (attributed to refs. [44], [45]) |
+| Kuchař's criticisms | Three criticisms are paraphrased (Klein–Gordon mismatch, violation of the constraints, wrong propagators); the authors claim to resolve all three. | §VIII.C, p. 33 onward | Paraphrase of an unread source, and a claim of the paper; the claimed resolution was not checked here |
+
+**Barbour, Foster and Ó Murchadha (arXiv v3).**
+
+| Item | Paraphrase | Locator | As presented |
+| --- | --- | --- | --- |
+| Objects | The fundamental object is a curve in configuration space, labelled by a parameter $\lambda$; time is said to emerge from geodesic-type curves. | §I, p. 2 | Programme statement |
+| Motivation | Time is read from clocks that are part of the universe's dynamics; dynamics establishes correlations between displacements, not between displacements and time. | §I, p. 3 | Motivation, with ref. [6] |
+| Jacobi action | For $N$ particles with masses, potential $V$ and total energy $E$, $I_G=2\int\sqrt{E-V}\sqrt{T}\,d\lambda$ with $T$ the kinetic energy written with $\lambda$; invariant under $\lambda\to f(\lambda)$. | §II, pp. 5–6, Eqs. (2.1)–(2.2) | Definition |
+| Square-root identity | The canonical momenta satisfy a quadratic identity on all curves, which becomes a constraint. | §II, p. 6, Eqs. (2.3)–(2.4) | Derivation |
+| Distinguished parameter | Choosing $\lambda$ so that $T=E-V$ turns the Euler–Lagrange equations into Newton's second law; the energy relation becomes the definition of "Newtonian" time, said to be the astronomers' ephemeris time. | §II, pp. 6–7, Eqs. (2.5)–(2.8) | Construction, with the ephemeris-time identification resting on ref. [6] |
+| Heuristic status | The gravitational Lagrangian depends on the thin-sandwich problem, which "is burdened with difficulties"; the Lagrangian is to be seen "as heuristic rather than practical". | §IV, p. 10 | Authors' limitation (gravitational case only) |
+
+**Isham (arXiv v1).**
+
+| Item | Paraphrase | Locator | As presented |
+| --- | --- | --- | --- |
+| Classification | Approaches are grouped as *tempus ante quantum* (time identified before quantization), *tempus post quantum* (after) and *tempus nihil est* (no fundamental time); ten specific approaches are listed. | §2.3, pp. 17–18 | Survey classification |
+| Conditional probability interpretation | Listed under *tempus nihil est*; one observable may be regarded as an imperfect physical clock, and evolution is equated with the dependence of conditional probabilities on its values. | §2.3, p. 18; §6.2.1, p. 92 | Survey description |
+| Page–Wootters setting as reported | The total Hamiltonian in the eigenvalue equation includes the physical clock **and its interaction** with the rest of the system. | §6.2.1, p. 92, Eq. (6.2.1) | Survey description |
+| Timeless rule | The conditional probability rule carries no time labels and is postulated rather than obtained by state reduction. | §6.2.3, p. 94, Eq. (6.2.9) | Survey description |
+| Difficulties | (1) a criterion for when it is appropriate to condition on a variable is needed; a "bad" clock taking the same value twice makes the conditional probability ill-defined; (2) no sense of history; (3) an internal clock cannot commute with the constraint (citing Kuchař 1992b); (4) the spacetime problem. | §6.2.3, pp. 94–95, Eq. (6.2.10) | Survey criticisms |
+
+**Bombelli, Lee, Meyer and Sorkin.** A partial order is a set with a transitive, noncircular relation, glossed as excluding closed timelike curves; a causal set is by definition a locally finite partially ordered set; the order corresponds to the macroscopic past–future relation by interpretation (abstract; p. 522). Full item table: [issue #182 audit](rcds-004-preliminary-definitions.md#what-the-letter-says-by-item).
+
+**Source conflict recorded (N4).** Isham reports Page and Wootters' total Hamiltonian as including the clock's interaction with the rest of the system (§6.2.1, p. 92); Höhn, Smith and Lock assume a constraint with no clock–system interaction term and state their equivalence under that condition (§I, p. 3; Eq. (23)). The original was not read, so which description matches it is undecided. Höhn–Smith–Lock is therefore treated as a **reconstruction under narrower hypotheses**, not as a statement of the original.
+
+### Route audit (A1–A8, target-relative)
+
+Each route's target is recorded first, as the [procedure](#target-relative-audit-procedure) requires. "Used" means the checked source supplies the item as an input; locations refer to the tables above. Unread originals are not audited.
+
+#### Route 1: subsystem clock (Höhn–Smith–Lock reconstruction)
+
+**Target:** conditional system states $\psi_S(\tau)$ indexed by a clock reading $\tau$, and the conditional probabilities of Eq. (35), satisfying a Schrödinger equation in $\tau$ (Eq. (37)).
+
+| Item | Status, provenance and location | Role | Target dependence | Additional choices | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| A1 | **Used.** $\tau\in G=\mathbb R$, the parameter of the group generated by $\hat H_C$ (§III.B, pp. 9–10). | Formal structure | The index set of the target, with its order and group structure, is supplied by the clock's spectrum and covariance. | Choice of clock; continuous spectrum | Retain as declared assumption |
+| A2 | **Unclear.** No before/after reading is attached to $\tau$ in the checked passages; the reading of $\tau$ as "time" is the authors' interpretation. | Unresolved semantics | Not established by the source | — | Leave unresolved |
+| A3 | **Used.** Clock states transform by $U_C(t'-t)$ (Eq. (10)); the derivation of Eq. (37) depends on it. | Formal structure | Direction convention of $U_C$ is an input. | Sign convention | Retain |
+| A4 | **Used.** $\hat H_S$ and the constraint Eq. (23) encode the dynamics that Eq. (37) displays. | Formal structure | The Schrödinger evolution is a re-expression of the constraint relative to the clock, not new dynamics. | Factor ordering; observable algebra; no interaction term | Retain |
+| A5 | **Not used** as input; the family $\tau\mapsto\psi_S(\tau)$ is an output. | — | — | — | — |
+| A6 | **Not used.** | — | — | — | — |
+| A7 | **Not used.** | — | — | — | — |
+| A8 | **Not used.** | — | — | — | — |
+| Other | **Used.** Clock/system split, clock choice among many, free function $g(\varepsilon)$, restriction to $\mathcal H_S^{\rm phys}$ (pp. 9, 12–13, 17). | Formal structure | Non-uniqueness is acknowledged by the source (clock-dependent reductions, §VIII.B). | As listed | Retain; record non-uniqueness |
+
+**Route disposition:** conditional construction relative to a chosen clock; the ordering variable is supplied by the clock, not derived. HSL's hypotheses (continuous, non-degenerate clock spectrum; no interaction) exclude finite-dimensional exact models, and the compact-clock case is deferred to an unread follow-up.
+
+#### Route 2: state-selected flow (Connes–Rovelli)
+
+**Target:** the modular automorphism group $\alpha_t$ of a specified faithful state on a specified von Neumann algebra (formal structure only). The thermal time hypothesis is a separate physical premise, not part of the target.
+
+| Item | Status, provenance and location | Role | Target dependence | Additional choices | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| A1 | **Used.** The output is indexed by $t\in\mathbb R$ by the form of the Tomita–Takesaki theorem (Eq. (8)). | Formal structure | The index set and its group structure are supplied by the theorem's form; the state selects which one-parameter group. | — | Retain |
+| A2 | **Not used** by the mathematics; the authors explicitly do not ascribe the direction of time to thermodynamics (p. 13). | — | — | — | — |
+| A3 | **Used.** Sign convention reversed from the usual one (footnote 3, p. 7). | Formal structure | Orientation of the flow is a convention. | Sign | Retain as convention |
+| A4 | **Unclear, target-relative.** If the base is a Gibbs state $Ne^{-\beta H}$ with $H$ given (§4.1), the flow is already encoded by $H$ and is recovered up to the rescaling $\beta$ (Eq. (44)): a re-description. If the base is only a faithful state, $\alpha_t$ is constructed from it (Eqs. (6)–(8)). | Formal structure | Supplied (Gibbs input) or constructed (state input) | $\beta$ (scale, pp. 3, 14) | Record which base is declared; leave unresolved until then |
+| A5 | **Not used.** | — | — | — | — |
+| A6 | **Not used.** | — | — | — | — |
+| A7 | **Not used** by the mathematics. | — | — | — | — |
+| A8 | **Used for the physical reading only.** The hypothesis ties the flow to a thermal state and to coarse-grained (Gibbs) description (§3.1, p. 13); the mathematics needs only faithfulness. | Physical premise | Does not affect the formal target | Choice of state (left open, p. 23) | Retain as physical premise; exclude from the formal target |
+| Other | **Used.** Choice of algebra, representation and folium (pp. 6–7); state selection; inner equivalence of different states' flows (Eq. (10), p. 21). | Formal structure | Only the class in $\mathrm{Out}(\mathcal R)$ is state-independent. | As listed | Retain |
+
+**Route disposition:** conditional construction of a one-parameter automorphism group from a state; identifying it with physical time is a hypothesis. The source supplies an explicit finite-dimensional construction (§4.1).
+
+#### Route 3: relational dynamics (Barbour–Foster–Ó Murchadha, Jacobi part)
+
+**Target:** the distinguished parameter along a solution curve of Jacobi's principle fixed by $T=E-V$ (Eq. (2.7)), with respect to which Newton's second law holds (Eq. (2.8)). The ephemeris-time identification is attributed to an unread source.
+
+| Item | Status, provenance and location | Role | Target dependence | Additional choices | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| A1 | **Used.** $\lambda$ is real and labels points on curves (pp. 2, 6). | Formal structure | — | — | Retain |
+| A2 | **Unclear.** Whether the reparametrisations $\lambda\to f(\lambda)$ in Eq. (2.2) must preserve orientation is not stated in the checked text. | Unresolved semantics | Whether an order along the curve is supplied depends on this | — | Leave unresolved |
+| A3 | **Not used** as a separate input. | — | — | — | — |
+| A4 | **Used.** The Euler–Lagrange equations (2.5) are written in the arbitrary parameter $\lambda$. | Formal structure | The target is a choice of parameter within this family, not a new dynamics. | — | Retain |
+| A5 | **Used.** Curves in configuration space are the basic objects (p. 2). | Formal structure | The succession of configurations along a curve is supplied; what is constructed is a rate (a preferred parametrization). | — | Retain |
+| A6 | **Not used.** | — | — | — | — |
+| A7 | **Not used.** | — | — | — | — |
+| A8 | **Not used.** | — | — | — | — |
+| Other | **Used.** The constant $E$; masses; potential $V$; origin of the distinguished parameter (mathematical inference: Eq. (2.7) fixes $d\lambda$ only up to sign and the origin is free). | Formal structure | Scale is fixed by $E$, not by the curve alone | Origin, sign | Retain; the inference needs human check |
+
+**Route disposition:** conditional construction of a preferred parametrization (a duration-like rate) along a supplied path; it does not construct order. The checked source is a closely related paper, not Barbour and Bertotti (1982).
+
+#### Route 4: causal sets (negative control)
+
+**Target (control):** temporal or causal order on the carrier.
+
+| Item | Status, provenance and location | Role | Target dependence | Additional choices | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| A1 | **Not used** (no index set). | — | — | — | — |
+| A2 | **Used.** The partial order is part of the definition, with a past–future interpretation (p. 522; abstract). | Formal structure and temporal premise | The target is supplied as the defining relation. | Reflexive convention (per #182) | Reject as derivation relative to this target; retain as control |
+| A3 | **Not used** separately. | — | — | — | — |
+| A4–A6, A8 | **Not used** in the definition; dynamics is speculation in the letter (#182 audit). | — | — | — | — |
+| A7 | **Used** in the interpretation only: the order "corresponds to" the macroscopic past–future relation. | Temporal premise | Supplied | — | Reject as derivation; retain as control |
+
+**Route disposition:** control. The order is an input; any temporal reading of it is an interpretation. A target of recovering geometry from order and number would be a different, renamed target.
+
+#### Route 5: problem-of-time context (Isham)
+
+Not audited as a route. Used only to state the setting (classification, §2.3) and to record a checked critical treatment of the conditional-probability interpretation (§6.2.3).
+
+### Route comparison
+
+| Route | Checked source | What is supplied | What is constructed | Main extra choices | Fit to "derive without presupposing temporal order" |
+| --- | --- | --- | --- | --- | --- |
+| 1 Subsystem clock | Höhn–Smith–Lock v3 (original unread) | Clock parameter $\tau\in\mathbb R$, constraint dynamics, clock split | Conditional states and probabilities as functions of $\tau$ | Clock, split, $g(\varepsilon)$, no interaction | No: conditional construction (N2 at most) |
+| 2 State-selected flow | Connes–Rovelli v1 | Algebra, faithful state, real one-parameter form, sign convention | One-parameter automorphism group from the state | State, algebra, $\beta$ (if Gibbs) | No: conditional construction of a flow; physical time is a hypothesis |
+| 3 Relational dynamics | Barbour–Foster–Ó Murchadha v3 (original unread) | Curves in configuration space, energy constant, potential | Preferred parametrization (rate) | $E$, origin, sign | No: constructs a rate, not an order |
+| 4 Causal sets | BLMS 1987 (checked for #182) | The order itself | Nothing temporal | — | No: control |
+
+**Finding within the stated scope (N1, bounded):** none of the four audited routes derives a temporal order from a base that lacks one. Each is either a conditional construction of additional structure from declared inputs that already contain an ordered parameter or path (routes 1–3) or takes the order as given (route 4). This does not establish impossibility beyond these sources.
+
+### Candidate bounded targets for issue #202
+
+No candidate is selected. Each is a conditional construction; none would count as an order-free derivation of time.
+
+**T1. Modular flow of a faithful state on a finite matrix algebra.**
+
+- *Domain:* mathematical (operator algebras).
+- *Checked source:* Connes–Rovelli, §2.1, Eqs. (6)–(8), and §4.1, Eqs. (27)–(44).
+- *Base:* the algebra of $n\times n$ complex matrices and a faithful density matrix $\rho$ (the declared base must say whether a Hamiltonian $H$ with $\rho=Ne^{-\beta H}$ is given, or only $\rho$; see A4).
+- *Target:* the modular automorphism group $\alpha_t$ of $\rho$, constructed through the Hilbert–Schmidt representation, $S$, $J$ and $\Delta$.
+- *Derivation or failure criterion (fixed in advance):* reproduce Eqs. (36)–(44) for declared $\rho$, including the group law, with the source's sign convention; failure if any step needs an input not declared, or if the result disagrees with Eq. (44).
+- *Likely dependencies:* A1 (real parameter), A3 (sign), A4 (supplied if $H$ is given), A8 (physical reading only).
+- *Exclusions:* the thermal time hypothesis, any arrow of time, Type III or infinite-dimensional algebras, the Rindler and Unruh examples, the $\mathrm{Out}(\mathcal R)$ statement.
+- *Notes:* the only candidate whose source gives an explicit finite construction. Exact rational computation is not generally possible because $e^{-\beta H}$ is not rational in general; a reproduction would need a declared exact representation (for example diagonal $\rho$, where the result is close to immediate).
+
+**T2. Conditional Schrödinger evolution relative to one ideal clock.**
+
+- *Domain:* mathematical physics (constrained quantum theory).
+- *Checked source:* Höhn–Smith–Lock, §IV.A and §V.A.1, Eqs. (23)–(26) and (35)–(39); Isham §6.2.3 for the recorded criticisms.
+- *Base:* $\mathcal H_C\otimes\mathcal H_S$, a non-degenerate continuous-spectrum clock Hamiltonian with covariant clock states (Eq. (14)), a system Hamiltonian, the non-interacting constraint Eq. (23).
+- *Target:* conditional states $\psi_S(\tau)$ (Eq. (36)) and the Schrödinger equation in $\tau$ (Eq. (37)).
+- *Derivation or failure criterion:* reproduce Eq. (37) from Eqs. (10) and (23) under declared spectral assumptions, and record the dependence on the clock choice and on $g(\varepsilon)$; failure if an undeclared interaction, external parameter or approximation is needed.
+- *Likely dependencies:* A1, A3, A4.
+- *Exclusions:* the Page–Wootters original (unread), Kuchař's criticisms and their claimed resolution, compact clocks, interacting clocks, global time.
+- *Notes:* the source conflict on the clock–system interaction (above) is unresolved; the source's hypotheses exclude finite-dimensional exact models.
+
+**T3. Ephemeris parametrization from Jacobi's principle.**
+
+- *Domain:* classical mechanics.
+- *Checked source:* Barbour–Foster–Ó Murchadha, §II, Eqs. (2.1)–(2.8).
+- *Base:* $N$ point masses, a potential $V$, an energy constant $E$, and the reparametrization-invariant Jacobi action on curves in configuration space.
+- *Target:* the parameter fixed by $T=E-V$, and the statement that the equations of motion take Newton's form in it.
+- *Derivation or failure criterion:* reproduce Eqs. (2.3)–(2.8) and determine the residual freedom (origin, sign) of the distinguished parameter; failure if the parameter is not determined up to that freedom.
+- *Likely dependencies:* A1, A4, A5; A2 unclear (orientation of reparametrizations).
+- *Exclusions:* best matching and the gravitational case (heuristic, p. 10), Barbour and Bertotti (1982) (unread), the ephemeris-time identification (ref. [6], unread), any claim about emergent spacetime.
+
+**No suitable target.** If the maintainer requires a derivation of temporal order from an order-free base, no candidate qualifies (see the bounded N1 finding), and RCDS-007 can stay Exploratory, be revised (for example towards a conditional-construction question such as M3 in the [candidate-question matrix](#candidate-question-matrix)), or be retired. Causal sets remain available only as a control.
+
+### Open items
+
+1. Maintainer check of the locators above against the identified arXiv copies.
+2. Page and Wootters (1983) and Barbour and Bertotti (1982): full text not read. Needed before either original is cited for content; until then the reconstructions are cited as what they are.
+3. The interaction conflict between Isham's description and Höhn–Smith–Lock's hypotheses (N4), undecided without the original.
+4. Höhn–Smith–Lock's claimed resolution of Kuchař's criticisms: not checked; Kuchař unread.
+5. Whether reparametrizations in Barbour–Foster–Ó Murchadha preserve orientation (route 3, A2), and the origin-and-sign inference for the distinguished parameter: need human check or a further source.
+6. Tomita–Takesaki, Cocycle Radon–Nikodym and KMS uniqueness are cited by Connes–Rovelli, not proved there; a reproduction of T1 relying on them would need a checked mathematical source.
+
+### Effect on the issue #201 acceptance criteria
+
+- Every relied-on statement above has a checked source and an exact locator; unread originals are labelled and carry no content.
+- Supplied leads that were not opened remain labelled as unchecked leads.
+- A1–A8 is applied route by route with statuses *used*, *not used* or *unclear*, without forcing a fit; the conflict and the no-fit option are retained.
+- Mathematical statements, physical premises (thermal time hypothesis, ephemeris identification, causal interpretation) and survey criticisms are kept in separate rows.
+- RCDS-007 remains Exploratory. The only material taken from another investigation is the issue #182 source audit of the 1987 letter (source locators, not a result).
+
 ## Attribution and review status
 
 Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D. Cavell's request, following the scope of issue #57 (original issue drafted by Microsoft 365 Copilot). No `issue_57_work` branch existed on GitHub or in the maintainer's local clone when the work began, so the draft was written against `main`. The research register, agent guidelines, methodology, attribution policy, bibliography and the RCDS-001, RCDS-002, RCDS-003, RCDS-004 and RCDS-006 planning drafts were used as scope and terminology references. The RCDS-005 record was consulted for its active status, its D1 index convention, its provisional draft conclusions (including the proposed *no material connection* classification for RCDS-007) and the open independent review (issue #21); no result is imported. The definitions are proposed local candidates, not verified quotations; primary literature was not checked. The maintainer retains responsibility for review, acceptance, corrections and any later activation, in accordance with the [attribution policy](attribution-policy.md#ai-assisted-work-and-corrections).
@@ -214,3 +440,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision (2026-12-14):** refined with AI assistance (**OpenAI ChatGPT**) against the existing `issue_57_work` draft. Clarifies ordering-variable and clock boundaries, adds a target-relative audit template, separates declared inputs from derived structure, and distinguishes bounded negative outcomes from impossibility claims. No primary literature was checked and no candidate route was evaluated. This revision was reviewed by the maintainer (Christopher D. Cavell); not independently reviewed by an external source. The original draft's review does not automatically extend to this revision.
 
 **Revision (2026-12-15):** updated with AI assistance (**OpenAI Codex**) at the maintainer's request after the programme gate changed. The accepted bounded comparison records no material connection from RCDS-005 to RCDS-007, subject to RCDS-005's open review. RCDS-007 remains deferred, and any later dependency must cite exact statements and carry their review status. No source was checked and no finding or status changed.
+
+**Revision (2026-12-20, issue #201):** added the section *Issue #201 primary-source audit and route comparison* with AI assistance (**Anthropic Claude**) at the maintainer's request. Sources were downloaded and checked as described there; Page and Wootters (1983) and Barbour and Bertotti (1982) could not be read and carry no content. The original statement in *Candidate literature preparation*, that no paper, author, definition or claim had been checked when this draft was written, is preserved unchanged as a record of the draft's state on 2026-12-14. No target is selected, no status changes and RCDS-007 remains Exploratory. This revision has not yet been reviewed by the maintainer and has not been independently reviewed; earlier reviews do not extend to it.
