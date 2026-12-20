@@ -386,7 +386,7 @@ class LivingPreprintTests(unittest.TestCase):
         # Issue #188: one RCDS-004 section, and every RCDS-004 evidence link pinned to one record commit.
         self.assertIn('id="9-causal-orders-and-spacetime-rcds-004"', self.html)
         self.assertIn('id="94-bounded-bridge-to-rcds-005"', self.html)
-        self.assertIn("Revision 18, 2026-12-20", self.html)
+        self.assertIn("Revision 19, 2026-12-20", self.html)
         self.assertIn("up to order isomorphism", self.html)
         self.assertIn("establishing none of E1–E5 or L1", self.html)
         pinned = "https://github.com/cdcavell/RCDS/blob/1c06ffc6763705364cea84e10997af5bde6dffd8/docs/investigations/RCDS-004.md"
@@ -395,6 +395,20 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn(rcds005, self.html)
         record = (self.out / "docs/investigations/RCDS-004.html").read_text(encoding="utf-8")
         self.assertIn('href="../paper/preprint.html#9-causal-orders-and-spacetime-rcds-004"', record)
+
+    def test_rcds007_activation_status_without_result_claim(self) -> None:
+        # Issue #202: the preprint records activation status only; the record starts Open.
+        self.assertIn("Page–Wootters conditional expectation", self.html)
+        self.assertIn("O1–O5 Open", self.html)
+        self.assertIn("activation establishes no result", self.html)
+        record = (self.out / "docs/investigations/RCDS-007.html").read_text(encoding="utf-8")
+        self.assertIn("Activation establishes no result", record)
+        for obligation in range(1, 6):
+            self.assertRegex(
+                record,
+                rf"(?s)<tr>\s*<td>O{obligation}</td>(?:(?!</tr>).)*<td>Open</td>(?:(?!</tr>).)*</tr>",
+            )
+        self.assertNotIn("proved", record.lower())
 
 
 class HomepageTests(unittest.TestCase):

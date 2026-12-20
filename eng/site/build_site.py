@@ -120,6 +120,10 @@ PAGE_DESCRIPTIONS = {
         "RCDS-006 record: joint linear observation on a finite-dimensional real vector space and finite reduction "
         "preserving the common kernel. Provisional draft results; independent human review pending (issue #89)."
     ),
+    "docs/investigations/RCDS-007.md": (
+        "RCDS-007 record: one bounded Page-Wootters conditional-clock reproduction in the original finite spin model. "
+        "Activated under issue #202; all obligations open and no finding established (issue #203)."
+    ),
 }
 
 # Files in site/ that document the site itself rather than belong on it.
