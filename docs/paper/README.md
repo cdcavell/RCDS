@@ -60,11 +60,11 @@ A corrected, superseded, unresolved or refuted claim is not deleted from the pre
 
 ### Claim-evidence crosswalk
 
-The preprint's appendix maps each manuscript claim to its record anchor, its source edition and locator, its recorded classification, its explicit obligation-level independent-review outcome (pending or the outcome actually recorded, with reviewed commit when available) and its review issue. It is copied from the records and holds no parallel mathematical data. When a record anchor, locator, classification or independent-review outcome changes, the crosswalk row changes in the same revision. One-obligation reviews are recorded with their exact scope; a partial favorable review does not close an investigation-wide review issue. The [alpha-5 review packet](../alpha-5-review-packet.md) supplies pinned review targets without changing the living preprint's evidence snapshot.
+The preprint's appendix maps each manuscript claim to its record anchor, its source edition and locator, its recorded classification, its explicit obligation-level independent-review outcome (pending or the outcome actually recorded, with reviewed commit when available) and its review issue. It is copied from the records and holds no parallel mathematical data. When a record anchor, locator, classification or independent-review outcome changes, the crosswalk row changes in the same revision. One-obligation reviews are recorded with their exact scope; a partial favorable review does not close an investigation-wide review issue. The [alpha-5](../alpha-5-review-packet.md), [RCDS-002](../rcds-002-review-packet.md) and [RCDS-004](../rcds-004-review-packet.md) review packets supply pinned review targets without changing the living preprint's evidence snapshot.
 
 ### Independent review
 
-Reviewer identity and qualifications, independence, the exact reviewed commit, sources and obligations, the date and the outcome are recorded in the investigation record, through its review issue ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104), [#122](https://github.com/cdcavell/RCDS/issues/122)). Only then are the corresponding preprint claims updated, and only those claims. A review covers the text it reviewed: if a reviewed claim later changes materially, the preprint marks it *pending recheck* until the record shows a new review. The four review issues stay separate, and #23 remains the gate for accepted RCDS-005 findings.
+Reviewer identity and qualifications, independence, the exact reviewed commit, sources and obligations, the date and the outcome are recorded in the investigation record, through its review issue ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104), [#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#187](https://github.com/cdcavell/RCDS/issues/187)). Only then are the corresponding preprint claims updated, and only those claims. A review covers the text it reviewed: if a reviewed claim later changes materially, the preprint marks it *pending recheck* until the record shows a new review. The six review issues stay separate, and #23 remains the gate for accepted RCDS-005 findings.
 
 ### Maintenance triggers
 
@@ -73,7 +73,7 @@ The preprint is updated in the pull request that causes the change, not by a per
 - a new or changed investigation record, or a newly activated investigation;
 - a counterexample, correction or changed classification;
 - a change of scope or priority by the maintainer;
-- a review disposition on #21, #89, #104 or #122, or an acceptance decision such as #23;
+- a review disposition on #21, #89, #104, #122, #141 or #187, or an acceptance decision such as #23;
 - publication of a finalized paper (#134).
 
 ### Maintainer review checklist
