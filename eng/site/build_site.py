@@ -84,6 +84,14 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS-004 review packet: finite causal sets induced in a causal spacetime (Bombelli et al. 1987, "
         "condition (1)), E1–E6, controls and the bounded bridge to RCDS-005. Provisional; independent review invited (#187)."
     ),
+    "docs/rcds-005-review-packet.md": (
+        "Commit-pinned RCDS-005 review packet: even/odd splitting on real l2, D1–D8, P1–P7, the verified P2 source "
+        "disposition, counterexamples and classifications. Provisional; independent review invited (#21)."
+    ),
+    "docs/rcds-006-review-packet.md": (
+        "Commit-pinned RCDS-006 review packet: exact joint linear observation, P1–P3, common-kernel reduction, "
+        "six validation groups, sources and limits. Provisional; independent review invited (#89)."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."

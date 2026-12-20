@@ -655,7 +655,7 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertEqual(obligations, linked)
         for obligation in obligations:
             self.assertIn(f'href="{obligation}"', self.html, obligation)
-        for issue in (122, 141, 104, 21, 89):
+        for issue in (122, 141, 104, 187, 21, 89):
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', self.html)
         for href in ('href="alpha-5-review-packet.html"', 'href="alpha-5-review-packet.html#how-to-submit-a-review"',
                      'href="https://cdcavell.github.io/RCDS/#review-in-15-minutes"'):
@@ -667,9 +667,10 @@ class IndependentReviewTests(unittest.TestCase):
     def test_post_alpha5_review_preparation(self) -> None:
         packet = (self.out / "docs/alpha-5-review-packet.html").read_text(encoding="utf-8")
         disposition = "https://github.com/cdcavell/RCDS/blob/64cf1a347702a2b2930ec61d076d1ad20b46c0d3/docs/investigations/RCDS-005.md#maintainer-locator-verification-and-p2-disposition-2026-12-18"
-        for rendered in (packet, self.html):
-            self.assertIn(f'href="{disposition}"', rendered)
-            self.assertIn("reproduction (provisional)", rendered)
+        self.assertIn(f'href="{disposition}"', packet)
+        self.assertIn("reproduction (provisional)", packet)
+        current_disposition = "https://github.com/cdcavell/RCDS/blob/6898e1a9fe427b349c65379e41293facbf99bb98/docs/investigations/RCDS-005.md#maintainer-locator-verification-and-p2-disposition-2026-12-18"
+        self.assertIn(f'href="{current_disposition}"', self.html)
         self.assertIn("Provisional at the alpha-5 snapshot", packet)
         record_page = "docs/investigations/RCDS-006.html"
         record = (self.out / record_page).read_text(encoding="utf-8")
@@ -767,6 +768,44 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn('href="rcds-003-review-packet.html"', self.html)
         self.assertIn('href="rcds-003-review-packet.html#how-to-submit-a-review"', self.html)
         self.assertIn('href="docs/rcds-003-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        assert_internal_links_resolve(self, self.out, page)
+
+    def test_rcds005_packet(self) -> None:
+        page = "docs/rcds-005-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/6898e1a9fe427b349c65379e41293facbf99bb98/docs/investigations/RCDS-005.md"
+        for anchor in ("definitions-and-assumptions", "prior-literature",
+                       "maintainer-locator-verification-and-p2-disposition-2026-12-18",
+                       "p1-square-summability", "p2-norm-preservation", "p3-inverse-identities",
+                       "p4-smoothness", "p5-order", "p6-observation-comparison",
+                       "final-search-pass-2026-12-13", "draft-conclusions-issue-22-provisional",
+                       "limitations-and-open-steps", "review-status"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/21"', html_text)
+        self.assertIn('href="rcds-005-review-packet.html"', self.html)
+        self.assertIn('href="rcds-005-review-packet.html#how-to-submit-a-review"', self.html)
+        self.assertIn('href="docs/rcds-005-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        assert_internal_links_resolve(self, self.out, page)
+
+    def test_rcds006_packet(self) -> None:
+        page = "docs/rcds-006-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/c46a77a7cb664f6d3b7689704c5af1d448680dc0/docs/investigations/RCDS-006.md"
+        for anchor in ("definitions-and-assumptions", "prior-literature",
+                       "p1-product-linearity-and-joint-injectivity",
+                       "p2-finite-reduction-preserving-the-common-kernel",
+                       "p3-individually-non-injective-observations-may-jointly-separate",
+                       "exact-validation-cases-issue-82", "draft-conclusion-and-stopping-point",
+                       "limitations-and-open-steps", "review-status"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/89"', html_text)
+        self.assertIn('href="rcds-006-review-packet.html"', self.html)
+        self.assertIn('href="rcds-006-review-packet.html#how-to-submit-a-review"', self.html)
+        self.assertIn('href="docs/rcds-006-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("not a claim of peer review or validation", html_text)
         assert_internal_links_resolve(self, self.out, page)
