@@ -387,8 +387,12 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn('id="9-causal-orders-and-spacetime-rcds-004"', self.html)
         self.assertIn('id="94-bounded-bridge-to-rcds-005"', self.html)
         self.assertIn("Revision 18, 2026-12-20", self.html)
+        self.assertIn("up to order isomorphism", self.html)
+        self.assertIn("establishing none of E1–E5 or L1", self.html)
         pinned = "https://github.com/cdcavell/RCDS/blob/1c06ffc6763705364cea84e10997af5bde6dffd8/docs/investigations/RCDS-004.md"
         self.assertIn(pinned, self.html)
+        rcds005 = "https://github.com/cdcavell/RCDS/blob/ef93c00543e9bc2dd3e1af4b7b4aa2652904180b/docs/investigations/RCDS-005.md#definitions-and-assumptions"
+        self.assertIn(rcds005, self.html)
         record = (self.out / "docs/investigations/RCDS-004.html").read_text(encoding="utf-8")
         self.assertIn('href="../paper/preprint.html#9-causal-orders-and-spacetime-rcds-004"', record)
 
