@@ -15,6 +15,19 @@ public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication
 
         Assert.Contains("Bounded relational-clock illustration; independent human review pending", body, StringComparison.Ordinal);
         Assert.Contains("https://github.com/cdcavell/RCDS/issues/204", body, StringComparison.Ordinal);
+        Assert.Contains("https://github.com/cdcavell/RCDS/pull/215#issuecomment-7891273485", body, StringComparison.Ordinal);
+        foreach (string anchor in new[]
+        {
+            "#o1-instance-hypotheses-types-and-denominator",
+            "#o2-exact-reproduction-of-eqs-25-29",
+            "#o3-a2-and-the-status-of-order",
+            "#o4-readings-resolution-and-recurrence",
+            "#o5-negative-controls-and-draft-outcome",
+        })
+        {
+            Assert.Contains(anchor, body, StringComparison.Ordinal);
+        }
+
         Assert.Contains("does not derive a before/after relation or global time", body, StringComparison.Ordinal);
         Assert.DoesNotContain("<script", body, StringComparison.OrdinalIgnoreCase);
     }
@@ -27,6 +40,7 @@ public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication
         Assert.Contains("Conditioning probability D(tau)", body, StringComparison.Ordinal);
         Assert.Contains("1/2 (O1; nonzero)", body, StringComparison.Ordinal);
         Assert.Contains("E(J<sub>2</sub>x | tau) = 1/2", body, StringComparison.Ordinal);
+        Assert.Contains("J<sub>2</sub>x(tau) = -Jy", body, StringComparison.Ordinal);
         Assert.Contains("same projector", body, StringComparison.Ordinal);
         Assert.Contains("opposite vector (same projector)", body, StringComparison.Ordinal);
         Assert.Contains("Request: /Laboratory/Rcds007?reading=1&zero=0&compare=5&clock=1", body, StringComparison.Ordinal);

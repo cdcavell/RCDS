@@ -15,6 +15,9 @@ public static class LaboratoryLinks
     /// <summary>The shared RCDS-007 C# component on the default branch.</summary>
     public const string Rcds007Source = "https://github.com/cdcavell/RCDS/tree/main/src/RCDS.Core/Rcds007";
 
+    /// <summary>The durable maintainer-authorization record for the RCDS-007 laboratory specimen.</summary>
+    public const string Rcds007LaboratoryAuthorization = "https://github.com/cdcavell/RCDS/pull/215#issuecomment-7891273485";
+
     /// <summary>The RCDS-005 investigation record on the default branch.</summary>
     public const string Rcds005Record = "https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md";
 

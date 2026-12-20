@@ -12,11 +12,11 @@
     the clock/rest split and the zero state are supplied inputs. The page does not derive a before/after relation or global time.
 </p>
 <p class="lab-sources">
-    Record: <a href="@LaboratoryLinks.Rcds007Section("o1-denominator-and-domain")">O1</a>,
+    Record: <a href="@LaboratoryLinks.Rcds007Section("o1-instance-hypotheses-types-and-denominator")">O1</a>,
     <a href="@LaboratoryLinks.Rcds007Section("o2-exact-reproduction-of-eqs-25-29")">O2</a>,
-    <a href="@LaboratoryLinks.Rcds007Section("o3-dependency-audit-and-a2-decision")">O3</a>,
-    <a href="@LaboratoryLinks.Rcds007Section("o4-clock-recurrence-and-distinguishability")">O4</a> and
-    <a href="@LaboratoryLinks.Rcds007Section("o5-choice-and-zero-point-controls")">O5</a>.
+    <a href="@LaboratoryLinks.Rcds007Section("o3-a2-and-the-status-of-order")">O3</a>,
+    <a href="@LaboratoryLinks.Rcds007Section("o4-readings-resolution-and-recurrence")">O4</a> and
+    <a href="@LaboratoryLinks.Rcds007Section("o5-negative-controls-and-draft-outcome")">O5</a>.
 </p>
 
 <partial name="_LaboratoryErrors" model="Model.Form.Errors" />
@@ -55,6 +55,14 @@
 
 @if (result is not null)
 {
+    string restObservable = (result.RestJxCoefficient, result.RestJyCoefficient) switch
+    {
+        (1, 0) => "Jx",
+        (0, -1) => "-Jy",
+        (-1, 0) => "-Jx",
+        (0, 1) => "Jy",
+        _ => $"{result.RestJxCoefficient} Jx + {result.RestJyCoefficient} Jy",
+    };
     <section aria-labelledby="result-title">
         <h2 id="result-title">Exact result</h2>
         <dl class="lab-result-list">
@@ -64,7 +72,7 @@
             <dt>Projector relation</dt><dd>@(result.SameProjector ? "same projector" : result.OrthogonalProjectors ? "orthogonal" : "distinct and nonorthogonal")</dd>
             <dt>Spinor relation</dt><dd>@(result.SameClockVector ? "same vector" : result.OppositeClockVector ? "opposite vector (same projector)" : "neither equal nor opposite")</dd>
             <dt>Clock projector</dt><dd>P = 1/2 [[1, @result.ProjectorOffDiagonal], [conjugate, 1]]</dd>
-            <dt>Rest observable</dt><dd>J<sub>@result.RestParticle</sub>x(tau) = @result.RestJxCoefficient Jx + @result.RestJyCoefficient Jy</dd>
+            <dt>Rest observable</dt><dd>J<sub>@result.RestParticle</sub>x(tau) = @restObservable</dd>
         </dl>
         <p><strong>Interpretation boundary:</strong> the calculation uses the supplied integer ordering of k and the supplied sign of tau. Cyclic projectors do not define a single global linear order (O3/O4).</p>
     </section>
