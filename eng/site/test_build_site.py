@@ -382,6 +382,16 @@ class LivingPreprintTests(unittest.TestCase):
     def test_internal_links_and_anchors_resolve(self) -> None:
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
+    def test_rcds004_reconciliation_section_and_single_pin(self) -> None:
+        # Issue #188: one RCDS-004 section, and every RCDS-004 evidence link pinned to one record commit.
+        self.assertIn('id="9-causal-orders-and-spacetime-rcds-004"', self.html)
+        self.assertIn('id="94-bounded-bridge-to-rcds-005"', self.html)
+        self.assertIn("Revision 18, 2026-12-20", self.html)
+        pinned = "https://github.com/cdcavell/RCDS/blob/1c06ffc6763705364cea84e10997af5bde6dffd8/docs/investigations/RCDS-004.md"
+        self.assertIn(pinned, self.html)
+        record = (self.out / "docs/investigations/RCDS-004.html").read_text(encoding="utf-8")
+        self.assertIn('href="../paper/preprint.html#9-causal-orders-and-spacetime-rcds-004"', record)
+
 
 class HomepageTests(unittest.TestCase):
     """Checks on the real repository's landing page and provenance guide (issue #147)."""
