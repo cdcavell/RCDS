@@ -62,7 +62,7 @@ PAGE_DESCRIPTIONS = {
     "docs/independent-review.md": (
         "Independent human review is invited for single bounded proof obligations in RCDS (Recursive Causal "
         "Differentiable Structure): functional analysis, category theory and coalgebra, finite-dimensional linear "
-        "algebra. No finding is independently validated."
+        "algebra, Lorentzian causality and relational quantum clocks. No finding is independently validated."
     ),
     "docs/alpha-5-review-packet.md": (
         "Commit-pinned RCDS alpha-5 review packet: 21 bounded proof obligations, typed construction cards and "
@@ -91,6 +91,10 @@ PAGE_DESCRIPTIONS = {
     "docs/rcds-006-review-packet.md": (
         "Commit-pinned RCDS-006 review packet: exact joint linear observation, P1–P3, common-kernel reduction, "
         "six validation groups, sources and limits. Provisional; independent review invited (#89)."
+    ),
+    "docs/rcds-007-review-packet.md": (
+        "Commit-pinned RCDS-007 review packet: one finite Page-Wootters conditional-clock instance, O1–O5, "
+        "the A1–A8 audit, source fidelity, controls and limits. Provisional; independent review invited (#204)."
     ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
@@ -122,7 +126,7 @@ PAGE_DESCRIPTIONS = {
     ),
     "docs/investigations/RCDS-007.md": (
         "RCDS-007 record: one bounded Page-Wootters conditional-clock reproduction in the original finite spin model. "
-        "Activated under issue #202; all obligations open and no finding established (issue #203)."
+        "Draft outcome mixed and provisional; independent human review pending (issue #204)."
     ),
 }
 

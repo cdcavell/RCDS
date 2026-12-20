@@ -396,14 +396,15 @@ class LivingPreprintTests(unittest.TestCase):
         record = (self.out / "docs/investigations/RCDS-004.html").read_text(encoding="utf-8")
         self.assertIn('href="../paper/preprint.html#9-causal-orders-and-spacetime-rcds-004"', record)
 
-    def test_rcds007_activation_preprint_and_issue203_draft(self) -> None:
-        # Issues #202–#203: revision 19 remains activation-only; the record now has unsynthesized draft dispositions.
+    def test_rcds007_activation_preprint_and_issue204_review_route(self) -> None:
+        # Issues #202–#204: revision 19 remains activation-only; the record now routes its unsynthesized draft to review.
         self.assertIn("Page–Wootters conditional expectation", self.html)
         self.assertIn("O1–O5 Open", self.html)
         self.assertIn("activation establishes no result", self.html)
         record = (self.out / "docs/investigations/RCDS-007.html").read_text(encoding="utf-8")
         self.assertIn("draft outcome <em>mixed</em>", record)
-        self.assertIn("maintainer completion decision pending", record)
+        self.assertIn("open for independent human review", record)
+        self.assertIn("issue #204", record)
         for obligation in (1, 2, 4, 5):
             self.assertRegex(
                 record,
@@ -487,15 +488,15 @@ class HomepageTests(unittest.TestCase):
                      'href="docs/alpha-5-review-packet.html"'):
             self.assertLess(self.html.index(text), start, text)
 
-    def test_five_parallel_construction_summaries(self) -> None:
+    def test_six_parallel_construction_summaries(self) -> None:
         start = self.html.index('id="start-here"')
         end = self.html.index("</section>", start)
         section = self.html[start:end]
         self.assertIn("do not share one functor", section)
-        for record, review in (("RCDS-001", 122), ("RCDS-002", 141), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89)):
+        for record, review in (("RCDS-001", 122), ("RCDS-002", 141), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89), ("RCDS-007", 204)):
             self.assertIn(f'href="docs/investigations/{record}.html"', section)
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
-        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 5)
+        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 6)
 
     def test_fifteen_minute_review_routes(self) -> None:
         """Issue #146: four pinned routes near the top of the homepage and README, checked against the packet."""
@@ -834,6 +835,27 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn('href="docs/rcds-006-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("not a claim of peer review or validation", html_text)
+        assert_internal_links_resolve(self, self.out, page)
+
+    def test_rcds007_packet(self) -> None:
+        page = "docs/rcds-007-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/bac8439f53dc884d872e35a0141e6954aefebb09/docs/investigations/RCDS-007.md"
+        for anchor in ("checked-source-and-locator-authority", "source-definitions-and-declared-inputs",
+                       "local-conventions-fixed-before-execution", "declared-finite-instance-for-issue-203",
+                       "target-relative-a1a8-map", "prior-literature",
+                       "o1-instance-hypotheses-types-and-denominator", "o2-exact-reproduction-of-eqs-2529",
+                       "o3-a2-and-the-status-of-order", "o4-readings-resolution-and-recurrence",
+                       "o5-negative-controls-and-draft-outcome", "claim-classification-and-stopping-point",
+                       "counterexamples-and-failed-approaches", "limitations-and-open-steps", "review-status"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/204"', html_text)
+        self.assertIn('href="rcds-007-review-packet.html"', self.html)
+        self.assertIn('href="rcds-007-review-packet.html#how-to-submit-a-review"', self.html)
+        self.assertIn('href="docs/rcds-007-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        self.assertIn("Only technically informed independent human coverage satisfies #204", html_text)
         assert_internal_links_resolve(self, self.out, page)
 
     def test_states_provisional_status_and_what_does_not_count(self) -> None:
