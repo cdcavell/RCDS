@@ -11,6 +11,7 @@ Release entries describe software, infrastructure and documentation changes. The
 ### Added
 
 - Dedicated RCDS-005 and RCDS-006 independent-review packets: `docs/rcds-005-review-packet.md` pins the RCDS-005 record at `6898e1a` and consolidates D1–D8, P1–P7, the verified post-alpha-5 P2 source disposition, counterexamples, classifications and limits; `docs/rcds-006-review-packet.md` pins the RCDS-006 record at `c46a77a` and consolidates issue #89's scopes A–D, P1–P3, all six validation groups, source mapping, classifications and limits. The records, investigation index, README, homepage, site metadata, living-preprint review routes and independent-review page point to the new packets. No definition, argument, source finding, classification, scope, obligation status, preprint revision or review outcome changed; issues #21 and #89 remain open. Prepared with OpenAI Codex assistance at the maintainer's request.
+- Dependency-focused reviewer routes for RCDS-001 (Q2, the section obstruction, Q4 and Q5), RCDS-002 (G2 and G4), and RCDS-004 (C-3 terminology, condition (1) and geometric-recovery controls), following review of a supplied cross-project AI assessment. The assessment was not recorded as independent review; no argument, classification, priority or review status changed. Prepared with OpenAI Codex assistance at the maintainer's request.
 
 ## [0.0.0-alpha-7] - 2026-12-20
 

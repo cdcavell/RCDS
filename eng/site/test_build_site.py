@@ -695,6 +695,8 @@ class IndependentReviewTests(unittest.TestCase):
         for anchor in ("source-locator-map", "coverage-and-evidence-reconciliation"):
             self.assertIn(f'id="{anchor}"', html_text)
             self.assertIn(f'href="rcds-001-review-packet.html#{anchor}"', self.html)
+        self.assertIn('id="suggested-dependency-focused-route"', html_text)
+        self.assertIn('href="rcds-001-review-packet.html#suggested-dependency-focused-route"', self.html)
         for url in ("https://lmcs.episciences.org/3118/pdf", "https://lmcs.episciences.org/5680/pdf",
                     "https://github.com/cdcavell/RCDS/pull/124#issuecomment-7812039916",
                     "https://github.com/cdcavell/RCDS/pull/125#issuecomment-7813624057",
@@ -721,6 +723,8 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertIn(f'href="{pinned}#{anchor}"', html_text)
         self.assertIn('href="https://arxiv.org/pdf/1010.4474v2"', html_text)
         self.assertIn('href="rcds-002-review-packet.html"', self.html)
+        self.assertIn('id="suggested-dependency-focused-route"', html_text)
+        self.assertIn('href="rcds-002-review-packet.html#suggested-dependency-focused-route"', self.html)
         self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("not a claim of peer review or validation", html_text)
         home = (self.out / "index.html").read_text(encoding="utf-8")
@@ -747,6 +751,8 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertIn(f'href="{pinned}#{anchor}"', html_text)
         self.assertIn('href="https://github.com/cdcavell/RCDS/issues/187"', html_text)
         self.assertIn('href="rcds-004-review-packet.html"', self.html)
+        self.assertIn('id="suggested-terminology-and-interpretation-route"', html_text)
+        self.assertIn('href="rcds-004-review-packet.html#suggested-terminology-and-interpretation-route"', self.html)
         self.assertIn('href="docs/rcds-004-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("not a claim of peer review or validation", html_text)
