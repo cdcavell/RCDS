@@ -215,7 +215,7 @@ This section records the bounded primary-source audit under [issue #201](https:/
 - **Metadata.** For every source, title, authors, journal data and correction status were checked against the [Crossref](https://api.crossref.org/) record of its DOI on 2026-12-20, and the arXiv abstract page was read for version, date and journal reference. No registered correction (Crossref `update-to` or `relation` entries) was found for any DOI in this section.
 - **Not accessible.** The APS full text of Page and Wootters (1983) answered HTTP 403 to automated access; this was not worked around. The Royal Society full text of Barbour and Bertotti (1982) is on a host outside the audit environment's allow-list and was not requested. Both are recorded below with Crossref metadata only, and **nothing in this section rests on their content**. *Superseded for Page and Wootters:* the maintainer later supplied the original, which is read in *Page and Wootters (1983): original read* below. *Superseded for Barbour and Bertotti:* also supplied later; see *Barbour and Bertotti (1982): original read*.
 - **Supplied leads and earlier drafts.** The leads named in issue #201 were used only as search terms. Four AI-assisted preliminary drafts posted on #201 on 2026-12-20 (their own disclosures name Microsoft 365 Copilot and Grok for the first two; the other two name no tool) were read as leads. Their claims were not adopted; every statement below was checked in the copy named, and where a draft's reading differs from the checked text this section follows the text.
-- **Status of every locator below:** *AI-checked in the extracted text of the copy identified by checksum; not yet confirmed by the maintainer.* Paraphrases are careful paraphrases unless a phrase is in quotation marks. Neither this reading nor a later locator check is independent review.
+- **Status of every locator below:** unless a later subsection says otherwise, *AI-checked in the extracted text of the copy identified by checksum; not yet confirmed by the maintainer.* The maintainer confirmed the used locators in the maintainer-supplied copies on 2026-12-20, as recorded below. Paraphrases are careful paraphrases unless a phrase is in quotation marks. Neither the AI reading nor the maintainer's locator confirmation is independent review.
 
 ### Source and locator table
 
@@ -291,7 +291,7 @@ Classifications follow each source's own framing (for example *hypothesis*, *pos
 
 ### Additional Page–Wootters sources supplied by the maintainer (2026-12-20)
 
-After the audit above was written, the maintainer supplied six files in the project thread on 2026-12-20. Two are byte-identical copies of one article, so five sources were received. They were read in the same way as the copies above (text extraction; the Quantum Views printout has no text layer and was read on rendered page images). Status: *AI-checked; not yet confirmed by the maintainer.* None of them is the Page and Wootters original, so none changes the rule that nothing rests on the original's content.
+After the audit above was written, the maintainer supplied six files in the project thread on 2026-12-20. Two are byte-identical copies of one article, so five sources were received. They were read in the same way as the copies above (text extraction; the Quantum Views printout has no text layer and was read on rendered page images). Status: *AI-checked; the maintainer confirmed the used pages and locators on 2026-12-20; not independently reviewed.* None of them is the Page and Wootters original, so none changes the rule that nothing rests on the original's content.
 
 | Source and edition read | Metadata check | What it states about the original or about the clock (paraphrase) | Locator | Use here |
 | --- | --- | --- | --- | --- |
@@ -309,7 +309,7 @@ The maintainer supplied the original article in the project thread on 2026-12-20
 
 - **Copy read.** Publisher PDF, 8 pages (printed pp. 2885–2892), SHA-256 `320bca34918426b2d0e736baadba25e06999cf7feeb3138d5b94597b97b7df62`; embedded metadata: title as below, "Copyright (c) 1983 the American Physical Society", created 2011-04-03. Received 17 June 1982 (p. 2885). It is a scan with a machine text layer that garbles formulas: every formula used below, and the passages on p. 2886 and p. 2890, were read on page images rendered at 110 and 150 dpi; other passages were read in the text layer. Metadata agree with the Crossref record checked earlier. The PDF is not redistributed by this repository.
 - **Locator scheme.** Printed page, column, section and equation number.
-- **Status:** *AI-checked as described; not yet confirmed by the maintainer.*
+- **Status:** *AI-checked as described; pages and locators confirmed by the maintainer on 2026-12-20; not independently reviewed.*
 
 | Item | Paraphrase | Locator | As presented |
 | --- | --- | --- | --- |
@@ -350,7 +350,7 @@ The maintainer supplied the original article in the project thread on 2026-12-20
 
 - **Copy read.** The maintainer's print-to-PDF of a scan, 6 sheets each holding two printed pages, so printed pp. 295–306 are all present; image-only (no text layer); SHA-256 `0ff8dfc4ec5a9624098cd2b7061126ab4333a64a583527a2994055a409e1c024`; created 2026-12-20. Every page was read on images rendered at 170 dpi and split into single pages. Communicated by R. Penrose; received 6 March 1981, revised 18 February 1982 (p. 295). Metadata agree with the Crossref record checked earlier. The PDF is not redistributed by this repository.
 - **Locator scheme.** Printed page, section and equation number.
-- **Status:** *AI-checked on page images; not yet confirmed by the maintainer.*
+- **Status:** *AI-checked on page images; pages and locators confirmed by the maintainer on 2026-12-20; not independently reviewed.*
 
 | Item | Paraphrase | Locator | As presented |
 | --- | --- | --- | --- |
@@ -359,7 +359,7 @@ The maintainer supplied the original article in the project thread on 2026-12-20
 | Time as succession | The Universe is taken to evolve in $Q_0$ alone, with no independent time; following Leibniz, "instants are defined by the successive relative configurations of the Universe". These define a curve in $Q_0$ whose points "can be labelled by a monotonic and continuous parameter $\lambda$, a purely topological label with no metrical properties". A theory without independent time implements the "second Mach principle". | §1, pp. 296–297 | Programme statement |
 | Leibniz group | Invariance under $\lambda$-dependent rotations and translations (Eq. (1.2a)) and $\lambda\to f(\lambda)$ with $df/d\lambda\ne 0$ (Eq. (1.2b)). | §1, p. 297 | Definition |
 | Intrinsic differential and best matching | The part of $dq$ orthogonal to the group orbit (Eqs. (2.2)–(2.4)); the action (2.7) built from it; the physically distinct solutions are the geodesics of (2.5) that cut the orbits orthogonally, with vanishing total momentum and angular momentum. | §2, pp. 297–300, Eqs. (2.1)–(2.8) | Construction and theorem with proof |
-| Newtonian recovery | For $N$ gravitating masses with flat metric (Eq. (3.1)) and conformal factor $V=\sum_{i<j}m_im_j/r_{ij}$, the action (3.2) gives Euler–Lagrange equations (3.3). There is "a unique choice of the arbitrary label $\lambda$" that simplifies them, namely $T^{1/2}=V^{1/2}$ (Eq. (3.4)); with respect to this "distinguished time label" Newton's second law holds (gravitational constant $\tfrac12$). Eq. (3.4) means the total energy is exactly zero. | §3, pp. 300–301, Eqs. (3.1)–(3.4) | Derivation |
+| Newtonian recovery | For $N$ gravitating masses with flat metric (Eq. (3.1)) and conformal factor $V=\sum_{i<j}m_im_j/r_{ij}$, the action (3.2) gives Euler–Lagrange equations (3.3). There is "a unique choice of the arbitrary label $\lambda$" that simplifies them, namely $T^{1/2}=V^{1/2}$ (Eq. (3.4)); with respect to this "distinguished time label" Newton's second law holds (gravitational constant $\tfrac12$). Eq. (3.4) means the total energy is exactly zero. The source's uniqueness language concerns the rate fixed by Eq. (3.4); freedom of origin and orientation is the mathematical inference recorded below. | §3, pp. 300–301, Eqs. (3.1)–(3.4) | Derivation; residual-freedom statement is a local inference |
 | Status of absolute time | "Absolute time does not exist in the scheme but rather is constructed from the Machian dynamics and the arbitrary Leibnizian time label $\lambda$" by choosing $\lambda$ to enforce a simplicity requirement. | §3, p. 301 | Authors' interpretation of the derivation |
 | Jacobi form with energy constant | With an additive Lagrangian and conserved energy $W$, Jacobi's principle (Eq. (3.6)) gives a time-free formulation; $W$ is a fixed constant, and its possible appearance "is a weakness of the theory". | §3, p. 301 | Remark (credited to Kuchař) |
 | Field theory and gravitation | Scalar field, electromagnetism (Eqs. (4.1)–(4.4)) and the Baierlein–Sharp–Wheeler form of geometrodynamics (Eqs. (4.5)–(4.8)) fit the scheme. | pp. 302–305 | Constructions |
@@ -369,7 +369,7 @@ The maintainer supplied the original article in the project thread on 2026-12-20
 
 #### Route 3, original: Barbour and Bertotti (1982)
 
-**Target:** the distinguished value of the label $\lambda$ fixed by Eq. (3.4), with respect to which the equations of motion take Newton's form.
+**Target:** the distinguished parametrization (rate) fixed by Eq. (3.4), with respect to which the equations of motion take Newton's form, recording separately the residual freedom of origin and orientation.
 
 | Item | Status, provenance and location | Role | Target dependence | Additional choices | Disposition |
 | --- | --- | --- | --- | --- | --- |
@@ -380,8 +380,8 @@ The maintainer supplied the original article in the project thread on 2026-12-20
 | A5 | **Used.** Histories are curves in $Q_0$ (p. 296). | Formal structure | Supplied | — | Retain |
 | A6 | **Not used.** | — | — | — | — |
 | A7 | **Not used.** | — | — | — | — |
-| A8 | **Used as a boundary condition in the physical reading.** The scheme needs a finite, preferably closed Universe (p. 305). | Physical premise | Does not affect the formal target | — | Retain as physical premise |
-| Other | **Used.** Masses, the gravitational potential, the zero-energy condition implied by Eq. (3.4), vanishing total momentum and angular momentum. | Formal structure | Scale is fixed by Eq. (3.4) | Origin (not discussed) | Retain; "unique" in the source concerns the choice of label that simplifies Eq. (3.3), and the source does not discuss origin or orientation |
+| A8 | **Not used.** The finiteness/closedness reservation and possible boundary conditions at spatial infinity on p. 305 are spatial scope premises, not the one-sided temporal boundary condition or entropy asymmetry described by A8. | — | — | — | — |
+| Other | **Used.** Masses, the gravitational potential, the zero-energy condition implied by Eq. (3.4), vanishing total momentum and angular momentum, and, for the intended physical scheme, a finite and preferably closed Universe (p. 305). | Formal structure and physical scope premise | Scale is fixed by Eq. (3.4) | Origin (not discussed) | Retain; "unique" in the source concerns the rate that simplifies Eq. (3.3), while origin and orientation remain free by local inference |
 
 **Route disposition:** unchanged and sharpened. The original states the base explicitly: succession of configurations along a curve is given, and only a metrical label is constructed. Route 3 therefore constructs a rate (a distinguished parametrization) from an ordered input and does not derive order.
 
@@ -441,7 +441,7 @@ Each route's target is recorded first, as the [procedure](#target-relative-audit
 | A8 | **Not used.** | — | — | — | — |
 | Other | **Used.** The constant $E$; masses; potential $V$; origin of the distinguished parameter (mathematical inference: Eq. (2.7) fixes $d\lambda$ only up to sign and the origin is free). | Formal structure | Scale is fixed by $E$, not by the curve alone | Origin, sign | Retain; the inference needs human check |
 
-**Route disposition:** conditional construction of a preferred parametrization (a duration-like rate) along a supplied path; it does not construct order. The checked source is a closely related paper, not Barbour and Bertotti (1982).
+**Route disposition for this reconstruction:** conditional construction of a preferred parametrization (a duration-like rate) along a supplied path; it does not construct order. This subsection records the closely related 2002 source. The original-source audit above supersedes its unresolved A2 entry for the combined route comparison below.
 
 #### Route 4: causal sets (negative control)
 
@@ -513,7 +513,7 @@ No candidate is selected. Each is a conditional construction; none would count a
 ### Open items
 
 1. Maintainer check of the locators above against the identified arXiv copies.
-2. Both originals, Page and Wootters (1983) and Barbour and Bertotti (1982), were read on 2026-12-20 in maintainer-supplied copies (see above); their locators await maintainer confirmation.
+2. Both originals, Page and Wootters (1983) and Barbour and Bertotti (1982), were read on 2026-12-20 in maintainer-supplied copies (see above); the maintainer confirmed their pages and locators on 2026-12-20. This is locator confirmation, not independent review.
 3. The interaction conflict (N4): decided by the original for its derivation (non-interacting, p. 2890); Isham's paraphrase is recorded as a discrepancy. Smith and Ahmadi (2019), the interacting formulation that later sources cite, was not read.
 4. Höhn–Smith–Lock's claimed resolution of Kuchař's criticisms: not checked; Kuchař unread.
 5. Orientation in route 3: the 1982 original's Eq. (1.2b) requires only $df/d\lambda\ne0$, so orientation-reversing relabellings are admitted (inference from the stated condition); neither paper discusses the origin or orientation of the distinguished label. Both inferences need a human check.
@@ -521,7 +521,7 @@ No candidate is selected. Each is a conditional construction; none would count a
 
 ### Effect on the issue #201 acceptance criteria
 
-- Every relied-on statement above has a checked source and an exact locator; unread originals are labelled and carry no content.
+- Every relied-on statement above has a checked source and an exact locator. The two originals that were initially inaccessible were later read in maintainer-supplied copies; their pages and locators are maintainer-confirmed, while the earlier inaccessible-source statements remain in place and are marked superseded.
 - Supplied leads that were not opened remain labelled as unchecked leads.
 - A1–A8 is applied route by route with statuses *used*, *not used* or *unclear*, without forcing a fit; the conflict and the no-fit option are retained.
 - Mathematical statements, physical premises (thermal time hypothesis, ephemeris identification, causal interpretation) and survey criticisms are kept in separate rows.
@@ -544,3 +544,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision (2026-12-20, issue #201, second follow-up):** recorded the Page and Wootters (1983) original supplied by the maintainer, with AI assistance (**Anthropic Claude**): item table, N4 disposition (non-interacting clock, p. 2890), an A1–A8 audit of the original, and candidate T2 rebased on the original's §III with its finite §II example. Earlier statements that the original was unread are kept and marked as superseded. The route disposition, the bounded N1 finding and the other candidates are unchanged. Not yet reviewed by the maintainer.
 
 **Revision (2026-12-20, issue #201, third follow-up):** recorded the Barbour and Bertotti (1982) original supplied by the maintainer, with AI assistance (**Anthropic Claude**): item table, comparison with the 2002 paper (ephemeris-time wording absent from 1982), an A1–A8 audit of the original (succession supplied by the curve, A2 used), and candidate T3 rebased on its §3. Earlier statements that the original was unread are kept and marked as superseded. Route dispositions, the bounded N1 finding and the other candidates are unchanged. Not yet reviewed by the maintainer.
+
+**Revision (2026-12-20, issue #201, fourth follow-up):** reviewed with AI assistance (**OpenAI Codex**) after the maintainer confirmed the pages and locators in the maintainer-supplied copies. The supplied-source status and open-item language now record that confirmation without treating it as independent review. The Barbour–Bertotti audit corrects A8 from *used* to *not used*: the paper's finiteness/closedness reservation and possible boundary conditions at spatial infinity are spatial scope premises, not a one-sided temporal boundary condition or entropy asymmetry. They are retained under *Other*. The target and source-uniqueness wording now distinguish the rate fixed by Eq. (3.4) from the locally inferred freedom of origin and orientation. No route disposition, bounded finding, candidate selection, claim class or investigation status changed.
