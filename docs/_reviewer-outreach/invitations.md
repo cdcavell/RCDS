@@ -81,11 +81,31 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
+## RCDS-004 (Lorentzian causal structure)
+
+Not sent; use only after the maintainer authorizes a channel. Links point to commit `887d3e4a0b06b5c1dedd89297f54abad530c3e09`.
+
+> **Subject:** Request for independent review of a small causal-set reproduction (induced causal order on finite sets of events)
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-004, provisionally reproduces a construction from the definitions of Bombelli, Lee, Meyer and Sorkin, *Space-time as a causal set* (PRL 59, 1987): a finite set of events in a causal spacetime, with the relation induced by the causal past, is a causal set, and the inclusion satisfies their embedding condition (1). The record lists every hypothesis used, three controls (a totally vicious torus, the rational points of 1+1 Minkowski space, and order-isomorphic but non-isometric pairs) and one bounded comparison with another RCDS order. I am looking for someone independent to check one or more parts.
+>
+> - Review packet, with every part as a pinned link, what to check and what is excluded: <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html>
+> - Suggested start: E3, noncircularity of the induced relation in a causal spacetime: <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e3-noncircularity>
+> - Review issue: <https://github.com/cdcavell/RCDS/issues/187>
+>
+> **Background expected:** causal curves, the relations ≤ and J±, causality conditions (as in Minguzzi and Sánchez, *The causal hierarchy of spacetimes*), and elementary order theory. No software is needed.
+>
+> **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. The result is expected to be standard, possibly too slight to count as a reproduction, and no originality is claimed; saying so is a welcome outcome. Corrections, refutations and inconclusive reviews are all welcome and are recorded as results.
+>
+> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; the packet's *How to submit a review* section has the details, including a private alternative.
+>
+> Thank you for considering it. *(This message was drafted with AI assistance.)*
+
 ## General version
 
 For people the maintainer already knows, or a seminar or reading-group list the maintainer belongs to.
 
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with five small, bounded investigations: guarded recursion on streams, Freyd's interval system and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), and common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra). The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with six small, bounded investigations open for review: guarded recursion on streams, Freyd's interval system and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra), and the causal order induced on finite sets of events in a causal spacetime (Lorentzian causal structure). The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
 >
 > Would you, or someone you know, be willing to check just one proof obligation? Each takes about fifteen minutes to orient to and needs no software. Any outcome is useful, including "this step is wrong". Everything is here, grouped by background: <https://cdcavell.github.io/RCDS/docs/independent-review.html>
 >
@@ -101,4 +121,4 @@ A comment for the maintainer to post, if approved, on the existing RCDS-005 requ
 
 ---
 
-Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Review status:** not yet reviewed by the maintainer.
+Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151); the RCDS-004 draft was added by Anthropic Claude (AI) under issue [#187](https://github.com/cdcavell/RCDS/issues/187). **Review status:** not yet reviewed by the maintainer.

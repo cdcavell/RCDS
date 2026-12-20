@@ -80,6 +80,10 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS-003 review packet: product endofunctor on sets, P1–P6, source locators, fixed "
         "points and universal properties. Provisional draft arguments; independent human review invited (#104)."
     ),
+    "docs/rcds-004-review-packet.md": (
+        "Commit-pinned RCDS-004 review packet: finite causal sets induced in a causal spacetime (Bombelli et al. 1987, "
+        "condition (1)), E1–E6, controls and the bounded bridge to RCDS-005. Provisional; independent review invited (#187)."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."

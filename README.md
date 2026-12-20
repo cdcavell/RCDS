@@ -73,7 +73,7 @@ The working question is whether a structure can be described by reversible recur
 
 ### Review route
 
-Independent review is the current priority. Start with [Review one obligation in 15 minutes](#review-one-obligation-in-15-minutes) above, or choose any obligation from the commit-pinned [alpha-5 review packet](docs/alpha-5-review-packet.md), which also has typed construction cards and reproduction commands. The [independent mathematical review](docs/independent-review.md) page is the stable address to share: it points to all three pinned packets, all five review issues and the obligations grouped by background. Errors can be reported as issues; see [contributing](CONTRIBUTING.md). To run the finite checks, see [Development environment](#development-environment).
+Independent review is the current priority. Start with [Review one obligation in 15 minutes](#review-one-obligation-in-15-minutes) above, or choose any obligation from the commit-pinned [alpha-5 review packet](docs/alpha-5-review-packet.md), which also has typed construction cards and reproduction commands. The [independent mathematical review](docs/independent-review.md) page is the stable address to share: it points to all five pinned packets, all six review issues and the obligations grouped by background. Errors can be reported as issues; see [contributing](CONTRIBUTING.md). To run the finite checks, see [Development environment](#development-environment).
 
 ## Status, gates and what is not claimed
 
