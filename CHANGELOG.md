@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- Dedicated RCDS-005 and RCDS-006 independent-review packets: `docs/rcds-005-review-packet.md` pins the RCDS-005 record at `6898e1a` and consolidates D1–D8, P1–P7, the verified post-alpha-5 P2 source disposition, counterexamples, classifications and limits; `docs/rcds-006-review-packet.md` pins the RCDS-006 record at `c46a77a` and consolidates issue #89's scopes A–D, P1–P3, all six validation groups, source mapping, classifications and limits. The records, investigation index, README, homepage, site metadata, living-preprint review routes and independent-review page point to the new packets. No definition, argument, source finding, classification, scope, obligation status, preprint revision or review outcome changed; issues #21 and #89 remain open. Prepared with OpenAI Codex assistance at the maintainer's request.
+
 ## [0.0.0-alpha-7] - 2026-12-20
 
 RCDS-004 causal orders and spacetime: the checked primary-source preparation, bounded activation and reproduction, provisional draft arguments for E1–E6, exact finite C# checks, bounded bridge to RCDS-005, sixth local Interactive Laboratory explorer, dedicated review packet and living-preprint reconciliation. All six active investigations remain open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#104](https://github.com/cdcavell/RCDS/issues/104), [#187](https://github.com/cdcavell/RCDS/issues/187), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). RCDS-007 remains Exploratory. This is a software milestone, not an independently validated mathematical finding, a finalized paper or a public laboratory deployment.
