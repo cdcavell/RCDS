@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-7] - 2026-12-20
+
+RCDS-004 causal orders and spacetime: the checked primary-source preparation, bounded activation and reproduction, provisional draft arguments for E1–E6, exact finite C# checks, bounded bridge to RCDS-005, sixth local Interactive Laboratory explorer, dedicated review packet and living-preprint reconciliation. All six active investigations remain open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#104](https://github.com/cdcavell/RCDS/issues/104), [#187](https://github.com/cdcavell/RCDS/issues/187), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89)). RCDS-007 remains Exploratory. This is a software milestone, not an independently validated mathematical finding, a finalized paper or a public laboratory deployment.
+
 ### Added
 
 - Milestone transition to `0.0.0-alpha-8`: created the GitHub milestone for bounded RCDS-007 source preparation, moved all 13 open issues from alpha-7 or no milestone to alpha-8, and closed alpha-7 after its bounded RCDS-004 work. The roadmap and research priority now record #201 as preparation, #202 as the separate target/activation decision and #203–#204 as conditional reproduction/review, while carrying forward the six open independent-review gates, publication work and reviewer discovery unchanged. No version, release, tag, archive, investigation status, finding, classification or review outcome changed. Written with AI assistance (OpenAI Codex) at the maintainer's request.
@@ -263,7 +267,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-6...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-7...HEAD
+[0.0.0-alpha-7]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-6...v0.0.0-alpha-7
 [0.0.0-alpha-6]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-5...v0.0.0-alpha-6
 [0.0.0-alpha-5]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-4...v0.0.0-alpha-5
 [0.0.0-alpha-4]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-3...v0.0.0-alpha-4
