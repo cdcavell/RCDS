@@ -75,6 +75,11 @@ public readonly struct ExactRational : IEquatable<ExactRational>, IComparable<Ex
         return new((left.Numerator * right.Denominator) - (right.Numerator * left.Denominator), left.Denominator * right.Denominator);
     }
 
+    public static ExactRational operator *(ExactRational left, ExactRational right)
+    {
+        return new(left.Numerator * right.Numerator, left.Denominator * right.Denominator);
+    }
+
     public static bool operator ==(ExactRational left, ExactRational right)
     {
         return left.Equals(right);
