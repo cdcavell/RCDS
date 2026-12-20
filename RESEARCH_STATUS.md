@@ -86,7 +86,7 @@ All seven investigations have **active authoritative investigation records**. Th
 | RCDS-006 | Observation and horizons | Active: open for independent review ([Issue #89](https://github.com/cdcavell/RCDS/issues/89)); bounded draft reproduction completed ([Issue #82](https://github.com/cdcavell/RCDS/issues/82)) | [RCDS-006 investigation record](docs/investigations/RCDS-006.md) ([preparation record](docs/rcds-006-preliminary-definitions.md)) | **Active authoritative investigation record** |
 | RCDS-007 | Relational time | Active: one bounded Page–Wootters reproduction authorized ([Issue #203](https://github.com/cdcavell/RCDS/issues/203)); all obligations open | [RCDS-007 investigation record](docs/investigations/RCDS-007.md) ([preparation record](docs/rcds-007-preliminary-definitions.md)) | **Active authoritative investigation record** |
 
-Each planning draft contains a proposed activation checklist. Activation requires a separate maintainer decision and record change. Those conditions are now met for one authorized target in each investigation. The conceptual unity of RCDS-001 to RCDS-007 remains a motivation, not evidence.
+Each planning draft contains a proposed activation checklist. Activation requires a separate maintainer decision and record change. Those conditions are now met for every investigation that passed through the planning-draft workflow; RCDS-005's active record predates that workflow. The conceptual unity of RCDS-001 to RCDS-007 remains a motivation, not evidence.
 
 ## Candidate questions
 

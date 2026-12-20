@@ -403,8 +403,8 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("activation establishes no result", self.html)
         record = (self.out / "docs/investigations/RCDS-007.html").read_text(encoding="utf-8")
         self.assertIn("Activation establishes no result", record)
-        self.assertIn("O1", record)
-        self.assertIn("O5", record)
+        for obligation in range(1, 6):
+            self.assertRegex(record, rf"(?s)<td>O{obligation}</td>.*?<td>Open</td>")
         self.assertNotIn("proved", record.lower())
 
 

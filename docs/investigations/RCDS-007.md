@@ -49,11 +49,11 @@ The following are careful paraphrases of the checked source, not established fin
 
 ### Local conventions fixed before execution
 
-- **C1 (one finite instance).** Issue #203 must declare one finite choice of $n$, $j$, the clock particle, the remaining subsystem, $H_c$, $H_r$, $\rho$, $\psi_c(0)$, $A_r$ and the tested clock reading before evaluating the identity. The instance may not be changed to rescue an outcome.
+- **C1 (one finite instance and units).** Issue #203 must declare one finite choice of $n$, $j$, the clock particle, the remaining subsystem, $H_c$, $H_r$, $\rho$, $\psi_c(0)$, $A_r$ and the tested clock reading before evaluating the identity. It must also make the source's units convention explicit. This record distinguishes the §II energy Hamiltonian $\mathcal H=\hbar\omega J_z$ from the angular-frequency generator $H=\mathcal H/\hbar=\omega J_z$ used in the §III exponents; equivalently, the §III formulas use $\hbar=1$. Thus $\tau$ has time units and $\omega\tau$ is dimensionless. The declared instance and units convention may not be changed to rescue an outcome.
 - **C2 (equality).** Operator and scalar equalities are exact. If exact evaluation is not possible in the declared instance without an approximation, the applicable obligation is inconclusive; numerical agreement is not substituted.
 - **C3 (nonzero conditioning event).** A positive reproduction requires the selected conditioning denominator to be nonzero. A zero denominator is a negative or inconclusive boundary disposition according to the reason it vanishes; another clock or reading is not substituted.
 - **C4 (reading structure).** “Before”, “after”, a linear order and a global time are not built into the word *reading*. Whether the selected finite readings support any such relation is an open question under O3 and O4.
-- **C5 (recurrence).** The recommendation that prompted activation observes that finite spin precession may repeat. This record does not accept that as a finding. O4 must derive, refute or leave unresolved the exact recurrence or projective recurrence of the declared clock projectors and state its consequence for the scope of $\tau$.
+- **C5 (recurrence).** An AI-assisted evaluation supplied by the maintainer during the issue #202 decision observed that finite spin precession may repeat. That evaluation is not a source, not independent review and not a finding. This record adopts recurrence only as a local control: O4 must derive, refute or leave unresolved the exact recurrence or projective recurrence of the declared clock projectors and state its consequence for the scope of $\tau$.
 
 ### Target-relative A1–A8 map
 
@@ -85,7 +85,7 @@ Smith and Ahmadi's interacting formulation, Kuchař's criticism, the claimed Hö
 
 | ID | Statement | Status | Evidence |
 | --- | --- | --- | --- |
-| O1 | Declare one finite §II spin instance satisfying the exact §III factorization, stationarity and non-interaction assumptions; type every state, operator and partial trace; state the clock/rest split, clock, zero state, observable and tested reading; and determine whether the conditioning denominator is nonzero. | Open | Not started; issue #203 |
+| O1 | Declare one finite §II spin instance satisfying the exact §III factorization, stationarity and non-interaction assumptions; type every state, operator and partial trace; state the clock/rest split, clock, observable and tested reading; identify $\psi_c(0)$ with the §II “12 o'clock” $J_{1x}=j$ eigenstate and $P_0$ with the corresponding clock projector; apply C1's $\mathcal H/\hbar$ generator convention; and determine whether the conditioning denominator is nonzero. | Open | Not started; issue #203 |
 | O2 | Starting from the declared instance and the checked definitions only, reproduce or refute Eqs. (25)–(29), including the conditional expectation, $A_r(\tau)$ and $\rho_r$. Record any undeclared input, approximation or source mismatch. | Open | Not started; issue #203 |
 | O3 | Resolve A2 for this target: state precisely whether the source or the reproduced identity claims any before/after relation, and distinguish a clock label, an ordering variable for conditional dynamics, a formal parameter and temporal order. No relation may be inferred merely from the words *clock* or *evolution*. | Open | Not started; issue #203 |
 | O4 | Determine the available readings, resolution, orthogonality or nonorthogonality, and exact recurrence or projective recurrence of the declared finite clock projectors. State whether equal or repeated readings prevent a global linear ordering by $\tau$. | Open | Not started; issue #203 |
@@ -145,7 +145,8 @@ The stationary reference laboratory and asymptotic-flatness premise are source p
 | Part | Reviewer | Date | Outcome |
 | --- | --- | --- | --- |
 | Source locator placement and transcription | Christopher D. Cavell (maintainer; not independent review) | 2026-12-20 | Confirmed for the relied-on Page–Wootters copy and locators |
-| Activation scope and obligation design | None | — | Not reviewed |
+| Activation target and scope authorization | Christopher D. Cavell (maintainer; not independent review) | 2026-12-20 | Selected T2 and authorized the bounded activation under issue #202; this is scope approval, not mathematical review |
+| Obligation design | None | — | Not reviewed |
 | Mathematical reproduction O1–O5 | None | — | Not started |
 | Independent human review | None | — | Conditional under issue #204 |
 
@@ -158,3 +159,4 @@ None. The living preprint may record activation status only; this record establi
 | Date | Change |
 | --- | --- |
 | 2026-12-20 | Created with AI assistance (OpenAI Codex) at the maintainer's request after the maintainer selected T2 under issue #202. The record transcribes the merged issue #201 packet, declares the conditional-construction boundary, assigns O1–O5 as Open and records no finding. |
+| 2026-12-20 | Revised with AI assistance (OpenAI Codex) after review of an evaluation supplied by the maintainer. C1 now fixes the $\mathcal H/\hbar$ units convention, C5 attributes the recurrence suggestion as AI-assisted and non-evidentiary, O1 identifies the §II zero-clock state and projector, and the review table separates maintainer scope authorization from unreviewed obligation design. The supplied evaluation is not independent review; no obligation status, target, finding or classification changed. |
