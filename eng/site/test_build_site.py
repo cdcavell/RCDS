@@ -396,18 +396,24 @@ class LivingPreprintTests(unittest.TestCase):
         record = (self.out / "docs/investigations/RCDS-004.html").read_text(encoding="utf-8")
         self.assertIn('href="../paper/preprint.html#9-causal-orders-and-spacetime-rcds-004"', record)
 
-    def test_rcds007_activation_status_without_result_claim(self) -> None:
-        # Issue #202: the preprint records activation status only; the record starts Open.
+    def test_rcds007_activation_preprint_and_issue203_draft(self) -> None:
+        # Issues #202–#203: revision 19 remains activation-only; the record now has unsynthesized draft dispositions.
         self.assertIn("Page–Wootters conditional expectation", self.html)
         self.assertIn("O1–O5 Open", self.html)
         self.assertIn("activation establishes no result", self.html)
         record = (self.out / "docs/investigations/RCDS-007.html").read_text(encoding="utf-8")
-        self.assertIn("Activation establishes no result", record)
-        for obligation in range(1, 6):
+        self.assertIn("draft outcome <em>mixed</em>", record)
+        self.assertIn("maintainer completion decision pending", record)
+        for obligation in (1, 2, 4, 5):
             self.assertRegex(
                 record,
-                rf"(?s)<tr>\s*<td>O{obligation}</td>(?:(?!</tr>).)*<td>Open</td>(?:(?!</tr>).)*</tr>",
+                rf"(?s)<tr>\s*<td>O{obligation}</td>(?:(?!</tr>).)*<td>Supported in draft.*?</td>(?:(?!</tr>).)*</tr>",
             )
+        self.assertRegex(
+            record,
+            r"(?s)<tr>\s*<td>O3</td>(?:(?!</tr>).)*<td>Resolved in draft.*?</td>(?:(?!</tr>).)*</tr>",
+        )
+        self.assertIn("not independently reviewed", record.lower())
         self.assertNotIn("proved", record.lower())
 
 
