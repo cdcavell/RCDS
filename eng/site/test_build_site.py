@@ -383,7 +383,19 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 20, 2026-12-20", self.html)
+        self.assertIn("Revision 21, 2026-12-20", self.html)
+
+    def test_rcds008_is_planning_only(self) -> None:
+        self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
+        self.assertIn("Planned: literature and definition audit only", self.html)
+        self.assertIn("Alpha-8 does not support this hypothesis", self.html)
+        self.assertIn("no claim-evidence row", self.html)
+        self.assertIn("C0, no suitable target", self.html)
+        planning = (self.out / "docs/rcds-008-preliminary-definitions.html").read_text(encoding="utf-8")
+        self.assertIn("Planning proposal only", planning)
+        self.assertIn("No candidate is selected", planning)
+        self.assertIn("Possible follow-on A", planning)
+        assert_internal_links_resolve(self, self.out, "docs/rcds-008-preliminary-definitions.html")
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
