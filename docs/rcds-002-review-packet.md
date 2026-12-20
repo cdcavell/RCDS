@@ -18,6 +18,10 @@ The question is whether, in $\mathbf{Set}$, the unit interval with its two endpo
 - **Candidate:** $I=(\{\star\}\rightrightarrows[0,1])$ with $u(\star)=0$, $v(\star)=1$, and $\iota$ the identity on $\{\star\}$ and $t\mapsto2t$ into $G(I)_1\cong[0,2]$.
 - **Claim reviewed:** $(I,\iota)$ is a fixed point (G3) and is terminal among all $G$-coalgebras in $\mathcal C$ (G4), hence, through $\eta$, a universal solution in the sense of Definition 2.9. A fixed point alone is not the claim: G5(i)–(ii) give nonterminal fixed points in $\mathcal C$; G5(iii) gives a different terminal coalgebra in the larger category of all parallel-pair diagrams.
 
+## Suggested dependency-focused route
+
+The highest-leverage combined route is **G2 followed by G4**. For G2, check the coend identifications, well-definedness and bijectivity componentwise, then naturality and the induced isomorphism of coalgebra categories; objectwise bijections alone do not suffice. For G4, check that both overlap choices give the same value, the digit-series construction gives existence, the telescoping/Archimedean argument gives uniqueness separately, and each use of nondegeneracy is explicit. Finally check that terminality for the interval system is transported through G2, rather than inferred from G3's fixed-point property alone. This route is orientation only: it does not lower the priority of the other rows, change their status or record a review outcome.
+
 ## Choose an obligation
 
 A reviewer may take any row, inspect its prerequisites to the extent needed, and report only the scope actually checked. A review of some rows is recorded as partial coverage; issue #141 stays open until the reviews together cover every row. No software is needed: the arguments are written out in the record.
@@ -96,4 +100,4 @@ These are optional. They are not part of any proof and are not a substitute for 
 
 ## Attribution
 
-Prepared with AI assistance (Anthropic Claude) at Christopher D. Cavell's request under [issue #141](https://github.com/cdcavell/RCDS/issues/141), from the pinned RCDS-002 record. It adds no derivation, changes no classification and records no review. The record and the [attribution policy](attribution-policy.md) govern wherever this packet differs from them. Follow-up editorial and traceability review with AI assistance (OpenAI ChatGPT) at the maintainer's request; no mathematical or independent review outcome changed. **Review status:** not yet reviewed by the maintainer.
+Prepared with AI assistance (Anthropic Claude) at Christopher D. Cavell's request under [issue #141](https://github.com/cdcavell/RCDS/issues/141), from the pinned RCDS-002 record. It adds no derivation, changes no classification and records no review. The record and the [attribution policy](attribution-policy.md) govern wherever this packet differs from them. Follow-up editorial and traceability review with AI assistance (OpenAI ChatGPT) at the maintainer's request. The dependency-focused route was added with OpenAI Codex assistance after evaluating a supplied cross-project AI assessment; the assessment is not independent review and the route changes no argument or status. **Review status:** not yet reviewed by the maintainer.
