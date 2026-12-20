@@ -1,0 +1,221 @@
+@model LaboratoryPageViewModel<Rcds004CausalSetResult>
+@{
+    ViewData["Title"] = "Finite causal sets";
+    ViewData["Specimen"] = "RCDS-004";
+    Rcds004CausalSetResult? result = Model.Result;
+    string? eventsError = Model.ErrorFor("events");
+    string eventsDescribedBy = eventsError is null ? "events-hint" : "events-hint events-error";
+    string orderHint = "Optional. One row per event, rows separated by spaces: row i, column j is 1 when the order claims i ≤ j. Leave blank to skip the condition (1) check.";
+    string basePath = Url.Content("~/Laboratory/Rcds004/CausalSet");
+    string Preset(string events, string? order = null) =>
+        basePath + "?events=" + Uri.EscapeDataString(events) + (order is null ? string.Empty : "&order=" + Uri.EscapeDataString(order));
+    string YesNo(bool value) => value ? "yes" : "no";
+}
+<p class="eyebrow">RCDS-004 · Explorer A</p>
+<h1>Finite causal sets in 1+1 Minkowski space</h1>
+<p class="lead">
+    Enter a finite set F of distinct events (t, x) of 𝕃<sup>2</sup>. The laboratory computes the induced relation x ≼<sub>F</sub> y, meaning
+    x ∈ J<sup>−</sup>(y), by the coordinate condition t<sub>y</sub> − t<sub>x</sub> ≥ |x<sub>y</sub> − x<sub>x</sub>|. It checks the letter's order axioms
+    and Alexandroff sets on this instance and, if you enter a claimed order, the letter's condition (1). It also shows the null-coordinate
+    images ψ(t, x) = (t − x, t + x, 0, 0, …) in RCDS-005's ℓ<sup>2</sup> and compares their coordinatewise and lexicographic orders with the causal relation.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds004Section("e1-reflexivity")">E1</a>,
+    <a href="@LaboratoryLinks.Rcds004Section("e2-transitivity")">E2</a>,
+    <a href="@LaboratoryLinks.Rcds004Section("e3-noncircularity")">E3</a>,
+    <a href="@LaboratoryLinks.Rcds004Section("e4-causal-set-and-condition-1")">E4</a>,
+    <a href="@LaboratoryLinks.Rcds004Section("exact-validation-cases-for-e6-issue-184")">E6 cases</a>,
+    <a href="@LaboratoryLinks.Rcds004Section("bounded-bridge-to-rcds-005-issue-185")">bounded bridge to RCDS-005</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds004/CausalSet" novalidate>
+    <div class="lab-field@(eventsError is null ? string.Empty : " lab-field-invalid")">
+        <label for="events">Events F</label>
+        <p class="lab-hint" id="events-hint">
+            One event t, x per line, or separated by <code>;</code>, indexed from 0 in the order entered. Each coordinate is an integer p or a
+            fraction p/q with |p| ≤ @Rcds004Limits.MaxNumerator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) and
+            1 ≤ q ≤ @Rcds004Limits.MaxDenominator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture). At most @Rcds004Limits.MaxEvents
+            distinct events and @Rcds004Limits.MaxEventCharacters characters; repeated events and blank entries are rejected.
+        </p>
+        @if (eventsError is not null)
+        {
+            <p class="lab-field-error" id="events-error">@eventsError</p>
+        }
+        <textarea id="events" name="events" rows="4" autocomplete="off" spellcheck="false"
+                  maxlength="@Rcds004Limits.MaxEventCharacters"
+                  aria-describedby="@eventsDescribedBy" aria-invalid="@(eventsError is null ? "false" : "true")">@Model.ValueOf("events", "0, 0; 1, -1/2; 1, 1/2; 2, 0")</textarea>
+    </div>
+    <div class="lab-field-row">
+        <partial name="_LaboratoryField" model='new LaboratoryFieldModel("order", "Claimed order (optional)", Model.ValueOf("order", string.Empty), orderHint, Model.ErrorFor("order"))' />
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds004/CausalSet">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="@Preset("0, 0; 1, 0; 2, 1/2")">E6 chain: (0, 0) ≤ (1, 0) ≤ (2, 1/2)</a></li>
+        <li><a href="@Preset("0, 0; 0, 1; 1/2, 3")">E6 antichain: pairwise spacelike events</a></li>
+        <li><a href="@Preset("0, 0; 1, -1/2; 1, 1/2; 2, 0", "1111 0101 0011 0001")">E6 diamond with its expected order: condition (1) holds</a></li>
+        <li><a href="@Preset("0, 0; 1, -1/2; 1, 1/2; 2, 0", "1111 0111 0011 0001")">Diamond with a claimed extra relation b ≤ c: a partial order, but condition (1) fails at (1, 2)</a></li>
+        <li><a href="@Preset("0, 0; 1, 1; 1, 1001/1000")">E6 null boundary: (0, 0) ≤ (1, 1) on a common null line; (1, 1001/1000) is just outside (BC-3)</a></li>
+        <li><a href="@Preset("0, 0; 1, 0; 5/4, 3/4")">BC-4(i): equal squared intervals −1, image ℓ<sup>2</sup> squared distances 2 and 17/4</a></li>
+        <li><a href="@Preset("0, 0; 0, 1")">BC-5: unrelated events whose images are lexicographically ordered</a></li>
+        <li><a href="@Preset("0, 0; 1, 0; 2/2, 0")">Rejected: (1, 0) entered twice; F is a set</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(result.IsPartialOrder ? "lab-pass" : "lab-fail")">
+            <strong>@(result.IsPartialOrder ? "The induced relation is a partial order on this F." : "The induced relation is not a partial order on this F.")</strong>
+            E1–E3 predict reflexivity, transitivity and noncircularity for every finite F in a causal spacetime, and 𝕃<sup>2</sup> is causal. F is finite,
+            so every Alexandroff set is finite and (F, ≼<sub>F</sub>) is a causal set in the letter's sense (E4) whenever the three checks pass.
+        </p>
+        <dl class="lab-values">
+            <dt>Reflexive (E1)</dt>
+            <dd>@(result.ReflexivityWitness is int r ? $"no: fails at {r}" : "yes")</dd>
+            <dt>Transitive (E2)</dt>
+            <dd>@(result.TransitivityWitness is { } t ? $"no: {t.X} ≤ {t.Y} ≤ {t.Z} but not {t.X} ≤ {t.Z}" : "yes")</dd>
+            <dt>Noncircular (E3)</dt>
+            <dd>@(result.NoncircularityWitness is { } c ? $"no: {c.X} ≤ {c.Y} and {c.Y} ≤ {c.X} with {c.X} ≠ {c.Y}" : "yes")</dd>
+        </dl>
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>Induced relation ≼<sub>F</sub>: row i, column j is 1 when event i ≤ event j</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Event</th>
+                        @for (int j = 0; j < result.Events.Count; j++)
+                        {
+                            <th scope="col">@j</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < result.Events.Count; i++)
+                    {
+                        <tr>
+                            <th scope="row">@i: @result.Events[i]</th>
+                            @for (int j = 0; j < result.Events.Count; j++)
+                            {
+                                <td>@(result.Induced.Holds(i, j) ? "1" : "0")</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <h3>Alexandroff sets</h3>
+        @if (result.Alexandroff.Count == 0)
+        {
+            <p>No two distinct events are related, so every Alexandroff set A(x, y) with x ≠ y is empty.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (Rcds004AlexandroffRow row in result.Alexandroff)
+                {
+                    <li>A(@row.Lower, @row.Upper) = @Rcds004Laboratory.Set(row.Members)</li>
+                }
+            </ul>
+        }
+
+        <h3>Condition (1)</h3>
+        @if (result.ConditionOne is Rcds004ConditionOneCheck check)
+        {
+            <p class="lab-verdict @(check.Holds ? "lab-pass" : "lab-fail")">
+                <strong>@(check.Holds ? "Condition (1) holds for every pair." : $"Condition (1) fails at ({check.Failure!.Value.X}, {check.Failure.Value.Y}).")</strong>
+                Claimed order @Rcds004Laboratory.Rows(check.Claimed) (@(check.ClaimedIsPartialOrder ? "a partial order" : "not a partial order")).
+                @if (check.Failure is ConditionOneWitness failure)
+                {
+                    <text>The claimed order says @(failure.AbstractHolds ? "yes" : "no") for @failure.X ≤ @failure.Y; the causal relation says @(failure.CausalHolds ? "yes" : "no").</text>
+                }
+            </p>
+        }
+        else
+        {
+            <p>No claimed order was entered. For the inclusion F ↪ 𝕃<sup>2</sup> with the induced order itself, condition (1) holds by construction (E4).</p>
+        }
+
+        <h3>Null-coordinate images in RCDS-005's ℓ<sup>2</sup> (B-1 to B-3)</h3>
+        <p class="lab-verdict @(result.ImagesAgree ? "lab-pass" : "lab-fail")">
+            <strong>@(result.ImagesAgree ? "The coordinatewise order of the images equals the induced relation." : "The coordinatewise order of the images differs from the induced relation.")</strong>
+            B-1 predicts equality for every F: p ≤ q exactly when ψ(p) ≤ ψ(q) in RCDS-005's D5 coordinatewise order.
+            @(result.LexicographicMismatches.Count == 0
+                ? "The lexicographic order of the images agrees with the causal relation on this F."
+                : $"The lexicographic order of the images disagrees on {result.LexicographicMismatches.Count} ordered pair(s): it preserves but does not reflect the causal relation (BC-5).")
+        </p>
+        <div class="lab-table-wrap">
+            <table class="lab-pairs">
+                <caption>Images ψ(t, x) = (t − x, t + x, 0, 0, …)</caption>
+                <thead>
+                    <tr><th scope="col">Event</th><th scope="col">(t, x)</th><th scope="col">ψ(t, x)</th></tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < result.Events.Count; i++)
+                    {
+                        <tr><th scope="row">@i</th><td>@result.Events[i]</td><td>@Rcds004Laboratory.Image(result.Images[i])</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (result.LexicographicMismatches.Count > 0)
+        {
+            <ul>
+                @foreach (Rcds004LexicographicMismatch mismatch in result.LexicographicMismatches)
+                {
+                    <li>(@mismatch.First, @mismatch.Second): causal @YesNo(mismatch.Causal), lexicographic @YesNo(mismatch.Lexicographic)</li>
+                }
+            </ul>
+        }
+
+        @if (result.Pairs.Count > 0)
+        {
+            <div class="lab-table-wrap">
+                <table class="lab-pairs">
+                    <caption>Pairs i &lt; j: separation, causal relation, squared interval and ℓ<sup>2</sup> squared distance of the images (BC-3, BC-4)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Pair</th><th scope="col">Δt</th><th scope="col">Δx</th><th scope="col">Separation</th>
+                            <th scope="col">i ≤ j</th><th scope="col">j ≤ i</th><th scope="col">−Δt² + Δx²</th><th scope="col">‖ψ(j) − ψ(i)‖²</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Rcds004PairRow pair in result.Pairs)
+                        {
+                            <tr>
+                                <th scope="row">(@pair.First, @pair.Second)</th>
+                                <td>@pair.DeltaT</td><td>@pair.DeltaX</td><td>@Rcds004Laboratory.Describe(pair.Separation)</td>
+                                <td>@YesNo(pair.FirstPrecedes)</td><td>@YesNo(pair.SecondPrecedes)</td>
+                                <td>@pair.SquaredInterval</td><td>@pair.SquaredDistance</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        <ul class="lab-notes">
+            <li>A null pair agrees with its partner's image in exactly one of the coordinates 0 and 1; a timelike pair differs in both (B-3).</li>
+            <li>The ℓ<sup>2</sup> squared distance is 2(Δt² + Δx²), a Euclidean quantity, so it is not determined by the Lorentzian squared interval (BC-4(i)). The bridge carries order structure only.</li>
+            <li>Finite checks on one F illustrate E1–E4 and B-1; they do not prove them. Every relation here uses the coordinate condition of lookup L1.</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Only 1+1 dimensional Minkowski space with exact rational coordinates. Other spacetimes, including the flat torus of control E5(i), and other dimensions (BC-4(iii)) are covered by the record's arguments only.</li>
+        <li>Only finite sets of at most @Rcds004Limits.MaxEvents events. Control E5(ii), on the infinite set of rational points, cannot be computed here.</li>
+        <li>Condition (1) is only one of the letter's three conditions for a faithful embedding; conditions (2) and (3), sprinkling, dimension, volume and geometry are outside this explorer.</li>
+    </ul>
+</section>

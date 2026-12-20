@@ -14,6 +14,19 @@ public readonly record struct MinkowskiEvent(ExactRational T, ExactRational X)
     }
 }
 
+/// <summary>The causal character of a pair of distinct events, independent of their temporal direction.</summary>
+public enum MinkowskiSeparation
+{
+    /// <summary><c>|Δt| &gt; |Δx|</c>.</summary>
+    Timelike,
+
+    /// <summary><c>|Δt| = |Δx|</c>.</summary>
+    Null,
+
+    /// <summary><c>|Δt| &lt; |Δx|</c>.</summary>
+    Spacelike,
+}
+
 /// <summary>A pair <c>(x, y)</c> on which an abstract order and the induced causal relation of its embedding disagree.</summary>
 /// <param name="X">The first index.</param>
 /// <param name="Y">The second index.</param>
@@ -40,6 +53,22 @@ public static class MinkowskiCausalOrder
     public static bool CausallyPrecedes(MinkowskiEvent p, MinkowskiEvent q)
     {
         return q.T - p.T >= (q.X - p.X).Abs;
+    }
+
+    /// <summary>Classifies the separation of two distinct events by the absolute coordinate differences of convention C-5.</summary>
+    /// <param name="p">The first event.</param>
+    /// <param name="q">The second event.</param>
+    /// <returns><c>timelike</c>, <c>null</c> or <c>spacelike</c>.</returns>
+    public static MinkowskiSeparation ClassifySeparation(MinkowskiEvent p, MinkowskiEvent q)
+    {
+        if (p == q)
+        {
+            throw new ArgumentException("Separation classification requires two distinct events.", nameof(q));
+        }
+
+        ExactRational absT = (q.T - p.T).Abs;
+        ExactRational absX = (q.X - p.X).Abs;
+        return absT > absX ? MinkowskiSeparation.Timelike : absT == absX ? MinkowskiSeparation.Null : MinkowskiSeparation.Spacelike;
     }
 
     /// <summary>

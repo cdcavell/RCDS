@@ -183,6 +183,15 @@ public sealed class MinkowskiCausalSetTests
     }
 
     [Fact]
+    public void LaboratorySupport_SeparationClassification_IsExactAndRejectsOneEventTwice()
+    {
+        Assert.Equal(MinkowskiSeparation.Timelike, MinkowskiCausalOrder.ClassifySeparation(E(0, 0), E(2, 1)));
+        Assert.Equal(MinkowskiSeparation.Null, MinkowskiCausalOrder.ClassifySeparation(E(0, 0), E(-1, 1)));
+        Assert.Equal(MinkowskiSeparation.Spacelike, MinkowskiCausalOrder.ClassifySeparation(E(0, 0), E(1, Q(1001, 1000))));
+        Assert.Throws<ArgumentException>(() => MinkowskiCausalOrder.ClassifySeparation(E(0, 0), E(0, 0)));
+    }
+
+    [Fact]
     public void E6_InputValidation_RejectsRepeatedEventsAndMismatchedSizes()
     {
         Assert.Throws<ArgumentException>(() => MinkowskiCausalOrder.InducedRelation([E(0, 0), E(Q(2, 2), 0), E(1, 0)]));

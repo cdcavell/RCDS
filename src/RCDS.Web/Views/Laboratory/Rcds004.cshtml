@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "RCDS-004 explorer";
+    ViewData["Specimen"] = "RCDS-004";
+}
+<p class="eyebrow">RCDS-004 · Causal orders and spacetime (one bounded reproduction)</p>
+<h1>RCDS-004 finite causal-set explorer</h1>
+<p class="lead">
+    RCDS-004 reproduces one construction from Bombelli, Lee, Meyer and Sorkin, <em>Space-time as a causal set</em> (1987): a finite set F of events
+    in a causal spacetime, with the order induced by the causal relation, is a causal set (a locally finite partial order), and the inclusion
+    F ↪ M satisfies the letter's embedding condition (1). It also compares that construction with one existing RCDS order, RCDS-005's coordinatewise order.
+    (<a href="@LaboratoryLinks.Rcds004Section("definitions-and-assumptions")">definitions and assumptions</a>)
+</p>
+
+<section aria-labelledby="statements-title">
+    <h2 id="statements-title">What the record states (provisional, review pending)</h2>
+    <ul>
+        <li><strong>E1–E3.</strong> The induced relation is reflexive and transitive in every spacetime, and noncircular when the spacetime is causal. (<a href="@LaboratoryLinks.Rcds004Section("e1-reflexivity")">E1</a>, <a href="@LaboratoryLinks.Rcds004Section("e2-transitivity")">E2</a>, <a href="@LaboratoryLinks.Rcds004Section("e3-noncircularity")">E3</a>)</li>
+        <li><strong>E4.</strong> For finite F in a causal spacetime, (F, ≼<sub>F</sub>) is a causal set and the inclusion satisfies condition (1). (<a href="@LaboratoryLinks.Rcds004Section("e4-causal-set-and-condition-1")">E4</a>)</li>
+        <li><strong>E5.</strong> Controls: noncircularity fails on a flat torus, local finiteness fails for the rational points of 𝕃<sup>2</sup>, and condition (1) does not fix the positions of the points. (<a href="@LaboratoryLinks.Rcds004Section("e5-controls")">E5</a>)</li>
+        <li><strong>E6.</strong> Exact finite cases in 𝕃<sup>2</sup>: a chain, an antichain, a diamond, a null-boundary case and the E5(iii) pair. (<a href="@LaboratoryLinks.Rcds004Section("exact-validation-cases-for-e6-issue-184")">E6</a>)</li>
+        <li><strong>Bridge to RCDS-005.</strong> ψ(t, x) = (t − x, t + x, 0, 0, …) is an order isomorphism of 𝕃<sup>2</sup> onto a two-coordinate subspace of ℓ<sup>2</sup> with RCDS-005's coordinatewise order. Outcome: <em>instance (provisional), order structure only</em>; the norm, the lexicographic order and 1+2 dimensions mark its limits. (<a href="@LaboratoryLinks.Rcds004Section("bounded-bridge-to-rcds-005-issue-185")">#185</a>)</li>
+    </ul>
+    <p>
+        These are draft arguments in the <a href="@LaboratoryLinks.Rcds004Record">investigation record</a>, provisional pending independent human
+        review (<a href="@LaboratoryLinks.Rcds004ReviewIssue">#187</a>). This laboratory illustrates them on finite sets of rational events; it does not prove them.
+    </p>
+</section>
+
+<section aria-labelledby="conventions-title">
+    <h2 id="conventions-title">Conventions used on every page</h2>
+    <ul>
+        <li>𝕃<sup>2</sup> is 1+1 dimensional Minkowski space with coordinates (t, x), metric −dt² + dx² and time orientation ∂<sub>t</sub> (convention C-5).</li>
+        <li>x ≼<sub>F</sub> y means x ∈ J<sup>−</sup>(y), and J<sup>−</sup>(y) contains y itself (convention C-2), so the order is reflexive, matching the letter's stated convention (C-1).</li>
+        <li>The causal relation is evaluated by the coordinate condition p ≤ q ⇔ t<sub>q</sub> − t<sub>p</sub> ≥ |x<sub>q</sub> − x<sub>p</sub>| of lookup L1 (Minguzzi 2019, §1.11, p. 16), so every result is conditional on L1.</li>
+        <li>Events are indexed from 0 in the order entered. A matrix entry in row i, column j is 1 when event i ≤ event j.</li>
+        <li>
+            Every calculation runs in the shared C# component <a href="@LaboratoryLinks.Rcds004Source">src/RCDS.Core/Rcds004</a> with exact
+            rational arithmetic (System.Numerics.BigInteger). Nothing is approximated.
+        </li>
+    </ul>
+</section>
+
+<section aria-labelledby="panels-title">
+    <h2 id="panels-title">Explorers</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds004/CausalSet">A. Finite causal sets</a></h3>
+            <p>Enter events. See the induced order, the E1–E3 checks, the Alexandroff sets, condition (1) against a claimed order, and the ψ images with their coordinatewise and lexicographic orders (E6; B-1 to B-3, BC-4, BC-5).</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds004/Isomorphism">B. Order isomorphism</a></h3>
+            <p>Enter two event sets. See whether their causal sets are order isomorphic, with the squared intervals as a positional invariant (E5(iii)).</p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="cannot-title">
+    <h2 id="cannot-title">What finite checks cannot establish</h2>
+    <ul>
+        <li><strong>E1–E4 and B-1.</strong> They quantify over every finite set and every causal spacetime, or over all of 𝕃<sup>2</sup>. One computed set illustrates them; the arguments are in the record.</li>
+        <li><strong>Controls E5(i) and E5(ii).</strong> The torus is not coordinatized here, and the rational points form an infinite set. Both are covered by the record's arguments only.</li>
+        <li><strong>Faithful embeddings.</strong> Condition (1) is one of the letter's three conditions. Sprinkling, dimension, volume, recovery of geometry, a continuum limit and dynamics are outside RCDS-004.</li>
+        <li>Nothing here supports a physical claim, Planck-scale discreteness or a causal reading of RCDS-005's order. A working page is not a validated finding.</li>
+    </ul>
+</section>
