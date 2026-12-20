@@ -1,0 +1,89 @@
+@model LaboratoryPageViewModel<Rcds007ClockResult>
+@{
+    ViewData["Title"] = "RCDS-007 relational clock";
+    ViewData["Specimen"] = "RCDS-007";
+    Rcds007ClockResult? result = Model.Result;
+    string indexHint = $"An integer from -{Rcds007Limits.MaxQuarterTurnIndex} to {Rcds007Limits.MaxQuarterTurnIndex}; each step is pi/2 in the dimensionless angle omega tau.";
+}
+<p class="eyebrow">RCDS-007 · bounded two-spin specimen</p>
+<h1>Relational clock at exact quarter turns</h1>
+<p class="lead">
+    Evaluate the one declared Page–Wootters spin-1/2 instance at exact quarter turns. The clock parameter, its orientation,
+    the clock/rest split and the zero state are supplied inputs. The page does not derive a before/after relation or global time.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds007Section("o1-instance-hypotheses-types-and-denominator")">O1</a>,
+    <a href="@LaboratoryLinks.Rcds007Section("o2-exact-reproduction-of-eqs-25-29")">O2</a>,
+    <a href="@LaboratoryLinks.Rcds007Section("o3-a2-and-the-status-of-order")">O3</a>,
+    <a href="@LaboratoryLinks.Rcds007Section("o4-readings-resolution-and-recurrence")">O4</a> and
+    <a href="@LaboratoryLinks.Rcds007Section("o5-negative-controls-and-draft-outcome")">O5</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+<form class="lab-form" method="get" action="~/Laboratory/Rcds007" novalidate>
+    <fieldset class="lab-fieldset">
+        <legend>Exact quarter-turn inputs</legend>
+        <div class="lab-field-row">
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("reading", "Reading k (omega tau = k pi/2)", Model.ValueOf("reading", "1"), indexHint, Model.ErrorFor("reading"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("zero", "Zero shift z (omega delta = z pi/2)", Model.ValueOf("zero", "0"), indexHint, Model.ErrorFor("zero"), "numeric")' />
+            <partial name="_LaboratoryField" model='new LaboratoryFieldModel("compare", "Comparison k-prime", Model.ValueOf("compare", "5"), indexHint, Model.ErrorFor("compare"), "numeric")' />
+        </div>
+        <div class="lab-field">
+            <label for="clock">Clock particle</label>
+            <select id="clock" name="clock" aria-describedby="clock-hint">
+                <option value="1" selected="@(Model.ValueOf("clock", "1") == "1")">particle 1 (rest observable J2x)</option>
+                <option value="2" selected="@(Model.ValueOf("clock", "1") == "2")">particle 2 (rest observable J1x)</option>
+            </select>
+            <span id="clock-hint" class="lab-hint">Swapping the clock also swaps the rest observable; the sign change depends on the declared state's relative phase i.</span>
+        </div>
+    </fieldset>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds007">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Recorded controls</h2>
+    <ul>
+        <li><a href="~/Laboratory/Rcds007?reading=1&amp;zero=0&amp;compare=5&amp;clock=1">Target reading and one projector period later</a></li>
+        <li><a href="~/Laboratory/Rcds007?reading=1&amp;zero=0&amp;compare=3&amp;clock=1">Orthogonal clock projectors</a></li>
+        <li><a href="~/Laboratory/Rcds007?reading=1&amp;zero=1&amp;compare=5&amp;clock=1">Shift the clock zero by pi/2</a></li>
+        <li><a href="~/Laboratory/Rcds007?reading=1&amp;zero=0&amp;compare=5&amp;clock=2">Swap clock and rest subsystems</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    string restObservable = (result.RestJxCoefficient, result.RestJyCoefficient) switch
+    {
+        (1, 0) => "Jx",
+        (0, -1) => "-Jy",
+        (-1, 0) => "-Jx",
+        (0, 1) => "Jy",
+        _ => $"{result.RestJxCoefficient} Jx + {result.RestJyCoefficient} Jy",
+    };
+    <section aria-labelledby="result-title">
+        <h2 id="result-title">Exact result</h2>
+        <dl class="lab-result-list">
+            <dt>Conditioning probability D(tau)</dt><dd>@result.ConditioningProbability (O1; nonzero)</dd>
+            <dt>Conditional expectation</dt><dd>E(J<sub>@result.RestParticle</sub>x | tau) = @result.ConditionalExpectation (O2/O5)</dd>
+            <dt>Clock-projector overlap</dt><dd>|&lt;tau|tau-prime&gt;|<sup>2</sup> = @result.ClockOverlapSquared (O4)</dd>
+            <dt>Projector relation</dt><dd>@(result.SameProjector ? "same projector" : result.OrthogonalProjectors ? "orthogonal" : "distinct and nonorthogonal")</dd>
+            <dt>Spinor relation</dt><dd>@(result.SameClockVector ? "same vector" : result.OppositeClockVector ? "opposite vector (same projector)" : "neither equal nor opposite")</dd>
+            <dt>Clock projector</dt><dd>P = 1/2 [[1, @result.ProjectorOffDiagonal], [conjugate, 1]]</dd>
+            <dt>Rest observable</dt><dd>J<sub>@result.RestParticle</sub>x(tau) = @restObservable</dd>
+        </dl>
+        <p><strong>Interpretation boundary:</strong> the calculation uses the supplied integer ordering of k and the supplied sign of tau. Cyclic projectors do not define a single global linear order (O3/O4).</p>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>The controls sample only exact multiples of pi/2 in one fixed two-spin model; they do not prove the continuous identity.</li>
+        <li>The projector repeats after four quarter turns (2 pi/omega); the spinor changes sign there and repeats after eight quarter turns (4 pi/omega).</li>
+        <li>The result is a provisional, AI-assisted computational illustration pending independent review under issue #204. It is not physical validation, an arrow of time or an order-free derivation.</li>
+    </ul>
+</section>

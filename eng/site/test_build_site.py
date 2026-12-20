@@ -483,6 +483,10 @@ class HomepageTests(unittest.TestCase):
             self.assertIn(f'href="{href}"', resources)
         lab = self.html[self.html.index('id="laboratory"'):self.html.index('id="method"')]
         self.assertIn('href="docs/software-laboratory.html#interactive-laboratory-issue-93"', lab)
+        self.assertIn("RCDS-007 &mdash; Relational-clock explorer", lab)
+        self.assertIn('href="docs/investigations/RCDS-007.html"', lab)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/204"', lab)
+        self.assertIn("The supplied clock parameter and order are not derived", lab)
 
     def test_status_qualification_and_review_route_near_the_top(self) -> None:
         start = self.html.index('id="start-here"')

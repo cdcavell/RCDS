@@ -119,19 +119,38 @@ else if (specimen == "RCDS-005")
         </dl>
     </aside>
 }
-else
+else if (specimen == "RCDS-007")
 {
     <aside class="lab-status" aria-label="Status">
-        <p class="lab-status-title">Finite computational demonstration; independent human review pending (RCDS-001: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001ReviewIssue">#122</a>; RCDS-002: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds002ReviewIssue">#141</a>; RCDS-003: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds003ReviewIssue">#104</a>; RCDS-004: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds004ReviewIssue">#187</a>; RCDS-005: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.ReviewIssue">#21</a>; RCDS-006: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ReviewIssue">#89</a>)</p>
+        <p class="lab-status-title">Bounded relational-clock illustration; independent human review pending (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds007ReviewIssue">#204</a>)</p>
         <dl>
             <dt>Research status</dt>
             <dd>
-                RCDS-001, RCDS-002, RCDS-003, RCDS-004, RCDS-005 and RCDS-006 are active; their results are provisional pending independent review.
+                RCDS-007 is active and open for independent review. Its O1–O5 arguments and mixed draft outcome remain provisional.
+                The <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds007Record">investigation record</a> is the authority.
+            </dd>
+            <dt>Implementation status</dt>
+            <dd>
+                A <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds007LaboratoryAuthorization">maintainer-authorized</a> local interface to <code>RCDS.Core.Rcds007</code>, with bounded integer inputs and exact quarter-turn arithmetic.
+                It is not deployed publicly. It samples one declared finite instance; it does not prove the continuous identity, derive temporal order,
+                validate physics or constitute independent review.
+            </dd>
+        </dl>
+    </aside>
+}
+else
+{
+    <aside class="lab-status" aria-label="Status">
+        <p class="lab-status-title">Finite computational demonstration; independent human review pending (RCDS-001: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001ReviewIssue">#122</a>; RCDS-002: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds002ReviewIssue">#141</a>; RCDS-003: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds003ReviewIssue">#104</a>; RCDS-004: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds004ReviewIssue">#187</a>; RCDS-005: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.ReviewIssue">#21</a>; RCDS-006: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ReviewIssue">#89</a>; RCDS-007: <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds007ReviewIssue">#204</a>)</p>
+        <dl>
+            <dt>Research status</dt>
+            <dd>
+                RCDS-001 through RCDS-007 are active; their results are provisional pending independent review.
                 The investigation records are the authority.
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                A local, server-rendered demonstrator with bounded input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94; Stage 4, issue #105; RCDS-001 specimen, issue #121; RCDS-002 specimen, issue #140; RCDS-004 specimen, issue #186).
+                A local, server-rendered demonstrator with bounded input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94; Stage 4, issue #105; RCDS-001 specimen, issue #121; RCDS-002 specimen, issue #140; RCDS-004 specimen, issue #186; and the maintainer-authorized RCDS-007 specimen).
                 It is not deployed publicly. A computed example illustrates a finite case; it proves nothing about
                 infinite-dimensional statements or universal properties and is not empirical validation.
             </dd>

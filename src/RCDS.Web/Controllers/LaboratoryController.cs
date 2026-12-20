@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RCDS.Core.Rcds002;
 using RCDS.Core.Rcds003;
 using RCDS.Core.Rcds004;
+using RCDS.Core.Rcds007;
 using RCDS.Web.Laboratory;
 using RCDS.Web.Models;
 
@@ -11,13 +12,13 @@ namespace RCDS.Web.Controllers;
 /// <summary>
 /// RCDS interactive laboratory: a landing page, the RCDS-001 guarded feedback explorer (issue #121), the RCDS-002 Freyd
 /// interval explorer (issue #140), the RCDS-004 finite causal-set explorer (issue #186), the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint
-/// observation explorer (Stage 3, issue #94) and the RCDS-003 fixed-point explorer (Stage 4, issue #105).
+/// observation explorer (Stage 3, issue #94), the RCDS-003 fixed-point explorer (Stage 4, issue #105) and the RCDS-007 relational-clock specimen.
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
 /// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>, <see cref="Rcds002Laboratory"/>, <see cref="Rcds004Laboratory"/>,
-/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/> and <see cref="Rcds003Laboratory"/>, which call RCDS.Core. The views only present
+/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/>, <see cref="Rcds003Laboratory"/> and <see cref="Rcds007RelationalClock"/>, which call RCDS.Core. The views only present
 /// results.
 /// </remarks>
 [AllowAnonymous]
@@ -29,6 +30,34 @@ public sealed class LaboratoryController : Controller
     /// <returns>The landing view.</returns>
     [HttpGet("")]
     public IActionResult Index() => View();
+
+    /// <summary>Displays and evaluates the bounded RCDS-007 two-spin relational-clock specimen.</summary>
+    [HttpGet("Rcds007")]
+    public IActionResult Rcds007()
+    {
+        var form = new LaboratoryForm(Request.Query, ["reading", "zero", "compare", "clock"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds007ClockResult> { Form = form });
+        }
+
+        bool valid = form.TryInteger("reading", "Clock reading index", Rcds007Limits.MaxQuarterTurnIndex, out long reading);
+        valid &= form.TryInteger("zero", "Zero-state shift index", Rcds007Limits.MaxQuarterTurnIndex, out long zero);
+        valid &= form.TryInteger("compare", "Comparison reading index", Rcds007Limits.MaxQuarterTurnIndex, out long compare);
+        valid &= form.TryChoice("clock", "Clock particle", ["1", "2"], out string clock);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds007ClockResult> { Form = form });
+        }
+
+        Rcds007ClockResult result = Rcds007RelationalClock.Evaluate((int)reading, (int)zero, (int)compare, int.Parse(clock, System.Globalization.CultureInfo.InvariantCulture));
+        return View(new LaboratoryPageViewModel<Rcds007ClockResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds007Reproducibility.For(RequestFor(form), result),
+        });
+    }
 
     /// <summary>Displays the RCDS-005 explorer overview.</summary>
     /// <returns>The overview view.</returns>
