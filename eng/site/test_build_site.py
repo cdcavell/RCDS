@@ -391,10 +391,16 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Alpha-8 does not support this hypothesis", self.html)
         self.assertIn("no claim-evidence row", self.html)
         self.assertIn("C0, no suitable target", self.html)
+        self.assertIn("https://github.com/cdcavell/RCDS/blob/main/docs/rcds-008-preliminary-definitions.md", self.html)
+        self.assertNotIn("github.com/cdcavell/RCDS/blob/a958067/", self.html)
         planning = (self.out / "docs/rcds-008-preliminary-definitions.html").read_text(encoding="utf-8")
         self.assertIn("Planning proposal only", planning)
         self.assertIn("No candidate is selected", planning)
         self.assertIn("Possible follow-on A", planning)
+        self.assertIn("Structural-determination gate", planning)
+        self.assertIn("not obtained only by choosing and numbering", planning)
+        self.assertIn("standard Dedekind-infinite criterion", planning)
+        self.assertIn("RCDS-006 is the nearest existing RCDS investigation", planning)
         assert_internal_links_resolve(self, self.out, "docs/rcds-008-preliminary-definitions.html")
 
     def test_investigation_record_links_resolve(self) -> None:
