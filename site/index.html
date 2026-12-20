@@ -252,7 +252,7 @@
     <section id="laboratory" class="section" aria-labelledby="laboratory-title">
       <div class="wrap">
         <h2 id="laboratory-title">RCDS Interactive Laboratory</h2>
-        <p>Explore the finite computational examples from RCDS-001, RCDS-002, RCDS-003, RCDS-004, RCDS-005 and RCDS-006 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
+        <p>Explore bounded computational examples from RCDS-001 through RCDS-007 with your own inputs. The locally run ASP.NET Core application presents exact calculations from the shared C# engine, with editable inputs, presets and copyable reproducibility details.</p>
         <div class="grid two">
           <div>
             <h3>RCDS-001 &mdash; Guarded feedback explorer</h3>
@@ -284,6 +284,11 @@
             <p>Enter two scalar observations or a finite family of integer matrices. Inspect individual and joint outputs, exact ranks and common kernels, collision witnesses, and a finite kernel-preserving subfamily.</p>
             <p><a href="docs/investigations/RCDS-006.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/89">Independent review pending (#89)</a></p>
           </div>
+          <div>
+            <h3>RCDS-007 &mdash; Relational-clock explorer</h3>
+            <p>Sample the declared two-spin Page&ndash;Wootters instance at exact quarter turns: conditioning probability, conditional expectation, clock overlap and recurrence, zero-state shift and clock/rest swap. The supplied clock parameter and order are not derived.</p>
+            <p><a href="docs/investigations/RCDS-007.html">Investigation record</a> &middot; <a href="https://github.com/cdcavell/RCDS/issues/204">Independent review pending (#204)</a></p>
+          </div>
         </div>
         <p><strong>No installation?</strong> The <a href="docs/archived-finite-examples.html">archived finite examples</a> show eight exact laboratory outputs, a representative case and a failure or boundary case for each of the four investigations, recorded at tag <code>v0.0.0-alpha-5</code>. They are archived outputs for fixed inputs, not a calculator, not your own reproduction and not a proof.</p>
         <h3>Run locally</h3>
@@ -314,7 +319,7 @@ dotnet run --project src/RCDS.Web --launch-profile https</code></pre>
           <div>
             <h3>Current status</h3>
             <p>Early stage, established December 2026. Seven investigations are active and open for independent review. RCDS-001, RCDS-002, RCDS-003 and RCDS-006 have completed their bounded draft reproductions, with provisional draft arguments. RCDS-004 has completed its bounded draft reproduction, with provisional draft outcome <em>agrees</em>. RCDS-007 has completed its bounded O1&ndash;O5 draft under issue #203, with outcome <em>mixed</em>, and is open for review under issue #204. No original theorem, physical prediction or independently validated reproduction is claimed, and no independently validated findings are recorded.</p>
-            <p>The RCDS-specific C# code implements finite checks for six of the seven active investigations; no RCDS-007 computation is authorized. The local Interactive Laboratory presents the same six; the RCDS-002 explorer (issue #140) came after the alpha-5 release and the RCDS-004 explorer (issue #186) after the alpha-6 release. These finite examples do not prove the general mathematical statements, including the RCDS-001 stream-level claims. Gates, decisions and dates are in the <a href="research-status.html#current-priority">current priority</a>.</p>
+            <p>The RCDS-specific C# code and local Interactive Laboratory present bounded exact specimens for all seven active investigations. RCDS-007 was separately authorized after issue #203 and is limited to exact quarter turns in its declared two-spin instance. These finite examples do not prove the general mathematical statements, including the RCDS-001 stream-level claims or the RCDS-007 continuous identity and temporal interpretation. Gates, decisions and dates are in the <a href="research-status.html#current-priority">current priority</a>.</p>
             <p>The guiding line above is a research motivation, not a proved universal statement.</p>
           </div>
         </div>

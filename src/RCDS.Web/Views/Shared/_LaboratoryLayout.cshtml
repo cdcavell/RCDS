@@ -87,6 +87,14 @@
                         </ul>
                     </details>
                 </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-007" ? "lab-nav-active" : null)">RCDS-007 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds007" aria-current="@CurrentPage("Rcds007")">Relational clock</a></li>
+                        </ul>
+                    </details>
+                </li>
             </ul>
         </nav>
     </header>
@@ -126,6 +134,11 @@
                 <text>Finite-dimensional computational demonstration of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005 record</a>.</text>
             }
+            else if (specimen == "RCDS-007")
+            {
+                <text>Bounded exact quarter-turn illustration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-007.md">RCDS-007 record</a>; supplied clock data do not derive temporal order.</text>
+            }
             else
             {
                 <text>Finite computational demonstrations of the
@@ -133,8 +146,9 @@
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-002.md">RCDS-002</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-004.md">RCDS-004</a>,
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a> and
-                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> records.</text>
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a>,
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> and
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-007.md">RCDS-007</a> records.</text>
             }
             Calculations run in C# (RCDS.Core @RCDS.Web.Laboratory.LaboratoryFormat.CoreVersion). Inputs are included in the URL and may appear in browser history or request logs. Do not enter sensitive data.
         </p>
