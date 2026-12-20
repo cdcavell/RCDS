@@ -718,6 +718,25 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertIn("https://github.com/cdcavell/RCDS/issues/141", text)
         assert_internal_links_resolve(self, self.out, page)
 
+    def test_rcds004_packet(self) -> None:
+        page = "docs/rcds-004-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pinned = "https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md"
+        for anchor in ("definitions-and-assumptions", "term-clash-faithful", "proof-obligations", "bridge-premises",
+                       "outcomes", "l1-the-coordinate-condition-in-minkowski-space", "e1-reflexivity",
+                       "e2-transitivity", "e3-noncircularity", "e4-causal-set-and-condition-1", "e5-controls",
+                       "e6-finite-cases", "exact-validation-cases-for-e6-issue-184", "draft-outcome-for-e1e6",
+                       "limitations-and-open-steps", "pinned-sides", "declarations",
+                       "bridge-premises-for-this-comparison", "bridge-claims", "cases", "comparison-table",
+                       "outcome-provisional", "review-status"):
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/187"', html_text)
+        self.assertIn('href="rcds-004-review-packet.html"', self.html)
+        self.assertIn('href="docs/rcds-004-review-packet.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("not a claim of peer review or validation", html_text)
+        assert_internal_links_resolve(self, self.out, page)
+
     def test_rcds003_packet(self) -> None:
         page = "docs/rcds-003-review-packet.html"
         html_text = (self.out / page).read_text(encoding="utf-8")
