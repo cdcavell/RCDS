@@ -400,6 +400,8 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Structural-determination gate", planning)
         self.assertIn("not obtained only by choosing and numbering", planning)
         self.assertIn("standard Dedekind-infinite criterion", planning)
+        self.assertIn("converse from infinite to Dedekind-infinite is not provable", planning)
+        self.assertIn("countable choice suffices", planning)
         self.assertIn("RCDS-006 is the nearest existing RCDS investigation", planning)
         assert_internal_links_resolve(self, self.out, "docs/rcds-008-preliminary-definitions.html")
 
