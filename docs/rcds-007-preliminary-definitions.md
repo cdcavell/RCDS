@@ -215,7 +215,7 @@ This section records the bounded primary-source audit under [issue #201](https:/
 - **Metadata.** For every source, title, authors, journal data and correction status were checked against the [Crossref](https://api.crossref.org/) record of its DOI on 2026-12-20, and the arXiv abstract page was read for version, date and journal reference. No registered correction (Crossref `update-to` or `relation` entries) was found for any DOI in this section.
 - **Not accessible.** The APS full text of Page and Wootters (1983) answered HTTP 403 to automated access; this was not worked around. The Royal Society full text of Barbour and Bertotti (1982) is on a host outside the audit environment's allow-list and was not requested. Both are recorded below with Crossref metadata only, and **nothing in this section rests on their content**. *Superseded for Page and Wootters:* the maintainer later supplied the original, which is read in *Page and Wootters (1983): original read* below. *Superseded for Barbour and Bertotti:* also supplied later; see *Barbour and Bertotti (1982): original read*.
 - **Supplied leads and earlier drafts.** The leads named in issue #201 were used only as search terms. Four AI-assisted preliminary drafts posted on #201 on 2026-12-20 (their own disclosures name Microsoft 365 Copilot and Grok for the first two; the other two name no tool) were read as leads. Their claims were not adopted; every statement below was checked in the copy named, and where a draft's reading differs from the checked text this section follows the text.
-- **Status of every locator below:** unless a later subsection says otherwise, *AI-checked in the extracted text of the copy identified by checksum; not yet confirmed by the maintainer.* The maintainer confirmed the used locators in the maintainer-supplied copies on 2026-12-20, as recorded below. Paraphrases are careful paraphrases unless a phrase is in quotation marks. Neither the AI reading nor the maintainer's locator confirmation is independent review.
+- **Status of every locator below:** unless a later subsection says otherwise, *AI-checked in the extracted text of the copy identified by checksum; not yet confirmed by the maintainer.* The maintainer confirmed the used locators in the maintainer-supplied copies and in Connes–Rovelli arXiv v1 on 2026-12-20, as recorded below. Paraphrases are careful paraphrases unless a phrase is in quotation marks. Neither the AI reading nor the maintainer's locator confirmation is independent review.
 
 ### Source and locator table
 
@@ -236,6 +236,8 @@ This section records the bounded primary-source audit under [issue #201](https:/
 Classifications follow each source's own framing (for example *hypothesis*, *postulate*, *theorem*, *we argue*). They are not research-methodology claim classes.
 
 **Connes and Rovelli (arXiv v1).**
+
+**Locator status:** the maintainer confirmed the cited pages, sections, equations and footnote in the rendered arXiv v1 PDF on 2026-12-20. This confirms placement and transcription, not the cited theorems or the physical interpretation, and is not independent review.
 
 | Item | Paraphrase | Locator | As presented |
 | --- | --- | --- | --- |
@@ -512,7 +514,7 @@ No candidate is selected. Each is a conditional construction; none would count a
 
 ### Open items
 
-1. Maintainer check of the locators above against the identified arXiv copies.
+1. The maintainer confirmed the Connes–Rovelli arXiv v1 locators on 2026-12-20. Maintainer checks remain open for Höhn–Smith–Lock arXiv v3, Barbour–Foster–Ó Murchadha arXiv v3 and Isham arXiv v1.
 2. Both originals, Page and Wootters (1983) and Barbour and Bertotti (1982), were read on 2026-12-20 in maintainer-supplied copies (see above); the maintainer confirmed their pages and locators on 2026-12-20. This is locator confirmation, not independent review.
 3. The interaction conflict (N4): decided by the original for its derivation (non-interacting, p. 2890); Isham's paraphrase is recorded as a discrepancy. Smith and Ahmadi (2019), the interacting formulation that later sources cite, was not read.
 4. Höhn–Smith–Lock's claimed resolution of Kuchař's criticisms: not checked; Kuchař unread.
@@ -546,3 +548,5 @@ Drafted on 2026-12-14 with AI assistance (**Anthropic Claude**) at Christopher D
 **Revision (2026-12-20, issue #201, third follow-up):** recorded the Barbour and Bertotti (1982) original supplied by the maintainer, with AI assistance (**Anthropic Claude**): item table, comparison with the 2002 paper (ephemeris-time wording absent from 1982), an A1–A8 audit of the original (succession supplied by the curve, A2 used), and candidate T3 rebased on its §3. Earlier statements that the original was unread are kept and marked as superseded. Route dispositions, the bounded N1 finding and the other candidates are unchanged. Not yet reviewed by the maintainer.
 
 **Revision (2026-12-20, issue #201, fourth follow-up):** reviewed with AI assistance (**OpenAI Codex**) after the maintainer confirmed the pages and locators in the maintainer-supplied copies. The supplied-source status and open-item language now record that confirmation without treating it as independent review. The Barbour–Bertotti audit corrects A8 from *used* to *not used*: the paper's finiteness/closedness reservation and possible boundary conditions at spatial infinity are spatial scope premises, not a one-sided temporal boundary condition or entropy asymmetry. They are retained under *Other*. The target and source-uniqueness wording now distinguish the rate fixed by Eq. (3.4) from the locally inferred freedom of origin and orientation. No route disposition, bounded finding, candidate selection, claim class or investigation status changed.
+
+**Revision (2026-12-20, issue #201, fifth follow-up):** updated with AI assistance (**OpenAI Codex**) after the maintainer confirmed the cited Connes–Rovelli arXiv v1 pages, sections, equations and footnote from rendered pages. The confirmation covers locator placement and transcription only; it is not confirmation of the cited operator-algebra theorems, the thermal time hypothesis or its physical interpretation, and is not independent review. Locator checks remain open for the three other identified arXiv copies. No source paraphrase, route audit, finding, candidate, claim class or investigation status changed.
