@@ -63,7 +63,7 @@ public sealed class Rcds004LaboratoryTests
         Assert.Equal(new TwoCoordinateSequence(0, 2), result.Images[1]);
         Assert.Equal(new TwoCoordinateSequence(new ExactRational(-1, 1000), new ExactRational(2001, 1000)), result.Images[2]);
         Assert.Equal(
-            [Rcds004Separation.Null, Rcds004Separation.Spacelike, Rcds004Separation.Spacelike],
+            [MinkowskiSeparation.Null, MinkowskiSeparation.Spacelike, MinkowskiSeparation.Spacelike],
             result.Pairs.Select(pair => pair.Separation));
         Assert.True(result.ImagesAgree);
     }
@@ -76,7 +76,7 @@ public sealed class Rcds004LaboratoryTests
         Rcds004PairRow[] pairs = [.. result.Pairs];
         Assert.Equal((0, 1, ExactRational.FromInteger(-1), ExactRational.FromInteger(2)), (pairs[0].First, pairs[0].Second, pairs[0].SquaredInterval, pairs[0].SquaredDistance));
         Assert.Equal((0, 2, ExactRational.FromInteger(-1), new ExactRational(17, 4)), (pairs[1].First, pairs[1].Second, pairs[1].SquaredInterval, pairs[1].SquaredDistance));
-        Assert.Equal((Rcds004Separation.Spacelike, new ExactRational(1, 2), new ExactRational(5, 4)), (pairs[2].Separation, pairs[2].SquaredInterval, pairs[2].SquaredDistance));
+        Assert.Equal((MinkowskiSeparation.Spacelike, new ExactRational(1, 2), new ExactRational(5, 4)), (pairs[2].Separation, pairs[2].SquaredInterval, pairs[2].SquaredDistance));
         Assert.Equal(new TwoCoordinateSequence(new ExactRational(1, 2), 2), result.Images[2]);
     }
 
@@ -88,7 +88,7 @@ public sealed class Rcds004LaboratoryTests
         Assert.Equal(FiniteRelation.FromRows("10", "01"), result.Induced);
         Assert.Equal([new Rcds004LexicographicMismatch(1, 0, false, true)], result.LexicographicMismatches);
         Assert.Empty(result.Alexandroff);
-        Assert.Equal(Rcds004Separation.Spacelike, Assert.Single(result.Pairs).Separation);
+        Assert.Equal(MinkowskiSeparation.Spacelike, Assert.Single(result.Pairs).Separation);
     }
 
     [Fact]
@@ -141,9 +141,9 @@ public sealed class Rcds004LaboratoryTests
     [Fact]
     public void Describe_NamesEverySeparation()
     {
-        Assert.Equal("timelike", Rcds004Laboratory.Describe(Rcds004Separation.Timelike));
-        Assert.Equal("null", Rcds004Laboratory.Describe(Rcds004Separation.Null));
-        Assert.Equal("spacelike", Rcds004Laboratory.Describe(Rcds004Separation.Spacelike));
-        Assert.Throws<ArgumentOutOfRangeException>(() => Rcds004Laboratory.Describe((Rcds004Separation)7));
+        Assert.Equal("timelike", Rcds004Laboratory.Describe(MinkowskiSeparation.Timelike));
+        Assert.Equal("null", Rcds004Laboratory.Describe(MinkowskiSeparation.Null));
+        Assert.Equal("spacelike", Rcds004Laboratory.Describe(MinkowskiSeparation.Spacelike));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Rcds004Laboratory.Describe((MinkowskiSeparation)7));
     }
 }

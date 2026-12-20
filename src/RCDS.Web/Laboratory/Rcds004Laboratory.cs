@@ -66,7 +66,7 @@ public static class Rcds004Laboratory
                         j,
                         dt,
                         dx,
-                        Classify(dt, dx),
+                        MinkowskiCausalOrder.ClassifySeparation(events[i], events[j]),
                         induced.Holds(i, j),
                         induced.Holds(j, i),
                         NullCoordinateBridge.SquaredInterval(events[i], events[j]),
@@ -126,20 +126,13 @@ public static class Rcds004Laboratory
     /// <summary>A short name for a separation.</summary>
     /// <param name="separation">The separation.</param>
     /// <returns><c>timelike</c>, <c>null</c> or <c>spacelike</c>.</returns>
-    public static string Describe(Rcds004Separation separation) => separation switch
+    public static string Describe(MinkowskiSeparation separation) => separation switch
     {
-        Rcds004Separation.Timelike => "timelike",
-        Rcds004Separation.Null => "null",
-        Rcds004Separation.Spacelike => "spacelike",
+        MinkowskiSeparation.Timelike => "timelike",
+        MinkowskiSeparation.Null => "null",
+        MinkowskiSeparation.Spacelike => "spacelike",
         _ => throw new ArgumentOutOfRangeException(nameof(separation), separation, "Unknown separation."),
     };
-
-    private static Rcds004Separation Classify(ExactRational dt, ExactRational dx)
-    {
-        ExactRational absT = dt.Abs;
-        ExactRational absX = dx.Abs;
-        return absT > absX ? Rcds004Separation.Timelike : absT == absX ? Rcds004Separation.Null : Rcds004Separation.Spacelike;
-    }
 
     private static Rcds004EventSetSummary Summarize(IReadOnlyList<MinkowskiEvent> events)
     {

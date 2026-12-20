@@ -2,19 +2,6 @@ using RCDS.Core.Rcds004;
 
 namespace RCDS.Web.Laboratory;
 
-/// <summary>The causal character of an ordered pair of distinct events of <c>𝕃²</c>, read from <c>Δt</c> and <c>Δx</c>.</summary>
-public enum Rcds004Separation
-{
-    /// <summary><c>|Δt| &gt; |Δx|</c>.</summary>
-    Timelike,
-
-    /// <summary><c>|Δt| = |Δx| ≠ 0</c>: the events lie on a common null line.</summary>
-    Null,
-
-    /// <summary><c>|Δt| &lt; |Δx|</c>.</summary>
-    Spacelike,
-}
-
 /// <summary>One unordered pair <c>i &lt; j</c> of events with its causal and bridge data.</summary>
 /// <param name="First">The index <c>i</c>.</param>
 /// <param name="Second">The index <c>j</c>.</param>
@@ -30,7 +17,7 @@ public sealed record Rcds004PairRow(
     int Second,
     ExactRational DeltaT,
     ExactRational DeltaX,
-    Rcds004Separation Separation,
+    MinkowskiSeparation Separation,
     bool FirstPrecedes,
     bool SecondPrecedes,
     ExactRational SquaredInterval,
