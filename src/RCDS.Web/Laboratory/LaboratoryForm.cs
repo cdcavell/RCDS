@@ -436,6 +436,23 @@ public sealed class LaboratoryForm
             && Record(field, parser(text!, label, out value, out string? error), error);
     }
 
+    /// <summary>Reads a required field with an explicit character bound and parses it with a specimen parser (used by the RCDS-004 explorer).</summary>
+    /// <typeparam name="T">The parsed type.</typeparam>
+    /// <param name="field">The field name.</param>
+    /// <param name="label">The label used in error messages.</param>
+    /// <param name="maxCharacters">The largest accepted field length.</param>
+    /// <param name="parser">The parser, which returns an actionable error on rejection.</param>
+    /// <param name="value">The parsed value, when accepted.</param>
+    /// <returns><see langword="true"/> when the field holds an accepted value.</returns>
+    public bool TryParse<T>(string field, string label, int maxCharacters, LaboratoryParser<T> parser, out T? value)
+    {
+        ArgumentNullException.ThrowIfNull(parser);
+
+        value = default;
+        return TryRead(field, label, maxCharacters, out string? text)
+            && Record(field, parser(text!, label, out value, out string? error), error);
+    }
+
     /// <summary>
     /// Reads an optional field and parses it with a specimen parser. An absent or blank field means that no value was
     /// supplied, and is accepted with <paramref name="supplied"/> set to <see langword="false"/>.

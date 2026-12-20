@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RCDS.Core.Rcds002;
 using RCDS.Core.Rcds003;
+using RCDS.Core.Rcds004;
 using RCDS.Web.Laboratory;
 using RCDS.Web.Models;
 
@@ -9,13 +10,13 @@ namespace RCDS.Web.Controllers;
 
 /// <summary>
 /// RCDS interactive laboratory: a landing page, the RCDS-001 guarded feedback explorer (issue #121), the RCDS-002 Freyd
-/// interval explorer (issue #140), the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint
+/// interval explorer (issue #140), the RCDS-004 finite causal-set explorer (issue #186), the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint
 /// observation explorer (Stage 3, issue #94) and the RCDS-003 fixed-point explorer (Stage 4, issue #105).
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
-/// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>, <see cref="Rcds002Laboratory"/>,
+/// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>, <see cref="Rcds002Laboratory"/>, <see cref="Rcds004Laboratory"/>,
 /// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/> and <see cref="Rcds003Laboratory"/>, which call RCDS.Core. The views only present
 /// results.
 /// </remarks>
@@ -665,6 +666,77 @@ public sealed class LaboratoryController : Controller
             Form = form,
             Result = result,
             Reproducibility = Rcds002Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Displays the RCDS-004 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds004")]
+    public IActionResult Rcds004() => View();
+
+    /// <summary>Finite causal-set explorer: induced relation, E1–E3, Alexandroff sets, condition (1) and the null-coordinate images (E6; B-1 to B-3, BC-4, BC-5).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds004/CausalSet")]
+    public IActionResult CausalSet()
+    {
+        var form = new LaboratoryForm(Request.Query, ["events", "order"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds004CausalSetResult> { Form = form });
+        }
+
+        bool valid = form.TryParse("events", "Events F", Rcds004Limits.MaxEventCharacters, Rcds004InputParser.TryParseEvents, out MinkowskiEvent[]? events);
+        if (!valid)
+        {
+            form.Retain("order", "Claimed order");
+            return View(new LaboratoryPageViewModel<Rcds004CausalSetResult> { Form = form });
+        }
+
+        int size = events!.Length;
+        valid = form.TryParseOptional(
+            "order",
+            "Claimed order",
+            (text, label, out value, out error) => Rcds004InputParser.TryParseRelation(text, label, size, out value, out error),
+            out FiniteRelation? claimed,
+            out _);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds004CausalSetResult> { Form = form });
+        }
+
+        Rcds004CausalSetResult result = Rcds004Laboratory.CausalSet(events, claimed);
+        return View(new LaboratoryPageViewModel<Rcds004CausalSetResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds004Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>Order-isomorphism explorer for two finite event sets (E5(iii)).</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds004/Isomorphism")]
+    public IActionResult Isomorphism()
+    {
+        var form = new LaboratoryForm(Request.Query, ["first", "second"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds004IsomorphismResult> { Form = form });
+        }
+
+        bool valid = form.TryParse("first", "Set F", Rcds004Limits.MaxEventCharacters, Rcds004InputParser.TryParseEvents, out MinkowskiEvent[]? first);
+        valid &= form.TryParse("second", "Set F′", Rcds004Limits.MaxEventCharacters, Rcds004InputParser.TryParseEvents, out MinkowskiEvent[]? second);
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds004IsomorphismResult> { Form = form });
+        }
+
+        Rcds004IsomorphismResult result = Rcds004Laboratory.Isomorphism(first!, second!);
+        return View(new LaboratoryPageViewModel<Rcds004IsomorphismResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds004Reproducibility.For(RequestFor(form), result),
         });
     }
 

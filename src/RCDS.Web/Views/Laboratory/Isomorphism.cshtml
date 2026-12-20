@@ -1,0 +1,100 @@
+@model LaboratoryPageViewModel<Rcds004IsomorphismResult>
+@{
+    ViewData["Title"] = "Order isomorphism of finite causal sets";
+    ViewData["Specimen"] = "RCDS-004";
+    Rcds004IsomorphismResult? result = Model.Result;
+    string eventsHint = $"Events t, x separated by ; or a new line, at most {Rcds004Limits.MaxEvents} distinct events. Coordinates are integers p or fractions p/q with |p| ≤ {Rcds004Limits.MaxNumerator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)} and 1 ≤ q ≤ {Rcds004Limits.MaxDenominator.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)}.";
+    string basePath = Url.Content("~/Laboratory/Rcds004/Isomorphism");
+    string Preset(string first, string second) =>
+        basePath + "?first=" + Uri.EscapeDataString(first) + "&second=" + Uri.EscapeDataString(second);
+    string? firstError = Model.ErrorFor("first");
+    string? secondError = Model.ErrorFor("second");
+}
+<p class="eyebrow">RCDS-004 · Explorer B</p>
+<h1>Order isomorphism of finite causal sets</h1>
+<p class="lead">
+    Enter two finite event sets F and F′ of 𝕃<sup>2</sup>. The laboratory computes both induced orders and searches every bijection for an order
+    isomorphism F → F′. Control E5(iii) shows that condition (1) records order only: order-isomorphic sets can sit at positions that no isometry relates.
+    As a finite invariant, the page also lists each set's squared intervals −Δt² + Δx² over all pairs.
+</p>
+<p class="lab-sources">
+    Record: <a href="@LaboratoryLinks.Rcds004Section("e5-controls")">E5(iii)</a>,
+    <a href="@LaboratoryLinks.Rcds004Section("exact-validation-cases-for-e6-issue-184")">E6 cases</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds004/Isomorphism" novalidate>
+    <div class="lab-field-row">
+        @foreach ((string name, string label, string fallback, string? error) in new[] { ("first", "Set F", "0, 0; 1, 0", firstError), ("second", "Set F′", "0, 0; 2, 0", secondError) })
+        {
+            <div class="lab-field@(error is null ? string.Empty : " lab-field-invalid")">
+                <label for="@name">@label</label>
+                <p class="lab-hint" id="@(name)-hint">@eventsHint</p>
+                @if (error is not null)
+                {
+                    <p class="lab-field-error" id="@(name)-error">@error</p>
+                }
+                <textarea id="@name" name="@name" rows="3" autocomplete="off" spellcheck="false"
+                          maxlength="@Rcds004Limits.MaxEventCharacters"
+                          aria-describedby="@(error is null ? name + "-hint" : name + "-hint " + name + "-error")"
+                          aria-invalid="@(error is null ? "false" : "true")">@Model.ValueOf(name, fallback)</textarea>
+            </div>
+        }
+    </div>
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds004/Isomorphism">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Presets from the record</h2>
+    <ul>
+        <li><a href="@Preset("0, 0; 1, 0", "0, 0; 2, 0")">E5(iii): two-element chains with time separations 1 and 2 are order isomorphic</a></li>
+        <li><a href="@Preset("0, 0; 1, -1/2; 1, 1/2; 2, 0", "0, 0; 2, -1; 2, 1; 4, 0")">Two diamonds of different sizes: order isomorphic, different squared intervals</a></li>
+        <li><a href="@Preset("0, 0; 1, 0; 2, 1/2", "0, 0; 0, 1; 1/2, 3")">E6 chain against the E6 antichain: not order isomorphic</a></li>
+        <li><a href="@Preset("0, 0; 1, 0", "0, 0; 1, 0; 2, 0")">Different sizes: no bijection exists</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p class="lab-verdict @(result.Isomorphism is null ? "lab-neutral" : "lab-pass")">
+            <strong>@(result.Isomorphism is int[] map
+                ? "Order isomorphic: " + string.Join(", ", map.Select((image, i) => $"{i} ↦ {image}")) + "."
+                : result.SameSize ? "Not order isomorphic: no bijection preserves and reflects the order." : "Not order isomorphic: the sets have different sizes.")</strong>
+            @if (result.Isomorphism is not null)
+            {
+                @(result.SameSquaredIntervals
+                    ? "The squared-interval multisets are equal; that is consistent with an isometry but does not establish one."
+                    : "The squared-interval multisets differ, so no map preserving −Δt² + Δx² between all pairs carries F onto F′: the causal sets agree while the positions do not.")
+            }
+        </p>
+        <dl class="lab-values">
+            <dt>Induced order on F</dt>
+            <dd>@Rcds004Laboratory.Rows(result.First.Induced)</dd>
+            <dt>Induced order on F′</dt>
+            <dd>@Rcds004Laboratory.Rows(result.Second.Induced)</dd>
+            <dt>Sorted squared intervals of F</dt>
+            <dd>(@string.Join(", ", result.First.SquaredIntervals))</dd>
+            <dt>Sorted squared intervals of F′</dt>
+            <dd>(@string.Join(", ", result.Second.SquaredIntervals))</dd>
+        </dl>
+        <ul class="lab-notes">
+            <li>The search tries every bijection of at most @Rcds004Limits.MaxEvents elements. An order isomorphism is a finite fact about the two entered sets only.</li>
+            <li>The record's E5(iii) argument compares time separations, not squared intervals. Squared intervals are shown as an exact invariant that can be computed for every pair.</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>Only finite sets of 1+1 dimensional Minkowski space with exact rational coordinates; no isometry of 𝕃<sup>2</sup> is searched for or constructed.</li>
+        <li>Order isomorphism says nothing about faithful embeddings, dimension, volume or geometry, which the letter's conditions (2) and (3) and its conjectures concern.</li>
+    </ul>
+</section>

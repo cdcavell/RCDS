@@ -56,6 +56,16 @@
                 </li>
                 <li>
                     <details class="lab-nav-dropdown" name="laboratory-explorers">
+                        <summary class="@(specimen == "RCDS-004" ? "lab-nav-active" : null)">RCDS-004 explorer</summary>
+                        <ul>
+                            <li><a href="~/Laboratory/Rcds004" aria-current="@CurrentPage("Rcds004")">Overview</a></li>
+                            <li><a href="~/Laboratory/Rcds004/CausalSet" aria-current="@CurrentPage("CausalSet")">Finite causal sets</a></li>
+                            <li><a href="~/Laboratory/Rcds004/Isomorphism" aria-current="@CurrentPage("Isomorphism")">Order isomorphism</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="lab-nav-dropdown" name="laboratory-explorers">
                         <summary class="@(specimen == "RCDS-005" ? "lab-nav-active" : null)">RCDS-005 explorer</summary>
                         <ul>
                             <li><a href="~/Laboratory/Rcds005" aria-current="@CurrentPage("Rcds005")">Overview</a></li>
@@ -101,6 +111,11 @@
                 <text>Finite demonstration of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003 record</a>; finite checks do not establish universal properties.</text>
             }
+            else if (specimen == "RCDS-004")
+            {
+                <text>Finite demonstration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-004.md">RCDS-004 record</a>; finite event sets do not establish E1–E4, the bridge claims or any physical claim.</text>
+            }
             else if (specimen == "RCDS-006")
             {
                 <text>Finite-dimensional exact linear demonstration of the
@@ -117,6 +132,7 @@
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-001.md">RCDS-001</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-002.md">RCDS-002</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-003.md">RCDS-003</a>,
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-004.md">RCDS-004</a>,
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-005.md">RCDS-005</a> and
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-006.md">RCDS-006</a> records.</text>
             }
