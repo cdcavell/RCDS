@@ -19,7 +19,7 @@ with $A_r(\tau)=e^{iH_r\tau}A_re^{-iH_r\tau}$ and $\rho_r=\operatorname{tr}_c(P_
 
 The target type is a **local clock reading used as an ordering variable for conditional dynamics**. This is the candidate **T2** from the [issue #201 decision packet](../rcds-007-preliminary-definitions.md#t2-pagewootters-conditional-expectation-in-clock-time-non-interacting-clock), selected by the maintainer under issue #202. It is a conditional construction, the question labelled M3 in the [planning matrix](../rcds-007-preliminary-definitions.md#candidate-question-matrix), not an order-free derivation. The factorization into clock and rest, the clock Hamiltonian flow parameter $\tau$, the coordinate-time parameter $t$ used for stationarity and averaging, the stationary constraint, the non-interaction assumption, the clock choice and the zero state are declared inputs. The investigation does not claim to derive temporal order, duration, global time or an arrow of time.
 
-A positive, negative, mixed or inconclusive outcome is acceptable. Activation established no result, and every obligation below started **Open**. **Superseded current status:** issue #203 now supplies provisional draft dispositions for O1–O5; no disposition is independently reviewed or accepted.
+A positive, negative, mixed or inconclusive outcome is acceptable. Activation established no result, and every obligation below started **Open**. **Current status (supersedes the activation note above):** issue #203 now supplies provisional draft dispositions for O1–O5; no disposition is independently reviewed or accepted.
 
 ### Authorization and boundary
 
@@ -264,11 +264,11 @@ The controls are applied without changing the declared target:
    E_\delta(J_{2x}\mid\tau)=\frac12\sin\!\left(\omega(\tau+\delta)\right).
    $$
    The origin of the conditional phase is therefore chosen, not derived.
-3. **Clock/rest choice.** If particle 2 is chosen as clock with the same $\lvert+x\rangle$ zero state, the conditional zero state of particle 1 is $\lvert s_0\rangle=(\lvert\uparrow\rangle+i\lvert\downarrow\rangle)/\sqrt2$, so
+3. **Clock/rest choice.** If particle 2 is chosen as clock with the same $\lvert+x\rangle$ zero state, the tested rest observable correspondingly changes from $J_{2x}$ to $J_{1x}$. The conditional zero state of particle 1 is $\lvert s_0\rangle=(\lvert\uparrow\rangle+i\lvert\downarrow\rangle)/\sqrt2$, so
    $$
    E_{2\text{ as clock}}(J_{1x}\mid\tau)=-\frac12\sin(\omega\tau).
    $$
-   At $\tau_\ast$ this is $-\tfrac12$, whereas the declared clock choice gives $+\tfrac12$. The conditional prediction depends on the clock/rest split.
+   At $\tau_\ast$ this is $-\tfrac12$, whereas the declared clock choice gives $+\tfrac12$. This control changes both the clock subsystem and the rest observable; the opposite sign follows from the relative phase $i$ in the declared state, not from clock selection alone. The conditional prediction depends on the clock/rest split.
 4. **Reading uniqueness.** $P_{\tau+2\pi/\omega}=P_\tau$, and the conditional expectation has the same period. The formula is consistent, but the physical reading does not uniquely recover a real label or a global position in a linear sequence.
 5. **Exact-identity failure.** No failure, interaction, approximation or ideal-clock limit is required in the declared instance. The source-wording tension recorded under O2 remains a review question; it does not enter the displayed algebra.
 
@@ -333,12 +333,12 @@ The declared $n=2$, $j=\tfrac12$ state is a local stationary instance inside the
 | Source locator placement and transcription | Christopher D. Cavell (maintainer; not independent review) | 2026-12-20 | Confirmed for the relied-on Page–Wootters copy and locators |
 | Activation target and scope authorization | Christopher D. Cavell (maintainer; not independent review) | 2026-12-20 | Selected T2 and authorized the bounded activation under issue #202; this is scope approval, not mathematical review |
 | Obligation design | None | — | Not reviewed |
-| Mathematical reproduction O1–O5 | OpenAI Codex (AI-assisted drafting; not independent review) | 2026-12-20 | Provisional draft arguments and mixed outcome recorded under issue #203; maintainer completion decision pending |
+| Mathematical reproduction O1–O5 | None | — | Draft only (AI-assisted, issue #203); not reviewed; maintainer completion decision pending |
 | Independent human review | None | — | Conditional under issue #204 |
 
 ## Manuscript sections
 
-None for the issue #203 draft. Living-preprint revision 19 records activation status only. This issue does not authorize synthesis; any later reconciliation must preserve the provisional classifications, mixed outcome and source-wording tension.
+None for the issue #203 draft. Living-preprint revision 19 is an older, activation-only snapshot that predates the issue #203 draft and is not authoritative for the current obligation status. This issue does not authorize synthesis; any later reconciliation must preserve the provisional classifications, mixed outcome and source-wording tension.
 
 ## Revision history
 

@@ -16,7 +16,7 @@ For a review of one proof obligation at the immutable alpha-5 release commit, se
 | RCDS-004 | [Causal orders and spacetime](RCDS-004.md) | None (activated after alpha-5; not in the packet). See the separate [RCDS-004 review packet](../rcds-004-review-packet.md) (#187) |
 | RCDS-005 | [Ordered Hilbert-space unfolding](RCDS-005.md) | [Card](../alpha-5-review-packet.md#rcds-005-evenodd-splitting-not-an-asserted-endofunctor). See the current [RCDS-005 review packet](../rcds-005-review-packet.md) (#21) |
 | RCDS-006 | [Observation and horizons](RCDS-006.md) | [Card](../alpha-5-review-packet.md#rcds-006-joint-linear-observation-not-an-asserted-endofunctor). See the current [RCDS-006 review packet](../rcds-006-review-packet.md) (#89) |
-| RCDS-007 | [Relational time](RCDS-007.md) | None (activated after alpha-5; one bounded Page–Wootters reproduction authorized under #203; all obligations open) |
+| RCDS-007 | [Relational time](RCDS-007.md) | None (activated after alpha-5; provisional draft arguments for O1–O5 under #203; draft outcome *mixed*; maintainer completion decision and independent review pending) |
 
 ## Record template
 

@@ -414,6 +414,7 @@ class LivingPreprintTests(unittest.TestCase):
             r"(?s)<tr>\s*<td>O3</td>(?:(?!</tr>).)*<td>Resolved in draft.*?</td>(?:(?!</tr>).)*</tr>",
         )
         self.assertIn("not independently reviewed", record.lower())
+        self.assertNotIn("proved", record.lower())
 
 
 class HomepageTests(unittest.TestCase):
