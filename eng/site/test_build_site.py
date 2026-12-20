@@ -405,6 +405,8 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("draft outcome <em>mixed</em>", record)
         self.assertIn("open for independent human review", record)
         self.assertIn("issue #204", record)
+        self.assertIn('id="o2-exact-reproduction-of-eqs-25-29"', record)
+        self.assertIn('href="#o2-exact-reproduction-of-eqs-25-29"', record)
         for obligation in (1, 2, 4, 5):
             self.assertRegex(
                 record,
@@ -492,11 +494,16 @@ class HomepageTests(unittest.TestCase):
         start = self.html.index('id="start-here"')
         end = self.html.index("</section>", start)
         section = self.html[start:end]
+        readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+        readme_section = readme[readme.index("## Start here"):readme.index("### Review route")]
         self.assertIn("do not share one functor", section)
         for record, review in (("RCDS-001", 122), ("RCDS-002", 141), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89), ("RCDS-007", 204)):
             self.assertIn(f'href="docs/investigations/{record}.html"', section)
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
+            self.assertIn(f"docs/investigations/{record}.md", readme_section)
+            self.assertIn(f"https://github.com/cdcavell/RCDS/issues/{review}", readme_section)
         self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 6)
+        self.assertEqual(readme_section.count("**Provisional draft outcome.**"), 6)
 
     def test_fifteen_minute_review_routes(self) -> None:
         """Issue #146: four pinned routes near the top of the homepage and README, checked against the packet."""
@@ -535,6 +542,11 @@ class HomepageTests(unittest.TestCase):
                 self.assertIn(prerequisite, text)
         self.assertIn('href="docs/alpha-5-review-packet.html#how-to-submit-a-review"', section)
         self.assertIn("(docs/alpha-5-review-packet.md#how-to-submit-a-review)", readme_section)
+        rcds007_o2 = "https://github.com/cdcavell/RCDS/blob/bac8439f53dc884d872e35a0141e6954aefebb09/docs/investigations/RCDS-007.md#o2-exact-reproduction-of-eqs-25-29"
+        for page, text in (("index.html", section), ("README.md", readme_section)):
+            with self.subTest(page=page, record="RCDS-007"):
+                self.assertIn(rcds007_o2, text)
+                self.assertIn("https://github.com/cdcavell/RCDS/issues/204", text)
 
     def test_internal_links_and_anchors_resolve(self) -> None:
         for page in ("index.html", "docs/software-laboratory.html"):
@@ -844,7 +856,7 @@ class IndependentReviewTests(unittest.TestCase):
         for anchor in ("checked-source-and-locator-authority", "source-definitions-and-declared-inputs",
                        "local-conventions-fixed-before-execution", "declared-finite-instance-for-issue-203",
                        "target-relative-a1a8-map", "prior-literature",
-                       "o1-instance-hypotheses-types-and-denominator", "o2-exact-reproduction-of-eqs-2529",
+                       "o1-instance-hypotheses-types-and-denominator", "o2-exact-reproduction-of-eqs-25-29",
                        "o3-a2-and-the-status-of-order", "o4-readings-resolution-and-recurrence",
                        "o5-negative-controls-and-draft-outcome", "claim-classification-and-stopping-point",
                        "counterexamples-and-failed-approaches", "limitations-and-open-steps", "review-status"):

@@ -21,6 +21,8 @@ You do not need to read the whole programme, install anything or run any softwar
 
 **RCDS-002 G3: the interval fixed point.** Background: elementary category theory, pushouts of sets, isomorphisms and commuting endpoint squares. Read [definitions](https://github.com/cdcavell/RCDS/blob/f4b8594c9d176745653d5eb707d5103fb7f588cd/docs/investigations/RCDS-002.md#definitions-and-assumptions) and [Lemma P](https://github.com/cdcavell/RCDS/blob/f4b8594c9d176745653d5eb707d5103fb7f588cd/docs/investigations/RCDS-002.md#lemma-p-the-pushout), then check [G3](https://github.com/cdcavell/RCDS/blob/f4b8594c9d176745653d5eb707d5103fb7f588cd/docs/investigations/RCDS-002.md#g3-the-interval-coalgebra-is-a-fixed-point): the doubling map and its inverse, both endpoint squares, and the distinction between a fixed point and terminality. See the [RCDS-002 packet](docs/rcds-002-review-packet.md#choose-an-obligation) and [#141](https://github.com/cdcavell/RCDS/issues/141).
 
+**RCDS-007 O2: the Page–Wootters conditional identity.** Background: finite-dimensional quantum mechanics, density operators, tensor products, partial traces and spin-$\tfrac12$ systems. Read the [declared instance](https://github.com/cdcavell/RCDS/blob/bac8439f53dc884d872e35a0141e6954aefebb09/docs/investigations/RCDS-007.md#declared-finite-instance-for-issue-203) and [O1](https://github.com/cdcavell/RCDS/blob/bac8439f53dc884d872e35a0141e6954aefebb09/docs/investigations/RCDS-007.md#o1-instance-hypotheses-types-and-denominator), then check [O2 at the pinned commit](https://github.com/cdcavell/RCDS/blob/bac8439f53dc884d872e35a0141e6954aefebb09/docs/investigations/RCDS-007.md#o2-exact-reproduction-of-eqs-25-29): every trace and commutation step, the stationarity and non-interaction hypotheses, signs, and whether the p. 2890 source-text tension hides a missing premise. See the [RCDS-007 packet](docs/rcds-007-review-packet.md#choose-a-part) and [#204](https://github.com/cdcavell/RCDS/issues/204).
+
 **Steps.**
 
 1. Pick one obligation: a route above or any row of the applicable packet.
@@ -70,6 +72,13 @@ The working question is whether a structure can be described by reversible recur
 - **Provisional draft outcome.** The family separates all states exactly when its common kernel is zero (P1); a finite subfamily of at most $\dim V - \dim K$ maps keeps exactly the same common kernel (P2); maps that are each non-injective can be jointly injective (P3). A nonzero common kernel means no subfamily separates states, and the finite-dimension hypothesis cannot be dropped (counterexamples).
 - **Not shown.** Set-theoretic or nonlinear observation, recovery as a separate target, approximate or stable recovery, operational observation, causal boundaries or physical horizons. No RCDS-005 result is imported.
 - **Record and review.** [RCDS-006 record](docs/investigations/RCDS-006.md) · [review packet](docs/rcds-006-review-packet.md) · independent review open in [issue #89](https://github.com/cdcavell/RCDS/issues/89) · [construction diagram](docs/alpha-5-review-packet.md#diagram-rcds-006-common-kernel-and-finite-reduction)
+
+### RCDS-007: one finite relational clock
+
+- **Construction.** One declared two-spin instance of Page and Wootters (1983): particle 1 is a non-interacting clock, particle 2 is the rest subsystem, and the conditional expectation is tested at one clock reading. The clock/rest split, Hamiltonians, stationary state, zero state, parameter and orientation are supplied inputs.
+- **Provisional draft outcome.** *Mixed.* The conditional identity in Eqs. (25)–(29) holds exactly in the declared instance. The clock-reading projectors are cyclic and generically nonorthogonal, so they do not construct a global linear temporal order; A2 is not derived.
+- **Not shown.** An interacting or ideal clock, an order-free derivation, global time, duration, an arrow of time, quantum gravity, physical validation or novelty. No computation or result from another RCDS investigation is imported.
+- **Record and review.** [RCDS-007 record](docs/investigations/RCDS-007.md) · [review packet](docs/rcds-007-review-packet.md) · independent review open in [issue #204](https://github.com/cdcavell/RCDS/issues/204)
 
 ### Review route
 
