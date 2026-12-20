@@ -326,7 +326,7 @@ The declared $n=2$, $j=\tfrac12$ state is a local stationary instance inside the
 2. Keep every source-based classification provisional. Obtain independent human source, formal, non-circularity and classification review under issue #204 using the [commit-pinned packet](../rcds-007-review-packet.md).
 3. The p. 2890 “stationary observable” wording conflict requires particular source and formal review; it is not resolved by relabelling the operator.
 4. **Superseded authorization status:** no computation was authorized or needed for the issue #203 draft. The maintainer [separately authorized the later bounded laboratory specimen](https://github.com/cdcavell/RCDS/pull/215#issuecomment-7891273485) on 2026-12-20; it is illustrative and does not change the draft.
-5. The living preprint remains at activation-only revision 19. Any synthesis of this draft outcome requires its own reconciliation step.
+5. **Superseded 2026-12-20:** living-preprint revision 19 was the activation-only snapshot. Revision 20 now synthesizes this draft outcome under the boundary recorded in [Manuscript sections](#manuscript-sections).
 
 ## Review status
 
@@ -340,7 +340,7 @@ The declared $n=2$, $j=\tfrac12$ state is a local stationary instance inside the
 
 ## Manuscript sections
 
-None for the issue #203 draft. Living-preprint revision 19 is an older, activation-only snapshot that predates the issue #203 draft and is not authoritative for the current obligation status. This issue does not authorize synthesis; any later reconciliation must preserve the provisional classifications, mixed outcome and source-wording tension.
+Living-preprint [§10, *Relational time: RCDS-007*](../paper/preprint.md#10-relational-time-rcds-007), revision 20, reconciles the completed issue #203 draft from this record. It preserves the provisional classifications, *mixed* outcome, supplied-order boundary, recurrence and choice controls, source-wording tension, exclusions and independent-review gate. The preprint is a synthesis; this record remains authoritative.
 
 ## Revision history
 
@@ -351,3 +351,4 @@ None for the issue #203 draft. Living-preprint revision 19 is an older, activati
 | 2026-12-20 | Issue #203 draft execution, prepared with OpenAI Codex assistance at the maintainer's request. Declares one $n=2$, $j=\tfrac12$ zero-energy instance; gives exact draft dispositions for O1–O5; reproduces Eqs. (25)-(29) with $E(J_{2x}\mid\pi/(2\omega))=\tfrac12$; resolves A2 as not derived; derives the clock overlap and projector recurrence; and records zero-event, origin, clock-choice and uniqueness controls. Draft outcome *mixed*: the identity holds, while the readings are cyclic, nonorthogonal and do not supply global linear temporal order. The p. 2890 “stationary observable” wording is retained as a source-text tension. All classifications are provisional; maintainer completion and independent review remain pending; no computation or preprint synthesis is added. |
 | 2026-12-20 | Issue #204 review preparation, added with OpenAI Codex assistance at the maintainer's request after #203 closed as completed and PR #213 merged at `bac8439f`. Adds the commit-pinned review packet and opens the four required independent-review scopes. No argument, classification, outcome, preprint text or independent-review result changes. |
 | 2026-12-20 | After PR #214 merged the issue #204 review preparation, the maintainer [separately authorized an RCDS-007 Interactive Laboratory specimen](https://github.com/cdcavell/RCDS/pull/215#issuecomment-7891273485). Added with OpenAI Codex assistance: exact bounded quarter-turn calculations for O1, O2, O4 and O5, with the supplied-order boundary and independent-review gate explicit. The earlier issue #203 no-computation statement remains historical; no argument, classification, outcome, source disposition or review result changes. |
+| 2026-12-20 | Living-preprint revision 20 reconciliation, prepared with OpenAI Codex assistance at the maintainer's request. Adds the concise RCDS-007 synthesis, O1–O5 claim-evidence rows, provisional *mixed* outcome, supplied-order boundary, recurrence and choice controls, source-wording tension, exact bounded laboratory illustration and limits. No argument, classification, outcome or review status changes; this record remains authoritative and independent review #204 remains open. |

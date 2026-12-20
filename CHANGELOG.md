@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- Living preprint revision 20 reconciles RCDS-007 with its completed bounded issue #203 draft: a new relational-time section summarizes the declared two-spin instance, O1–O5, the provisional *mixed* outcome, supplied-order boundary, recurrence and choice controls, retained source-wording tension, bounded laboratory illustration and exclusions. The claim-evidence crosswalk gains O1–O5 rows pinned to `25001ea`; the RCDS-007 record links back to the synthesis, and the working-paper guide now names all seven independent-review gates. No argument, classification, outcome or review status changes; issue #204 remains open. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
+
 ## [0.0.0-alpha-8] - 2026-12-20
 
 RCDS-007 relational time: the bounded primary-source audit and route comparison, maintainer selection and activation of one Page–Wootters target, provisional O1–O5 draft with outcome *mixed*, dedicated independent-review packet and seventh local Interactive Laboratory specimen with exact bounded C# checks. All seven active investigations remain open for independent human review ([#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#104](https://github.com/cdcavell/RCDS/issues/104), [#187](https://github.com/cdcavell/RCDS/issues/187), [#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89) and [#204](https://github.com/cdcavell/RCDS/issues/204)). The open alpha-8 review, publication and reviewer-discovery issues remain outstanding. This is a software milestone, not an independently validated mathematical finding, a finalized paper, a physical validation or a public laboratory deployment.
