@@ -426,7 +426,7 @@ class LivingPreprintTests(unittest.TestCase):
                 row = re.search(rf"<tr\b[^>]*>\s*<td\b[^>]*>S{i}:.*?</tr>", registers[0], re.S)
                 self.assertIsNotNone(row)
                 self.assertIn(f'href="../references.html#{key}"', row.group())
-                if i in (2, 3):
+                if i in (2, 3, 4):
                     self.assertNotRegex(row.group(), r"\bPDF pp?\.")
         self.assertNotIn("[@", planning)
         self.assertNotIn("nzdr.ru", planning)
@@ -450,7 +450,14 @@ class LivingPreprintTests(unittest.TestCase):
         rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", matrix[0], re.S)
         data = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in rows]
         data = [cells for cells in data if cells]
-        self.assertEqual(11, len(data))
+        expected_routes = [
+            "C1", "Choice-based infinity", "Well-order / well-founded boundary",
+            "Zanardi", "Generated sigma-algebra", "Nested sigma-algebras",
+            "Generated subalgebra (intersection)", "Generated subalgebra (numbered stages)",
+            "Temporal filtration", "Poset filtration", "Static von Neumann inclusion",
+            "Von Neumann filtration",
+        ]
+        self.assertEqual(expected_routes, [cells[0] for cells in data])
         for cells in data:
             with self.subTest(route=cells[0]):
                 self.assertEqual(7, len(cells))
@@ -460,7 +467,34 @@ class LivingPreprintTests(unittest.TestCase):
         by_route = {cells[0]: cells for cells in data}
         self.assertIn("not an ascending inclusion chain", by_route["C1"][4])
         self.assertTrue(by_route["Zanardi"][3].startswith("Fail: finite-dimensional"))
-        self.assertIn("numbered stages", by_route["Generated subalgebra"][3])
+        for route, verdict in (
+            ("Generated subalgebra (intersection)", "Open:"),
+            ("Generated subalgebra (numbered stages)", "Fail:"),
+        ):
+            for gate in (1, 3):
+                self.assertTrue(by_route[route][gate].startswith(verdict))
+                self.assertNotRegex(by_route[route][gate][len(verdict):], r"\b(?:Open|Fail|Pass|N/A)\b")
+        inventory = [table for table in tables if "Primitive data" in table and "Gate disposition" in table]
+        self.assertEqual(1, len(inventory))
+        inventory_routes = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>(.*?)</td>", inventory[0], re.S)
+        self.assertEqual([
+            "C1 bare-set self-embedding", "Arbitrary infinity via choice", "Already well-ordered carrier",
+            "Zanardi observable factors", "Generated sigma-algebra", "Nested sigma-algebras (static)",
+            "Generated subalgebra (intersection)", "Generated subalgebra (numbered stages)",
+            "Classical time filtration", "Poset filtration", "Static von Neumann inclusion / context category",
+            "Von Neumann filtration",
+        ], inventory_routes)
+        for anchor in (
+            "foundational-reconciliation-and-c1-control", "non-circularity-gates",
+            "candidate-bounded-targets-not-selected",
+        ):
+            with self.subTest(anchor=anchor):
+                self.assertIn(f'id="{anchor}"', planning)
+                self.assertIn(f'href="#{anchor}"', planning)
+        self.assertIn("Lifecycle: Planned: literature and definition audit only.", planning)
+        self.assertIn("Review: not independently reviewed.", planning)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn("Review: not independently reviewed.", status)
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
