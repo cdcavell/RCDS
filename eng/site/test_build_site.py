@@ -417,20 +417,28 @@ class LivingPreprintTests(unittest.TestCase):
             "randrianantoanina2002martingale", "degroote2005observables",
         )
         tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
-        registers = [table for table in tables if re.search(r"<td>S\d+:", table)]
+        registers = [table for table in tables if re.search(r"<td\b[^>]*>S\d+:", table)]
         self.assertEqual(1, len(registers))
-        rows = re.findall(r"<tr>\s*<td>S(\d+):.*?</tr>", registers[0], re.S)
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>S(\d+):.*?</tr>", registers[0], re.S)
         self.assertEqual([str(i) for i in range(1, 12)], rows)
         for i, key in enumerate(keys, 1):
             with self.subTest(source=i):
-                row = re.search(rf"<tr>\s*<td>S{i}:.*?</tr>", registers[0], re.S)
+                row = re.search(rf"<tr\b[^>]*>\s*<td\b[^>]*>S{i}:.*?</tr>", registers[0], re.S)
                 self.assertIsNotNone(row)
                 self.assertIn(f'href="../references.html#{key}"', row.group())
+                if i in (2, 3):
+                    self.assertNotRegex(row.group(), r"\bPDF pp?\.")
         self.assertNotIn("[@", planning)
         self.assertNotIn("nzdr.ru", planning)
         self.assertNotIn("zaco.au", planning)
         self.assertNotIn("pages.jh.edu/rrynasi1/", planning)
         assert_internal_links_resolve(self, self.out, page)
+        # Check that the planning register retains this specific navigation link,
+        # not just that whatever links happen to be present resolve.
+        anchor = "phase-0a-foundations-hidden-order-and-nested-information-structures-issue-220"
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        self.assertIn(f'id="{anchor}"', planning)
         assert_internal_links_resolve(self, self.out, "research-status.html")
 
     def test_investigation_record_links_resolve(self) -> None:
