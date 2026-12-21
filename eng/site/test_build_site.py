@@ -1342,12 +1342,17 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Recommended; retain Planned", decisions[0][1])
         self.assertIn("No eligible concrete proposal identified", decisions[3][1])
         for flag in (
-            "not the decision itself", "pin the actual merged #240 packet",
+            "not the decision itself", "pin the actual merged #240 packet", "exact dated synthesis packet",
             "No new source search, source check", "not a comprehensive prior-art review",
             "p. 2890 source-wording tension", "neither a refutation of the identity",
             "RCDS-008 is not reopened or retired", "not a mechanism, target or result",
             "No common category", "Strict order preservation on a chain implies injectivity there",
             "The investigation-level G8 is Open", "no horizon/boundary is asserted",
+            "G8 N/A denotes that no novelty claim is advanced for the route in its present control role",
+            "or establish novelty for any future construction using that route",
+            "admissible reversing symmetry", "conflates comparable regions",
+            "no suitable bounded reproduction target was identified among the thirteen audited routes under the declared criteria and source-access limitations",
+            "It does not establish that intrinsic duality or emergent relational order is mathematically impossible.",
             "Not yet approved.", "No two admissible vantages or selection rule has been justified",
             "no concrete later target is offered", "does not establish an impossibility theorem",
             "Criteria for reconsideration (not assigned proof obligations)",
