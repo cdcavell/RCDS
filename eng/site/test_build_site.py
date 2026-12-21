@@ -458,7 +458,12 @@ class LivingPreprintTests(unittest.TestCase):
                     self.assertEqual({allowed[i]}, external_links(row.group()))
                     self.assertEqual({allowed[i]}, external_links(entries[0]))
         self.assertNotIn("[@", planning)
-        # The locator allowlist above covers both rendered audit rows and reference entries.
+        # The S2–S4 publisher/DOI allowlist covers their rendered source rows and
+        # reference entries. Exclude the previously linked scan sites page-wide, too.
+        for location, rendered in ((page, planning), ("references.html", references)):
+            for domain in ("nzdr.ru", "zaco.au", "pages.jh.edu/rrynasi1/"):
+                with self.subTest(page=location, scan_domain=domain):
+                    self.assertNotIn(domain, rendered)
         assert_internal_links_resolve(self, self.out, "references.html")
         assert_internal_links_resolve(self, self.out, page)
         # Check that the planning register retains this specific navigation link,
@@ -508,14 +513,6 @@ class LivingPreprintTests(unittest.TestCase):
         rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", matrix[0], re.S)
         data = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in rows]
         data = [cells for cells in data if cells]
-        expected_routes = [
-            "C1", "Choice-based infinity", "Well-order / well-founded boundary",
-            "Zanardi", "Generated sigma-algebra", "Nested sigma-algebras",
-            "Generated subalgebra (intersection)", "Generated subalgebra (numbered stages)",
-            "Temporal filtration", "Poset filtration", "Static von Neumann inclusion",
-            "Von Neumann filtration",
-        ]
-        self.assertEqual(expected_routes, [cells[0] for cells in data])
         for cells in data:
             with self.subTest(route=cells[0]):
                 self.assertEqual(7, len(cells))
@@ -529,24 +526,27 @@ class LivingPreprintTests(unittest.TestCase):
         standard = "Known control (standard literature)"
         audit = "Known control (audit control; supplied-order comparisons checked)"
         # Snapshot the merged planning dispositions, not a proof or independent review.
-        expected_verdicts = [
-            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # C1
-            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # choice-based infinity
-            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # well-order boundary
-            ("Open", "Open", "Fail", "Pass", "Open", "Open"),  # Zanardi
-            ("Open", "Open", "Open", "Pass", "Open", "Open"),  # generated sigma-algebra
-            ("Fail", "N/A", "Fail", "Pass", "N/A", audit),  # stipulated nesting
-            ("Open", "Open", "Open", "Pass", "Open", "Open"),  # intersection
-            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # numbered stages
-            ("Fail", "Fail", "Fail", "Pass", "N/A", standard),  # temporal filtration
-            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # poset filtration
-            ("Open", "Open", "Open", "Pass", "Open", "Open"),  # static von Neumann
-            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # von Neumann filtration
-        ]
-        for cells, expected in zip(data, expected_verdicts, strict=True):
-            with self.subTest(route=cells[0]):
-                self.assertEqual(expected, tuple(cell.split()[0].rstrip(":") for cell in cells[1:6]) + (cells[6],))
+        expected_verdicts = {
+            "C1": ("Fail", "N/A", "Fail", "Pass", "N/A", standard),
+            "Choice-based infinity": ("Fail", "N/A", "Fail", "Pass", "N/A", standard),
+            "Well-order / well-founded boundary": ("Fail", "N/A", "Fail", "Pass", "N/A", standard),
+            "Zanardi": ("Open", "Open", "Fail", "Pass", "Open", "Open"),
+            "Generated sigma-algebra": ("Open", "Open", "Open", "Pass", "Open", "Open"),
+            "Nested sigma-algebras": ("Fail", "N/A", "Fail", "Pass", "N/A", audit),
+            "Generated subalgebra (intersection)": ("Open", "Open", "Open", "Pass", "Open", "Open"),
+            "Generated subalgebra (numbered stages)": ("Fail", "N/A", "Fail", "Pass", "N/A", standard),
+            "Temporal filtration": ("Fail", "Fail", "Fail", "Pass", "N/A", standard),
+            "Poset filtration": ("Fail", "N/A", "Fail", "Pass", "N/A", standard),
+            "Static von Neumann inclusion": ("Open", "Open", "Open", "Pass", "Open", "Open"),
+            "Von Neumann filtration": ("Fail", "N/A", "Fail", "Pass", "N/A", standard),
+        }
         by_route = {cells[0]: cells for cells in data}
+        self.assertEqual(set(expected_verdicts), set(by_route))
+        self.assertEqual(list(expected_verdicts), [cells[0] for cells in data])
+        for route, expected in expected_verdicts.items():
+            with self.subTest(route=route):
+                cells = by_route[route]
+                self.assertEqual(expected, tuple(cell.split()[0].rstrip(":") for cell in cells[1:6]) + (cells[6],))
         self.assertEqual(
             "Known control (audit control; supplied-order comparisons checked)",
             by_route["Nested sigma-algebras"][6],
@@ -599,9 +599,12 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Planned: literature and definition audit only", status)
         self.assertIn('href="#foundational-reconciliation-and-c1-control">Phase 0A foundational correction</a>', planning)
         changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
-        summary = re.search(r"<li>RCDS-008 Phase 0A.*?issue #226.*?</li>", changelog, re.S)
-        self.assertIsNotNone(summary)
-        self.assertIn("Planned (lifecycle), not independently reviewed (review status)", summary.group())
+        summaries = [
+            item for item in re.findall(r"<li>(.*?)</li>", changelog, re.S)
+            if item.startswith("RCDS-008 Phase 0A traceability follow-up (issue #226):")
+        ]
+        self.assertEqual(1, len(summaries))
+        self.assertIn("Planned (lifecycle), not independently reviewed (review status)", summaries[0])
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
