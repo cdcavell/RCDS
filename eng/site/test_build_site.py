@@ -382,11 +382,40 @@ class LivingPreprintTests(unittest.TestCase):
     def test_internal_links_and_anchors_resolve(self) -> None:
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
+    def test_revision_metadata(self) -> None:
+        self.assertIn("Revision 21, 2026-12-20", self.html)
+
+    def test_rcds008_is_planning_only(self) -> None:
+        self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
+        self.assertIn("Planned: literature and definition audit only", self.html)
+        self.assertIn("Alpha-8 does not support this hypothesis", self.html)
+        self.assertIn("no claim-evidence row", self.html)
+        self.assertIn("C0, no suitable target", self.html)
+        self.assertIn("https://github.com/cdcavell/RCDS/blob/main/docs/rcds-008-preliminary-definitions.md", self.html)
+        self.assertNotIn("github.com/cdcavell/RCDS/blob/a958067/", self.html)
+        planning = (self.out / "docs/rcds-008-preliminary-definitions.html").read_text(encoding="utf-8")
+        self.assertIn("Planning proposal only", planning)
+        self.assertIn("No candidate is selected", planning)
+        self.assertIn("Possible follow-on A", planning)
+        self.assertIn("Structural-determination gate", planning)
+        self.assertIn("not obtained only by choosing and numbering", planning)
+        self.assertIn("standard Dedekind-infinite criterion", planning)
+        self.assertIn("converse from infinite to Dedekind-infinite is not provable", planning)
+        self.assertIn("countable choice suffices", planning)
+        self.assertIn("RCDS-006 is the nearest existing RCDS investigation", planning)
+        assert_internal_links_resolve(self, self.out, "docs/rcds-008-preliminary-definitions.html")
+
+    def test_investigation_record_links_resolve(self) -> None:
+        # A preprint section insertion can renumber anchors used by authoritative records.
+        for number in range(1, 8):
+            page = f"docs/investigations/RCDS-{number:03d}.html"
+            with self.subTest(page=page):
+                assert_internal_links_resolve(self, self.out, page)
+
     def test_rcds004_reconciliation_section_and_single_pin(self) -> None:
         # Issue #188: one RCDS-004 section, and every RCDS-004 evidence link pinned to one record commit.
         self.assertIn('id="9-causal-orders-and-spacetime-rcds-004"', self.html)
         self.assertIn('id="94-bounded-bridge-to-rcds-005"', self.html)
-        self.assertIn("Revision 19, 2026-12-20", self.html)
         self.assertIn("up to order isomorphism", self.html)
         self.assertIn("establishing none of E1–E5 or L1", self.html)
         pinned = "https://github.com/cdcavell/RCDS/blob/1c06ffc6763705364cea84e10997af5bde6dffd8/docs/investigations/RCDS-004.md"
@@ -396,15 +425,20 @@ class LivingPreprintTests(unittest.TestCase):
         record = (self.out / "docs/investigations/RCDS-004.html").read_text(encoding="utf-8")
         self.assertIn('href="../paper/preprint.html#9-causal-orders-and-spacetime-rcds-004"', record)
 
-    def test_rcds007_activation_preprint_and_issue204_review_route(self) -> None:
-        # Issues #202–#204: revision 19 remains activation-only; the record now routes its unsynthesized draft to review.
+    def test_rcds007_reconciliation_and_issue204_review_route(self) -> None:
+        # Revision 20 synthesizes the completed bounded draft while preserving the issue #204 review gate.
         self.assertIn("Page–Wootters conditional expectation", self.html)
-        self.assertIn("O1–O5 Open", self.html)
-        self.assertIn("activation establishes no result", self.html)
+        self.assertIn('id="10-relational-time-rcds-007"', self.html)
+        self.assertIn("provisional draft outcome is <strong>mixed</strong>", self.html)
+        self.assertIn("no temporal order is derived", self.html)
+        self.assertIn("007-O5 controls and draft outcome", self.html)
+        pinned = "https://github.com/cdcavell/RCDS/blob/25001ea6cae0ffb123343714fa2560dd93c57305/docs/investigations/RCDS-007.md"
+        self.assertIn(pinned, self.html)
         record = (self.out / "docs/investigations/RCDS-007.html").read_text(encoding="utf-8")
         self.assertIn("draft outcome <em>mixed</em>", record)
         self.assertIn("open for independent human review", record)
         self.assertIn("issue #204", record)
+        self.assertIn('href="../paper/preprint.html#10-relational-time-rcds-007"', record)
         self.assertIn('id="o2-exact-reproduction-of-eqs-25-29"', record)
         self.assertIn('href="#o2-exact-reproduction-of-eqs-25-29"', record)
         for obligation in (1, 2, 4, 5):
