@@ -383,7 +383,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 21, 2026-12-20", self.html)
+        self.assertIn("Revision 22, 2026-12-20", self.html)
 
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
@@ -391,7 +391,9 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Alpha-8 does not support this hypothesis", self.html)
         self.assertIn("no claim-evidence row", self.html)
         self.assertIn("C0, no suitable target", self.html)
-        self.assertIn("https://github.com/cdcavell/RCDS/blob/main/docs/rcds-008-preliminary-definitions.md", self.html)
+        pinned = "https://github.com/cdcavell/RCDS/blob/1eab2e0edfca1d6ae19f83ffe9ddc80ab7cc348b/docs/rcds-008-preliminary-definitions.md"
+        self.assertEqual(4, self.html.count(pinned))
+        self.assertNotIn("https://github.com/cdcavell/RCDS/blob/main/docs/rcds-008-preliminary-definitions.md", self.html)
         self.assertNotIn("github.com/cdcavell/RCDS/blob/a958067/", self.html)
         planning = (self.out / "docs/rcds-008-preliminary-definitions.html").read_text(encoding="utf-8")
         self.assertIn("Planning proposal only", planning)
