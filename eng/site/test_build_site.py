@@ -407,6 +407,32 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("RCDS-006 is the nearest existing RCDS investigation", planning)
         assert_internal_links_resolve(self, self.out, "docs/rcds-008-preliminary-definitions.html")
 
+    def test_rcds008_phase0a_source_register(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        keys = (
+            "viro2015sets", "hrbacekjech1999settheory", "moschovakis2006notes",
+            "jech2006settheory", "zanardi2001virtual", "tropp2024probability",
+            "burris2012universal", "dey2024probability", "vanneerven2008stochastic",
+            "randrianantoanina2002martingale", "degroote2005observables",
+        )
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
+        registers = [table for table in tables if re.search(r"<td>S\d+:", table)]
+        self.assertEqual(1, len(registers))
+        rows = re.findall(r"<tr>\s*<td>S(\d+):.*?</tr>", registers[0], re.S)
+        self.assertEqual([str(i) for i in range(1, 12)], rows)
+        for i, key in enumerate(keys, 1):
+            with self.subTest(source=i):
+                row = re.search(rf"<tr>\s*<td>S{i}:.*?</tr>", registers[0], re.S)
+                self.assertIsNotNone(row)
+                self.assertIn(f'href="../references.html#{key}"', row.group())
+        self.assertNotIn("[@", planning)
+        self.assertNotIn("nzdr.ru", planning)
+        self.assertNotIn("zaco.au", planning)
+        self.assertNotIn("pages.jh.edu/rrynasi1/", planning)
+        assert_internal_links_resolve(self, self.out, page)
+        assert_internal_links_resolve(self, self.out, "research-status.html")
+
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
         for number in range(1, 8):
