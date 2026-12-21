@@ -732,9 +732,15 @@ class LivingPreprintTests(unittest.TestCase):
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         for link in ("rcds-008-preliminary-definitions.html", "rcds-009-preliminary-definitions.html"):
             self.assertIn(f'href="docs/{link}"', homepage)
-        self.assertIn("planning-only, not independently reviewed. RCDS-009 has no selected target.", homepage)
+        self.assertIn("planning-only, not independently reviewed. Neither has a selected target.", homepage)
         self.assertIn("A2 as author exposition (not primary proof authority or a substitute book check)", status)
         self.assertIn("A3 as the complementary orthoset research-article route", status)
+        approval = "https://github.com/cdcavell/RCDS/issues/235#issuecomment-7923120964"
+        for document in (planning, status):
+            self.assertIn(f'href="{approval}"', document)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{approval}"', changelog)
+        self.assertIn("not an exception to the infrastructure freeze", status)
         index = (self.out / "docs/investigations/index.html").read_text(encoding="utf-8")
         self.assertIn('href="../rcds-009-preliminary-definitions.html"', index)
         self.assertIn("neither has an authoritative investigation record or selected target", index)
@@ -831,6 +837,7 @@ class LivingPreprintTests(unittest.TestCase):
             "carriers to overlap or even coincide", "atomistic when each element is a join of atoms",
             "Point-closedness means every singleton is orthoclosed", "proposed strong criterion for canonical selection",
             "Uniqueness is not an adopted universal requirement", "structurally invariant family of admissible chains",
+            "declared conventions and symmetry group must themselves pass G1 provenance review",
             "not as primary proof authority or as a substitute Ganter–Wille check",
             "A3 is the complementary orthoset research-article route",
             "Proposition 1 and §4.1, p. 30",
