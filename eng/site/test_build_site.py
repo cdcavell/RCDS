@@ -716,7 +716,9 @@ class LivingPreprintTests(unittest.TestCase):
         planning = (self.out / page).read_text(encoding="utf-8")
         anchor = "phase-0c-horizon-controls-and-rcds-006-comparison-issue-222"
         self.assertEqual(1, planning.count(f'id="{anchor}"'))
-        phase = planning.split(f'id="{anchor}"', 1)[1]
+        phase = planning.split(f'id="{anchor}"', 1)[1].split(
+            'id="phase-0-synthesis-planning-definitions-and-decision-packet-issue-223"', 1
+        )[0]
         tables = re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
 
         def rows_for(headers: list[str]) -> list[list[str]]:
@@ -825,6 +827,127 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Planned (lifecycle), not independently reviewed (review status)", summaries[0])
         for linked_page in (page, "references.html", "research-status.html"):
             assert_internal_links_resolve(self, self.out, linked_page)
+
+    def test_rcds008_phase0_synthesis_decision_packet(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        anchor = "phase-0-synthesis-planning-definitions-and-decision-packet-issue-223"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            matches = [
+                table for table in tables
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(matches), headers)
+            rows = [
+                re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+                for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", matches[0], re.S)
+            ]
+            data = [row for row in rows if row]
+            for row in data:
+                self.assertEqual(len(headers), len(row))
+                self.assertTrue(all(cell.strip() for cell in row))
+            return data
+
+        vocabulary = rows_for([
+            "Planning term", "Exact intended meaning", "Provenance and outstanding definition",
+        ])
+        self.assertEqual([
+            "Whole structure", "Internal vantage", "Accessible region", "Accessible-region boundary",
+            "Induced inclusion order", "Non-closing / non-stabilizing chain", "Internal reading",
+        ], [row[0] for row in vocabulary])
+        ledger = rows_for([
+            "Route ID and comparison", "Carrier, operations, relations and symmetries",
+            "Index, direction, choice and provenance", "State, dynamics, clock and boundary data",
+        ])
+        matrix = rows_for([
+            "Route ID and comparison", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8",
+            "Evidence and qualification",
+        ])
+        # Verdicts are audit dispositions, not discharged proof obligations.
+        labels = dict(P="passes", F="fails", U="unresolved", C="conditional", N="not applicable")
+        expected = {
+            "A1 C1": "FNFPNNNN",
+            "A2 Choice-based infinity": "FNFPNNNN",
+            "A3 Well-order / well-founded boundary": "FNFPNNNN",
+            "A4 Zanardi": "UUFPUNNU",
+            "A5 Generated sigma-algebra": "UUUPUNNU",
+            "A6 Nested sigma-algebras": "FNFPNNNN",
+            "A7 Generated subalgebra (intersection)": "UUUPUNNU",
+            "A8 Generated subalgebra (numbered stages)": "FNFPNNNN",
+            "A9 Temporal filtration": "FFFPNNNN",
+            "A10 Poset filtration": "FNFPNNNN",
+            "A11 Static von Neumann inclusion": "UUUPUNNU",
+            "A12 Von Neumann filtration": "FNFPNNNN",
+            "B1 Clock ambiguity": "FNFPNNNN",
+            "B2 Spectral obstruction": "FNFPNFNN",
+            "B3a Covariant clocks": "FNFPNCNN",
+            "B3b Temporal frame changes": "FNFPCCNN",
+            "B4 Spatial reference frames": "FNFPNNNN",
+            "B5 RCDS-007 finite control": "FNFPNFNN",
+            "H0 Accessible-region vocabulary": "UUUUUNUU",
+            "Hc Relative complement": "NNNPNNNN",
+            "H4 RCDS-006 observation": "UUFPUNNN",
+            "H1 Black-hole event horizon": "FNFPNNNN",
+            "H2 Cosmological event horizon": "FNFPNNNN",
+            "H3 Causal-set sequential growth": "FFFPNNNN",
+            "Hx Causal boundary (excluded)": "NNNNNNNN",
+            "Ht Thermodynamic horizon (excluded)": "NNNNNNNN",
+        }
+        self.assertEqual(list(expected), [row[0] for row in ledger])
+        self.assertEqual(list(expected), [row[0] for row in matrix])
+        for row in matrix:
+            with self.subTest(route=row[0]):
+                self.assertEqual([labels[x] for x in expected[row[0]]], row[1:9])
+        decision = rows_for([
+            "Disposition", "Domain and checked sources", "Base and exact target / failure criterion",
+            "Eight-gate disposition and prior art", "Expected outcomes, exclusions and boundedness",
+        ])
+        self.assertEqual([
+            "C1 — control only, not selected", "C2 — unresolved, no concrete form offered",
+            "C0 — no suitable target, not selected",
+        ], [row[0] for row in decision])
+        self.assertIn("No internal vantage assignment", decision[0][2])
+        self.assertIn("No complete order-free base", decision[1][2])
+        self.assertIn("not a theorem", decision[2][4])
+        for fragment in (
+            "Lifecycle:</strong> Planned: literature and definition audit only.",
+            "Review:</strong> not independently reviewed.",
+            "Selection</strong>", "Construction</strong>", "Realization</strong>",
+            "no concrete selectable form is offered", "No candidate is selected.",
+            "No novelty claim.", "not an assertion that the maintainer has approved completion",
+            "No status-row change", "No new checksum or page-image check here",
+            "8ecbe54a4f88091d5c298d4ec24156bb354a64c4",
+            "HTML §VIII.2 fn. 31, indexed PDF fn. 30",
+            "printed p. 2339 Eq. (19)", "no new source search",
+            "No category, investigation-specific endofunctor",
+        ):
+            self.assertIn(fragment, phase)
+        self.assertNotIn("[@", phase)
+        for key in ("viro2015sets", "hrbacekjech1999settheory", "moschovakis2006notes", "jech2006settheory"):
+            self.assertIn(f'href="../references.html#{key}"', phase)
+        for prior in (
+            "checked-source-register", "clock-and-reference-source-register",
+            "horizon-and-causal-growth-source-register",
+        ):
+            self.assertIn(f'href="#{prior}"', phase)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/224"', phase)
+        assert_internal_links_resolve(self, self.out, page)
+        self.assertFalse((self.out / "docs/investigations/RCDS-008.html").exists())
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn("Planned: literature and definition audit only", status)
+        self.assertIn("Review: not independently reviewed.", status)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        entries = [
+            item for item in re.findall(r"<li>(.*?)</li>", changelog, re.S)
+            if item.startswith("RCDS-008 Phase 0 synthesis (issue #223):")
+        ]
+        self.assertEqual(1, len(entries))
+        self.assertIn("Planned (lifecycle), not independently reviewed (review status)", entries[0])
+        self.assertIn("without selecting a target", entries[0])
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
