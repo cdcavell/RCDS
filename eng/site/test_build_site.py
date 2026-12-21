@@ -642,9 +642,27 @@ class LivingPreprintTests(unittest.TestCase):
             "albrecht2008clockambiguity", "unruh1989time", "hoehn2021trinity", "giacomini2019quantumframes",
         ), strict=True):
             self.assertIn(f'href="../references.html#{key}"', row[0])
-            self.assertIn(f'id="{key}"', references)
+            self.assertEqual(1, references.count(f'id="{key}"'), key)
         self.assertIn("2605–2606", register[1][1])
-        self.assertIn("footnote 30", register[2][1])
+        for fragment in (
+            "https://arxiv.org/html/1912.00033v3", "III.2.1–III.2.2", "IV/IV.1",
+            "VII.1", "VII.2.1–VII.2.2", "VII.4", "VIII.2",
+            "HTML footnote 31 (indexed PDF footnote 30)",
+        ):
+            self.assertIn(fragment, register[2][1])
+        self.assertIn("tensor-product structure (clock/rest identification)", register[0][2])
+        self.assertIn("local product-basis changes within a fixed factorization", register[0][2])
+        for fragment in ("pitp.phas.ubc.ca", "confs/7pines2014/talks/", "12b_Unruh PhysRevD.40.2598.pdf"):
+            self.assertIn(fragment, register[1][1])
+        quantifiers = (
+            "for each listed state, some higher-bin transition amplitude is nonzero at some positive parameter time, "
+            "while every lower-bin amplitude vanishes for all positive parameter times"
+        )
+        self.assertIn(quantifiers, register[1][2])
+        self.assertIn("nor a derivation of t", register[3][3])
+        self.assertIn("239628b64a2d5ae35facb73cef458ab1f5ba2a3d", register[4][0])
+        self.assertIn("provisional mixed disposition", register[4][2])
+        self.assertIn("issue #204 remains open", register[4][3])
         matrix = rows_for([
             "Route", "Base and choice", "Reading and codomain", "Orientation and monotonicity",
             "Distinguishability and recurrence", "Reference change and invariant content",
@@ -657,6 +675,30 @@ class LivingPreprintTests(unittest.TestCase):
         ], [row[0] for row in matrix])
         self.assertIn("not deterministic forward-only transitions", matrix[2][3])
         self.assertIn("Global equivalence not asserted", matrix[3][3])
+        self.assertIn("preserve Schmidt coefficients", matrix[0][5])
+        self.assertIn("not an RCDS admissible-history realization", matrix[0][6])
+        self.assertIn(quantifiers, matrix[1][3])
+        self.assertIn("periodic discrete-state overlaps are spectrum-dependent", matrix[2][4])
+        self.assertIn("Heisenberg-picture state maps are reading-independent", matrix[3][5])
+        self.assertIn("observable transformations", matrix[3][5])
+        self.assertIn("both the state and corresponding observable are transformed", matrix[4][5])
+        for fragment in (
+            "proposed audit clarifications for synthesis (#223), not adopted definitions",
+            "Phase 0B does not define a category",
+            "investigation-specific endofunctor",
+            "or its object and arrow rules",
+            "POVM or effect-density choice",
+            "clock-state phase function",
+            "spectrum type and parameter domain",
+            "reduction picture and conditional inner product",
+            "chosen readings at which state or observable transformations are evaluated",
+            "derived from an independently defined chain, or merely stipulated",
+            "no new local checksummed copy or page-image verification is claimed",
+            quantifiers,
+        ):
+            self.assertIn(fragment, phase)
+        source = (Path(__file__).resolve().parents[2] / "docs/rcds-008-preliminary-definitions.md").read_text(encoding="utf-8")
+        self.assertIn(r"Phase 0B does not define a category $\mathcal C$, an investigation-specific endofunctor $F_{\mathcal C}$", source)
         self.assertIn("no internal time reading map", matrix[4][2])
         self.assertIn("provisional status retained", matrix[5][6])
         self.assertIn("Lifecycle:</strong> Planned: literature and definition audit only.", phase)
