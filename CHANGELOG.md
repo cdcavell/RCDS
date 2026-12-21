@@ -8,7 +8,13 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-9] - 2026-12-21
+
+RCDS-008 Phase 0 planning and independent-review preparation: bounded literature audits of foundations, clocks and horizons, synthesis of planning definitions and gate dispositions, the maintainer-approved C0 (no suitable target within the bounded audit) decision, and a specialized independent literature and methodology review packet. RCDS-008 remains Planned and not independently reviewed; all seven active investigations remain provisional and open for independent human review. No new engine construction, activation or mathematical finding.
+
 ### Changed
+
+- Release preparation: set the repository version to `0.0.0-alpha-9`, synchronize the affected project-reference lock-file ranges, promote the accumulated documentation and site changes from `[Unreleased]`, and align the README and roadmap. Preserve all research, independent-review, publication and reviewer-discovery gates, including the separate Phase 0 review (#232); no tag, GitHub Release, Zenodo archival, milestone transition or mathematical result is established by this preparation. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 
 - RCDS-008 specialized Phase 0 independent-review preparation (issue #232): added a commit-pinned literature and methodology review packet for the merged C0 decision, source registers, planning definitions, 26-route ledger and eight-gate audit. Routed independent human reports to #232 and a dated planning-record supplement, separate from the seven active-investigation proof-obligation review gates; linked the packet from the planning document, research status, independent review page and homepage. Added site navigation and scope regressions. Phase 0 complete; RCDS-008 remains Planned (lifecycle), not independently reviewed (review status); no candidate selection, activation, finding, proof obligation, new source check or preprint revision. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 - RCDS-008 Phase 0 maintainer decision (issue #224): recorded Christopher D. Cavell's approved option 3 (C0: no suitable target within the bounded audit), following the merged Phase 0 synthesis in PR #230. Phase 0 is complete; RCDS-008 remains Planned (lifecycle), not independently reviewed (review status). C1 remains a standard control and C2 unresolved; C0 is not a mathematical impossibility theorem, refutation or finding. Updated the planning document, research-status register and site regressions; retained earlier source checks and all route dispositions. No target selection, activation, further search, authoritative record, proof obligation, computation, novelty claim, preprint revision or laboratory specimen; future reconsideration requires a concrete bounded candidate and separate maintainer decision. Recorded with AI assistance (OpenAI Codex) at the maintainer's request.
@@ -299,7 +305,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-8...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-9...HEAD
+[0.0.0-alpha-9]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-8...v0.0.0-alpha-9
 [0.0.0-alpha-8]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-7...v0.0.0-alpha-8
 [0.0.0-alpha-7]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-6...v0.0.0-alpha-7
 [0.0.0-alpha-6]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-5...v0.0.0-alpha-6
