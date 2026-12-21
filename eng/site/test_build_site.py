@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import os
 import re
 import shutil
@@ -9,6 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 import build_site as b
 
@@ -112,6 +114,12 @@ class FormatEntryTests(unittest.TestCase):
         )
         self.assertIn('href="https://example.org/~research/two--parts"', b.format_entry(entries[0]))
         self.assertNotIn("href", b.format_entry(entries[1]).split("<code")[0])
+
+    def test_edition_is_rendered_and_escaped(self) -> None:
+        _, entries = b.parse_bibtex("@book{x, title={Book}, edition={Revised <edition>}, publisher={Press}}")
+        rendered = b.format_entry(entries[0])
+        self.assertIn("Edition: Revised &lt;edition&gt;", rendered)
+        self.assertIn("<em>Press</em>", rendered)
 
     def test_text_is_escaped(self) -> None:
         _, entries = b.parse_bibtex("@misc{x, title={<script>}}")
@@ -417,21 +425,41 @@ class LivingPreprintTests(unittest.TestCase):
             "randrianantoanina2002martingale", "degroote2005observables",
         )
         tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
-        registers = [table for table in tables if re.search(r"<td\b[^>]*>S\d+:", table)]
+        registers = [
+            table for table in tables
+            if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == [
+                "ID and pinned bibliographic identity", "Exact source and scope checked",
+                "Hypotheses and conclusion relevant here", "Status and dependencies not checked",
+            ]
+        ]
         self.assertEqual(1, len(registers))
         rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>S(\d+):.*?</tr>", registers[0], re.S)
         self.assertEqual([str(i) for i in range(1, 12)], rows)
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        allowed = {
+            2: "https://www.routledge.com/Introduction-to-Set-Theory/Jech-Hrbacek/p/book/9780824779153",
+            3: "https://doi.org/10.1007/0-387-31609-4",
+            4: "https://doi.org/10.1007/3-540-44761-X",
+        }
+
+        def external_links(fragment: str) -> set[str]:
+            links = [html.unescape(href) for href in re.findall(r'href="([^"]+)"', fragment)]
+            return {href for href in links if urlsplit(href).scheme or urlsplit(href).netloc}
+
         for i, key in enumerate(keys, 1):
             with self.subTest(source=i):
                 row = re.search(rf"<tr\b[^>]*>\s*<td\b[^>]*>S{i}:.*?</tr>", registers[0], re.S)
                 self.assertIsNotNone(row)
                 self.assertIn(f'href="../references.html#{key}"', row.group())
-                if i in (2, 3, 4):
+                entries = re.findall(rf'<li id="{key}">.*?</li>', references, re.S)
+                self.assertEqual(1, len(entries), key)
+                if i in allowed:
                     self.assertNotRegex(row.group(), r"\bPDF pp?\.")
+                    self.assertEqual({allowed[i]}, external_links(row.group()))
+                    self.assertEqual({allowed[i]}, external_links(entries[0]))
         self.assertNotIn("[@", planning)
-        self.assertNotIn("nzdr.ru", planning)
-        self.assertNotIn("zaco.au", planning)
-        self.assertNotIn("pages.jh.edu/rrynasi1/", planning)
+        # The locator allowlist above covers both rendered audit rows and reference entries.
+        assert_internal_links_resolve(self, self.out, "references.html")
         assert_internal_links_resolve(self, self.out, page)
         # Check that the planning register retains this specific navigation link,
         # not just that whatever links happen to be present resolve.
@@ -441,11 +469,41 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn(f'id="{anchor}"', planning)
         assert_internal_links_resolve(self, self.out, "research-status.html")
 
+    def test_rcds008_phase0a_rendered_version_metadata(self) -> None:
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        expected = {
+            "jech2006settheory": (
+                "Third Millennium Edition, revised and expanded (2003)",
+                "corrected fourth printing (2006)", "doi:10.1007/3-540-44761-X",
+            ),
+            "tropp2024probability": (
+                "Probability Theory & Computational Mathematics", "2023-01", "Fall 2024 author PDF",
+                "December 2023 citation", "10.7907/q75sz-e1e79", "Fall 2023 notes",
+            ),
+            "burris2012universal": (
+                "Millennium Edition, 2012 update", "Author-hosted PDF", "1981 Springer-Verlag edition",
+            ),
+            "dey2024probability": ("Probability basics", "Spring 2024 course PDF", "January 18, 2023"),
+            "vanneerven2008stochastic": ("ISEM Lecture Notes 2007/08", "end of the lecture-note period", "(2008)"),
+        }
+        for key, fragments in expected.items():
+            with self.subTest(reference=key):
+                entry = re.search(rf'<li id="{key}">.*?</li>', references, re.S)
+                self.assertIsNotNone(entry)
+                for fragment in fragments:
+                    self.assertIn(fragment, html.unescape(entry.group()))
+
     def test_rcds008_phase0a_gate_verdicts(self) -> None:
         page = "docs/rcds-008-preliminary-definitions.html"
         planning = (self.out / page).read_text(encoding="utf-8")
         tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
-        matrix = [table for table in tables if "G1 base data" in table and "G8 novelty" in table]
+        matrix = [
+            table for table in tables
+            if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == [
+                "Route", "G1 base data", "G2 static definition", "G3 structural determination",
+                "G4 order versus time", "G5 choice comparison", "G8 novelty",
+            ]
+        ]
         self.assertEqual(1, len(matrix))
         rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", matrix[0], re.S)
         data = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in rows]
@@ -468,6 +526,26 @@ class LivingPreprintTests(unittest.TestCase):
                     r"^(Open|Known control \(standard literature\)|"
                     r"Known control \(audit control; supplied-order comparisons checked\))$",
                 )
+        standard = "Known control (standard literature)"
+        audit = "Known control (audit control; supplied-order comparisons checked)"
+        # Snapshot the merged planning dispositions, not a proof or independent review.
+        expected_verdicts = [
+            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # C1
+            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # choice-based infinity
+            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # well-order boundary
+            ("Open", "Open", "Fail", "Pass", "Open", "Open"),  # Zanardi
+            ("Open", "Open", "Open", "Pass", "Open", "Open"),  # generated sigma-algebra
+            ("Fail", "N/A", "Fail", "Pass", "N/A", audit),  # stipulated nesting
+            ("Open", "Open", "Open", "Pass", "Open", "Open"),  # intersection
+            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # numbered stages
+            ("Fail", "Fail", "Fail", "Pass", "N/A", standard),  # temporal filtration
+            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # poset filtration
+            ("Open", "Open", "Open", "Pass", "Open", "Open"),  # static von Neumann
+            ("Fail", "N/A", "Fail", "Pass", "N/A", standard),  # von Neumann filtration
+        ]
+        for cells, expected in zip(data, expected_verdicts, strict=True):
+            with self.subTest(route=cells[0]):
+                self.assertEqual(expected, tuple(cell.split()[0].rstrip(":") for cell in cells[1:6]) + (cells[6],))
         by_route = {cells[0]: cells for cells in data}
         self.assertEqual(
             "Known control (audit control; supplied-order comparisons checked)",
@@ -482,7 +560,13 @@ class LivingPreprintTests(unittest.TestCase):
             for gate in (1, 3):
                 self.assertTrue(by_route[route][gate].startswith(verdict))
                 self.assertNotRegex(by_route[route][gate][len(verdict):], r"\b(?:Open|Fail|Pass|N/A)\b")
-        inventory = [table for table in tables if "Primitive data" in table and "Gate disposition" in table]
+        inventory = [
+            table for table in tables
+            if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == [
+                "Route", "Primitive data", "Index/order supplied", "Choice supplied", "Accessible object",
+                "Inclusion relation", "Non-stabilization status", "Exact locator", "Gate disposition", "Limitations",
+            ]
+        ]
         self.assertEqual(1, len(inventory))
         inventory_routes = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>(.*?)</td>", inventory[0], re.S)
         self.assertEqual([
@@ -492,6 +576,15 @@ class LivingPreprintTests(unittest.TestCase):
             "Classical time filtration", "Poset filtration", "Static von Neumann inclusion / context category",
             "Von Neumann filtration",
         ], inventory_routes)
+        inventory_rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", inventory[0], re.S)
+        inventory_cells = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in inventory_rows]
+        inventory_data = {cells[0]: cells for cells in inventory_cells if cells}
+        for route, disposition in {
+            "Zanardi observable factors": "candidate static vocabulary only; G3 fails, G5 open",
+            "Generated subalgebra (intersection)": "candidate static vocabulary; G1/G3/G5 open",
+            "Generated subalgebra (numbered stages)": "control; G1/G3 fail",
+        }.items():
+            self.assertEqual(disposition, inventory_data[route][8])
         for anchor in (
             "foundational-reconciliation-and-c1-control", "non-circularity-gates",
             "candidate-bounded-targets-not-selected",
@@ -503,6 +596,12 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Review: not independently reviewed.", planning)
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
         self.assertIn("Review: not independently reviewed.", status)
+        self.assertIn("Planned: literature and definition audit only", status)
+        self.assertIn('href="#foundational-reconciliation-and-c1-control">Phase 0A foundational correction</a>', planning)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        summary = re.search(r"<li>RCDS-008 Phase 0A.*?issue #226.*?</li>", changelog, re.S)
+        self.assertIsNotNone(summary)
+        self.assertIn("Planned (lifecycle), not independently reviewed (review status)", summary.group())
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
