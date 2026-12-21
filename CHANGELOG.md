@@ -8,7 +8,13 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-10] - 2026-12-21
+
+RCDS-009 Phase 0 planning and independent-review preparation: intrinsic duality and emergent relational order, bounded source and definition audit, thirteen-route primitive/choice and symmetry ledger, eight-gate synthesis, maintainer-approved C0 (no suitable bounded target), and specialized independent literature and methodology review. Ganter–Wille book access remains unresolved in both editions. RCDS-008 and RCDS-009 remain Planned and not independently reviewed; seven active investigations retain provisional outcomes and open independent mathematical review. All nine independent review gates remain open under coordination #207. Reviewer-discovery preparation #151 is complete; actual outreach and deferred publication remain separately gated. No new engine construction, activation, proof obligation, computation, preprint revision or mathematical finding.
+
 ### Changed
+
+- Release preparation: set repository version to `0.0.0-alpha-10`, synchronize the two affected project-reference lock-file ranges, promote accumulated documentation and site changes from `[Unreleased]`, and align README and roadmap. Preserve all research and independent-review dispositions, deferred publication and outreach restrictions. No tag, GitHub Release, Zenodo archival, milestone transition or mathematical result is established by this preparation. Prepared with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 
 - RCDS-009 independent Phase 0 review preparation (issue #250): added the specialized commit-pinned literature and methodology review packet against merged PR #249 (`a43f5da13eaef81b7368ed216f32a48f77d3ba22`), source/locator and thirteen-route crosswalks, scopes A–D, report requirements and separate review routing under #207. Reconciled reviewer navigation and regressions; C0, Planned (lifecycle), not independently reviewed (review status), unresolved A1 book access and all eight-gate dispositions remain unchanged. No proof obligation, target, activation, finding, independent review or actual outreach authorized or claimed. Prepared with AI assistance (OpenAI ChatGPT) at the maintainer's request.
 
@@ -325,7 +331,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-9...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-10...HEAD
+[0.0.0-alpha-10]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-9...v0.0.0-alpha-10
 [0.0.0-alpha-9]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-8...v0.0.0-alpha-9
 [0.0.0-alpha-8]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-7...v0.0.0-alpha-8
 [0.0.0-alpha-7]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-6...v0.0.0-alpha-7
