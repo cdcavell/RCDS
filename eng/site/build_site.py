@@ -62,7 +62,8 @@ PAGE_DESCRIPTIONS = {
     "docs/independent-review.md": (
         "Independent human review is invited for single bounded proof obligations in RCDS (Recursive Causal "
         "Differentiable Structure): functional analysis, category theory and coalgebra, finite-dimensional linear "
-        "algebra, Lorentzian causality and relational quantum clocks. No finding is independently validated."
+        "algebra, Lorentzian causality and relational quantum clocks. Separate RCDS-008 Phase 0 literature and "
+        "methodology review invited. No finding is independently validated."
     ),
     "docs/alpha-5-review-packet.md": (
         "Commit-pinned RCDS alpha-5 review packet: 21 bounded proof obligations, typed construction cards and "
