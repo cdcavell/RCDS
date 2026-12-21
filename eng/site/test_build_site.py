@@ -833,7 +833,9 @@ class LivingPreprintTests(unittest.TestCase):
         planning = (self.out / page).read_text(encoding="utf-8")
         anchor = "phase-0-synthesis-planning-definitions-and-decision-packet-issue-223"
         self.assertEqual(1, planning.count(f'id="{anchor}"'))
-        phase = planning.split(f'id="{anchor}"', 1)[1]
+        phase = planning.split(f'id="{anchor}"', 1)[1].split(
+            'id="maintainer-decision-c0-no-suitable-target-issue-224"', 1
+        )[0]
         tables = re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
 
         def rows_for(headers: list[str]) -> list[list[str]]:
@@ -989,6 +991,64 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("Planned (lifecycle), not independently reviewed (review status)", entries[0])
         self.assertIn("without selecting a target", entries[0])
         self.assertIn("distinguished the region chain from a vantage-representative lift", entries[0])
+
+    def test_rcds008_maintainer_c0_decision(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        anchor = "maintainer-decision-c0-no-suitable-target-issue-224"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        self.assertIn(f'href="#{anchor}"', planning)
+        decision = planning.split(f'id="{anchor}"', 1)[1]
+        for fragment in (
+            "Decision date:</strong> 2026-12-21.",
+            "Lifecycle:</strong> Planned.",
+            "Review:</strong> not independently reviewed.",
+            "Phase 0:</strong> complete (bounded literature and definition audit only).",
+            "Christopher D. Cavell expressly approved option 3",
+            "C0, no suitable target",
+            "ded9833721f45b9a01ebaa5439f1d4d020d39f3d",
+            "None of the 26 audited routes",
+            "C2 remains unresolved, with no concrete form offered",
+            "The G1–G8 dispositions of every audited route remain unchanged",
+            "All eight gates are not applicable to C0 itself",
+            "not a mathematical impossibility theorem",
+            "No target is selected and no activation is authorized.",
+            "No authoritative investigation record, proof obligation, computation, finding, preprint revision or laboratory specimen is created.",
+            "No further Phase 0 search is authorized.",
+            "RCDS-008 is not retired.",
+            "a separate maintainer decision would precede activation",
+            "not independent expert review",
+        ):
+            self.assertIn(fragment, decision)
+        for issue in (220, 221, 222, 223, 224, 226):
+            self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', decision)
+        for target in (
+            "phase-0-synthesis-planning-definitions-and-decision-packet-issue-223",
+            "checked-source-register", "clock-and-reference-source-register",
+            "horizon-and-causal-growth-source-register", "eight-gate-synthesis-matrix",
+        ):
+            self.assertIn(f'href="#{target}"', decision)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-008</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("Phase 0 complete (C0: no suitable target)", row)
+            self.assertIn(f'href="{page}#{anchor}"', row)
+        self.assertIn("no target selected or activation authorized", rows[0])
+        self.assertIn("Planning proposal; no authoritative record", rows[1])
+        self.assertIn("No further search is authorized", status)
+        self.assertFalse((self.out / "docs/investigations/RCDS-008.html").exists())
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        entries = [
+            item for item in re.findall(r"<li>(.*?)</li>", changelog, re.S)
+            if item.startswith("RCDS-008 Phase 0 maintainer decision (issue #224):")
+        ]
+        self.assertEqual(1, len(entries))
+        self.assertIn("approved option 3 (C0: no suitable target within the bounded audit)", entries[0])
+        self.assertIn("Planned (lifecycle), not independently reviewed (review status)", entries[0])
+        for linked_page in (page, "research-status.html", "changelog.html"):
+            assert_internal_links_resolve(self, self.out, linked_page)
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
