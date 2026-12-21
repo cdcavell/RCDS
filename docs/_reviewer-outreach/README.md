@@ -1,12 +1,25 @@
 # Reviewer outreach plan (draft for maintainer approval)
 
-> **Status: draft, not approved, nothing sent.** This folder holds planning material for issue [#151](https://github.com/cdcavell/RCDS/issues/151). No message has been sent, no post published, no service subscribed to and no named person contacted. Each of those needs the maintainer's separate authorization, channel by channel. The folder name starts with `_`, so the site builder does not publish it; the drafts remain publicly visible on GitHub because this repository is public. Exclusion from Pages is not access control. Never commit private correspondence, contact details, private response links, or privately supplied identities or qualifications.
+> **Status: draft, not approved, nothing sent.** This folder holds planning material for issue [#151](https://github.com/cdcavell/RCDS/issues/151). No message has been sent, no post published, no service subscribed to and no named person contacted as part of #151. Earlier public review requests remain separate historical routes. Each of those needs the maintainer's separate authorization, channel by channel. The folder name starts with `_`, so the site builder does not publish it; the drafts remain publicly visible on GitHub because this repository is public. Exclusion from Pages is not access control. Never commit private correspondence, contact details, private response links, or privately supplied identities or qualifications.
 
 ## Purpose
 
-Make the existing independent review calls discoverable to specialists who can check one bounded proof obligation, and record what actually comes back. Outreach succeeds when it produces technical inquiries and scoped review dispositions (including corrections and refutations), not visits, stars, forks or watchers. None of those is evidence of correctness, and no review issue is closed on that basis.
+Make the existing independent review calls discoverable to specialists who can check one bounded proof obligation or one RCDS-008 methodology question, and record what actually comes back. Outreach succeeds when it produces technical inquiries and scoped review dispositions (including corrections and refutations), not visits, stars, forks or watchers. None of those is evidence of correctness, and no review issue is closed on that basis.
 
-Everything here leads to one destination, the [independent mathematical review](../independent-review.md) page (published at <https://cdcavell.github.io/RCDS/docs/independent-review.html>), which points to the commit-pinned [alpha-5 review packet](../alpha-5-review-packet.md), the [15-minute routes](https://cdcavell.github.io/RCDS/#review-in-15-minutes) and the four review issues: [#122](https://github.com/cdcavell/RCDS/issues/122) (RCDS-001), [#104](https://github.com/cdcavell/RCDS/issues/104) (RCDS-003), [#21](https://github.com/cdcavell/RCDS/issues/21) (RCDS-005) and [#89](https://github.com/cdcavell/RCDS/issues/89) (RCDS-006).
+Everything here leads to one destination, the [independent mathematical review](../independent-review.md) page (published at <https://cdcavell.github.io/RCDS/docs/independent-review.html>) and its [15-minute routes](https://cdcavell.github.io/RCDS/#review-in-15-minutes). As of 2026-12-21 (alpha-9), [coordination issue #207](https://github.com/cdcavell/RCDS/issues/207) has all eight review issues as open sub-issues. Use the current dedicated packets for new reviews; the [alpha-5 packet](../alpha-5-review-packet.md) and earlier invitations remain valid for their own immutable snapshots.
+
+| Investigation | Current packet | Evidence commit | Review issue |
+| --- | --- | --- | --- |
+| RCDS-001 | [Dedicated packet](../rcds-001-review-packet.md) | `22d081370aa14358bfd7f8542fbb06445638f960` | [#122](https://github.com/cdcavell/RCDS/issues/122) |
+| RCDS-002 | [Dedicated packet](../rcds-002-review-packet.md) | `f4b8594c9d176745653d5eb707d5103fb7f588cd` | [#141](https://github.com/cdcavell/RCDS/issues/141) |
+| RCDS-003 | [Dedicated packet](../rcds-003-review-packet.md) | `22d081370aa14358bfd7f8542fbb06445638f960` | [#104](https://github.com/cdcavell/RCDS/issues/104) |
+| RCDS-004 | [Dedicated packet](../rcds-004-review-packet.md) | `887d3e4a0b06b5c1dedd89297f54abad530c3e09` | [#187](https://github.com/cdcavell/RCDS/issues/187) |
+| RCDS-005 | [Dedicated packet](../rcds-005-review-packet.md) | `6898e1a9fe427b349c65379e41293facbf99bb98` | [#21](https://github.com/cdcavell/RCDS/issues/21) |
+| RCDS-006 | [Dedicated packet](../rcds-006-review-packet.md) | `c46a77a7cb664f6d3b7689704c5af1d448680dc0` | [#89](https://github.com/cdcavell/RCDS/issues/89) |
+| RCDS-007 | [Dedicated packet](../rcds-007-review-packet.md) | `bac8439f53dc884d872e35a0141e6954aefebb09` | [#204](https://github.com/cdcavell/RCDS/issues/204) |
+| RCDS-008 (planning review only) | [Specialized methodology packet](../rcds-008-phase-0-review-packet.md) | `131e3d175e08502beea2452bdb2ab2673feeb322` | [#232](https://github.com/cdcavell/RCDS/issues/232) |
+
+RCDS-001–007 are Active, with provisional draft outcomes and independent mathematical review pending. RCDS-008 remains Planned (lifecycle), not independently reviewed (review status), Phase 0 complete with C0 (no suitable target within the audit). Its invitation concerns literature and methodology, not a proof obligation, finding or activation. Each gate retains its own complete-coverage requirement.
 
 ## Files
 
@@ -19,8 +32,8 @@ Everything here leads to one destination, the [independent mathematical review](
 
 - Link the [independent mathematical review](../independent-review.md) page or a pinned obligation, never a moving branch as the review target.
 - Say plainly that the arguments were drafted with AI assistance, that no finding is independently validated, and that the result is not claimed to be new.
-- Ask for one bounded obligation, not the programme. Welcome negative, corrected and inconclusive outcomes.
-- Point to the packet's [How to submit a review](../alpha-5-review-packet.md#how-to-submit-a-review) section for the requirements, including the private alternative. Do not restate or change them in the message.
+- Ask for one bounded obligation or one separately scoped planning-review part, not the programme. Welcome negative, corrected and inconclusive outcomes.
+- Point to the applicable packet's [How to submit a review](../independent-review.md#current-review-packets) section for the requirements, including the private alternative. Do not restate or change them in the message.
 - Use AI-drafted messages only where the channel explicitly permits that use; disclosure does not override a prohibition. One post per channel; no repeated bumps, cross-posting in quick succession, mass mailing or unsolicited messages to named individuals.
 - Follow each channel's own rules. Read them again just before posting: the notes below were checked on 2026-12-18 only as far as stated, and rules change.
 - Do not describe RCDS as peer reviewed, validated, novel or a theory, and do not lead with the motivation (the motto or $D\cong F(D)$) in a technical channel.
@@ -31,24 +44,24 @@ The maintainer chooses whether to use any of these, and in what order. "Fit" is 
 
 | Audience | Channel | Fit and caveats | Draft to use |
 | --- | --- | --- | --- |
-| Category theory and coalgebra | Category Theory Community Server (Zulip, `categorytheory.zulipchat.com`); its public archive shows streams such as `community: our work` (sharing one's own work) and `learning: questions` | Good fit for RCDS-001 and RCDS-003. Post once, in the stream whose description fits a request to check one's own draft (probably `community: our work`); read the welcome and code-of-conduct posts first. Needs an account | [Category theory and coalgebra](invitations.md#category-theory-and-coalgebra) |
+| Category theory and coalgebra | Category Theory Community Server (Zulip, `categorytheory.zulipchat.com`); its public archive shows streams such as `community: our work` (sharing one's own work) and `learning: questions` | Potential fit for RCDS-001, RCDS-002 and RCDS-003. Post once, in the stream whose description fits a request to check one's own draft (probably `community: our work`); read the welcome and code-of-conduct posts first. Needs an account | [Category theory and coalgebra](invitations.md#category-theory-and-coalgebra) |
 | Category theory | The moderated `categories` mailing list | Possible fit only if its current moderation policy accepts requests of this kind; check before submitting, and expect it may not | [Category theory and coalgebra](invitations.md#category-theory-and-coalgebra), shortened |
 | Functional analysis, linear algebra | Mathematics Stack Exchange | Not recommended for these drafts: its [generative AI policy](https://math.meta.stackexchange.com/questions/35342/what-is-our-policy-on-ai-generated-content/35347) prohibits using generative AI to draft questions or answers. Do not copy the AI-assisted arguments or invitation templates there | None |
 | Research mathematicians | MathOverflow | Not recommended: it is for research-level questions, and requests to check a proof are generally off topic there | None |
-| Existing Learning audience | [AsiBackbone/Learning issue #578](https://github.com/AsiBackbone/Learning/issues/578) | Open publication proposal for a consolidated call covering RCDS-005, RCDS-006 and RCDS-003, not a verified published article. Coordinate with that proposal rather than start another; if authorized, refresh its review targets to the alpha-5 packet, add RCDS-001 or explicitly limit the scope, and use the stable review destination. Confirm publication and attribution separately | Existing draft in #578, subject to maintainer approval |
-| Existing RCDS-005 audience | [AsiBackbone Discussion #89](https://github.com/orgs/AsiBackbone/discussions/89) (pinned, 2026-12-13) | Already public. A maintainer comment can point to the alpha-5 packet without opening a duplicate request | [Discussion #89 update](invitations.md#update-comment-for-asibackbone-discussion-89) |
-| People the maintainer already knows | Direct messages to colleagues, a department seminar list or a reading group the maintainer belongs to | Often the most likely route to an attributable review. Contacting a named individual needs separate maintainer authorization for that person | [General version](invitations.md#general-version) |
-| GitHub visitors | Pin selected review issues in the RCDS repository (GitHub [allows up to three pins](https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/pinning-an-issue-to-your-repository)); the stable review page links all four | Optional maintainer setting; no message is sent | None |
+| Existing Learning audience | [AsiBackbone/Learning issue #578](https://github.com/AsiBackbone/Learning/issues/578) | Open publication proposal for RCDS-005, RCDS-006 and RCDS-003 (issue state checked 2026-12-21), not a verified published article. Retain its explicit three-investigation scope, replace current targets with their dedicated pins above, and link the stable review destination and #207 for the wider programme. Confirm publication and attribution separately; do not edit or publish Learning as part of #151 | Existing draft in #578, subject to maintainer approval |
+| Existing RCDS-005 audience | [AsiBackbone Discussion #89](https://github.com/orgs/AsiBackbone/discussions/89) (pinned, 2026-12-13) | Already public. A maintainer comment can point to the current RCDS-005 dedicated packet without opening a duplicate request | [Discussion #89 update](invitations.md#update-comment-for-asibackbone-discussion-89) |
+| All specialties, including Lorentzian geometry, quantum foundations and set/order theory | Direct messages to colleagues, a department seminar list or a reading group the maintainer belongs to | Often the most likely route to an attributable review. Contacting a named individual needs separate maintainer authorization for that person | [General version](invitations.md#general-version), or the relevant specialist draft |
+| GitHub visitors | Pin selected review issues in the RCDS repository (GitHub [allows up to three pins](https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/pinning-an-issue-to-your-repository)); the stable review page and existing pinned umbrella #207 link all eight | Optional maintainer setting; no message is sent | None |
 
 Not proposed: paid promotion, advertising, newsletters, social-media campaigns, analytics or tracking links, and any automation that posts or messages.
 
 ## Suggested sequence
 
 1. Maintainer approves (or edits) the [independent mathematical review](../independent-review.md) page and the drafts.
-2. Lowest-cost step first: coordinate the Learning #578 publication proposal, the Discussion #89 update comment and, optionally, pinning selected review issues within the available slots.
-3. One audience channel at a time, starting with the best fit (category theory Zulip for RCDS-001 and RCDS-003). Wait for responses before the next channel.
-4. Record public or consented, non-sensitive summaries in the [engagement log](engagement-log.md) and reconcile dispositions in the investigation record's review log as the packet describes. Arrange secure handling of private evidence with the maintainer; do not publish it by default.
-5. Before further outreach, verify links, status and metadata against the authoritative records and issues; if a new release replaces alpha-5, update the review page and drafts to the new packet.
+2. First use existing routes: confirm the existing pinned #207, coordinate Learning #578 and the Discussion #89 update comment. No additional pin or duplicate call is required. Each external update needs separate approval.
+3. Next prioritize a direct, permission-based route to a known colleague or reading group, if available. Otherwise consider the category theory Zulip or moderated list for RCDS-001–003 only after checking current rules. For RCDS-004, RCDS-007 and RCDS-008, favor existing specialist contacts or an approved seminar/reading-group invitation; no specific external community is claimed to accept these drafts. One channel at a time; wait for responses before the next.
+4. Record public or consented, non-sensitive summaries in the [engagement log](engagement-log.md) and reconcile mathematical dispositions in the relevant investigation record's review log; reconcile RCDS-008 methodology assessments in a dated planning-record supplement as #232 requires. Arrange secure handling of private evidence with the maintainer; do not publish it by default.
+5. Before further outreach, verify links, status and metadata against the authoritative records and issues; if a packet is superseded, update the draft target deliberately, retaining the old review snapshot for any reports already received. A software release does not automatically replace the packet pins.
 
 ## Maintainer approval checklist
 
@@ -61,3 +74,5 @@ Not proposed: paid promotion, advertising, newsletters, social-media campaigns, 
 ---
 
 Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Review status:** not yet reviewed by the maintainer.
+
+2026-12-21 alpha-9 reconciliation prepared with AI assistance (OpenAI ChatGPT) at the maintainer's request. Channel priorities are recommendations, not approved outreach; the earlier 2026-12-18 channel-policy notes were not reverified. No new mathematical/source check, external review, post or contact was performed.

@@ -1,27 +1,27 @@
 # Draft invitations (not sent)
 
-> **Status: drafts for the maintainer, nothing sent.** See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. Links point to the alpha-5 commit `22d081370aa14358bfd7f8542fbb06445638f960`, the separate RCDS-002 commit `f4b8594c9d176745653d5eb707d5103fb7f588cd`, or the stable review page.
+> **Status: drafts for the maintainer, nothing sent.** See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. The evidence pins are the current dedicated packet snapshots listed in the [outreach plan](README.md), not necessarily the latest release commit. The alpha-5 packet remains an immutable historical route. The [independent review page](../independent-review.md) is the stable shareable destination; [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates the seven mathematical gates and separate RCDS-008 Phase 0 methodology review.
 
-Common facts used below, all taken from the [alpha-5 review packet](../alpha-5-review-packet.md) and the [independent mathematical review](../independent-review.md) page:
+Common facts used below:
 
 - Review page: <https://cdcavell.github.io/RCDS/docs/independent-review.html>
-- Submission and independence requirements: <https://cdcavell.github.io/RCDS/docs/alpha-5-review-packet.html#how-to-submit-a-review>
-- Orientation estimate: about fifteen minutes to choose an obligation and start reading it; not an estimate of review time.
+- Submission and independence requirements: use the applicable dedicated packet, including its private alternative.
+- Orientation estimate: about fifteen minutes to choose a bounded part and start reading it; not an estimate of review time. No software is needed to review the written mathematics or planning audit.
 
 ## Category theory and coalgebra
 
 > **Subject:** Request for independent review of one bounded proof obligation (stream coalgebras / endofunctor fixed points)
 >
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. Two investigations in its alpha-5 packet concern bounded category-theoretic constructions, and I am looking for someone independent to check a single proof obligation from either of them:
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. Two investigations concern bounded category-theoretic constructions, and I am looking for someone independent to check a single proof obligation from either of them:
 >
-> - **RCDS-001:** one guarded feedback loop on streams over an inhabited set in **Set**, using the relative trace of Basold and Ralaivaosaona (CALCO 2023). Suggested start: Q4, exactly one guarded solution: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q4-exactly-one-guarded-solution> (review issue <https://github.com/cdcavell/RCDS/issues/122>; every reviewable part at the same commit: <https://cdcavell.github.io/RCDS/docs/rcds-001-review-packet.html>).
-> - **RCDS-003:** fixed points of the product endofunctor X ↦ X × X on **Set**. Suggested start: P2, the empty algebra is initial: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p2-the-empty-algebra-is-initial> (review issue <https://github.com/cdcavell/RCDS/issues/104>).
+> - **RCDS-001:** one guarded feedback loop on streams over an inhabited set in **Set**, using the relative trace of Basold and Ralaivaosaona (CALCO 2023). Suggested start: Q4, exactly one guarded solution: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-001.md#q4-exactly-one-guarded-solution> (review issue <https://github.com/cdcavell/RCDS/issues/122>; dedicated packet: <https://cdcavell.github.io/RCDS/docs/rcds-001-review-packet.html>).
+> - **RCDS-003:** fixed points of the product endofunctor X ↦ X × X on **Set**. Suggested start: P2, the empty algebra is initial: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-003.md#p2-the-empty-algebra-is-initial> (review issue <https://github.com/cdcavell/RCDS/issues/104>; dedicated packet <https://cdcavell.github.io/RCDS/docs/rcds-003-review-packet.html>).
 >
 > **Background expected:** functors, natural transformations, algebras and coalgebras for an endofunctor, initial and final objects; for RCDS-001 also descending chains of sets and stream coalgebras. **Effort:** about fifteen minutes to orient yourself; the 15-minute route for it lists what to read first: <https://cdcavell.github.io/RCDS/#review-in-15-minutes>. No software is needed.
 >
 > **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. I do not claim the results are new; several are standard in character. A review that finds an error, a gap or a missing hypothesis is as useful as one that supports the argument, and an inconclusive review is welcome too.
 >
-> **How to respond:** a review is a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) posted on the review issue, with your qualifications, independence and what you did not check. The requirements, including a private alternative to posting publicly, are here: <https://cdcavell.github.io/RCDS/docs/alpha-5-review-packet.html#how-to-submit-a-review>. All obligations, grouped by background: <https://cdcavell.github.io/RCDS/docs/independent-review.html#category-theory-and-coalgebra>.
+> **How to respond:** a review is a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) posted on the review issue, with your qualifications, independence and what you did not check. The requirements, including a private alternative to posting publicly, are here: <https://cdcavell.github.io/RCDS/docs/rcds-001-review-packet.html#how-to-submit-a-review> or <https://cdcavell.github.io/RCDS/docs/rcds-003-review-packet.html#how-to-submit-a-review>. All obligations, grouped by background: <https://cdcavell.github.io/RCDS/docs/independent-review.html#category-theory-and-coalgebra>.
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
@@ -31,15 +31,15 @@ Common facts used below, all taken from the [alpha-5 review packet](../alpha-5-r
 >
 > I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-005, studies the even/odd splitting of real square-summable sequences, u(x) = ((x₀, x₂, …), (x₁, x₃, …)), from ℓ² to ℓ² × ℓ², with interleaving as the proposed inverse in the draft argument. I am looking for someone independent to check one of its six proof obligations.
 >
-> - Suggested start: P2, norm preservation under the Hilbert direct-sum norm (and failure for the max and sum product norms): <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-005.md#p2-norm-preservation>
-> - The others cover square summability, the inverse identities, Fréchet smoothness, preservation and reflection of coordinatewise order and failure for lexicographic order and recovery from coordinate observations: <https://cdcavell.github.io/RCDS/docs/independent-review.html#functional-analysis>
+> - Suggested start: P2, norm preservation under the Hilbert direct-sum norm (and failure for the max and sum product norms); positive P2 is a provisional reproduction, with the post-alpha-5 source disposition recorded in the dedicated packet: <https://github.com/cdcavell/RCDS/blob/6898e1a9fe427b349c65379e41293facbf99bb98/docs/investigations/RCDS-005.md#p2-norm-preservation>
+> - The others cover square summability, the inverse identities, Fréchet smoothness, preservation and reflection of coordinatewise order and failure for lexicographic order and recovery from coordinate observations: <https://cdcavell.github.io/RCDS/docs/rcds-005-review-packet.html#choose-a-part>
 > - Review issue: <https://github.com/cdcavell/RCDS/issues/21>
 >
 > **Background expected:** ℓ², convergent series, Hilbert direct sums, bounded linear maps and Fréchet derivatives; order theory for P5. **Effort:** about fifteen minutes to orient yourself; the 15-minute route for it lists what to read first: <https://cdcavell.github.io/RCDS/#review-in-15-minutes>. No software is needed.
 >
 > **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. No originality is claimed; much of this is expected to be standard. Corrections, refutations and inconclusive reviews are all welcome and are recorded as results.
 >
-> **How to respond:** post a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check. The requirements, including a private alternative, are here: <https://cdcavell.github.io/RCDS/docs/alpha-5-review-packet.html#how-to-submit-a-review>.
+> **How to respond:** post a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check. The requirements, including a private alternative, are here: <https://cdcavell.github.io/RCDS/docs/rcds-005-review-packet.html#how-to-submit-a-review>.
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
@@ -49,15 +49,15 @@ Common facts used below, all taken from the [alpha-5 review packet](../alpha-5-r
 >
 > I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-006, studies a family of linear maps Tᵢ : V → Wᵢ on a finite-dimensional real vector space V and their common kernel K. I am looking for someone independent to check one of three proof obligations.
 >
-> - Suggested start: P2, a finite subfamily of at most dim V − dim K maps has exactly the same common kernel: <https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel>
-> - P1 (joint injectivity iff zero common kernel) and P3 (individually non-injective maps that jointly separate): <https://cdcavell.github.io/RCDS/docs/independent-review.html#linear-algebra>
+> - Suggested start: P2, a finite subfamily of at most dim V − dim K maps has exactly the same common kernel: <https://github.com/cdcavell/RCDS/blob/c46a77a7cb664f6d3b7689704c5af1d448680dc0/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel>
+> - P1 (joint injectivity iff zero common kernel) and P3 (individually non-injective maps that jointly separate): <https://cdcavell.github.io/RCDS/docs/rcds-006-review-packet.html#choose-a-part>
 > - Review issue: <https://github.com/cdcavell/RCDS/issues/89>
 >
 > **Background expected:** subspaces, kernels and dimension; the obligation cites Axler 2.37 and 2.39. **Effort:** about fifteen minutes to orient yourself. No software is needed.
 >
 > **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. No originality is claimed. Checking the boundary cases (empty family, K = V) and the sharpness of the bound is particularly useful, and a review that finds a problem is as welcome as one that does not.
 >
-> **How to respond:** post a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check. The requirements, including a private alternative, are here: <https://cdcavell.github.io/RCDS/docs/alpha-5-review-packet.html#how-to-submit-a-review>.
+> **How to respond:** post a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check. The requirements, including a private alternative, are here: <https://cdcavell.github.io/RCDS/docs/rcds-006-review-packet.html#how-to-submit-a-review>.
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
@@ -77,7 +77,7 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 >
 > **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. The result is expected to be standard; no originality is claimed. Corrections, refutations and inconclusive reviews are all welcome and are recorded as results.
 >
-> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; the packet's *How to submit a review* section has the details, including a private alternative.
+> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; <https://cdcavell.github.io/RCDS/docs/rcds-002-review-packet.html#how-to-submit-a-review> has the details, including a private alternative.
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
@@ -97,28 +97,63 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 >
 > **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. The result is expected to be standard, possibly too slight to count as a reproduction, and no originality is claimed; saying so is a welcome outcome. Corrections, refutations and inconclusive reviews are all welcome and are recorded as results.
 >
-> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; the packet's *How to submit a review* section has the details, including a private alternative.
+> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html#how-to-submit-a-review> has the details, including a private alternative.
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
+
+## RCDS-007 (quantum foundations and relational clocks)
+
+> **Subject:** Independent review requested: a finite Page–Wootters conditional-clock reproduction
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. RCDS-007 provisionally reproduces the conditional-expectation identity in Page and Wootters (1983), §III, Eqs. (25)–(29), in one declared two-spin instance. The draft outcome is mixed: the identity holds in the draft, but the supplied clock parameter and cyclic, generally nonorthogonal readings do not derive global linear temporal order. I invite an independent check of one obligation or one source/interpretation slice.
+>
+> - Suggested start: [O2, exact reconstruction of Eqs. (25)–(29)](https://github.com/cdcavell/RCDS/blob/bac8439f53dc884d872e35a0141e6954aefebb09/docs/investigations/RCDS-007.md#o2-exact-reproduction-of-eqs-25-29).
+> - Complete review packet including O1–O5, scopes A–D and the A1–A8 non-circularity audit: <https://cdcavell.github.io/RCDS/docs/rcds-007-review-packet.html>.
+> - Review issue: <https://github.com/cdcavell/RCDS/issues/204>.
+>
+> **Background:** finite-dimensional quantum mechanics, density operators, tensor products, partial traces and conditional expectations. About fifteen minutes to orient; no software is required. Check only the declared instance, not a general theory of time or physical validation.
+>
+> Draft arguments were prepared with AI assistance; no finding is independently validated and no novelty is claimed. Corrections, counterexamples, refutations and unresolved assessments are as welcome as support. Submit on #204 or privately as described at <https://cdcavell.github.io/RCDS/docs/rcds-007-review-packet.html#how-to-submit-a-review>, identifying the reviewed pin, independence, qualifications, reasoning, limits and any AI assistance.
+>
+> *(Drafted with AI assistance.)*
+
+## RCDS-008 (Phase 0 literature and methodology)
+
+> **Subject:** Independent review requested: a bounded audit of accessible regions and induced order
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure). RCDS-008 is Planned, not independently reviewed; its completed Phase 0 audit reached C0, no suitable target within the audited scope. This is a literature and methodology review, not a proof obligation, mathematical finding or impossibility theorem. I invite a technically informed independent assessment of one source, route or methodological question.
+>
+> - Suggested start for a set/order theorist: S1–S4 and the distinction between an ordered family of accessible regions and the additional choice needed to lift it to vantage representatives, in the [pinned exact planning vocabulary](https://github.com/cdcavell/RCDS/blob/131e3d175e08502beea2452bdb2ab2673feeb322/docs/rcds-008-preliminary-definitions.md#exact-planning-vocabulary-and-provenance).
+> - Other scopes: nested information structures (S5–S11), quantum clock/reference sources (B1–B4), and causal structure/gravitation (H1–H3), or review the gate dispositions and bounded C0 decision after checking the relevant evidence.
+> - Specialized packet (scopes A–D, source locators, route IDs and G1–G8): <https://cdcavell.github.io/RCDS/docs/rcds-008-phase-0-review-packet.html>.
+> - Separate review issue: <https://github.com/cdcavell/RCDS/issues/232>.
+>
+> **Background:** choose one of set/order theory, algebra/information structures, quantum foundations or causal structure and gravitation. About fifteen minutes to orient; a careful source audit takes longer. No software is required.
+>
+> The audit was prepared with AI assistance; it has not been independently reviewed. No finding or novelty is claimed. Report **supported as written**, **supported with correction**, **unresolved** or **disagrees**, with personally checked editions, exact locators, relevant routes/gates, reasons and limits, and implications for C0. A sourced alternative is a review lead only, not selection or activation. Follow <https://cdcavell.github.io/RCDS/docs/rcds-008-phase-0-review-packet.html#how-to-submit-a-review> for independence, disclosure and public/private submission. Evidence belongs in a dated planning-record supplement, not a proof record.
+>
+> *(Drafted with AI assistance.)*
 
 ## General version
 
 For people the maintainer already knows, or a seminar or reading-group list the maintainer belongs to.
 
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with six small, bounded investigations open for review: guarded recursion on streams, Freyd's interval system and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra), and the causal order induced on finite sets of events in a causal spacetime (Lorentzian causal structure). The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with seven small, bounded investigations open for review: guarded recursion on streams, Freyd's interval system and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra), and the causal order induced on finite sets of events in a causal spacetime (Lorentzian causal structure), and a finite Page–Wootters conditional-clock construction (quantum foundations). There is also a separate planning-methodology review of RCDS-008, not a proof obligation or mathematical finding. The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
 >
-> Would you, or someone you know, be willing to check just one proof obligation? Each takes about fifteen minutes to orient to and needs no software. Any outcome is useful, including "this step is wrong". Everything is here, grouped by background: <https://cdcavell.github.io/RCDS/docs/independent-review.html>
+> Would you, or someone you know, be willing to check just one proof obligation or one planning-review question? Allow about fifteen minutes to orient (not to complete a review); no software is needed. Any outcome is useful, including "this step is wrong". The appropriate packet governs submission, including a private alternative. Everything is here, grouped by background: <https://cdcavell.github.io/RCDS/docs/independent-review.html>
 >
 > *(Drafted with AI assistance.)*
 
 ## Update comment for AsiBackbone Discussion #89
 
-A comment for the maintainer to post, if approved, on the existing RCDS-005 request (<https://github.com/orgs/AsiBackbone/discussions/89>), so that it points to the current release without opening a duplicate request.
+A comment for the maintainer to post, if approved, on the existing RCDS-005 request (<https://github.com/orgs/AsiBackbone/discussions/89>), so that it points to the current dedicated review packet without opening a duplicate request.
 
-> **Update (2026-12-__):** RCDS has since published a commit-pinned review packet for release `v0.0.0-alpha-5` (commit `22d0813`) covering RCDS-005 and three other investigations: <https://cdcavell.github.io/RCDS/docs/independent-review.html>. Scopes A to D above remain valid for snapshot `c8e53ee`, but a new review is best done against the alpha-5 packet, where RCDS-005's obligations are P1 to P6 at <https://cdcavell.github.io/RCDS/docs/independent-review.html#functional-analysis>. At `c8e53ee` the finite artifact for scope C was a Python script; it has since been replaced by C# checks. Requirements for a review, including a private alternative, are at <https://cdcavell.github.io/RCDS/docs/alpha-5-review-packet.html#how-to-submit-a-review>, and findings should still be linked from <https://github.com/cdcavell/RCDS/issues/21>. No independent human review of RCDS-005 has been received so far; the two comments above are AI-assisted and are recorded as such.
+> **Update (date of approved posting):** The current RCDS-005 dedicated review packet pins the investigation record to commit `6898e1a9fe427b349c65379e41293facbf99bb98`: <https://cdcavell.github.io/RCDS/docs/rcds-005-review-packet.html>. It consolidates the six mathematical obligations, P7 literature/classification audit, and the post-alpha-5 P2 source disposition. The original scopes A to D remain valid for snapshot `c8e53ee` and the later alpha-5 packet remains valid for `22d0813`; a new review should use the dedicated packet. At `c8e53ee` the finite artifact was a Python script; it has since been replaced by C# checks, which do not prove the general claims. Requirements for a review, including a private alternative, are at <https://cdcavell.github.io/RCDS/docs/rcds-005-review-packet.html#how-to-submit-a-review>; findings should be linked from <https://github.com/cdcavell/RCDS/issues/21>. No independent human review of RCDS-005 has been recorded; prior AI-assisted comments remain identified as such. For other current scopes see <https://cdcavell.github.io/RCDS/docs/independent-review.html>.
 >
 > *(Drafted with AI assistance (Anthropic Claude) at the maintainer's request.)*
 
 ---
 
 Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151); the RCDS-004 draft was added by Anthropic Claude (AI) under issue [#187](https://github.com/cdcavell/RCDS/issues/187). **Review status:** not yet reviewed by the maintainer.
+
+2026-12-21: refreshed the invitations for the alpha-9 review programme with AI assistance (OpenAI ChatGPT) at the maintainer's request. All drafts remain unsent and require separate approval.

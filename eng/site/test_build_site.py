@@ -1638,6 +1638,65 @@ class IndependentReviewTests(unittest.TestCase):
         for source in b.PAGE_DESCRIPTIONS:
             self.assertTrue((self.repo / source).is_file(), source)
 
+    def test_current_outreach_routes_are_pinned_and_separate(self) -> None:
+        outreach = self.repo / "docs" / "_reviewer-outreach"
+        plan = (outreach / "README.md").read_text(encoding="utf-8")
+        invites = (outreach / "invitations.md").read_text(encoding="utf-8")
+        log = (outreach / "engagement-log.md").read_text(encoding="utf-8")
+        expected = {
+            "001": (122, "22d081370aa14358bfd7f8542fbb06445638f960", "category-theory-and-coalgebra"),
+            "002": (141, "f4b8594c9d176745653d5eb707d5103fb7f588cd", "rcds-002-category-theory-and-coalgebra"),
+            "003": (104, "22d081370aa14358bfd7f8542fbb06445638f960", "category-theory-and-coalgebra"),
+            "004": (187, "887d3e4a0b06b5c1dedd89297f54abad530c3e09", "rcds-004-lorentzian-causal-structure"),
+            "005": (21, "6898e1a9fe427b349c65379e41293facbf99bb98", "functional-analysis"),
+            "006": (89, "c46a77a7cb664f6d3b7689704c5af1d448680dc0", "linear-algebra"),
+            "007": (204, "bac8439f53dc884d872e35a0141e6954aefebb09", "rcds-007-quantum-foundations-and-relational-clocks"),
+            "008": (232, "131e3d175e08502beea2452bdb2ab2673feeb322", "rcds-008-phase-0-literature-and-methodology"),
+        }
+        sections = re.split(r"^## ", invites, flags=re.M)
+        # Split by actual heading text; the 001 and 003 invitation shares one section.
+        sections_by_slug = {
+            re.sub(r"[^a-z0-9 -]", "", part.splitlines()[0].lower()).replace(" ", "-"): part
+            for part in sections
+        }
+        for number, (issue, pin, invitation) in expected.items():
+            with self.subTest(investigation=number):
+                packet = f"rcds-{number}-{'phase-0-' if number == '008' else ''}review-packet"
+                row = next(line for line in plan.splitlines() if line.startswith(f"| RCDS-{number} "))
+                self.assertIn(pin, row)
+                self.assertIn(f"../{packet}.md", row)
+                self.assertIn(f"https://github.com/cdcavell/RCDS/issues/{issue}", row)
+                draft = sections_by_slug[invitation]
+                self.assertIn(f"https://github.com/cdcavell/RCDS/issues/{issue}", draft)
+                self.assertIn(f"/blob/{pin}/docs/", draft)
+                self.assertNotIn("/blob/main/docs/", draft)
+                self.assertIn(f"docs/{packet}.html#how-to-submit-a-review", draft)
+                self.assertIn("AI assistance", draft)
+                page = (self.out / f"docs/{packet}.html").read_text(encoding="utf-8")
+                self.assertIn('id="how-to-submit-a-review"', page)
+        self.assertIn("not independently reviewed", plan)
+        self.assertIn("planning review only", plan)
+        self.assertIn("not a proof obligation", sections_by_slug[expected["008"][2]])
+        self.assertIn("supported with correction", sections_by_slug[expected["008"][2]])
+        self.assertIn("disagrees", sections_by_slug[expected["008"][2]])
+        self.assertIn("nothing sent", invites)
+        self.assertIn("not started", log)
+        self.assertIn("dated planning-record supplement", log)
+        self.assertIn("| | | | | | | | |", log)
+        self.assertIn("Each external update needs separate approval", plan)
+        self.assertIn("issue #578", plan)
+
+    def test_review_coordination_and_metadata_current(self) -> None:
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/207"', self.html)
+        self.assertIn("separate RCDS-008", self.html)
+        for page in ("index.html", self.PAGE):
+            text = (self.out / page).read_text(encoding="utf-8")
+            for attribute in ('name="description"', 'property="og:description"'):
+                description = re.search(f'<meta {attribute} content="([^"]*)">', text).group(1)
+                self.assertNotIn("five bounded investigations", description.lower())
+                self.assertIn("methodology review", description)
+                self.assertIn("independent human review", description.lower())
+
     def test_sitemap_lists_review_page_but_not_outreach_drafts(self) -> None:
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(f"<loc>{b.SITE_URL}{self.PAGE}</loc>", sitemap)

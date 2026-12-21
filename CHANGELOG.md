@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- Reviewer-discovery preparation (issue #151): reconciled the unsent outreach plan, specialist invitations and public/consented engagement-log template with the seven dedicated mathematical review packets and the separate RCDS-008 Phase 0 literature and methodology review (#232); linked umbrella coordination #207 from the existing public review destination, corrected stale homepage and review-page metadata, and added regressions for current pins, submission routes, status wording and exclusion of draft outreach material from the generated site. Retained the older alpha-5 review route for its own snapshot; coordinated the proposed Learning #578 update without editing or publishing it. All independent review and publication gates remain open. No external outreach, approval to contact anyone, research-status change, source check or finding. Prepared with AI assistance (OpenAI ChatGPT) at the maintainer's request.
+
 ## [0.0.0-alpha-9] - 2026-12-21
 
 RCDS-008 Phase 0 planning and independent-review preparation: bounded literature audits of foundations, clocks and horizons, synthesis of planning definitions and gate dispositions, the maintainer-approved C0 (no suitable target within the bounded audit) decision, and a specialized independent literature and methodology review packet. RCDS-008 remains Planned and not independently reviewed; all seven active investigations remain provisional and open for independent human review. No new engine construction, activation or mathematical finding.
