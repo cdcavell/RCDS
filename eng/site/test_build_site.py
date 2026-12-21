@@ -1066,11 +1066,20 @@ class LivingPreprintTests(unittest.TestCase):
             self.assertEqual(list(expected), [row[0] for row in table])
         for row in matrix:
             self.assertEqual(expected[row[0]], tuple(re.match(r"\w+", c).group() for c in row[1:]))
+        self.assertEqual(
+            ["A2 static context and concepts", "A3 orthoset closed subsets",
+             "A3 point-closed orthoset representation"],
+            [row[0] for row in matrix if "future construction open" in row[5]],
+        )
         for r, col, flag in (
-            (0, 1, "no checked theorem locator"), (2, 3, "stabilizes after one closure application"),
+            (0, 1, "no checked theorem locator"),
+            (1, 3, "L: if"), (1, 3, "extents and concept pairs"),
+            (1, 3, "intents and concept pairs"), (1, 3, "Infinitude alone does not establish an omega-chain"),
+            (2, 3, "stabilizes after one closure application"),
             (3, 3, "descending intents"), (4, 3, "order is imported"),
             (5, 3, "finite carrier means finite subset family"), (6, 3, "at most two distinct outputs"),
             (7, 3, "supplied lattice order"), (8, 2, "distinct singletons are incomparable"),
+            (8, 3, "L: atomisticity and point-closedness alone do not establish an infinite strict chain"),
             (9, 3, "recurrence, not a strict infinite chain"), (10, 3, "at most two distinct subsets"),
             (11, 3, "transported order is not derived"), (12, 1, "no separate source route checked"),
         ):
@@ -1083,6 +1092,9 @@ class LivingPreprintTests(unittest.TestCase):
             "Incidence could already encode a numerical order", "not an experienced progression",
             "No finite example is a witness of an infinite chain", "No row establishes G2 or G3",
             "Positive criterion for a future bounded proposal (not satisfied here)",
+            "The subfamily need not be the entire accessible-region family",
+            "Omission elsewhere means only that the named control is known; no future construction using it has been assessed",
+            "externally selected or externally numbered path", "transported primitive order presented as derived",
             "Negative criterion", "Unresolved criterion", "no suitable target is a legitimate bounded disposition",
             "Phase 0D has not begun", "No common category, investigation-specific endofunctor or recursive fixed point",
         ):
@@ -1090,7 +1102,8 @@ class LivingPreprintTests(unittest.TestCase):
         source = (Path(__file__).resolve().parents[2] / "docs/rcds-009-preliminary-definitions.md").read_text(encoding="utf-8")
         supplement = source.split("## Phase 0C —", 1)[1]
         for formula in (r"K\subseteq A_D[V_D]", r"R_n\subsetneq R_{n+1}", r"R_n\in A_D[V_D]",
-                        r"A_D(v_n)=R_n", r"R_0\supsetneq R_1", r"$m+1$"):
+                        r"A_D(v_n)=R_n", r"R_0\supsetneq R_1", r"$m+1$",
+                        r"2^{\lvert G\rvert}", r"2^{\lvert M\rvert}"):
             self.assertIn(formula, supplement)
         assert_internal_links_resolve(self, self.out, page)
         assert_internal_links_resolve(self, self.out, "research-status.html")
