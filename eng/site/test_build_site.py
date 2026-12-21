@@ -711,6 +711,75 @@ class LivingPreprintTests(unittest.TestCase):
         for linked_page in (page, "references.html", "research-status.html"):
             assert_internal_links_resolve(self, self.out, linked_page)
 
+    def test_rcds009_phase0a_polarity_audit(self) -> None:
+        page = "docs/rcds-009-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        anchor = "phase-0a-bounded-intrinsic-polarity-source-audit-issue-236"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        status_rows = re.findall(
+            r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-009</td>.*?</tr>", status, re.S
+        )
+        self.assertEqual(2, len(status_rows))
+        for row in status_rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("book access unresolved", row)
+        self.assertFalse((self.out / "docs/investigations/RCDS-009.html").exists())
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            matches = [
+                table for table in re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(matches), headers)
+            rows = [
+                re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+                for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", matches[0], re.S)
+            ]
+            return [row for row in rows if row]
+
+        register = rows_for(["Source", "Checked locators and access", "Hypotheses, statements and limits"])
+        self.assertEqual(3, len(register))
+        for row, source_id, keys in zip(register, ("A1", "A2", "A3"), (
+            ("ganterwille1999fca", "ganterwille2024fca"),
+            ("ganter2019explaining",),
+            ("vetterlein2022orthosets",),
+        ), strict=True):
+            self.assertEqual(3, len(row))
+            self.assertTrue(row[0].startswith(source_id + ":"))
+            for key in keys:
+                self.assertIn(f'href="../references.html#{key}"', row[0])
+                self.assertEqual(1, references.count(f'id="{key}"'))
+        self.assertIn("book text not obtained", register[0][1])
+        self.assertIn("not checked theorem locators", register[0][2])
+        self.assertIn("Theorem 4 pp. 14–15 and Lemma 6 p. 16", register[1][1])
+        self.assertIn("article pages 5–6", register[2][1])
+        gates = rows_for(["Route", "G1", "G2", "G3", "G4", "G8"])
+        expected = {
+            "A1 book": ("Open", "Open", "Open", "Open", "Open"),
+            "A2 static context and concepts": ("Open", "Open", "Open", "Pass", "Known"),
+            "A2 double-closure iteration": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "A2 context exchange and order representation": ("Fail", "Open", "Open", "Pass", "Known"),
+            "A3 orthoset closed subsets": ("Open", "Open", "Open", "Pass", "Known"),
+            "A3 orthocomplementation on a bounded lattice": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "Simple involution, complement, copy/relabeling": ("Fail", "Open", "Fail", "Pass", "Audit"),
+            "Externally coupled structures": ("Open", "Open", "Open", "Pass", "Audit"),
+        }
+        self.assertEqual(list(expected), [row[0] for row in gates])
+        for row in gates:
+            self.assertEqual(6, len(row))
+            self.assertEqual(expected[row[0]], tuple(re.match(r"\w+", c).group() for c in row[1:]))
+        for flag in (
+            "idempotence stabilizes", "lattice order supplied", "fixed point or a pair",
+            "no locally retained", "Phase 0B may begin only after this disposition is merged",
+        ):
+            self.assertIn(flag.lower(), phase.lower())
+        assert_internal_links_resolve(self, self.out, page)
+        assert_internal_links_resolve(self, self.out, "research-status.html")
+
     def test_rcds008_phase0c_horizon_audit(self) -> None:
         page = "docs/rcds-008-preliminary-definitions.html"
         planning = (self.out / page).read_text(encoding="utf-8")
