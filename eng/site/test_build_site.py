@@ -744,7 +744,9 @@ class LivingPreprintTests(unittest.TestCase):
         index = (self.out / "docs/investigations/index.html").read_text(encoding="utf-8")
         self.assertIn('href="../rcds-009-preliminary-definitions.html"', index)
         self.assertIn("neither has an authoritative investigation record or selected target", index)
-        phase = planning.split(f'id="{anchor}"', 1)[1]
+        phase = planning.split(f'id="{anchor}"', 1)[1].split(
+            'id="phase-0b-exact-planning-vocabulary-and-primitive-ledger-issue-237"', 1
+        )[0]
 
         def rows_for(headers: list[str]) -> list[list[str]]:
             matches = [
@@ -847,6 +849,121 @@ class LivingPreprintTests(unittest.TestCase):
             "not yet an accessible-region assignment tied to admissible internal vantages",
         ):
             self.assertIn(flag.lower(), phase.lower())
+        assert_internal_links_resolve(self, self.out, page)
+        assert_internal_links_resolve(self, self.out, "research-status.html")
+
+    def test_rcds009_phase0b_vocabulary_and_primitive_ledger(self) -> None:
+        page = "docs/rcds-009-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        anchor = "phase-0b-exact-planning-vocabulary-and-primitive-ledger-issue-237"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+        self.assertIn("Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.", phase)
+        self.assertIn("a541213fe4bfbe1533f447b27a3ff4d579cc1f0b", phase)
+        self.assertIn('href="#source-register"', phase)
+        self.assertFalse((self.out / "docs/investigations/RCDS-009.html").exists())
+        for key in ("ganterwille1999fca", "ganterwille2024fca", "ganter2019explaining", "vetterlein2022orthosets"):
+            self.assertIn(f'href="../references.html#{key}"', phase)
+            self.assertEqual(1, references.count(f'id="{key}"'))
+        status_rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-009</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(status_rows))
+        for row in status_rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("Phase 0B vocabulary and primitive ledger, book access unresolved", row)
+            self.assertIn(f'href="{page}#{anchor}"', row)
+        self.assertIn("RCDS-009 Phase 0B (issue #237)", changelog)
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            tables = [
+                table for table in re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(tables), headers)
+            data = [
+                re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+                for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", tables[0], re.S)
+            ]
+            result = [row for row in data if row]
+            for row in result:
+                self.assertEqual(len(headers), len(row))
+            return result
+
+        meanings = rows_for(["Term", "Planning meaning and limit", "Classification"])
+        self.assertEqual([
+            "Underlying structure and carrier", "Aspect and representation", "Relation and constraint",
+            "Intrinsic versus external", "Complementary", "Dual", "Reciprocal or mutually constraining",
+            "Opposing or polarity", "Exchange-symmetric", "Independent degrees of freedom",
+            "Internal vantage", "Accessible region and assignment", "Comparison map",
+        ], [row[0] for row in meanings])
+        for row in meanings:
+            self.assertTrue(row[2].startswith("L"), row[0])
+        operations = rows_for(["Operation", "Type and stated laws", "Provenance and distinction"])
+        self.assertEqual([
+            "All-incidence / common-constraint derivations", "Existential neighborhoods",
+            "Double derivation and formal concept", "Complement or other self-map",
+            "Cross-carrier maps and exchange", "Relational polarity and orthoclosure",
+            "Orthocomplementation and atom-space comparison",
+        ], [row[0] for row in operations])
+        self.assertIn("not an existential neighborhood", operations[0][2])
+        self.assertIn("not A2 derivations", operations[1][2])
+        self.assertIn("need not be identity", operations[5][1])
+
+        ledger = rows_for(["Route", "Underlying data, carriers and cardinality",
+                           "Aspects, relation, polarity and signs",
+                           "Supplied operations, maps, order and labels",
+                           "Determined given data; exchange", "Unresolved provenance"])
+        expected = {
+            "A1 book": ("Open", "Open", "Open", "Open"),
+            "A2 static context and concepts": ("Open", "Open", "Open", "Pass"),
+            "A2 double-closure iteration": ("Fail", "Open", "Fail", "Pass"),
+            "A2 context exchange": ("Open", "Open", "Open", "Pass"),
+            "A2 supplied-order representation": ("Fail", "Open", "Open", "Pass"),
+            "A3 orthoset closed subsets": ("Open", "Open", "Open", "Pass"),
+            "A3 orthocomplementation on a bounded lattice": ("Fail", "Open", "Fail", "Pass"),
+            "A3 atomistic-lattice representation": ("Fail", "Open", "Open", "Pass"),
+            "A3 point-closed orthoset representation": ("Open", "Open", "Open", "Pass"),
+            "Simple involution": ("Fail", "Open", "Fail", "Pass"),
+            "Relative set complement": ("Fail", "Open", "Fail", "Pass"),
+            "Copy/relabeling": ("Fail", "Open", "Fail", "Pass"),
+            "Externally coupled structures": ("Open", "Open", "Open", "Pass"),
+        }
+        self.assertEqual(list(expected), [row[0] for row in ledger])
+        for flag in ("unread", "Primary book access"):
+            self.assertIn(flag, " ".join(ledger[0]))
+        self.assertIn("numbering repeated applications supplies index", ledger[2][3])
+        self.assertIn("No intrinsic", ledger[2][5])
+        self.assertIn("already supplied order", ledger[4][2])
+        self.assertIn("no signs, point involution or binary partition", ledger[5][2])
+        gates = rows_for(["Ledger route", "G1 base data", "G2 static definition",
+                         "G3 structural determination", "G4 order/interpretation"])
+        self.assertEqual(list(expected), [row[0] for row in gates])
+        for row in gates:
+            self.assertEqual(expected[row[0]], tuple(re.match(r"\w+", cell).group() for cell in row[1:]))
+        for flag in (
+            "neither provides checked definitions or theorem locators here",
+            "not a substitute for A1", "No new literature route", "No new independent review",
+            "A vantage is a vantage of that same structure", "no concrete RCDS assignment is selected",
+            "No static membership or admissibility rule may depend on earlier/later",
+            "countable choice", "DC (dependent choices in a serial relation on a nonempty set", "full AC",
+            "not a proof that all literature theorems or representations are valid in ZF alone",
+            "representative choices", "not an ascending", "Phase 0C has not begun",
+            "No category, investigation-specific endofunctor or recursive fixed point",
+        ):
+            self.assertIn(flag.lower(), phase.lower())
+        source = (Path(__file__).resolve().parents[2] / "docs/rcds-009-preliminary-definitions.md").read_text(encoding="utf-8")
+        supplement = source.split("## Phase 0B —", 1)[1]
+        for formula in (
+            r"D=(X,Y,R)", r"R\subseteq X\times Y", r"P:U\to U", r"P\circ P=\mathrm{id}_U",
+            r"A_D:V_D\to\mathcal P(W_D)", r"A_D[V_D]",
+            r"f_R:\mathcal P(X)\to\mathcal P(Y)", r"g_R:\mathcal P(Y)\to\mathcal P(X)",
+            r"\forall x\in B", r"\exists x\in B", r"q\circ q",
+            r"R_n\subsetneq R_{n+1}",
+        ):
+            self.assertIn(formula, supplement)
         assert_internal_links_resolve(self, self.out, page)
         assert_internal_links_resolve(self, self.out, "research-status.html")
 
