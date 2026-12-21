@@ -711,6 +711,145 @@ class LivingPreprintTests(unittest.TestCase):
         for linked_page in (page, "references.html", "research-status.html"):
             assert_internal_links_resolve(self, self.out, linked_page)
 
+    def test_rcds009_phase0a_polarity_audit(self) -> None:
+        page = "docs/rcds-009-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        anchor = "phase-0a-bounded-intrinsic-polarity-source-audit-issue-236"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        status_rows = re.findall(
+            r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-009</td>.*?</tr>", status, re.S
+        )
+        self.assertEqual(2, len(status_rows))
+        for row in status_rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("book access unresolved", row)
+        self.assertFalse((self.out / "docs/investigations/RCDS-009.html").exists())
+        self.assertIn("Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.", planning)
+        self.assertIn("No category, investigation-specific endofunctor or recursive fixed point", planning)
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        for link in ("rcds-008-preliminary-definitions.html", "rcds-009-preliminary-definitions.html"):
+            self.assertIn(f'href="docs/{link}"', homepage)
+        self.assertIn("planning-only, not independently reviewed. Neither has a selected target.", homepage)
+        self.assertIn("A2 as author exposition (not primary proof authority or a substitute book check)", status)
+        self.assertIn("A3 as the complementary orthoset research-article route", status)
+        approval = "https://github.com/cdcavell/RCDS/issues/235#issuecomment-7923120964"
+        for document in (planning, status):
+            self.assertIn(f'href="{approval}"', document)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{approval}"', changelog)
+        self.assertIn("not an exception to the infrastructure freeze", status)
+        index = (self.out / "docs/investigations/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../rcds-009-preliminary-definitions.html"', index)
+        self.assertIn("neither has an authoritative investigation record or selected target", index)
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            matches = [
+                table for table in re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(matches), headers)
+            rows = [
+                re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+                for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", matches[0], re.S)
+            ]
+            return [row for row in rows if row]
+
+        register = rows_for(["Source", "Checked locators and access", "Hypotheses, statements and limits"])
+        self.assertEqual(3, len(register))
+        for row, source_id, keys in zip(register, ("A1", "A2", "A3"), (
+            ("ganterwille1999fca", "ganterwille2024fca"),
+            ("ganter2019explaining",),
+            ("vetterlein2022orthosets",),
+        ), strict=True):
+            self.assertEqual(3, len(row))
+            self.assertTrue(row[0].startswith(source_id + ":"))
+            for key in keys:
+                self.assertIn(f'href="../references.html#{key}"', row[0])
+                self.assertEqual(1, references.count(f'id="{key}"'))
+        self.assertIn("book text not obtained", register[0][1])
+        self.assertIn("not checked theorem locators", register[0][2])
+        self.assertIn("Theorem 4 pp. 14–15 and Lemma 6 p. 16", register[1][1])
+        for locator in ("Chapter 0 (order-theoretic foundations), pp. 1–15",
+                        "Chapter 0 (order-theoretic foundations), pp. 1–21"):
+            self.assertIn(locator, register[0][1])
+        for locator in ("§2 Definitions 1–2 p. 2", "§3.1 Definition 3 pp. 6–7",
+                        "Definitions 19–20, Lemma 10 and Theorem 11 pp. 29–30"):
+            self.assertIn(locator, register[1][1])
+        self.assertIn("article p. 4, §2 subsection on atom spaces", register[2][1])
+        self.assertIn("article pages 5–6", register[2][1])
+        self.assertIn("point-closedness and Proposition 2", register[2][1])
+        _, entries = b.parse_bibtex(
+            (Path(__file__).resolve().parents[2] / "literature/bibliography.bib").read_text(encoding="utf-8")
+        )
+        bib = {entry.key: entry.fields for entry in entries}
+        a2 = bib["ganter2019explaining"]
+        self.assertEqual("10.1007/978-3-030-31423-1_5", a2["doi"])
+        self.assertEqual("Krötzsch, Markus and Stepanova, Daria", a2["editor"])
+        self.assertEqual("https://iccl.inf.tu-dresden.de/w/images/4/49/IntroFCA-RW2019.pdf", a2["url"])
+        self.assertIn("not published chapter pagination", a2["note"])
+        a3 = bib["vetterlein2022orthosets"]
+        self.assertEqual("36", a3["eid"])
+        self.assertNotIn("pages", a3)
+        for key, edition, doi in (
+            ("ganterwille1999fca", "1", "10.1007/978-3-642-59830-2"),
+            ("ganterwille2024fca", "2", "10.1007/978-3-031-63422-2"),
+        ):
+            entry = re.search(rf'<li id="{key}">.*?</li>', references, re.S).group()
+            self.assertIn(f"Edition: {edition}", entry)
+            self.assertIn("<em>Springer</em>", entry)
+            self.assertIn(f'href="https://doi.org/{doi}"', entry)
+        entry2 = re.search(r'<li id="ganter2019explaining">.*?</li>', references, re.S).group()
+        entry3 = re.search(r'<li id="vetterlein2022orthosets">.*?</li>', references, re.S).group()
+        self.assertIn('href="https://doi.org/10.1007/978-3-030-31423-1_5"', entry2)
+        self.assertIn("Edited by Krötzsch, Markus and Stepanova, Daria", entry2)
+        self.assertIn("Lecture Notes in Computer Science, 11810, 153–195", entry2)
+        # The renderer prioritizes DOI links; the manuscript URL remains in the
+        # bibliography and is linked directly in the checked source register.
+        self.assertIn(f'href="{a2["url"]}"', register[1][1])
+        self.assertIn("subfields of ℝ", entry3)
+        self.assertIn("<em>Geometriae Dedicata</em>, 216(3), Article 36", entry3)
+        self.assertIn('href="https://doi.org/10.1007/s10711-022-00696-5"', entry3)
+        gates = rows_for(["Route", "G1", "G2", "G3", "G4", "G8"])
+        expected = {
+            "A1 book": ("Open", "Open", "Open", "Open", "Open"),
+            "A2 static context and concepts": ("Open", "Open", "Open", "Pass", "Known"),
+            "A2 double-closure iteration": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "A2 context exchange": ("Open", "Open", "Open", "Pass", "Known"),
+            "A2 supplied-order representation": ("Fail", "Open", "Open", "Pass", "Known"),
+            "A3 orthoset closed subsets": ("Open", "Open", "Open", "Pass", "Known"),
+            "A3 orthocomplementation on a bounded lattice": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "Simple involution, complement, copy/relabeling": ("Fail", "Open", "Fail", "Pass", "Audit"),
+            "Externally coupled structures": ("Open", "Open", "Open", "Pass", "Audit"),
+        }
+        self.assertEqual(list(expected), [row[0] for row in gates])
+        for row in gates:
+            self.assertEqual(6, len(row))
+            self.assertEqual(expected[row[0]], tuple(re.match(r"\w+", c).group() for c in row[1:]))
+        for flag in (
+            "idempotence stabilizes", "lattice order supplied", "fixed point or a pair",
+            "no locally retained", "Phase 0B may begin only after this disposition is merged",
+            "Phase 0B has not begun", "access-limited closure", "separate authorization or a separate issue",
+            "Carry A1 into the Phase 0B primitive ledger as unresolved",
+            "carriers to overlap or even coincide", "atomistic when each element is a join of atoms",
+            "Point-closedness means every singleton is orthoclosed", "proposed strong criterion for canonical selection",
+            "Uniqueness is not an adopted universal requirement", "structurally invariant family of admissible chains",
+            "declared conventions and symmetry group must themselves pass G1 provenance review",
+            "not as primary proof authority or as a substitute Ganter–Wille check",
+            "A3 is the complementary orthoset research-article route",
+            "Proposition 1 and §4.1, p. 30",
+            "every complete lattice is isomorphic to a closure system",
+            "maintainer-approved minimal bibliography-rendering exception",
+            "Merely exhibiting extent inclusion or subset inclusion does not satisfy the investigation aim",
+            "not yet an accessible-region assignment tied to admissible internal vantages",
+        ):
+            self.assertIn(flag.lower(), phase.lower())
+        assert_internal_links_resolve(self, self.out, page)
+        assert_internal_links_resolve(self, self.out, "research-status.html")
+
     def test_rcds008_phase0c_horizon_audit(self) -> None:
         page = "docs/rcds-008-preliminary-definitions.html"
         planning = (self.out / page).read_text(encoding="utf-8")
