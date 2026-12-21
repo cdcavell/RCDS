@@ -119,6 +119,7 @@ class FormatEntryTests(unittest.TestCase):
         _, entries = b.parse_bibtex("@book{x, title={Book}, edition={Revised <edition>}, publisher={Press}}")
         rendered = b.format_entry(entries[0])
         self.assertIn("Edition: Revised &lt;edition&gt;", rendered)
+        self.assertNotIn("<edition>", rendered)
         self.assertIn("<em>Press</em>", rendered)
 
     def test_text_is_escaped(self) -> None:
@@ -442,9 +443,9 @@ class LivingPreprintTests(unittest.TestCase):
             4: "https://doi.org/10.1007/3-540-44761-X",
         }
 
-        def external_links(fragment: str) -> set[str]:
+        def external_links(fragment: str) -> list[str]:
             links = [html.unescape(href) for href in re.findall(r'href="([^"]+)"', fragment)]
-            return {href for href in links if urlsplit(href).scheme or urlsplit(href).netloc}
+            return [href for href in links if urlsplit(href).scheme or urlsplit(href).netloc]
 
         for i, key in enumerate(keys, 1):
             with self.subTest(source=i):
@@ -455,11 +456,12 @@ class LivingPreprintTests(unittest.TestCase):
                 self.assertEqual(1, len(entries), key)
                 if i in allowed:
                     self.assertNotRegex(row.group(), r"\bPDF pp?\.")
-                    self.assertEqual({allowed[i]}, external_links(row.group()))
-                    self.assertEqual({allowed[i]}, external_links(entries[0]))
+                    self.assertEqual([allowed[i]], external_links(row.group()))
+                    self.assertEqual([allowed[i]], external_links(entries[0]))
         self.assertNotIn("[@", planning)
-        # The S2–S4 publisher/DOI allowlist covers their rendered source rows and
-        # reference entries. Exclude the previously linked scan sites page-wide, too.
+        # Require exactly one allowed external link in each S2–S4 source row
+        # and reference entry, including multiplicity. Exclude the former scan
+        # sites from both complete rendered pages, too.
         for location, rendered in ((page, planning), ("references.html", references)):
             for domain in ("nzdr.ru", "zaco.au", "pages.jh.edu/rrynasi1/"):
                 with self.subTest(page=location, scan_domain=domain):
@@ -497,6 +499,12 @@ class LivingPreprintTests(unittest.TestCase):
                 self.assertIsNotNone(entry)
                 for fragment in fragments:
                     self.assertIn(fragment, html.unescape(entry.group()))
+                if key == "tropp2024probability":
+                    self.assertIn(
+                        '<span class="ref-title">CMS/ACM 117: Probability Theory &amp; Computational Mathematics</span>',
+                        entry.group(),
+                    )
+                    self.assertNotIn(r"\&", html.unescape(entry.group()))
 
     def test_rcds008_phase0a_gate_verdicts(self) -> None:
         page = "docs/rcds-008-preliminary-definitions.html"
