@@ -463,8 +463,16 @@ class LivingPreprintTests(unittest.TestCase):
                 self.assertEqual(7, len(cells))
                 for cell in cells[1:6]:
                     self.assertRegex(cell, r"^(Pass|Fail|Open|N/A)(?:\b|:)")
-                self.assertRegex(cells[6], r"^(Open|Known control \(standard literature\))")
+                self.assertRegex(
+                    cells[6],
+                    r"^(Open|Known control \(standard literature\)|"
+                    r"Known control \(audit control; supplied-order comparisons checked\))$",
+                )
         by_route = {cells[0]: cells for cells in data}
+        self.assertEqual(
+            "Known control (audit control; supplied-order comparisons checked)",
+            by_route["Nested sigma-algebras"][6],
+        )
         self.assertIn("not an ascending inclusion chain", by_route["C1"][4])
         self.assertTrue(by_route["Zanardi"][3].startswith("Fail: finite-dimensional"))
         for route, verdict in (
