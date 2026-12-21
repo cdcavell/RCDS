@@ -1,6 +1,6 @@
 # Investigation records
 
-One record per investigation in the [research status register](../../RESEARCH_STATUS.md), named after its identifier (for example `RCDS-005.md`). The register gives each investigation's current status; its record holds the detail: sources, assumptions, derivations, experiments, counterexamples, limitations and revision history, including approaches that failed.
+One authoritative record per active investigation in the [research status register](../../RESEARCH_STATUS.md), named after its identifier (for example `RCDS-005.md`). The register gives each investigation's current status; its record holds the detail: sources, assumptions, derivations, experiments, counterexamples, limitations and revision history, including approaches that failed.
 
 Records follow the [investigation lifecycle](../research-methodology.md#investigation-lifecycle), the [traceability chain](../research-methodology.md#traceability-chain) and the [claim classification](../research-methodology.md#claim-classification) in the research methodology. A record is started when an investigation becomes active and is never rewritten to hide a failed path: superseded material is marked as such and kept. The [working paper](../paper/README.md) cites these records.
 
@@ -17,6 +17,10 @@ For a review of one proof obligation at the immutable alpha-5 release commit, se
 | RCDS-005 | [Ordered Hilbert-space unfolding](RCDS-005.md) | [Card](../alpha-5-review-packet.md#rcds-005-evenodd-splitting-not-an-asserted-endofunctor). See the current [RCDS-005 review packet](../rcds-005-review-packet.md) (#21) |
 | RCDS-006 | [Observation and horizons](RCDS-006.md) | [Card](../alpha-5-review-packet.md#rcds-006-joint-linear-observation-not-an-asserted-endofunctor). See the current [RCDS-006 review packet](../rcds-006-review-packet.md) (#89) |
 | RCDS-007 | [Relational time](RCDS-007.md) | [RCDS-007 review packet](../rcds-007-review-packet.md) (#204; bounded draft reproduction completed under #203; draft outcome *mixed*, provisional) |
+
+## Planning-only investigations
+
+[RCDS-008](../rcds-008-preliminary-definitions.md) and [RCDS-009](../rcds-009-preliminary-definitions.md) are Planned and not independently reviewed; neither has an authoritative investigation record or selected target. See the [research status register](../../RESEARCH_STATUS.md) for their current dispositions.
 
 ## Record template
 
