@@ -729,7 +729,12 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertFalse((self.out / "docs/investigations/RCDS-009.html").exists())
         self.assertIn("Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.", planning)
         self.assertIn("No category, investigation-specific endofunctor or recursive fixed point", planning)
-        self.assertIn('href="docs/rcds-009-preliminary-definitions.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        for link in ("rcds-008-preliminary-definitions.html", "rcds-009-preliminary-definitions.html"):
+            self.assertIn(f'href="docs/{link}"', homepage)
+        self.assertIn("planning-only, not independently reviewed. RCDS-009 has no selected target.", homepage)
+        self.assertIn("A2 as author exposition (not primary proof authority or a substitute book check)", status)
+        self.assertIn("A3 as the complementary orthoset research-article route", status)
         index = (self.out / "docs/investigations/index.html").read_text(encoding="utf-8")
         self.assertIn('href="../rcds-009-preliminary-definitions.html"', index)
         self.assertIn("neither has an authoritative investigation record or selected target", index)
@@ -783,12 +788,25 @@ class LivingPreprintTests(unittest.TestCase):
         a3 = bib["vetterlein2022orthosets"]
         self.assertEqual("36", a3["eid"])
         self.assertNotIn("pages", a3)
+        for key, edition, doi in (
+            ("ganterwille1999fca", "1", "10.1007/978-3-642-59830-2"),
+            ("ganterwille2024fca", "2", "10.1007/978-3-031-63422-2"),
+        ):
+            entry = re.search(rf'<li id="{key}">.*?</li>', references, re.S).group()
+            self.assertIn(f"Edition: {edition}", entry)
+            self.assertIn("<em>Springer</em>", entry)
+            self.assertIn(f'href="https://doi.org/{doi}"', entry)
         entry2 = re.search(r'<li id="ganter2019explaining">.*?</li>', references, re.S).group()
         entry3 = re.search(r'<li id="vetterlein2022orthosets">.*?</li>', references, re.S).group()
         self.assertIn('href="https://doi.org/10.1007/978-3-030-31423-1_5"', entry2)
         self.assertIn("Edited by Krötzsch, Markus and Stepanova, Daria", entry2)
+        self.assertIn("Lecture Notes in Computer Science, 11810, 153–195", entry2)
+        # The renderer prioritizes DOI links; the manuscript URL remains in the
+        # bibliography and is linked directly in the checked source register.
+        self.assertIn(f'href="{a2["url"]}"', register[1][1])
         self.assertIn("subfields of ℝ", entry3)
-        self.assertIn("Article 36", entry3)
+        self.assertIn("<em>Geometriae Dedicata</em>, 216(3), Article 36", entry3)
+        self.assertIn('href="https://doi.org/10.1007/s10711-022-00696-5"', entry3)
         gates = rows_for(["Route", "G1", "G2", "G3", "G4", "G8"])
         expected = {
             "A1 book": ("Open", "Open", "Open", "Open", "Open"),
@@ -811,7 +829,13 @@ class LivingPreprintTests(unittest.TestCase):
             "Phase 0B has not begun", "access-limited closure", "separate authorization or a separate issue",
             "Carry A1 into the Phase 0B primitive ledger as unresolved",
             "carriers to overlap or even coincide", "atomistic when each element is a join of atoms",
-            "Point-closedness means every singleton is orthoclosed", "canonical selection means",
+            "Point-closedness means every singleton is orthoclosed", "proposed strong criterion for canonical selection",
+            "Uniqueness is not an adopted universal requirement", "structurally invariant family of admissible chains",
+            "not as primary proof authority or as a substitute Ganter–Wille check",
+            "A3 is the complementary orthoset research-article route",
+            "Proposition 1 and §4.1, p. 30",
+            "every complete lattice is isomorphic to a closure system",
+            "maintainer-approved minimal bibliography-rendering exception",
             "Merely exhibiting extent inclusion or subset inclusion does not satisfy the investigation aim",
             "not yet an accessible-region assignment tied to admissible internal vantages",
         ):
