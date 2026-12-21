@@ -407,6 +407,103 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("RCDS-006 is the nearest existing RCDS investigation", planning)
         assert_internal_links_resolve(self, self.out, "docs/rcds-008-preliminary-definitions.html")
 
+    def test_rcds008_phase0a_source_register(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        keys = (
+            "viro2015sets", "hrbacekjech1999settheory", "moschovakis2006notes",
+            "jech2006settheory", "zanardi2001virtual", "tropp2024probability",
+            "burris2012universal", "dey2024probability", "vanneerven2008stochastic",
+            "randrianantoanina2002martingale", "degroote2005observables",
+        )
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
+        registers = [table for table in tables if re.search(r"<td\b[^>]*>S\d+:", table)]
+        self.assertEqual(1, len(registers))
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>S(\d+):.*?</tr>", registers[0], re.S)
+        self.assertEqual([str(i) for i in range(1, 12)], rows)
+        for i, key in enumerate(keys, 1):
+            with self.subTest(source=i):
+                row = re.search(rf"<tr\b[^>]*>\s*<td\b[^>]*>S{i}:.*?</tr>", registers[0], re.S)
+                self.assertIsNotNone(row)
+                self.assertIn(f'href="../references.html#{key}"', row.group())
+                if i in (2, 3, 4):
+                    self.assertNotRegex(row.group(), r"\bPDF pp?\.")
+        self.assertNotIn("[@", planning)
+        self.assertNotIn("nzdr.ru", planning)
+        self.assertNotIn("zaco.au", planning)
+        self.assertNotIn("pages.jh.edu/rrynasi1/", planning)
+        assert_internal_links_resolve(self, self.out, page)
+        # Check that the planning register retains this specific navigation link,
+        # not just that whatever links happen to be present resolve.
+        anchor = "phase-0a-foundations-hidden-order-and-nested-information-structures-issue-220"
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        self.assertIn(f'id="{anchor}"', planning)
+        assert_internal_links_resolve(self, self.out, "research-status.html")
+
+    def test_rcds008_phase0a_gate_verdicts(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
+        matrix = [table for table in tables if "G1 base data" in table and "G8 novelty" in table]
+        self.assertEqual(1, len(matrix))
+        rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", matrix[0], re.S)
+        data = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in rows]
+        data = [cells for cells in data if cells]
+        expected_routes = [
+            "C1", "Choice-based infinity", "Well-order / well-founded boundary",
+            "Zanardi", "Generated sigma-algebra", "Nested sigma-algebras",
+            "Generated subalgebra (intersection)", "Generated subalgebra (numbered stages)",
+            "Temporal filtration", "Poset filtration", "Static von Neumann inclusion",
+            "Von Neumann filtration",
+        ]
+        self.assertEqual(expected_routes, [cells[0] for cells in data])
+        for cells in data:
+            with self.subTest(route=cells[0]):
+                self.assertEqual(7, len(cells))
+                for cell in cells[1:6]:
+                    self.assertRegex(cell, r"^(Pass|Fail|Open|N/A)(?:\b|:)")
+                self.assertRegex(
+                    cells[6],
+                    r"^(Open|Known control \(standard literature\)|"
+                    r"Known control \(audit control; supplied-order comparisons checked\))$",
+                )
+        by_route = {cells[0]: cells for cells in data}
+        self.assertEqual(
+            "Known control (audit control; supplied-order comparisons checked)",
+            by_route["Nested sigma-algebras"][6],
+        )
+        self.assertIn("not an ascending inclusion chain", by_route["C1"][4])
+        self.assertTrue(by_route["Zanardi"][3].startswith("Fail: finite-dimensional"))
+        for route, verdict in (
+            ("Generated subalgebra (intersection)", "Open:"),
+            ("Generated subalgebra (numbered stages)", "Fail:"),
+        ):
+            for gate in (1, 3):
+                self.assertTrue(by_route[route][gate].startswith(verdict))
+                self.assertNotRegex(by_route[route][gate][len(verdict):], r"\b(?:Open|Fail|Pass|N/A)\b")
+        inventory = [table for table in tables if "Primitive data" in table and "Gate disposition" in table]
+        self.assertEqual(1, len(inventory))
+        inventory_routes = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>(.*?)</td>", inventory[0], re.S)
+        self.assertEqual([
+            "C1 bare-set self-embedding", "Arbitrary infinity via choice", "Already well-ordered carrier",
+            "Zanardi observable factors", "Generated sigma-algebra", "Nested sigma-algebras (static)",
+            "Generated subalgebra (intersection)", "Generated subalgebra (numbered stages)",
+            "Classical time filtration", "Poset filtration", "Static von Neumann inclusion / context category",
+            "Von Neumann filtration",
+        ], inventory_routes)
+        for anchor in (
+            "foundational-reconciliation-and-c1-control", "non-circularity-gates",
+            "candidate-bounded-targets-not-selected",
+        ):
+            with self.subTest(anchor=anchor):
+                self.assertIn(f'id="{anchor}"', planning)
+                self.assertIn(f'href="#{anchor}"', planning)
+        self.assertIn("Lifecycle: Planned: literature and definition audit only.", planning)
+        self.assertIn("Review: not independently reviewed.", planning)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn("Review: not independently reviewed.", status)
+
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
         for number in range(1, 8):
