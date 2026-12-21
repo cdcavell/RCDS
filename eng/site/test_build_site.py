@@ -619,7 +619,9 @@ class LivingPreprintTests(unittest.TestCase):
         planning = (self.out / page).read_text(encoding="utf-8")
         anchor = "phase-0b-clock-choice-monotonicity-and-reference-changes-issue-221"
         self.assertIn(f'id="{anchor}"', planning)
-        phase = planning.split(f'id="{anchor}"', 1)[1]
+        phase = planning.split(f'id="{anchor}"', 1)[1].split(
+            'id="phase-0c-horizon-controls-and-rcds-006-comparison-issue-222"', 1
+        )[0]
         tables = re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
 
         def rows_for(headers: list[str]) -> list[list[str]]:
@@ -706,6 +708,121 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertNotIn("[@", phase)
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{page}#{anchor}"', status)
+        for linked_page in (page, "references.html", "research-status.html"):
+            assert_internal_links_resolve(self, self.out, linked_page)
+
+    def test_rcds008_phase0c_horizon_audit(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        anchor = "phase-0c-horizon-controls-and-rcds-006-comparison-issue-222"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            matches = [
+                table for table in tables
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(matches), headers)
+            cells = [
+                re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+                for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", matches[0], re.S)
+            ]
+            data = [row for row in cells if row]
+            for row in data:
+                self.assertEqual(len(headers), len(row))
+            return data
+
+        register = rows_for([
+            "ID and source identity", "Checked locators", "Source scope and qualifications",
+            "Unread dependencies / audit limit",
+        ])
+        self.assertEqual(["H1", "H2", "H3", "H4"], [row[0].split(":")[0] for row in register])
+        # Printed p. 2338 ends section IV; Eq. (19) and its caveat are on p. 2339.
+        self.assertIn(
+            "§V p. 2339, Eq. (19) and statistical-fluctuation qualification (both on p. 2339)",
+            register[0][1],
+        )
+        self.assertNotIn("§V pp. 2338–2339, Eq. (19) on p. 2338", register[0][1])
+        copies = rows_for(["ID", "Retrieved copy / edition fingerprint", "SHA-256 of retrieved PDF"])
+        self.assertEqual(["H1", "H2", "H3"], [row[0] for row in copies])
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        # Bibliographic audit notes are retained in BibTeX, not rendered by the site builder.
+        bib = Path(__file__).resolve().parents[2] / "literature/bibliography.bib"
+        _, entries = b.parse_bibtex(bib.read_text(encoding="utf-8"))
+        bibliography = {entry.key: entry.fields for entry in entries}
+        expected = [
+            ("bekenstein1973entropy", "https://doi.org/10.1103/PhysRevD.7.2333",
+             "7a75c6d4d9a5e6b23d35d6f6c0cb67117a2d1eab4c8892cdb0dfaf08a921b758"),
+            ("gibbons1977cosmological", "https://doi.org/10.1103/PhysRevD.15.2738",
+             "ada9fce7764baa21214955bef170f02419ca55fdaa061cfeb7c0aac72b34202c"),
+            ("rideout2000sequential", "https://arxiv.org/abs/gr-qc/9904062v3",
+             "6fca540e9b035f25e58b10217115c26cb9d0bb7211cf95618e61e8c6aad2322b"),
+        ]
+        for row, copy, (key, url, digest) in zip(register[:3], copies, expected, strict=True):
+            with self.subTest(source=key):
+                self.assertIn(f'href="../references.html#{key}"', row[0])
+                self.assertEqual(1, references.count(f'id="{key}"'))
+                self.assertEqual([url], re.findall(r'href="(https?://[^"]+)"', "".join(row)))
+                self.assertIn(digest, copy[2])
+                entry = re.search(rf'<li id="{key}">.*?</li>', references, re.S)
+                self.assertIsNotNone(entry)
+                self.assertIn(digest, bibliography[key]["note"])
+                self.assertIn("Checked passages:", bibliography[key]["note"])
+                if key == "bekenstein1973entropy":
+                    self.assertIn(
+                        "section V p. 2339, Eq. (19) and statistical-fluctuation qualification on that page",
+                        bibliography[key]["note"],
+                    )
+                self.assertIn(f'href="{bibliography[key]["url"]}"', entry.group())
+        for host in ("physicsgg.me", "teachmint.storage.googleapis.com", "electronicsandbooks.com"):
+            self.assertNotRegex(phase, rf'href="https?://[^"]*{re.escape(host)}')
+            self.assertNotRegex(references, rf'href="https?://[^"]*{re.escape(host)}')
+        self.assertIn("PDF pp. 137–150", copies[1][1])
+        self.assertIn("239628b64a2d5ae35facb73cef458ab1f5ba2a3d", register[3][0])
+        self.assertIn("independent mathematical and source-mapping review remains open under #89", register[3][3])
+        matrix = rows_for([
+            "Name", "Ambient theory", "Primitive data", "Mathematical carrier", "Boundary definition",
+            "Order/causality supplied", "Observer/vantage role", "Thermodynamic content",
+            "Exact locator", "Permitted RCDS-008 use", "Prohibited inference",
+        ])
+        self.assertEqual([
+            "RCDS-008 accessible region", "Bare-set relative complement (not a boundary)",
+            "RCDS-006 observation equivalence/common kernel", "Black-hole event horizon",
+            "Cosmological event horizon", "Causal-set sequential growth",
+            "Causal boundary (excluded)", "Thermodynamic horizon (excluded)",
+        ], [row[0] for row in matrix])
+        self.assertIn("None adopted", matrix[0][4])
+        self.assertIn("not a topological or causal boundary", matrix[1][4])
+        self.assertIn("No boundary operator", matrix[2][4])
+        self.assertIn("causal past of future null infinity", matrix[3][4])
+        self.assertIn("chronological past of the observer world line", matrix[4][4])
+        self.assertIn("Intrinsic order primitive", matrix[5][5])
+        self.assertIn("Excluded terminology", matrix[6][4])
+        self.assertIn("Excluded as an RCDS-008 boundary type", matrix[7][4])
+        for fragment in (
+            "Lifecycle:</strong> Planned: literature and definition audit only.",
+            "Review:</strong> not independently reviewed.",
+            "statistical-fluctuation caveat", "not an identification with measured black-hole temperature",
+            "infinite future proper length", "strong energy condition", "supplied proper time",
+            "No RCDS-006 result is imported", "no record is changed",
+            "not an adopted definition or modification of the original gate",
+            "No third-party passages or copies are redistributed", "HTTP 401", "HTTP 503",
+        ):
+            self.assertIn(fragment, phase)
+        self.assertNotIn("[@", phase)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        self.assertIn("Planned: literature and definition audit only", status)
+        self.assertIn("Review: not independently reviewed.", status)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        summaries = [
+            item for item in re.findall(r"<li>(.*?)</li>", changelog, re.S)
+            if item.startswith("RCDS-008 Phase 0C (issue #222):")
+        ]
+        self.assertEqual(1, len(summaries))
+        self.assertIn("Planned (lifecycle), not independently reviewed (review status)", summaries[0])
         for linked_page in (page, "references.html", "research-status.html"):
             assert_internal_links_resolve(self, self.out, linked_page)
 
