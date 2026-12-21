@@ -876,6 +876,7 @@ class LivingPreprintTests(unittest.TestCase):
             self.assertIn("Phase 0B vocabulary and primitive ledger, book access unresolved", row)
             self.assertIn(f'href="{page}#{anchor}"', row)
         self.assertIn("RCDS-009 Phase 0B (issue #237)", changelog)
+        self.assertIn("prohibits counting region/chain encoding as an internal derivation", changelog)
 
         def rows_for(headers: list[str]) -> list[list[str]]:
             tables = [
@@ -914,7 +915,7 @@ class LivingPreprintTests(unittest.TestCase):
 
         ledger = rows_for(["Route", "Underlying data, carriers and cardinality",
                            "Aspects, relation, polarity and signs",
-                           "Supplied operations, maps, order and labels",
+                           "Operations, maps, order and labels",
                            "Determined given data; exchange", "Unresolved provenance"])
         expected = {
             "A1 book": ("Open", "Open", "Open", "Open"),
@@ -934,7 +935,15 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertEqual(list(expected), [row[0] for row in ledger])
         for flag in ("unread", "Primary book access"):
             self.assertIn(flag, " ".join(ledger[0]))
+        self.assertIn("Common derivations and double closures determined given incidence", ledger[1][3])
+        self.assertIn("are declared conventions", ledger[1][3])
         self.assertIn("progression is stipulated and an iteration index is supplied", ledger[2][3])
+        self.assertIn("determined by transposition of the given incidence", ledger[3][3])
+        self.assertIn("determined by supplied lattice order", ledger[4][3])
+        self.assertIn("determined given orthogonality", ledger[5][3])
+        self.assertIn("subset inclusion is the declared comparison convention", ledger[5][3])
+        self.assertIn("determined given the complete atomistic ortholattice hypotheses", ledger[7][3])
+        self.assertIn("determined given the point-closed orthoset hypotheses", ledger[8][3])
         self.assertIn("No intrinsic", ledger[2][5])
         self.assertIn("already supplied order", ledger[4][2])
         self.assertIn("no signs, point involution or binary partition", ledger[5][2])
@@ -951,6 +960,7 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("At the Phase 0A disposition, Phase 0B", status)
         for flag in (
             "candidate data, not yet an established presentation",
+            "its preservation conditions are themselves subject to the antecedent-provenance and anti-encoding audit",
             "Retrieving a supplied relation by projection",
             "unique existence under stated properties", "Invariance alone is not determination",
             "Directional non-determination, even in both directions, is not independence",
@@ -975,7 +985,7 @@ class LivingPreprintTests(unittest.TestCase):
         for formula in (
             r"\widehat D=(X,Y,R,\ldots)", r"R\subseteq X\times Y", r"P:U\to U", r"P\circ P=\mathrm{id}_U",
             r"i_X:X\to U", r"p_X:U\to X", r"C\subseteq S\times T",
-            r"C=\pi_S(C)\times\pi_T(C)", r"S_D", r"B=U\setminus A",
+            r"C=\pi_S(C)\times\pi_T(C)", r"S_D", r"\sigma_D:S_D\to V_D", r"B=U\setminus A",
             r"\alpha:V_D\to V'_D", r"\beta:\mathcal P(W_D)\to\mathcal P(W'_D)",
             r"\beta(A_D(v))=A'_D(\alpha(v))", r"a\wedge c(a)=0", r"a\vee c(a)=1",
             r"A_D:V_D\to\mathcal P(W_D)", r"A_D[V_D]",
