@@ -2315,6 +2315,67 @@ class IndependentReviewTests(unittest.TestCase):
         for linked_page in (page, planning_page, "docs/independent-review.html", "research-status.html"):
             assert_internal_links_resolve(self, self.out, linked_page)
 
+    def test_rcds009_phase0_review_packet(self) -> None:
+        page = "docs/rcds-009-phase-0-review-packet.html"
+        packet = (self.out / page).read_text(encoding="utf-8")
+        pin = "a43f5da13eaef81b7368ed216f32a48f77d3ba22"
+        pinned = f"https://github.com/cdcavell/RCDS/blob/{pin}/docs/rcds-009-preliminary-definitions.md"
+        planning_page = "docs/rcds-009-preliminary-definitions.html"
+        planning = (self.out / planning_page).read_text(encoding="utf-8")
+        anchors = (
+            "phase-0e-synthesis-and-bounded-decision-packet-issue-240",
+            "maintainer-decision-c0-no-suitable-bounded-target-issue-241",
+            "source-register", "pinned-preparation-and-access-limits",
+            "search-record-and-bounded-disposition", "operation-types-and-provenance",
+            "exact-local-planning-meanings", "typed-operation-distinctions", "primitive-data-ledger",
+            "exact-chain-and-selection-criteria-proposed-not-adopted", "thirteen-route-order-comparison",
+            "typed-symmetry-and-provenance-tests-local-planning-criteria",
+            "vantage-and-representation-comparison-protocol", "thirteen-route-symmetry-and-comparison-audit",
+            "choice-and-internal-reading-ledger", "eight-gate-synthesis-and-disposition-matrix",
+            "reconciled-planning-vocabulary-and-primitivechoice-ledger",
+            "bounded-recommendation-and-separate-decision", "separate-provisional-and-administrative-comparisons",
+        )
+        for anchor in anchors:
+            self.assertIn(f'href="{pinned}#{anchor}"', packet)
+            self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        for fragment in (
+            "Planned (lifecycle), not independently reviewed (review status)",
+            "Book access unresolved in both editions", "Author exposition, not primary proof authority",
+            "Complementary research article", "No authoritative investigation record exists",
+            "No new source verification", "does not establish that intrinsic duality or emergent relational order is mathematically impossible",
+            "Only technically informed independent human coverage satisfies #250",
+            "dated planning-record supplement", "Issue #250 stays open until qualifying coverage and reconciliation",
+            "Actual outreach requires separate maintainer authorization",
+        ):
+            self.assertIn(fragment, packet)
+        crosswalk = packet.split('id="route-coverage-crosswalk"', 1)[1].split('id="how-to-submit-a-review"', 1)[0]
+        routes = re.findall(r"<tr>\s*<td>(.*?)</td>", crosswalk, re.S)
+        self.assertEqual(["A1 book", "A2 static context and concepts", "A2 double-closure iteration",
+                          "A2 context exchange", "A2 supplied-order representation", "A3 orthoset closed subsets",
+                          "A3 orthocomplementation on a bounded lattice", "A3 atomistic-lattice representation",
+                          "A3 point-closed orthoset representation", "Simple involution", "Relative set complement",
+                          "Copy/relabeling", "Externally coupled structures"], routes)
+        self.assertIn(f'href="https://github.com/cdcavell/RCDS/commit/{pin}"', packet)
+        for issue in (207, 250):
+            self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', packet)
+        self.assertIn('href="rcds-009-phase-0-review-packet.html#how-to-submit-a-review"', self.html)
+        self.assertIn('href="rcds-009-phase-0-review-packet.html"', planning)
+        for linked_page in ("research-status.html", "index.html"):
+            self.assertIn(f'href="{page}"', (self.out / linked_page).read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertFalse((self.out / "docs/investigations/RCDS-009.html").exists())
+        outreach = self.repo / "docs" / "_reviewer-outreach"
+        plan = (outreach / "README.md").read_text(encoding="utf-8")
+        row = next(line for line in plan.splitlines() if line.startswith("| RCDS-009 "))
+        self.assertIn(pin, row)
+        self.assertIn("issues/250", row)
+        self.assertIn("no new RCDS-009 outreach draft or distribution is authorized", plan)
+        log = (outreach / "engagement-log.md").read_text(encoding="utf-8")
+        self.assertIn("issues/250", log)
+        self.assertIn("Status: not started.", log)
+        for linked_page in (page, planning_page, self.PAGE, "research-status.html", "index.html"):
+            assert_internal_links_resolve(self, self.out, linked_page)
+
     def test_states_provisional_status_and_what_does_not_count(self) -> None:
         text = " ".join(self.html.split())
         for phrase in ("No RCDS finding has been independently validated", "AI assistance", "partial coverage",
