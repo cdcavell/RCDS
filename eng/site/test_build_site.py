@@ -1553,6 +1553,54 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn("Only technically informed independent human coverage satisfies #204", html_text)
         assert_internal_links_resolve(self, self.out, page)
 
+    def test_rcds008_phase0_review_packet(self) -> None:
+        page = "docs/rcds-008-phase-0-review-packet.html"
+        html_text = (self.out / page).read_text(encoding="utf-8")
+        pin = "131e3d175e08502beea2452bdb2ab2673feeb322"
+        pinned = f"https://github.com/cdcavell/RCDS/blob/{pin}/docs/rcds-008-preliminary-definitions.md"
+        planning_page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / planning_page).read_text(encoding="utf-8")
+        anchors = (
+            "checked-source-register", "foundational-reconciliation-and-c1-control",
+            "primitive-data-inventory-and-evidence-table", "clock-and-reference-source-register",
+            "clock-and-reference-comparison-matrix", "horizon-and-causal-growth-source-register",
+            "horizon-and-observation-comparison-matrix", "rcds-006-scope-comparison-and-source-distinctions",
+            "source-reconciliation-and-search-record", "conflict-failure-and-access-log",
+            "exact-planning-vocabulary-and-provenance", "reconciled-primitive-data-ledger",
+            "non-circularity-gates", "eight-gate-synthesis-matrix",
+            "reconciliation-and-prospective-gate-5-and-gate-6-wording",
+            "prospective-gate-7-terminology-rule", "bounded-maintainer-decision-packet",
+            "maintainer-decision-c0-no-suitable-target-issue-224",
+        )
+        for anchor in anchors:
+            self.assertIn(f'href="{pinned}#{anchor}"', html_text)
+            self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        for fragment in (
+            "Planned (lifecycle), not independently reviewed (review status)",
+            "There is no authoritative investigation record",
+            "No mathematical target selected, proof obligation, computation or finding",
+            "scope A–D",
+            "Only technically informed independent human coverage satisfies #232",
+            "dated planning-record supplement",
+            "Issue #232 stays open until qualifying review and reconciliation",
+            "C0 is not a mathematical impossibility theorem",
+            "No new source check, independent-review outcome or mathematical finding is claimed.",
+        ):
+            self.assertIn(fragment, html_text)
+        self.assertIn(f'href="https://github.com/cdcavell/RCDS/commit/{pin}"', html_text)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/232"', html_text)
+        self.assertIn('href="rcds-008-phase-0-review-packet.html"', self.html)
+        self.assertIn('href="rcds-008-phase-0-review-packet.html#how-to-submit-a-review"', self.html)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{page}"', status)
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/232"', status)
+        self.assertIn('href="rcds-008-phase-0-review-packet.html"', planning)
+        self.assertIn(f'href="{page}"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertFalse((self.out / "docs/investigations/RCDS-008.html").exists())
+        for linked_page in (page, planning_page, "docs/independent-review.html", "research-status.html"):
+            assert_internal_links_resolve(self, self.out, linked_page)
+
     def test_states_provisional_status_and_what_does_not_count(self) -> None:
         text = " ".join(self.html.split())
         for phrase in ("No RCDS finding has been independently validated", "AI assistance", "partial coverage",
