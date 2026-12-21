@@ -441,6 +441,27 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn(f'id="{anchor}"', planning)
         assert_internal_links_resolve(self, self.out, "research-status.html")
 
+    def test_rcds008_phase0a_gate_verdicts(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", planning, re.S)
+        matrix = [table for table in tables if "G1 base data" in table and "G8 novelty" in table]
+        self.assertEqual(1, len(matrix))
+        rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", matrix[0], re.S)
+        data = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in rows]
+        data = [cells for cells in data if cells]
+        self.assertEqual(11, len(data))
+        for cells in data:
+            with self.subTest(route=cells[0]):
+                self.assertEqual(7, len(cells))
+                for cell in cells[1:6]:
+                    self.assertRegex(cell, r"^(Pass|Fail|Open|N/A)(?:\b|:)")
+                self.assertRegex(cells[6], r"^(Open|Known control \(standard literature\))")
+        by_route = {cells[0]: cells for cells in data}
+        self.assertIn("not an ascending inclusion chain", by_route["C1"][4])
+        self.assertTrue(by_route["Zanardi"][3].startswith("Fail: finite-dimensional"))
+        self.assertIn("numbered stages", by_route["Generated subalgebra"][3])
+
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
         for number in range(1, 8):
