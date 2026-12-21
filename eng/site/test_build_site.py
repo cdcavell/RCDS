@@ -934,16 +934,32 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertEqual(list(expected), [row[0] for row in ledger])
         for flag in ("unread", "Primary book access"):
             self.assertIn(flag, " ".join(ledger[0]))
-        self.assertIn("numbering repeated applications supplies index", ledger[2][3])
+        self.assertIn("progression is stipulated and an iteration index is supplied", ledger[2][3])
         self.assertIn("No intrinsic", ledger[2][5])
         self.assertIn("already supplied order", ledger[4][2])
         self.assertIn("no signs, point involution or binary partition", ledger[5][2])
+        self.assertIn("no fixed points in a nontrivial ortholattice", ledger[6][4])
+        self.assertIn("Fixed points remain possible for a general involution without orthocomplement laws", ledger[6][4])
+        self.assertIn("complement determined once carrier fixed", ledger[10][3])
         gates = rows_for(["Ledger route", "G1 base data", "G2 static definition",
                          "G3 structural determination", "G4 order/interpretation"])
         self.assertEqual(list(expected), [row[0] for row in gates])
         for row in gates:
             self.assertEqual(expected[row[0]], tuple(re.match(r"\w+", cell).group() for cell in row[1:]))
+        self.assertIn("progression premise and iteration index supplied; closure determined given incidence", gates[2][1])
+        self.assertIn("carrier, subset/family and iteration supplied for progression; complement determined given carrier", gates[10][1])
+        self.assertIn("At the Phase 0A disposition, Phase 0B", status)
         for flag in (
+            "candidate data, not yet an established presentation",
+            "Retrieving a supplied relation by projection",
+            "unique existence under stated properties", "Invariance alone is not determination",
+            "Directional non-determination, even in both directions, is not independence",
+            "An arbitrary label set and arbitrary subset-valued function can encode any desired region family",
+            "without taking the region, region family, chain, ordering or an equivalent encoding as primitives",
+            "varying a state is not automatically varying only a description of unchanged",
+            "A bijection of vantage sets or region families alone does not establish equivalence of assignments",
+            "State compatibility with the presentation identification maps",
+            "ordered-pair typing", "Chain claims must separately establish enough distinct regions",
             "neither provides checked definitions or theorem locators here",
             "not a substitute for A1", "No new literature route", "No new independent review",
             "A vantage is a vantage of that same structure", "no concrete RCDS assignment is selected",
@@ -957,7 +973,11 @@ class LivingPreprintTests(unittest.TestCase):
         source = (Path(__file__).resolve().parents[2] / "docs/rcds-009-preliminary-definitions.md").read_text(encoding="utf-8")
         supplement = source.split("## Phase 0B —", 1)[1]
         for formula in (
-            r"D=(X,Y,R)", r"R\subseteq X\times Y", r"P:U\to U", r"P\circ P=\mathrm{id}_U",
+            r"\widehat D=(X,Y,R,\ldots)", r"R\subseteq X\times Y", r"P:U\to U", r"P\circ P=\mathrm{id}_U",
+            r"i_X:X\to U", r"p_X:U\to X", r"C\subseteq S\times T",
+            r"C=\pi_S(C)\times\pi_T(C)", r"S_D", r"B=U\setminus A",
+            r"\alpha:V_D\to V'_D", r"\beta:\mathcal P(W_D)\to\mathcal P(W'_D)",
+            r"\beta(A_D(v))=A'_D(\alpha(v))", r"a\wedge c(a)=0", r"a\vee c(a)=1",
             r"A_D:V_D\to\mathcal P(W_D)", r"A_D[V_D]",
             r"f_R:\mathcal P(X)\to\mathcal P(Y)", r"g_R:\mathcal P(Y)\to\mathcal P(X)",
             r"\forall x\in B", r"\exists x\in B", r"q\circ q",
