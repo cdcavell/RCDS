@@ -862,12 +862,19 @@ class LivingPreprintTests(unittest.TestCase):
         meanings = {row[0]: row[1] for row in vocabulary}
         chain = meanings["Non-closing / non-stabilizing chain"]
         for fragment in (
-            "A(v_n)", "admissible (in V)", r"A(v_n)\subsetneq A(v_{n+1})",
             "subfamily of A[V] of order type omega under proper inclusion",
+            r"R_n\in A[V]", r"R_n\subsetneq R_{n+1}", r"n\in\omega",
+            "a unique increasing enumeration, without representative choices",
+            "Lifting it to admissible vantages", r"v_n\in V", "R_n=A(v_n)",
+            "is additional data", r"A^{-1}(\{R_n\})",
+            "Countable choice suffices for this lift (S3, Definition 8.12, p. 114); it is not assumed in ZF.",
+            "No extra choice principle is needed if the construction supplies the lift",
+            "each region in the chain has a unique preimage in V",
             r"R_0\supsetneq R_1\supsetneq\cdots",
             "is descending under inclusion and ascending only after replacing inclusion by reverse inclusion",
         ):
             self.assertIn(fragment, chain)
+        self.assertNotIn(r"A(v_n)\subsetneq A(v_{n+1})", chain)
         reading = meanings["Internal reading"]
         self.assertIn("declare the order on the reading codomain", reading)
         self.assertIn("outcome space for an outcome-level assertion", reading)
@@ -937,11 +944,14 @@ class LivingPreprintTests(unittest.TestCase):
             "structurally determined ascending subfamily of A[V] of order type omega under proper inclusion",
             decision[1][4],
         )
+        self.assertIn("separately declared representative-choice provenance; no implicit countable choice", decision[1][4])
         stopping = phase.split('id="synthesis-stopping-point-and-attribution"', 1)[1]
         self.assertIn(
             "criterion for an ascending subfamily of A[V] of order type omega under proper inclusion",
             stopping,
         )
+        self.assertIn("Any needed lift to a vantage sequence is separate data", stopping)
+        self.assertIn("it does not follow in general from the region chain in ZF", stopping)
         self.assertIn("not a theorem", decision[2][4])
         for fragment in (
             "Lifecycle:</strong> Planned: literature and definition audit only.",
@@ -978,6 +988,7 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertEqual(1, len(entries))
         self.assertIn("Planned (lifecycle), not independently reviewed (review status)", entries[0])
         self.assertIn("without selecting a target", entries[0])
+        self.assertIn("distinguished the region chain from a vantage-representative lift", entries[0])
 
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
