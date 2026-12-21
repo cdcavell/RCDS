@@ -859,6 +859,19 @@ class LivingPreprintTests(unittest.TestCase):
             "Whole structure", "Internal vantage", "Accessible region", "Accessible-region boundary",
             "Induced inclusion order", "Non-closing / non-stabilizing chain", "Internal reading",
         ], [row[0] for row in vocabulary])
+        meanings = {row[0]: row[1] for row in vocabulary}
+        chain = meanings["Non-closing / non-stabilizing chain"]
+        for fragment in (
+            "A(v_n)", "admissible (in V)", r"A(v_n)\subsetneq A(v_{n+1})",
+            "subfamily of A[V] of order type omega under proper inclusion",
+            r"R_0\supsetneq R_1\supsetneq\cdots",
+            "is descending under inclusion and ascending only after replacing inclusion by reverse inclusion",
+        ):
+            self.assertIn(fragment, chain)
+        reading = meanings["Internal reading"]
+        self.assertIn("declare the order on the reading codomain", reading)
+        self.assertIn("outcome space for an outcome-level assertion", reading)
+        self.assertIn("ordered outcomes alone do not order probability distributions", reading)
         ledger = rows_for([
             "Route ID and comparison", "Carrier, operations, relations and symmetries",
             "Index, direction, choice and provenance", "State, dynamics, clock and boundary data",
@@ -898,6 +911,14 @@ class LivingPreprintTests(unittest.TestCase):
             "Ht Thermodynamic horizon (excluded)": "NNNNNNNN",
         }
         self.assertEqual(list(expected), [row[0] for row in ledger])
+        by_route = {row[0]: row for row in ledger}
+        b3a = by_route["B3a Covariant clocks"][3]
+        self.assertIn("Supplied normalized clock state for evaluating POVM effects", b3a)
+        self.assertIn("Hamiltonian-generated unitary flow representing the parameter group", b3a)
+        self.assertIn("up to phase for periodic clocks", b3a)
+        self.assertIn("Initial empty causet (root)", by_route["H3 Causal-set sequential growth"][2])
+        self.assertIn("G5 requires provenance of observer, factorization, basis, state, POVM/effect density", phase)
+        self.assertIn("G6 requires a typed reading and codomain (with declared order", phase)
         self.assertEqual(list(expected), [row[0] for row in matrix])
         for row in matrix:
             with self.subTest(route=row[0]):
@@ -912,6 +933,15 @@ class LivingPreprintTests(unittest.TestCase):
         ], [row[0] for row in decision])
         self.assertIn("No internal vantage assignment", decision[0][2])
         self.assertIn("No complete order-free base", decision[1][2])
+        self.assertIn(
+            "structurally determined ascending subfamily of A[V] of order type omega under proper inclusion",
+            decision[1][4],
+        )
+        stopping = phase.split('id="synthesis-stopping-point-and-attribution"', 1)[1]
+        self.assertIn(
+            "criterion for an ascending subfamily of A[V] of order type omega under proper inclusion",
+            stopping,
+        )
         self.assertIn("not a theorem", decision[2][4])
         for fragment in (
             "Lifecycle:</strong> Planned: literature and definition audit only.",
