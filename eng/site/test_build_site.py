@@ -1686,6 +1686,24 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn("Each external update needs separate approval", plan)
         self.assertIn("issue #578", plan)
 
+    def test_outreach_plan_approval_is_not_distribution_authorization(self) -> None:
+        outreach = self.repo / "docs" / "_reviewer-outreach"
+        plan = (outreach / "README.md").read_text(encoding="utf-8")
+        invites = (outreach / "invitations.md").read_text(encoding="utf-8")
+        log = (outreach / "engagement-log.md").read_text(encoding="utf-8")
+        for source in (plan, invites, log):
+            self.assertIn("2026-12-21", source)
+            self.assertIn("actual outreach requires separate maintainer authorization", source.lower())
+            self.assertIn("https://github.com/cdcavell/RCDS/issues/151", source)
+        self.assertIn("Status: plan and invitations approved, nothing sent.", plan)
+        self.assertIn("Status: invitation drafts approved, nothing sent.", invites)
+        self.assertIn("Status: not started.", log)
+        self.assertIn("- [x] Outreach plan and invitation drafts approved", plan)
+        self.assertIn("- [ ] Each post or message individually authorized", plan)
+        self.assertIn("- [ ] Channels chosen", plan)
+        self.assertIn("- [ ] Engagement log started", plan)
+        self.assertIn("| | | | | | | | |", log)
+
     def test_review_coordination_and_metadata_current(self) -> None:
         self.assertIn('href="https://github.com/cdcavell/RCDS/issues/207"', self.html)
         self.assertIn("separate RCDS-008", self.html)

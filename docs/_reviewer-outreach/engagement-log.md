@@ -1,6 +1,6 @@
 # Reviewer engagement log
 
-> **Status: not started.** No outreach has been sent as part of issue [#151](https://github.com/cdcavell/RCDS/issues/151). Start this log on the date of the first approved post; see the [outreach plan](README.md).
+> **Status: not started.** No outreach has been sent as part of issue [#151](https://github.com/cdcavell/RCDS/issues/151). The outreach plan and invitations were approved on 2026-12-21; actual outreach requires separate maintainer authorization. Start this log on the date of the first separately authorized post or message; see the [outreach plan](README.md).
 
 This file is in a public repository, even though it is excluded from GitHub Pages. Record only public responses or non-sensitive summaries approved for publication by the responder. Never commit private correspondence, contact details, private URLs, or identities or qualifications supplied in confidence. The maintainer handles any private evidence securely outside the public repository; a private review may be reconciled only under the packet's requirements and an agreed disclosure arrangement.
 
@@ -29,6 +29,8 @@ The AI-assisted reviews posted before issue #151 (Grok and Microsoft Copilot on 
 
 ---
 
-Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Review status:** not yet reviewed by the maintainer.
+Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Original template status:** not yet reviewed by the maintainer.
 
 2026-12-21: template reconciled with #207 and the separate #232 methodology review, with AI assistance (OpenAI ChatGPT) at the maintainer's request. No engagement entry or independent outcome added.
+
+2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): #151 is closed for preparation and plan/invitation approval only. The engagement log remains empty; no distribution or independent review is claimed.

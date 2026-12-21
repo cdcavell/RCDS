@@ -1,6 +1,6 @@
-# Draft invitations (not sent)
+# Approved invitation drafts (not sent)
 
-> **Status: drafts for the maintainer, nothing sent.** See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. The evidence pins are the current dedicated packet snapshots listed in the [outreach plan](README.md), not necessarily the latest release commit. The alpha-5 packet remains an immutable historical route. The [independent review page](../independent-review.md) is the stable shareable destination; [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates the seven mathematical gates and separate RCDS-008 Phase 0 methodology review.
+> **Status: invitation drafts approved, nothing sent.** The maintainer approved these drafts on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151). Actual outreach requires separate maintainer authorization. See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. The evidence pins are the current dedicated packet snapshots listed in the [outreach plan](README.md), not necessarily the latest release commit. The alpha-5 packet remains an immutable historical route. The [independent review page](../independent-review.md) is the stable shareable destination; [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates the seven mathematical gates and separate RCDS-008 Phase 0 methodology review.
 
 Common facts used below:
 
@@ -154,6 +154,8 @@ A comment for the maintainer to post, if approved, on the existing RCDS-005 requ
 
 ---
 
-Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151); the RCDS-004 draft was added by Anthropic Claude (AI) under issue [#187](https://github.com/cdcavell/RCDS/issues/187). **Review status:** not yet reviewed by the maintainer.
+Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151); the RCDS-004 draft was added by Anthropic Claude (AI) under issue [#187](https://github.com/cdcavell/RCDS/issues/187). **Original draft status:** not yet reviewed by the maintainer (superseded by the approval below).
 
-2026-12-21: refreshed the invitations for the alpha-9 review programme with AI assistance (OpenAI ChatGPT) at the maintainer's request. All drafts remain unsent and require separate approval.
+2026-12-21: refreshed the invitations for the alpha-9 review programme with AI assistance (OpenAI ChatGPT) at the maintainer's request. At that preparation stage all drafts remained unsent and required approval.
+
+2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): the plan and invitations are approved under #151, but each distribution action and channel still requires separate authorization. No messages were sent.

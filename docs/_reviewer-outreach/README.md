@@ -1,6 +1,6 @@
-# Reviewer outreach plan (draft for maintainer approval)
+# Reviewer outreach plan (approved; distribution pending)
 
-> **Status: draft, not approved, nothing sent.** This folder holds planning material for issue [#151](https://github.com/cdcavell/RCDS/issues/151). No message has been sent, no post published, no service subscribed to and no named person contacted as part of #151. Earlier public review requests remain separate historical routes. Each of those needs the maintainer's separate authorization, channel by channel. The folder name starts with `_`, so the site builder does not publish it; the drafts remain publicly visible on GitHub because this repository is public. Exclusion from Pages is not access control. Never commit private correspondence, contact details, private response links, or privately supplied identities or qualifications.
+> **Status: plan and invitations approved, nothing sent.** The maintainer approved the plan and invitations on 2026-12-21 and closed issue [#151](https://github.com/cdcavell/RCDS/issues/151) as preparation complete. Actual outreach requires separate maintainer authorization. No message has been sent, no post published, no service subscribed to and no named person contacted as part of #151. Earlier public review requests remain separate historical routes. Each of those needs the maintainer's separate authorization, channel by channel. The folder name starts with `_`, so the site builder does not publish it; the drafts remain publicly visible on GitHub because this repository is public. Exclusion from Pages is not access control. Never commit private correspondence, contact details, private response links, or privately supplied identities or qualifications.
 
 ## Purpose
 
@@ -57,7 +57,7 @@ Not proposed: paid promotion, advertising, newsletters, social-media campaigns, 
 
 ## Suggested sequence
 
-1. Maintainer approves (or edits) the [independent mathematical review](../independent-review.md) page and the drafts.
+1. Completed: maintainer approval of the outreach plan and invitation drafts is recorded under #151. Before distribution, confirm the current [independent mathematical review](../independent-review.md) page and links.
 2. First use existing routes: confirm the existing pinned #207, coordinate Learning #578 and the Discussion #89 update comment. No additional pin or duplicate call is required. Each external update needs separate approval.
 3. Next prioritize a direct, permission-based route to a known colleague or reading group, if available. Otherwise consider the category theory Zulip or moderated list for RCDS-001–003 only after checking current rules. For RCDS-004, RCDS-007 and RCDS-008, favor existing specialist contacts or an approved seminar/reading-group invitation; no specific external community is claimed to accept these drafts. One channel at a time; wait for responses before the next.
 4. Record public or consented, non-sensitive summaries in the [engagement log](engagement-log.md) and reconcile mathematical dispositions in the relevant investigation record's review log; reconcile RCDS-008 methodology assessments in a dated planning-record supplement as #232 requires. Arrange secure handling of private evidence with the maintainer; do not publish it by default.
@@ -65,7 +65,7 @@ Not proposed: paid promotion, advertising, newsletters, social-media campaigns, 
 
 ## Maintainer approval checklist
 
-- [ ] Review page and drafts read and accepted, or edited.
+- [x] Outreach plan and invitation drafts approved by the maintainer (2026-12-21, #151).
 - [ ] Channels chosen, and each channel's current rules read.
 - [ ] Each post or message individually authorized; named individuals separately authorized.
 - [ ] Posting account and the disclosure line in each draft confirmed.
@@ -73,6 +73,8 @@ Not proposed: paid promotion, advertising, newsletters, social-media campaigns, 
 
 ---
 
-Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Review status:** not yet reviewed by the maintainer.
+Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Original draft status:** not yet reviewed by the maintainer (superseded by the approval below).
 
 2026-12-21 alpha-9 reconciliation prepared with AI assistance (OpenAI ChatGPT) at the maintainer's request. Channel priorities are recommendations, not approved outreach; the earlier 2026-12-18 channel-policy notes were not reverified. No new mathematical/source check, external review, post or contact was performed.
+
+2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): maintainer approval recorded in #151 supersedes the original draft status. Distribution, channel choices, permission and current policy checks remain pending; no outreach or independent review has occurred.
