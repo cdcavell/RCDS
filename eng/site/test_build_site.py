@@ -739,6 +739,12 @@ class LivingPreprintTests(unittest.TestCase):
             "Unread dependencies / audit limit",
         ])
         self.assertEqual(["H1", "H2", "H3", "H4"], [row[0].split(":")[0] for row in register])
+        # Printed p. 2338 ends section IV; Eq. (19) and its caveat are on p. 2339.
+        self.assertIn(
+            "§V p. 2339, Eq. (19) and statistical-fluctuation qualification (both on p. 2339)",
+            register[0][1],
+        )
+        self.assertNotIn("§V pp. 2338–2339, Eq. (19) on p. 2338", register[0][1])
         copies = rows_for(["ID", "Retrieved copy / edition fingerprint", "SHA-256 of retrieved PDF"])
         self.assertEqual(["H1", "H2", "H3"], [row[0] for row in copies])
         references = (self.out / "references.html").read_text(encoding="utf-8")
@@ -763,6 +769,12 @@ class LivingPreprintTests(unittest.TestCase):
                 entry = re.search(rf'<li id="{key}">.*?</li>', references, re.S)
                 self.assertIsNotNone(entry)
                 self.assertIn(digest, bibliography[key]["note"])
+                self.assertIn("Checked passages:", bibliography[key]["note"])
+                if key == "bekenstein1973entropy":
+                    self.assertIn(
+                        "section V p. 2339, Eq. (19) and statistical-fluctuation qualification on that page",
+                        bibliography[key]["note"],
+                    )
                 self.assertIn(f'href="{bibliography[key]["url"]}"', entry.group())
         for host in ("physicsgg.me", "teachmint.storage.googleapis.com", "electronicsandbooks.com"):
             self.assertNotRegex(phase, rf'href="https?://[^"]*{re.escape(host)}')
