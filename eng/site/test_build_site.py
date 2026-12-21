@@ -1122,9 +1122,9 @@ class LivingPreprintTests(unittest.TestCase):
         for pin in ("824e0cfa95808313569be5db1c3841f1e13d9812", "9c3e46715f3a6906ffb93bf2146f57b862ff7c74"):
             self.assertIn(pin, phase)
         for target in ("#source-register", "#primitive-data-ledger", "#thirteen-route-order-comparison",
-                       "investigations/RCDS-007.html#o3-a2-and-the-status-of-order",
-                       "investigations/RCDS-007.html#o4-readings-resolution-and-recurrence",
-                       "investigations/RCDS-007.html#o5-negative-controls-and-draft-outcome"):
+                       "https://github.com/cdcavell/RCDS/blob/9c3e46715f3a6906ffb93bf2146f57b862ff7c74/docs/investigations/RCDS-007.md#o3-a2-and-the-status-of-order",
+                       "https://github.com/cdcavell/RCDS/blob/9c3e46715f3a6906ffb93bf2146f57b862ff7c74/docs/investigations/RCDS-007.md#o4-readings-resolution-and-recurrence",
+                       "https://github.com/cdcavell/RCDS/blob/9c3e46715f3a6906ffb93bf2146f57b862ff7c74/docs/investigations/RCDS-007.md#o5-negative-controls-and-draft-outcome"):
             self.assertIn(f'href="{target}"', phase)
         for key in ("ganterwille1999fca", "ganterwille2024fca", "ganter2019explaining", "vetterlein2022orthosets"):
             self.assertIn(f'href="../references.html#{key}"', phase)
@@ -1161,6 +1161,8 @@ class LivingPreprintTests(unittest.TestCase):
         comparison = rows_for(["Comparison case", "Required declared relation or map", "Planning reading"])
         self.assertEqual(["Same order", "Isomorphic orders", "Opposite orders", "Common invariant suborder",
                           "Conflict", "No comparable domain"], [row[0] for row in comparison])
+        self.assertIn("compatible order isomorphisms on the subdomain (bijective, preserving and reflecting strict order)",
+                      comparison[3][1])
         choices = rows_for(["Choice data", "Required provenance or comparison"])
         self.assertEqual(["Underlying data and admissible changes", "Aspect/decomposition and factorization",
                           "Relation and polarity", "Signs, labels and orientation", "Admissible vantages and region membership",
@@ -1190,8 +1192,10 @@ class LivingPreprintTests(unittest.TestCase):
         for row in matrix:
             self.assertEqual(expected[row[0]], tuple(re.match(r"(?:N/A|\w+)", cell).group() for cell in row[1:]))
         for r, col, flag in (
-            (0, 1, "unread"), (2, 2, "Idempotence stabilizes"), (3, 2, "not necessarily same-structure symmetry"),
-            (4, 2, "transported by representation"), (6, 2, "No generic action on points or vantages"),
+            (0, 1, "unread"), (1, 1, "role bijections preserving and reflecting incidence"),
+            (2, 2, "Idempotence stabilizes"), (3, 2, "not necessarily same-structure symmetry"),
+            (4, 2, "transported by representation"), (5, 1, "a bijection preserving and reflecting orthogonality"),
+            (6, 2, "No generic action on points or vantages"),
             (9, 2, "no point order implied"), (10, 2, "not necessarily a map of the accessible family"),
             (11, 2, "sign reversal by new labels is supplied"), (12, 2, "Changing coupling may change the structure"),
         ):
@@ -1203,6 +1207,9 @@ class LivingPreprintTests(unittest.TestCase):
             "incompatible with invariance of that very orientation under the same action",
             "supplies extra data unless that choice is independently determined", "No two admissible RCDS-009 vantages",
             "not automatically a pair of induced orders", "A weaker inclusion condition must be labeled as such",
+            "whether it is injective and whether it is surjective onto its declared comparison codomain",
+            "reflects proper inclusion (the converse implication)", "with reflection in the reversed direction separately assessed",
+            "possible collapse of distinct regions to equal images", "Compatibility alone establishes none of these order properties",
             "Inclusion on regions is preserved by this identification", "distinctions inside an equivalence class are lost",
             "descends only if it respects this equivalence", "No actual clock, reading map, parameter",
             "Injectivity alone does not give strict preservation", "Local strict monotonicity on a chosen interval",
@@ -1218,6 +1225,8 @@ class LivingPreprintTests(unittest.TestCase):
         for formula in (r"P_U:U\to U", r"P_V:V_D\to V_D", r"P_W:\mathcal P(W_D)\to\mathcal P(W_D)",
                         r"P_W(A_D(v))=A_D(P_V(v))", r"h_*O=O", r"h_*O=O^{\mathrm{op}}",
                         r"O_{h\cdot a}=h_*O_a", r"\beta(A_a(v))=A_b(\alpha(v))",
+                        r"R\subsetneq S\Rightarrow\beta(R)\subsetneq\beta(S)",
+                        r"R\subsetneq S\Rightarrow\beta(S)\subsetneq\beta(R)",
                         r"V_D/\sim_A", r"r:K\to Q", r"R\subsetneq S\Rightarrow r(R)\prec_Q r(S)",
                         r"P_{\tau+2\pi/\omega}=P_\tau"):
             self.assertIn(formula, supplement)
