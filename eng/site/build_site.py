@@ -849,6 +849,8 @@ def format_entry(entry: BibEntry) -> str:
     details = []
     if venue:
         details.append(f"<em>{e(venue)}</em>")
+    if f.get("edition"):
+        details.append(f'Edition: {e(f["edition"])}')
     if f.get("series") and entry.kind != "article":
         details.append(e(f["series"]))
     if f.get("volume"):
