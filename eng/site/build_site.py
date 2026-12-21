@@ -96,6 +96,10 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS-007 review packet: one finite Page-Wootters conditional-clock instance, O1–O5, "
         "the A1–A8 audit, source fidelity, controls and limits. Provisional; independent review invited (#204)."
     ),
+    "docs/rcds-008-phase-0-review-packet.md": (
+        "Commit-pinned RCDS-008 Phase 0 literature and methodology review invitation: source fidelity, "
+        "planning definitions, 26 routes, eight gates and bounded C0; Planned, not independently reviewed (#232)."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."

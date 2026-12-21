@@ -2,7 +2,7 @@
 
 > **Invitation.** RCDS asks for independent human review of single, bounded proof obligations. **No RCDS finding has been independently validated**: the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by the maintainer, none of which has supplied an attributable independent human assessment in the investigation records. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is not a claim of peer review.
 
-RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, finite-dimensional linear algebra, Lorentzian causal structure, or quantum foundations and relational clocks to check one bounded proof obligation. Each of the seven active investigations now has a dedicated commit-pinned packet; the immutable alpha-5 packet remains the release-level route for its original four investigations. This page is the stable address for that request: it points to all eight packets and all seven review issues, and is updated as the review status changes or a new packet replaces the current one.
+RCDS (Recursive Causal Differentiable Structure) invites specialists in functional analysis, category theory and coalgebra, finite-dimensional linear algebra, Lorentzian causal structure, or quantum foundations and relational clocks to check one bounded proof obligation. Each of the seven active investigations now has a dedicated commit-pinned packet; the immutable alpha-5 packet remains the release-level route for its original four investigations. This page is the stable address for that request: it points to the eight mathematical review packets and seven active-investigation review issues. A separate ninth packet invites review of RCDS-008 Phase 0 literature and methodology under #232; RCDS-008 is not an active investigation. The page is updated as review status changes or a new packet replaces the current one.
 
 ## Current review packets
 
@@ -14,8 +14,9 @@ RCDS (Recursive Causal Differentiable Structure) invites specialists in function
 - **RCDS-005 packet:** [RCDS-005 independent mathematical review packet](rcds-005-review-packet.md), pinned to [`6898e1a`](https://github.com/cdcavell/RCDS/commit/6898e1a9fe427b349c65379e41293facbf99bb98), covering D1–D8, P1–P7, the verified post-alpha-5 P2 source disposition, counterexamples, classifications and limits.
 - **RCDS-006 packet:** [RCDS-006 independent mathematical review packet](rcds-006-review-packet.md), pinned to [`c46a77a`](https://github.com/cdcavell/RCDS/commit/c46a77a7cb664f6d3b7689704c5af1d448680dc0), covering issue #89's scopes A–D, P1–P3, all six validation groups, source mapping, classifications and limits.
 - **RCDS-007 packet:** [RCDS-007 independent mathematical and source review packet](rcds-007-review-packet.md), pinned to [`bac8439`](https://github.com/cdcavell/RCDS/commit/bac8439f53dc884d872e35a0141e6954aefebb09), covering issue #204's scopes A–D, O1–O5, the A1–A8 audit, source fidelity, controls, classifications and limits.
+- **RCDS-008 Phase 0 packet (planning review only):** [independent Phase 0 literature and methodology review packet](rcds-008-phase-0-review-packet.md), pinned to [`131e3d1`](https://github.com/cdcavell/RCDS/commit/131e3d175e08502beea2452bdb2ab2673feeb322), covering source fidelity, choice provenance, 26 routes, all eight gates and the bounded C0 decision. [Review issue #232](https://github.com/cdcavell/RCDS/issues/232). Not a proof-obligation review.
 - **Quickest start:** [Review one obligation in 15 minutes](https://cdcavell.github.io/RCDS/#review-in-15-minutes) on the project homepage gives six suggested routes, each with the background needed and what to read first.
-- **How to respond:** the applicable packet's submission and independence requirements govern: [alpha-5](alpha-5-review-packet.md#how-to-submit-a-review), [RCDS-001](rcds-001-review-packet.md#how-to-submit-a-review), [RCDS-002](rcds-002-review-packet.md#how-to-submit-a-review), [RCDS-003](rcds-003-review-packet.md#how-to-submit-a-review), [RCDS-004](rcds-004-review-packet.md#how-to-submit-a-review), [RCDS-005](rcds-005-review-packet.md#how-to-submit-a-review), [RCDS-006](rcds-006-review-packet.md#how-to-submit-a-review) or [RCDS-007](rcds-007-review-packet.md#how-to-submit-a-review), including the private alternative to posting publicly.
+- **How to respond:** the applicable packet's submission and independence requirements govern: [alpha-5](alpha-5-review-packet.md#how-to-submit-a-review), [RCDS-001](rcds-001-review-packet.md#how-to-submit-a-review), [RCDS-002](rcds-002-review-packet.md#how-to-submit-a-review), [RCDS-003](rcds-003-review-packet.md#how-to-submit-a-review), [RCDS-004](rcds-004-review-packet.md#how-to-submit-a-review), [RCDS-005](rcds-005-review-packet.md#how-to-submit-a-review), [RCDS-006](rcds-006-review-packet.md#how-to-submit-a-review) or [RCDS-007](rcds-007-review-packet.md#how-to-submit-a-review), including the private alternative to posting publicly. For the separately scoped planning review, see [RCDS-008 submission instructions](rcds-008-phase-0-review-packet.md#how-to-submit-a-review).
 
 ## Review issues
 
@@ -30,6 +31,10 @@ Each active investigation has one review issue. All seven are open, and at their
 | RCDS-005 | Even/odd splitting of real square-summable sequences $\ell^2$ | P1–P6 | [#21](https://github.com/cdcavell/RCDS/issues/21) |
 | RCDS-006 | Joint linear observation on a finite-dimensional real vector space | P1–P3 | [#89](https://github.com/cdcavell/RCDS/issues/89) |
 | RCDS-007 | One finite Page–Wootters conditional-clock instance | O1–O5 and target-relative A1–A8 | [#204](https://github.com/cdcavell/RCDS/issues/204) |
+
+## Separate RCDS-008 Phase 0 review
+
+[Issue #232](https://github.com/cdcavell/RCDS/issues/232) invites independent review of the completed literature and methodology audit and bounded C0 no-fit disposition, not a mathematical finding. RCDS-008 remains Planned (lifecycle), not independently reviewed (review status), with no authoritative investigation record or proof obligations. Review evidence belongs in a dated planning-record supplement. Use the [specialized packet](rcds-008-phase-0-review-packet.md#choose-a-part); all seven active-investigation gates remain separate.
 
 ## Suggested dependency-focused routes
 
@@ -107,7 +112,7 @@ RCDS-007 tests the Page–Wootters conditional-expectation identity in one decla
 ## What a review counts as
 
 - A one-obligation review is recorded as partial coverage. It does not close or accept an investigation; each review issue keeps its own coverage requirement.
-- The maintainer reconciles each response in the investigation record's review log, as the packet describes. A correction, a gap or a refutation is a useful research result and is recorded as such.
+- For the seven active investigations, the maintainer reconciles each response in the investigation record's review log, as the packet describes. A correction, a gap or a refutation is a useful research result and is recorded as such.
 - AI-generated assessments alone and maintainer self-review do not count as independent review. A qualified independent human reviewer may disclose AI support while distinguishing their own mathematical assessment from generated output, subject to the packet and the individual review issue's requirements. Page visits, stars, forks and watchers are not evidence of correctness, and no review issue is closed on such a basis.
 
 ## Earlier request for RCDS-005
