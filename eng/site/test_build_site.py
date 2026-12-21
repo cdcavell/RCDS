@@ -614,6 +614,59 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertEqual(1, len(summaries))
         self.assertIn("Planned (lifecycle), not independently reviewed (review status)", summaries[0])
 
+    def test_rcds008_phase0b_clock_audit(self) -> None:
+        page = "docs/rcds-008-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        anchor = "phase-0b-clock-choice-monotonicity-and-reference-changes-issue-221"
+        self.assertIn(f'id="{anchor}"', planning)
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+        tables = re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            matches = [
+                table for table in tables
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(matches), headers)
+            rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", matches[0], re.S)
+            cells = [re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S) for row in rows]
+            return [row for row in cells if row]
+
+        register = rows_for([
+            "ID and bibliographic identity", "Exact checked locators",
+            "Source statement or scope", "Limits and unread dependencies",
+        ])
+        self.assertEqual(["B1", "B2", "B3", "B4", "B5"], [row[0].split(":")[0] for row in register])
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        for row, key in zip(register[:4], (
+            "albrecht2008clockambiguity", "unruh1989time", "hoehn2021trinity", "giacomini2019quantumframes",
+        ), strict=True):
+            self.assertIn(f'href="../references.html#{key}"', row[0])
+            self.assertIn(f'id="{key}"', references)
+        self.assertIn("2605–2606", register[1][1])
+        self.assertIn("footnote 30", register[2][1])
+        matrix = rows_for([
+            "Route", "Base and choice", "Reading and codomain", "Orientation and monotonicity",
+            "Distinguishability and recurrence", "Reference change and invariant content",
+            "Order provenance and permitted use",
+        ])
+        self.assertEqual([
+            "B1: Clock ambiguity", "B2: Spectral perfect-clock obstruction",
+            "B3a: Covariant clocks", "B3b: Temporal frame changes",
+            "B4: Spatial quantum reference frames", "B5: Finite RCDS-007 control",
+        ], [row[0] for row in matrix])
+        self.assertIn("not deterministic forward-only transitions", matrix[2][3])
+        self.assertIn("Global equivalence not asserted", matrix[3][3])
+        self.assertIn("no internal time reading map", matrix[4][2])
+        self.assertIn("provisional status retained", matrix[5][6])
+        self.assertIn("Lifecycle:</strong> Planned: literature and definition audit only.", phase)
+        self.assertIn("Review:</strong> not independently reviewed.", phase)
+        self.assertNotIn("[@", phase)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{page}#{anchor}"', status)
+        for linked_page in (page, "references.html", "research-status.html"):
+            assert_internal_links_resolve(self, self.out, linked_page)
+
     def test_investigation_record_links_resolve(self) -> None:
         # A preprint section insertion can renumber anchors used by authoritative records.
         for number in range(1, 8):
