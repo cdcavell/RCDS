@@ -861,7 +861,9 @@ class LivingPreprintTests(unittest.TestCase):
         anchor = "phase-0b-exact-planning-vocabulary-and-primitive-ledger-issue-237"
         self.assertEqual(1, planning.count(f'id="{anchor}"'))
         self.assertIn(f'href="{page}#{anchor}"', status)
-        phase = planning.split(f'id="{anchor}"', 1)[1]
+        phase = planning.split(f'id="{anchor}"', 1)[1].split(
+            'id="phase-0c-order-and-chain-audit-issue-238"', 1
+        )[0]
         self.assertIn("Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.", phase)
         self.assertIn("a541213fe4bfbe1533f447b27a3ff4d579cc1f0b", phase)
         self.assertIn('href="#source-register"', phase)
@@ -873,8 +875,6 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertEqual(2, len(status_rows))
         for row in status_rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("Phase 0B vocabulary and primitive ledger, book access unresolved", row)
-            self.assertIn(f'href="{page}#{anchor}"', row)
         self.assertIn("RCDS-009 Phase 0B (issue #237)", changelog)
         self.assertIn("prohibits counting region/chain encoding as an internal derivation", changelog)
 
@@ -981,7 +981,7 @@ class LivingPreprintTests(unittest.TestCase):
         ):
             self.assertIn(flag.lower(), phase.lower())
         source = (Path(__file__).resolve().parents[2] / "docs/rcds-009-preliminary-definitions.md").read_text(encoding="utf-8")
-        supplement = source.split("## Phase 0B —", 1)[1]
+        supplement = source.split("## Phase 0B —", 1)[1].split("## Phase 0C —", 1)[0]
         for formula in (
             r"\widehat D=(X,Y,R,\ldots)", r"R\subseteq X\times Y", r"P:U\to U", r"P\circ P=\mathrm{id}_U",
             r"i_X:X\to U", r"p_X:U\to X", r"C\subseteq S\times T",
@@ -993,6 +993,104 @@ class LivingPreprintTests(unittest.TestCase):
             r"\forall x\in B", r"\exists x\in B", r"q\circ q",
             r"R_n\subsetneq R_{n+1}",
         ):
+            self.assertIn(formula, supplement)
+        assert_internal_links_resolve(self, self.out, page)
+        assert_internal_links_resolve(self, self.out, "research-status.html")
+
+
+    def test_rcds009_phase0c_order_and_chain_audit(self) -> None:
+        page = "docs/rcds-009-preliminary-definitions.html"
+        planning = (self.out / page).read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        anchor = "phase-0c-order-and-chain-audit-issue-238"
+        self.assertEqual(1, planning.count(f'id="{anchor}"'))
+        phase = planning.split(f'id="{anchor}"', 1)[1]
+        self.assertIn("a2f017c0f64d56c9b5310aae676f6f1aac6fbd83", phase)
+        self.assertIn('href="#source-register"', phase)
+        self.assertIn('href="#primitive-data-ledger"', phase)
+        self.assertIn("Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.", phase)
+        self.assertFalse((self.out / "docs/investigations/RCDS-009.html").exists())
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        for key in ("ganterwille1999fca", "ganterwille2024fca", "ganter2019explaining", "vetterlein2022orthosets"):
+            self.assertIn(f'href="../references.html#{key}"', phase)
+            self.assertEqual(1, references.count(f'id="{key}"'))
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-009</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("Phase 0C order and chain audit, book access unresolved", row)
+            self.assertIn(f'href="{page}#{anchor}"', row)
+        self.assertIn("At the Phase 0B disposition, Phase 0C", status)
+        self.assertIn("Phase 0D (#239) requires this merged bounded disposition and has not begun", status)
+        changes = re.findall(r"<li>\s*(?:<p>)?(RCDS-009 Phase 0C \(issue #238\):.*?)</li>", changelog, re.S)
+        self.assertEqual(1, len(changes))
+        change = changes[0]
+        self.assertIn("Lifecycle: Planned; review: not independently reviewed.", change)
+        self.assertIn("Phase 0D not begun", change)
+
+        def rows_for(headers: list[str]) -> list[list[str]]:
+            tables = [
+                table for table in re.findall(r"<table\b[^>]*>.*?</table>", phase, re.S)
+                if re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S) == headers
+            ]
+            self.assertEqual(1, len(tables), headers)
+            result = [
+                cells for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", tables[0], re.S)
+                if (cells := re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S))
+            ]
+            for row in result:
+                self.assertEqual(len(headers), len(row))
+            return result
+
+        expected = {
+            "A1 book": ("Open", "Open", "Open", "Open", "Open"),
+            "A2 static context and concepts": ("Open", "Open", "Open", "Pass", "Known"),
+            "A2 double-closure iteration": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "A2 context exchange": ("Open", "Open", "Open", "Pass", "Known"),
+            "A2 supplied-order representation": ("Fail", "Open", "Open", "Pass", "Known"),
+            "A3 orthoset closed subsets": ("Open", "Open", "Open", "Pass", "Known"),
+            "A3 orthocomplementation on a bounded lattice": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "A3 atomistic-lattice representation": ("Fail", "Open", "Open", "Pass", "Known"),
+            "A3 point-closed orthoset representation": ("Open", "Open", "Open", "Pass", "Known"),
+            "Simple involution": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "Relative set complement": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "Copy/relabeling": ("Fail", "Open", "Fail", "Pass", "Known"),
+            "Externally coupled structures": ("Open", "Open", "Open", "Pass", "Known"),
+        }
+        comparison = rows_for(["Route", "Evidence and locator", "Static objects and order",
+                               "Chain and provenance disposition"])
+        matrix = rows_for(["Route", "G1 base data", "G2 static definition", "G3 structural determination",
+                           "G4 order/interpretation", "G8 prior art"])
+        for table in (comparison, matrix):
+            self.assertEqual(list(expected), [row[0] for row in table])
+        for row in matrix:
+            self.assertEqual(expected[row[0]], tuple(re.match(r"\w+", c).group() for c in row[1:]))
+        for r, col, flag in (
+            (0, 1, "no checked theorem locator"), (2, 3, "stabilizes after one closure application"),
+            (3, 3, "descending intents"), (4, 3, "order is imported"),
+            (5, 3, "finite carrier means finite subset family"), (6, 3, "at most two distinct outputs"),
+            (7, 3, "supplied lattice order"), (8, 2, "distinct singletons are incomparable"),
+            (9, 3, "recurrence, not a strict infinite chain"), (10, 3, "at most two distinct subsets"),
+            (11, 3, "transported order is not derived"), (12, 1, "no separate source route checked"),
+        ):
+            self.assertIn(flag.lower(), comparison[r][col].lower())
+        for flag in (
+            "remains unread/unresolved in both editions", "not primary proof authority or a substitute book check",
+            "No new source route, proof audit", "A region sequence is not necessarily a vantage sequence",
+            "Invariance alone is not determination", "enumeration describes the order rather than constructing it",
+            "Reading it backwards cannot produce an ascending omega-chain",
+            "Incidence could already encode a numerical order", "not an experienced progression",
+            "No finite example is a witness of an infinite chain", "No row establishes G2 or G3",
+            "Positive criterion for a future bounded proposal (not satisfied here)",
+            "Negative criterion", "Unresolved criterion", "no suitable target is a legitimate bounded disposition",
+            "Phase 0D has not begun", "No common category, investigation-specific endofunctor or recursive fixed point",
+        ):
+            self.assertIn(flag.lower(), phase.lower())
+        source = (Path(__file__).resolve().parents[2] / "docs/rcds-009-preliminary-definitions.md").read_text(encoding="utf-8")
+        supplement = source.split("## Phase 0C —", 1)[1]
+        for formula in (r"K\subseteq A_D[V_D]", r"R_n\subsetneq R_{n+1}", r"R_n\in A_D[V_D]",
+                        r"A_D(v_n)=R_n", r"R_0\supsetneq R_1", r"$m+1$"):
             self.assertIn(formula, supplement)
         assert_internal_links_resolve(self, self.out, page)
         assert_internal_links_resolve(self, self.out, "research-status.html")
