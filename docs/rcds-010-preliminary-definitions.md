@@ -378,3 +378,165 @@ Carried forward to Phase 0C ([#256](https://github.com/cdcavell/RCDS/issues/256)
 No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted, and a no-fit outcome remains acceptable. No candidate is determined or constructed. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0C has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
 
 **Attribution and revision:** 2026-12-22, Phase 0B (#255), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. Review follow-up to PR #261 (review drafted by OpenAI ChatGPT, posted by the maintainer): corrected the order-dual statement, the provenance of real-valued maps and the TS3 name; required declared group actions; split the claims of the static-history and polarity-free controls and revised their verdicts; and made the A1 recheck locator exact. A second follow-up to four evaluations supplied by the maintainer wrote out the orthoset example, whose earlier short wording could be read as a different relation; closed provenance gaps for $K$; tightened admissible equivalence, $G$-stability, invariant families, partial determination, paths and PO6; and completed two gate rows. A third follow-up fixed $G$ independently of the candidate assignment, and withdrew briefly added finite unit tests of the elementary examples because #255 excludes new computation. A fourth excluded restatements of admissibility from partial determination and stated that $V$ is the admissible vantage set. A fifth narrowed E1 and E2 to supplied or quoted encodings. Route verdicts are unchanged. The Phase 0A record, revision table and attribution above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying locators, typing and the elementary observations marked L.
+
+## Phase 0C — polarity, configuration determination and anti-encoding audit (issue #256)
+
+Date: 2026-12-22. **Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.** This supplement follows the merged Phase 0B supplement ([#255](https://github.com/cdcavell/RCDS/issues/255), [PR #261](https://github.com/cdcavell/RCDS/pull/261), main commit [`b39ecee`](https://github.com/cdcavell/RCDS/commit/b39ecee4192bad7b7c7dbeb30be3313b2944e223)) and a separate maintainer instruction to work [#256](https://github.com/cdcavell/RCDS/issues/256). The Phase 0A and Phase 0B text above is unchanged; its statement that Phase 0C had not begun is historical. This is a definition and source comparison. It constructs no model, proves no theorem of the investigation and selects no target.
+
+**Question.** For each Phase 0B route: is there a typed output property, distinct from the supplied temporal order, that declared time and opposition determine without being told the answer?
+
+### Evidence used in Phase 0C
+
+The keys S, L and U keep their [Phase 0B meaning](#evidence-and-convention-key), as do $B$, $K$, $G$, E1–E5, TS0–TS5 and PO1–PO6. No new primary work, edition or route was opened for evidence. On 2026-12-22 two registered sources were reread by text extraction:
+
+- **A1** [@bombelli1987causalset], printed pp. 521–522, in the maintainer-supplied copy. One statement within the registered p. 521 passage was not separately inventoried before. For a space-time “obeying suitable smoothness and causality conditions (and of dimensionality $>2$)”, the source says that the causal order $P$ alone recovers the topology, the differentiable structure and the metric up to a conformal factor. It adds that $P$ is ordinarily regarded as derived from the light cones, and (p. 522) that $P$ lacks the information that fixes the conformal factor. The “suitable” conditions are not listed there, and the cited results behind the statement were not read.
+- **A2** [@hartle1995spacetime], arXiv v3, the registered pages, **plus §IV.G**, displayed pp. 52–55, “A Time-Neutral Formulation of Quantum Mechanics”. §IV.G is a further passage of the already pinned version, outside the Phase 0A locators. It was read because it is the only place found in the registered sources that discusses exchanging two ends of a history. The locator awaits human confirmation.
+
+A3 [@vetterlein2022orthosets] was **not reread**: the host of the pinned version of record was again unreachable. Its Phase 0A locators are carried forward. An arXiv preprint by the same author with a different title (arXiv:2111.01438v1) was opened while looking for a reachable copy. It is a different version, so nothing here is credited to it.
+
+### What counts as a target, and as determination
+
+A **named target** $T$ must be stated with its type, its antecedents in $(B,K)$ and its determination notion before it is assessed (L). It is not eligible if it is a component of $B$ or $K$, a readout of a supplied history, or interdefinable with one of these. The determination notions are those of Phase 0B. They are not interchangeable:
+
+| Notion | What must be shown | What it does not give |
+| --- | --- | --- |
+| Existence | The admissible family is nonempty, by something other than a trivial member | Uniqueness, or selection of a member |
+| Uniqueness | At most one admissible member, or one orbit under a declared $G$ | Existence |
+| Explicit rule | $T=c(B,K)$ with every convention listed | That $T$ is additional to $(B,K)$ |
+| Invariance or equivariance | The stated identity for every $g\in G$, with $G$ fixed beforehand | Determination; it is a necessary check only |
+| Invariant family | A proper stable subfamily with its own rule that passes E1–E4 | A preferred member |
+
+**Chains only where the target is a chain (L).** Five statements about order are easily confused. None implies a later one in this list without further argument: a partial order on regions; the existence of a strict chain; the existence of a chain of order type $\omega$; a rule selecting one chain; a preferred orientation of the selected chain. If a later proposal names a chain as its target, it should be a subfamily of the region family $A[V]=\{A(v):v\in V\}$ under proper inclusion. Forming $A[V]$ chooses nothing. Replacing a chain of regions $R_0\subsetneq R_1\subsetneq\cdots$ by vantages $v_n$ with $A(v_n)=R_n$ does choose: it needs unique vantages, a stated rule or a declared choice principle, and the choice must be recorded in $K$. **No $\omega$-chain is required of a target that is a configuration assignment or a relation among configurations**, and lacking one is not a defect of such a target.
+
+### When does opposition carry indispensable information?
+
+Split the antecedent data as $(B_0,\pi)$, where $\pi$ is the opposition datum and $B_0$ is everything else, including $\Theta$. Fix the collection of admissible pairs $(B_0,\pi)$ before $T$ is examined. All four entries are L.
+
+| Finding | Exact condition | Consequence |
+| --- | --- | --- |
+| Contained | $\pi$ is constructed or uniquely characterized from $B_0$ alone | Anything determined by $(B_0,\pi)$ is already determined by $B_0$. The opposition may be intrinsic, but it adds no information |
+| Not used | $T$ takes the same value on any two admissible pairs that differ only in $\pi$ | The target gives no evidence for the opposition. If no two admissible pairs share a $B_0$, this holds vacuously; report *contained* or *unresolved* instead |
+| Indispensable relative to $T$ | Two admissible pairs have the same $B_0$, different $\pi$ and different $T$ | $T$ depends on a supplied $\pi$. This does not show that $\pi$ is intrinsic, and it is trivial when $T$ restates $\pi$ |
+| Unresolved | $T$, $\pi$ or the admissible collection is not defined well enough to test | No conclusion |
+
+**The two horns (L, elementary).** Suppose opposition is claimed to be *intrinsic to time*. If $\pi$ is constructed from $\Theta$, it is contained, and every target it helps to determine is a target of supplied time alone. If $\pi$ is not constructed from $\Theta$, it is a further input, even when it is written as a component of a larger $\Theta$. So intrinsic provenance and additional information cannot both be claimed for the same $\pi$ over the same $B_0$. This is a consequence of the definitions, not an obstruction to the hypothesis. A supplied opposition may still determine an interesting target. But the substance would then have to lie in $T$ and in the rule that produces it, not in the word *intrinsic*.
+
+### Named target for each route
+
+Two routes carry two targets. The names are audit labels, not proposals.
+
+| Route and target | Typed output property | Antecedents used | Determination notion and authority | Target compared with input |
+| --- | --- | --- | --- | --- |
+| A1 causal set | Region assignment $A(v)=\{z\in C:z\preceq v\}$ with $V=W=C$ | $C$, $\preceq$ and its orientation | Explicit rule; equivariant under $\mathrm{Aut}(C,\preceq)$. L: the [worked type check](#configurations-states-admissibility-and-vantages). The source does not treat events as vantages | Interdefinable with $\preceq$: $x\preceq y$ exactly when $A(x)\subseteq A(y)$ |
+| A1 faithful-embedding comparison (a) | A Lorentzian $(M,g)$ for a given $C$, unique up to a $C$-preserving approximate isometry | $C$, and the density and scale conditions | Uniqueness *expected*, existence said to fail in general. S: A1 p. 522, no proof in the checked passages | Differs in type from $\preceq$, but *approximate isometry* is not given a precise meaning there |
+| A1 faithful-embedding comparison (b) | Topology, differentiable structure and conformal metric of a space-time, given its causal order $P$ | $P$, and an unlisted class of “suitable” space-times of dimension greater than 2 | $P$ determines the conformal structure but not the volume factor. S: A1 pp. 521–522, by citation; supporting results unread | Differs in type from $P$. By the source's own account $P$ is ordinarily read off the light cones, so this is a reconstruction of data that already produced $P$ |
+| A2 generalized-theory level | The family of allowed sets of alternative histories that satisfy the decoherence condition | Fine-grained histories, allowed partitions, $D$, and the condition with its strength and tolerance | Explicit rule, once strength and tolerance are fixed. S: A2 pp. 43–44; L: reading it as a family | Not a path and not a time order. It says which sets receive probabilities, not which alternative occurs |
+| A2 parameterized histories (a) | The same family for partitions of the paths $q:[0,T]\to Q$ | $[0,T]$, path set, action, condition data, partitions, condition | Explicit rule, conditional on the unread path-integral definitions. S: A2 pp. 47–48, 56–58 | Not a readout of one path. The time parameter is an ingredient, not an output |
+| A2 parameterized histories (b) | A direction distinguishing the initial from the final end | The initial and final condition data and their exchange | None from the exchange. S: A2 §IV.G pp. 54–55 | The asymmetry is a difference between two supplied conditions |
+| A3 bare orthoset | The family of orthoclosed subsets | $X$, $\perp$ | Explicit rule. S: A3 pp. 5–6 | Constructed from $\perp$ and, by the [four-point example](#base-data-features-and-provenance), not always interdefinable with it. No temporal datum is present to compare |
+| A3 lattice-first orthocomplementation | The pairs $\{a,c(a)\}$ | $L$, its order, $c$ | Explicit rule. S: A3 p. 5 for $c$; L: the pairs | Restates $c$ |
+| A3 conditional representation | The second description of a complete atomistic ortholattice or a point-closed orthoset | One description and its hypothesis | Uniqueness up to isomorphism, under the hypothesis. S: A3 Proposition 2, p. 6 | Interdefinable with the starting description |
+
+**Bare existence is trivial for the A2 family (L, elementary).** The set whose only member is the class $u$ of all fine-grained histories has no pair of distinct members, so it meets the decoherence condition vacuously. The family is therefore never empty. With exact vanishing instead of $\approx$, the superposition rule (4.1d) also makes every allowed coarse graining of a member a member. A later claim would need a stated property of the *nontrivial* members.
+
+**Direction is not produced by exchange in A2.** For the functional with two conditions, Eq. (4.23), the source says that initial and final conditions may be interchanged by the cyclic property of the trace, that this form has no fundamental arrow of time, and that time asymmetries *could* arise from differences between $\rho_i$ and $\rho_f$ (S: p. 55). It gives the sum-over-histories version only as a similar generalization (S: pp. 54–55). Written out, exchanging $\rho_i$ and $\rho_f$ gives the original functional evaluated on the adjoint chains, whose projections are in the opposite order, with the two histories exchanged (L, by cyclicity). The exchange is thus an involution that names no direction. The normalization $N^{-1}=\mathrm{Tr}(\rho_f\rho_i)$ also requires a nonzero trace, so not every pair of conditions is admissible (L). In the usual form, by contrast, the source locates the arrow in the unequal treatment of the two ends (S: p. 53).
+
+### Opposition compared with weaker or different structures
+
+Status names the kind of evidence: a *standard control*, a *checked source statement*, or a *local observation*. A failure in this table concerns the operation alone. It never excludes a chain or direction that comes from other declared data.
+
+| Structure | What it supplies | What it does not supply | Status |
+| --- | --- | --- | --- |
+| Complementary labels (PO5) | Two named sides | Any law relating them. If exchanging the names changes nothing else, the names carry no content | Standard control |
+| Order dual (PO6) | A second order on the same carrier; with $\theta$, a map between the two | A preferred one of the two directions; $\theta$ itself, which need not exist | Local observation (Phase 0B) |
+| Involution of period two (PO2) | Pairs and fixed points | Succession. Its iterates return after two steps | Standard control |
+| Orthocomplement on closed subsets (PO3) | An order-reversing pairing; no fixed point when $0\ne1$ | A selected chain or side | Checked source statement: A3 pp. 5–6 for the laws; local: no fixed point |
+| Double-orthogonal closure | A closed subset for each subset; stable after one application | A progression of steps. Every closed subset is a fixed point, so being fixed does not single one out | Checked source statement: A3 pp. 5–6 for closure; local: consequence |
+| Fixed point of a reversal | On TS4, the point $T/2$ of $t\mapsto T-t$ | A distinguished point from the order alone, since other order-reversing involutions have other fixed points | Local observation (Phase 0B) |
+| Symmetry of the data | A test: what an automorphism moves is not constructed from those data alone | A construction. Passing the test proves nothing | Local observation (Phase 0B) |
+| Constrained pair $R\subseteq S_1\times S_2$ | A relation between two projections. If each determines the other, one repackages the other; if they are independent, there is no relation | The origin of $R$, which is supplied unless constructed. A2's condition data are a pair of this kind, restricted in the checked passage only by the laws on $\rho_i,\rho_f$ and the nonzero trace | Local observation; S for the A2 data |
+| Independently coupled structures | Whatever each part supplies, plus the coupling | Unity of the parts. Without a coupling, see the next section | Standard control |
+
+**Recurrence does not exclude an independent chain (L, elementary).** In the power set of the natural numbers, complement returns after two steps, while $\{0\}\subsetneq\{0,1\}\subsetneq\{0,1,2\}\subsetneq\cdots$ is a chain of order type $\omega$. The chain comes from the numbering, not from complement: a permutation of the numbers respects inclusion and complement but moves the chain.
+
+**Whether an order contains its complement depends on the order (L, elementary).** In a bounded distributive lattice each element has at most one complement, so an orthocomplementation, if there is one, is uniquely characterized by the lattice: *contained*. In the lattice with bounds $0,1$ and four pairwise incomparable elements between them, each of the three ways of pairing the four elements gives an orthocomplementation, and automorphisms of the lattice permute the three: *not contained*. A three-element chain has none. So no general answer can be given for the lattice-first route without saying which lattice is meant.
+
+### Comparators
+
+Each comparator asks whether opposition was needed. The comparison is by definition and checked source statement; nothing was computed.
+
+| Comparator | A1 routes | A2 routes | A3 routes |
+| --- | --- | --- | --- |
+| Supplied time without opposition | Every A1 target above uses $\preceq$ or $P$ only. Comparability as an opposition relation is *contained* in $\preceq$ | Decoherence is defined from histories, partitions and $D$ with no opposition named. The two ends enter as condition data | No time primitive, so the comparison is N/A until one is added |
+| Same time, sides exchanged or removed | Passing to the converse order exchanges past and future regions, so target A1 depends on the supplied orientation. Reversing the time orientation of a space-time replaces $P$ by its converse and leaves the metric alone, so target (b) does *not use* the orientation | Exchange of ends leaves the form of the functional unchanged, as above. Which end is called initial is a convention; $\rho_i\ne\rho_f$ is data | $\perp$ is symmetric and names no side: nothing to exchange. Removing $\perp$ removes the target |
+| Separately coupled structures | Adding an orthoset to $C$ by a tuple gives A1 an opposition, but only as a second input | As for A1 | Adding a time primitive to $X$ gives A3 a time, but only as a second input |
+| Complete history encoded as data | A listed assignment of regions to events: E1 | A given path $q$ yields each $q(t)$: E3 | A listed family of subsets: E1 |
+| Externally selected path | A chosen maximal chain: E4 | A chosen path or alternative: E4. Probabilities do not choose | A chosen chain of closed subsets: E4 |
+
+**Uncoupled time and opposition cannot single out opposed elements symmetrically (L, elementary).** Let $B$ consist of a causal set $C$ and an orthoset $X$ with no relation between them, and fix $G=\mathrm{Aut}(C)\times\mathrm{Aut}(X)$. If an assignment $A$ of a subset $A(v)\subseteq X$ to each $v\in C$ is equivariant, apply $(\mathrm{id},h)$: then $A(v)=h(A(v))$ for every $h\in\mathrm{Aut}(X)$. So each $A(v)$ is a union of $\mathrm{Aut}(X)$-orbits. When $\mathrm{Aut}(X)$ is transitive, each $A(v)$ is $\varnothing$ or $X$. A finer assignment needs a coupling, and the coupling is an input. If $\mathrm{Aut}(X)$ has several orbits, finer assignments are not excluded by this argument.
+
+**Indispensability findings.**
+
+| Route and target | Opposition datum | Finding relative to the target | Basis |
+| --- | --- | --- | --- |
+| A1 causal set | Comparability; orientation of $\preceq$ | Comparability: contained. Orientation: indispensable relative to $A$, trivially, because $A$ restates $\preceq$ | L: the converse order gives a different $A$ whenever two distinct elements are comparable |
+| A1 faithful-embedding comparison (a) | None named | Unresolved | Target not precisely typed |
+| A1 faithful-embedding comparison (b) | Time orientation | Not used, given the source statement | S: A1 p. 521; L: reversal argument above |
+| A2 generalized-theory level | None named | Unresolved: no $\pi$ to vary | S: A2 pp. 42–44 names none |
+| A2 parameterized histories (a) | The two condition slots | Unresolved: the dependence of the family on the conditions was not analysed | U |
+| A2 parameterized histories (b) | Exchange of the ends | The exchange is not sufficient; the direction depends on unequal supplied conditions | S: A2 p. 55, for Eq. (4.23) |
+| A3 bare orthoset | $\perp$ | Indispensable relative to the closed family: on a fixed $X$ with at least two points, the empty relation and $\ne$ give different families | L: the two orthogonality controls above |
+| A3 lattice-first orthocomplementation | $c$ | Contained for distributive $L$; for others it may be indispensable, trivially, because the target restates $c$ | L: observation above |
+| A3 conditional representation | $\perp$ or $c$ | Unresolved as information: both descriptions carry it | S: A3 Proposition 2 |
+
+**Reading of the table.** The only nontrivial dependence on an opposition found here is in the bare orthoset, which has no time. The A1 and A2 targets have supplied time, but the opposition in them is contained, unused, unresolved, or acts only through unequal supplied data. No checked route has time and an opposition jointly determining a further target. This describes three bounded sources. It is not a statement about all possible structures.
+
+### Failure and open-route audit
+
+| Mechanism | Where it arises | Disposition |
+| --- | --- | --- |
+| Arbitrary label or selector | Named sides; a chosen path, chain or alternative | Fails as derivation: E1 or E4 |
+| Supplied dynamics or path | A2: action, path set and condition data | Permitted as input; fails if reported as output |
+| Orientation by relabeling | A1 past and future; A2 initial and final | Fails as derivation: the supplied order or condition data name the sides |
+| External meta-time | Numbered iteration of complement or closure; *before* and *after* applied to $\Theta$ itself | Fails: the index is a second time primitive |
+| Circular definition | A conformal structure recovered from $P$, when $P$ was read off that structure | Open for A1 (b): a legitimate reconstruction, but not an emergent addition unless $P$ is given independently |
+| Nonunique output | Many decohering sets; several orthocomplementations; many closed subsets | Open: a family is determined, a member is not |
+| Degeneracy | The one-class set $\{u\}$; antichain; constant path; empty orthogonality; equal end conditions | Must be excluded by hypothesis or reported; never credited |
+| Finite or stabilizing cases | Finite causal sets; closure; period-two complement | Refute only claims of unending succession. Not a defect of a configuration target |
+| Unread source assumptions | A1 “suitable” conditions and cited reconstruction results; A2 path measure and path class; A3 later theorems | Open: no verdict may rest on them |
+
+Primitive time does not excuse unclear provenance: each row applies equally to a route that declares its time openly. None of these dispositions says that time, opposition or accessible reality does or does not exist physically.
+
+### Gate dispositions after Phase 0C
+
+The [Phase 0B verdict meanings](#gates-applied-to-rcds-010) are unchanged, and its tables are preserved. The table below judges only the **named target** in each row. For G1 the question is whether the target's provenance is declared and not encoded; for G2, whether it is typed, static and clears E1–E5; for G3, whether it is determined *and* additional to $(B,K)$. A Pass here is a Pass for that narrow question, not for the RCDS-010 hypothesis.
+
+| Route and target | G1 (0C) | G2 (0C) | G3 (0C) | G4 (0C) | G8 (0C) |
+| --- | --- | --- | --- | --- | --- |
+| A1 causal set | Pass: explicit construction from supplied $\preceq$ | Open: $V=C$ is a local convention without justification | Fail: interdefinable with $\preceq$ | Pass: inclusion not read as duration or experience | Pass: bounded passages only |
+| A1 faithful-embedding comparison (a) | Open: $(M,g)$ and $f$ must leave the inputs | Open: target equivalence not precise | Open: expected, not proved in the checked passages | Pass: orientation of $M$ stays supplied | Pass: bounded passages only |
+| A1 faithful-embedding comparison (b) | Open: “suitable” class not stated | Open: no configuration or vantage assignment | Open: cited determination unread; reconstruction question above | Pass: causal order kept apart from volume and duration | Pass: bounded passages only |
+| A2 generalized-theory level | Pass: constructed from the listed inputs, with strength and tolerance in $K$ | Open: no group declared, so E5 untested | Open: only trivial existence shown; no relation to time or opposition | Pass: coarse-graining order is not time | Pass: bounded passages only |
+| A2 parameterized histories (a) | Open: path class and path measure unread | Open: as above | Open: nontrivial members not characterized | Pass: parameter and dynamics supplied | Pass: bounded passages only |
+| A2 parameterized histories (b) | Fail: the asymmetry is in the supplied conditions | N/A | Fail: the exchange alone gives no direction | Pass: time order, exchange and arrow kept apart | Pass: §IV.G added; locator awaits confirmation |
+| A3 bare orthoset | Pass: explicit construction from supplied $\perp$ | Open: family typed; no vantage set or group | Open: determined, but no relation to a time primitive | Pass: no temporal reading | Pass: carried forward, not reread |
+| A3 lattice-first orthocomplementation | Fail: the target is the supplied $c$ | Open: no vantage set | Fail: restates $c$ | Pass: lattice order is not temporal | Pass: carried forward, not reread |
+| A3 conditional representation | Pass: constructed under the stated hypothesis | Open: no vantage set | Fail: second description of the same data | Pass: representation is not succession | Pass: carried forward, not reread |
+
+**Route verdicts.** The claim judged in Phase 0B was that the route *as pinned yields an RCDS-010 feature additional to its inputs*. A failed named target removes one candidate; it does not refute that claim. A G1 Pass for a named target does not supply the missing G2 or G3. **All seven routes therefore stay Open at G1, G2 and G3, and keep their scoped Pass at G4 and G8.** G5–G7 are untouched and remain Open for Phase 0D. The Phase 0B control verdicts are unchanged.
+
+### Planning criteria for a later proposal
+
+- **Eligible.** A proposal states, before testing: one fixed $(B,K)$ with $\Theta$, $G$ and all actions; an opposition datum $\pi$ with type, law and provenance; a target $T$ with its type and determination notion; and the admissible collection over which $\pi$ varies. It then shows that (i) $T$ passes E1–E5; (ii) $T$ is not interdefinable with $\Theta$, $\pi$ or any other input; (iii) $T$ depends on $\Theta$ and on $\pi$, each by a witness pair, or the proposal withdraws the claim that the unused one matters; (iv) any coupling of $\Theta$ and $\pi$ is listed as an input, or constructed; (v) degenerate cases are excluded or reported; and (vi) every source statement used has been read with its hypotheses. If $T$ is a chain, the region-level and choice conditions above also apply. No route meets this. These are planning criteria, not proof obligations.
+- **Negative or no-fit.** A named target is rejected as presented if it is a component, readout, restatement or relabeling of an input; if its direction or member is supplied by a selector, an index or unequal data; or if a stated example refutes it. If no route supplies an eligible target after Phases 0D and 0E, no-fit is a legitimate outcome for [#259](https://github.com/cdcavell/RCDS/issues/259). It would not assert impossibility.
+- **Unresolved.** A target stays open when its type, class, hypotheses or source support is missing. Open is neither a pass nor evidence of absence.
+
+### Bounded disposition and Phase 0C stopping point
+
+No checked route gives a non-tautological relation between declared primitive time, opposition and configurations. Four named targets fail G3. Five stay Open: the two A1 comparison targets, the two A2 decoherence families and the A3 closed family. This is a bounded planning state, not an impossibility result, a recommendation for #259 or a C0/no-fit disposition.
+
+Carried forward to Phase 0D ([#257](https://github.com/cdcavell/RCDS/issues/257)) as unresolved: all seven routes and the five open targets; a justified vantage set; a group $G$ with actions for any route; whether the A1 (b) reconstruction can be stated with $P$ given independently; how the A2 families depend on the two end conditions; an opposition that is neither contained nor merely coupled; and every unread item in the Phase 0B list, together with the A1 “suitable” conditions. A3 needs a reread against its version of record when that is reachable.
+
+No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0D has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
+
+**Attribution and revision:** 2026-12-22, Phase 0C (#256), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. The Phase 0A and Phase 0B records, tables and attributions above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying locators, typing and the elementary observations marked L.
