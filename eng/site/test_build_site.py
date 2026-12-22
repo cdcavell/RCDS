@@ -2744,6 +2744,8 @@ class Rcds010Phase0BTests(unittest.TestCase):
             "passing it proves nothing", "It is not itself an identification",
             "is not isomorphic to its dual", "may be supplied or constructed",
             "Group actions must be declared", "Where these are missing", "Not a metric",
+            "would make E5 pass automatically", "A failure is recorded against the declared",
+            "is never evidence of derivation from",
             "it is choice-dependent, not determined", "A function constant by definition is degenerate",
             "Completion refers to these documents only and is not mathematical validation",
             "Four kinds of variation", "E1 lookup", "E2 quotation", "E3 readout",
