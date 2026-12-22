@@ -3572,6 +3572,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "three-route cap is exhausted", "Primitive/access/choice ledger",
             "Restricted primary reading", "Full-access control on the same class",
             "no target property or reproduction candidate", "Merge does not authorize Phase 2",
+            "the complete tree is always infinite", "number of vertices is not identifiable",
         ):
             self.assertIn(phrase, phase)
         self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
