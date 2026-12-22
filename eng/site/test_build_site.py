@@ -2830,9 +2830,9 @@ class Rcds010Phase0CTests(unittest.TestCase):
         "A1 faithful-embedding comparison (b)": ("Open", "Open", "Open", "Pass", "Pass"),
         "A2 generalized-theory level": ("Pass", "Open", "Open", "Pass", "Pass"),
         "A2 parameterized histories (a)": ("Open", "Open", "Open", "Pass", "Pass"),
-        "A2 parameterized histories (b)": ("Fail", "N/A", "Fail", "Pass", "Pass"),
+        "A2 parameterized histories (b)": ("Pass", "N/A", "Fail", "Pass", "Pass"),
         "A3 bare orthoset": ("Pass", "Open", "Open", "Pass", "Pass"),
-        "A3 lattice-first orthocomplementation": ("Fail", "Open", "Fail", "Pass", "Pass"),
+        "A3 lattice-first orthocomplementation": ("Pass", "Open", "Fail", "Pass", "Pass"),
         "A3 conditional representation": ("Pass", "Open", "Fail", "Pass", "Pass"),
     }
 
@@ -2895,7 +2895,7 @@ class Rcds010Phase0CTests(unittest.TestCase):
         self.assertEqual(list(self.TARGETS), [row[0] for row in targets])
         self.assertEqual(
             Rcds010Phase0BTests.ROUTES,
-            list(dict.fromkeys(re.sub(r" \([ab]\)$", "", row[0]) for row in targets)),
+            list(dict.fromkeys(re.sub(r" \([ab]\)$", "", name) for name in self.TARGETS)),
         )
         for row in targets:
             self.assertRegex(row[3], r"\b[SL]: ", row[0])
@@ -2922,10 +2922,10 @@ class Rcds010Phase0CTests(unittest.TestCase):
     def test_audit_tables_and_distinctions(self) -> None:
         for first, last, names in (
             ("Notion", "What it does not give",
-             ["Existence", "Uniqueness", "Explicit rule", "Invariance or equivariance", "Invariant family"]),
+             ["Existence", "Uniqueness", "Uniqueness up to equivalence", "Explicit rule", "Invariance or equivariance", "Invariant family"]),
             ("Finding", "Consequence", ["Contained", "Not used", None, "Unresolved"]),
             ("Comparator", "A3 routes",
-             ["Supplied time without opposition", "Same time, sides exchanged or removed",
+             ["Supplied time without opposition", "Same time, side labels exchanged or removed",
               "Separately coupled structures", "Complete history encoded as data", "Externally selected path"]),
             ("Mechanism", "Disposition",
              ["Arbitrary label or selector", "Supplied dynamics or path", "Orientation by relabeling",
@@ -2941,9 +2941,11 @@ class Rcds010Phase0CTests(unittest.TestCase):
         for flag in (
             "it is trivial when", "Recurrence does not exclude an independent chain",
             "is required of a target that is a configuration assignment or a relation among configurations",
-            "intrinsic provenance and additional information cannot both be claimed",
+            "A determined opposition must not be asked to pass the pair test",
+            "Not having a construction does not make", "is not evidence of dependence on an opposition",
+            "nothing here reconstructs a manifold from a locally finite causal set",
             "Bare existence is trivial for the A2 family", "Direction is not produced by exchange in A2",
-            "A finer assignment needs a coupling, and the coupling is an input",
+            "for example a coupling or a marked element of",
         ):
             self.assertIn(flag, self.phase)
 
