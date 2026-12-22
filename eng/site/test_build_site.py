@@ -3597,6 +3597,8 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "Theorem 6 with footnote 11", "same manuscript",
             "two equal-port loops", "no remaining loop", "invariant under D4 pointed graph isomorphisms",
             "A failed quotient formula alone does not logically refute identifiability",
+            "Supplied premises the candidate needs", "two-way infinite path", "disjoint union with $C_4$",
+            "Four-vertex path", "reaches the far endpoint",
             "Reproduction and proof remain open", "Merge does not authorize Phase 3 or activation",
         ):
             self.assertIn(phrase.lower(), phase.lower())
