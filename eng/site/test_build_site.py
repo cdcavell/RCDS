@@ -3494,7 +3494,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("Phase 4 continuation checkpoint pending", row)
+            self.assertIn("final maintainer disposition pending", row)
         self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
         self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
 
@@ -3642,7 +3642,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
 
 
     def test_phase4_internal_choice_comparisons_and_gates(self) -> None:
-        phase = self.source.split("## Phase 4: Internal choice", 1)[1]
+        phase = self.source.split("## Phase 4: Internal choice", 1)[1].split("\n## Phase 5:", 1)[0]
         self.assertIn("b70c0ecd22d3666b55d8c464928541ce20c4c1a9", phase)
         for phrase in (
             "D1–D5", "Selection types and provenance", "Compatible model representative",
@@ -3667,9 +3667,42 @@ class Rcds011Phase0Tests(unittest.TestCase):
         ):
             self.assertIn(phrase.lower(), phase.lower())
         self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
-        self.assertIn("Phase 4 continuation checkpoint pending", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 4, 2026-12-22", (self.out / "research-status.html").read_text(encoding="utf-8"))
         self.assertIn("RCDS-011 Phase 4 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
         self.assertIn("Phase 4: Internal choice", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+    def test_phase5_synthesis_disposition_and_gates(self) -> None:
+        phase = self.source.split("## Phase 5: Temporal interpretation and synthesis", 1)[1]
+        for pin in (
+            "2795482103cfcdc7bcda4fac73e072eb44583b1b",
+            "6683de3eb260a5fec378b8b5ed57e549d4681517",
+            "845c95d9bdfb7a5ba6ff9bac4dd525b2a49b30f7",
+            "b70c0ecd22d3666b55d8c464928541ce20c4c1a9",
+            "d8177859492fffff9d85fd00eaffe06f019c1ccd",
+            self.PIN,
+        ):
+            self.assertIn(pin, phase)
+        for phrase in (
+            "Temporal-fit assessment: not applicable within the fixed model",
+            "no suitable precise temporal target is identified",
+            "not a refutation of time as a primitive or an emergent property",
+            "No new truth table", "not a fourth Boolean table",
+            "separate unreviewed route", "known graph mathematics",
+            "Revise/defer — recommended", "no C0, retirement, target selection or activation is declared",
+            "three-route cap was exhausted", "all open",
+            "Leave #269 open", "Merge does not authorize activation or further work",
+        ):
+            self.assertIn(phrase.lower(), phase.lower())
+        for issue in (21, 89, 104, 122, 141, 187, 204, 232, 250, 266, 207, 224, 241, 259):
+            self.assertIn(f"https://github.com/cdcavell/RCDS/issues/{issue})", phase)
+        self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn("RCDS-011 Phase 5, 2026-12-22", status)
+        self.assertIn("final maintainer disposition pending", status.lower())
+        self.assertIn("RCDS-011 Phase 5 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+        self.assertIn("Phase 5: Temporal interpretation and synthesis", self.html)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
