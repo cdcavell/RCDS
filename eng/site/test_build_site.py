@@ -2951,6 +2951,7 @@ class Rcds010Phase0CTests(unittest.TestCase):
         for flag in (
             "No new primary work, edition or route was opened for evidence", "displayed pp. 52–55",
             "outside the Phase 0A locators", "The locator awaits human confirmation", "nothing here is credited to it",
+            "The web text shows no printed page numbers",
             "not an impossibility result", "Phase 0D has not begun", "merge alone does not begin it",
             "These are planning criteria, not proof obligations", "Anthropic Claude",
             "This supplement is not independent mathematical or literature review",
