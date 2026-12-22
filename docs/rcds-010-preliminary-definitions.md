@@ -131,3 +131,242 @@ Phase 0B [#255](https://github.com/cdcavell/RCDS/issues/255) has not begun. It r
 | 2026-12-22 | Review follow-up corrected the order-dual statement; refined source access, route typing, faithful-embedding inputs, condition-data levels, recurrence domain, controls and lifecycle wording; and strengthened regressions without adding a route or changing any disposition. | Planned; not independently reviewed; Phase 0B remains separately gated and has not begun. |
 
 Research and drafting for Phase 0A were performed with OpenAI Codex assistance at the maintainer's request. The bounded source audit is not independent review; the human contributor remains responsible for locator and interpretation verification.
+
+## Phase 0B — temporal-structure and polarity vocabulary and primitive ledger (issue #255)
+
+Date: 2026-12-22. **Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.** This supplement follows the merged Phase 0A record ([#254](https://github.com/cdcavell/RCDS/issues/254), [PR #260](https://github.com/cdcavell/RCDS/pull/260), main commit [`44ff382`](https://github.com/cdcavell/RCDS/commit/44ff382ac3744d3eadba74c57ad39c17c28a87e8)) and a separate maintainer instruction to work [#255](https://github.com/cdcavell/RCDS/issues/255). The Phase 0A text above is unchanged; its statement that Phase 0B had not begun is historical. Everything below is provisional planning vocabulary. It is not an adopted definition, a selected target or a finding.
+
+### Evidence and convention key
+
+**Source-stated (S)** marks a definition or statement in a passage listed in the [Phase 0A source register](#source-register) or in the recheck note below. **Local (L)** marks a typed planning convention or an elementary consequence of one; it is not attributed to a source. **Unresolved (U)** marks missing data, a missing definition or a missing provenance argument. **Absent** in the ledger means that the bounded signature contains no such datum. It does not mean that the wider theory lacks one.
+
+No new primary work, edition or route was opened. Two already registered sources were reread for typing, by text extraction, on 2026-12-22:
+
+- **A1** [@bombelli1987causalset], printed pp. 521–522, in a maintainer-supplied copy of the published article. The two sentences immediately after the definition of faithful embedding on p. 522 were also read. They say that a manifold admitting a faithful embedding of $C$ need not exist, and that essential uniqueness is something the authors *expect*, with a precise formulation and proof still to be given.
+- **A2** [@hartle1995spacetime], arXiv v3, displayed pp. 42–44, 47–48, 56–58 and 144–145. The reread adds two items that the Phase 0A inventory did not list. Page 43 says that the sets of histories are partially ordered by coarse graining. Page 44 completes the specification with a **decoherence condition**, which says which sets of alternative histories receive probabilities; the source discusses weak and medium forms.
+
+A3 [@vetterlein2022orthosets] was not reread, because its host was not reachable from the drafting environment. Its Phase 0A locators are carried forward unchanged. None of this is an independent check, a proof audit or a new source route.
+
+### Alternative types for a primitive temporal structure
+
+A **temporal structure** is a tuple $\Theta=(C;\text{data};\text{laws})$ of a declared kind. The kinds below are alternatives. They are not presumed equivalent, and none is selected.
+
+| Kind | Declared data and laws | What the kind does not supply | Occurrence and classification |
+| --- | --- | --- | --- |
+| TS1 order | Carrier $C$ with a partial order $\le$ (reflexive, antisymmetric, transitive); totality only if declared | Causal reading, duration, parameter, states, dynamics | L; underlies TS2 and TS4 |
+| TS2 causal relation | TS1 with every inclusive interval $[x,y]$ finite, **plus** the supplied reading of $\preceq$ as past/future | Duration, a global parameter, polarity, a selected chain. Counting elements is read as *volume*, not duration | S: A1 pp. 521–522; L: reflexive convention, which the source calls customary |
+| TS3 metric or duration | TS1 with $\delta:\{(x,y):x\le y\}\to[0,\infty)$ and $\delta(x,z)=\delta(x,y)+\delta(y,z)$ whenever $x\le y\le z$ | Origin, unit, causal reading, dynamics | L: comparison type only; no checked route uses it as its primitive |
+| TS4 parameter | Real interval $[0,T]$, $T>0$, with its order, differences and endpoints, **plus** the supplied reading as physical time | States, a path, an arrow, a preferred foliation | S: A2 pp. 47 and 57; L: strict positivity of $T$ |
+| TS5 history structure | A configuration set $Q$, an index structure $I$ of a declared kind, and a set $\mathcal H\subseteq Q^{I}$ of whole histories | Which history is actual, accessible or experienced; the origin of the order on $I$ | S: A2 p. 57 with $I=[0,T]$; L: set-valued typing |
+| TS0 none | No temporal datum | Everything temporal | S: A3 Definition 2 contains none |
+
+**Relations between kinds.** TS4 yields TS1 by forgetting differences and endpoints, and TS3 by $\delta(s,t)=t-s$. TS5 contains whatever $I$ contains. These passages lose or repackage data; they are not equivalences. For example, $t\mapsto t^2/T$ is an order automorphism of $[0,T]$ that does not preserve differences, so the order alone does not fix the duration (L, elementary). A TS2 structure gains a parameter only through an additional map $C\to\mathbb R$, which must be declared as an input.
+
+**Structure, representation, identification, equivalence.** These four are kept apart (L):
+
+- A **representation** is a map $r:\Theta\to\Theta'$ with declared domain, codomain and preservation condition. *Order-preserving* means $x\le y\Rightarrow r(x)\le' r(y)$. *Order-reflecting* is the converse implication. Faithful embedding in A1 is a representation of this sort: its causal condition both preserves and reflects order, and its density and scale conditions are further requirements on supplied $(M,g)$.
+- An **identification** is a *specified* bijection preserving and reflecting all declared data. A different identification is different data.
+- An **admissible equivalence** is a declared class of identifications containing identities and closed under composition and inverse. Which class is admissible is an input subject to G1.
+- **Order reversal** is an identification of $\Theta$ with its dual $\Theta^{\mathrm{op}}$, a different structure in general. It is a symmetry of $\Theta$ only if an order-reversing bijection $C\to C$ is exhibited.
+
+**No meta-time.** Every definition in this supplement is a static condition on declared sets and maps. None may use *before*, *next*, *becomes*, *update* or *elapsed* except as the name of a declared relation inside $\Theta$. No clock or global time outside $\Theta$ is assumed, and $\Theta$ itself is not said to change.
+
+### Base data, features and provenance
+
+Let $B$ be the declared **antecedent base data**: a tuple of typed carriers, relations, maps and laws, including $\Theta$ where a route has one. Let $K$ be the declared **conventions**: signs, orientation, units, reflexivity, side names, and the admissible group $G\le\mathrm{Aut}(B)$. Let $F$ be a **feature under assessment**, an element of a type $\Phi(B)$ formed from the carriers of $B$, for example $\Phi(B)=\mathcal P(U\times U)$ or the set of maps $U\to U$. Isomorphisms of $B$ then act on $\Phi(B)$ by transport. All entries are L.
+
+| Provenance status | Exact condition | What it does not show |
+| --- | --- | --- |
+| Supplied | $F$ is a component of $B$ or $K$, or is read off from one by projection or relabeling | Any derivation. Being a component of a tuple is not evidence of being intrinsic |
+| Constructed | An explicit rule gives $F=c(B,K)$, with every convention it uses listed in $K$ | That $F$ says more than $B$. Record whether $F$ is interdefinable with a supplied component |
+| Uniquely characterized | A declared predicate $\chi$ on $\Phi(B)$, not mentioning $F$, has exactly one solution, and existence and uniqueness are both shown | A construction, if only the characterization is given |
+| Invariant | $g\cdot F=F$ for every $g\in G$ | Determination: $\varnothing$ and $U\times U$ are both invariant relations on a bare set $U$ |
+| Choice-dependent | Two admissible conventions give different $F$ | Impossibility of a later canonical construction from richer $B$ |
+| Unresolved | None of the above has been shown | Absence |
+
+**Movement test (L, elementary).** If $F$ is constructed from $B$ alone by an isomorphism-invariant rule, then $F$ is fixed by all of $\mathrm{Aut}(B)$. So if some automorphism of $B$ moves $F$, then $F$ needs an input beyond $B$. The test can refute a claim of construction; passing it proves nothing. Shrinking $G$ until $F$ becomes invariant is itself a supplied input.
+
+**Interdefinability.** On a bare orthoset, $A\mapsto A^\perp$ is constructed from $\perp$, but $x\perp y$ exactly when $y\in\{x\}^\perp$, so the operation repackages the relation. Double closure can lose information: on four points, the two orthogonalities that pair $\{1,2\},\{3,4\}$ and $\{1,3\},\{2,4\}$ have the same closed subsets, namely $\varnothing$, the singletons and the whole set (L, elementary). A repackaged input is not a *genuinely additional* target property under G3.
+
+### Polarity and opposition types
+
+The following are different types on a declared carrier $U$. The words *polarity* and *opposition* have no meaning here until one of them, with its laws and provenance, is named. None is adopted.
+
+| Type | Data and laws | Side identification | Notes and classification |
+| --- | --- | --- | --- |
+| PO1 opposition relation | $O\subseteq U\times U$, symmetric and irreflexive | None: $O$ names no side | S: A3 Definition 2 has this type for $\perp$, with $U$ nonempty. Very weak: comparability of distinct elements in any partial order also has this type |
+| PO2 point involution | $P:U\to U$, $P\circ P=\mathrm{id}_U$ | None; fixed points allowed unless excluded by a further law | L. The graph of $P$ is a PO1 relation exactly when $P$ has no fixed point |
+| PO3 orthocomplementation | Bounded lattice $L$ with order-reversing involution $c$, $a\wedge c(a)=0$, $a\vee c(a)=1$ | None: $c$ pairs elements without naming a side | S: A3 p. 5. $L$, its order and $c$ are supplied in the lattice-first presentation |
+| PO4 relative complement | $\mathcal P(U)\to\mathcal P(U)$, $A\mapsto U\setminus A$ | None until a subset is chosen | L. Constructed from $U$; the chosen subset is an input |
+| PO5 two-sided decomposition | Subsets $U_+,U_-\subseteq U$, with covering and disjointness stated separately; if both hold, equivalently $s:U\to\{+,-\}$ | Yes, and it is supplied by the names $+$ and $-$ | L. *Asymmetric* means a stated property distinguishes the sides without using their names |
+| PO6 order reversal | An order-reversing bijection $\theta:C\to C$; involutive only if stated | The supplied order names the directions | L. Need not exist for a given order |
+
+*Distinct* means irreflexive (PO1) or free of fixed points (PO2). *Complementary* means the stated PO3 or PO4 laws, or disjoint covering in PO5. *Involutive* means squaring to the identity on the stated domain only. No implication between these is assumed.
+
+**Where polarity could come from in the checked routes (L; candidates for audit in Phase 0C, not proposals).**
+
+- **From an order.** In A1, $\{(x,y):x\prec y\text{ or }y\prec x\}$ is a constructed PO1 relation. It is the same for $\preceq$ and its dual, so it has lost the direction. The past set $\{z:z\preceq x\}$ and future set $\{z:x\preceq z\}$ are constructed and distinguished, but only by the supplied orientation. The source does not call either pair opposing principles.
+- **From a parameter.** On $[0,T]$ the map $t\mapsto T-t$ is the unique order-reversing isometry, so TS4 determines a PO6 map with one fixed point, $T/2$. From the order alone it is not singled out: conjugating it by $t\mapsto t^2/T$ gives a different order-reversing involution. A polarity claim therefore depends on which kind of temporal structure was supplied. Nothing in this reversal is a physical time-reversal claim.
+- **From orthogonality.** In A3, $\perp$ is supplied. Its symmetry means that it names no side.
+
+Positive/negative, integration/differentiation and unity/multiplicity remain motivations with no assigned type.
+
+### Configurations, states, admissibility and vantages
+
+| Term | Provisional meaning | Rejected as derived output | Classification |
+| --- | --- | --- | --- |
+| Configuration space | A declared set $\Gamma$ with its construction from $B$. In A2 the instantaneous choice $\Gamma=Q$ and the whole-history choice $\Gamma=\mathcal H$ are different spaces | An arbitrary label set standing in for $\Gamma$ | L; S: $Q=\mathbb R^{\nu}$ and paths in A2 p. 57 |
+| State space | A separately declared set $S$, with a map $\sigma:S\to\Gamma$ if states are to have configurations. Initial and final condition data in A2 are inputs, not elements of $S$ by default | A state label that lists the desired answer | L; U for every route |
+| Admissibility predicate | $\alpha_B:\Gamma\to\{0,1\}$ stated from $B$ and $K$, with $\Gamma_{\mathrm{adm}}=\{\gamma\in\Gamma:\alpha_B(\gamma)=1\}$ | A constraint that mentions, or is interdefinable with, the target | L. S: the A2 decoherence condition is a source-supplied predicate on *sets of alternative histories*, not on single histories |
+| Vantage | An element of a declared set $V$ of internal positions, configurations or descriptions of fixed $B$, with its admissibility stated | An external observer or a side-selection rule not in $K$ | L; U for every route |
+| Accessible region or configuration assignment | A static map $A:V\to\mathcal P(W)$, where $W$ is a declared ambient set such as $C$, $U$ or $\Gamma_{\mathrm{adm}}$ | A lookup table | L; U for every route |
+| Membership rule | $w\in A(v)$ exactly when $\mu_B(v,w)$, for a stated predicate $\mu_B$ | A predicate that quotes the region it defines | L |
+
+**Four kinds of variation (L).** Varying $s\in S$ with $B$ fixed is a change of *state*. Varying $v\in V$ with $B$ fixed is a change of *vantage*. Applying an identification $B\to B'$ is a change of *representation*. Passing to a non-isomorphic $B'$ is a change of *data*. None is a temporal change, and a family indexed by any of them is not a succession.
+
+**Anti-encoding tests (L).** An output fails as derived if any of these holds:
+
+- **E1 lookup:** $A$, $\alpha_B$ or $\mu_B$ is given by listing values, or $V$ or $W$ is an arbitrary label set.
+- **E2 quotation:** a rule or constraint mentions the target, or is interdefinable with it.
+- **E3 readout:** the output is a component, coordinate or restriction of a supplied whole history.
+- **E4 selector:** a supplied choice function, marked member or preferred index picks the output.
+- **E5 non-equivariance:** $A(g\cdot v)=g\cdot A(v)$ fails for some admissible $g$. Satisfying it is necessary, not sufficient; a lookup table over data with no nontrivial symmetry satisfies it trivially.
+
+**Worked type check, not a proposal (L, elementary).** In A1 take $V=W=C$ and $A(v)=\{z\in C:z\preceq v\}$. This is static, explicitly constructed and equivariant. But $x\preceq y$ exactly when $A(x)\subseteq A(y)$, so inclusion of regions is a copy of the supplied order. The assignment is well typed and still adds no determined property. It is the model case of supplied time that is permitted as an input and may not be reported as an output.
+
+### Configuration determination and degrees of freedom
+
+*Determination* always names a property of $\Gamma_{\mathrm{adm}}$. It is mathematical and makes no physical assertion (L):
+
+- **Existence:** $\Gamma_{\mathrm{adm}}\ne\varnothing$. **Uniqueness:** $\Gamma_{\mathrm{adm}}$ has at most one element. Neither implies the other.
+- **Uniqueness up to equivalence:** $\Gamma_{\mathrm{adm}}$ is one nonempty $G$-orbit. Picking a representative is a further choice unless the orbit is a single point.
+- **Invariant family:** a stated nonempty *proper* $G$-stable subfamily. The whole of $\Gamma_{\mathrm{adm}}$ is stable whenever $\alpha_B$ is isomorphism-invariant, so its stability alone is no result.
+- **Partial determination:** a stated function on nonempty $\Gamma_{\mathrm{adm}}$ is constant, although the configuration is not unique.
+
+For declared projections $\pi_1:\Gamma_{\mathrm{adm}}\to S_1$ and $\pi_2:\Gamma_{\mathrm{adm}}\to S_2$ on **nonempty** $\Gamma_{\mathrm{adm}}$:
+
+- $\pi_1$ **determines** $\pi_2$ when $\pi_1(\gamma)=\pi_1(\gamma')$ implies $\pi_2(\gamma)=\pi_2(\gamma')$. **Mutual determination** means both directions.
+- **Directional non-determination** is a witness pair with $\pi_1(\gamma)=\pi_1(\gamma')$ and $\pi_2(\gamma)\ne\pi_2(\gamma')$.
+- **Independence** means that $(\pi_1,\pi_2)$ maps $\Gamma_{\mathrm{adm}}$ onto $\pi_1(\Gamma_{\mathrm{adm}})\times\pi_2(\Gamma_{\mathrm{adm}})$. Non-determination, even in both directions, does not give independence.
+- If $\pi_1$ determines $\pi_2$ and the two are independent, then $\pi_2$ is constant (elementary). Constant projections are therefore reported as degenerate, not as evidence of a relation.
+- On empty $\Gamma_{\mathrm{adm}}$ every implication above holds vacuously, so no determination is credited.
+
+In A2, whether the values $q(s)$ and $q(t)$ at different times are independent depends on the class of admitted paths. The checked passages give no path-regularity class, so this stays unresolved.
+
+**Family, member, path.** $\Gamma_{\mathrm{adm}}$ is a family of possibilities. A member $\gamma$ is one of them. A path is a map $p:I\to\Gamma_{\mathrm{adm}}$ from a declared ordered index. An element of $\mathcal H$ is already a path in $Q$; a path *in* $\mathcal H$ would be a further object with its own index. None of these is an experienced succession, and an admissible choice is not agency or freedom.
+
+**Set, choice and cardinality conditions.** The local definitions use ordinary set-theoretic constructions in ZF and select no representatives. Taking one element from one nonempty set needs no choice principle, but the element is not thereby determined by $B$. Simultaneous selection from a family would need a declared rule or a declared principle (countable, dependent or full choice). No finiteness, countability or infinitude is assumed beyond the ledger. This does not show that the cited literature is provable in ZF; those dependencies are unaudited.
+
+### Primitive and choice ledger
+
+The ledger covers the seven pinned route variants and all eleven Phase 0A controls, in two tables with the same row names. Controls are local (L) unless evidence is cited.
+
+| Route or control | Carriers, relations and maps | Time primitive | Laws, roots, index, order and units | State and dynamics | Polarity and role conventions |
+| --- | --- | --- | --- | --- | --- |
+| A1 causal set | Set $C$; relation $\preceq$ on $C$ | TS2, supplied | Partial order; finite inclusive intervals; no root, index or unit; cardinality of $C$ unrestricted | Absent; the dynamics discussion on pp. 523–524 is unread | Polarity absent; past/future orientation supplied; reflexive convention |
+| A1 faithful-embedding comparison | $C$, $(M,g)$, $f:C\to M$ | TS2 on $C$ and a time orientation on $M$, both supplied | Causal agreement, uniform unit density, scale separation; $M$ free of closed timelike or null curves; natural units | Absent | Polarity absent; two orientations made to agree by condition (1) |
+| A2 generalized-theory level | A set of fine-grained histories; partitions into classes; decoherence functional $D$ | None typed at this level; the link to spacetime evolution is left to examples | Hermiticity, positivity, normalization, superposition; coarse graining partially orders the sets of histories, which is not a time order | The histories are described as dynamical; no equation is supplied | Absent |
+| A2 parameterized histories | $Q=\mathbb R^{\nu}$; $q:[0,T]\to Q$; partitions $\{c_\alpha\}$; class operators; $D$ | TS4 with TS5, supplied | Single-valued paths; endpoints $0$ and $T$; real order; units of time, action and $\hbar$ | Action $S[q]$; initial and final condition data | Polarity absent; initial/final roles supplied |
+| A3 bare orthoset | Nonempty $X$; relation $\perp$ on $X$ | TS0 | Symmetry, irreflexivity; no zero, root, index or unit; cardinality otherwise unrestricted | Absent | PO1 supplied; no side named |
+| A3 lattice-first orthocomplementation | Bounded lattice $L$; $c:L\to L$ | TS0 | Lattice order, bounds $0,1$ and complement laws; the order is not temporal | Absent | PO3 supplied; no side named |
+| A3 conditional representation | Complete atomistic ortholattice, or point-closed orthoset; atom and singleton maps | TS0 | Complete atomisticity or point-closedness, according to direction | Absent | PO3 or PO1 supplied, according to direction |
+| Conventional supplied-time control | As A2 parameterized histories | TS4, supplied | Real order and endpoints | As A2 | Absent |
+| Static ordered-history control | One complete history $h\in Q^{I}$ | TS5, supplied | Order on $I$ | All values supplied | Absent |
+| Polarity-free control | As A1 causal set | TS2, supplied | As A1 | Absent | Absent; the word *opposite* would be a label |
+| Duality-without-time control | As A3 bare orthoset and its closed subsets | TS0 | Inclusion order | Absent | PO1 supplied; complement constructed on closed subsets |
+| Label-swap/arbitrary-encoding control | Any carrier with a labeling or bijection | None required | None beyond the labels | Any answer placed in the label | Names supplied |
+| Recurrence control | A3 closed subsets with complement; subsets with double closure | TS0 | Iteration index supplied if steps are numbered | Absent; iteration is not dynamics | As A3 |
+| External-coupling control | Two separately declared structures and a coupling relation | Only what each structure declares | Whatever each declares | Whatever each declares | Coupling and side names supplied |
+| Antichain causal-set control | Finite nonempty $C$ with only $x\preceq x$ | TS2, supplied | All A1 laws hold | Absent | Absent |
+| Constant-path control | $q(t)=q_0$ on $[0,T]$, if the path class admits it | TS4, supplied | Real order | No change of configuration | Absent |
+| Empty-orthogonality control | Nonempty $X$ with $\perp$ empty | TS0 | A3 laws hold | Absent | PO1 supplied and empty |
+| Inequality-orthogonality control | Nonempty $X$, $x\perp y$ exactly when $x\ne y$ | TS0 | A3 laws hold | Absent | PO1 supplied; every distinct pair related |
+
+Constraints, vantages, choices and provenance for the same rows:
+
+| Route or control | Constraints, vantages, admissibility and selectors | Comparison maps and representatives | Supplied | Derived given the supplied data | Unresolved or absent | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 causal set | Local finiteness; vantage set, admissibility and selector absent | Order isomorphisms available; no class declared | $C$, $\preceq$, local finiteness, causal and volume readings | Intervals, past and future sets, comparability, chains, finite counts | Polarity, vantages, determination, preferred chain | S: A1 pp. 521–522 |
+| A1 faithful-embedding comparison | The three embedding conditions; vantages and selector absent | $f$ is supplied; uniqueness up to a $C$-preserving approximate isometry is expected by the source, not proved there | $(M,g)$, its time orientation, $f$, density and scale conditions | Agreement of the two orders, by hypothesis | Existence of $(M,g)$, essential uniqueness, later proofs | S: A1 p. 522 |
+| A2 generalized-theory level | Allowed coarse grainings; decoherence condition with its chosen strength and tolerance; selector absent | Refinement and coarsening; no representative chosen | Histories, allowed partitions, $D$, decoherence condition | Values of $D$ on coarser sets by superposition; probabilities for decohering sets | Time type, polarity, vantages, which alternative occurs | S: A2 §IV.A pp. 42–44 |
+| A2 parameterized histories | Any partition of the paths into exclusive classes; decoherence condition; a particular path is a separate choice | None between histories declared | $Q$, $[0,T]$ and its physical reading, path set, action, condition data, partition | Class operators from action and partition; $D$ after adjoining condition data; values $q(t)$ of a *given* path | Path-regularity class, polarity, vantages, selected path, arrow | S: A2 §IV.C pp. 47–48, §V.A pp. 56–58 |
+| A3 bare orthoset | Vantages, admissibility and selector absent | $\perp$-preserving bijections available; no class declared | $X$, $\perp$ | $A^\perp$, $A^{\perp\perp}$, closed subsets and their ortholattice | Intrinsic origin of $\perp$, sides, vantages, chain, time | S: A3 Definition 2 and pp. 5–6 |
+| A3 lattice-first orthocomplementation | Complement laws; vantages and selector absent | $c$ is an isomorphism $L\to L^{\mathrm{op}}$ | $L$, its order and bounds, $c$ | Pairs $\{a,c(a)\}$ | Origin of order and $c$, sides, vantages, chain, time | S: A3 p. 5 |
+| A3 conditional representation | Atomisticity or point-closedness; vantages and selector absent | Representation isomorphisms under the stated hypotheses only | The starting ortholattice or orthoset and its hypothesis | The other description of the same data | Any feature beyond the starting data; later theorems | S: A3 Proposition 2, p. 6 |
+| Conventional supplied-time control | Selector absent | Renaming of the coordinate | $[0,T]$ and its order | Nothing further | Emergent succession not shown | S: A2 p. 57; L: control |
+| Static ordered-history control | The history is itself the target encoding | Restriction and evaluation | $h$ and the order on $I$ | Readouts of $h$ only | Actuality, access, experience | L |
+| Polarity-free control | Selector absent | As A1 | As A1; the label *opposite* | Comparability relation | Any opposition law | S: A1 pp. 521–522; L: control |
+| Duality-without-time control | Selector absent | Identification with the order dual | $\perp$ | Order-reversing complement on closed subsets | Any temporal datum | S: A3 pp. 5–6; L: control |
+| Label-swap/arbitrary-encoding control | Encoding can imitate any constraint | The bijection must be declared, with what it preserves | Labels and bijection | Nothing beyond transport | Any invariant content | L |
+| Recurrence control | Selector absent; numbered steps are supplied | None | Operation and any iteration index | Return after two complements on closed subsets; closure stable after one application | Event succession | S: A3 pp. 5–6 for the laws; L: control |
+| External-coupling control | The coupling is an external constraint | Any comparison must be declared | Both structures and the coupling | Joint properties conditional on the coupling | Intrinsic unity or opposition | L |
+| Antichain causal-set control | Selector absent | Every bijection of $C$ is an order automorphism | $C$ and the diagonal order | Only one-element chains among nonempty chains | Nontrivial strict succession absent | L, within the A1 type |
+| Constant-path control | Admission by the path class is conditional | None | $q_0$, $[0,T]$ | One configuration at every parameter value | Path class unresolved; distinct succession absent | L, within the A2 type |
+| Empty-orthogonality control | Selector absent | Every bijection of $X$ is an automorphism | $X$ and the empty relation | Closed subsets are exactly $\varnothing$ and $X$ | Longer chain absent | L, within the A3 type |
+| Inequality-orthogonality control | Selector absent | Every bijection of $X$ is an automorphism | $X$ and $\ne$ | Every subset closed; $\mathcal P(X)$ with inclusion | Distinguished chain absent | L, within the A3 type |
+
+**Inaccessible or unread sources, kept separate.** Unread data are not recorded as absent.
+
+| Source item | Status | Consequence here |
+| --- | --- | --- |
+| Ganter–Wille 1999 and 2024 editions (RCDS-009 A1) | Book access unresolved; not an RCDS-010 route; not reopened | No primitive, polarity law or order is credited from it; no substitute is offered |
+| A1 pp. 523–524, cited reconstruction results and proofs | Unread, apart from what the p. 521 abstract summarizes | Dimensionality and dynamics claims cannot support any row |
+| A2 path-integral constructions, proofs, cited dependencies and other sections | Unread or unaudited | Path-class and existence questions stay open |
+| A3 later representation, transitivity and homogeneity results | Unread | No richer symmetry or inner-product structure is credited |
+
+### Gates applied to RCDS-010
+
+**Supplied time and a supplied target.** Primitive time is permitted. Listing $\Theta$ in $B$ never fails G1. G1 fails when a claim counts as *derived* something that is a component of $B$ or $K$, or is encoded there by E1–E4. G3 fails when the stated output is only the supplied structure transported to another carrier, or when a stated obstruction refutes the claim.
+
+| Gate | Question asked of an RCDS-010 claim | State after Phase 0B |
+| --- | --- | --- |
+| G1 | Is every input in $B$ or $K$ declared, and is the named feature $F$ given a provenance status without encoding? | Vocabulary and ledger available; no route names an accepted $F$ |
+| G2 | Are $\Gamma$, $\alpha_B$, $V$, $W$, $A$ and $\mu_B$ typed and static, and do E1–E5 clear them? | Types available; no route has a justified vantage set or assignment |
+| G3 | Which determination property holds of which target, and is that target additional to $B$? | Properties defined; no target stated |
+| G4 | Are order, orientation, duration, dynamics, succession and interpretation kept apart? | TS and PO types separate them |
+| G5 | Which identifications are admissible, and what do they preserve, reflect or collapse? | Open; vocabulary only, no class chosen; deferred to #257 |
+| G6 | What is the reading map, and is its ordered codomain mistaken for succession? | Open; no reading map defined; deferred to #257 |
+| G7 | Which mathematical, observational, causal or physical boundary is meant? | Open; no boundary defined; deferred to #257 |
+| G8 | Are the sources, locators, unread items and claim scope recorded? | Recorded for the bounded passages; no novelty inference |
+
+**Verdicts.** A verdict belongs to the *stated claim* in its row, not to the source or to every possible construction. **Pass** means that the gate's requirement is met for that claim, in the scope given. **Fail** means that the claim counts an input as derived, is refuted by the stated obstruction, or merges notions the gate separates. **Open** means that a needed definition or argument is missing. **N/A** means that the claim contains nothing for the gate to test; it is never a pass. The Phase 0A labels *Documented control*, *Documented distinction* and *Known primary control* stand as recorded there: they report disclosure, and do not convert to a Pass at G1–G3. RCDS-008 and RCDS-009 verdicts answer different premises and are not transferred.
+
+For the seven routes the claim assessed is the same: *the route as pinned yields an RCDS-010 feature additional to its inputs.* G5–G7 are Open for every route and N/A for every control.
+
+| Route | G1 | G2 | G3 | G4 | G8 | Needed to pass G2 and G3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 causal set | Open: inputs listed; no feature named | Open: no justified vantage set | Open: past-set inclusion only copies $\preceq$ | Pass: order kept apart from duration, dynamics and experience | Pass: bounded passages only | A justified $V$ and rule $\mu_B$, and a target not interdefinable with $\preceq$ |
+| A1 faithful-embedding comparison | Open: $(M,g)$ and $f$ are inputs | Open: no vantage or configuration typed | Open: existence and essential uniqueness not established in the checked passages | Pass: the time orientation of $M$ is supplied | Pass: bounded passages only | A proved existence or uniqueness statement with $(M,g)$ not among the inputs |
+| A2 generalized-theory level | Open: inputs listed; no feature named | Open: admissibility applies to sets of histories; no vantage | Open: probabilities for alternatives select none | Pass: coarse-graining order kept apart from time | Pass: bounded passages only | A typed vantage or configuration rule, and a stated property of the admissible family |
+| A2 parameterized histories | Open: inputs listed; no feature named | Open: whole paths typed; path class and vantages missing | Open: no path or polarity determined | Pass: parameter, foliation, dynamics and arrow kept apart | Pass: bounded passages only | A declared path class and admissibility rule, and a target that is not a readout of a given path |
+| A3 bare orthoset | Open: $\perp$ supplied; its intrinsic origin unresolved | Open: closed subsets typed; no vantage set | Open: complement repackages $\perp$; no further target | Pass: order reversal is not time reversal | Pass: bounded passages only | A justified assignment and a target beyond $\perp$; any temporal target also needs a declared time primitive |
+| A3 lattice-first orthocomplementation | Open: order and $c$ supplied | Open: no vantage set | Open: pairs $\{a,c(a)\}$ only restate $c$ | Pass: lattice order is not temporal | Pass: bounded passages only | As for the bare orthoset, with the order and $c$ counted as inputs |
+| A3 conditional representation | Open: starting object and hypothesis supplied | Open: no vantage set | Open: a second description of the same data | Pass: representation is not succession | Pass: bounded passages only | A property not already present in the starting description |
+
+Each control tests a deliberately tempting claim:
+
+| Control | Claim tested | G1 | G2 | G3 | G4 | G8 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Conventional supplied-time control | Renaming the path coordinate makes succession emergent | Fail: order is supplied | N/A | Fail: transport only | Fail: parameter read as emergent succession | N/A |
+| Static ordered-history control | A complete history determines what is actual or experienced | Fail: target encoded | Fail: E3 readout | Fail: nothing beyond readout | Fail: ordered values read as experience | N/A |
+| Polarity-free control | Calling comparable events *opposites* gives intrinsic opposition | Fail: the reading is a supplied label | N/A | Fail: comparability is fixed by the supplied order | N/A | N/A |
+| Duality-without-time control | An order-reversing complement gives temporal succession | Fail: the temporal reading is added | N/A | Fail: no temporal datum is determined | Fail: order reversal read as time | N/A |
+| Label-swap/arbitrary-encoding control | A relabeling or encoded answer is a new property | Fail: labels are supplied | Fail: E1 lookup | Fail: transport only | N/A | N/A |
+| Recurrence control | Iterating complement or closure generates succession | Fail: the iteration index is supplied | N/A | Fail: returns after two steps, or is stable after one | Fail: iteration read as events | N/A |
+| External-coupling control | Putting two systems in one tuple makes them intrinsically opposed | Fail: the coupling is supplied | N/A | Fail: no opposition determined without the coupling | N/A | N/A |
+| Antichain causal-set control | The causal-set type alone guarantees a nontrivial strict succession | N/A | N/A | Fail: no comparable distinct pair | N/A | N/A |
+| Constant-path control | An ordered parameter guarantees distinct successive configurations | N/A | N/A | Fail: refuted wherever the path class admits a constant path | Fail: parameter order read as change | N/A |
+| Empty-orthogonality control | Every bare orthoset has a non-stabilizing chain of closed subsets | N/A | N/A | Fail: only $\varnothing$ and $X$ are closed | N/A | N/A |
+| Inequality-orthogonality control | Having many closed subsets singles out a chain | N/A | N/A | Fail: movement test, below | N/A | N/A |
+
+For the last row, every permutation of $X$ is an automorphism. If a chain $\Lambda$ of subsets contains a proper nonempty $A$, exchanging some $a\in A$ with some $b\notin A$ sends $A$ to a subset incomparable with it. So $\Lambda$ is not carried to itself, and a chain fixed by all automorphisms contains at most $\varnothing$ and $X$ (L, elementary). This refutes only a selection from $\perp$ alone; it is not a statement about richer data.
+
+### Bounded disposition and Phase 0B stopping point
+
+Phase 0B supplies typed alternatives, provenance criteria, a ledger and consistent verdicts. **No route passes G1, G2 or G3 for the stated claim, and no route fails them outright.** The recorded failures belong to the control claims. This is a bounded planning state, not an impossibility result, a recommendation for #259 or a C0/no-fit disposition.
+
+Carried forward to Phase 0C ([#256](https://github.com/cdcavell/RCDS/issues/256)) as unresolved: any feature $F$ with accepted provenance; any opposition beyond the types above; the A2 path class and choice of decoherence condition; a justified vantage set and assignment; a target not interdefinable with supplied order or orthogonality; and every unread item listed above. G5–G7 remain open for Phase 0D.
+
+No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted, and a no-fit outcome remains acceptable. No candidate is determined or constructed. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0C has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
+
+**Attribution and revision:** 2026-12-22, Phase 0B (#255), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. The Phase 0A record, revision table and attribution above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying locators, typing and the elementary observations marked L.
