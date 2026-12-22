@@ -3719,7 +3719,9 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertIn("issues/276", decision)
         packet = (self.out / page).read_text(encoding="utf-8")
         for phrase in (pin, "issues/276", "issues/207", "G1–G8", "17 scoped",
-                       "not independently reviewed", "Definition 1 pp. 6–7",
+                       "not independently reviewed", "Definition 1 pp. 6–7", "at least two vertices",
+                       "terminal child counts", "external comparisons, not additional D5 access",
+                       "not reproduced or independently reviewed", "separate documentation revision",
                        "Do not post private contact details", "do not satisfy #276"):
             self.assertIn(phrase, packet)
         # Every pinned section link must name one heading of the planning record.
