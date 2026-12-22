@@ -3469,5 +3469,62 @@ def assert_internal_links_resolve(test: unittest.TestCase, out: Path, page: str)
         if parts.fragment:
             test.assertIn(f'id="{parts.fragment}"', target.read_text(encoding="utf-8"), href)
 
+
+class Rcds011Phase0Tests(unittest.TestCase):
+    """Issue #269: bounded consolidation, not investigation activation."""
+
+    PAGE = "docs/rcds-011-preliminary-definitions.html"
+    PIN = "f02cd98b30812d1c8639ef395c3bd028bd2678f1"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        cls.source = (cls.repo / "docs/rcds-011-preliminary-definitions.md").read_text(encoding="utf-8")
+
+    def test_status_navigation_and_gates(self) -> None:
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn("rcds-011-preliminary-definitions.html", text)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-011</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("continuation checkpoint pending", row)
+        self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
+        self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+
+    def test_register_cap_and_pinned_locators(self) -> None:
+        rows = re.findall(r"^\| (\d{3})-[A-B] — .*?$", self.source, re.M)
+        self.assertEqual(17, len(rows))
+        self.assertEqual([f"{n:03}" for n in range(1, 11)], sorted(set(rows)))
+        for n in set(rows):
+            self.assertIn(rows.count(n), (1, 2))
+        links = re.findall(rf"https://github\.com/cdcavell/RCDS/blob/{self.PIN}/(docs/[^#)]+)#L(\d+)-L(\d+)", self.source)
+        self.assertEqual(17, len(links))
+        for path, start, end in links:
+            lines = (self.repo / path).read_text(encoding="utf-8").splitlines()
+            self.assertTrue(1 <= int(start) <= int(end) <= len(lines))
+            self.assertTrue(lines[int(start) - 1].startswith("##"))
+
+    def test_boolean_controls_and_limits(self) -> None:
+        self.assertEqual(3, len(re.findall(r"^### Table [123]\.", self.source, re.M)))
+        self.assertIn("| 1 | 0 | Excluded |", self.source)
+        for phrase in (
+            "No cross-investigation truth table is justified",
+            "not a claim that all rows occur",
+            "no formal valuation issued",
+            "no selected source, target, proof obligation or activation",
+            "Merge does not authorize Phase 1",
+        ):
+            self.assertIn(phrase, self.source)
+        self.assertIn("Table 3. Compatible configurations", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
 if __name__ == "__main__":
     unittest.main()

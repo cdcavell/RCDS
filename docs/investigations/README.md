@@ -20,7 +20,7 @@ For a review of one proof obligation at the immutable alpha-5 release commit, se
 
 ## Planning-only investigations
 
-[RCDS-008](../rcds-008-preliminary-definitions.md), [RCDS-009](../rcds-009-preliminary-definitions.md) and [RCDS-010](../rcds-010-preliminary-definitions.md) are Planned and not independently reviewed; none has an authoritative investigation record or selected target. RCDS-010's planning deliverables are complete through Phase 0E (vocabulary, ledger, audits and a synthesis packet only, not mathematical validation); the maintainer disposition is C0, no suitable bounded target (issue #259), which is not an impossibility result. See the [research status register](../../RESEARCH_STATUS.md) for their current dispositions.
+[RCDS-008](../rcds-008-preliminary-definitions.md), [RCDS-009](../rcds-009-preliminary-definitions.md) and [RCDS-010](../rcds-010-preliminary-definitions.md) are Planned and not independently reviewed; none has an authoritative investigation record or selected target. [RCDS-011 Phase 0 consolidation](../rcds-011-preliminary-definitions.md) is also Planned and not independently reviewed, with a continuation checkpoint pending and no target or activation. RCDS-010's planning deliverables are complete through Phase 0E (vocabulary, ledger, audits and a synthesis packet only, not mathematical validation); the maintainer disposition is C0, no suitable bounded target (issue #259), which is not an impossibility result. See the [research status register](../../RESEARCH_STATUS.md) for their current dispositions.
 
 ## Record template
 
