@@ -3573,6 +3573,9 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "Restricted primary reading", "Full-access control on the same class",
             "no target property or reproduction candidate", "Merge does not authorize Phase 2",
             "the complete tree is always infinite", "number of vertices is not identifiable",
+            "does not determine endpoint equality for every pair of walks",
+            "an immediate reversal is identifiable", "endpoint equality oracle",
+            "The root is marked in the reading",
         ):
             self.assertIn(phrase, phase)
         self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
