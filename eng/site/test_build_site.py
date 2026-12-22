@@ -3494,7 +3494,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("Phase 2 continuation checkpoint pending", row)
+            self.assertIn("Phase 3 continuation checkpoint pending", row)
         self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
         self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
 
@@ -3586,7 +3586,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
 
 
     def test_phase2_fixed_model_candidate_and_gates(self) -> None:
-        phase = self.source.split("## Phase 2: Structural distinguishability", 1)[1]
+        phase = self.source.split("## Phase 2: Structural distinguishability", 1)[1].split("\n## Phase 3:", 1)[0]
         self.assertIn("6683de3eb260a5fec378b8b5ed57e549d4681517", phase)
         self.assertIn("Retain D1–D5 verbatim", phase)
         self.assertEqual(1, phase.count("### One proposed reproduction candidate"))
@@ -3603,9 +3603,34 @@ class Rcds011Phase0Tests(unittest.TestCase):
         ):
             self.assertIn(phrase.lower(), phase.lower())
         self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
-        self.assertIn("Phase 2 continuation checkpoint pending", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 2, 2026-12-22", (self.out / "research-status.html").read_text(encoding="utf-8"))
         self.assertIn("RCDS-011 Phase 2 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
         self.assertIn("Phase 2: Structural distinguishability", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+    def test_phase3_invariance_observation_limits_and_gates(self) -> None:
+        phase = self.source.split("## Phase 3: Invariance and observational limits", 1)[1]
+        self.assertIn("845c95d9bdfb7a5ba6ff9bac4dd525b2a49b30f7", phase)
+        for phrase in (
+            "All of D1–D5", "preserves", "reflects", "equivariance",
+            "Change root within a single fixed", "Change the supplied port bijection",
+            "Information retained by the quotient", "marked quotients",
+            "equal-port self-loop", "not additional information",
+            "Finite-depth failure specific to the candidate",
+            "Full allowed family still loses some distinctions",
+            "triangular prism", "multisets have six copies",
+            "model-relative information loss", "not a causal barrier",
+            "Comparison with RCDS-006 (provisional control only)",
+            "No RCDS-006 dimension bound or theorem applies",
+            "complete-view identifiability remains contingent",
+            "No second target", "Merge does not authorize Phase 4 or activation",
+        ):
+            self.assertIn(phrase, phase)
+        self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
+        self.assertIn("Phase 3 continuation checkpoint pending", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 3 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+        self.assertIn("Phase 3: Invariance and observational limits", self.html)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
