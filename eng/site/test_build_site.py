@@ -3655,6 +3655,10 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "the two sets are incomparable", "triangle, a stem vertex",
             "Selected descendant type versus actual vantage",
             "reverse word", "not a second observation",
+            "Order of the port integers", "recorded here and not adopted",
+            "The least sufficient depth is therefore $e(v)$",
+            "a separately authorized synthesis should document no fit",
+            "mark the temporal part of Phase 5 not applicable",
             "No stochastic law", "not a construction of time",
             "sole Phase 2 candidate", "Merge does not authorize Phase 5 or activation",
         ):
