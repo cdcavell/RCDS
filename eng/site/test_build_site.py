@@ -3693,6 +3693,8 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "Revise/defer — recommended", "no C0, retirement, target selection or activation is declared",
             "three-route cap was exhausted", "all open",
             "Leave #269 open", "Merge does not authorize activation or further work",
+            "The property $P$ varies across the declared class", "Programme fit, as #269 asks",
+            "None of these options closes #269 by itself",
         ):
             self.assertIn(phrase.lower(), phase.lower())
         for issue in (21, 89, 104, 122, 141, 187, 204, 232, 250, 266, 207, 224, 241, 259):
