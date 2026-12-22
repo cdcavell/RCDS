@@ -2577,9 +2577,23 @@ class Rcds010Phase0ATests(unittest.TestCase):
         ):
             self.assertIn(limit, text)
         self.assertIn("**supplied** describes primitive data; it is not a pass", self.source)
+        self.assertIn(
+            "The eight earlier audit questions are retained in adapted form for RCDS-010",
+            text,
+        )
         self.assertIn("Documented control", text)
         self.assertNotIn("Pass as provenance control", text)
         self.assertIn("G5–G7 remain deferred", text)
+        self.assertNotIn("merge pending", text.lower())
+        self.assertIn("counting-as-volume interpretation are explicitly supplied", text)
+        self.assertIn(
+            "In §IV.C, the decoherence functional is constructed from an action and an initial density matrix",
+            self.source,
+        )
+        self.assertIn(
+            "orthocomplementation on orthoclosed subsets returns after two applications",
+            text,
+        )
         for control in (
             "Antichain causal-set control",
             "Constant-path control",
