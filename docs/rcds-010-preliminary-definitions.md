@@ -556,3 +556,240 @@ Carried forward to Phase 0D ([#257](https://github.com/cdcavell/RCDS/issues/257)
 No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0D has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
 
 **Attribution and revision:** 2026-12-22, Phase 0C (#256), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. A follow-up on the same date added the A3 reread after its host became reachable; no verdict changed. A review follow-up to PR #262 (review drafted by OpenAI ChatGPT, posted by the maintainer) defined the comparison family; separated determined, supplied and unresolved opposition and removed the pair test for a determined one; separated relabeling from reversal of the temporal relation; labelled A1 (b) a continuum control; made the uniqueness, constrained-pair, symmetry, order-dual and uncoupled-product statements exact; and stated the A2 (b) claim precisely. G1 for A2 (b) and for the lattice-first target changed from Fail to Pass for those narrow claims; both still fail G3, and no route verdict changed. A further follow-up to evaluations supplied by the maintainer stated $B_0$ for every finding; typed the A1 (a) target as an embedding with its manifold; typed *direction* and based its failure on a local argument instead of Eq. (4.23); split the A3 representation into its two directions, giving ten targets; marked G8 for A2 (b) Open until the §IV.G locator is confirmed and its G2 Fail instead of N/A; and added partial dependence and the held-fixed data for witness pairs. The maintainer then confirmed the §IV.G locator, and G8 for A2 (b) changed from Open to Pass. Route verdicts are unchanged. The Phase 0A and Phase 0B records, tables and attributions above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying locators, typing and the elementary observations marked L.
+
+## Phase 0D — relational vantages, admissible choices and temporal readings (issue #257)
+
+Date: 2026-12-22. **Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.** This supplement follows the merged Phase 0C supplement ([#256](https://github.com/cdcavell/RCDS/issues/256), [PR #262](https://github.com/cdcavell/RCDS/pull/262), main commit [`7e3dcb4`](https://github.com/cdcavell/RCDS/commit/7e3dcb4f2ecb1a0cdd74b8125a43ed2c6165e8c4)) and a separate maintainer instruction to work [#257](https://github.com/cdcavell/RCDS/issues/257). The Phase 0A, 0B and 0C text above is unchanged; its statement that Phase 0D had not begun is historical. This is a comparison protocol and an audit. It adopts no vantage set, group, clock, path or reading.
+
+**Question.** For each route: can an internal configuration or reading be described relative to declared primitive time without assuming consciousness, agency or a physical clock, and without reporting supplied order as derived?
+
+### Evidence used in Phase 0D
+
+The keys S, L and U keep their [Phase 0B meaning](#evidence-and-convention-key), as do $B$, $K$, $G$, $V$, $W$, $A$, E1–E5, TS0–TS5 and PO1–PO6. No new source, edition or route was opened for this phase. One registered passage was reread, during review: the closed-curve condition on $M$ in A1, printed p. 522, by text extraction from the maintainer-supplied copy. Every S entry below carries forward a passage already inventoried in Phases 0A–0C, with the access limits recorded there. Every L entry is a typing convention or an elementary argument written out here. Nothing was computed.
+
+Three RCDS records are contextual controls only, at the commit pinned in [#253](https://github.com/cdcavell/RCDS/issues/253). None supports a verdict on a route, and none of their statuses changes:
+
+- [RCDS-007](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-007.md): provisional draft with outcome *mixed*; independent review #204 is open.
+- [RCDS-008](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/rcds-008-preliminary-definitions.md): planning audit with disposition C0; review #232 is open.
+- [RCDS-009](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/rcds-009-preliminary-definitions.md): planning audit with disposition C0; review #250 is open, and Ganter–Wille book access remains unresolved.
+
+**How the three controls bear on this protocol.** RCDS-008 and RCDS-009 asked whether order could arise *without* primitive time. RCDS-010 permits declared primitive time, so their gate verdicts answer a different question and are not transferred. Only their distinctions are compared:
+
+| Control | Distinction recorded there | Counterpart here | Limit |
+| --- | --- | --- | --- |
+| RCDS-007 | Coordinate time $t$, used for stationarity and averaging, is separate from the flow label $\tau$ of the clock states. The conditional expression uses a rest observable and a normalized partial trace with nonzero denominator | A supplied parameter, a reading label and a conditional probability-valued reading are three data, not one | One declared finite instance; no conditional inner product is constructed or credited here |
+| RCDS-008 | A static accessible region and its inclusion order are not a temporal order. A periodic reading needs unwrapping data with declared provenance. A complement, a kernel and a physical horizon differ | The static-region row below, the recurrence conditions and the boundary terms | Audited with no primitive time allowed; C0 is bounded and says nothing about a route with supplied time |
+| RCDS-009 | A reading is optional for a clock-free order. Labels and directions must descend to the quotient by equal regions. No admissible pair of vantages was established in its thirteen routes | G6 judged only where time is declared; the quotient rule; G5 left Open for lack of a justified $V$ | Same premise difference; its missing vantage pair is not evidence that none exists for RCDS-010 |
+
+### Five objects that must not be merged
+
+All types are provisional (L). $I$ is an index structure of a declared kind and $\Gamma$ a configuration space, as in Phase 0B.
+
+| Object | Type | What must be supplied to have it | What it does not give |
+| --- | --- | --- | --- |
+| Fixed global history | One element $h\in Q^{I}$ | $h$ itself, with $I$ and its order | A family, a choice, or a vantage. Every value $h(i)$ is a readout (E3) |
+| Family of admissible configurations | The subset $\Gamma_{\mathrm{adm}}\subseteq\Gamma$ | $\Gamma$ and the predicate $\alpha_B$ | A member, or a weighting of members |
+| Chosen member or path | One $\gamma\in\Gamma_{\mathrm{adm}}$, or one path $p:I\to\Gamma$ | A selector, a uniqueness argument, or data such as an initial condition with dynamics. A path is not thereby *admissible*: that needs the pointwise condition $p(i)\in\Gamma_{\mathrm{adm}}$ for every $i$, or a separately stated condition on the whole path ([Phase 0B](#configuration-determination-and-degrees-of-freedom)) | A reason why this member is actual or experienced |
+| Static accessible region | $A(v)\subseteq W$ for one $v\in V$ | $V$, $W$ and the membership rule $\mu_B$ | Any change. The family $\{A(v):v\in V\}$ is a family of sets, not a succession of them |
+| Sequence of vantage changes | A map $\kappa:J\to V$ from a declared ordered index $J$ | $J$, its order, and $\kappa$ | Temporal succession, which is a further reading of $J$. The provenance of $J$ is classified below |
+
+**Where an index comes from (L).** An index is not temporal merely because it is ordered. Four cases are kept apart:
+
+- $J$ is a component or restriction of $\Theta$: its order is supplied time. A chain selected from $\Theta$ is of this kind: it adds a selection (E4 if merely supplied), not a new time primitive.
+- $J$ is constructed from $\Theta$ by a stated rule: the construction is recorded as such, and its order is a function of supplied time, not a new time.
+- $J$ is constructed from other data, or is a plain enumeration: it is a mathematical index with no temporal meaning.
+- An index of the third kind is *read* as time: that reading is an additional temporal primitive or interpretation, and must be declared.
+
+**Changing $v$ is not moving (L).** Comparing $A(v)$ with $A(w)$ uses two elements of $V$ and no index. Listing $v$ and $w$ in order needs $\kappa$; saying that a system *passes* from $v$ to $w$ also needs a temporal reading of $J$. In A1, a strictly order-preserving $\kappa:J\to C$ from a totally ordered $J$ has a chain as its image, and the regions $\{z:z\preceq\kappa(j)\}$ grow with $j$. That growth only restates that $\kappa$ was chosen to follow $\preceq$: the chain is selected (E4) and its direction is supplied.
+
+**What a choice can mean here (L).** Each ingredient is a separate input unless it is constructed. None is an act, a free decision or a causal process.
+
+| Ingredient | Type | What it settles | What it leaves open |
+| --- | --- | --- | --- |
+| Admissibility predicate | $\alpha_B:\Gamma\to\{0,1\}$ | Which configurations are allowed | Which one is taken |
+| Selector | A rule or marked element giving one $\gamma\in\Gamma_{\mathrm{adm}}$ | A member | Its own origin. If merely supplied, it is E4 |
+| Measure or weights | A probability measure on a declared $\sigma$-algebra of subsets of $\Gamma_{\mathrm{adm}}$ | Weights of measurable sets | A member. Weighting alternatives does not choose one |
+| Initial or boundary condition | A value or constraint at declared ends or indices | A smaller family | Uniqueness, unless it is shown. Which end is *initial* comes from the supplied order or a convention |
+| Dynamics | A supplied law relating values at different indices | With a condition, possibly one path, if existence and uniqueness are shown | The index, its order and its direction, which the law already uses |
+| State | A declared element or density operator | Expectations or probabilities, once effects are declared | Which outcome occurs |
+
+### Types of temporal reading
+
+**Time and reading are typed separately (L).** The primitive is one of TS1–TS5. An order, a parameter and a duration are different primitives: the map $t\mapsto t^2/T$ on $[0,T]$ preserves and reflects order and changes differences, so a reading that is faithful to order need not be faithful to duration. A **reading** is a map $r:Z\to Y$. Its domain $Z$ is a declared subset of a time carrier, of $V$, or of a region family; its codomain $Y$ is a declared set of readings. An order $\le_Y$ on $Y$ is further data and is needed only when an order claim is made.
+
+| Reading type | Declared data | Meaning of “different readings” | Limits |
+| --- | --- | --- | --- |
+| Deterministic | $r:Z\to Y$ | $r(x)\ne r(y)$ | None of the order properties below is automatic |
+| Set-valued | $r:Z\to\mathcal P(Y)\setminus\{\varnothing\}$, with what the set represents (tolerance, unresolved alternatives) | Unequal sets, or disjoint sets: state which | Overlapping sets are unequal without being separable. An order on sets is a further choice |
+| Probability-valued | $r$ takes values in the probability measures on $Y$ with a declared $\sigma$-algebra. In a quantum setting: the state, the effects and the outcome set. For a *conditional* reading only: also the conditioning event, with nonzero probability | Unequal measures, or mutually singular measures: state which | Unequal measures need not be distinguishable in one trial. An order on measures is a further choice; so is any error bound |
+
+**Order properties (L).** Let $Z$ and $Y$ carry declared partial orders $\le$ and $\le_Y$, with strict parts $<$ and $<_Y$. For a deterministic reading:
+
+| Property | Condition for all $x,y\in Z$ | Does not follow from it |
+| --- | --- | --- |
+| Preservation (monotone) | $x\le y$ implies $r(x)\le_Y r(y)$ | Injectivity: a constant map is monotone |
+| Strict preservation | $x<y$ implies $r(x)<_Y r(y)$ | Injectivity on incomparable elements; reflection |
+| Reflection | $r(x)\le_Y r(y)$ implies $x\le y$ | Preservation |
+| Strict reflection | $r(x)<_Y r(y)$ implies $x<y$ | Injectivity: a constant map satisfies it vacuously |
+| Injectivity | $r(x)=r(y)$ implies $x=y$ | Any order property |
+| Reversal | $x\le y$ implies $r(y)\le_Y r(x)$ | A physical reversal. It is preservation into the dual of $Y$ |
+| Repetition | Some $x<y$ has $r(x)=r(y)$ | Periodicity, which needs a declared translation on $Z$ |
+| Periodicity | $Z$ is the real line or $[0,T]$, $\varpi>0$ is fixed, and $r(t+\varpi)=r(t)$ whenever $t,t+\varpi\in Z$ | That $\varpi$ is the least period, or that readings within one period differ |
+
+Elementary consequences, each used below (L):
+
+1. **Reflection gives injectivity**, on any partial order: if $r(x)=r(y)$, then $x\le y$ and $y\le x$.
+2. **On a chain, strict preservation gives injectivity and reflection.** Distinct elements of a chain are comparable, so their readings differ. If $r(x)\le_Y r(y)$ but not $x\le y$, then $y<x$ and $r(y)<_Y r(x)$, a contradiction.
+3. **This does not extend to incomparable elements.** On two incomparable elements the constant map is strictly preserving, vacuously, and is not injective.
+4. **A monotone reading can repeat only by standing still.** If $x<z<y$ and $r(x)=r(y)$, then $r(x)\le_Y r(z)\le_Y r(y)=r(x)$, so $r(z)=r(x)$.
+5. **A monotone periodic reading is constant**, on the real line, or on $[0,T]$ when $\varpi\le T$. Every element of $Z$ has a translate, by a whole number of periods within $Z$, in $[a,a+\varpi]\subseteq Z$ for a suitable $a$. The two ends of that interval have equal readings, so by item 4 the reading is constant on it, and so on $Z$.
+6. **Every property belongs to its domain.** A property on $Z'\subseteq Z$ is a claim about $Z'$. Restricting to $Z'$ until it holds is a choice in $K$.
+
+**Recurrence and winding (L).** By item 5, a nonconstant periodic reading cannot be monotone on a domain containing a full period. Write $t=\theta+n\varpi$ with $0\le\theta<\varpi$ and $n$ an integer. The pair $(n,\theta)$, ordered first by $n$ and then by $\theta$, preserves and reflects the order of $t$. What a winding number can recover therefore depends on what the reading returns:
+
+- **Full phase reading.** If the reading determines $\theta$, that is, if it is injective on each half-open period, then adding $n$ recovers $t$ and its order.
+- **Other periodic readings.** A reading may repeat *within* a period. For example, $t\mapsto\cos t$ takes most of its values twice in each period, so the pair (cycle number, reading) still does not determine $t$ or its order. Set-valued and probability-valued readings may likewise fail to determine $\theta$.
+- **Continuous tracking.** Lifting a phase along the parameter needs a circle-valued reading, a topology on both sides, continuity, and a chosen start and lift. Not every periodic reading admits it.
+
+In general, global order needs *enough disambiguating data* to separate all parameter values and order them. A winding number is one such datum for a full phase reading; it is neither always sufficient nor the only possibility. Whatever datum is used, its provenance must be declared. For a winding number the cases are:
+
+| Provenance of the winding number | What it means | Consequence |
+| --- | --- | --- |
+| External | A counter outside $B$ | A second time primitive or an added input |
+| Another subsystem | A further declared reading of $B$ that does not repeat on the domain | That reading needs its own order audit; the question moves to it |
+| Derived | Computed from $t$, or by following a phase reading continuously along the supplied parameter, where the conditions above hold | Uses the supplied order, and in the second case also its topology and a start value. No new order |
+| Stipulated | Declared to increase | Fails as derivation: the order is quoted (E2) |
+
+### Protocol for comparing vantages and representations
+
+All items are L. A **setting** $a$ consists of $V_a$, $W_a$ and $A_a:V_a\to\mathcal P(W_a)$ over the same declared $B$. A comparison of settings $a$ and $b$ declares:
+
+- $\alpha:Z_a\to V_b$ on a stated $Z_a\subseteq V_a$;
+- $\beta:E_a\to\mathcal P(W_b)$ on a stated $E_a\subseteq\mathcal P(W_a)$ containing $A_a[Z_a]$;
+- the compatibility $\beta(A_a(v))=A_b(\alpha(v))$ for every $v\in Z_a$, or a named weaker condition;
+- for $\alpha$ and for $\beta$ separately: injective or not, surjective or not onto a stated codomain. $\beta$ is typed into $\mathcal P(W_b)$, so a surjectivity or bijectivity claim about it first restricts its domain to a stated family such as $A_a[Z_a]$ and its codomain to a stated family such as $A_b[V_b]$ or $A_b[\alpha[Z_a]]$. In the table below, *region family* means such a restriction;
+- for $\beta$ on the compared regions: whether $R\subsetneq S$ gives $\beta(R)\subsetneq\beta(S)$ (preserves), whether the converse holds (reflects), whether $R\subsetneq S$ gives $\beta(S)\subsetneq\beta(R)$ (reverses), or whether some $R\subsetneq S$ has $\beta(R)=\beta(S)$ (collapses);
+- the identification of $B$ used, and what is assumed about it.
+
+**What compatibility does and does not settle.** Given $\alpha$, a compatible $\beta$ exists on $A_a[Z_a]$ exactly when $A_a(v)=A_a(w)$ implies $A_b(\alpha(v))=A_b(\alpha(w))$, and it is then unique there. So $\beta$ adds nothing to $\alpha$ and the two assignments on that family. Compatibility alone gives none of the listed properties. For example, let $V_a=V_b=\{1,2\}$, $\alpha=\mathrm{id}$, $A_a(1)=\{1\}$, $A_a(2)=\{1,2\}$ and $A_b(1)=A_b(2)=\{1,2\}$. Then $\alpha$ is bijective and $\beta$ collapses a comparable pair.
+
+**Fixed points and exchanges.** Take $a=b$. If $\alpha(v)=v$, compatibility gives $\beta(A(v))=A(v)$. The converse gives only $A(\alpha(v))=A(v)$, not $\alpha(v)=v$. If $\beta$ reverses strict inclusion, no two of its fixed regions are comparable, since $R\subsetneq S$ would give $S\subsetneq R$. An exchange that reverses at least one comparable pair moves the orientation.
+
+**A comparison is not automatically a symmetry.** A map between settings, including an order-reversing one, need not be an automorphism of $B$ and need not belong to $G$. The Phase 0B rule is narrower: $G$ and its actions are [fixed before the candidate is tested](#configurations-states-admissibility-and-vantages). If an exchange is admissible under that earlier declaration, it may not be removed afterwards so that an orientation counts as invariant. If it was never in $G$, it remains a comparison, and says nothing about invariance under $G$.
+
+**Quotients.** Write $v\sim_A w$ when $A(v)=A(w)$. The quotient $V/{\sim_A}$ is in bijection with $A[V]$. If $A$ is equivariant under a declared $G$, the action descends, because $A(g\cdot v)=g\cdot A(v)=g\cdot A(w)=A(g\cdot w)$. A label or direction that differs inside a class does not descend. Choosing a representative of a class is a choice in $K$.
+
+**Preserved structure is not physical invariance.** A compatible pair $(\alpha,\beta)$ shows that two descriptions agree on the listed structure. It does not show that the structure is physical, objective or observer-independent. Not knowing which description applies, or finding no comparison map, is Open; it is not evidence for objectivity.
+
+### Comparison maps available in the routes
+
+These are type checks with **test assignments** chosen here for illustration (L). None is a justified vantage set, and no source treats these elements as vantages. Where a $\beta$ is given, the compatibility $\beta(A_a(v))=A_b(\alpha(v))$ holds by the definitions stated. The A2 generalized-theory row has no region assignment and no $\beta$: it is a refinement and quotient comparison only, and compatibility is N/A there, not tested.
+
+| Route and comparison | $\alpha$ and test assignments | $\beta$ | Injective and surjective | Effect on strict inclusion | Fixed points, exchange, quotient | Assumptions |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 causal set (a): relabeling | $h\in\mathrm{Aut}(C,\preceq)$; $A_a(v)=A_b(v)=\{z:z\preceq v\}$ | Direct image under $h$ | $\alpha$ and $\beta$ bijective on $C$ and on the region family | Preserves and reflects | Fixed regions are those of fixed $v$; quotient trivial | $\preceq$ supplied; $G=\mathrm{Aut}(C,\preceq)$ |
+| A1 causal set (b): past and future descriptions | $\mathrm{id}_C$; $A_a(v)=\{z:z\preceq v\}$, $A_b(v)=\{z:v\preceq z\}$ | Past region of $v$ to future region of $v$ | Both bijective onto the respective families | Reverses, and reflects in the reversed sense | $\alpha$ fixes every $v$, though the two assignments differ; quotients trivial | Both regions are built from the supplied orientation |
+| A1 faithful-embedding comparison | $f:C\to M$; inclusive causal pasts in $C$ and in $M$ | Past of $x$ in $C$ to past of $f(x)$ in $M$ | $\alpha$ injective, by causal agreement; surjective onto $M$ only if every point of $M$ is an image. $\beta$ injective; surjective by definition onto the image family of pasts of points $f(x)$ with $x\in C$, but onto the family of all pasts in $M$ only if every point of $M$ is an image | Preserves and reflects | Not a self-map; quotients trivial | $(M,g)$, its time orientation and $f$ supplied; the causal relation of $M$ is reflexive by convention, transitive, and antisymmetric because the pinned source excludes closed timelike or null curves in $M$ (S: A1 p. 522, as in the Phase 0B ledger), read here as excluding every closed causal curve. That condition is supplied, not added here; the trivial quotient for $M$ depends on it |
+| A2 generalized-theory level | Each class of a finer partition to the class of the coarser partition that contains it | None: no region assignment is typed, so compatibility is N/A | $\alpha$ surjective when classes are nonempty; injective only if the partitions agree | Not applicable; distinct finer classes can merge | Quotient of the finer partition | Both partitions chosen; coarse-graining order is not time |
+| A2 parameterized histories | $\alpha(s)=T-s$ on $[0,T]$; $A_a(s)=[0,s]$, $A_b(u)=[u,T]$ | Image under $t\mapsto T-t$ | Both bijective onto the respective families | $\beta$ preserves and reflects inclusion, although $\alpha$ reverses the parameter | $\alpha$ fixes $T/2$; exchange of ends | Reversal of the parameter only. Acting on histories would also need a path set closed under it |
+| A3 bare orthoset | A bijection $h$ of $X$ preserving and reflecting $\perp$; $A_a(x)=A_b(x)=\{x\}^{\perp\perp}$ | Direct image under $h$ | $\alpha$ bijective; $\beta$ bijective on the region family | Preserves and reflects | For empty $\perp$, every $A(x)=X$, so the quotient is one class | $\perp$ supplied; no time |
+| A3 lattice-first orthocomplementation | $c:L\to L$; $A_a(a)=A_b(a)=\{b\in L:b\le a\}$ | Lower set of $a$ to lower set of $c(a)$ | Both bijective | Reverses, and reflects in the reversed sense | No fixed point when $0\ne1$; exchange of period two; quotient trivial | Order and $c$ supplied; lattice order is not time |
+| A3 conditional representation | $x\mapsto\{x\}$ from a point-closed $X$ to the atoms of its closed-subset lattice; each point or atom is assigned its own singleton | Direct image under $\alpha$ | Both bijective onto their stated images | Vacuous: distinct singletons are incomparable | Not a self-map; quotients trivial | Point-closedness supplied; second description of the same data |
+
+Two rows show why both maps must be typed. In A1 (b) the vantage map is the identity, yet inclusion is reversed. In the A2 row the vantage map reverses the parameter, yet inclusion is preserved. Neither “the vantages correspond” nor “the direction is reversed” is meaningful without saying which map is meant.
+
+### Vantage and choice ledger by route
+
+“Absent” means that the pinned signature has no such datum.
+
+| Route | Candidate vantage and region | State, admissibility, selector or measure | Initial condition and dynamics | Sequence of vantage changes | Path or direction chosen externally? |
+| --- | --- | --- | --- | --- | --- |
+| A1 causal set | Events with past sets: test assignment only (L) | All absent | Absent; pp. 523–524 unread | Absent. A chain could index one, and would be a choice | Direction supplied with $\preceq$; no chain chosen |
+| A1 faithful-embedding comparison | As above, transported by $f$ | The embedding conditions constrain $f$; the rest absent | Absent | Absent | Time orientation of $M$ supplied |
+| A2 generalized-theory level | None typed | Decoherence condition is admissibility for *sets* of histories; $D$ gives probabilities for the alternatives of a decohering set; no selector | Not typed at this level | Absent | No time type, so none |
+| A2 parameterized histories | Parameter values with $[0,s]$: test assignment only (L) | As above; the initial density matrix is condition data | Condition data and action supplied | A path $q$ runs over $Q$, not over a justified $V$ | Parameter order and end names supplied; a particular path is a separate choice |
+| A3 bare orthoset | Points with $\{x\}^{\perp\perp}$: test assignment only (L) | All absent | Absent | Absent, and no index is available | None; $\perp$ names no side |
+| A3 lattice-first orthocomplementation | Elements with lower sets: test assignment only (L) | All absent | Absent | Absent, and no index is available | Lattice order supplied; not temporal |
+| A3 conditional representation | Points or atoms: test assignment only (L) | All absent | Absent | Absent, and no index is available | None |
+
+**Clock and measurement choices.** Clock subsystem, tensor factorization, observable or effect, phase convention, spectrum, parameter domain, reduction picture and conditional inner product are separate choices. They are listed only where they apply. A1 and A3 have none of them. A2 has condition data (including an initial density matrix), a parameter domain $[0,T]$ and class operators, but its checked passages declare no clock subsystem or clock–rest factorization. The RCDS-007 control does declare a clock particle, a clock–rest factorization, a stationary state, a zero state that fixes the phase origin, a generator with one energy gap, a clock projector used as effect, a rest observable, a real flow label $\tau$ with its sign, and a normalized partial trace with nonzero denominator. It also keeps a coordinate time $t$ as a separate supplied input. Changing the factorization, the zero state or the observable is a different change in each case, and none is a change of vantage in the sense above.
+
+### Reading ledger by route
+
+Each row names one candidate reading of the declared time (L unless marked). A reading that only copies the supplied order is a **re-expression**.
+
+| Route and reading | Domain, codomain and order | Type | Order behaviour | Repetition | Re-expression or sourced addition? |
+| --- | --- | --- | --- | --- | --- |
+| A1 causal set (a): region reading | $C$ to its past sets, ordered by inclusion | Deterministic | Preserves and reflects; injective | None | Re-expression of $\preceq$ |
+| A1 causal set (b): past count | $Z=\{x\in C:\{z:z\prec x\}\text{ is finite}\}$ to the natural numbers | Deterministic: $x\mapsto\lvert\{z:z\prec x\}\rvert$ | Strictly preserves: if $x\prec y$, the strict past of $y$ contains that of $x$ and also $x$. Neither injective nor reflecting in general: two minimal elements both read $0$ | None on comparable elements | Constructed from $\preceq$ with less information. Not sourced as a time; not duration. The source counts elements of regions as *volume* (S: A1 pp. 521–522) |
+| A1 faithful-embedding comparison | $C$ to the real line through $f$ and a time function on $M$ | Deterministic, if such a function is supplied | If the function strictly increases along the causal order of $M$, the composite strictly preserves; it need not reflect | None on comparable elements, under the same condition | Open: no time function is in the pinned signature. It would be an added choice |
+| A2 generalized-theory level | Alternatives of a decohering set to $[0,1]$ | Probability assignment to classes (S: A2 pp. 43–44) | No time order on the domain, so no order claim | Not defined | Not a temporal reading: the order of $[0,1]$ compares weights |
+| A2 parameterized histories (a): the parameter | $[0,T]$ to itself | Deterministic: $t\mapsto t$ | Preserves and reflects; injective | None | Re-expression of the supplied parameter |
+| A2 parameterized histories (b): values of a given path | $[0,T]$ to $Q=\mathbb R^{\nu}$ | Deterministic: $t\mapsto q(t)$, for one supplied $q$ | No order on $Q$ is declared. For $\nu=1$ the real order could be added, and monotonicity would then depend on $q$ | Possible: a constant or returning path repeats, if the path class admits it | Readout (E3). No order behaviour is sourced |
+| A2 parameterized histories (c): probabilities at each parameter value | $[0,T]$ to probability measures on a fixed finite partition of $Q$ | Probability-valued, *if* for every $t$ the partition of paths by the cell containing $q(t)$ is allowed and decoheres | No order on measures declared; unequal measures need not be distinguishable | Undetermined: depends on action and condition data | Open: the condition for every $t$ was not checked |
+| A3 bare orthoset | No time carrier | None | Inclusion of closed subsets is not a temporal order | Not applicable | Nothing to read |
+| A3 lattice-first orthocomplementation | No time carrier | None | Lattice order is not temporal | Not applicable | Nothing to read |
+| A3 conditional representation | No time carrier | None | As above | Not applicable | Nothing to read |
+
+**Periodicity.** No checked route supplies a periodic temporal reading, so none needs disambiguating data as pinned. A2 (b) or (c) could become periodic for particular inputs, and the conditions above would then apply. The contextual control is RCDS-007: its provisional O4 records $P_{\tau+2\pi/\omega}=P_\tau$ for the declared two-level clock, generically nonorthogonal readings, and injectivity only on a restricted interval, with the order there taken from the supplied $\tau$. That matches the type of claim in item 6 above. It is not used as evidence, and nothing is said about other clocks.
+
+**Experienced succession.** No row contains a type for experience. A reading that preserved, reflected and distinguished everything would still be a map between ordered sets. Calling its values *experienced* is an interpretation with no source, type or test in this record, so it stays unassigned.
+
+### Boundary terms
+
+| Term | Type and required data | Status here |
+| --- | --- | --- |
+| Accessible subset | $A(v)\subseteq W$, given $V$, $W$ and $\mu_B$ | Test assignments only |
+| Relative complement | $W\setminus A(v)$: a set operation; no topology or boundary operator | Can be formed for any test assignment |
+| Inaccessible region | The complement *read as* what $v$ cannot access; needs a justified $V$ and $\mu_B$ | Open in every route |
+| Observational equivalence | Pairs with equal readings, $r(x)=r(y)$. It can hold between elements *inside* an accessible region | Typed for any declared reading |
+| Kernel | The zero set of a declared *linear* map; needs vector spaces | No route declares a kernel as a boundary or horizon term. Linear maps that occur in A2, such as class operators, have kernels, but none is given that role. RCDS-006 is not imported |
+| Causal boundary | Needs a causal structure and a stated definition of boundary | Not defined in any route |
+| Physical horizon | Needs a space-time with metric, time orientation and a stated class of observers or asymptotic data | Not defined, including for A1 with $(M,g)$, whose checked passages define none |
+
+A complement is about membership and an equivalence is about equal outputs, so neither implies the other. Neither implies that something is physically hidden, destroyed or beyond a horizon.
+
+### Audited claims
+
+Each row tests a deliberately tempting claim. The [verdict meanings](#gates-applied-to-rcds-010) are those of Phase 0B: a verdict belongs to the stated claim only.
+
+| Claim | G5 | G6 | G7 | Effect on G1–G4 |
+| --- | --- | --- | --- | --- |
+| Comparing past and future descriptions of a causal set derives a direction | Fail: the comparison reverses inclusion, and both sides use the supplied orientation | N/A | N/A | G1 and G3 would fail for the same claim |
+| Agreement of two descriptions shows physical invariance or objectivity | Fail: merges preserved structure with a physical claim | N/A | N/A | G4 would fail |
+| Varying the vantage is a succession of vantages | Fail: a comparison of vantages declares no index or path | Fail: adding an index gives an ordered list; it is temporal only if $J$ is supplied time, a function of it, or read as time by a further declaration | N/A | G1 would fail if that order or reading were reported as derived |
+| The past count strictly preserves $\preceq$ where pasts are finite | N/A | Pass: elementary argument above, on the stated domain only | N/A | None: the order is supplied |
+| The past count is a time or duration beyond $\preceq$ | N/A | Fail: a function of $\preceq$ that is not injective on incomparable events and has no duration reading | N/A | G3 would fail |
+| Reading the supplied parameter as itself is an emergent time | N/A | Fail: re-expression | N/A | As in the Phase 0B supplied-time control |
+| Every admitted path gives an injective reading of the parameter | N/A | Open: the path class is unresolved. Conditional refutation: the claim fails for any class that admits a constant or returning path | N/A | None. The Phase 0B constant-path control tests a different claim, that parameter order alone *guarantees* distinct configurations, and keeps its verdict |
+| A nonconstant periodic reading alone orders a domain longer than its period | N/A | Fail: item 5 excludes monotonicity; order needs further disambiguating data, and a winding number suffices only with a full phase reading | N/A | G1 would fail if that data were stipulated and reported as derived |
+| The complement of an accessible region is a horizon | N/A | N/A | Fail: a set operation is not a causal or physical boundary | G4 would fail |
+| Admissibility or probability explains which history is actual or experienced | Open: no typed comparison of an actual with a non-actual history | Open: *actual* and *experienced* have no type | N/A | G1 and G3 remain Open, as in the Phase 0B static-history control (b) |
+
+### Gate dispositions after Phase 0D
+
+The claims assessed for the seven routes are fixed as follows. **G5:** the route as pinned has a justified admissible comparison of vantages. **G6:** it has a reading of its declared time with behaviour beyond the supplied order. **G7:** it has an accessible-region boundary of a stated kind.
+
+| Route | G5 (0D) | G6 (0D) | G7 (0D) | Checked evidence | Unresolved hypothesis |
+| --- | --- | --- | --- | --- | --- |
+| A1 causal set | Open: maps typed; no justified $V$ | Open: only a re-expression and a count built from $\preceq$ | Open: complement typed; no justified assignment | S: order, intervals, counting as volume | That events are vantages; any reading beyond $\preceq$ |
+| A1 faithful-embedding comparison | Open: $f$ transports the test regions; no justified $V$ | Open: a time function would be an added choice | Open: no horizon defined in the checked passages | S: embedding conditions | Existence and uniqueness of $(M,g)$; a time function; any observer class |
+| A2 generalized-theory level | Open: coarse graining typed; no vantage | N/A: no time type at this level, so no declared time to read | Open: no region assignment | S: histories, partitions, $D$, decoherence condition | A vantage; a link from alternatives to time |
+| A2 parameterized histories | Open: reversal typed; no justified $V$ | Open: (a) re-expression, (b) readout, (c) conditions unchecked | Open: no justified assignment | S: parameter, paths, action, condition data | Path class; decoherence at every parameter value; any order on readings |
+| A3 bare orthoset | Open: orthogonality-preserving maps typed; no justified $V$ | N/A: no time primitive to read | Open: no justified assignment | S: $\perp$ and its closed subsets | A vantage; a time primitive |
+| A3 lattice-first orthocomplementation | Open: $c$ reverses the test regions; no justified $V$ | N/A: no time primitive to read | Open: no justified assignment | S: order and $c$ | As above; which direction, if any, is preferred |
+| A3 conditional representation | Open: two descriptions of the same data; no justified $V$ | N/A: no time primitive to read | Open: no justified assignment | S: Proposition 2 under its hypotheses | As for the bare orthoset |
+
+**No route passes G5, G6 or G7.** G5 and G7 are Open for all seven. G6 is Open for the two A1 routes and the A2 parameterized histories, and N/A for the A2 generalized-theory level and the three A3 routes, which declare no time; N/A is not a pass, and it would become Open if a time primitive were added. In Phase 0B these gates were Open for every route because no vocabulary had been chosen. The change to N/A at G6 for these four routes follows from fixing the G6 claim to a reading of *declared time*.
+
+**Effect on the other gates.** None of G1–G4 or G8 changes. All seven routes stay Open at G1, G2 and G3 and keep their scoped Pass at G4 and G8. The ten named targets of Phase 0C keep their verdicts, as do the Phase 0B controls. The test assignments here do not supply the vantage set missing at G2: they show only that the types can be filled. The past count does not reach G3, since it is constructed from the supplied order and carries less information.
+
+### Bounded disposition and Phase 0D stopping point
+
+The protocol separates vantage, choice, path and reading, and it types what a comparison preserves, reflects, reverses or collapses. Within the three bounded sources, every order found in a reading is the supplied order or a function of it, and every sequence of vantages would need a declared index and map, with any temporal reading of that index declared as well. This is a bounded planning state. It is not an impossibility result, a recommendation for #259 or a C0/no-fit disposition, and it does not infer consciousness, agency, an actual history, a physical arrow or a duration.
+
+Carried forward to Phase 0E ([#258](https://github.com/cdcavell/RCDS/issues/258)) as unresolved: a justified vantage set for any route; an admissible group with a source or argument behind it; a time function for the A1 embedding; the A2 path class, and decoherence of single-parameter partitions; any reading with behaviour beyond the supplied order; any type for *actual* or *experienced*; and every item already carried from Phases 0B and 0C, including the A3 printed page numbers.
+
+No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0E has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
+
+**Attribution and revision:** 2026-12-22, Phase 0D (#257), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. A review follow-up to PR #263 (review generated with Microsoft Copilot, posted by the maintainer) changed G6 for the A2 generalized-theory level from Open to N/A, because that route types no time and the G6 claim concerns declared time; no other verdict changed. A second follow-up (review drafted by OpenAI ChatGPT, posted by the maintainer) stated what a winding number can and cannot recover; classified the provenance of an index and separated it from temporal succession; kept path admissibility typed; marked compatibility N/A where no region map exists and gave the codomains for the A1 embedding; separated comparisons from symmetries in $G$; compared the three contextual controls explicitly; and limited the nonzero-probability condition to conditional readings. No verdict changed. A third follow-up (review drafted by Meta AI, supplied by the maintainer) changed the audited path-injectivity claim at G6 from Fail to Open with a conditional refutation; stated the restricted domain and codomain behind bijectivity claims for region maps; attributed the closed-curve condition on $M$ to the pinned source; classified a selected chain as an index; and reworded the kernel entry. No route verdict changed. The Phase 0A, 0B and 0C records, tables and attributions above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying typing and the elementary observations marked L.
