@@ -2513,6 +2513,7 @@ class Rcds010Phase0ATests(unittest.TestCase):
         cls.addClassCleanup(shutil.rmtree, cls.out.parent)
         b.build(cls.repo, cls.out)
         cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        cls.source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
 
     def test_planning_status_and_navigation(self) -> None:
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
@@ -2525,18 +2526,34 @@ class Rcds010Phase0ATests(unittest.TestCase):
         for row in rows:
             self.assertIn("Planned (lifecycle)", row)
             self.assertIn("not independently reviewed (review status)", row)
+        self.assertIn("seven active investigations", home)
+        self.assertNotIn("eight active investigations", home)
+        self.assertIn("RCDS-008, RCDS-009 and RCDS-010 are planning-only", status)
         self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
 
     def test_three_route_cap_and_source_boundaries(self) -> None:
         text = " ".join(self.html.split())
         for route in (
             "A1 — primitive temporal/causal order",
-            "A2 — histories with supplied time",
-            "A3 — opposition/duality control",
+            "A2 — histories with supplied time parameter",
+            "A3 — opposition/orthocomplement control",
         ):
             self.assertIn(route, text)
+        self.assertEqual(
+            ["A1", "A2", "A3"],
+            re.findall(r"^\| \*\*(A[1-3]) —", self.source, re.M),
+        )
         self.assertIn("The three-route cap is exhausted.", text)
         self.assertIn("No second edition or additional primary work was checked.", text)
+        for url in (
+            "https://mathweb.ucsd.edu/~dmeyer/research/publications/SpacetimeCausalSet/SpacetimeCausalSet.pdf",
+            "https://arxiv.org/abs/gr-qc/9304006v3",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119953/",
+        ):
+            self.assertIn(url, self.source)
+        self.assertIn("Source access ledger", self.source)
+        self.assertIn("bare, nonempty orthoset", self.source)
+        self.assertIn("real-parameter history formulation", self.source)
         self.assertIn("No route passes G3 for the hypothesis as posed.", text)
         self.assertIn("not an impossibility result", text)
         self.assertIn("RCDS-009's inaccessible Ganter–Wille book route", text)
@@ -2556,6 +2573,19 @@ class Rcds010Phase0ATests(unittest.TestCase):
             "no Phase 1 authorization",
         ):
             self.assertIn(limit, text)
+        self.assertIn("**supplied** describes primitive data; it is not a pass", self.source)
+        self.assertIn("Documented control", text)
+        self.assertNotIn("Pass as provenance control", text)
+        self.assertIn("G5–G7 remain deferred", text)
+        for control in (
+            "Antichain causal-set control",
+            "Zero-dynamics history control",
+            "Empty-orthogonality control",
+            "Inequality-orthogonality control",
+            "RCDS-004 is not imported",
+            "RCDS-007 is not imported",
+        ):
+            self.assertIn(control, text)
 
     def test_citations_and_internal_links(self) -> None:
         references = (self.out / "references.html").read_text(encoding="utf-8")
