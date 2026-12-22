@@ -732,7 +732,7 @@ class LivingPreprintTests(unittest.TestCase):
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         for link in ("rcds-008-preliminary-definitions.html", "rcds-009-preliminary-definitions.html"):
             self.assertIn(f'href="docs/{link}"', homepage)
-        self.assertIn("planning-only, not independently reviewed. Neither has a selected target.", homepage)
+        self.assertIn("planning-only and not independently reviewed; none has a selected target.", homepage)
         self.assertIn("A2 as author exposition (not primary proof authority or a substitute book check)", status)
         self.assertIn("A3 as the complementary orthoset research-article route", status)
         approval = "https://github.com/cdcavell/RCDS/issues/235#issuecomment-7923120964"
@@ -743,7 +743,7 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("not an exception to the infrastructure freeze", status)
         index = (self.out / "docs/investigations/index.html").read_text(encoding="utf-8")
         self.assertIn('href="../rcds-009-preliminary-definitions.html"', index)
-        self.assertIn("neither has an authoritative investigation record or selected target", index)
+        self.assertIn("none has an authoritative investigation record or selected target", index)
         phase = planning.split(f'id="{anchor}"', 1)[1].split(
             'id="phase-0b-exact-planning-vocabulary-and-primitive-ledger-issue-237"', 1
         )[0]
@@ -2498,6 +2498,69 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertFalse((self.out / "docs" / "_reviewer-outreach").exists())
 
     def test_internal_links_and_anchors_resolve(self) -> None:
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+class Rcds010Phase0ATests(unittest.TestCase):
+    """Issues #253/#254: publish the bounded planning record without activation."""
+
+    PAGE = "docs/rcds-010-preliminary-definitions.html"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+
+    def test_planning_status_and_navigation(self) -> None:
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        index = (self.out / "docs" / "investigations" / "index.html").read_text(encoding="utf-8")
+        for text in (status, home, index):
+            self.assertIn("rcds-010-preliminary-definitions.html", text)
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-010</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle)", row)
+            self.assertIn("not independently reviewed (review status)", row)
+        self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
+
+    def test_three_route_cap_and_source_boundaries(self) -> None:
+        text = " ".join(self.html.split())
+        for route in (
+            "A1 — primitive temporal/causal order",
+            "A2 — histories with supplied time",
+            "A3 — opposition/duality control",
+        ):
+            self.assertIn(route, text)
+        self.assertIn("The three-route cap is exhausted.", text)
+        self.assertIn("No second edition or additional primary work was checked.", text)
+        self.assertIn("No route passes G3 for the hypothesis as posed.", text)
+        self.assertIn("not an impossibility result", text)
+        self.assertIn("RCDS-009's inaccessible Ganter–Wille book route", text)
+
+    def test_gates_and_stopping_point(self) -> None:
+        text = " ".join(self.html.split())
+        for gate in ("G1 — antecedent primitive provenance", "G2 — typed static configuration",
+                     "G3 — additional determination or selection", "G4 — order, direction and interpretation",
+                     "G5 — reference comparisons", "G6 — reading, order and recurrence",
+                     "G7 — boundary terminology", "G8 — prior art and claim scope"):
+            self.assertIn(gate, text)
+        for limit in (
+            "Phase 0B",
+            "has not begun and requires this scoped Phase 0A pull request",
+            "No source establishes that fundamental time contains intrinsic opposing principles",
+            "no C0/no-fit disposition",
+            "no Phase 1 authorization",
+        ):
+            self.assertIn(limit, text)
+
+    def test_citations_and_internal_links(self) -> None:
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        for key in ("bombelli1987causalset", "hartle1995spacetime", "vetterlein2022orthosets"):
+            self.assertIn(f'id="{key}"', references)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
