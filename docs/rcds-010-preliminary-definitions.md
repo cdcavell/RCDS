@@ -984,3 +984,49 @@ The synthesis packet covers all seven routes and all eight gates, and is ready f
 No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. No outreach, review packet, review issue, tag, release or project is created. The seven active mathematical reviews (#21, #89, #104, #122, #141, #187 and #204), the two Phase 0 reviews (#232 and #250), umbrella #207 and the publication gates #23 and #134 are unchanged.
 
 **Attribution and revision:** 2026-12-22, Phase 0E (#258), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. The Phase 0A–0D records, tables and attributions above are unchanged, and no gate verdict is changed. A review follow-up to PR #264 (review drafted by OpenAI ChatGPT, posted by the maintainer) restored source support as a requirement in R6 and in the reconsideration criteria, as #258 asks; limited the central gap and the option 2 rationale to the checked statements; and described comparability as constructed from the order. A second follow-up (review generated with Meta AI, supplied by the maintainer) completed the A1 and A3 ledger inputs; stated the gap and R4 as a joint output; corrected the fixed-point rationale, since closed subsets are fixed objects of closure on the subset poset; separated the unverified A3 page numbers from the exact locators; limited the stop rule to the same claim; and stated what the dependence test holds fixed. The recommendation and all verdicts are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying the synthesis, the compatibility assessments and the observations marked L.
+
+## Maintainer decision: C0, no suitable bounded target (issue #259)
+
+**Decision date:** 2026-12-22. **Lifecycle:** Planned. **Review:** not independently reviewed. **Phase 0:** complete, as a bounded, access-limited literature and definition audit only.
+
+Christopher D. Cavell expressly selected **option 1 of [#259](https://github.com/cdcavell/RCDS/issues/259): C0, no suitable bounded target**. The selection was made in answer to a direct question that named the packet's merge commit. The question listed options 1, 2, 3 and 5, and said that option 4 was left out because no route passes the checklist but could be chosen by reply. The selection was not inferred from the packet's recommendation, its merge or an earlier C0. The recommendation and the “decision pending” wording above are kept as the historical preparation for this entry.
+
+C0 is an administrative disposition: no reproduction target is selected. It is not a proof that the hypothesis is impossible, not evidence that time is emergent, and not evidence that time is fundamental.
+
+### Pinned decision basis
+
+The decision rests on the [Phase 0E packet](#phase-0e-rcds-compatibility-literature-synthesis-and-bounded-decision-packet-issue-258), merged in [PR #264](https://github.com/cdcavell/RCDS/pull/264) at commit [`329e0dca1a4f6e2f619b7e2f92e765fb39543056`](https://github.com/cdcavell/RCDS/blob/329e0dca1a4f6e2f619b7e2f92e765fb39543056/docs/rcds-010-preliminary-definitions.md#phase-0e-rcds-compatibility-literature-synthesis-and-bounded-decision-packet-issue-258). All five bounded stages are closed and merged:
+
+| Stage | Pull request | Merge commit |
+| --- | --- | --- |
+| 0A [#254](https://github.com/cdcavell/RCDS/issues/254) | [PR #260](https://github.com/cdcavell/RCDS/pull/260) | `44ff382ac3744d3eadba74c57ad39c17c28a87e8` |
+| 0B [#255](https://github.com/cdcavell/RCDS/issues/255) | [PR #261](https://github.com/cdcavell/RCDS/pull/261) | `b39ecee4192bad7b7c7dbeb30be3313b2944e223` |
+| 0C [#256](https://github.com/cdcavell/RCDS/issues/256) | [PR #262](https://github.com/cdcavell/RCDS/pull/262) | `7e3dcb4f2ecb1a0cdd74b8125a43ed2c6165e8c4` |
+| 0D [#257](https://github.com/cdcavell/RCDS/issues/257) | [PR #263](https://github.com/cdcavell/RCDS/pull/263) | `123baf97a91104cdfd74d9422e64f87231b46b90` |
+| 0E [#258](https://github.com/cdcavell/RCDS/issues/258) | [PR #264](https://github.com/cdcavell/RCDS/pull/264) | `329e0dca1a4f6e2f619b7e2f92e765fb39543056` |
+
+The packet's [source and access limits](#pinned-records-and-access-limits), [primitive and choice ledger](#reconciled-primitive-and-choice-ledger), [eight-gate synthesis](#eight-gate-synthesis), [compatibility table](#compatibility-with-the-rcds-programme) and [eligibility checklist](#eligibility-checklist-for-a-future-bounded-target) govern this decision. They were read for consistency with option 1, not audited again. No source was opened, nothing was computed and no verdict is changed.
+
+### Rationale and scope
+
+- **Antecedent and target.** Declared time and any opposition are antecedent inputs or are determined by them. The hypothesis needs a further output that the two determine jointly. No checked passage in the seven routes states one.
+- **Gates.** All seven routes stay Open at G1–G3, G5 and G7. G6 is Open for the two A1 routes and the A2 parameterized histories, and N/A for the four routes that declare no time. G4 and G8 pass in scope only. No route meets checklist rows R3–R8 together.
+- **Named targets.** Five of the ten fail G3 as presented. The other five stay Open and are not refuted; none was proposed, for the reasons in the packet.
+- **Compatibility.** Open: conditional contacts with RCDS-004, RCDS-006 and RCDS-007, and no material fit identified with RCDS-002, RCDS-003, RCDS-005 or the working formulation. The audit found no conflict that forces separation, and no separate project is recommended.
+- **Access limits that stay on record.** A1 pp. 523–524 and its cited reconstruction results, the A2 path class and path-integral constructions, the later A3 results and the A3 printed page numbers are unread or unchecked, as the packet states. The Ganter–Wille check inherited from RCDS-009 is unresolved and is not reopened. Whether unread material bears on the hypothesis is not known.
+
+### Stop rule and reconsideration
+
+The bounded Phase 0 work ends here. No further source, reformulation or phase is authorized. RCDS-010 is not retired. It may be reconsidered only through a separate maintainer authorization and a new bounded proposal that meets the packet's [stop rule and four reconsideration criteria](#recommendation-and-decision-options-for-259): one structure with declared time and an opposition datum of stated law and provenance; one joint output that passes R4 under declared comparisons; one precise property supported by a checked source, with a failure criterion; and a targeted prior-art check with a stop rule. Activation would then need its own express decision, an authoritative investigation record and agreed proof obligations.
+
+### Independent review assessment (proposal only)
+
+A specialized literature and methodology review appears warranted, because every Phase 0 stage was prepared with AI assistance and none has been independently reviewed. A packet would most usefully cover the arguments marked L, the ten target verdicts, the G6 change to N/A and the compatibility table. This is a proposal for separate maintainer authorization. No packet or review issue is created and no outreach is made here. Umbrella [#207](https://github.com/cdcavell/RCDS/issues/207) and the nine existing reviews (#21, #89, #104, #122, #141, #187, #204, #232 and #250) are unchanged.
+
+### Closure and boundaries
+
+The parent [#253](https://github.com/cdcavell/RCDS/issues/253) and [#259](https://github.com/cdcavell/RCDS/issues/259) close together when the pull request with this entry merges. Closure completes the bounded planning only. It is not validation, target selection or activation.
+
+There is no authoritative investigation record, proof obligation, computation, engine or laboratory work, new infrastructure, finding, novelty claim, physical prediction or interpretation, preprint revision, tag, release, milestone transition or project creation. Publication gates #23 and #134 and the outreach limits are unchanged.
+
+**Attribution:** 2026-12-22, decision made by Christopher D. Cavell; entry drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. The Phase 0A–0E text above is unchanged. The maintainer's approval completes the planning phase; it is not independent expert review or mathematical validation.
