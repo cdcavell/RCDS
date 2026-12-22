@@ -3719,8 +3719,17 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertIn("issues/276", decision)
         packet = (self.out / page).read_text(encoding="utf-8")
         for phrase in (pin, "issues/276", "issues/207", "G1–G8", "17 scoped",
-                       "not independently reviewed"):
+                       "not independently reviewed", "Definition 1 pp. 6–7",
+                       "Do not post private contact details", "do not satisfy #276"):
             self.assertIn(phrase, packet)
+        # Every pinned section link must name one heading of the planning record.
+        planning = (self.out / self.PAGE).read_text(encoding="utf-8")
+        pinned = f"https://github.com/cdcavell/RCDS/blob/{pin}/docs/rcds-011-preliminary-definitions.md"
+        anchors = {part.split('"', 1)[0] for part in packet.split(f'href="{pinned}#')[1:]}
+        self.assertGreaterEqual(len(anchors), 14)
+        for anchor in anchors:
+            self.assertEqual(1, planning.count(f'id="{anchor}"'), anchor)
+        self.assertIn(html.escape(b.PAGE_DESCRIPTIONS["docs/rcds-011-planning-review-packet.md"]), packet)
         for path in ("index.html", "research-status.html", "docs/independent-review.html", self.PAGE):
             self.assertIn("rcds-011-planning-review-packet.html",
                           (self.out / path).read_text(encoding="utf-8"))
@@ -3731,6 +3740,8 @@ class Rcds011Phase0Tests(unittest.TestCase):
         outreach = (self.repo / "docs/_reviewer-outreach/README.md").read_text(encoding="utf-8")
         self.assertIn("eleven open underlying review issues", outreach)
         self.assertIn("issues/276", outreach)
+        for name in ("invitations.md", "engagement-log.md"):
+            self.assertIn("#276", (self.repo / "docs/_reviewer-outreach" / name).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
