@@ -8,6 +8,14 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-11] - 2026-12-22
+
+RCDS-010 and RCDS-011 completed bounded planning and independent methodology review preparation. RCDS-010 ended with C0, no suitable bounded target among the seven audited routes and ten named targets; declared time and opposition do not establish a jointly determined further output, and source-access limits remain. RCDS-011 ended with Revise/defer after Phases 0–5; temporal comparison is not applicable within the fixed D1–D5 model, and the single Phase 2 acyclicity quotient candidate remains unselected and unactivated. RCDS-008–011 remain Planned and not independently reviewed. Living preprint revision 23, GitHub Pages and the local Interactive Laboratory now present the four planning dispositions and review routes; the three recorded RCDS-011 Boolean tables are read-only controls, not new computations. All seven mathematical reviews and four separate methodology reviews remain open under coordination #207; no findings are accepted, and no new activation, proof obligation, physical claim, actual reviewer outreach or finalized paper is authorized.
+
+### Changed
+
+- Release preparation: set repository version to `0.0.0-alpha-11`, synchronize the two affected project-reference lock-file ranges, promote accumulated changes from `[Unreleased]`, and align README and roadmap with the current planning and review dispositions. No tag, GitHub Release, Zenodo archival, milestone transition or new mathematical result is established by this preparation. Prepared with AI assistance (OpenAI ChatGPT) at the maintainer’s request.
+
 - Synchronize GitHub Pages, living preprint revision 23 and the Interactive Laboratory with RCDS-008–011 planning dispositions after merged PR #277. Added status summaries, review routing and the three recorded RCDS-011 Boolean planning tables (read-only, with their domains and limitations), with pinned planning evidence; seven computational explorers and all existing review gates remain unchanged. No new research, activation, calculation, finding or independent review. Prepared with AI assistance (OpenAI ChatGPT) at the maintainer’s request. A review follow-up in PR #278 restored the homepage count of summarized investigations and aligned the RCDS-011 temporal wording with the recorded decision (AI assistance: Anthropic Claude). A further PR #278 review clarified the Boolean table captions, determination criterion and read-only boundary, linked the tables from the homepage and strengthened row-by-row regression checks (AI assistance: OpenAI ChatGPT).
 
 - RCDS-011 final planning disposition (issue #269): recorded the maintainer-approved Revise/defer decision after PR #275, retaining the title, Planned lifecycle and unactivated acyclicity candidate; temporal comparison remains not applicable in the fixed model. Added the commit-pinned independent Phases 0–5 methodology review packet and separate issue #276 under #207; planning issue #269 closes as completed on merge. All previous C0 decisions and review gates retained. No independent validation, new source, finding, activation, further research or outreach authorized. Prepared with AI assistance (OpenAI ChatGPT) at the maintainer’s request. A review follow-up in PR #277 added to the packet the source passages behind D1–D5, section links, starting parts and submission limits, and completed the page description, invitation, engagement-log and roadmap routing (AI assistance: Anthropic Claude). A further review clarified the local minimum graph size, single-view and truncation access boundaries, unexecuted candidate status and separate decision-revision reporting (AI assistance: OpenAI ChatGPT).
@@ -356,7 +364,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-10...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-11...HEAD
+[0.0.0-alpha-11]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-10...v0.0.0-alpha-11
 [0.0.0-alpha-10]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-9...v0.0.0-alpha-10
 [0.0.0-alpha-9]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-8...v0.0.0-alpha-9
 [0.0.0-alpha-8]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-7...v0.0.0-alpha-8
