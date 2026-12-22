@@ -2315,6 +2315,90 @@ class IndependentReviewTests(unittest.TestCase):
         for linked_page in (page, planning_page, "docs/independent-review.html", "research-status.html"):
             assert_internal_links_resolve(self, self.out, linked_page)
 
+    def test_rcds010_phase0_review_packet(self) -> None:
+        page = "docs/rcds-010-phase-0-review-packet.html"
+        packet = (self.out / page).read_text(encoding="utf-8")
+        pin = "f2785ae6e0f43d32c62c36768b16e2e54311cc5c"
+        pinned = f"https://github.com/cdcavell/RCDS/blob/{pin}/docs/rcds-010-preliminary-definitions.md"
+        planning_page = "docs/rcds-010-preliminary-definitions.html"
+        planning = (self.out / planning_page).read_text(encoding="utf-8")
+        for anchor in (
+            "alternative-types-for-a-primitive-temporal-structure",
+            "audited-claims",
+            "compatibility-with-the-rcds-programme",
+            "configuration-determination-and-degrees-of-freedom",
+            "configurations-states-admissibility-and-vantages",
+            "controls-and-unresolved-later-gate-questions",
+            "eight-gate-synthesis",
+            "eligibility-checklist-for-a-future-bounded-target",
+            "evidence-and-convention-key",
+            "evidence-used-in-phase-0c",
+            "evidence-used-in-phase-0d",
+            "failure-and-open-route-audit",
+            "maintainer-decision-c0-no-suitable-bounded-target-issue-259",
+            "named-target-for-each-route",
+            "phase-0e-rcds-compatibility-literature-synthesis-and-bounded-decision-packet-issue-258",
+            "pinned-records-and-access-limits",
+            "polarity-and-opposition-types",
+            "primitive-and-choice-ledger",
+            "protocol-for-comparing-vantages-and-representations",
+            "reading-ledger-by-route",
+            "recommendation-and-decision-options-for-259",
+            "reconciled-primitive-and-choice-ledger",
+            "search-access-and-stop-record",
+            "source-access-ledger",
+            "source-register",
+            "what-the-earlier-outcomes-do-and-do-not-imply",
+            "when-does-opposition-carry-indispensable-information",
+        ):
+            self.assertIn(f'href="{pinned}#{anchor}"', packet)
+            self.assertEqual(1, planning.count(f'id="{anchor}"'), anchor)
+        for fragment in (
+            "Planned (lifecycle), not independently reviewed (review status)",
+            "No authoritative investigation record exists", "no new source check, proof audit or mathematical validation",
+            "It does not establish that the hypothesis is impossible, that time is fundamental or that time is emergent",
+            "Pp. 523–524 and the cited reconstruction results are unread", "Ganter–Wille is not an RCDS-010 source",
+            "Only technically informed independent human coverage satisfies #266",
+            "dated planning-record supplement", "Issue #266 stays open until qualifying coverage and reconciliation",
+            "Actual outreach requires separate maintainer authorization", "Anthropic Claude",
+        ):
+            self.assertIn(fragment, packet)
+        # The crosswalk must repeat the recorded verdicts, not restate them from memory.
+        def table(html: str, start: str) -> list[list[str]]:
+            body = html.split(start, 1)[1].split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+            return [[re.sub(r"<[^>]+>", "", cell).strip() for cell in re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)]
+                    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", body, re.S)]
+        matrix = {row[0]: row[1:] for row in table(planning, 'id="eight-gate-synthesis"')}
+        crosswalk = table(packet, 'id="route-coverage-crosswalk"')
+        self.assertEqual(Rcds010Phase0BTests.ROUTES, [row[0] for row in crosswalk])
+        for route, verdicts, _ in crosswalk:
+            recorded = {}
+            for part in verdicts.split("; "):
+                gates, verdict = part.rsplit(" ", 1)
+                for item in gates.split(", "):
+                    first, *last = [int(number) for number in re.findall(r"\d", item)]
+                    for number in range(first, (last or [first])[0] + 1):
+                        recorded[number] = verdict
+            self.assertEqual(matrix[route], [recorded[number] for number in range(1, 9)], route)
+        self.assertIn(f'href="https://github.com/cdcavell/RCDS/commit/{pin}"', packet)
+        for issue in (207, 266):
+            self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{issue}"', packet)
+        self.assertIn('href="rcds-010-phase-0-review-packet.html#how-to-submit-a-review"', self.html)
+        self.assertIn('href="rcds-010-phase-0-review-packet.html"', planning)
+        for linked_page in ("research-status.html", "index.html"):
+            self.assertIn(f'href="{page}"', (self.out / linked_page).read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertFalse((self.out / "docs/investigations/RCDS-010.html").exists())
+        outreach = self.repo / "docs" / "_reviewer-outreach"
+        plan = (outreach / "README.md").read_text(encoding="utf-8")
+        row = next(line for line in plan.splitlines() if line.startswith("| RCDS-010 "))
+        self.assertIn(pin, row)
+        self.assertIn("issues/266", row)
+        self.assertIn("none for RCDS-010 by #266", plan)
+        self.assertIn("issues/266", (outreach / "engagement-log.md").read_text(encoding="utf-8"))
+        for linked_page in (page, planning_page, self.PAGE, "research-status.html", "index.html"):
+            assert_internal_links_resolve(self, self.out, linked_page)
+
     def test_rcds009_phase0_review_packet(self) -> None:
         page = "docs/rcds-009-phase-0-review-packet.html"
         packet = (self.out / page).read_text(encoding="utf-8")
