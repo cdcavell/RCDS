@@ -2528,6 +2528,8 @@ class Rcds010Phase0ATests(unittest.TestCase):
             self.assertIn("not independently reviewed (review status)", row)
         self.assertIn("seven active investigations", home)
         self.assertNotIn("eight active investigations", home)
+        self.assertNotIn("eight active investigations", status)
+        self.assertNotIn("merge pending", status.lower())
         self.assertIn("RCDS-008, RCDS-009 and RCDS-010 are planning-only", status)
         self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
 
@@ -2554,7 +2556,7 @@ class Rcds010Phase0ATests(unittest.TestCase):
         self.assertIn("Source access ledger", self.source)
         self.assertIn("bare, nonempty orthoset", self.source)
         self.assertIn("real-parameter history formulation", self.source)
-        self.assertIn("No route passes G3 for the hypothesis as posed.", text)
+        self.assertIn("No route passes adapted G3 for the hypothesis as posed.", text)
         self.assertIn("not an impossibility result", text)
         self.assertIn("RCDS-009's inaccessible Ganter–Wille book route", text)
 
@@ -2567,7 +2569,8 @@ class Rcds010Phase0ATests(unittest.TestCase):
             self.assertIn(gate, text)
         for limit in (
             "Phase 0B",
-            "has not begun and requires this scoped Phase 0A pull request",
+            "requires the merged Phase 0A record plus separate maintainer instruction",
+            "merge alone does not begin Phase 0B",
             "No source establishes that fundamental time contains intrinsic opposing principles",
             "no C0/no-fit disposition",
             "no Phase 1 authorization",
@@ -2579,18 +2582,41 @@ class Rcds010Phase0ATests(unittest.TestCase):
         self.assertIn("G5–G7 remain deferred", text)
         for control in (
             "Antichain causal-set control",
-            "Zero-dynamics history control",
+            "Constant-path control",
             "Empty-orthogonality control",
             "Inequality-orthogonality control",
             "RCDS-004 is not imported",
             "RCDS-007 is not imported",
         ):
             self.assertIn(control, text)
+        crosswalk = self.source.split("### Initial G1–G4/G8 crosswalk", 1)[1].split(
+            "No route passes adapted G3", 1
+        )[0]
+        expected = {
+            "A1 causal set": ("Documented control", "Open", "Open", "Documented distinction", "Known primary control"),
+            "A2 parameterized histories": (
+                "Documented control", "Documented control", "Open", "Documented distinction", "Known primary control"
+            ),
+            "A3 bare orthoset": ("Documented control", "Open", "Open", "Documented distinction", "Known primary control"),
+        }
+        rows = {}
+        for line in crosswalk.splitlines():
+            if not line.startswith("| A"):
+                continue
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            rows[cells[0]] = tuple(re.search(
+                r"\*\*(Documented control|Open|Documented distinction|Known primary control)", cell
+            ).group(1) for cell in cells[1:])
+        self.assertEqual(expected, rows)
 
     def test_citations_and_internal_links(self) -> None:
         references = (self.out / "references.html").read_text(encoding="utf-8")
         for key in ("bombelli1987causalset", "hartle1995spacetime", "vetterlein2022orthosets"):
             self.assertIn(f'id="{key}"', references)
+        hartle = re.search(r'<li id="hartle1995spacetime">(.*?)</li>', references, re.S).group(1)
+        self.assertIn("Spacetime Quantum Mechanics and the Quantum Mechanics of Spacetime", hartle)
+        self.assertIn("https://arxiv.org/abs/gr-qc/9304006v3", hartle)
+        self.assertIn("(1995)", hartle)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
