@@ -3127,7 +3127,7 @@ class Rcds010Phase0DTests(unittest.TestCase):
 
 
 class Rcds010Phase0ETests(unittest.TestCase):
-    """Issue #258: compatibility audit and decision packet, with the decision still pending."""
+    """Issue #258: compatibility audit and decision packet, written while the decision was pending."""
 
     PAGE = "docs/rcds-010-preliminary-definitions.html"
     ANCHOR = "phase-0e-rcds-compatibility-literature-synthesis-and-bounded-decision-packet-issue-258"
@@ -3140,8 +3140,9 @@ class Rcds010Phase0ETests(unittest.TestCase):
         b.build(cls.repo, cls.out)
         cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
         source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
-        cls.history, cls.source = source.split("## Phase 0E —", 1)
-        phase = cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split("</article>", 1)[0]
+        cls.history, supplement = source.split("## Phase 0E —", 1)
+        cls.source = supplement.split("## Maintainer decision:", 1)[0]
+        phase = cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split('id="maintainer-decision-', 1)[0]
         cls.phase = " ".join(phase.split())
 
     # The table reader is the same for every phase; it reads self.phase.
@@ -3160,12 +3161,9 @@ class Rcds010Phase0ETests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("decision pending", row)
-            self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', row)
+        self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', status)
         self.assertIn("At the Phase 0D disposition, Phase 0E (", status)
-        self.assertIn("the recommendation is not approved, and no disposition is recorded", status)
-        for name in ("research-status.html", "index.html", "docs/investigations/index.html"):
-            self.assertIn("the separate maintainer disposition is pending", (self.out / name).read_text(encoding="utf-8"))
+        self.assertIn("the recommendation was not approved, and no disposition was recorded", status)
         changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
         self.assertIn("RCDS-010 Phase 0E (issue #258)", changelog)
 
@@ -3259,6 +3257,78 @@ class Rcds010Phase0ETests(unittest.TestCase):
             "This supplement is not independent mathematical or literature review",
         ):
             self.assertIn(flag, self.phase)
+        for name in (self.PAGE, "research-status.html", "index.html"):
+            assert_internal_links_resolve(self, self.out, name)
+
+
+class Rcds010DecisionTests(unittest.TestCase):
+    """Issue #259: the maintainer's C0 disposition, pinned to the merged Phase 0E packet."""
+
+    PAGE = "docs/rcds-010-preliminary-definitions.html"
+    ANCHOR = "maintainer-decision-c0-no-suitable-bounded-target-issue-259"
+    PACKET = "329e0dca1a4f6e2f619b7e2f92e765fb39543056"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
+        cls.history, cls.source = source.split("## Maintainer decision:", 1)
+        decision = cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split("</article>", 1)[0]
+        cls.decision = " ".join(decision.split())
+
+    def test_decision_status_and_navigation(self) -> None:
+        self.assertEqual(1, self.html.count(f'id="{self.ANCHOR}"'))
+        for flag in (
+            "Lifecycle:</strong> Planned.", "Review:</strong> not independently reviewed.",
+            "option 1 of", "C0, no suitable bounded target", "was not inferred from the packet's recommendation",
+        ):
+            self.assertIn(flag, self.decision)
+        self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-010</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("Phase 0 complete (C0: no suitable bounded target)", row)
+            self.assertNotIn("decision pending", row)
+            self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', row)
+        for name in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            text = (self.out / name).read_text(encoding="utf-8")
+            self.assertIn("the maintainer disposition is C0, no suitable bounded target", text)
+            self.assertNotIn("the separate maintainer disposition is pending", text)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        self.assertIn("RCDS-010 Phase 0 maintainer decision (issue #259)", changelog)
+
+    def test_packet_is_pinned_and_history_is_preserved(self) -> None:
+        self.assertIn(f"/blob/{self.PACKET}/docs/rcds-010-preliminary-definitions.md#phase-0e-", self.source)
+        for issue, pull, commit in (
+            (254, 260, "44ff382ac3744d3eadba74c57ad39c17c28a87e8"),
+            (255, 261, "b39ecee4192bad7b7c7dbeb30be3313b2944e223"),
+            (256, 262, "7e3dcb4f2ecb1a0cdd74b8125a43ed2c6165e8c4"),
+            (257, 263, "123baf97a91104cdfd74d9422e64f87231b46b90"),
+            (258, 264, self.PACKET),
+        ):
+            row = next(line for line in self.source.splitlines() if line.endswith(f"| `{commit}` |"))
+            self.assertIn(f"/issues/{issue})", row)
+            self.assertIn(f"/pull/{pull})", row)
+        self.assertIn("**Recommendation: option 1, C0. Not yet approved; decision pending.**", self.history)
+
+    def test_scope_limits_and_reconsideration(self) -> None:
+        for flag in (
+            "It is not a proof that the hypothesis is impossible, not evidence that time is emergent, "
+            "and not evidence that time is fundamental",
+            "no verdict is changed", "RCDS-010 is not retired", "Stop rule and reconsideration",
+            "through a separate maintainer authorization and a new bounded proposal",
+            "Whether unread material bears on the hypothesis is not known",
+            "This is a proposal for separate maintainer authorization",
+            "It is not validation, target selection or activation", "Anthropic Claude",
+            "it is not independent expert review or mathematical validation",
+        ):
+            self.assertIn(flag, self.decision)
         for name in (self.PAGE, "research-status.html", "index.html"):
             assert_internal_links_resolve(self, self.out, name)
 
