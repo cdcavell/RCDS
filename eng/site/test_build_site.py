@@ -3494,7 +3494,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("Phase 1 continuation checkpoint pending", row)
+            self.assertIn("Phase 2 continuation checkpoint pending", row)
         self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
         self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
 
@@ -3559,7 +3559,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
 
 
     def test_phase1_source_budget_and_declared_signature(self) -> None:
-        phase = self.source.split("## Phase 1: Internal vantage and admissible observation", 1)[1]
+        phase = self.source.split("## Phase 1: Internal vantage and admissible observation", 1)[1].split("\n## Phase 2:", 1)[0]
         self.assertEqual(["S-A", "S-B", "S-C"], re.findall(r"^\| (S-[ABC]) —", phase, re.M))
         for key in ("yamashitakameda1996anonymous", "malament1977observational", "breuer1995selfmeasurement"):
             self.assertIn("[@" + key + "]", phase)
@@ -3579,9 +3579,31 @@ class Rcds011Phase0Tests(unittest.TestCase):
         ):
             self.assertIn(phrase, phase)
         self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
-        self.assertIn("Phase 1 internal vantage definitions", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 1, 2026-12-22", (self.out / "research-status.html").read_text(encoding="utf-8"))
         self.assertIn("RCDS-011 Phase 1 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
         self.assertIn("Phase 1: Internal vantage", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+    def test_phase2_fixed_model_candidate_and_gates(self) -> None:
+        phase = self.source.split("## Phase 2: Structural distinguishability", 1)[1]
+        self.assertIn("6683de3eb260a5fec378b8b5ed57e549d4681517", phase)
+        self.assertIn("Retain D1–D5 verbatim", phase)
+        self.assertEqual(1, phase.count("### One proposed reproduction candidate"))
+        for phrase in (
+            "Structural equivalence, determination and reconstruction",
+            "Set of distinct complete views", "Multiset of all complete views",
+            "descendant subtree", "identical endpoint descriptors",
+            "Theorem 6 with footnote 11", "same manuscript",
+            "two equal-port loops", "no remaining loop", "invariant under D4 pointed graph isomorphisms",
+            "A failed quotient formula alone does not logically refute identifiability",
+            "Reproduction and proof remain open", "Merge does not authorize Phase 3 or activation",
+        ):
+            self.assertIn(phrase.lower(), phase.lower())
+        self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
+        self.assertIn("Phase 2 continuation checkpoint pending", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 2 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+        self.assertIn("Phase 2: Structural distinguishability", self.html)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
