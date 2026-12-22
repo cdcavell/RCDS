@@ -3494,7 +3494,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("final maintainer disposition pending", row)
+            self.assertIn("Revise/defer approved", row)
         self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
         self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
 
@@ -3674,7 +3674,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
 
 
     def test_phase5_synthesis_disposition_and_gates(self) -> None:
-        phase = self.source.split("## Phase 5: Temporal interpretation and synthesis", 1)[1]
+        phase = self.source.split("## Phase 5: Temporal interpretation and synthesis", 1)[1].split("## Maintainer decision:", 1)[0]
         for pin in (
             "2795482103cfcdc7bcda4fac73e072eb44583b1b",
             "6683de3eb260a5fec378b8b5ed57e549d4681517",
@@ -3706,6 +3706,31 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertIn("RCDS-011 Phase 5 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
         self.assertIn("Phase 5: Temporal interpretation and synthesis", self.html)
         assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+    def test_maintainer_disposition_and_methodology_review(self) -> None:
+        page = "docs/rcds-011-planning-review-packet.html"
+        pin = "88bf7aab35df78aa94be72f29a6d1d95b478110e"
+        decision = self.source.split("## Maintainer decision:", 1)[1]
+        for phrase in ("Revise/defer", "Planned", "not independently reviewed",
+                       "not C0, retirement", "upon merge", "No actual outreach"):
+            self.assertIn(phrase, decision)
+        self.assertIn(pin, decision)
+        self.assertIn("issues/276", decision)
+        packet = (self.out / page).read_text(encoding="utf-8")
+        for phrase in (pin, "issues/276", "issues/207", "G1–G8", "17 scoped",
+                       "not independently reviewed"):
+            self.assertIn(phrase, packet)
+        for path in ("index.html", "research-status.html", "docs/independent-review.html", self.PAGE):
+            self.assertIn("rcds-011-planning-review-packet.html",
+                          (self.out / path).read_text(encoding="utf-8"))
+            assert_internal_links_resolve(self, self.out, path)
+        self.assertIn(f"<loc>{b.SITE_URL}{page}</loc>",
+                      (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, page)
+        outreach = (self.repo / "docs/_reviewer-outreach/README.md").read_text(encoding="utf-8")
+        self.assertIn("eleven open underlying review issues", outreach)
+        self.assertIn("issues/276", outreach)
 
 
 if __name__ == "__main__":
