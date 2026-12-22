@@ -98,6 +98,63 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("https://github.com/cdcavell/RCDS/issues/91", body, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task LandingPage_DistinguishesPlanningFromComputationalSpecimens()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+
+        Assert.Contains("Planning-only investigations", body, StringComparison.Ordinal);
+        Assert.Contains("No target is selected or activated", body, StringComparison.Ordinal);
+        Assert.Contains("Revise/defer is not C0", body, StringComparison.Ordinal);
+        foreach ((string number, int issue) in new[] { ("008", 232), ("009", 250), ("010", 266), ("011", 276) })
+        {
+            Assert.Contains($"id=\"rcds-{number}-planning\"", body, StringComparison.Ordinal);
+            Assert.Contains($"/Laboratory#rcds-{number}-planning", body, StringComparison.Ordinal);
+            Assert.Contains($"https://github.com/cdcavell/RCDS/issues/{issue}", body, StringComparison.Ordinal);
+            Assert.DoesNotContain($"/Laboratory/Rcds{number}", body, StringComparison.Ordinal);
+        }
+
+        Assert.Contains("acyclicity quotient candidate remains unselected and unactivated", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task LandingPage_ShowsThreeRecordedBooleanTables()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+        int start = body.IndexOf("id=\"rcds-011-boolean-tables\"", StringComparison.Ordinal);
+        int end = body.IndexOf("</section>", start, StringComparison.Ordinal);
+        string tables = body[start..end];
+        Assert.Equal(3, tables.Split("<table>", StringSplitOptions.None).Length - 1);
+        Assert.Contains("Table 1. Individual and joint separation", tables, StringComparison.Ordinal);
+        Assert.Contains("Table 2. Distinction of a fixed pair", tables, StringComparison.Ordinal);
+        Assert.Contains("Table 3. Compatible configurations and identifiable properties", tables, StringComparison.Ordinal);
+        // Separate the three tables, then check every recorded row in order, including the
+        // excluded valuation. Checking a few cells anywhere could miss a swapped or duplicated table.
+        string[] tableBodies = tables.Split("<tbody>", StringSplitOptions.None).Skip(1)
+            .Select(t => t.Split("</tbody>", StringSplitOptions.None)[0]).ToArray();
+        Assert.Equal(3, tableBodies.Length);
+        string[][] expectedRows =
+        [
+            ["0|0|Realized", "0|1|Realized", "1|0|Excluded", "1|1|Realized"],
+            ["0|0|0|1", "0|1|1|0", "1|0|1|0", "1|1|1|0"],
+            ["0|0|0|0", "0|1|1|0", "1|0|1|1", "1|1|0|1"],
+        ];
+        for (int i = 0; i < tableBodies.Length; i++)
+        {
+            string[] rows = tableBodies[i].Split("<tr>", StringSplitOptions.RemoveEmptyEntries)
+                .Where(r => r.Contains("<td>", StringComparison.Ordinal))
+                .Select(r => string.Join("|", r.Split("<td>", StringSplitOptions.None).Skip(1)
+                    .Take(i == 0 ? 3 : 4)
+                    .Select(c => c.Split("</td>", StringSplitOptions.None)[0])))
+                .ToArray();
+            Assert.Equal(expectedRows[i], rows);
+        }
+
+        Assert.Contains("if and only if every compatible model", tables, StringComparison.Ordinal);
+        Assert.Contains("if both values occur, the reading does not determine it", tables, StringComparison.Ordinal);
+        Assert.DoesNotContain("<form", tables, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("/Laboratory", "/Laboratory")]
     [InlineData("/Laboratory/Rcds005", "/Laboratory/Rcds005")]
@@ -120,7 +177,7 @@ public sealed class LaboratoryEndpointTests
         int end = body.IndexOf("</nav>", start, StringComparison.Ordinal);
         string navigation = body[start..end];
 
-        Assert.Equal(7, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
+        Assert.Equal(8, navigation.Split("name=\"laboratory-explorers\"", StringSplitOptions.None).Length - 1);
         const string rcds001 = ">RCDS-001 explorer</summary>";
         const string rcds002 = ">RCDS-002 explorer</summary>";
         const string rcds003 = ">RCDS-003 explorer</summary>";
@@ -135,6 +192,7 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains(rcds005, navigation, StringComparison.Ordinal);
         Assert.Contains(rcds006, navigation, StringComparison.Ordinal);
         Assert.Contains(rcds007, navigation, StringComparison.Ordinal);
+        Assert.Contains(">Planning only</summary>", navigation, StringComparison.Ordinal);
         Assert.True(navigation.IndexOf(rcds001, StringComparison.Ordinal) < navigation.IndexOf(rcds002, StringComparison.Ordinal));
         Assert.True(navigation.IndexOf(rcds002, StringComparison.Ordinal) < navigation.IndexOf(rcds003, StringComparison.Ordinal));
         Assert.True(navigation.IndexOf(rcds003, StringComparison.Ordinal) < navigation.IndexOf(rcds004, StringComparison.Ordinal));

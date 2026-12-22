@@ -392,7 +392,42 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 22, 2026-12-20", self.html)
+        self.assertIn("Revision 23, 2026-12-22", self.html)
+
+    def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="14-completed-planning-and-methodology-review-rcds-008011"', self.html)
+        for number, issue, suffix in (("008", 232, "phase-0"), ("009", 250, "phase-0"),
+                                      ("010", 266, "phase-0"), ("011", 276, "planning")):
+            packet = f"rcds-{number}-{suffix}-review-packet.html"
+            self.assertIn(f'href="../{packet}"', self.html)
+            self.assertIn(f'href="docs/{packet}"', homepage)
+            self.assertIn(f'https://github.com/cdcavell/RCDS/issues/{issue}', self.html)
+            self.assertIn(f'https://github.com/cdcavell/RCDS/issues/{issue}', homepage)
+            self.assertFalse((self.out / f"docs/investigations/RCDS-{number}.html").exists())
+        self.assertIn("Revise/defer", self.html)
+        self.assertIn("not impossibility theorems", self.html)
+        self.assertIn("no mathematical claim-evidence row", self.html)
+        self.assertIn("read-only planning summaries", homepage)
+        for heading in ("Table 1. Individual and joint separation",
+                        "Table 2. Distinction of a fixed pair",
+                        "Table 3. Compatible configurations and identifiable properties"):
+            self.assertIn(heading, self.html)
+        self.assertIn("No cross-investigation truth table is justified", self.html)
+        self.assertIn("historical hand-worked planning controls", self.html)
+
+    def test_rcds011_boolean_tables_match_the_record(self) -> None:
+        planning = (self.out / "docs/rcds-011-preliminary-definitions.html").read_text(encoding="utf-8")
+        record_section = planning.split('id="boolean-analysis"', 1)[1].split(
+            'id="tentative-vocabulary-and-proposed-phase-1-boundary"', 1)[0]
+        anchor = "141-rcds-011-boolean-analysis-three-recorded-planning-tables"
+        manuscript_section = self.html.split(f'id="{anchor}"', 1)[1].split(
+            'id="finalized-research-paper"', 1)[0]
+        record_tables = re.findall(r"<table>.*?</table>", record_section, re.S)
+        self.assertEqual(3, len(record_tables))
+        self.assertEqual(record_tables, re.findall(r"<table>.*?</table>", manuscript_section, re.S))
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
 
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
