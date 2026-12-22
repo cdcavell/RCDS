@@ -3243,6 +3243,8 @@ class Rcds010Phase0ETests(unittest.TestCase):
             "Recommendation: option 1, C0. Not yet approved; decision pending", "not an impossibility result",
             "No option is authorized by this packet", "Stop rule.", "Criteria for reconsideration.",
             "it selects nothing", "not a set of proof obligations", "Merge alone selects nothing",
+            "does not replace the source", "would first need a separately authorized change of this requirement",
+            "Whether the unread material bears on it is unresolved",
             "no C0, deferral, retirement, target or separate-project disposition is recorded for RCDS-010 yet",
         ):
             self.assertIn(flag, self.phase)
