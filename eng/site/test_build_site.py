@@ -3625,6 +3625,11 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "No RCDS-006 dimension bound or theorem applies",
             "The finite-depth limit is one-sided",
             "never confirm a cycle",
+            "of length $e$** ends",
+            "ordinary walk of length at most $k$",
+            "including immediate backtracking",
+            "independently of the proposed formula",
+            "proposed direct formula $\\chi$ remains conditional",
             "remains contingent on Phase 2 reproduction",
             "No second target", "Merge does not authorize Phase 4 or activation",
         ):
