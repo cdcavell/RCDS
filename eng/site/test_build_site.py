@@ -2830,10 +2830,11 @@ class Rcds010Phase0CTests(unittest.TestCase):
         "A1 faithful-embedding comparison (b)": ("Open", "Open", "Open", "Pass", "Pass"),
         "A2 generalized-theory level": ("Pass", "Open", "Open", "Pass", "Pass"),
         "A2 parameterized histories (a)": ("Open", "Open", "Open", "Pass", "Pass"),
-        "A2 parameterized histories (b)": ("Pass", "N/A", "Fail", "Pass", "Pass"),
+        "A2 parameterized histories (b)": ("Pass", "Fail", "Fail", "Pass", "Open"),
         "A3 bare orthoset": ("Pass", "Open", "Open", "Pass", "Pass"),
         "A3 lattice-first orthocomplementation": ("Pass", "Open", "Fail", "Pass", "Pass"),
-        "A3 conditional representation": ("Pass", "Open", "Fail", "Pass", "Pass"),
+        "A3 conditional representation (a)": ("Pass", "Open", "Fail", "Pass", "Pass"),
+        "A3 conditional representation (b)": ("Pass", "Open", "Fail", "Pass", "Pass"),
     }
 
     @classmethod
@@ -2910,9 +2911,9 @@ class Rcds010Phase0CTests(unittest.TestCase):
         self.assertEqual(self.TARGETS, verdicts)
         # The prose counts must agree with the G3 column.
         g3 = [cells[2] for cells in self.TARGETS.values()]
-        self.assertEqual((4, 5), (g3.count("Fail"), g3.count("Open")))
+        self.assertEqual((5, 5), (g3.count("Fail"), g3.count("Open")))
         for flag in (
-            "Four named targets fail G3. Five stay Open",
+            "Of the ten named targets, five fail G3 and five stay Open there",
             "All seven routes therefore stay Open at G1, G2 and G3",
             "a Pass for that narrow question, not for the RCDS-010 hypothesis",
             "The Phase 0B control verdicts are unchanged",
@@ -2944,7 +2945,8 @@ class Rcds010Phase0CTests(unittest.TestCase):
             "A determined opposition must not be asked to pass the pair test",
             "Not having a construction does not make", "is not evidence of dependence on an opposition",
             "nothing here reconstructs a manifold from a locally finite causal set",
-            "Bare existence is trivial for the A2 family", "Direction is not produced by exchange in A2",
+            "Bare existence is trivial for the A2 family", "Direction is not produced by exchange alone",
+            "Each row states its own", "partial dependence", "It is not a pair with the same",
             "for example a coupling or a marked element of",
         ):
             self.assertIn(flag, self.phase)
