@@ -3494,7 +3494,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("continuation checkpoint pending", row)
+            self.assertIn("Phase 1 continuation checkpoint pending", row)
         self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
         self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
 
@@ -3555,6 +3555,29 @@ class Rcds011Phase0Tests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.source)
         self.assertIn("Table 3. Compatible configurations", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+    def test_phase1_source_budget_and_declared_signature(self) -> None:
+        phase = self.source.split("## Phase 1: Internal vantage and admissible observation", 1)[1]
+        self.assertEqual(["S-A", "S-B", "S-C"], re.findall(r"^\| (S-[ABC]) —", phase, re.M))
+        for key in ("yamashitakameda1996anonymous", "malament1977observational", "breuer1995selfmeasurement"):
+            self.assertIn("[@" + key + "]", phase)
+            self.assertIn("{" + key + ",", (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8"))
+        for identifier in range(1, 6):
+            self.assertIn(f"**D{identifier} —", phase)
+        for phrase in (
+            "pointed description", "not** in its visible signature",
+            "not a non-backtracking universal covering tree",
+            "three-route cap is exhausted", "Primitive/access/choice ledger",
+            "Restricted primary reading", "Full-access control on the same class",
+            "no target property or reproduction candidate", "Merge does not authorize Phase 2",
+        ):
+            self.assertIn(phrase, phase)
+        self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
+        self.assertIn("Phase 1 internal vantage definitions", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 1 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+        self.assertIn("Phase 1: Internal vantage", self.html)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
