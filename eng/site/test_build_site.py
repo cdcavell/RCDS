@@ -2668,8 +2668,10 @@ class Rcds010Phase0BTests(unittest.TestCase):
         b.build(cls.repo, cls.out)
         cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
         source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
-        cls.history, cls.source = source.split("## Phase 0B —", 1)
-        cls.phase = " ".join(cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split())
+        cls.history, supplement = source.split("## Phase 0B —", 1)
+        cls.source = supplement.split("## Phase 0C —", 1)[0]
+        phase = cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split('id="phase-0c-', 1)[0]
+        cls.phase = " ".join(phase.split())
 
     def rows_for(self, first: str, last: str) -> list[list[str]]:
         """Return the body rows of the one supplement table with these outer headers."""
@@ -2703,11 +2705,11 @@ class Rcds010Phase0BTests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', row)
+        self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', status)
         self.assertIn("At the Phase 0A disposition, Phase 0B (", status)
         for name in ("research-status.html", "index.html", "docs/investigations/index.html"):
             text = (self.out / name).read_text(encoding="utf-8")
-            self.assertIn("Phase 0B planning deliverables are complete", text)
+            self.assertIn("planning deliverables are complete through Phase 0C", text)
             self.assertIn("not mathematical validation", text)
             self.assertNotIn("Phase 0A only", text)
         changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
@@ -2814,6 +2816,154 @@ class Rcds010Phase0BTests(unittest.TestCase):
             self.assertIn(flag, self.phase)
         assert_internal_links_resolve(self, self.out, self.PAGE)
         assert_internal_links_resolve(self, self.out, "research-status.html")
+
+
+class Rcds010Phase0CTests(unittest.TestCase):
+    """Issue #256: polarity and determination audit, without a target or activation."""
+
+    PAGE = "docs/rcds-010-preliminary-definitions.html"
+    ANCHOR = "phase-0c-polarity-configuration-determination-and-anti-encoding-audit-issue-256"
+    # Named target: verdicts at G1, G2, G3, G4 and G8.
+    TARGETS = {
+        "A1 causal set": ("Pass", "Open", "Fail", "Pass", "Pass"),
+        "A1 faithful-embedding comparison (a)": ("Open", "Open", "Open", "Pass", "Pass"),
+        "A1 faithful-embedding comparison (b)": ("Open", "Open", "Open", "Pass", "Pass"),
+        "A2 generalized-theory level": ("Pass", "Open", "Open", "Pass", "Pass"),
+        "A2 parameterized histories (a)": ("Open", "Open", "Open", "Pass", "Pass"),
+        "A2 parameterized histories (b)": ("Pass", "Fail", "Fail", "Pass", "Pass"),
+        "A3 bare orthoset": ("Pass", "Open", "Open", "Pass", "Pass"),
+        "A3 lattice-first orthocomplementation": ("Pass", "Open", "Fail", "Pass", "Pass"),
+        "A3 conditional representation (a)": ("Pass", "Open", "Fail", "Pass", "Pass"),
+        "A3 conditional representation (b)": ("Pass", "Open", "Fail", "Pass", "Pass"),
+    }
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
+        cls.history, supplement = source.split("## Phase 0C —", 1)
+        cls.source = supplement.split("## Phase 0D —", 1)[0]
+        phase = cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split('id="phase-0d-', 1)[0]
+        cls.phase = " ".join(phase.split())
+
+    def rows_for(self, first: str, last: str) -> list[list[str]]:
+        """Return the body rows of the one supplement table with these outer headers."""
+        matches = []
+        for table in re.findall(r"<table\b[^>]*>.*?</table>", self.phase, re.S):
+            headers = re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S)
+            if (headers[0], headers[-1]) == (first, last):
+                matches.append((headers, table))
+        self.assertEqual(1, len(matches), (first, last))
+        headers, table = matches[0]
+        rows = [
+            cells for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S)
+            if (cells := re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S))
+        ]
+        for row in rows:
+            self.assertEqual(len(headers), len(row), row[0])
+            for cell in row:
+                self.assertTrue(cell.strip(), row[0])
+        return rows
+
+    def test_lifecycle_and_navigation(self) -> None:
+        self.assertEqual(1, self.html.count(f'id="{self.ANCHOR}"'))
+        self.assertIn(
+            "Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed.",
+            self.phase,
+        )
+        self.assertIn("b39ecee4192bad7b7c7dbeb30be3313b2944e223", self.phase)
+        self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-010</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', row)
+        self.assertIn("At the Phase 0B disposition, Phase 0C (", status)
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        self.assertIn("RCDS-010 Phase 0C (issue #256)", changelog)
+
+    def test_earlier_phases_are_preserved(self) -> None:
+        self.assertIn("Phase 0C has not begun. It requires this supplement's pull request to merge", self.history)
+        self.assertIn("| Route | G1 | G2 | G3 | G4 | G8 | Needed to pass G2 and G3 |", self.history)
+
+    def test_every_route_has_a_named_target(self) -> None:
+        targets = self.rows_for("Route and target", "Target compared with input")
+        self.assertEqual(list(self.TARGETS), [row[0] for row in targets])
+        self.assertEqual(
+            Rcds010Phase0BTests.ROUTES,
+            list(dict.fromkeys(re.sub(r" \([ab]\)$", "", name) for name in self.TARGETS)),
+        )
+        for row in targets:
+            self.assertRegex(row[3], r"\b[SL]: ", row[0])
+        findings = self.rows_for("Route and target", "Basis")
+        self.assertEqual(list(self.TARGETS), [row[0] for row in findings])
+
+    def test_gate_verdicts_are_consistent(self) -> None:
+        rows = self.rows_for("Route and target", "G8 (0C)")
+        verdicts = {
+            row[0]: tuple(re.match(r"Pass|Fail|Open|N/A", cell).group() for cell in row[1:]) for row in rows
+        }
+        self.assertEqual(self.TARGETS, verdicts)
+        # The prose counts must agree with the G3 column.
+        g3 = [cells[2] for cells in self.TARGETS.values()]
+        self.assertEqual((5, 5), (g3.count("Fail"), g3.count("Open")))
+        for flag in (
+            "Of the ten named targets, five fail G3 and five stay Open there",
+            "All seven routes therefore stay Open at G1, G2 and G3",
+            "a Pass for that narrow question, not for the RCDS-010 hypothesis",
+            "The Phase 0B control verdicts are unchanged",
+        ):
+            self.assertIn(flag, self.phase)
+
+    def test_audit_tables_and_distinctions(self) -> None:
+        for first, last, names in (
+            ("Notion", "What it does not give",
+             ["Existence", "Uniqueness", "Uniqueness up to equivalence", "Explicit rule", "Invariance or equivariance", "Invariant family"]),
+            ("Finding", "Consequence", ["Contained", "Not used", None, "Unresolved"]),
+            ("Comparator", "A3 routes",
+             ["Supplied time without opposition", "Same time, side labels exchanged or removed",
+              "Separately coupled structures", "Complete history encoded as data", "Externally selected path"]),
+            ("Mechanism", "Disposition",
+             ["Arbitrary label or selector", "Supplied dynamics or path", "Orientation by relabeling",
+              "External meta-time", "Circular definition", "Nonunique output", "Degeneracy",
+              "Finite or stabilizing cases", "Unread source assumptions"]),
+        ):
+            rows = [row[0] for row in self.rows_for(first, last)]
+            self.assertEqual(len(names), len(rows), first)
+            for expected, actual in zip(names, rows):
+                if expected is not None:  # The remaining cell contains rendered mathematics.
+                    self.assertEqual(expected, actual)
+        self.assertEqual(9, len(self.rows_for("Structure", "Status")))
+        for flag in (
+            "it is trivial when", "Recurrence does not exclude an independent chain",
+            "is required of a target that is a configuration assignment or a relation among configurations",
+            "A determined opposition must not be asked to pass the pair test",
+            "Not having a construction does not make", "is not evidence of dependence on an opposition",
+            "nothing here reconstructs a manifold from a locally finite causal set",
+            "Bare existence is trivial for the A2 family", "Direction is not produced by exchange alone",
+            "Each row states its own", "partial dependence", "It is not a pair with the same",
+            "for example a coupling or a marked element of",
+        ):
+            self.assertIn(flag, self.phase)
+
+    def test_source_limits_stopping_point_and_links(self) -> None:
+        for flag in (
+            "No new primary work, edition or route was opened for evidence", "displayed pp. 52–55",
+            "outside the Phase 0A locators", "The maintainer confirmed this section and page locator",
+            "That confirms the locator, not the source's arguments", "nothing here is credited to it",
+            "The web text shows no printed page numbers",
+            "not an impossibility result", "Phase 0D has not begun", "merge alone does not begin it",
+            "These are planning criteria, not proof obligations", "Anthropic Claude",
+            "This supplement is not independent mathematical or literature review",
+        ):
+            self.assertIn(flag, self.phase)
+        for name in (self.PAGE, "research-status.html", "index.html"):
+            assert_internal_links_resolve(self, self.out, name)
 
 
 class BrowserLaboratoryAssessmentTests(unittest.TestCase):
