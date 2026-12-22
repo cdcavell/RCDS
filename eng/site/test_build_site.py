@@ -2646,8 +2646,10 @@ class Rcds010Phase0BTests(unittest.TestCase):
     ]
     CONTROLS = {
         "Conventional supplied-time control": ("Fail", "N/A", "Fail", "Fail", "N/A"),
-        "Static ordered-history control": ("Fail", "Fail", "Fail", "Fail", "N/A"),
-        "Polarity-free control": ("Fail", "N/A", "Fail", "N/A", "N/A"),
+        "Static ordered-history control (a)": ("Fail", "Fail", "Fail", "N/A", "N/A"),
+        "Static ordered-history control (b)": ("Open", "Open", "Open", "Open", "N/A"),
+        "Polarity-free control (a)": ("Pass", "N/A", "N/A", "N/A", "N/A"),
+        "Polarity-free control (b)": ("Open", "N/A", "Open", "N/A", "N/A"),
         "Duality-without-time control": ("Fail", "N/A", "Fail", "Fail", "N/A"),
         "Label-swap/arbitrary-encoding control": ("Fail", "Fail", "Fail", "N/A", "N/A"),
         "Recurrence control": ("Fail", "N/A", "Fail", "Fail", "N/A"),
@@ -2717,7 +2719,7 @@ class Rcds010Phase0BTests(unittest.TestCase):
 
     def test_typed_alternatives(self) -> None:
         self.assertEqual(
-            ["TS1 order", "TS2 causal relation", "TS3 metric or duration", "TS4 parameter",
+            ["TS1 order", "TS2 causal relation", "TS3 additive ordered duration", "TS4 parameter",
              "TS5 history structure", "TS0 none"],
             [row[0] for row in self.rows_for("Kind", "Occurrence and classification")],
         )
@@ -2738,7 +2740,10 @@ class Rcds010Phase0BTests(unittest.TestCase):
         for flag in (
             "They are not presumed equivalent, and none is selected",
             "No clock or global time outside", "Being a component of a tuple is not evidence of being intrinsic",
-            "passing it proves nothing", "Four kinds of variation", "E1 lookup", "E2 quotation", "E3 readout",
+            "passing it proves nothing", "It is not itself an identification",
+            "is not isomorphic to its dual", "may be supplied or constructed",
+            "Group actions must be declared", "Where these are missing", "Not a metric",
+            "Four kinds of variation", "E1 lookup", "E2 quotation", "E3 readout",
             "E4 selector", "E5 non-equivariance", "Neither implies the other",
             "Non-determination, even in both directions, does not give independence",
             "every implication above holds vacuously", "an admissible choice is not agency or freedom",
@@ -2752,10 +2757,12 @@ class Rcds010Phase0BTests(unittest.TestCase):
             self.assertIn(formula, self.source)
 
     def test_ledger_is_complete_and_route_keyed(self) -> None:
-        names = self.ROUTES + list(self.CONTROLS)
+        # Controls with two claims, (a) and (b), share one ledger row.
+        controls = list(dict.fromkeys(re.sub(r" \([ab]\)$", "", name) for name in self.CONTROLS))
+        names = self.ROUTES + controls
         # Every control named in Phase 0A must have a ledger row.
         phase_0a = re.findall(r"^- \*\*(.+? control):\*\*", self.history, re.M)
-        self.assertEqual(phase_0a, list(self.CONTROLS))
+        self.assertEqual(phase_0a, controls)
         data = self.rows_for("Route or control", "Polarity and role conventions")
         provenance = self.rows_for("Route or control", "Evidence")
         self.assertEqual(names, [row[0] for row in data])

@@ -142,7 +142,7 @@ Date: 2026-12-22. **Lifecycle: Planned, literature and definition audit only. Re
 
 No new primary work, edition or route was opened. Two already registered sources were reread for typing, by text extraction, on 2026-12-22:
 
-- **A1** [@bombelli1987causalset], printed pp. 521–522, in a maintainer-supplied copy of the published article. The two sentences immediately after the definition of faithful embedding on p. 522 were also read. They say that a manifold admitting a faithful embedding of $C$ need not exist, and that essential uniqueness is something the authors *expect*, with a precise formulation and proof still to be given.
+- **A1** [@bombelli1987causalset], printed pp. 521–522, in a maintainer-supplied copy of the published article. The passage immediately after the definition of faithful embedding (p. 522, right column) was also read, through the sentence beginning “A precise formulation and proof of this statement”. It says that a manifold admitting a faithful embedding of $C$ need not exist; that, if one does, the authors *expect* it to be essentially unique; what they mean by that; and that a precise formulation and proof would still be needed.
 - **A2** [@hartle1995spacetime], arXiv v3, displayed pp. 42–44, 47–48, 56–58 and 144–145. The reread adds two items that the Phase 0A inventory did not list. Page 43 says that the sets of histories are partially ordered by coarse graining. Page 44 completes the specification with a **decoherence condition**, which says which sets of alternative histories receive probabilities; the source discusses weak and medium forms.
 
 A3 [@vetterlein2022orthosets] was not reread, because its host was not reachable from the drafting environment. Its Phase 0A locators are carried forward unchanged. None of this is an independent check, a proof audit or a new source route.
@@ -155,19 +155,19 @@ A **temporal structure** is a tuple $\Theta=(C;\text{data};\text{laws})$ of a de
 | --- | --- | --- | --- |
 | TS1 order | Carrier $C$ with a partial order $\le$ (reflexive, antisymmetric, transitive); totality only if declared | Causal reading, duration, parameter, states, dynamics | L; underlies TS2 and TS4 |
 | TS2 causal relation | TS1 with every inclusive interval $[x,y]$ finite, **plus** the supplied reading of $\preceq$ as past/future | Duration, a global parameter, polarity, a selected chain. Counting elements is read as *volume*, not duration | S: A1 pp. 521–522; L: reflexive convention, which the source calls customary |
-| TS3 metric or duration | TS1 with $\delta:\{(x,y):x\le y\}\to[0,\infty)$ and $\delta(x,z)=\delta(x,y)+\delta(y,z)$ whenever $x\le y\le z$ | Origin, unit, causal reading, dynamics | L: comparison type only; no checked route uses it as its primitive |
+| TS3 additive ordered duration | TS1 with $\delta:\{(x,y):x\le y\}\to[0,\infty)$ and $\delta(x,z)=\delta(x,y)+\delta(y,z)$ whenever $x\le y\le z$ | Origin, unit, causal reading, dynamics. Not a metric: $\delta$ is undefined on incomparable pairs and may be $0$ on distinct elements; metric axioms would be a separate declaration | L: comparison type only; no checked route uses it as its primitive |
 | TS4 parameter | Real interval $[0,T]$, $T>0$, with its order, differences and endpoints, **plus** the supplied reading as physical time | States, a path, an arrow, a preferred foliation | S: A2 pp. 47 and 57; L: strict positivity of $T$ |
 | TS5 history structure | A configuration set $Q$, an index structure $I$ of a declared kind, and a set $\mathcal H\subseteq Q^{I}$ of whole histories | Which history is actual, accessible or experienced; the origin of the order on $I$ | S: A2 p. 57 with $I=[0,T]$; L: set-valued typing |
 | TS0 none | No temporal datum | Everything temporal | S: A3 Definition 2 contains none |
 
-**Relations between kinds.** TS4 yields TS1 by forgetting differences and endpoints, and TS3 by $\delta(s,t)=t-s$. TS5 contains whatever $I$ contains. These passages lose or repackage data; they are not equivalences. For example, $t\mapsto t^2/T$ is an order automorphism of $[0,T]$ that does not preserve differences, so the order alone does not fix the duration (L, elementary). A TS2 structure gains a parameter only through an additional map $C\to\mathbb R$, which must be declared as an input.
+**Relations between kinds.** TS4 yields TS1 by forgetting differences and endpoints, and TS3 by $\delta(s,t)=t-s$. TS5 contains whatever $I$ contains. These passages lose or repackage data; they are not equivalences. For example, $t\mapsto t^2/T$ is an order automorphism of $[0,T]$ that does not preserve differences, so the order alone does not fix the duration (L, elementary). A map $C\to\mathbb R$ on a TS2 carrier may be supplied or constructed, so the map, its preservation law and its provenance must be declared. For example, on a finite chain $x\mapsto\lvert\{z:z\prec x\}\rvert$ is a strictly order-preserving rank constructed from the order. It is not thereby physical time or duration, and it does not give a general construction for all causal sets (L, elementary).
 
 **Structure, representation, identification, equivalence.** These four are kept apart (L):
 
 - A **representation** is a map $r:\Theta\to\Theta'$ with declared domain, codomain and preservation condition. *Order-preserving* means $x\le y\Rightarrow r(x)\le' r(y)$. *Order-reflecting* is the converse implication. Faithful embedding in A1 is a representation of this sort: its causal condition both preserves and reflects order, and its density and scale conditions are further requirements on supplied $(M,g)$.
 - An **identification** is a *specified* bijection preserving and reflecting all declared data. A different identification is different data.
 - An **admissible equivalence** is a declared class of identifications containing identities and closed under composition and inverse. Which class is admissible is an input subject to G1.
-- **Order reversal** is an identification of $\Theta$ with its dual $\Theta^{\mathrm{op}}$, a different structure in general. It is a symmetry of $\Theta$ only if an order-reversing bijection $C\to C$ is exhibited.
+- **Forming the dual** is an operation on orders: it keeps $C$ and replaces $\le$ by its converse. It is not itself an identification, and the identity map on $C$ is generally not an order isomorphism to the dual. An identification of an order with its dual is a bijection $\theta:C\to C$ with $x\le y$ exactly when $\theta(y)\le\theta(x)$, if one exists. It need not: a three-element order with one minimal and two maximal elements is not isomorphic to its dual (L, elementary). For a kind with further data, such as $\delta$, endpoints or histories, the dual is undefined until the effect on those data and laws is declared.
 
 **No meta-time.** Every definition in this supplement is a static condition on declared sets and maps. None may use *before*, *next*, *becomes*, *update* or *elapsed* except as the name of a declared relation inside $\Theta$. No clock or global time outside $\Theta$ is assumed, and $\Theta$ itself is not said to change.
 
@@ -184,7 +184,7 @@ Let $B$ be the declared **antecedent base data**: a tuple of typed carriers, rel
 | Choice-dependent | Two admissible conventions give different $F$ | Impossibility of a later canonical construction from richer $B$ |
 | Unresolved | None of the above has been shown | Absence |
 
-**Movement test (L, elementary).** If $F$ is constructed from $B$ alone by an isomorphism-invariant rule, then $F$ is fixed by all of $\mathrm{Aut}(B)$. So if some automorphism of $B$ moves $F$, then $F$ needs an input beyond $B$. The test can refute a claim of construction; passing it proves nothing. Shrinking $G$ until $F$ becomes invariant is itself a supplied input.
+**Movement test (L, elementary).** If $F$ is constructed from $B$ alone by an isomorphism-invariant rule, then $F$ is fixed by all of $\mathrm{Aut}(B)$. So if some automorphism of $B$ moves $F$, then $F$ needs an input beyond $B$. The test rules out only an *isomorphism-invariant* (equivariant) construction from $B$ alone. It does not rule out a rule that uses further conventions in $K$ or is not invariant, and passing it proves nothing. Shrinking $G$ until $F$ becomes invariant is itself a supplied input.
 
 **Interdefinability.** On a bare orthoset, $A\mapsto A^\perp$ is constructed from $\perp$, but $x\perp y$ exactly when $y\in\{x\}^\perp$, so the operation repackages the relation. Double closure can lose information: on four points, the two orthogonalities that pair $\{1,2\},\{3,4\}$ and $\{1,3\},\{2,4\}$ have the same closed subsets, namely $\varnothing$, the singletons and the whole set (L, elementary). A repackaged input is not a *genuinely additional* target property under G3.
 
@@ -199,7 +199,7 @@ The following are different types on a declared carrier $U$. The words *polarity
 | PO3 orthocomplementation | Bounded lattice $L$ with order-reversing involution $c$, $a\wedge c(a)=0$, $a\vee c(a)=1$ | None: $c$ pairs elements without naming a side | S: A3 p. 5. $L$, its order and $c$ are supplied in the lattice-first presentation |
 | PO4 relative complement | $\mathcal P(U)\to\mathcal P(U)$, $A\mapsto U\setminus A$ | None until a subset is chosen | L. Constructed from $U$; the chosen subset is an input |
 | PO5 two-sided decomposition | Subsets $U_+,U_-\subseteq U$, with covering and disjointness stated separately; if both hold, equivalently $s:U\to\{+,-\}$ | Yes, and it is supplied by the names $+$ and $-$ | L. *Asymmetric* means a stated property distinguishes the sides without using their names |
-| PO6 order reversal | An order-reversing bijection $\theta:C\to C$; involutive only if stated | The supplied order names the directions | L. Need not exist for a given order |
+| PO6 order reversal | A bijection $\theta:C\to C$ with $x\le y$ exactly when $\theta(y)\le\theta(x)$; involutive only if stated | The supplied order names the directions | L. Need not exist for a given order |
 
 *Distinct* means irreflexive (PO1) or free of fixed points (PO2). *Complementary* means the stated PO3 or PO4 laws, or disjoint covering in PO5. *Involutive* means squaring to the identity on the stated domain only. No implication between these is assumed.
 
@@ -230,17 +230,19 @@ Positive/negative, integration/differentiation and unity/multiplicity remain mot
 - **E2 quotation:** a rule or constraint mentions the target, or is interdefinable with it.
 - **E3 readout:** the output is a component, coordinate or restriction of a supplied whole history.
 - **E4 selector:** a supplied choice function, marked member or preferred index picks the output.
-- **E5 non-equivariance:** $A(g\cdot v)=g\cdot A(v)$ fails for some admissible $g$. Satisfying it is necessary, not sufficient; a lookup table over data with no nontrivial symmetry satisfies it trivially.
+- **E5 non-equivariance:** with the group actions below declared, $A(g\cdot v)=g\cdot A(v)$ fails for some admissible $g$. Satisfying it is necessary, not sufficient; a lookup table over data with no nontrivial symmetry satisfies it trivially.
 
-**Worked type check, not a proposal (L, elementary).** In A1 take $V=W=C$ and $A(v)=\{z\in C:z\preceq v\}$. This is static, explicitly constructed and equivariant. But $x\preceq y$ exactly when $A(x)\subseteq A(y)$, so inclusion of regions is a copy of the supplied order. The assignment is well typed and still adds no determined property. It is the model case of supplied time that is permitted as an input and may not be reported as an output.
+**Group actions must be declared (L).** The transport action on $\Phi(B)$ does not supply actions on independently declared sets. Before E5, orbits or stability are used, declare actions of $G$ on $\Gamma$, $V$ and $W$ (and on $S$ if used) that are compatible with the declared maps between them, and show that $\Gamma_{\mathrm{adm}}$ is carried to itself: $\alpha_B(g\cdot\gamma)=\alpha_B(\gamma)$. Where these are missing, E5 and every orbit or invariance statement are Open, not satisfied. No checked route declares them.
+
+**Worked type check, not a proposal (L, elementary).** In A1 take $V=W=C$ and $A(v)=\{z\in C:z\preceq v\}$. Let $\mathrm{Aut}(C,\preceq)$ act on $V$ and $W$ through its action on $C$. The assignment is static, explicitly constructed and equivariant. But $x\preceq y$ exactly when $A(x)\subseteq A(y)$, so inclusion of regions is a copy of the supplied order. The assignment is well typed and still adds no determined property. It is the model case of supplied time that is permitted as an input and may not be reported as an output.
 
 ### Configuration determination and degrees of freedom
 
 *Determination* always names a property of $\Gamma_{\mathrm{adm}}$. It is mathematical and makes no physical assertion (L):
 
 - **Existence:** $\Gamma_{\mathrm{adm}}\ne\varnothing$. **Uniqueness:** $\Gamma_{\mathrm{adm}}$ has at most one element. Neither implies the other.
-- **Uniqueness up to equivalence:** $\Gamma_{\mathrm{adm}}$ is one nonempty $G$-orbit. Picking a representative is a further choice unless the orbit is a single point.
-- **Invariant family:** a stated nonempty *proper* $G$-stable subfamily. The whole of $\Gamma_{\mathrm{adm}}$ is stable whenever $\alpha_B$ is isomorphism-invariant, so its stability alone is no result.
+- **Uniqueness up to equivalence:** for a declared action of $G$ on $\Gamma$ that preserves $\Gamma_{\mathrm{adm}}$, the set $\Gamma_{\mathrm{adm}}$ is one nonempty $G$-orbit. Picking a representative is a further choice unless the orbit is a single point.
+- **Invariant family:** under the same declared action, a stated nonempty *proper* $G$-stable subfamily. The whole of $\Gamma_{\mathrm{adm}}$ is stable by the requirement on the action, so its stability alone is no result.
 - **Partial determination:** a stated function on nonempty $\Gamma_{\mathrm{adm}}$ is constant, although the configuration is not unique.
 
 For declared projections $\pi_1:\Gamma_{\mathrm{adm}}\to S_1$ and $\pi_2:\Gamma_{\mathrm{adm}}\to S_2$ on **nonempty** $\Gamma_{\mathrm{adm}}$:
@@ -272,7 +274,7 @@ The ledger covers the seven pinned route variants and all eleven Phase 0A contro
 | A3 conditional representation | Complete atomistic ortholattice, or point-closed orthoset; atom and singleton maps | TS0 | Complete atomisticity or point-closedness, according to direction | Absent | PO3 or PO1 supplied, according to direction |
 | Conventional supplied-time control | As A2 parameterized histories | TS4, supplied | Real order and endpoints | As A2 | Absent |
 | Static ordered-history control | One complete history $h\in Q^{I}$ | TS5, supplied | Order on $I$ | All values supplied | Absent |
-| Polarity-free control | As A1 causal set | TS2, supplied | As A1 | Absent | Absent; the word *opposite* would be a label |
+| Polarity-free control | As A1 causal set | TS2, supplied | As A1 | Absent | None supplied; comparability is a constructed PO1 relation, and the word *opposite* would be a label |
 | Duality-without-time control | As A3 bare orthoset and its closed subsets | TS0 | Inclusion order | Absent | PO1 supplied; complement constructed on closed subsets |
 | Label-swap/arbitrary-encoding control | Any carrier with a labeling or bijection | None required | None beyond the labels | Any answer placed in the label | Names supplied |
 | Recurrence control | A3 closed subsets with complement; subsets with double closure | TS0 | Iteration index supplied if steps are numbered | Absent; iteration is not dynamics | As A3 |
@@ -294,8 +296,8 @@ Constraints, vantages, choices and provenance for the same rows:
 | A3 lattice-first orthocomplementation | Complement laws; vantages and selector absent | $c$ is an isomorphism $L\to L^{\mathrm{op}}$ | $L$, its order and bounds, $c$ | Pairs $\{a,c(a)\}$ | Origin of order and $c$, sides, vantages, chain, time | S: A3 p. 5 |
 | A3 conditional representation | Atomisticity or point-closedness; vantages and selector absent | Representation isomorphisms under the stated hypotheses only | The starting ortholattice or orthoset and its hypothesis | The other description of the same data | Any feature beyond the starting data; later theorems | S: A3 Proposition 2, p. 6 |
 | Conventional supplied-time control | Selector absent | Renaming of the coordinate | $[0,T]$ and its order | Nothing further | Emergent succession not shown | S: A2 p. 57; L: control |
-| Static ordered-history control | The history is itself the target encoding | Restriction and evaluation | $h$ and the order on $I$ | Readouts of $h$ only | Actuality, access, experience | L |
-| Polarity-free control | Selector absent | As A1 | As A1; the label *opposite* | Comparability relation | Any opposition law | S: A1 pp. 521–522; L: control |
+| Static ordered-history control | $h$ already contains every value $h(i)$; it contains no marker of actuality, and no selector is given | Restriction and evaluation | $h$ and the order on $I$ | Readouts of $h$ only | Actuality, access, experience: neither supplied nor defined | L |
+| Polarity-free control | Selector absent | As A1 | As A1; the label *opposite*, if used | Comparability of distinct elements, a PO1 relation | Any law or provenance for opposing *principles* | S: A1 pp. 521–522; L: control |
 | Duality-without-time control | Selector absent | Identification with the order dual | $\perp$ | Order-reversing complement on closed subsets | Any temporal datum | S: A3 pp. 5–6; L: control |
 | Label-swap/arbitrary-encoding control | Encoding can imitate any constraint | The bijection must be declared, with what it preserves | Labels and bijection | Nothing beyond transport | Any invariant content | L |
 | Recurrence control | Selector absent; numbered steps are supplied | None | Operation and any iteration index | Return after two complements on closed subsets; closure stable after one application | Event succession | S: A3 pp. 5–6 for the laws; L: control |
@@ -343,13 +345,15 @@ For the seven routes the claim assessed is the same: *the route as pinned yields
 | A3 lattice-first orthocomplementation | Open: order and $c$ supplied | Open: no vantage set | Open: pairs $\{a,c(a)\}$ only restate $c$ | Pass: lattice order is not temporal | Pass: bounded passages only | As for the bare orthoset, with the order and $c$ counted as inputs |
 | A3 conditional representation | Open: starting object and hypothesis supplied | Open: no vantage set | Open: a second description of the same data | Pass: representation is not succession | Pass: bounded passages only | A property not already present in the starting description |
 
-Each control tests a deliberately tempting claim:
+Each control tests a deliberately tempting claim. Two controls carry two claims each, (a) and (b), because a readout or a valid construction must not be confused with an unsupported interpretation:
 
 | Control | Claim tested | G1 | G2 | G3 | G4 | G8 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Conventional supplied-time control | Renaming the path coordinate makes succession emergent | Fail: order is supplied | N/A | Fail: transport only | Fail: parameter read as emergent succession | N/A |
-| Static ordered-history control | A complete history determines what is actual or experienced | Fail: target encoded | Fail: E3 readout | Fail: nothing beyond readout | Fail: ordered values read as experience | N/A |
-| Polarity-free control | Calling comparable events *opposites* gives intrinsic opposition | Fail: the reading is a supplied label | N/A | Fail: comparability is fixed by the supplied order | N/A | N/A |
+| Static ordered-history control (a) | A value $h(i)$ read from a complete history is newly derived | Fail: $h$ is supplied | Fail: E3 readout | Fail: nothing beyond readout | N/A | N/A |
+| Static ordered-history control (b) | A complete history determines which history is actual or experienced | Open: actuality and experience have no type or provenance | Open: no assignment or selection rule defined | Open: no selection argument and no typed obstruction | Open: no defined notion of experience to separate from order | N/A |
+| Polarity-free control (a) | Comparability of distinct events is a PO1 relation constructed from the order | Pass: explicit construction from declared inputs; no novelty beyond them | N/A | N/A | N/A | N/A |
+| Polarity-free control (b) | Comparable events are intrinsically opposing principles | Open: no law or provenance beyond PO1 | N/A | Open: no determination argument and no typed obstruction | N/A | N/A |
 | Duality-without-time control | An order-reversing complement gives temporal succession | Fail: the temporal reading is added | N/A | Fail: no temporal datum is determined | Fail: order reversal read as time | N/A |
 | Label-swap/arbitrary-encoding control | A relabeling or encoded answer is a new property | Fail: labels are supplied | Fail: E1 lookup | Fail: transport only | N/A | N/A |
 | Recurrence control | Iterating complement or closure generates succession | Fail: the iteration index is supplied | N/A | Fail: returns after two steps, or is stable after one | Fail: iteration read as events | N/A |
@@ -363,10 +367,10 @@ For the last row, every permutation of $X$ is an automorphism. If a chain $\Lamb
 
 ### Bounded disposition and Phase 0B stopping point
 
-Phase 0B supplies typed alternatives, provenance criteria, a ledger and consistent verdicts. **No route passes G1, G2 or G3 for the stated claim, and no route fails them outright.** The recorded failures belong to the control claims. This is a bounded planning state, not an impossibility result, a recommendation for #259 or a C0/no-fit disposition.
+Phase 0B supplies typed alternatives, provenance criteria, a ledger and consistent verdicts. **No route passes G1, G2 or G3 for the stated claim, and no route fails them outright.** The recorded failures belong to control claims, and the one G1 Pass is a control's elementary construction, not evidence for the hypothesis. This is a bounded planning state, not an impossibility result, a recommendation for #259 or a C0/no-fit disposition.
 
 Carried forward to Phase 0C ([#256](https://github.com/cdcavell/RCDS/issues/256)) as unresolved: any feature $F$ with accepted provenance; any opposition beyond the types above; the A2 path class and choice of decoherence condition; a justified vantage set and assignment; a target not interdefinable with supplied order or orthogonality; and every unread item listed above. G5–G7 remain open for Phase 0D.
 
 No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted, and a no-fit outcome remains acceptable. No candidate is determined or constructed. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0C has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
 
-**Attribution and revision:** 2026-12-22, Phase 0B (#255), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. The Phase 0A record, revision table and attribution above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying locators, typing and the elementary observations marked L.
+**Attribution and revision:** 2026-12-22, Phase 0B (#255), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. Review follow-up to PR #261 (review drafted by OpenAI ChatGPT, posted by the maintainer): corrected the order-dual statement, the provenance of real-valued maps and the TS3 name; required declared group actions; split the claims of the static-history and polarity-free controls and revised their verdicts; and made the A1 recheck locator exact. Route verdicts are unchanged. The Phase 0A record, revision table and attribution above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying locators, typing and the elementary observations marked L.
