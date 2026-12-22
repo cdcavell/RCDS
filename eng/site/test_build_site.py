@@ -3077,6 +3077,7 @@ class Rcds010Phase0DTests(unittest.TestCase):
 
     def test_protocol_tables_and_distinctions(self) -> None:
         for first, last, names in (
+            ("Control", "Limit", ["RCDS-007", "RCDS-008", "RCDS-009"]),
             ("Object", "What it does not give",
              ["Fixed global history", "Family of admissible configurations", "Chosen member or path",
               "Static accessible region", "Sequence of vantage changes"]),
@@ -3100,6 +3101,10 @@ class Rcds010Phase0DTests(unittest.TestCase):
             "This does not extend to incomparable elements", "A monotone periodic reading is constant",
             "Compatibility alone gives none of the listed properties", "Preserved structure is not physical invariance",
             "it is not evidence for objectivity", "None is a justified vantage set",
+            "it is neither always sufficient nor the only possibility",
+            "An index is not temporal merely because it is ordered", "A path is not thereby",
+            "compatibility is N/A there, not tested", "A comparison is not automatically a symmetry",
+            "their gate verdicts answer a different question and are not transferred",
             "Neither implies that something is physically hidden, destroyed or beyond a horizon",
         ):
             self.assertIn(flag, self.phase)
