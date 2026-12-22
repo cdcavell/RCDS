@@ -2744,6 +2744,8 @@ class Rcds010Phase0BTests(unittest.TestCase):
             "passing it proves nothing", "It is not itself an identification",
             "is not isomorphic to its dual", "may be supplied or constructed",
             "Group actions must be declared", "Where these are missing", "Not a metric",
+            "Listing the values that a stated rule produces is not a lookup",
+            "does not fail merely because the output can be recovered from it",
             "would make E5 pass automatically", "this only restates admissibility",
             "is already the set of <em>admissible</em> vantages", "A failure is recorded against the declared",
             "is never evidence of derivation from",
