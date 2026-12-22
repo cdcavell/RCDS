@@ -128,9 +128,30 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("Table 1. Individual and joint separation", tables, StringComparison.Ordinal);
         Assert.Contains("Table 2. Distinction of a fixed pair", tables, StringComparison.Ordinal);
         Assert.Contains("Table 3. Compatible configurations and identifiable properties", tables, StringComparison.Ordinal);
-        Assert.Contains("<td>1</td><td>0</td><td>Excluded</td>", tables, StringComparison.Ordinal);
-        Assert.Contains("<td>0</td><td>0</td><td>0</td><td>1</td>", tables, StringComparison.Ordinal);
-        Assert.Contains("<td>1</td><td>1</td><td>0</td><td>1</td>", tables, StringComparison.Ordinal);
+        // Separate the three tables, then check every recorded row in order, including the
+        // excluded valuation. Checking a few cells anywhere could miss a swapped or duplicated table.
+        string[] tableBodies = tables.Split("<tbody>", StringSplitOptions.None).Skip(1)
+            .Select(t => t.Split("</tbody>", StringSplitOptions.None)[0]).ToArray();
+        Assert.Equal(3, tableBodies.Length);
+        string[][] expectedRows =
+        [
+            ["0|0|Realized", "0|1|Realized", "1|0|Excluded", "1|1|Realized"],
+            ["0|0|0|1", "0|1|1|0", "1|0|1|0", "1|1|1|0"],
+            ["0|0|0|0", "0|1|1|0", "1|0|1|1", "1|1|0|1"],
+        ];
+        for (int i = 0; i < tableBodies.Length; i++)
+        {
+            string[] rows = tableBodies[i].Split("<tr>", StringSplitOptions.RemoveEmptyEntries)
+                .Where(r => r.Contains("<td>", StringComparison.Ordinal))
+                .Select(r => string.Join("|", r.Split("<td>", StringSplitOptions.None).Skip(1)
+                    .Take(i == 0 ? 3 : 4)
+                    .Select(c => c.Split("</td>", StringSplitOptions.None)[0])))
+                .ToArray();
+            Assert.Equal(expectedRows[i], rows);
+        }
+
+        Assert.Contains("if and only if every compatible model", tables, StringComparison.Ordinal);
+        Assert.Contains("if both values occur, the reading does not determine it", tables, StringComparison.Ordinal);
         Assert.DoesNotContain("<form", tables, StringComparison.Ordinal);
     }
 

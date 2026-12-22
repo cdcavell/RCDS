@@ -147,7 +147,7 @@
         <h2 id="boolean-tables-title">RCDS-011 Boolean analysis</h2>
         <p>Three read-only hand-worked planning controls from the
             <a href="https://github.com/cdcavell/RCDS/blob/af1eabddbebe54efd1752543c2bd9b5e8004c33e/docs/rcds-011-preliminary-definitions.md#boolean-analysis">pinned Phase 0 record</a>.
-            Supported, refuted and unresolved are evidence dispositions, not Boolean values.
+            Supported, refuted, unresolved and not applicable are evidence dispositions, not Boolean values.
             No shared valuation domain across investigations was established. These tables are not research computations or proof obligations;
             the later D1–D5 graph/view model is separate. Independent methodology review #276 is pending.</p>
 
@@ -156,10 +156,10 @@
             P means there exists an injective member; Q means the joint tuple map is injective on all V. Review #89 remains open.</p>
         <div class="lab-table-wrap">
             <table>
-                <caption>Admissible valuations of P and Q</caption>
+                <caption>Formal valuations and their admissibility</caption>
                 <thead><tr><th scope="col">P</th><th scope="col">Q</th><th scope="col">Row admissibility</th><th scope="col">Reason</th></tr></thead>
                 <tbody>
-                    <tr><td>0</td><td>0</td><td>Realized</td><td>Validation case 2: repeated nonempty maps (x,y) ↦ aᵢx, aᵢ ≠ 0.</td></tr>
+                    <tr><td>0</td><td>0</td><td>Realized</td><td>Validation case 2: a nonempty family of repeated maps (x,y) ↦ aᵢx, aᵢ ≠ 0.</td></tr>
                     <tr><td>0</td><td>1</td><td>Realized</td><td>P3 / validation case 1: complementary coordinate maps on ℝ².</td></tr>
                     <tr><td>1</td><td>0</td><td>Excluded</td><td>Equal joint tuples imply equal outputs of the injective member and hence equal states.</td></tr>
                     <tr><td>1</td><td>1</td><td>Realized</td><td>Validation case 6: family containing the identity on positive-dimensional V.</td></tr>
@@ -204,7 +204,7 @@
             </table>
         </div>
         <p>Reading 0 leaves the first two models compatible; reading 1 leaves the last two. A is constant within each class, while B and Z vary.
-            A property is determined true or false by a reading only if every compatible model has the corresponding value.
+            For these nonempty compatibility classes, a property is determined true or false by a reading if and only if every compatible model has the corresponding value; if both values occur, the reading does not determine it.
             Global truth and model-relative determination differ. No fundamental binary polarity, free will, consciousness, time or universal observer limitation follows.</p>
     </section>
 </section>
@@ -212,7 +212,7 @@
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. Every result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results.</li>
+        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries and Boolean tables above are read-only transcriptions, not calculator results.</li>
         <li>It does not prove, verify or review any infinite-dimensional statement, statement about infinite streams or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
         <li>It does not validate physics, physical causality, horizons, observers or emergent time. The RCDS-004 pages use Minkowski coordinates as a mathematical setting; the RCDS-007 page uses a supplied clock parameter in one finite quantum model and does not derive temporal order. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>

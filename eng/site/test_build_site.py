@@ -416,6 +416,19 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("No cross-investigation truth table is justified", self.html)
         self.assertIn("historical hand-worked planning controls", self.html)
 
+    def test_rcds011_boolean_tables_match_the_record(self) -> None:
+        planning = (self.out / "docs/rcds-011-preliminary-definitions.html").read_text(encoding="utf-8")
+        record_section = planning.split('id="boolean-analysis"', 1)[1].split(
+            'id="tentative-vocabulary-and-proposed-phase-1-boundary"', 1)[0]
+        anchor = "141-rcds-011-boolean-analysis-three-recorded-planning-tables"
+        manuscript_section = self.html.split(f'id="{anchor}"', 1)[1].split(
+            'id="finalized-research-paper"', 1)[0]
+        record_tables = re.findall(r"<table>.*?</table>", record_section, re.S)
+        self.assertEqual(3, len(record_tables))
+        self.assertEqual(record_tables, re.findall(r"<table>.*?</table>", manuscript_section, re.S))
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
+
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
         self.assertIn("Planned: literature and definition audit only", self.html)
