@@ -2830,7 +2830,7 @@ class Rcds010Phase0CTests(unittest.TestCase):
         "A1 faithful-embedding comparison (b)": ("Open", "Open", "Open", "Pass", "Pass"),
         "A2 generalized-theory level": ("Pass", "Open", "Open", "Pass", "Pass"),
         "A2 parameterized histories (a)": ("Open", "Open", "Open", "Pass", "Pass"),
-        "A2 parameterized histories (b)": ("Pass", "Fail", "Fail", "Pass", "Open"),
+        "A2 parameterized histories (b)": ("Pass", "Fail", "Fail", "Pass", "Pass"),
         "A3 bare orthoset": ("Pass", "Open", "Open", "Pass", "Pass"),
         "A3 lattice-first orthocomplementation": ("Pass", "Open", "Fail", "Pass", "Pass"),
         "A3 conditional representation (a)": ("Pass", "Open", "Fail", "Pass", "Pass"),
@@ -2954,7 +2954,8 @@ class Rcds010Phase0CTests(unittest.TestCase):
     def test_source_limits_stopping_point_and_links(self) -> None:
         for flag in (
             "No new primary work, edition or route was opened for evidence", "displayed pp. 52–55",
-            "outside the Phase 0A locators", "The locator awaits human confirmation", "nothing here is credited to it",
+            "outside the Phase 0A locators", "The maintainer confirmed this section and page locator",
+            "That confirms the locator, not the source's arguments", "nothing here is credited to it",
             "The web text shows no printed page numbers",
             "not an impossibility result", "Phase 0D has not begun", "merge alone does not begin it",
             "These are planning criteria, not proof obligations", "Anthropic Claude",
