@@ -3507,7 +3507,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         # GitHub honors line anchors in Markdown files only in the plain view.
         links = re.findall(
             rf"\[([^\]]+)\]\(https://github\.com/cdcavell/RCDS/blob/{self.PIN}/(docs/[^?#)]+)\?plain=1#L(\d+)-L(\d+)\)",
-            self.source,
+            self.source.split("## Consolidation and proposition register", 1)[1].split("\n## ", 1)[0],
         )
         self.assertEqual(17, len(links))
         # The line numbers belong to the pinned commit, so later edits to a record
@@ -3527,6 +3527,21 @@ class Rcds011Phase0Tests(unittest.TestCase):
         )
         for issue in ("#21", "#89", "#204", "#232", "#250", "#266"):
             self.assertIn(f"review {issue} |", matrix)
+
+    def test_contextual_boundaries_and_precise_chain_scope(self) -> None:
+        context = self.source.split("### Pinned contextual boundaries and retained source-access limits", 1)[1].split("\n## ", 1)[0]
+        for path in (
+            "investigations/RCDS-005", "investigations/RCDS-006",
+            "rcds-008-preliminary-definitions", "rcds-009-preliminary-definitions",
+            "rcds-010-preliminary-definitions",
+        ):
+            self.assertIn(f"/blob/{self.PIN}/docs/{path}.md?plain=1#L", context)
+        self.assertIn("did not establish the required admissible internal vantage pair", context)
+        for identifier in ("008-A", "009-A"):
+            row = next(line for line in self.source.splitlines() if line.startswith(f"| {identifier} —"))
+            self.assertIn(r"order type $\omega$", row)
+            self.assertIn("at least two admissible", row)
+            self.assertIn("representative-choice provenance", row)
 
     def test_boolean_controls_and_limits(self) -> None:
         self.assertEqual(3, len(re.findall(r"^### Table [123]\.", self.source, re.M)))
