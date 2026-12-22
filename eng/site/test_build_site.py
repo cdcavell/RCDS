@@ -3494,7 +3494,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn("Phase 3 continuation checkpoint pending", row)
+            self.assertIn("Phase 4 continuation checkpoint pending", row)
         self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
         self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
 
@@ -3610,7 +3610,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
 
 
     def test_phase3_invariance_observation_limits_and_gates(self) -> None:
-        phase = self.source.split("## Phase 3: Invariance and observational limits", 1)[1]
+        phase = self.source.split("## Phase 3: Invariance and observational limits", 1)[1].split("\n## Phase 4:", 1)[0]
         self.assertIn("845c95d9bdfb7a5ba6ff9bac4dd525b2a49b30f7", phase)
         for phrase in (
             "All of D1–D5", "preserves", "reflects", "equivariance",
@@ -3635,9 +3635,34 @@ class Rcds011Phase0Tests(unittest.TestCase):
         ):
             self.assertIn(phrase, phase)
         self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
-        self.assertIn("Phase 3 continuation checkpoint pending", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 3, 2026-12-22", (self.out / "research-status.html").read_text(encoding="utf-8"))
         self.assertIn("RCDS-011 Phase 3 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
         self.assertIn("Phase 3: Invariance and observational limits", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+    def test_phase4_internal_choice_comparisons_and_gates(self) -> None:
+        phase = self.source.split("## Phase 4: Internal choice", 1)[1]
+        self.assertIn("b70c0ecd22d3666b55d8c464928541ce20c4c1a9", phase)
+        for phrase in (
+            "D1–D5", "Selection types and provenance", "Compatible model representative",
+            "No rule choosing a root or switching to one",
+            "Selection authority and symmetry", "rotation preserves both port labels",
+            "single-vertex, equivariant selector", "not a D5 operation",
+            "Complete-view base distinctions are preserved by root selection",
+            "Finite-depth base distinctions need not be ordered",
+            "A particular property can gain or lose determination at a fixed depth",
+            "the two sets are incomparable", "triangle, a stem vertex",
+            "Selected descendant type versus actual vantage",
+            "reverse word", "not a second observation",
+            "No stochastic law", "not a construction of time",
+            "sole Phase 2 candidate", "Merge does not authorize Phase 5 or activation",
+        ):
+            self.assertIn(phrase.lower(), phase.lower())
+        self.assertEqual(8, len(re.findall(r"^\| G[1-8] ", phase, re.M)))
+        self.assertIn("Phase 4 continuation checkpoint pending", (self.out / "research-status.html").read_text(encoding="utf-8"))
+        self.assertIn("RCDS-011 Phase 4 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+        self.assertIn("Phase 4: Internal choice", self.html)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
