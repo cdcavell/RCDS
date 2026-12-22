@@ -793,3 +793,194 @@ Carried forward to Phase 0E ([#258](https://github.com/cdcavell/RCDS/issues/258)
 No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. All existing review, outreach and publication gates are unchanged. Phase 0E has not begun. It requires this supplement's pull request to merge plus separate maintainer instruction; merge alone does not begin it.
 
 **Attribution and revision:** 2026-12-22, Phase 0D (#257), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. A review follow-up to PR #263 (review generated with Microsoft Copilot, posted by the maintainer) changed G6 for the A2 generalized-theory level from Open to N/A, because that route types no time and the G6 claim concerns declared time; no other verdict changed. A second follow-up (review drafted by OpenAI ChatGPT, posted by the maintainer) stated what a winding number can and cannot recover; classified the provenance of an index and separated it from temporal succession; kept path admissibility typed; marked compatibility N/A where no region map exists and gave the codomains for the A1 embedding; separated comparisons from symmetries in $G$; compared the three contextual controls explicitly; and limited the nonzero-probability condition to conditional readings. No verdict changed. A third follow-up (review drafted by Meta AI, supplied by the maintainer) changed the audited path-injectivity claim at G6 from Fail to Open with a conditional refutation; stated the restricted domain and codomain behind bijectivity claims for region maps; attributed the closed-curve condition on $M$ to the pinned source; classified a selected chain as an index; and reworded the kernel entry. No route verdict changed. The Phase 0A, 0B and 0C records, tables and attributions above are unchanged. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying typing and the elementary observations marked L.
+
+## Phase 0E — RCDS compatibility, literature synthesis and bounded decision packet (issue #258)
+
+Date: 2026-12-22. **Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed. Disposition: decision pending.** This supplement follows the merged Phase 0D supplement ([#257](https://github.com/cdcavell/RCDS/issues/257), [PR #263](https://github.com/cdcavell/RCDS/pull/263), main commit [`123baf9`](https://github.com/cdcavell/RCDS/commit/123baf97a91104cdfd74d9422e64f87231b46b90)) and a separate maintainer instruction to work [#258](https://github.com/cdcavell/RCDS/issues/258). The Phase 0A–0D text above is unchanged; its statement that Phase 0E had not begun is historical. This is a synthesis and a recommendation for the separate decision in [#259](https://github.com/cdcavell/RCDS/issues/259). It is not that decision.
+
+**Question.** Given the merged audits, is there a bounded target to propose, does the question fit the RCDS programme, and which of the five options in #259 does the evidence support?
+
+**Short answer.** No route meets the criteria for a target. The question has conditional points of contact with RCDS-004, RCDS-006 and RCDS-007, but no material fit was identified with the programme's recursive or fixed-point structures. The recommendation is **option 1, C0: no suitable bounded target within the audited bounds**. It is a statement about three bounded sources, not an impossibility result.
+
+### Pinned records and access limits
+
+The keys S, L and U keep their [Phase 0B meaning](#evidence-and-convention-key), as do $B$, $K$, $G$, $V$, $W$, $A$, E1–E5, TS0–TS5 and PO1–PO6. No source was opened, searched for or reread in this phase, and nothing was computed. Existing RCDS records were read at their pinned commits for the compatibility audit only.
+
+| Phase | Merged record (commit pin) | What it contributes here |
+| --- | --- | --- |
+| 0A [#254](https://github.com/cdcavell/RCDS/issues/254) | [PR #260](https://github.com/cdcavell/RCDS/pull/260), [`44ff382ac3744d3eadba74c57ad39c17c28a87e8`](https://github.com/cdcavell/RCDS/blob/44ff382ac3744d3eadba74c57ad39c17c28a87e8/docs/rcds-010-preliminary-definitions.md) | Three-source register, access ledger, primitive inventory and controls |
+| 0B [#255](https://github.com/cdcavell/RCDS/issues/255) | [PR #261](https://github.com/cdcavell/RCDS/pull/261), [`b39ecee4192bad7b7c7dbeb30be3313b2944e223`](https://github.com/cdcavell/RCDS/blob/b39ecee4192bad7b7c7dbeb30be3313b2944e223/docs/rcds-010-preliminary-definitions.md) | Typed vocabulary, seven-route ledger, verdict meanings and control verdicts |
+| 0C [#256](https://github.com/cdcavell/RCDS/issues/256) | [PR #262](https://github.com/cdcavell/RCDS/pull/262), [`7e3dcb4f2ecb1a0cdd74b8125a43ed2c6165e8c4`](https://github.com/cdcavell/RCDS/blob/7e3dcb4f2ecb1a0cdd74b8125a43ed2c6165e8c4/docs/rcds-010-preliminary-definitions.md) | Ten named targets, opposition findings and planning criteria |
+| 0D [#257](https://github.com/cdcavell/RCDS/issues/257) | [PR #263](https://github.com/cdcavell/RCDS/pull/263), [`123baf97a91104cdfd74d9422e64f87231b46b90`](https://github.com/cdcavell/RCDS/blob/123baf97a91104cdfd74d9422e64f87231b46b90/docs/rcds-010-preliminary-definitions.md) | Vantage, choice and reading ledgers, and G5–G7 verdicts |
+
+The contextual records keep the comparison commit fixed in [#253](https://github.com/cdcavell/RCDS/issues/253), `e827029014fe5766025e5d17b4d353a279840339`. The seven active records and the RCDS-007, RCDS-008 and RCDS-009 planning documents did not change between that commit and `123baf9`. This packet cannot contain its own merge commit. #259 must pin the merge commit of this supplement in addition to the four above.
+
+| Source and version | Checked passages carried forward | Limits that remain |
+| --- | --- | --- |
+| A1: Bombelli, Lee, Meyer and Sorkin (1987) [@bombelli1987causalset] | Printed pp. 521–522, as listed in the [Phase 0A register](#source-register) and the Phase 0B–0D recheck notes | Pp. 523–524 unread, apart from conclusions stated in the abstract. The “suitable” space-time conditions are not listed in the passage. The cited reconstruction results are unread. Essential uniqueness of a faithful embedding is stated by the source as an expectation |
+| A2: Hartle (1995), arXiv:gr-qc/9304006v3 [@hartle1995spacetime] | §IV.A pp. 42–44; §IV.C pp. 47–48; §IV.G pp. 52–55; §V.A pp. 55–58; summation pp. 144–145 | Path class, path measure and path-integral constructions unread. Proofs and cited dependencies unaudited. The maintainer confirmed the §IV.G locator, not the source's arguments |
+| A3: Vetterlein (2022), version of record [@vetterlein2022orthosets] | §2: ortholattice definition, Definition 2, closure discussion and Proposition 2, printed pp. 5–6 | Printed page numbers were not rechecked after Phase 0A, because the web text shows none. Later representation, transitivity and homogeneity results are unaudited |
+| Ganter–Wille, both editions (inherited from RCDS-009) | None. It is not an RCDS-010 source, and RCDS-009 records only publisher metadata | **Still unresolved.** RCDS-009's planned book check (called A1 there, a different A1 from the causal-set source here) was not done in either edition. It is not reopened, and no RCDS-010 verdict depends on it |
+
+The three-source cap is exhausted. The searches were bounded, so the absence of a source for “intrinsic opposition” in the RCDS-010 sense is not a literature result, and no novelty follows from it.
+
+### Reconciled primitive and choice ledger
+
+This table summarizes the [Phase 0B ledger](#primitive-and-choice-ledger), the [Phase 0C findings](#when-does-opposition-carry-indispensable-information) and the [Phase 0D ledgers](#vantage-and-choice-ledger-by-route). Those tables govern if the wording differs. “None” means absent from the pinned signature.
+
+| Route | Declared time | Opposition | What the route determines | Choices and further inputs | Not supplied |
+| --- | --- | --- | --- | --- | --- |
+| A1 causal set | TS2: $\preceq$, with its orientation | None named. Comparability is a PO1 relation contained in $\preceq$ | Past sets, intervals and finite counts, all from $\preceq$ | Reflexive convention; any chain; any vantage | $V$, selection, duration, experience |
+| A1 faithful-embedding comparison | TS2 on $C$; time orientation of $M$ | None named | Agreement of the two orders, by hypothesis | $(M,g)$, $f$, density and scale conditions; any time function | Proof of existence or essential uniqueness; $V$ |
+| A2 generalized-theory level | None typed | None named | The family of decohering sets, once the condition is fixed | Histories, partitions, $D$, strength and tolerance | Time type, $V$, which alternative occurs |
+| A2 parameterized histories | TS4 with TS5: $[0,T]$ and whole paths | The reversal of $[0,T]$ and the exchange of its ends, both contained; the pair of end conditions is supplied data | The same kind of family for path partitions, conditional on unread definitions | Path set, action, end conditions, partition | Path class, $V$, a selected path, an arrow |
+| A3 bare orthoset | TS0 | PO1: $\perp$, supplied | Orthoclosed subsets and their ortholattice | None beyond $X$ and $\perp$ | Time, sides, $V$, chain |
+| A3 lattice-first orthocomplementation | TS0 | PO3: $c$, supplied; contained in the order when $L$ is distributive | The pairs $\{a,c(a)\}$ | $L$ with its order and bounds | Time, sides, $V$, chain |
+| A3 conditional representation | TS0 | PO3 or PO1, supplied | A second description of the starting object | Atomisticity or point-closedness hypothesis | Time, $V$, new information |
+
+**The central gap.** Opposition of some type is available on both sides of the audit, but never with a further output. Where time is declared, the typed oppositions are either determined by it or supplied as end data. Comparability is constructed from $\preceq$, and on $[0,T]$ the reversal $t\mapsto T-t$ is [fixed by order and duration together](#polarity-and-opposition-types). Such a determined opposition is allowed by the hypothesis, but no route states a target that uses one and says more than the declared time already does. Where an opposition is an independent input with its own law, in A3, no time is declared. Joining an A1 time to an A3 opposition in one tuple would only add a second input. This describes the pinned routes; it does not say that no structure closes the gap.
+
+### Eight-gate synthesis
+
+Every verdict below is carried forward from the table that first gave it: G1–G4 and G8 from Phases 0B and 0C, and G5–G7 from Phase 0D. None is changed. The claims assessed are the route-level claims stated there, and the [verdict meanings](#gates-applied-to-rcds-010) are the same.
+
+| Route | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A1 causal set | Open | Open | Open | Pass | Open | Open | Open | Pass |
+| A1 faithful-embedding comparison | Open | Open | Open | Pass | Open | Open | Open | Pass |
+| A2 generalized-theory level | Open | Open | Open | Pass | Open | N/A | Open | Pass |
+| A2 parameterized histories | Open | Open | Open | Pass | Open | Open | Open | Pass |
+| A3 bare orthoset | Open | Open | Open | Pass | Open | N/A | Open | Pass |
+| A3 lattice-first orthocomplementation | Open | Open | Open | Pass | Open | N/A | Open | Pass |
+| A3 conditional representation | Open | Open | Open | Pass | Open | N/A | Open | Pass |
+
+The next table says why, and separates the kinds of evidence.
+
+| Gate | Source evidence (S) | Local definition or argument (L) | Unresolved (U) | Why the verdict stands |
+| --- | --- | --- | --- | --- |
+| G1 | The primitives of each route | Provenance statuses; containment of comparability in $\preceq$ | Origin of any opposition; the A1 “suitable” class; the A2 path class | **Open for all seven:** inputs are listed, but no route names an accepted RCDS-010 feature. Declared time is allowed, so it is not the reason. Assumed time still cannot pass a claim of derived time |
+| G2 | None treats its elements as vantages | Types for $V$, $W$, $A$ and $\mu_B$; test assignments only | A justified $V$; a declared $G$ with actions | **Open for all seven:** the types can be filled, but only by conventions chosen here |
+| G3 | A3 closure and representation; the A2 family; the A1 expectation and reconstruction statement | Interdefinability and movement arguments | Reconstruction proofs; nontrivial members of the A2 family | **Open for all seven routes**, while five of the ten *named targets* fail. A failed target removes one candidate, not the route claim |
+| G4 | The A2 separation of parameter, foliation and arrow | TS and PO types | None for the claims assessed | **Pass for all seven, in scope:** order, direction, duration, dynamics and experience are kept apart. This is a check of wording, not a temporal result |
+| G5 | The embedding condition; coarse graining | Paired maps on vantages and regions | A justified comparison; an accepted $G$ | **Open for all seven:** comparison maps are typed on test assignments, not on a justified $V$ |
+| G6 | Counting as volume; the parameter; probabilities of alternatives | Order properties; recurrence and winding conditions | A time function; decoherence at each parameter value | **Open for three routes**, whose readings are the supplied order or functions of it, or have unchecked conditions. **N/A for four routes**, which declare no time to read |
+| G7 | None defines a horizon in the checked passages | Seven boundary terms | A justified region; any observer class | **Open for all seven:** a complement can be formed, but it is not a boundary or horizon |
+| G8 | Exact locators for the bounded passages | Scope and access ledger | Everything unread | **Pass for all seven, in scope:** sources and limits are recorded. No novelty is claimed, and none follows from an open construction |
+
+**Scope of N/A.** N/A means that the claim contains nothing for the gate to test. It is not a pass. At G6 it would become Open if a time primitive were added. For the control claims, the Phase 0B and 0D tables use N/A in the same sense.
+
+**Scope of the controls.** The eleven Phase 0A controls and the audited claims of Phase 0D test tempting statements, such as calling a renamed parameter emergent, calling an involution a succession or calling a complement a horizon. Their failures refute those statements only. They are not failures of the seven routes, and they say nothing about structures outside the audit. Symbolic opposition, such as a pair of names or an involution, remains a label or a map and is not a mechanism.
+
+**The ten named targets.** The five failures are settled *as presented*:
+
+- the A1 region assignment is interdefinable with $\preceq$;
+- the A2 direction is not fixed by the exchange of ends;
+- the lattice-first pairs repackage $c$;
+- the two representation targets each describe their starting object again.
+
+The five open targets were checked against the hypothesis, to see whether any could be proposed now:
+
+| Open target | What it would show if completed | Why it is not proposed |
+| --- | --- | --- |
+| A1 faithful-embedding comparison (a) | That a causal set fixes its embedding space-time up to approximate isometry | The source gives no precise meaning of *approximate isometry* and says that a precise formulation and proof are still needed. It names no opposition or vantage |
+| A1 faithful-embedding comparison (b) | That a continuum causal order fixes conformal structure | It rests on cited results that were not read and on an unlisted class of space-times. The order is ordinarily read off the space-time first. It names no opposition, and it is a question about order and geometry: the maintainer considered a scope of that kind for RCDS-004 under [#183](https://github.com/cdcavell/RCDS/issues/183) and chose another |
+| A2 generalized-theory level | A property of the decohering sets | No property of the nontrivial members is stated. No time type and no opposition is present |
+| A2 parameterized histories (a) | The same, with a time parameter and two end conditions | The path class is unread and no property is stated. Dependence on the end conditions would be dependence on supplied data, not a derived opposition |
+| A3 bare orthoset | How the closed subsets depend on $\perp$ | The dependence on an opposition is real, but there is no time in the structure |
+
+### Compatibility with the RCDS programme
+
+This audit compares candidate interfaces only. It adopts no category, endofunctor, recursion law or engine design. The investigation-record links are pinned to the comparison commit, and the README link to `123baf9`. All seven records are provisional and open for independent review, and no outcome is imported as established. The terms are local (L):
+
+- **Conditional:** a shared definition or map type exists, and the stated extra data would be needed to use it.
+- **Open:** an interface can be described, but a needed type or argument is missing.
+- **No material fit identified:** the audited routes contain nothing of the required kind. This is not a proof that none could be built.
+
+| Programme aim | Pinned record and what it fixes | Candidate interface | What is missing or in tension | Assessment |
+| --- | --- | --- | --- | --- |
+| Working question | [README](https://github.com/cdcavell/RCDS/blob/123baf97a91104cdfd74d9422e64f87231b46b90/README.md#start-here-the-current-mathematical-result): reversible recursive unfolding with “no absolute origin, terminal level or external time ordering” | $\Theta$ is declared inside $B$, with [no meta-time](#alternative-types-for-a-primitive-temporal-structure), so it is not external in that sense | A supplied order cannot support a claim that no order had to be supplied. TS4 also has two endpoints. No audited route has an unfolding | Open, with a tension of premises |
+| Recursive causal structure | [RCDS-001](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-001.md): guarded feedback on streams in $\mathbf{Set}$. *Causal* means dependence on input prefixes, and positions are indices, not time | A stream is a map from an ordered index, as is a TS5 history | Reading the index as time would be a further declaration. No audited route has a feedback equation or a guard | Open |
+| Self-similarity | [RCDS-002](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-002.md): the interval as a universal solution of a gluing system | None found. $[0,T]$ and $[0,1]$ are both intervals, but a shared carrier is not a shared structure | No audited route has a gluing system, sectors or a universal property | No material fit identified |
+| Fixed points | [RCDS-003](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-003.md): objects $D$ with $D\cong P(D)$ for the functor $P(X)=X\times X$ | Closed subsets are fixed by double closure, and $T/2$ is fixed by reversal | These are fixed *elements* of a map, not a fixed-point *object* of an endofunctor. Every closed subset is fixed, so being fixed selects none | No material fit identified, also for the working formulation $D\cong F(D)$ |
+| Causal order | [RCDS-004](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-004.md): the order induced on finitely many events of a causal space-time | A1 uses the same source and the same definition of a causal set | RCDS-004 obtains the order from a given space-time; RCDS-010 would declare it primitive. An opposition and a vantage set would both be new inputs | Conditional |
+| Differentiation | [RCDS-005](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-005.md): a smooth linear splitting of $\ell^2$, with declared orders that are not causal orders | A1 (b) mentions a differentiable structure on a continuum | That statement rests on unread results and concerns a manifold, not a splitting. The even/odd split is a chosen decomposition of indices, not an opposition law. Integration/differentiation has no assigned type | No material fit identified |
+| Observation | [RCDS-006](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-006.md): when linear maps on a finite-dimensional real space jointly separate states | A family of readings could be compared by joint injectivity | This needs a finite-dimensional real state space and linear readings, which no route declares. It would then address distinguishability, not time | Conditional |
+| Relational time | [RCDS-007](https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/RCDS-007.md): one conditional clock reading with a supplied parameter | A2's parameter and RCDS-007's $\tau$ are both supplied, and both kinds of reading can be probability-valued | A2's checked passages declare no clock or clock–rest split. An opposition would be a further input, and a target about conditional readings would overlap RCDS-007 | Conditional |
+| Categories and morphisms | No record fixes a common category. Each fixes its own setting | Order-preserving maps for A1, and orthogonality-preserving maps for A3, are ordinary choices for one kind of structure at a time | Choosing one would name morphisms but supply none of the missing content. The routes have different types and are [deliberately not unified](#typed-route-comparison-and-primitive-inventory) | Open |
+
+Three questions from #258 can then be answered:
+
+1. **Does the question need new infrastructure?** Nothing in Phases 0A–0E needed any. No target exists, so what a target would need cannot be stated, and no engine or laboratory work is proposed.
+2. **Does it need different primitives or axioms?** Yes, if it is pursued. It would need at least an opposition datum with a stated role in producing a further output and, for any claim about accessible reality, a justified vantage set. None of the seven active records declares an opposition datum or a vantage set in the Phase 0B sense. These would be new assumptions, not extensions of existing results.
+3. **Does it fall outside RCDS research scope?** In part. A typed mathematical question about order, opposition and determination is within scope. Claims about experienced succession, agency, or time as the physical ground of reality are not assessable here: they have no type in this record, and the [methodology](research-methodology.md#research-record-template) asks physical claims for an empirical model and measurable predictions.
+
+**Overall assessment: compatibility is Open, with conditional contacts and no established fit.** The contacts are shared vocabulary. They do not show that the RCDS investigations and RCDS-010 describe one structure.
+
+### What the earlier outcomes do and do not imply
+
+| Record | What it records | Does not imply for RCDS-010 |
+| --- | --- | --- |
+| RCDS-007, provisional outcome *mixed*; review [#204](https://github.com/cdcavell/RCDS/issues/204) open | In one declared finite instance the conditional identity holds with a supplied parameter, and the clock readings are cyclic and do not construct a global linear order | That the supplied parameter is fundamental. Supplying a parameter is a modelling choice. Nor that every relational account must fail |
+| RCDS-008, disposition C0; review [#232](https://github.com/cdcavell/RCDS/issues/232) open | No suitable bounded target was found for an induced order from accessible regions without primitive time | That order cannot arise without primitive time, or that primitive time is therefore needed |
+| RCDS-009, disposition C0; review [#250](https://github.com/cdcavell/RCDS/issues/250) open; Ganter–Wille check unresolved | None of thirteen routes gave a suitable bounded target for intrinsic duality producing a relational order | That polarity needs time, or that adding time supplies the missing mechanism. The present audit declared time and still found no further output that depends on time and opposition together |
+
+**None of these establishes that time is fundamental.** Two bounded searches that found no suitable target for one premise are not evidence for the opposite premise. The same holds in reverse: a C0 for RCDS-010 would not support the claim that time is emergent. Their gate verdicts answer different claims and are not transferred, and the three review gates stay as they are.
+
+### Eligibility checklist for a future bounded target
+
+This checklist extends the [Phase 0C planning criteria](#planning-criteria-for-a-later-proposal). It is a planning filter, not a set of proof obligations, and it selects nothing. A proposal must meet every row before any decision to activate is considered.
+
+| Requirement | What the proposal must state | State in the audited material |
+| --- | --- | --- |
+| R1 temporal structure | One kind, TS1–TS5, with all its laws and what it does not supply | Met separately by the two A1 routes and by the A2 parameterized route; absent for the other four |
+| R2 antecedent inputs | The full $(B,K)$, with $G$ and its actions fixed before testing | Partial: inputs are listed; no $G$ is adopted for any route |
+| R3 polarity | One opposition datum with its type, its law and its provenance: supplied, or determined by $\Theta$ through a stated rule | Partial: A3 supplies a law without time. Where there is time, comparability and reversal are determined by it but have no role in a further target, and the end conditions are supplied data |
+| R4 output | One target, specified independently of the primitives, that passes E1–E5 and is not interdefinable with an input | Missing: five named targets fail and five are incomplete |
+| R5 assumptions, selection and comparison | The admissibility rule, any selector or choice principle, a comparison family and, if vantages are used, a justified $V$ | Missing: no justified $V$ and no accepted comparison |
+| R6 one precise property | A single statement with a checked source and exact locators, or a complete local derivation classified as such | Missing: no property relates time, opposition and output |
+| R7 failure criterion | A stated result that would refute the claim or make it degenerate, and that could actually occur | Missing, because R6 is |
+| R8 tractability | A bounded setting with no load-bearing unread dependency, and a stop rule | Missing: the more substantive A1 and A2 statements rest on unread work |
+| R9 prior art | A targeted search for that exact statement, with its limits. A standard result is acceptable; novelty is not assumed | Not started, because there is no statement to search for |
+| R10 programme boundary | How it differs from RCDS-004, RCDS-006 and RCDS-007, and that no physical or experiential claim is used | Partial: the compatibility table gives the overlaps |
+
+**Missing evidence and principled no-fit are different.** R6, R8 and the open targets lack evidence that might be found. The five failed targets are a no-fit as presented, since more sources would not stop a relabeling from being a relabeling. The joint relation asked for by R3, R4 and R6 is a third case: no checked passage states it, so this audit cannot name a source check that would supply it.
+
+### Recommendation and decision options for #259
+
+**Recommendation: option 1, C0. Not yet approved; decision pending.** RCDS-010 would remain Planned and not independently reviewed. The basis is that no route meets R3–R8 together, and that the missing item is part of the hypothesis itself: a stated further output that declared time and opposition determine together. It is not an identified source or calculation.
+
+| Option in #259 | Basis in this packet | Scope and cost implications | Assessment |
+| --- | --- | --- | --- |
+| 1. C0 within the audited bounds | Seven routes and ten named targets, none eligible | One planning entry. No new sources or code. All limits stay on record | **Recommended** |
+| 2. Revise or defer | The specific gaps are: the A2 path class and dependence on end conditions; the A1 “suitable” class and cited reconstruction results; the A3 page numbers | A new authorization and a source budget beyond the exhausted cap. Filling these gaps could complete open targets. At best it would show dependence on supplied end data, not on an opposition within time | Available, but second choice: the evidence it would seek does not address the main gap |
+| 3. Retire without an impossibility claim | The bounded result alone | One lifecycle entry. A later return would need a new proposal | Not recommended: the audit is bounded and access-limited, and C0 stops the work without this step |
+| 4. One proposed bounded target | None passes the checklist | A separate authorization, then an activation decision, an authoritative record, agreed obligations and an independent review | Not supported. Naming the nearest open target would answer a different question |
+| 5. Recommend a separate project | The compatibility audit found no conflict that forces separation, and no developed content to move | A new repository, governance and review effort outside RCDS, each needing its own authorization. RCDS records could be cited at their pins and would stay frozen in place | Not recommended now. It would become the better option if the aim were physical, experiential or philosophical claims about time, which RCDS does not assess |
+
+No option is authorized by this packet, by its merge or by the closing of #258.
+
+**Stop rule.** With this packet the bounded Phase 0 work ends. No further source, reformulation or phase follows from it. Any later proposal should stop, and be recorded as not eligible, if it:
+
+- needs the target order or direction as an input;
+- changes $B$, $K$ or $G$ after a failure in order to rescue the claim;
+- reduces its opposition to names, a supplied coupling or a chosen side; or
+- rests on a source that has not been read.
+
+**Criteria for reconsideration.** Reconsideration needs a separate maintainer authorization and a new bounded proposal that states:
+
+1. one structure with declared time and an opposition datum, with an explicit law and its provenance: supplied, or determined by time;
+2. one output that passes R4, with a pair of cases showing that it depends on time, and the role of the opposition shown as [Phase 0C](#planning-criteria-for-a-later-proposal) requires;
+3. one property with a checked source, or a complete elementary derivation, and a failure criterion; and
+4. a targeted prior-art check and a stop rule.
+
+A checked source that states such a joint relation would be a sufficient reason to ask. A new metaphor, a renamed input or the completion of a target without an opposition would not.
+
+**Independent review (proposal only).** #259 asks separately whether a specialized external literature and methodology review is warranted. This packet prepares none. The parts most in need of a human check are the elementary arguments marked L, the ten target verdicts, the change of G6 to N/A in Phase 0D and the compatibility table above.
+
+### Phase 0E stopping point
+
+The synthesis packet covers all seven routes and all eight gates, and is ready for the separate decision in [#259](https://github.com/cdcavell/RCDS/issues/259) once its pull request merges. **Decision pending: no C0, deferral, retirement, target or separate-project disposition is recorded for RCDS-010 yet.** The parent [#253](https://github.com/cdcavell/RCDS/issues/253) and #259 stay open until the maintainer selects an option against the pinned packet. Merge alone selects nothing.
+
+No common category, investigation-specific endofunctor, arrow rule, recursion or fixed-point law is adopted. There is no selected target, activation, authoritative investigation record, proof obligation, computation, finding, novelty claim, physical prediction or interpretation, or preprint revision. No outreach, review packet, review issue, tag, release or project is created. The seven active mathematical reviews (#21, #89, #104, #122, #141, #187 and #204), the two Phase 0 reviews (#232 and #250), umbrella #207 and the publication gates #23 and #134 are unchanged.
+
+**Attribution and revision:** 2026-12-22, Phase 0E (#258), drafted by an AI system (Anthropic Claude, Claude Code) at the maintainer's request. The Phase 0A–0D records, tables and attributions above are unchanged, and no gate verdict is changed. This supplement is not independent mathematical or literature review; the human contributor remains responsible for verifying the synthesis, the compatibility assessments and the observations marked L.
