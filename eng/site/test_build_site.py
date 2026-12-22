@@ -3623,7 +3623,9 @@ class Rcds011Phase0Tests(unittest.TestCase):
             "model-relative information loss", "not a causal barrier",
             "Comparison with RCDS-006 (provisional control only)",
             "No RCDS-006 dimension bound or theorem applies",
-            "complete-view identifiability remains contingent",
+            "The finite-depth limit is one-sided",
+            "never confirm a cycle",
+            "remains contingent on Phase 2 reproduction",
             "No second target", "Merge does not authorize Phase 4 or activation",
         ):
             self.assertIn(phrase, phase)
