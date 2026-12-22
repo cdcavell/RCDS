@@ -2351,7 +2351,9 @@ class IndependentReviewTests(unittest.TestCase):
             "what-the-earlier-outcomes-do-and-do-not-imply",
             "when-does-opposition-carry-indispensable-information",
         ):
-            self.assertIn(f'href="{pinned}#{anchor}"', packet)
+            # The heading has a spaced em dash: GitHub keeps two hyphens there, the site one.
+            github_anchor = anchor.replace("phase-0e-rcds-", "phase-0e--rcds-")
+            self.assertIn(f'href="{pinned}#{github_anchor}"', packet)
             self.assertEqual(1, planning.count(f'id="{anchor}"'), anchor)
         for fragment in (
             "Planned (lifecycle), not independently reviewed (review status)",
