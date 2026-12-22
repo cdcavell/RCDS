@@ -136,7 +136,7 @@ The seven active investigations have **authoritative investigation records**. RC
 | RCDS-010 | Fundamental temporal structure and emergent relational reality | Planned (lifecycle); not independently reviewed (review status); Phase 0 complete (C0: no suitable bounded target) | [RCDS-010 planning record and C0 decision](docs/rcds-010-preliminary-definitions.md#maintainer-decision-c0-no-suitable-bounded-target-issue-259) | **Planning proposal; no authoritative record** |
 | RCDS-011 | Internal observability and structural indistinguishability | Planned (lifecycle); not independently reviewed (review status); Phase 0 consolidation complete; continuation checkpoint pending | [RCDS-011 Phase 0 consolidation](docs/rcds-011-preliminary-definitions.md) | **Planning proposal and Phase 0 packet only** |
 
-Each planning draft contains a proposed activation checklist or stopping gate. Activation requires a separate maintainer decision and record change. Those conditions are met for every active investigation that passed through the planning-draft workflow; RCDS-005's active record predates that workflow. They are not met for RCDS-008, RCDS-009 or RCDS-010. The conceptual unity of RCDS-001 to RCDS-010 remains a motivation, not evidence.
+Each planning draft contains a proposed activation checklist or stopping gate. Activation requires a separate maintainer decision and record change. Those conditions are met for every active investigation that passed through the planning-draft workflow; RCDS-005's active record predates that workflow. They are not met for RCDS-008, RCDS-009, RCDS-010 or RCDS-011. The conceptual unity of RCDS-001 to RCDS-011 remains a motivation, not evidence.
 
 ## Candidate questions
 

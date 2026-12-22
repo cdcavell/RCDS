@@ -3504,12 +3504,29 @@ class Rcds011Phase0Tests(unittest.TestCase):
         self.assertEqual([f"{n:03}" for n in range(1, 11)], sorted(set(rows)))
         for n in set(rows):
             self.assertIn(rows.count(n), (1, 2))
-        links = re.findall(rf"https://github\.com/cdcavell/RCDS/blob/{self.PIN}/(docs/[^#)]+)#L(\d+)-L(\d+)", self.source)
+        # GitHub honors line anchors in Markdown files only in the plain view.
+        links = re.findall(
+            rf"\[([^\]]+)\]\(https://github\.com/cdcavell/RCDS/blob/{self.PIN}/(docs/[^?#)]+)\?plain=1#L(\d+)-L(\d+)\)",
+            self.source,
+        )
         self.assertEqual(17, len(links))
-        for path, start, end in links:
-            lines = (self.repo / path).read_text(encoding="utf-8").splitlines()
-            self.assertTrue(1 <= int(start) <= int(end) <= len(lines))
-            self.assertTrue(lines[int(start) - 1].startswith("##"))
+        # The line numbers belong to the pinned commit, so later edits to a record
+        # must not fail here. Only the cited heading is checked in the current file.
+        for label, path, start, end in links:
+            self.assertLess(int(start), int(end), label)
+            headings = re.findall(r"^#{2,3} (.+)$", (self.repo / path).read_text(encoding="utf-8"), re.M)
+            self.assertTrue(any(h.startswith(label) for h in headings), f"{path}: {label}")
+
+    def test_working_terms_and_comparison_matrix(self) -> None:
+        terms = self.source.split("## Working terms", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("not source-checked in this phase", terms)
+        matrix = self.source.split("## Comparison matrix", 1)[1].split("\n## ", 1)[0]
+        self.assertEqual(
+            ["005", "006", "007", "008", "009", "010"],
+            re.findall(r"^\| (\d{3})\b", matrix, re.M),
+        )
+        for issue in ("#21", "#89", "#204", "#232", "#250", "#266"):
+            self.assertIn(f"review {issue} |", matrix)
 
     def test_boolean_controls_and_limits(self) -> None:
         self.assertEqual(3, len(re.findall(r"^### Table [123]\.", self.source, re.M)))
