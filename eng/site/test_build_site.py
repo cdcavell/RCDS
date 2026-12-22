@@ -2709,7 +2709,7 @@ class Rcds010Phase0BTests(unittest.TestCase):
         self.assertIn("At the Phase 0A disposition, Phase 0B (", status)
         for name in ("research-status.html", "index.html", "docs/investigations/index.html"):
             text = (self.out / name).read_text(encoding="utf-8")
-            self.assertIn("planning deliverables are complete through Phase 0D", text)
+            self.assertIn("planning deliverables are complete through Phase 0E", text)
             self.assertIn("not mathematical validation", text)
             self.assertNotIn("Phase 0A only", text)
         changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
@@ -3031,7 +3031,7 @@ class Rcds010Phase0DTests(unittest.TestCase):
         self.assertEqual(2, len(rows))
         for row in rows:
             self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
-            self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', row)
+        self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', status)
         self.assertIn("At the Phase 0C disposition, Phase 0D (", status)
         changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
         self.assertIn("RCDS-010 Phase 0D (issue #257)", changelog)
@@ -3120,6 +3120,143 @@ class Rcds010Phase0DTests(unittest.TestCase):
             "Ganter–Wille book access remains unresolved", "It is not used as evidence",
             "not an impossibility result", "Phase 0E has not begun", "merge alone does not begin it",
             "Anthropic Claude", "This supplement is not independent mathematical or literature review",
+        ):
+            self.assertIn(flag, self.phase)
+        for name in (self.PAGE, "research-status.html", "index.html"):
+            assert_internal_links_resolve(self, self.out, name)
+
+
+class Rcds010Phase0ETests(unittest.TestCase):
+    """Issue #258: compatibility audit and decision packet, with the decision still pending."""
+
+    PAGE = "docs/rcds-010-preliminary-definitions.html"
+    ANCHOR = "phase-0e-rcds-compatibility-literature-synthesis-and-bounded-decision-packet-issue-258"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
+        cls.history, cls.source = source.split("## Phase 0E —", 1)
+        phase = cls.html.split(f'id="{cls.ANCHOR}"', 1)[1].split("</article>", 1)[0]
+        cls.phase = " ".join(phase.split())
+
+    # The table reader is the same for every phase; it reads self.phase.
+    rows_for = Rcds010Phase0DTests.rows_for
+
+    def test_lifecycle_and_navigation(self) -> None:
+        self.assertEqual(1, self.html.count(f'id="{self.ANCHOR}"'))
+        self.assertIn(
+            "Lifecycle: Planned, literature and definition audit only. Review: not independently reviewed. "
+            "Disposition: decision pending.",
+            self.phase,
+        )
+        self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-010</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("decision pending", row)
+            self.assertIn(f'href="{self.PAGE}#{self.ANCHOR}"', row)
+        self.assertIn("At the Phase 0D disposition, Phase 0E (", status)
+        self.assertIn("the recommendation is not approved, and no disposition is recorded", status)
+        for name in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            self.assertIn("the separate maintainer disposition is pending", (self.out / name).read_text(encoding="utf-8"))
+        changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
+        self.assertIn("RCDS-010 Phase 0E (issue #258)", changelog)
+
+    def test_earlier_phases_are_preserved_and_pinned(self) -> None:
+        self.assertIn("Phase 0E has not begun. It requires this supplement's pull request to merge", self.history)
+        for issue, pull, commit in (
+            (254, 260, "44ff382ac3744d3eadba74c57ad39c17c28a87e8"),
+            (255, 261, "b39ecee4192bad7b7c7dbeb30be3313b2944e223"),
+            (256, 262, "7e3dcb4f2ecb1a0cdd74b8125a43ed2c6165e8c4"),
+            (257, 263, "123baf97a91104cdfd74d9422e64f87231b46b90"),
+        ):
+            row = next(line for line in self.source.splitlines() if f"/pull/{pull}), [`{commit}`]" in line)
+            self.assertIn(f"/issues/{issue})", row)
+            self.assertIn(f"/blob/{commit}/docs/rcds-010-preliminary-definitions.md)", row)
+        pinned = "https://github.com/cdcavell/RCDS/blob/e827029014fe5766025e5d17b4d353a279840339/docs/investigations/"
+        for number in range(1, 8):
+            self.assertIn(f"[RCDS-00{number}]({pinned}RCDS-00{number}.md)", self.source)
+        self.assertIn("This packet cannot contain its own merge commit", self.phase)
+
+    def test_synthesis_carries_every_verdict_forward(self) -> None:
+        """The matrix must equal the Phase 0B (G1-G4, G8) and Phase 0D (G5-G7) tables."""
+        def table(text: str, header: str) -> dict[str, list[str]]:
+            lines = text.split(header, 1)[1].splitlines()[2:]
+            rows = {}
+            for line in lines:
+                if not line.startswith("|"):
+                    break
+                name, *cells = [cell.strip() for cell in line.strip("|").split(" | ")]
+                rows[name] = [match.group() if (match := re.match(r"Pass|Fail|Open|N/A", c)) else c for c in cells]
+            return rows
+
+        first = table(self.history, "| Route | G1 | G2 | G3 | G4 | G8 | Needed to pass G2 and G3 |")
+        later = table(self.history, "| Route | G5 (0D) | G6 (0D) | G7 (0D) | Checked evidence | Unresolved hypothesis |")
+        expected = {name: first[name][:4] + later[name][:3] + [first[name][4]] for name in Rcds010Phase0BTests.ROUTES}
+        self.assertEqual(expected, {row[0]: row[1:] for row in self.rows_for("Route", "G8")})
+        gates = self.rows_for("Gate", "Why the verdict stands")
+        self.assertEqual([f"G{n}" for n in range(1, 9)], [row[0] for row in gates])
+        for row, start in zip(gates, ("Open for all seven", "Open for all seven", "Open for all seven routes",
+                                      "Pass for all seven", "Open for all seven", "Open for three routes",
+                                      "Open for all seven", "Pass for all seven")):
+            self.assertTrue(row[4].startswith(f"<strong>{start}"), row[0])
+        self.assertEqual(Rcds010Phase0BTests.ROUTES, [row[0] for row in self.rows_for("Route", "Not supplied")])
+        still_open = [name for name, verdict in Rcds010Phase0CTests.TARGETS.items() if verdict[2] == "Open"]
+        self.assertEqual(still_open, [row[0] for row in self.rows_for("Open target", "Why it is not proposed")])
+
+    def test_compatibility_and_earlier_outcomes(self) -> None:
+        rows = {row[0]: row[4] for row in self.rows_for("Programme aim", "Assessment")}
+        self.assertEqual(
+            ["Working question", "Recursive causal structure", "Self-similarity", "Fixed points", "Causal order",
+             "Differentiation", "Observation", "Relational time", "Categories and morphisms"],
+            list(rows),
+        )
+        for name in ("Causal order", "Observation", "Relational time"):
+            self.assertEqual("Conditional", rows[name])
+        for name in ("Self-similarity", "Fixed points", "Differentiation"):
+            self.assertTrue(rows[name].startswith("No material fit identified"), name)
+        self.assertEqual(3, len(self.rows_for("Record", "Does not imply for RCDS-010")))
+        for flag in (
+            "no outcome is imported as established", "This is not a proof that none could be built",
+            "compatibility is Open, with conditional contacts and no established fit",
+            "None of these establishes that time is fundamental", "a C0 for RCDS-010 would not support the claim that time is emergent",
+            "Assumed time still cannot pass a claim of derived time", "remains a label or a map and is not a mechanism",
+        ):
+            self.assertIn(flag, self.phase)
+
+    def test_recommendation_is_not_a_decision(self) -> None:
+        options = self.rows_for("Option in #259", "Assessment")
+        self.assertEqual(["1", "2", "3", "4", "5"], [row[0][0] for row in options])
+        self.assertEqual([True] + [False] * 4, ["<strong>Recommended</strong>" in row[3] for row in options])
+        self.assertEqual(
+            [f"R{n}" for n in range(1, 11)],
+            [row[0].split()[0] for row in self.rows_for("Requirement", "State in the audited material")],
+        )
+        for flag in (
+            "Recommendation: option 1, C0. Not yet approved; decision pending", "not an impossibility result",
+            "No option is authorized by this packet", "Stop rule.", "Criteria for reconsideration.",
+            "it selects nothing", "not a set of proof obligations", "Merge alone selects nothing",
+            "does not replace the source", "would first need a separately authorized change of this requirement",
+            "Whether the unread material bears on it is unresolved",
+            "in order to rescue the same claim", "that state what is held fixed and what varies",
+            "The A3 printed page numbers, carried from Phase 0A and not rechecked",
+            "none is stated as such a joint output", "so it is an endofunctor of that poset",
+            "no C0, deferral, retirement, target or separate-project disposition is recorded for RCDS-010 yet",
+        ):
+            self.assertIn(flag, self.phase)
+
+    def test_source_limits_and_links(self) -> None:
+        for flag in (
+            "No source was opened, searched for or reread in this phase", "Ganter–Wille, both editions",
+            "Still unresolved.", "no RCDS-010 verdict depends on it", "Anthropic Claude",
+            "This supplement is not independent mathematical or literature review",
         ):
             self.assertIn(flag, self.phase)
         for name in (self.PAGE, "research-status.html", "index.html"):
