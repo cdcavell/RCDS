@@ -2707,7 +2707,8 @@ class Rcds010Phase0BTests(unittest.TestCase):
         self.assertIn("At the Phase 0A disposition, Phase 0B (", status)
         for name in ("research-status.html", "index.html", "docs/investigations/index.html"):
             text = (self.out / name).read_text(encoding="utf-8")
-            self.assertIn("completed Phase 0B vocabulary only", text)
+            self.assertIn("Phase 0B planning deliverables are complete", text)
+            self.assertIn("not mathematical validation", text)
             self.assertNotIn("Phase 0A only", text)
         changelog = (self.out / "changelog.html").read_text(encoding="utf-8")
         self.assertIn("RCDS-010 Phase 0B (issue #255)", changelog)
@@ -2743,6 +2744,8 @@ class Rcds010Phase0BTests(unittest.TestCase):
             "passing it proves nothing", "It is not itself an identification",
             "is not isomorphic to its dual", "may be supplied or constructed",
             "Group actions must be declared", "Where these are missing", "Not a metric",
+            "it is choice-dependent, not determined", "A function constant by definition is degenerate",
+            "Completion refers to these documents only and is not mathematical validation",
             "Four kinds of variation", "E1 lookup", "E2 quotation", "E3 readout",
             "E4 selector", "E5 non-equivariance", "Neither implies the other",
             "Non-determination, even in both directions, does not give independence",
@@ -2752,7 +2755,8 @@ class Rcds010Phase0BTests(unittest.TestCase):
         for formula in (
             r"\Theta=(C;\text{data};\text{laws})", r"\mathcal H\subseteq Q^{I}", r"F=c(B,K)",
             r"P\circ P=\mathrm{id}_U", r"\alpha_B:\Gamma\to\{0,1\}", r"A:V\to\mathcal P(W)",
-            r"p:I\to\Gamma_{\mathrm{adm}}", r"A(g\cdot v)=g\cdot A(v)",
+            r"p:I\to\Gamma$", r"$p(i)\in\Gamma_{\mathrm{adm}}$", r"((U,\le),\theta)",
+            r"$\{1,2\}^\perp=\varnothing$", r"A(g\cdot v)=g\cdot A(v)",
         ):
             self.assertIn(formula, self.source)
 
