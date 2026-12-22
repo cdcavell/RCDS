@@ -3069,7 +3069,7 @@ class Rcds010Phase0DTests(unittest.TestCase):
             [
                 ("Fail", "N/A", "N/A"), ("Fail", "N/A", "N/A"), ("Fail", "Fail", "N/A"),
                 ("N/A", "Pass", "N/A"), ("N/A", "Fail", "N/A"), ("N/A", "Fail", "N/A"),
-                ("N/A", "Fail", "N/A"), ("N/A", "Fail", "N/A"), ("N/A", "N/A", "Fail"),
+                ("N/A", "Open", "N/A"), ("N/A", "Fail", "N/A"), ("N/A", "N/A", "Fail"),
                 ("Open", "Open", "N/A"),
             ],
             [tuple(map(self.verdict, row[1:4])) for row in rows],
@@ -3116,7 +3116,7 @@ class Rcds010Phase0DTests(unittest.TestCase):
         ):
             self.assertIn(f"]({pinned}{record})", self.source)
         for flag in (
-            "No source was opened or reread for this phase", "None supports a verdict on a route",
+            "No new source, edition or route was opened for this phase", "None supports a verdict on a route",
             "Ganter–Wille book access remains unresolved", "It is not used as evidence",
             "not an impossibility result", "Phase 0E has not begun", "merge alone does not begin it",
             "Anthropic Claude", "This supplement is not independent mathematical or literature review",
