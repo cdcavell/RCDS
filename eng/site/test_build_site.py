@@ -2975,7 +2975,7 @@ class Rcds010Phase0DTests(unittest.TestCase):
     ROUTES = {
         "A1 causal set": ("Open", "Open", "Open"),
         "A1 faithful-embedding comparison": ("Open", "Open", "Open"),
-        "A2 generalized-theory level": ("Open", "Open", "Open"),
+        "A2 generalized-theory level": ("Open", "N/A", "Open"),
         "A2 parameterized histories": ("Open", "Open", "Open"),
         "A3 bare orthoset": ("Open", "N/A", "Open"),
         "A3 lattice-first orthocomplementation": ("Open", "N/A", "Open"),
@@ -3057,7 +3057,8 @@ class Rcds010Phase0DTests(unittest.TestCase):
         # The prose summary must agree with the table.
         for flag in (
             "No route passes G5, G6 or G7", "G5 and G7 are Open for all seven",
-            "G6 is Open for the four A1 and A2 routes and N/A for the three A3 routes",
+            "G6 is Open for the two A1 routes and the A2 parameterized histories, and N/A for the A2 generalized-theory level "
+            "and the three A3 routes",
             "None of G1–G4 or G8 changes",
         ):
             self.assertIn(flag, self.phase)
