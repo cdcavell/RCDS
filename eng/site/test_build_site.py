@@ -3245,6 +3245,9 @@ class Rcds010Phase0ETests(unittest.TestCase):
             "it selects nothing", "not a set of proof obligations", "Merge alone selects nothing",
             "does not replace the source", "would first need a separately authorized change of this requirement",
             "Whether the unread material bears on it is unresolved",
+            "in order to rescue the same claim", "that state what is held fixed and what varies",
+            "The A3 printed page numbers, carried from Phase 0A and not rechecked",
+            "none is stated as such a joint output", "so it is an endofunctor of that poset",
             "no C0, deferral, retirement, target or separate-project disposition is recorded for RCDS-010 yet",
         ):
             self.assertIn(flag, self.phase)
