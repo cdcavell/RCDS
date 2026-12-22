@@ -3469,5 +3469,94 @@ def assert_internal_links_resolve(test: unittest.TestCase, out: Path, page: str)
         if parts.fragment:
             test.assertIn(f'id="{parts.fragment}"', target.read_text(encoding="utf-8"), href)
 
+
+class Rcds011Phase0Tests(unittest.TestCase):
+    """Issue #269: bounded consolidation, not investigation activation."""
+
+    PAGE = "docs/rcds-011-preliminary-definitions.html"
+    PIN = "f02cd98b30812d1c8639ef395c3bd028bd2678f1"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        cls.source = (cls.repo / "docs/rcds-011-preliminary-definitions.md").read_text(encoding="utf-8")
+
+    def test_status_navigation_and_gates(self) -> None:
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn("rcds-011-preliminary-definitions.html", text)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-011</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+            self.assertIn("continuation checkpoint pending", row)
+        self.assertFalse((self.out / "docs/investigations/RCDS-011.html").exists())
+        self.assertIn("RCDS-011 Phase 0 (issue #269)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+
+    def test_register_cap_and_pinned_locators(self) -> None:
+        rows = re.findall(r"^\| (\d{3})-[A-B] — .*?$", self.source, re.M)
+        self.assertEqual(17, len(rows))
+        self.assertEqual([f"{n:03}" for n in range(1, 11)], sorted(set(rows)))
+        for n in set(rows):
+            self.assertIn(rows.count(n), (1, 2))
+        # GitHub honors line anchors in Markdown files only in the plain view.
+        links = re.findall(
+            rf"\[([^\]]+)\]\(https://github\.com/cdcavell/RCDS/blob/{self.PIN}/(docs/[^?#)]+)\?plain=1#L(\d+)-L(\d+)\)",
+            self.source.split("## Consolidation and proposition register", 1)[1].split("\n## ", 1)[0],
+        )
+        self.assertEqual(17, len(links))
+        # The line numbers belong to the pinned commit, so later edits to a record
+        # must not fail here. Only the cited heading is checked in the current file.
+        for label, path, start, end in links:
+            self.assertLess(int(start), int(end), label)
+            headings = re.findall(r"^#{2,3} (.+)$", (self.repo / path).read_text(encoding="utf-8"), re.M)
+            self.assertTrue(any(h.startswith(label) for h in headings), f"{path}: {label}")
+
+    def test_working_terms_and_comparison_matrix(self) -> None:
+        terms = self.source.split("## Working terms", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("not source-checked in this phase", terms)
+        matrix = self.source.split("## Comparison matrix", 1)[1].split("\n## ", 1)[0]
+        self.assertEqual(
+            ["005", "006", "007", "008", "009", "010"],
+            re.findall(r"^\| (\d{3})\b", matrix, re.M),
+        )
+        for issue in ("#21", "#89", "#204", "#232", "#250", "#266"):
+            self.assertIn(f"review {issue} |", matrix)
+
+    def test_contextual_boundaries_and_precise_chain_scope(self) -> None:
+        context = self.source.split("### Pinned contextual boundaries and retained source-access limits", 1)[1].split("\n## ", 1)[0]
+        for path in (
+            "investigations/RCDS-005", "investigations/RCDS-006",
+            "rcds-008-preliminary-definitions", "rcds-009-preliminary-definitions",
+            "rcds-010-preliminary-definitions",
+        ):
+            self.assertIn(f"/blob/{self.PIN}/docs/{path}.md?plain=1#L", context)
+        self.assertIn("did not establish the required admissible internal vantage pair", context)
+        for identifier in ("008-A", "009-A"):
+            row = next(line for line in self.source.splitlines() if line.startswith(f"| {identifier} —"))
+            self.assertIn(r"order type $\omega$", row)
+            self.assertIn("at least two admissible", row)
+            self.assertIn("representative-choice provenance", row)
+
+    def test_boolean_controls_and_limits(self) -> None:
+        self.assertEqual(3, len(re.findall(r"^### Table [123]\.", self.source, re.M)))
+        self.assertIn("| 1 | 0 | Excluded |", self.source)
+        for phrase in (
+            "No cross-investigation truth table is justified",
+            "not a claim that all rows occur",
+            "no formal valuation issued",
+            "no selected source, target, proof obligation or activation",
+            "Merge does not authorize Phase 1",
+        ):
+            self.assertIn(phrase, self.source)
+        self.assertIn("Table 3. Compatible configurations", self.html)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
 if __name__ == "__main__":
     unittest.main()
