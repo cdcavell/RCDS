@@ -62,8 +62,8 @@ PAGE_DESCRIPTIONS = {
     "docs/independent-review.md": (
         "Independent human review is invited for single bounded proof obligations in RCDS (Recursive Causal "
         "Differentiable Structure): functional analysis, category theory and coalgebra, finite-dimensional linear "
-        "algebra, Lorentzian causality and relational quantum clocks. Separate RCDS-008 and RCDS-009 Phase 0 literature and "
-        "methodology reviews invited. No finding is independently validated."
+        "algebra, Lorentzian causality and relational quantum clocks. Separate RCDS-008, RCDS-009 and RCDS-010 Phase 0 "
+        "literature and methodology reviews invited. No finding is independently validated."
     ),
     "docs/alpha-5-review-packet.md": (
         "Commit-pinned RCDS alpha-5 review packet: 21 bounded proof obligations, typed construction cards and "
@@ -104,6 +104,10 @@ PAGE_DESCRIPTIONS = {
     "docs/rcds-009-phase-0-review-packet.md": (
         "Commit-pinned RCDS-009 Phase 0 literature and methodology review invitation: intrinsic polarity, "
         "source fidelity, thirteen routes, eight gates and bounded C0; Planned, not independently reviewed (#250)."
+    ),
+    "docs/rcds-010-phase-0-review-packet.md": (
+        "Commit-pinned RCDS-010 Phase 0 literature and methodology review invitation: declared time and opposition, "
+        "source fidelity, seven routes, eight gates and bounded C0; Planned, not independently reviewed (#266)."
     ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
