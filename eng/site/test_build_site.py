@@ -732,7 +732,7 @@ class LivingPreprintTests(unittest.TestCase):
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         for link in ("rcds-008-preliminary-definitions.html", "rcds-009-preliminary-definitions.html"):
             self.assertIn(f'href="docs/{link}"', homepage)
-        self.assertIn("planning-only, not independently reviewed. Neither has a selected target.", homepage)
+        self.assertIn("planning-only and not independently reviewed; none has a selected target.", homepage)
         self.assertIn("A2 as author exposition (not primary proof authority or a substitute book check)", status)
         self.assertIn("A3 as the complementary orthoset research-article route", status)
         approval = "https://github.com/cdcavell/RCDS/issues/235#issuecomment-7923120964"
@@ -743,7 +743,7 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("not an exception to the infrastructure freeze", status)
         index = (self.out / "docs/investigations/index.html").read_text(encoding="utf-8")
         self.assertIn('href="../rcds-009-preliminary-definitions.html"', index)
-        self.assertIn("neither has an authoritative investigation record or selected target", index)
+        self.assertIn("none has an authoritative investigation record or selected target", index)
         phase = planning.split(f'id="{anchor}"', 1)[1].split(
             'id="phase-0b-exact-planning-vocabulary-and-primitive-ledger-issue-237"', 1
         )[0]
@@ -2498,6 +2498,139 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertFalse((self.out / "docs" / "_reviewer-outreach").exists())
 
     def test_internal_links_and_anchors_resolve(self) -> None:
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+
+
+class Rcds010Phase0ATests(unittest.TestCase):
+    """Issues #253/#254: publish the bounded planning record without activation."""
+
+    PAGE = "docs/rcds-010-preliminary-definitions.html"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.html = (cls.out / cls.PAGE).read_text(encoding="utf-8")
+        cls.source = (cls.repo / "docs" / "rcds-010-preliminary-definitions.md").read_text(encoding="utf-8")
+
+    def test_planning_status_and_navigation(self) -> None:
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        index = (self.out / "docs" / "investigations" / "index.html").read_text(encoding="utf-8")
+        for text in (status, home, index):
+            self.assertIn("rcds-010-preliminary-definitions.html", text)
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-010</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle)", row)
+            self.assertIn("not independently reviewed (review status)", row)
+        self.assertIn("seven active investigations", home)
+        self.assertNotIn("eight active investigations", home)
+        self.assertNotIn("eight active investigations", status)
+        self.assertNotIn("merge pending", status.lower())
+        self.assertIn("RCDS-008, RCDS-009 and RCDS-010 are planning-only", status)
+        self.assertFalse((self.out / "docs" / "investigations" / "RCDS-010.html").exists())
+
+    def test_three_route_cap_and_source_boundaries(self) -> None:
+        text = " ".join(self.html.split())
+        for route in (
+            "A1 — primitive temporal/causal order",
+            "A2 — histories with supplied time parameter",
+            "A3 — opposition/orthocomplement control",
+        ):
+            self.assertIn(route, text)
+        self.assertEqual(
+            ["A1", "A2", "A3"],
+            re.findall(r"^\| \*\*(A[1-3]) —", self.source, re.M),
+        )
+        self.assertIn("The three-route cap is exhausted.", text)
+        self.assertIn("No second edition or additional primary work was checked.", text)
+        for url in (
+            "https://mathweb.ucsd.edu/~dmeyer/research/publications/SpacetimeCausalSet/SpacetimeCausalSet.pdf",
+            "https://arxiv.org/abs/gr-qc/9304006v3",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119953/",
+        ):
+            self.assertIn(url, self.source)
+        self.assertIn("Source access ledger", self.source)
+        self.assertIn("bare, nonempty orthoset", self.source)
+        self.assertIn("real-parameter history formulation", self.source)
+        self.assertIn("No route passes adapted G3 for the hypothesis as posed.", text)
+        self.assertIn("not an impossibility result", text)
+        self.assertIn("RCDS-009's inaccessible Ganter–Wille book route", text)
+
+    def test_gates_and_stopping_point(self) -> None:
+        text = " ".join(self.html.split())
+        for gate in ("G1 — antecedent primitive provenance", "G2 — typed static configuration",
+                     "G3 — additional determination or selection", "G4 — order, direction and interpretation",
+                     "G5 — reference comparisons", "G6 — reading, order and recurrence",
+                     "G7 — boundary terminology", "G8 — prior art and claim scope"):
+            self.assertIn(gate, text)
+        for limit in (
+            "Phase 0B",
+            "requires the merged Phase 0A record plus separate maintainer instruction",
+            "merge alone does not begin Phase 0B",
+            "No source establishes that fundamental time contains intrinsic opposing principles",
+            "no C0/no-fit disposition",
+            "no Phase 1 authorization",
+        ):
+            self.assertIn(limit, text)
+        self.assertIn("**supplied** describes primitive data; it is not a pass", self.source)
+        self.assertIn(
+            "The eight earlier audit questions are retained in adapted form for RCDS-010",
+            text,
+        )
+        self.assertIn("Documented control", text)
+        self.assertNotIn("Pass as provenance control", text)
+        self.assertIn("G5–G7 remain deferred", text)
+        self.assertNotIn("merge pending", text.lower())
+        self.assertIn("counting-as-volume interpretation are explicitly supplied", text)
+        self.assertIn(
+            "In §IV.C, the decoherence functional is constructed from an action and an initial density matrix",
+            self.source,
+        )
+        self.assertIn(
+            "orthocomplementation on orthoclosed subsets returns after two applications",
+            text,
+        )
+        for control in (
+            "Antichain causal-set control",
+            "Constant-path control",
+            "Empty-orthogonality control",
+            "Inequality-orthogonality control",
+            "RCDS-004 is not imported",
+            "RCDS-007 is not imported",
+        ):
+            self.assertIn(control, text)
+        crosswalk = self.source.split("### Initial G1–G4/G8 crosswalk", 1)[1].split(
+            "No route passes adapted G3", 1
+        )[0]
+        expected = {
+            "A1 causal set": ("Documented control", "Open", "Open", "Documented distinction", "Known primary control"),
+            "A2 parameterized histories": (
+                "Documented control", "Documented control", "Open", "Documented distinction", "Known primary control"
+            ),
+            "A3 bare orthoset": ("Documented control", "Open", "Open", "Documented distinction", "Known primary control"),
+        }
+        rows = {}
+        for line in crosswalk.splitlines():
+            if not line.startswith("| A"):
+                continue
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            rows[cells[0]] = tuple(re.search(
+                r"\*\*(Documented control|Open|Documented distinction|Known primary control)", cell
+            ).group(1) for cell in cells[1:])
+        self.assertEqual(expected, rows)
+
+    def test_citations_and_internal_links(self) -> None:
+        references = (self.out / "references.html").read_text(encoding="utf-8")
+        for key in ("bombelli1987causalset", "hartle1995spacetime", "vetterlein2022orthosets"):
+            self.assertIn(f'id="{key}"', references)
+        hartle = re.search(r'<li id="hartle1995spacetime">(.*?)</li>', references, re.S).group(1)
+        self.assertIn("Spacetime Quantum Mechanics and the Quantum Mechanics of Spacetime", hartle)
+        self.assertIn("https://arxiv.org/abs/gr-qc/9304006v3", hartle)
+        self.assertIn("(1995)", hartle)
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
 
