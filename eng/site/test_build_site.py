@@ -3971,7 +3971,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         supplement = self.source.split("\n## Phase 0B: ", 1)[1].split("\n## ", 1)[0]
         for phrase in ("were **not found** in the passages checked", "**No novelty is claimed.**",
                        "Nothing is selected or activated here", "**Target $B_{13}$ (reproduction).**",
-                       "Activation is a **separate** maintainer decision", "**The most relevant unread lead:**",
+                       "Activation is a **separate** maintainer decision", "chose “Read Dean and Keller first”", "were not found there either.**",
                        "It is spent.", "| C0, no suitable bounded target | Not recommended",
                        "**This record uses the letters the other way round:**"):
             self.assertIn(phrase, supplement)
