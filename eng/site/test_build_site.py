@@ -3834,6 +3834,13 @@ class Rcds012Phase0ATests(unittest.TestCase):
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
         self.assertIn("RCDS-012 Phase 0B, 2026-12-23 (issue #282)", status)
         self.assertNotIn("#282 not started", status)
+        self.assertIn("### Decision packet for #286", audit)
+        self.assertIn("does not express it", audit)
+        # Each summary keeps the scope and leaves the disposition to #286.
+        for path in ("README.md", "RESEARCH_STATUS.md", "docs/investigations/README.md", "site/index.html", "CHANGELOG.md"):
+            text = (self.repo / path).read_text(encoding="utf-8")
+            self.assertIn("on the frozen labeled class the baseline does not determine", text.replace("On the", "on the"), path)
+            self.assertIn("the maintainer disposition in #286 is awaited and #283 is not authorized", text, path)
 
 
 if __name__ == "__main__":
