@@ -441,11 +441,16 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertEqual(record_tables, re.findall(r"<table>.*?</table>", matrix, re.S))
         for phrase in ("C0, no suitable bounded target", "not independently reviewed", "not an impossibility result",
                        "not evidence for a further ingredient", "RCDS-012 is not retired", "was not run",
+                       "K1 equal-baseline pair", "on this frozen pilot class only", "stays unread and is not relied on",
+                       "covers one sentence and yes/no targets only", "expressly selected C0",
                        "ce44f16a32cc41ca000a6f9ede1bd3eb8aead309"):
             self.assertIn(phrase, section)
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
         self.assertIn("RCDS-008 through RCDS-012 have read-only planning summaries", homepage)
+        self.assertIn("C0: no suitable bounded target found in this audit. Not a finding or impossibility result, "
+                      "not independently reviewed. No target selected or activated.", homepage)
+        self.assertIn('href="docs/paper/preprint.html#152-decision-provenance"', homepage)
 
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
