@@ -3847,7 +3847,9 @@ class Rcds012Phase0ATests(unittest.TestCase):
         for phrase in ("80dbda232381e03503c059db34dcfc81e85061c2", "The instruction did not name a question",
                        "$P$ is the least sufficient datum", "### Observation: not applicable", "It was not run",
                        "Why this gives no fourth ingredient", "| Bounded source-backed candidate | **None** |",
-                       "not by this supplement", "No target is selected for reproduction"):
+                       "not by this supplement", "No target is selected for reproduction",
+                       "no reopening of the spent three-route cap", "$P$ is constant on every fiber of the pair $(B,E)$",
+                       "No claim about $O$-determination is therefore made either way"):
             self.assertIn(phrase, supplement)
         self.assertEqual([f"X{n}" for n in range(1, 9)], re.findall(r"^\| (X\d),", supplement, re.M))
         anchor = "phase-0c-additional-information-controls-and-synthesis-issue-283"
@@ -3861,8 +3863,11 @@ class Rcds012Phase0ATests(unittest.TestCase):
         for phrase in ("expressly selected **C0, no suitable bounded target**", "**Lifecycle:** Planned.",
                        "**Review:** not independently reviewed.", "It is not a proof that no such target exists",
                        "80dbda232381e03503c059db34dcfc81e85061c2", "RCDS-012 is not retired", "**not run**",
-                       "No review issue or packet is created"):
+                       "No review issue or packet is created", "| Revise/defer | Offered, not selected |",
+                       "| Retire | Offered, not selected |", "### Provenance of the recommendation and the decision"):
             self.assertIn(phrase, decision)
+        for issue in range(280, 287):
+            self.assertIn(f"/issues/{issue})", decision)
         anchor = "maintainer-decision-c0-no-suitable-bounded-target-issue-286"
         self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
