@@ -3966,6 +3966,40 @@ class Rcds013Phase0ATests(unittest.TestCase):
                              re.findall(rf"^\| ({prefix}\d),", self.source, re.M))
         self.assertEqual([f"D{n}" for n in range(1, 11)], re.findall(r"^\*\*(D\d+),", self.source, re.M))
 
+    def test_phase_0b_source_audit(self) -> None:
+        """Issue #294: sources checked and a target recommended, not selected or activated."""
+        supplement = self.source.split("\n## Phase 0B: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("were **not found** in the passages checked", "**No novelty is claimed.**",
+                       "Nothing is selected or activated here", "**Target $B_{13}$ (reproduction).**",
+                       "Activation is a **separate** maintainer decision", "chose “Read Dean and Keller first”", "were not found there either.**",
+                       "were not found in Avann either.**", "L1 should be credited to Avann's Theorem 1",
+                       "It is spent.", "| C0, no suitable bounded target | Not recommended",
+                       "**This record uses the letters the other way round:**"):
+            self.assertIn(phrase, supplement)
+        page = (self.out / self.PAGE).read_text(encoding="utf-8")
+        anchor = "phase-0b-source-audit-and-target-recommendation-issue-294"
+        self.assertIn(f'id="{anchor}"', page)
+        for url in ("https://arxiv.org/abs/1311.2219v1", "https://arxiv.org/abs/gr-qc/9904062v3",
+                    "https://arxiv.org/abs/0706.3750v4"):
+            self.assertIn(url, page)
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            self.assertNotIn("No source was searched", (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_maintainer_decision_revise_defer(self) -> None:
+        """Issue #294: Revise/defer keeps the candidate on record without selecting it."""
+        decision = self.source.split("\n## Maintainer decision: Revise/defer", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("chose **Revise/defer**", "**not selected**", "Offered, not selected", "Not authorized",
+                       "This is not a finding that no suitable target exists"):
+            self.assertIn(phrase, decision)
+        anchor = "maintainer-decision-revisedefer-issue-294"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", text, path)
+            self.assertNotIn("The maintainer's target decision is awaited", text, path)
+
 
 if __name__ == "__main__":
     unittest.main()
