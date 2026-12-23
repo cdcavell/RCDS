@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -464,6 +464,133 @@ This is not a finding that no suitable target exists. The recommendation above i
 
 **Reopening (suggested by the drafting assistant, not a maintainer condition).** The choice can be reopened on the maintainer's instruction, for example with a dated revision of the question that the checked sources do not already settle. Candidates already on record are unnamed comparison (F6), an unknown starting structure and access through a horizon (D8). None has been searched or argued for.
 
+## Phase 0C: outcome-induced structural change (issue #295)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed work on [#295](https://github.com/cdcavell/RCDS/issues/295) on 2026-12-23, after [PR #304](https://github.com/cdcavell/RCDS/pull/304) merged.
+
+**Dependency not met.** #295 depends on a source-backed target and a separate activation. Neither exists: [Revise/defer](#maintainer-decision-revisedefer-issue-294) stands. The drafting assistant read the instruction as permission to answer the tasks of #295 on the definitions already merged (D1 to D6), and not as a target selection or an activation. This section therefore creates no proof obligation, changes no frozen item and authorizes nothing in #296 to #300. $B_{13}$ and $Q_{13}$ stay unselected.
+
+**Result in brief.**
+
+- On the frozen class, a realized outcome $(x,y)$ changes the structure **exactly when $x$ and $y$ are incomparable**. The change is then always in the causal relation, and the result is never isomorphic to the original (V2).
+- That second statement needs a finite carrier and a rule that only adds relations. It fails when either is dropped (W4, W7).
+- The order axioms, the carrier and every earlier relation survive each step. Covering pairs, incomparability, height, width and the number of components need not (V4).
+- These are short, elementary arguments. V2 mostly restates H1. The [concern that the topic is an exercise](#stop-gate-and-recommendation) is not reduced by this section.
+
+**Notation.** $S=(U,\prec)$ is in the class $\mathcal S$ of D1, $r=(x,y)$ is a token, $S'=T(S,r)=(U,\prec')$, and $N(S,r)$ is the set of pairs related in $S'$ and not in $S$. As before, $u\preceq v$ includes $u=v$.
+
+### The transformation rule
+
+| Part | Statement for $T$ | Where shown |
+| --- | --- | --- |
+| Typing | Input: $S\in\mathcal S$ and an ordered pair of elements of its carrier. Output: a structure on the same carrier | D1, D2, D4 |
+| Precondition | $x\ne y$ and not $y\prec x$ | D3; necessary by V1 |
+| Closure | The output is in $\mathcal S$, so further tokens can be realized | V1 |
+| Postcondition 1 | $x\prec'y$, and $\prec$ is contained in $\prec'$ | D4 |
+| Postcondition 2 | $\prec'$ is contained in every strict order that contains $\prec$ and $(x,y)$ | V1 |
+| Postcondition 3 | $S'=S$ or $S'$ is not isomorphic to $S$ | V2 |
+| Not part of the rule | Which admissible token is realized, and any time, cause or probability for it | D6 |
+
+### Propositions
+
+**V1, the precondition is exact.** For any $x,y\in U$, admissible or not, let $\prec'$ be the relation $\prec\cup\,(\mathord{\downarrow}x\times\mathord{\uparrow}y)$. Then $\prec'$ is a strict partial order if and only if $(x,y)$ is admissible. When it is, $\prec'$ is the smallest strict order containing $\prec$ and $(x,y)$. When it is not, no strict order contains both.
+
+*Proof.* Let $(x,y)$ be admissible. If an added pair were $(u,u)$, then $y\preceq u\preceq x$, so $y=x$ or $y\prec x$, which is excluded. For transitivity take $u\prec'v\prec'w$. If both pairs are old, use $\prec$. If $(u,v)$ is old and $(v,w)$ added, then $u\prec v\preceq x$ and $y\preceq w$, so $(u,w)$ is added. If $(u,v)$ is added and $(v,w)$ old, then $u\preceq x$ and $y\preceq v\prec w$, so $(u,w)$ is added. If both are added, then $y\preceq v\preceq x$, excluded as before. A strict order containing $\prec$ and $(x,y)$ contains each added $(u,v)$ by transitivity from $u\preceq x$, $(x,y)$ and $y\preceq v$. This gives minimality. If $(x,y)$ is not admissible, either $x=y$ and $(x,x)$ would have to be related, or $y\prec x$ and transitivity with $(x,y)$ would again relate $x$ to itself. Both contradict irreflexivity. ∎
+
+**V2, when a realization changes the structure.** Let $(x,y)$ be admissible for $S\in\mathcal S$. The following are equivalent:
+
+1. $S'\ne S$;
+2. $x$ and $y$ are incomparable in $S$;
+3. $S'$ is not isomorphic to $S$;
+4. $S'$ has more related pairs than $S$.
+
+So under $T$ strict inequality and non-isomorphism coincide.
+
+*Proof.* (1 implies 2) If $x$ and $y$ are comparable, admissibility leaves only $x\prec y$. Every $(u,v)$ with $u\preceq x$ and $y\preceq v$ is then already related, so $S'=S$. (2 implies 4) $(x,y)$ is new, nothing is removed, and $U$ is finite. (4 implies 3) Isomorphic finite orders have equally many related pairs. (3 implies 1) Equal structures are isomorphic. ∎
+
+*What the proof uses.* The step from 1 to 3 uses only that the rule never removes a related pair and that $U$ is finite. It therefore holds for every such rule on a fixed finite carrier. It is not a special feature of $T$, and it is not true of internal rules in general (W4, W5).
+
+**V3, how much changes.** Let $x$ and $y$ be incomparable in $S$.
+
+1. $N(S,r)$ consists of the pairs $(u,v)$ with $u\preceq x$, $y\preceq v$ and not $u\prec v$.
+2. $N(S,r)=\{(x,y)\}$ if and only if every $u\prec x$ satisfies $u\prec y$ and every $v$ with $y\prec v$ satisfies $x\prec v$.
+3. The strict past of $v$ changes if and only if $y\preceq v$ and not $x\prec v$. It then gains exactly those elements of $\mathord{\downarrow}x$ that were not already before $v$.
+
+*Proof.* Part 1 is D4. For part 2, if the condition fails for some $u$, then $(u,y)$ is a second new pair; if it fails for some $v$, then $(x,v)$ is. If it holds, take any $(u,v)$ with $u\preceq x$, $y\preceq v$ and $(u,v)\ne(x,y)$. If $u\prec x$, then $u\prec y\preceq v$. If $u=x$, then $y\prec v$ and so $x\prec v$. Either way the pair is old. For part 3, an element $v$ gains predecessors only if $y\preceq v$, and then it gains the members of $\mathord{\downarrow}x$ that it lacked. If $x\prec v$, it lacked none. If not, it lacked $x$ itself. ∎
+
+*Source.* Part 2 is the statement that the pair is minimal among unrelated pairs, which is the hypothesis of Bouc's Lemma 3.4(3) and corresponds to Dean and Keller's Lemma 1.4; see the [claim crosswalk](#claim-crosswalk). It is not a local discovery.
+
+**V4, what is preserved.** For every admissible $(x,y)$:
+
+1. *Always preserved:* the carrier; irreflexivity and transitivity, hence the absence of directed cycles; finiteness of the set strictly between any two elements; every pair related in $S$.
+2. *Changed in one direction only:* the height (largest number of elements in a chain) never falls, and the width (largest number of pairwise incomparable elements) never rises.
+3. *Changed in a determined way:* the minimal elements of $S'$ are those of $S$ except $y$, and the maximal elements are those of $S$ except $x$. The number of connected components of the comparability graph falls by one if $x$ and $y$ lie in different components, and is otherwise unchanged.
+4. *Not preserved in general:* covering pairs, the number of covering pairs, incomparability, height, width and the number of components.
+
+*Proof.* Part 1 is V1 with the finiteness of $U$. For part 2, a chain of $S$ is a chain of $S'$, and a set that is pairwise incomparable in $S'$ is so in $S$. For part 3, $v$ gains a predecessor only if $y\preceq v$. If $y\prec v$, it was not minimal before. If $v=y$, it has the predecessor $x$ afterwards. The maximal case is the same with the order reversed. In the comparability graph every new edge joins an element of $\mathord{\downarrow}x$, which lies in the component of $x$, to an element of $\mathord{\uparrow}y$, which lies in the component of $y$, and $(x,y)$ is an edge of the new graph. Part 4 is shown by the counterexamples below. ∎
+
+| Counterexample | Original and token | What is lost |
+| --- | --- | --- |
+| Covering pair lost (E4) | $a\prec b$, $a\prec c$; $r=(b,c)$ | $(a,c)$ was covering and is not covering in the chain. The number of covering pairs stays at two |
+| Number of covering pairs falls | $a,b$ both before $c,d$, nothing else; $r=(a,b)$ | Four covering pairs become three: $(a,b)$, $(b,c)$ and $(b,d)$ |
+| Number of covering pairs rises (E2) | $a\prec b$ with $c$ unrelated; $r=(b,c)$ | One covering pair becomes two. Height rises from 2 to 3, width falls from 2 to 1, and two components become one |
+
+**V5, when any change is possible.** The structure-changing tokens of $S$ are the ordered pairs of incomparable elements, two for each incomparable pair. Hence some admissible outcome changes $S$ if and only if $\prec$ is not a total order. On a total order every admissible outcome is an identity step, and on a one-element carrier there is no admissible outcome at all.
+
+*Proof.* Incomparable elements are distinct and neither order of them is excluded by D3, so both ordered pairs are admissible. V2 gives the rest. ∎
+
+### Control table
+
+“Level” is the first applicable line of [What counts as change](#what-counts-as-change). W1 to W3 obey the rule. W4 to W9 change one ingredient each.
+
+| Control | Case | Level reached | What it shows | Classification |
+| --- | --- | --- | --- | --- |
+| W1, identity (E1) | $a\prec b$; $r=(a,b)$ | Identity | An outcome can be realized and change nothing | Counterexample to “every outcome changes the structure” |
+| W2, change (E5) | No relations; $r=(a,b)$ | Causal relation and isomorphism type | V2 in the smallest case | Example, derived from local definitions |
+| W3, no room to change | Chain on $\{a,b,c\}$, any admissible $r$ | Identity | V5: admissibility does not imply that change is possible | Example, derived from local definitions |
+| W4, rule that removes pairs (N4) | Exchange $a$ and $b$ in $a\prec b$ | Causal relation, same isomorphism type | Inequality does not imply non-isomorphism without the add-only hypothesis | Counterexample to V2 for other rules |
+| W5, internal rule that reverses | $S\mapsto(U,\succ)$, with $r$ ignored | Causal relation; same type for the chain, different type for $a\prec b$, $a\prec c$ | A rule that satisfies D6 can fall on either side of W4 | Counterexample to “internal implies V2” |
+| W6, decoration only (N1) | $S\mapsto(S,\text{mark }r)$ | Decoration | Two decorated structures can differ while the causal structure is identical. The mark also supplies the answer | Example, derived from local definitions |
+| W7, infinite carrier | Infinitely many separate two-element chains and infinitely many unrelated elements (countably many of each); $r$ joins two of the unrelated elements | Causal relation, same isomorphism type | V2 fails without finiteness: one more two-element chain and two fewer unrelated elements give an isomorphic order | Counterexample outside $\mathcal S$ |
+| W8, changed carrier (N3) | A new element is added | Carrier | The result is never equal or isomorphic to a finite original. Change is automatic, so nothing is learned from it | Example, derived from local definitions |
+| W9, no forced pairs | $a\prec b$; add only $(b,c)$ | Class | $a\prec b\prec c$ without $a\prec c$ is not transitive. The forced pairs in D4 cannot be dropped | Counterexample to closure of the shortened rule |
+
+**Local finiteness outside the class.** Every structure in D1 is finite, so V4 says nothing informative about local finiteness, the property that only finitely many elements lie between any two. The same formula can be tested on an infinite carrier. This is a boundary check and does not extend D1.
+
+- *One step preserves it.* Let $u\prec'v\prec'w$. If both pairs are old, $v$ is between $u$ and $w$ in $S$. If the first is old and the second added, then $u\prec v\preceq x$. If the first is added and the second old, then $y\preceq v\prec w$. Both cannot be added. So the elements between $u$ and $w$ lie in a union of at most three finite sets.
+- *Infinitely many steps need not.* Start with unrelated elements $a$, $b$ and $c_1,c_2,\ldots$, and realize $(a,c_n)$ and $(c_n,b)$ for every $n$. After finitely many steps the order is locally finite. The union of all stages has infinitely many elements between $a$ and $b$. D9 allows only finite histories, so this limit is not a history in this record.
+
+### Claims and classifications
+
+Classes are those of the [research methodology](research-methodology.md#claim-classification). All are provisional.
+
+| Claim | Class | Basis and limit |
+| --- | --- | --- |
+| V1, the insertion formula | Established result | Dean and Keller, Lemma 1.2; Bouc, proof of Lemma 3.4(3). The argument here is a local derivation, not a claimed reproduction |
+| V1, precondition necessary and result smallest | Derived from local definitions | Unfolds D1, D3 and D4 |
+| V2 | Proved, source not located | H1 was included in the Phase 0B audit and not located in the passages checked. The search is limited to that register. No originality is inferred |
+| V3, parts 1 and 3 | Derived from local definitions | Unfolds D4 |
+| V3, part 2 | Established result | Bouc, Lemma 3.4(3); Dean and Keller, Lemma 1.4. Local derivation, not a claimed reproduction |
+| V4 and V5 | Derived from local definitions | Elementary consequences of D4 and V2. No separate source search was made; they are expected to be standard |
+| W1, W4, W5, W7, W9 and the V4 examples | Counterexample | Each is stated in full. W7 lies outside $\mathcal S$ |
+| One-step local finiteness and its failure in the limit | Derived from local definitions; counterexample | Outside $\mathcal S$ |
+
+**Not claimed.** Nothing here is about spacetime, physical causation, time, memory or agency. “Causal relation” is the supplied order of D1. No result is stated for other rules beyond the two hypotheses named under V2. No novelty is claimed.
+
+**Drafting check, not evidence.** The drafting assistant ran a throwaway C# enumeration of every strict order on one to five named elements (4,231 orders at five elements) with every ordered pair as token: 62,058 admissible cases, of which 36,748 changed the structure. It compared the precondition in V1, conditions 1 and 2 of V2, parts 2 and 3 of V3, parts 2 and 3 of V4 and the count in V5 with direct computation and found no disagreement. Isomorphism was not computed. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#299](https://github.com/cdcavell/RCDS/issues/299).
+
+### Answers to the tasks of #295
+
+| Task | Answer |
+| --- | --- |
+| Rules, typing, preconditions, admissibility, closure, postconditions | Rule table and V1 |
+| Identity, decoration, relation and carrier compared; inequality against non-isomorphism | V2, W1 to W9 |
+| Preservation of order, acyclicity, local finiteness and defined invariants | V4 and the local finiteness check, with counterexamples |
+| Necessity and sufficiency within fixed hypotheses | V1, V2, V3 part 2 and V5. The hypotheses of V2 are shown to matter by W4 and W7 |
+| Reproduction | **None attempted.** No target is selected, so there is nothing to reproduce or to fail to reproduce |
+
+**State after this section.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #296 to #300 are not authorized. Whether #295 is complete on this planning basis is for the maintainer to decide. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -478,5 +605,6 @@ This is not a finding that no suitable target exists. The recommendation above i
 - 2026-12-23: Recorded the maintainer's Revise/defer decision (Anthropic Claude). The audit, the candidate and the recommendation are unchanged.
 
 - 2026-12-23: Pre-merge review (OpenAI Codex) clarified the fixed-carrier transfer, the distinction between Bouc's hypothesis and its Boolean-interval conclusion, the concrete convex-geometry ground set, and the known-start restriction on possible last tokens. The checked-source limits and maintainer disposition are retained.
+- 2026-12-23: Phase 0C, under #295 on the maintainer's instruction and without a selected target or activation. V1 to V5, W1 to W9 and the drafting check were prepared with AI assistance (Anthropic Claude). Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
 
-**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. The pre-merge review rechecked the arXiv passages relevant to the local arguments; it did not reopen the Dean and Keller or Avann page images.
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5 and W1 to W9 were checked only by the drafting assistant. The pre-merge review rechecked the arXiv passages relevant to the local arguments; it did not reopen the Dean and Keller or Avann page images.

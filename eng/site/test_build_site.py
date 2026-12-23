@@ -4000,6 +4000,21 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", text, path)
             self.assertNotIn("The maintainer's target decision is awaited", text, path)
 
+    def test_phase_0c_structural_change(self) -> None:
+        """Issue #295: planning-only propositions, without a target or an activation."""
+        section = self.source.split("\n## Phase 0C: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met.**",
+                       "**exactly when $x$ and $y$ are incomparable**", "| Reproduction | **None attempted.**",
+                       "**Drafting check, not evidence.**", "No novelty is claimed.",
+                       "nothing is activated, and #296 to #300 are not authorized"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"V{n}" for n in range(1, 6)], re.findall(r"^\*\*(V\d),", section, re.M))
+        self.assertEqual([f"W{n}" for n in range(1, 10)], re.findall(r"^\| (W\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
+        anchor = "phase-0c-outcome-induced-structural-change-issue-295"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
 
 if __name__ == "__main__":
     unittest.main()
