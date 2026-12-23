@@ -81,6 +81,8 @@ Restricting attention to realizations that changed the structure is itself extra
 
 **Maintainer instruction, 2026-12-23.** The maintainer reviewed the first target $P_{13}$ (packet version 1), judged it sound but too elementary, and chose to revise it before any source search. The finite strict-order model is kept. The question to investigate is, in the maintainer's words: “Under what conditions can distinct admissible realization histories produce indistinguishable final structures, and what minimal structural information is sufficient to distinguish them?” The revision must be tested for hidden answer encoding, omitted information and trivial recovery. $P_{13}$ is [kept below as superseded](#first-proposed-target-superseded).
 
+**Place in the frozen question.** The revised target addresses the history part of the frozen question only. When a single outcome changes the structure is covered by H1, and access through a horizon stays with #297. The question was posed by the maintainer before any answer was worked out, and the [motivation for the insertion rule](#first-proposed-target-superseded) is unchanged.
+
 **D9, genuine history.** A *genuine history* from $S$ to $R$ is a finite sequence of tokens $r_1,\ldots,r_n$, with $n\ge0$, each admissible when it is realized and each changing the structure, that turns $S$ into $R$. Its *stages* are $S=S_0,S_1,\ldots,S_n=R$. The empty history is allowed and has $S=R$. Identity steps are excluded. Otherwise any related pair could be repeated at will without altering the endpoints, and even knowing that all distinct stages are retained would not in general determine the history.
 
 **D10, structural information.** The decoder knows $S$ and $R$, both named, and that the history is genuine. It may also receive items from this fixed ladder and nothing else.
@@ -94,7 +96,7 @@ Restricting attention to realizations that changed the structure is itself extra
 
 A token list, a position number or a time stamp is an event log (A6) and is excluded from the ladder.
 
-**Notation.** For orders $S\subseteq R$ on one carrier, the *new pairs* $D(S,R)$ are those related in $R$ and not in $S$. The *essential pairs* $K(S,R)$ are the covering pairs of $R$ that are new. The new pairs are *nested* when, for any two of them, one $(u,v)$ and the other $(u',v')$ satisfy $u'\preceq u$ and $v\preceq v'$ in $S$, in one direction or the other.
+**Notation.** A related pair $x\prec y$ is *covering* when no $z$ satisfies $x\prec z\prec y$. For orders $S\subseteq R$ on one carrier, meaning that every pair related in $S$ is related in $R$, the *new pairs* $D(S,R)$ are those related in $R$ and not in $S$. The *essential pairs* $K(S,R)$ are the covering pairs of $R$ that are new. The new pairs are *nested* when, for any two of them, one $(u,v)$ and the other $(u',v')$ satisfy $u'\preceq u$ and $v\preceq v'$ in $S$, in one direction or the other.
 
 **Target $Q_{13}$.** For genuine histories from $S$ to $R$, with named comparison:
 
@@ -111,7 +113,7 @@ A token list, a position number or a time stamp is an event log (A6) and is excl
 
 ### Worked histories
 
-The carrier is $\{a,b,c\}$.
+The carrier is $\{a,b,c\}$, and *chain* means $a\prec b\prec c$ with $a\prec c$.
 
 | Example | Endpoints | Genuine histories | Shows |
 | --- | --- | --- | --- |
@@ -133,7 +135,7 @@ These are *derived from local definitions*, provisional, and not independently r
 - **J5, part 3.** Without a count the gaps between retained stages are independent, so J2 applies to each gap.
 - **J6, part 4.** The gap lengths must add to $n$, each within the range of J3. If one gap could be longer and a distinct gap shorter, transferring one step gives a second history by J3. If uniqueness holds, either all gaps have their greatest length, all have their least length, or a single gap is strictly inside its range while every other gap has a fixed length. In the first case J4 gives the nested criterion for each gap. In the second, J1 forces one essential pair and one step in each nonempty gap for uniqueness, so every stage is retained. In the third, the interior length is at least two and less than its greatest length; J4 rules out uniqueness there. Conversely, when every stage is retained the count requires one step across each gap, with unique tokens by H5. When all steps add one pair and each gap has nested new pairs, the count forces every gap to have its greatest length and J4 gives its unique history. If $S=R$, the unique empty history satisfies the criterion vacuously.
 
-**Consequences.** If some step of a history adds more than one pair, no set of its stages determines it under B3. Under B3 no stage can ever be dropped. Under B4 stages can be dropped only when every step adds a single pair and the new pairs in each remaining gap are nested.
+**Consequences.** If some step of a history adds more than one pair, no set of its stages determines it under B3. A history that is determined under B3 stops being determined if any intermediate stage is dropped. Under B4 stages can be dropped only when every step adds a single pair and the new pairs in each remaining gap are nested.
 
 **Drafting check, not evidence.** The drafting assistant ran a throwaway C# enumeration to look for errors. It covered every pair $S\subseteq R$ on up to five named elements for J3 and parts 1 and 2 (301,831 pairs at five elements), and every genuine history with every set of retained stages on up to four elements for parts 3 and 4. It found no counterexample. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#299](https://github.com/cdcavell/RCDS/issues/299), after activation.
 
@@ -268,7 +270,7 @@ No target is selected for reproduction, no investigation is activated and no pro
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
 - 2026-12-23: Pre-merge review (OpenAI Codex) clarified D5's token transport, the minimal-extension motivation, and H7's domain of histories including identity steps. The final qualification records why reversal alone cannot establish non-recoverability on histories restricted to genuine changes. The proposed target and decision gate are unchanged.
 - 2026-12-23: Packet version 2, before merge. On the maintainer's instruction, $P_{13}$ was superseded by $Q_{13}$, a target about realization histories. The maintainer supplied the question and the three concerns to test. D9, D10, the ladder, the statement, F1 to F6, J1 to J6 and the drafting check were prepared with AI assistance (Anthropic Claude). D1 to D8, E1 to E8, N1 to N7 and H1 to H7 are unchanged.
-
 - 2026-12-23: Pre-merge review of packet version 2 (OpenAI Codex) made explicit the empty-history convention, qualified the motivation for excluding identity steps, and expanded the induction in J3 and the necessity and sufficiency in J6. The proposed criteria and decision gate are unchanged.
+- 2026-12-23: Second pre-merge review of packet version 2 (Anthropic Claude), at the maintainer's request. Defined *covering* and *chain* before their first use, stated which part of the frozen question $Q_{13}$ addresses, and clarified the B3 consequence. The proposed criteria and decision gate are unchanged.
 
 **Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants.
