@@ -1,8 +1,8 @@
 # RCDS-013 — Internal realization, structural transformation, and recoverable traces
 
-**Phase 0A definitions and proposed target — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 1. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
+**Phase 0A definitions and proposed target — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** one bounded target is proposed and [awaits a maintainer decision](#decision-gate). It is well typed and not circular, but short hand arguments already seem to settle it. That concern is recorded, not hidden. [#294](https://github.com/cdcavell/RCDS/issues/294) has not started and needs a separate instruction.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. It [awaits a maintainer decision](#decision-gate). Draft arguments for it are recorded, and so is the concern that it may still be elementary. [#294](https://github.com/cdcavell/RCDS/issues/294) has not started and needs a separate instruction.
 
 ## Question and limits
 
@@ -12,16 +12,16 @@ The question comes from #293. It combines the maintainer's nine motivating formu
 
 | Theme in #292 | Typed form in this record | Where it is examined |
 | --- | --- | --- |
-| Structural change | Is $T(S,r)$ equal to $S$, isomorphic to $S$, or neither? | Target part 1; [#295](https://github.com/cdcavell/RCDS/issues/295) |
-| Outcome identifiability | Does the result fix the token $r$? | Target part 2; [#296](https://github.com/cdcavell/RCDS/issues/296) |
+| Structural change | Is $T(S,r)$ equal to $S$, isomorphic to $S$, or neither? | H1; [#295](https://github.com/cdcavell/RCDS/issues/295) |
+| Outcome identifiability | Does the result fix the token $r$? | H2 to H5; [#296](https://github.com/cdcavell/RCDS/issues/296) |
 | Invariants | Which declared properties do $S$ and $T(S,r)$ share? | #295 and #296 |
-| History and order | Does the result fix the sequence of tokens? | [#298](https://github.com/cdcavell/RCDS/issues/298) |
+| History and order | Does the result, with declared further information, fix the sequence of tokens? | Target $Q_{13}$; [#298](https://github.com/cdcavell/RCDS/issues/298) |
 | Observational access | Does $O_h$ of the result differ from $O_h$ of the original? | [#297](https://github.com/cdcavell/RCDS/issues/297) |
 | Surviving traces | Is a quantity constant on each set of realizations with the same result? | #296 and #297 |
 
 **Not assumed.** A realized outcome need not change the structure, leave a trace or induce time. An answer is relative to the declared class, rule and access. Nothing here is about consciousness, quantum collapse, physical spacetime or agency. *Realization*, *outcome* and *trace* are names for the typed objects below, not physical primitives.
 
-**Evidence boundary.** The baseline is commit [5d8ee48](https://github.com/cdcavell/RCDS/tree/5d8ee482a8680d5fc5a028712a0c468498ceaaeb). No literature was searched or opened, no bibliography entry was added and nothing was computed. The arguments are local, elementary and derived from the definitions stated here. No novelty is claimed.
+**Evidence boundary.** The baseline is commit [5d8ee48](https://github.com/cdcavell/RCDS/tree/5d8ee482a8680d5fc5a028712a0c468498ceaaeb). No literature was searched or opened, no bibliography entry was added and no computation was recorded; one throwaway [drafting check](#draft-arguments) is disclosed. The arguments are local, elementary and derived from the definitions stated here. No novelty is claimed.
 
 ## Definitions
 
@@ -77,7 +77,80 @@ Every recovery claim must name one of these rows.
 
 Restricting attention to realizations that changed the structure is itself extra information. A claim that uses it must say so. Element names that encode a time of creation, an event number or the token count as A6.
 
-## Proposed bounded target
+## Revised bounded target
+
+**Maintainer instruction, 2026-12-23.** The maintainer reviewed the first target $P_{13}$ (packet version 1), judged it sound but too elementary, and chose to revise it before any source search. The finite strict-order model is kept. The question to investigate is, in the maintainer's words: “Under what conditions can distinct admissible realization histories produce indistinguishable final structures, and what minimal structural information is sufficient to distinguish them?” The revision must be tested for hidden answer encoding, omitted information and trivial recovery. $P_{13}$ is [kept below as superseded](#first-proposed-target-superseded).
+
+**D9, genuine history.** A *genuine history* from $S$ to $R$ is a sequence of tokens $r_1,\ldots,r_n$, each admissible when it is realized and each changing the structure, that turns $S$ into $R$. Its *stages* are $S=S_0,S_1,\ldots,S_n=R$. Identity steps are excluded. Otherwise any related pair could be repeated at will, and no information short of a log would fix the history.
+
+**D10, structural information.** The decoder knows $S$ and $R$, both named, and that the history is genuine. It may also receive items from this fixed ladder and nothing else.
+
+| Access | Supplied in addition | Not supplied |
+| --- | --- | --- |
+| B1, endpoints | Nothing | Tokens, number of steps, stages |
+| B2, count | The number of steps $n$ | Tokens, stages |
+| B3, retained stages | A set of stages containing $S$ and $R$, without positions in the sequence and without saying whether any are missing | Tokens, $n$, positions |
+| B4, stages and count | The set in B3 and $n$ | Tokens, positions |
+
+A token list, a position number or a time stamp is an event log (A6) and is excluded from the ladder.
+
+**Notation.** For orders $S\subseteq R$ on one carrier, the *new pairs* $D(S,R)$ are those related in $R$ and not in $S$. The *essential pairs* $K(S,R)$ are the covering pairs of $R$ that are new. The new pairs are *nested* when, for any two of them, one $(u,v)$ and the other $(u',v')$ satisfy $u'\preceq u$ and $v\preceq v'$ in $S$, in one direction or the other.
+
+**Target $Q_{13}$.** For genuine histories from $S$ to $R$, with named comparison:
+
+1. *Endpoints.* The history is determined under B1 exactly when $R$ has at most one new pair.
+2. *Count.* It is determined under B2 exactly when $n\le1$, or $n=\lvert D(S,R)\rvert$ and the new pairs are nested.
+3. *Retained stages.* It is determined under B3 exactly when consecutive retained stages differ by exactly one pair.
+4. *Stages and count.* It is determined under B4 exactly when every stage is retained, or every step adds exactly one pair and the new pairs between consecutive retained stages are nested.
+
+“Determined” means that no other genuine history agrees with everything supplied. Retained stages are ordered by inclusion, so “consecutive” is meaningful without positions.
+
+**What would refute it.** Two genuine histories that agree on the supplied item where a part says there is only one, or a single history where a part says there are several.
+
+**What “minimal” means here.** Any information that fixes the history already carries the history once $S$ and $R$ are known. RCDS-012 found this for its own extra data, so asking for the least sufficient datum with no restriction only returns the answer. $Q_{13}$ therefore asks which items of the declared ladder suffice, and which retained stages can be dropped. It claims no minimality outside that ladder.
+
+### Worked histories
+
+The carrier is $\{a,b,c\}$.
+
+| Example | Endpoints | Genuine histories | Shows |
+| --- | --- | --- | --- |
+| F1, order lost | No relations to $a\prec c$, $b\prec c$ | $(a,c),(b,c)$ and the reverse | Two histories of equal length: neither endpoints nor count suffice |
+| F2, length lost | $a\prec b$ to the chain | $(b,c)$ alone; or $(a,c),(b,c)$ | Endpoints do not fix even the number of steps |
+| F3, count suffices | As F2, with $n=2$ | Only $(a,c),(b,c)$ | The order of two steps is recovered from structure and a count. The new pairs are nested |
+| F4, count fails | No relations to the chain, with $n=2$ or $n=3$ | Two for $n=2$, four for $n=3$ | A count is not enough when two pairs are essential |
+| F5, stages without a completeness claim | F2, one step $(b,c)$, both stages retained | Still two | All stages are present, but B3 does not say so. Adding the count fixes it |
+| F6, unnamed comparison | F1 | One, up to exchanging $a$ and $b$ | Named and unnamed answers differ. Outside $Q_{13}$ |
+
+### Draft arguments
+
+These are *derived from local definitions*, provisional, and not independently reviewed. They use H2 and H5 below.
+
+- **J1, essential pairs.** A covering pair of $R$ that is not in $S$ can only enter as a token, because a generated pair has an element strictly between its ends or is a token itself. So every history contains all of $K$. Conversely, $S$ and $K$ generate $R$. Any arrangement of $K$ alone is a genuine history, since no essential pair is implied by other pairs of $R$. By H2 the last token of a genuine history is essential.
+- **J2, part 1.** With at most one new pair there is one history. With two or more, either $\lvert K\rvert\ge2$ and two arrangements of $K$ differ, or $K=\{k\}$ and both “$k$” and “$p$, then $k$” are genuine for any other new pair $p$.
+- **J3, possible lengths.** Every length from $\lvert K\rvert$ to $\lvert D\rvert$ occurs, and no other. The bounds follow from J1 and from each step adding at least one pair. For the rest, use induction on $\lvert D\rvert$. Choose any $k\in K$, and let $C_0$ be generated by $S$ and $K\setminus\{k\}$, so $K(S,C_0)=K\setminus\{k\}$. Every order between $C_0$ and $R\setminus\{k\}$ becomes $R$ when $k$ is realized. Such orders can be reached from $C_0$ one pair at a time, because a new covering pair can always be removed (H3). This gives all the lengths, each with last token $k$. Hence with $\lvert K\rvert\ge2$ every possible length has at least two histories.
+- **J4, part 2.** Length 0 is clear and length 1 is H5. By J3 only $K=\{k\}$ remains for $n\ge2$. If $n<\lvert D\rvert$, take orders $C\subset C'$ inside $R\setminus\{k\}$ with $n-1$ and $n$ new pairs. A history of length $n-1$ reaches $C$. If $C'$ has one essential pair, another of length $n-1$ reaches $C'$ (J3). If it has several, removing two different ones gives two orders with $n-1$ new pairs. Either way, adding $k$ gives two histories. If $n=\lvert D\rvert$, every step adds one pair. Then $D\subseteq\mathord{\downarrow}x\times\mathord{\uparrow}y$ for $k=(x,y)$, no two new pairs compose, and a set of new pairs gives an order exactly when it contains, with each $(u,v)$, every new $(u',v')$ with $u'\preceq u$ and $v\preceq v'$. So the histories are the arrangements that respect this relation, and there is one exactly when the new pairs are nested. Nested new pairs have only one essential pair, so the criterion need not mention $K$.
+- **J5, part 3.** Without a count the gaps between retained stages are independent, so J2 applies to each gap.
+- **J6, part 4.** The gap lengths must add to $n$, each within the range of J3. If one gap could be longer and another shorter, a second history exists. Otherwise all gaps have their greatest length, or all have their least length, or only one gap has any freedom. The first case gives the nested criterion by J4. In the second, uniqueness forces one essential pair and one step in each gap, so every stage is retained. In the third, the free gap has a length strictly inside its range and J3 or J4 gives a second history.
+
+**Consequences.** If some step of a history adds more than one pair, no set of its stages determines it under B3. Under B3 no stage can ever be dropped. Under B4 stages can be dropped only when every step adds a single pair and the new pairs in each remaining gap are nested.
+
+**Drafting check, not evidence.** The drafting assistant ran a throwaway C# enumeration to look for errors. It covered every pair $S\subseteq R$ on up to five named elements for J3 and parts 1 and 2 (301,831 pairs at five elements), and every genuine history with every set of retained stages on up to four elements for parts 3 and 4. It found no counterexample. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#299](https://github.com/cdcavell/RCDS/issues/299), after activation.
+
+### Test against the RCDS-012 concerns
+
+| Concern | Finding |
+| --- | --- |
+| Hidden answer encoding | No token, position or time stamp is supplied. Retained stages do carry order, but only because genuine steps enlarge the relation, so inclusion orders them. This is stated as part of B3, not presented as emergent time. With every stage and the count supplied, recovery reduces to H5 one step at a time, and that case is the control end of the ladder |
+| Omitted information | The history is always omitted, as in any recovery question. Unlike the RCDS-012 pilot, the answer is not “undetermined whenever alternatives exist”. It depends on the new pairs, and a count alone can settle it (F3) or fail (F4) |
+| Trivial recovery | Recovery is neither always possible nor never possible under B1 to B4, and each part has an exact boundary |
+| Too elementary | **Reduced, not removed.** $Q_{13}$ needs an inductive argument and has no one-line answer, but J1 to J6 still look like a complete elementary proof. A source may already contain it |
+
+**What stays open.** Unnamed comparison (F6), an unknown starting structure, and access through a horizon are not covered by $Q_{13}$, and no argument is offered for them. Each would need a recorded extension.
+
+## First proposed target, superseded
+
+*Superseded 2026-12-23 by $Q_{13}$, on the maintainer's instruction. The text is kept as history. H1 to H7 below remain in use as supporting observations.*
 
 **Target $P_{13}$.** For $\mathcal S$ and $T$ as in D1 to D4, with named comparison:
 
@@ -92,7 +165,7 @@ Restricting attention to realizations that changed the structure is itself extra
 
 | Candidate rule | Disposition |
 | --- | --- |
-| Insert one relation (D4) | **Proposed** |
+| Insert one relation (D4) | **Kept** as the rule for both targets |
 | Add a new maximal element above a chosen down-closed set | Not proposed: the carrier changes every time, so the first half of the question is automatic. Kept as control N3 |
 | Move to a permitted successor in a transition system | Rejected: the structure never changes, which repeats the RCDS-012 pilot (control N2) |
 | General graph rewriting | Rejected here: too broad to freeze a class, a rule and a comparison |
@@ -126,7 +199,7 @@ The carrier is $\{a,b,c\}$. Only the listed relations hold, and *chain* means $a
 
 ## Hand observations
 
-These are short arguments from D1 to D8, included so that the difficulty of the target can be judged before a source audit. They are *derived from local definitions*, checked by the drafting assistant only, and are not accepted results. They do not replace #295 to #298.
+These are short arguments from D1 to D8. They settle the superseded target $P_{13}$ and support $Q_{13}$. They are *derived from local definitions*, checked by the drafting assistant only, and are not accepted results. They do not replace #295 to #298.
 
 - **H1, change.** If $x\prec y$ already, every pair in $\mathord{\downarrow}x\times\mathord{\uparrow}y$ is already related, so nothing changes. If $x$ and $y$ are incomparable, $(x,y)$ is new. In that case the finite number of related pairs grows, so the result is not isomorphic to $S$.
 - **H2, a structure-changing token is a covering pair of the result.** Write $\prec'$ for the new order and suppose $x\prec'z\prec'y$. The pair $(x,z)$ is not new, since that needs $y\preceq z$, against $z\prec'y$. The pair $(z,y)$ is not new, since that needs $z\preceq x$, against $x\prec'z$. So $x\prec z\prec y$ held already, and nothing changed.
@@ -138,14 +211,16 @@ These are short arguments from D1 to D8, included so that the difficulty of the 
 
 ## Is the target usable?
 
+This check covers $Q_{13}$. The three RCDS-012 concerns are examined [above](#test-against-the-rcds-012-concerns).
+
 | Would disqualify the target | State | Reason |
 | --- | --- | --- |
-| Ill typed | Not met | Class, token, rule, comparison and access are all specified |
-| Circular | Not met | $T$ and $\mathrm{Adm}$ do not mention recovery, covering pairs or traces |
-| Hidden encoding | Not met | A1 and A2 supply no token, label or event number |
-| Merely an omitted variable | Not met, with a limit | Any recovery question asks about something not supplied. In N2 the result leaves every permitted outcome open. Here the result restricts the tokens to its covering pairs, and that restriction depends on the structure |
+| Ill typed | Not met | Class, rule, histories, comparison and the access ladder are all specified |
+| Circular | Not met | $T$, $\mathrm{Adm}$ and genuine histories are defined without mentioning recovery, covering pairs or traces |
+| Hidden encoding | Not met | B1 to B4 supply no token, position or time stamp; the order carried by inclusion of stages is declared |
+| Merely an omitted variable | Not met, with a limit | Any recovery question asks about something not supplied. In N2 the result leaves every permitted outcome open. Here the endpoints restrict the histories, and what further information is needed depends on the new pairs |
 | Rewriting of RCDS-012 | Not met | There the outcome leaves the structure unchanged and the target is a property of the omitted item. Here the outcome acts on the structure. N2 is where the two would coincide |
-| Trivial | **Open concern** | H1 to H4 settle both parts in a few lines. The answer is not visible by unfolding a definition, but it is elementary and may well be standard |
+| Trivial | **Open concern, reduced** | $P_{13}$ was settled in a few lines. $Q_{13}$ needs J1 to J6, including an induction, but is still elementary finite combinatorics and may be standard |
 
 ## Overlap with earlier investigations
 
@@ -164,26 +239,27 @@ Work stops, with C0 or Revise/defer as a legitimate outcome, if any of these hol
 
 1. The maintainer does not approve the target.
 2. #294 finds no checkable primary source that bears on the frozen class and rule. The three-route limit used for RCDS-012 is suggested as a cap.
-3. #294 finds that the target is only an exercise with nothing informative left for #295 to #298. H1 to H7 make this a real possibility.
-4. The target can be kept only by changing D1 to D7, supplying the original, the token or a log without counting it, or adding a decoration that stores the answer.
-5. A counterexample to H1 to H4 is found. It is recorded, and the target is not repaired silently.
+3. #294 finds that the target is only an exercise with nothing informative left for #295 to #298. H1 to H7 and J1 to J6 make this a real possibility.
+4. The target can be kept only by changing D1 to D7, D9 or D10, supplying a token, a position or a log without counting it, or adding a decoration that stores the answer.
+5. A counterexample to H1 to H5 or J1 to J6 is found. It is recorded, and the target is not repaired silently.
 6. The argument needs a physical, temporal or agency premise.
 
-**Unchecked leads for #294.** These come from general knowledge. No source was opened, and no statement is attributed to them: growth of finite causal sets by adding elements; covering relations and one-relation changes in the theory of finite orders; algebraic graph rewriting.
+**Unchecked leads for #294.** These come from general knowledge. No source was opened, and no statement is attributed to them: growth of finite causal sets by adding elements; covering relations and one-relation changes in the theory of finite orders; chains in the set of all partial orders on a fixed finite set, ordered by inclusion; algebraic graph rewriting.
 
 ## Decision gate
 
 | Item | State |
 | --- | --- |
 | Phase 0A work | Instructed by the maintainer, 2026-12-23 |
-| Question and D1 to D7 | Proposed; frozen as packet version 1 when this record is merged |
+| Question and D1 to D7, D9 and D10 | Proposed; frozen as packet version 2 when this record is merged |
 | D8 | Provisional; #297 may refine it in a recorded revision |
-| Target $P_{13}$ | **Proposed; maintainer decision pending** |
+| First target $P_{13}$ | **Not approved.** The maintainer chose “Revise the target first”, 2026-12-23; superseded |
+| Revised target $Q_{13}$ | **Proposed; maintainer decision pending** |
 | #294 | Not started; needs the target decision and a separate instruction |
 
-**Drafting recommendation:** send $P_{13}$ to #294 unchanged, with the triviality concern on record. #294 is where #292 places the check for an identifiable nontrivial target, and it can still stop the programme. The alternatives are to revise the target before any source search, or to record C0 now.
+**Drafting recommendation:** send $Q_{13}$ to #294, with the remaining concern on record. The audit should ask first whether parts 1 to 4 are already known. The maintainer rated C0 premature on 2026-12-23 and would consider it only if a carefully bounded revision also fails. The alternatives are a further revision, for example to unnamed comparison, or C0.
 
-Merging this packet does not approve the target. Approval would allow a source audit only. It would not select a target for reproduction, activate RCDS-013 or accept H1 to H7. A later change to a frozen item needs a dated revision that keeps the old text.
+Merging this packet does not approve the target. Approval would allow a source audit only. It would not select a target for reproduction, activate RCDS-013 or accept H1 to H7 or J1 to J6. A later change to a frozen item needs a dated revision that keeps the old text.
 
 No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), their coordination under #207 and the deferred publication steps (#23, #134) are unchanged.
 
@@ -191,5 +267,6 @@ No target is selected for reproduction, no investigation is activated and no pro
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
 - 2026-12-23: Pre-merge review (OpenAI Codex) clarified D5's token transport, the minimal-extension motivation, and H7's domain of histories including identity steps. The final qualification records why reversal alone cannot establish non-recoverability on histories restricted to genuine changes. The proposed target and decision gate are unchanged.
+- 2026-12-23: Packet version 2, before merge. On the maintainer's instruction, $P_{13}$ was superseded by $Q_{13}$, a target about realization histories. The maintainer supplied the question and the three concerns to test. D9, D10, the ladder, the statement, F1 to F6, J1 to J6 and the drafting check were prepared with AI assistance (Anthropic Claude). D1 to D8, E1 to E8, N1 to N7 and H1 to H7 are unchanged.
 
-**Review status:** not independently reviewed. The hand arguments were checked by the drafting and reviewing AI assistants.
+**Review status:** not independently reviewed. H1 to H7 were checked by the drafting and reviewing AI assistants; J1 to J6 by the drafting assistant only.

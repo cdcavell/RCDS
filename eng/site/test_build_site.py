@@ -3954,15 +3954,17 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertFalse((self.out / "docs/investigations/RCDS-013.html").exists())
 
     def test_packet_scope_and_limits(self) -> None:
-        for phrase in ("No literature was searched", "nothing was computed", "**Frozen question.**",
+        for phrase in ("No literature was searched", "no computation was recorded", "**Frozen question.**",
                        "## What the decoder is given", "## Stop criteria", "## Decision gate",
-                       "**Open concern**", "Merging this packet does not approve the target",
+                       "**Open concern, reduced**", "**Drafting check, not evidence.**", "## Revised bounded target",
+                       "*Superseded 2026-12-23 by $Q_{13}$", "### Test against the RCDS-012 concerns",
+                       "Merging this packet does not approve the target",
                        "No target is selected for reproduction"):
             self.assertIn(phrase, self.source)
-        for prefix, count in (("E", 8), ("N", 7)):
+        for prefix, count in (("E", 8), ("F", 6), ("N", 7)):
             self.assertEqual([f"{prefix}{n}" for n in range(1, count + 1)],
                              re.findall(rf"^\| ({prefix}\d),", self.source, re.M))
-        self.assertEqual([f"D{n}" for n in range(1, 9)], re.findall(r"^\*\*(D\d),", self.source, re.M))
+        self.assertEqual([f"D{n}" for n in range(1, 11)], re.findall(r"^\*\*(D\d+),", self.source, re.M))
 
 
 if __name__ == "__main__":
