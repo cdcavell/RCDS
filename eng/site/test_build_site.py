@@ -3927,5 +3927,43 @@ class Rcds012Phase0ATests(unittest.TestCase):
             self.assertIn("Phase 0 complete (C0: no suitable bounded target)", row)
 
 
+class Rcds013Phase0ATests(unittest.TestCase):
+    """Issue #293: definitions and one proposed target, not approval or activation."""
+
+    PAGE = "docs/rcds-013-preliminary-definitions.html"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.source = (cls.repo / "docs/rcds-013-preliminary-definitions.md").read_text(encoding="utf-8")
+
+    def test_status_and_navigation(self) -> None:
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn("rcds-013-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
+            assert_internal_links_resolve(self, self.out, path)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+        self.assertIn("docs/rcds-013-preliminary-definitions.md", (self.repo / "README.md").read_text(encoding="utf-8"))
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-013</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+        self.assertFalse((self.out / "docs/investigations/RCDS-013.html").exists())
+
+    def test_packet_scope_and_limits(self) -> None:
+        for phrase in ("No literature was searched", "nothing was computed", "**Frozen question.**",
+                       "## What the decoder is given", "## Stop criteria", "## Decision gate",
+                       "**Open concern**", "Merging this packet does not approve the target",
+                       "No target is selected for reproduction"):
+            self.assertIn(phrase, self.source)
+        for prefix, count in (("E", 8), ("N", 7)):
+            self.assertEqual([f"{prefix}{n}" for n in range(1, count + 1)],
+                             re.findall(rf"^\| ({prefix}\d),", self.source, re.M))
+        self.assertEqual([f"D{n}" for n in range(1, 9)], re.findall(r"^\*\*(D\d),", self.source, re.M))
+
+
 if __name__ == "__main__":
     unittest.main()
