@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [#294](https://github.com/cdcavell/RCDS/issues/294) has not started and needs a separate instruction.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer's decision is awaited; nothing is selected or activated. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -267,6 +267,136 @@ The approval allows a source audit only. It does not select a target for reprodu
 
 No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), their coordination under #207 and the deferred publication steps (#23, #134) are unchanged.
 
+## Phase 0B: source audit and target recommendation (issue #294)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed Phase 0B on 2026-12-23, after [PR #303](https://github.com/cdcavell/RCDS/pull/303) merged. The Phase 0A text above is pinned at [bd80e2b](https://github.com/cdcavell/RCDS/blob/bd80e2b/docs/rcds-013-preliminary-definitions.md) and kept as history. This supplement adds to it and changes no frozen item.
+
+**Result in brief.**
+
+- One checked source, Bouc (2013), studies exactly the frozen class: all partial orders on a fixed finite set, compared by inclusion. It proves the single-pair facts that Phase 0A derived by hand (H3, and H2 for steps that add one pair).
+- Parts 1 to 4 of $Q_{13}$ were **not found** in the passages checked. That is a statement about three sources, not a claim of novelty.
+- $Q_{13}$ therefore cannot be a *reproduction* target: no checked source states it. A bounded part of Bouc's paper can.
+- **Recommendation:** the target [$B_{13}$](#recommended-target) below, with $Q_{13}$ kept as a separate local proposal. The [stop gate](#stop-gate-and-recommendation) awaits the maintainer. Nothing is selected or activated here.
+
+### Source register
+
+The three-route cap suggested in the [stop criteria](#stop-criteria) was adopted, with one version each. It is spent. **S** marks what a source states; **L** marks local reasoning in this record.
+
+| Route and version | Checked passages | Limits |
+| --- | --- | --- |
+| A, the frozen class: Bouc, “The poset of posets” [@bouc2013posetofposets], [arXiv:1311.2219v1](https://arxiv.org/abs/1311.2219v1) | §2, pp. 1–2; Notation 3.1 to 3.3, p. 3; Lemma 3.4 with proof, pp. 4–5; Definition 3.7 and Proposition 3.8, p. 5; Theorem 4.1 with proof, pp. 5–6; Corollary 4.2, p. 6 | Preprint. No published version was found in one web search and one Crossref query. Homotopy statements were read, not checked. §5 (upper intervals) was not audited |
+| B, histories with the same endpoint: Rideout and Sorkin [@rideout2000growth], [arXiv:gr-qc/9904062v3](https://arxiv.org/abs/gr-qc/9904062v3) | §1.1, pp. 3–5, with footnotes 2 and 4; “The condition of discrete general covariance”, pp. 9–10 | Not compared with the Physical Review D printing. The probability results were not audited |
+| C, adding or removing one item at a time: Ardila and Maneva [@ardila2009pruning], [arXiv:0706.3750v4](https://arxiv.org/abs/0706.3750v4) | §2.1, axioms (N1) to (N3) and extreme points, p. 3; §2.2, pp. 3–5; Theorem 2.2, p. 4; §2.4 and Proposition 2.5, p. 6 | Not compared with the Discrete Mathematics printing. Theorem 2.2 and Proposition 2.5 are quoted there from other works, which were not opened. The paper's own main theorem was not audited |
+
+All three were read on 2026-12-23 as text extracted from the arXiv files; pages 4 and 5 of route A were also read as page images, because the extraction drops the bar that marks a transitive closure.
+
+**Not accessible or not opened.** These are leads. Nothing is attributed to them.
+
+| Lead | State |
+| --- | --- |
+| R. A. Dean and G. Keller, “Natural Partial Orders”, Canadian Journal of Mathematics 20 (1968), 535–554, DOI 10.4153/CJM-1968-055-7 | A publisher copy was located, but the drafting environment could not reach that host. **The most relevant unread lead:** by its title and search listing it may treat orders ordered by inclusion |
+| P. H. Edelman and R. E. Jamison, “The theory of convex geometries”, Geometriae Dedicata 19 (1985), 247–270, DOI 10.1007/BF00149365 | Only the publisher's landing page was seen. Ardila and Maneva cite it as a principal treatment |
+| Algebraic graph rewriting | Not searched. Phase 0A had [rejected that rule](#first-proposed-target-superseded) as too broad to freeze |
+
+**Search record.** Queries combined: Edelman, Jamison, convex geometry and transitive closure; Dean, Keller and orders ordered by inclusion; sequences of added relations and maximal chains; Bouc and publication details; covering pairs with convex geometry or antimatroid; convex shelling and greedoids. The causal-set route was opened from the Phase 0A lead, without a query. Search summaries were used to find sources, not as evidence. Two further arXiv files were skimmed and rejected as not bearing on the target: 2405.12660 (bouquets of convex geometries) and 2511.11785v2 (linear extensions as convex sets of a graph).
+
+### Notation crosswalk
+
+Bouc's orders are reflexive and D1's are strict; adding or removing the diagonal $\Delta$ translates between them and changes no pair of distinct elements. Bouc writes $R\subseteq S$ for the smaller and larger order. **This record uses the letters the other way round:** $S$ is the start and $R$ the result. Everything below is in this record's letters.
+
+| This record | Bouc |
+| --- | --- |
+| Covering pair of $R$ | *Adjacent* pair, Notation 3.1 |
+| Orders between $S$ and $R$ | Closed interval $[S,R]_\Omega$, §3.2 |
+| Non-covering pairs of $R$, with $\Delta$ | *Frattini subrelation* $\Phi(R)$, Definition 3.7 and Proposition 3.8 |
+| Realization $T(S,(x,y))$ | Transitive closure of $S\sqcup\{(x,y)\}$, computed in the proof of Lemma 3.4(3) for a pair unrelated in $S$ |
+| New pairs $D(S,R)$ | The difference of the two orders |
+| Token, genuine history, step count, access B1 to B4 | **No counterpart** |
+
+### Claim crosswalk
+
+| Source result | Assumptions | Relation to RCDS-013 | What it does not establish |
+| --- | --- | --- | --- |
+| Bouc, Lemma 3.4(1), p. 4 (S) | Finite set; one adjacent pair removed | Same statement as the first half of H3 | Which token was realized |
+| Bouc, Lemma 3.4(2), p. 4 (S) | No order lies strictly between the two | The orders differ by one pair, which is covering in the larger. This is H2 for steps that add one pair | H2 for steps that add several pairs |
+| Bouc, Lemma 3.4(3), p. 4, and the closure formula in its proof, p. 5 (S) | Pair unrelated in the smaller order; for the lemma, minimal in the order $S^{(2)}$ of Notation 3.3 | The formula is D4. The lemma says when a realization adds exactly one pair | Anything about sequences |
+| Bouc, Proposition 3.8, p. 5 (S) | Finite set | $\Phi(R)$ is what all maximal smaller orders share: $\Delta$ and the non-covering pairs | Any reading of $\Phi(R)$ as a trace |
+| Bouc, Theorem 4.1(2), p. 5 (S) | $\Phi(R)\subseteq S$ | Every set of pairs between $S$ and $R$ is then an order, so new pairs can be added in any order, one at a time (L2 below) | Counting or recovering histories |
+| Bouc, Theorem 4.1(1) and Corollary 4.2, pp. 5–6 (S) | $\Phi(R)\not\subseteq S$ for 4.1(1) | Topology and Möbius function of the interval. Not used | Not needed for any RCDS-013 question |
+| Rideout and Sorkin, §1.1, pp. 3–4 (S) | Growth by birth of new elements; structures up to isomorphism | A natural labeling fixes a path to the final causal set. Different paths can reach the same one, and the authors treat the difference as “pure gauge” | Anything on a fixed carrier. Theirs is control N3, not D4 |
+| Rideout and Sorkin, footnote 2, p. 3, and p. 5 (S) | As above | Natural labelings are linear extensions. The precursor of a transition is normally, but not always, fixed by parent and child up to automorphism | H5, which is for named structures and a different rule |
+| Rideout and Sorkin, pp. 9–10 (S) | Probabilities on transitions | A *condition* that path probabilities do not depend on birth order | That histories are indistinguishable in general: it is imposed, not derived |
+| Ardila and Maneva, (N1) to (N3) and extreme points, p. 3 (S) | Finite ground set | The orders between $S$ and $R$ satisfy these axioms (L1 below) | No example there concerns partial orders in this sense |
+| Ardila and Maneva, §2.2, pp. 3–5, Theorem 2.2 (S) | Items removed one at a time | Single-pair histories, read backwards, are the removal sequences | Steps that add several pairs at once, which D4 allows |
+| Ardila and Maneva, Proposition 2.5, p. 6 (S) | All rooted sets have two elements | Background for the nested case in J4, where new pairs form an order of precedence | The nested criterion itself |
+
+### Is the target already known?
+
+The Phase 0A packet asked this first. The answer has three parts.
+
+**The model is known.** The class, its covering steps and the structure of the interval between two orders are in Bouc's paper. The packet's H3, and H2 for single-pair steps, should be credited there and not presented as local observations with no source. H1, H4 to H7, and H2 for larger steps were not located in the passages checked.
+
+**The general framework is known (L).** The next two arguments are local, elementary and not independently reviewed. They connect the sources to $Q_{13}$.
+
+- **L1, convex geometry.** For orders $S\subseteq R$, take as closed sets the sets $C\setminus S$ for all orders $C$ with $S\subseteq C\subseteq R$, on the ground set $D(S,R)$. (N1) holds with $C=R$, and (N2) holds because an intersection of orders is an order. For (N3) let $C\ne R$ and choose $(x,y)\in R\setminus C$ minimal for $C^{(2)}$, meaning that no other pair $(u,v)\in R\setminus C$ has $u\preceq x$ and $y\preceq v$ in $C$. Any pair $(u,v)$ below it in that sense lies in $R$, so if $(u,v)$ is unrelated in $C$ it equals $(x,y)$. Also $(y,x)\notin C$, since $(x,y)\in R$. So Lemma 3.4(3) applies and $C\cup\{(x,y)\}$ is an order. Its extreme points are the new pairs whose removal from $R$ leaves an order, and by Lemma 3.4(1) and (2) these are the essential pairs $K(S,R)$. The source's statement that the extreme points form the unique minimal set with the given closure is then the core of J1.
+- **L2, when the number of steps carries no information.** For orders $S\subseteq R$ these are equivalent: (a) $\Phi(R)\subseteq S\cup\Delta$, which is Bouc's hypothesis; (b) every new pair is essential, $D=K$; (c) all genuine histories from $S$ to $R$ have the same number of steps. When they hold there are exactly $\lvert D\rvert!$ genuine histories. *Argument.* (a) and (b) both say that no non-covering pair of $R$ is new. If (b) holds, every history contains all of $K=D$ by J1 and has no other or repeated token, and every arrangement of $K$ is a history; so the histories are the $\lvert D\rvert!$ arrangements, all of length $\lvert D\rvert$. If (c) holds, compare an arrangement of $K$, of length $\lvert K\rvert$, with a history that adds one pair at a time, of length $\lvert D\rvert$, which exists by (N3) in L1. Hence $\lvert K\rvert=\lvert D\rvert$.
+
+*Check against the worked histories.* F1 has $D=K$ with two new pairs and two histories. F2 and F4 have the non-covering new pair $(a,c)$, and histories of different lengths. No computation was run for this supplement.
+
+**Parts 1 to 4 were not found.** No passage checked defines a history whose steps may add several pairs, supplies the ladder B1 to B4, or states the nested criterion. Given L1 and L2 the parts look like modest consequences of known structure. They may be recorded elsewhere, in particular in the two unread leads. **No novelty is claimed.**
+
+### Boundaries with earlier investigations
+
+| Record | Comparison | Effect |
+| --- | --- | --- |
+| [RCDS-006](investigations/RCDS-006.md) | Both ask when two inputs share an output. RCDS-006 settles it with kernels of linear maps; here the inputs are histories and there is no linear structure | No result transferred. Review #89 stays open |
+| [RCDS-011](rcds-011-preliminary-definitions.md) | Its identifiability wording (equal readings force equal values) matches D7. Its graph views and acyclicity candidate play no part in $B_{13}$ | Revise/defer and review #276 unchanged |
+| [RCDS-012](rcds-012-preliminary-definitions.md), C0 | There no source gave an informative result about the pilot, and the answer was only the omitted successor. Here route A treats the exact class, and L2 gives a condition on the two structures that decides whether step count matters | The C0 reason does not carry over. C0 there is unchanged |
+| [RCDS-010](rcds-010-preliminary-definitions.md), C0 | Concerned fundamental time. Histories here are sequences of insertions; their order is not time, and no temporal reading of any source is adopted | C0 there is unchanged |
+
+Rideout and Sorkin's text speaks of growth, passage of time and physical dynamics. None of that is imported. Nothing here models a physical process.
+
+### Recommended target
+
+**Target $B_{13}$ (reproduction).** From Bouc, arXiv:1311.2219v1, for a finite set $X$:
+
+1. Lemma 3.4, all three assertions: what a smallest step between two orders is.
+2. Proposition 3.8: $\Phi(R)$ consists of $\Delta$ and the non-covering pairs of $R$.
+3. Theorem 4.1(2), order-theoretic part only: if $\Phi(R)\subseteq S\subseteq R$ in reflexive form, every subset of $R$ containing $S$ is an order, so the orders strictly between them correspond to the proper nonempty subsets of $R\setminus S$.
+
+**Excluded:** all homotopy statements, Theorem 4.1(1), Corollary 4.2 and §5. **Would refute it:** an adjacent pair whose removal breaks transitivity; a smallest step that adds two pairs; or a relation between $S$ and $R$ that is not an order although $\Phi(R)\subseteq S$.
+
+**Kept apart from it:** L1, L2 and $Q_{13}$ are local. If the maintainer wants them pursued, they would be local propositions under [#298](https://github.com/cdcavell/RCDS/issues/298), classified as derived from local definitions and never as reproduced from Bouc.
+
+| Later phase | What $B_{13}$ would supply | What stays local or open |
+| --- | --- | --- |
+| [#295](https://github.com/cdcavell/RCDS/issues/295) change | Lemma 3.4: the smallest changes | H1 and steps that add several pairs |
+| [#296](https://github.com/cdcavell/RCDS/issues/296) recovery | Lemma 3.4(1): each covering pair of the result is a possible last step | H4, H5 and unnamed comparison |
+| [#297](https://github.com/cdcavell/RCDS/issues/297) horizon | Nothing | H6. No route bears on D8 |
+| [#298](https://github.com/cdcavell/RCDS/issues/298) history | Theorem 4.1(2): when new pairs can come in any order | L2 and $Q_{13}$ |
+
+### Stop gate and recommendation
+
+| Stop criterion of Phase 0A | Finding |
+| --- | --- |
+| 2. No checkable primary source on the frozen class and rule | **Not met.** Route A covers both the class and the closure formula |
+| 3. Only an exercise, with nothing informative left | **Open concern.** $B_{13}$ is a short, elementary argument and H1 to H7 already settle much of #295 and #296. What remains informative is the boundary in Theorem 4.1(2) and its use in L2 |
+| 4. Kept only by changing frozen definitions or supplying the answer | Not met. D1 to D10 are unchanged |
+| 5. Counterexample to H1 to H5 or J1 to J6 | None found. The J arguments were reread, not independently checked |
+| 6. Needs a physical, temporal or agency premise | Not met |
+
+**Recommendation: $B_{13}$ as the single reproduction target,** if the maintainer accepts its elementary character.
+
+| Alternative | Disposition |
+| --- | --- |
+| $Q_{13}$ as the reproduction target | Not recommended: no checked source states it, so there is nothing to reproduce |
+| Revise/defer | Reasonable if $B_{13}$ is judged too elementary, or if Dean and Keller should be read first |
+| C0, no suitable bounded target | Not recommended: a checkable source on the exact class exists |
+
+**Decision requested.** Approving $B_{13}$ would select it as the target. Activation is a **separate** maintainer decision with its own record change, and #295 depends on it. Until then RCDS-013 stays Planned, no proof obligation is created, and #295 to #300 are not authorized. The *Not started* entry for #294 in the Phase 0A decision gate is historical.
+
+**Unresolved.** The two unread leads; comparison of routes B and C with their printed versions; whether Bouc's paper was published; independent human review of H1 to H7, J1 to J6, L1 and L2. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -275,5 +405,6 @@ No target is selected for reproduction, no investigation is activated and no pro
 - 2026-12-23: Pre-merge review of packet version 2 (OpenAI Codex) made explicit the empty-history convention, qualified the motivation for excluding identity steps, and expanded the induction in J3 and the necessity and sufficiency in J6. The proposed criteria and decision gate are unchanged.
 - 2026-12-23: Second pre-merge review of packet version 2 (Anthropic Claude), at the maintainer's request. Defined *covering* and *chain* before their first use, stated which part of the frozen question $Q_{13}$ addresses, and clarified the B3 consequence. The proposed criteria and decision gate are unchanged.
 - 2026-12-23: Recorded the maintainer's approval of $Q_{13}$ for the #294 audit (Anthropic Claude). The target is unchanged.
+- 2026-12-23: Phase 0B supplement. Source search, reading, crosswalk, L1, L2 and the recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request under #294. The Phase 0A sections are unchanged except the current-checkpoint paragraph and the review-status line.
 
-**Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants.
+**Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants; L1 and L2 by the drafting assistant only.
