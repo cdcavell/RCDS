@@ -3816,6 +3816,32 @@ class Rcds012Phase0ATests(unittest.TestCase):
             self.assertIn(phrase, self.source)
         self.assertEqual([f"K{n}" for n in range(1, 10)], re.findall(r"^\| (K\d),", self.source, re.M))
 
+    def test_phase_0b_audit_and_hard_gate(self) -> None:
+        """Issue #282: bounded audit with a recommendation, not a disposition."""
+        audit = self.source.split("## Phase 0B: source and sufficiency audit (issue #282)", 1)[1]
+        for phrase in ("a91dccc740290c23a406bd28018d3d09aca7e543", "**Inaccessible.**", "no eligible target",
+                       "Determination is not the same as implicit definability", "without #283",
+                       "**not** made here", "No target is selected for reproduction"):
+            self.assertIn(phrase, audit)
+        self.assertEqual([f"G{n}" for n in range(1, 9)], re.findall(r"^\| (G\d) ", audit, re.M))
+        page = (self.out / self.PAGE).read_text(encoding="utf-8")
+        self.assertIn('id="phase-0b-source-and-sufficiency-audit-issue-282"', page)
+        for key in ("gurevich1984tailored", "plotkin1981structural"):
+            self.assertIn(f"#{key}", page)
+        # An unread source is recorded in the audit, never in the bibliography.
+        bib = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        self.assertNotIn("S1385-7258(53)50042-3", bib)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        self.assertIn("RCDS-012 Phase 0B, 2026-12-23 (issue #282)", status)
+        self.assertNotIn("#282 not started", status)
+        self.assertIn("### Decision packet for #286", audit)
+        self.assertIn("does not express it", audit)
+        # Each summary keeps the scope and leaves the disposition to #286.
+        for path in ("README.md", "RESEARCH_STATUS.md", "docs/investigations/README.md", "site/index.html", "CHANGELOG.md"):
+            text = (self.repo / path).read_text(encoding="utf-8")
+            self.assertIn("on the frozen labeled class the baseline does not determine", text.replace("On the", "on the"), path)
+            self.assertIn("the maintainer disposition in #286 is awaited and #283 is not authorized", text, path)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and provisional target — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#280](https://github.com/cdcavell/RCDS/issues/280); this phase [#281](https://github.com/cdcavell/RCDS/issues/281). The maintainer instructed Phase 0A on 2026-12-23, in parallel with the outstanding independent reviews; that overrides the scheduling preference in #280, not any review requirement. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer [confirmed the definitions and the pilot](#maintainer-confirmation-and-freeze) on 2026-12-23 and chose to send the pilot to [#282](https://github.com/cdcavell/RCDS/issues/282). The pilot is well typed but elementary, and it meets two of its own disqualification criteria; that concern is carried to the #282 hard gate. #282 has not started and needs a separate instruction.
+**Current checkpoint:** the maintainer [confirmed the definitions and the pilot](#maintainer-confirmation-and-freeze) on 2026-12-23 and chose to send the pilot to [#282](https://github.com/cdcavell/RCDS/issues/282). The pilot is well typed but elementary, and it meets two of its own disqualification criteria; that concern was carried to the #282 hard gate. [Phase 0B](#phase-0b-source-and-sufficiency-audit-issue-282) (#282, dated 2026-12-23) reports the audit: on the frozen labeled class the baseline does not determine the target (K1), and the gap is exactly the omitted realized successor. 0B hard gate: no eligible target, stop and C0 recommended, awaiting maintainer disposition in [#286](https://github.com/cdcavell/RCDS/issues/286); #283 not authorized. The sections before Phase 0B are the Phase 0A record as merged; its decision and early-stop concern are unchanged.
 
 ## Question and limits
 
@@ -155,9 +155,135 @@ A change to a frozen item needs a separately documented stop or revision. #282 b
 
 No target is selected for reproduction, no investigation activated and no proof obligation created. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), their coordination under #207 and the deferred publication steps (#23, #134) are unchanged.
 
+## Phase 0B: source and sufficiency audit (issue #282)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed Phase 0B on 2026-12-23, after [PR #287](https://github.com/cdcavell/RCDS/pull/287) merged. The Phase 0A text above is pinned at [a91dccc](https://github.com/cdcavell/RCDS/blob/a91dccc740290c23a406bd28018d3d09aca7e543/docs/rcds-012-preliminary-definitions.md) and kept as history; this supplement adds to it and changes no frozen item.
+
+**Result in brief.** On the frozen class $M_0$ the baseline does **not** determine the target; K1 is a complete counterexample. The gap is exactly the omitted realized successor. This is ordinary missing outcome data, not evidence for a further ingredient. No checked source supplies an informative result about this target, and no definability theorem helps: the target is not implicitly defined on this class. The audit finds **no eligible target** and recommends that the hard gate **stop** and route to [#286](https://github.com/cdcavell/RCDS/issues/286), without #283.
+
+### Lock check
+
+| Item required by #282 | State |
+| --- | --- |
+| Baseline, class, target and comparison recorded | Yes: [pilot](#provisional-pilot-stated-exactly) |
+| Maintainer confirmation recorded | Yes: [confirmation and freeze](#maintainer-confirmation-and-freeze), 2026-12-23 |
+| Choice separated from outcome | Yes: $C$ is the label $a$; the successor $w$ is in the full model only |
+| External baseline $B$ separated from an accessible description $O$ | Yes: no $O$ is declared, and none is introduced here |
+
+The audit could therefore proceed.
+
+### Source register
+
+The cap is three routes with one version each. All three were used on 2026-12-23 and the budget is spent. **S** marks what a source states; **L** marks local reasoning in this record.
+
+| Route and version | Checked passages | Limits and disposition |
+| --- | --- | --- |
+| B-1, Beth lead: E. W. Beth, “On Padoa's Method in the Theory of Definition”, 1953, pp. 330–339, DOI 10.1016/S1385-7258(53)50042-3 | **None.** Only the Crossref metadata record was read | **Inaccessible.** The publisher page offered no free full text in one automated reading and showed a human-verification page in another; that check was not attempted. The Dutch academy's digital library lists other papers by Beth but not this one. Beth's own language, hypotheses and wording remain unchecked, so no bibliography entry is added. This route is **spent**, not left open to retry |
+| B-2, finite models: Gurevich (1984) [@gurevich1984tailored], [author-hosted copy](https://web.eecs.umich.edu/~gurevich/Opera/60.pdf) | §1: statement of the Beth Definability Theorem, p. 180; Weak Definability Theorem, pp. 180–181; Theorem 1 and its Lemma, p. 181; proof of Theorem 1, p. 182; Historical Remarks, p. 185 | Read as page images. The copy is a re-typeset file with printed page numbers 175–216; it was not compared with the Springer edition. The Ehrenfeucht-game step in the Lemma is a sketch in the source and was not reconstructed. Other sections were not audited |
+| B-3, the fixed target: Plotkin [@plotkin1981structural], [course-hosted copy](https://people.csail.mit.edu/feser/pld-s23/plotkin81structural.pdf) | Definition 1.2.1, p. 4; Definition 1.2.2, p. 5; Definition 1.4, p. 9; labeled terminal systems, p. 10 | Read as page images. The title page gives neither a date nor a report number; the 1981 Aarhus report identification comes from secondary listings. Not compared with the original report or later reprint. Used for definitions only |
+
+**Search record.** The queries combined Beth, the paper title and the publisher or academy archive; Gurevich, Beth and finite structures; Keller, “Formal Verification of Parallel Programs”; and Plotkin, transition system and terminal configurations. Keller's paper was not read; Plotkin (p. 10) says only that the idea of labels seems to originate with Keller. A search result opened while looking for Beth's paper was K. L. de Bouvère's 1959 dissertation; only an automated listing of its contents was seen and nothing is taken from it. Search summaries were used to find sources, not as evidence.
+
+### What the sources say
+
+**Definability in the classical setting (S, B-2 p. 180).** A sentence $\varphi(P)$ defines an $l$-ary relation $P$ *implicitly* when $\varphi(P)$ and $\varphi(P')$, for a new symbol $P'$, together imply that $P$ and $P'$ agree. The theorem then gives an *explicit* first-order formula $\theta$ in the vocabulary of $\varphi(P)$ without $P$, such that $\varphi(P)$ implies that $P$ and $\theta$ agree. Implication ranges over all structures, finite or infinite. This is Gurevich's statement of the theorem, not a check of Beth's paper.
+
+**Finite structures (S, B-2 pp. 181–182).** Theorem 1 states that the Craig, Beth and Weak definability theorems fail in the finite case. The refuting example is a unary relation: the even-numbered elements of a finite linear order. A first-order sentence fixes that relation, but by part (iii) of the Lemma no first-order formula in the order alone defines it. Part (ii) says that no first-order sentence in the order alone holds exactly in the finite linear orders of even size. Gurevich disclaims priority for the failure and gives no earlier reference (p. 185).
+
+**Transition systems (S, B-3).** A labeled transition system is a set of configurations, a set of labels and a relation contained in configurations × labels × configurations (Definition 1.4). Forgetting $v$, $a$ and $w$, each pilot model is a finite example. In a *terminal* transition system the set $T$ of final configurations is an extra component, required only to contain no configuration with an outgoing transition (Definition 1.2.2, unlabeled; p. 10 carries the idea to labeled systems). The pilot's “terminal” is defined from $R$ instead: it is the largest set $T$ that this condition allows. The passages checked give definitions and no determination theorem.
+
+### Does the definability distinction apply?
+
+**Determination is not the same as implicit definability (L, using S).** Determination, as defined above, places no condition on how the class or the target is described. Implicit definability, as B-2 states it, needs a first-order sentence. They can differ: on finite linear orders, let the baseline be the order and the target be “the number of elements is even”. The baseline determines the target, since equal orders have equal size. No first-order sentence fixes this yes/no target: replacing $P$ by “true” in such a sentence would give a sentence true exactly in the even orders, against part (ii) of the Lemma. So the equivalence that #282 asked about must not be assumed.
+
+**The pilot can be written in that form (L).** Encode vertices and labels by two disjoint unary predicates, with $R$, $v$ and $a$ as symbols, and let $P$ be a yes/no (0-ary) symbol. Up to typing conditions, the baseline–target pairs arising from $M_0$ are the finite models of
+
+$$\varphi(P):\quad \exists w\,\bigl(R(v,a,w)\wedge(P\leftrightarrow\tau(w))\bigr),\qquad \tau(w):=\forall b\,\forall x\,\neg R(w,b,x).$$
+
+On this pilot, “$B$ determines $P$” therefore does coincide with “$\varphi(P)$ defines $P$ implicitly”, over finite structures. The restriction to finite structures is imposed from outside; $\varphi$ does not express it. No claim is made that other classes or targets can be written this way.
+
+**No definability theorem helps here (L).** Point 1 settles the pilot. Points 2 and 3 are conditional and do not apply to $M_0$ itself:
+
+1. *The hypothesis fails on $M_0$.* K1 gives one baseline with both values of $P$, so $P$ is not implicitly defined. No explicit definition of $P$ from the baseline exists there either, because an explicit definition would give equal baselines equal values. K1 is finite, so both statements hold over finite structures and over all structures alike.
+2. *If a single sentence implicitly defined a yes/no target, the conclusion would be immediate.* Suppose a sentence $\varphi(P)$ with 0-ary $P$ defines $P$ implicitly over some class of structures for the remaining symbols. Then $\varphi(\text{true})$, the sentence obtained by replacing $P$ with “true”, is an explicit definition relative to $\varphi(P)$. If $\varphi(P)$ and $P$ hold, then $\varphi(\text{true})$ holds. If $\varphi(P)$ and $\varphi(\text{true})$ hold, both the given value and the value “true” satisfy $\varphi$, so by uniqueness $P$ is true. This uses nothing about finiteness and does not use Beth's theorem. It covers one sentence only, not implicit definition by an infinite set of sentences or by a class alone. The even-order example shows the difference: over finite orders, an infinite set of sentences, one for each size, fixes that target, but no single sentence does.
+3. *On subclasses where $B$ does determine $P$, the formula is the one already found.* For the pilot, $\varphi(\text{true})$ is $\exists w\,(R(v,a,w)\wedge\tau(w))$, which is the [Phase 0A formula](#what-the-pilot-settles-by-hand) with its bound vertex renamed. If the subclass is given by a first-order condition on the baseline, that condition is an additional conjunct and is already true there. On $M_0$ the formula says only that *some* permitted successor is terminal; it does not define $P$.
+
+Consequently the finite failure, as stated in Gurevich's Theorem 1 in the copy consulted, is a real limit on transferring the classical theorem, but it does not affect this pilot. Its example is a unary relation, and by point 2 no yes/no target implicitly defined by one sentence can fail in that way. Beth's paper was not read, so nothing here is attributed to it. This is an elementary local argument. No novelty is claimed and no search for earlier statements of it was made.
+
+### Baseline sufficiency
+
+**Counterexample on the frozen class.** Take $Q=\{0,1,2\}$, $A=\{a\}$, $R=\{(0,a,1),(0,a,2),(2,a,1)\}$ and $v=0$. This is K1. The models with $w=1$ and $w=2$ are both admissible, because $(0,a,1)$ and $(0,a,2)$ are in $R$. Their baselines are equal. Vertex $1$ has no outgoing transition, so $P$ holds in the first; $(2,a,1)$ is in $R$, so $P$ fails in the second. One such pair is enough: $B$ does not determine $P$ on $M_0$.
+
+**Where the baseline is sufficient.** On a class restricted only through the baseline, sufficiency holds exactly when, for every admitted baseline, the $a$-successors of $v$ are all terminal or all nonterminal. The class-wide argument is the Phase 0A observation: the models over a baseline correspond to those successors. Unique successors are a special case. These are different, restricted classes; they do not make $B$ sufficient on $M_0$.
+
+| Check required by #282 | Outcome |
+| --- | --- |
+| Non-vacuity | Holds: $M_0$ is nonempty, $P$ takes both values, and K1's baseline has two full models |
+| Deliberate omission | **Present:** $P$ is a property of $w$, and $w$ is the only component of the full model that $B$ omits |
+| Direct encoding of $P$ | Absent from $B$; adding $P$ settles it vacuously (K8) |
+| Ordinary outcome or resolution-rule information | Closes the gap completely (K6, K7). This is missing ordinary data, not evidence of a further ingredient |
+| Class restrictions | Uniform successors assume the conclusion; unique successors make $w$ derivable |
+| Redundancy | None in general: K4 and K5 show that $C$ and $V$ matter |
+| Reduction to RCDS-011 or an elementary control | **Yes in form:** K1 has the pattern of RCDS-011's Table 3, a known part leaving a property of the omitted part open. No RCDS-011 result is used or changed |
+
+**Are $B$ and $P$ meaningful independently?** Each is. Labeled transition systems, a marked configuration and terminal configurations are ordinary notions (B-3), and $P$ is not named in $B$. That makes the question well posed. It does not make it informative, because the answer depends only on whether the allowed successors disagree.
+
+**What can be inferred.** For this class and target, the marked vertex, the label and the full relation leave the terminality of the successor open whenever permitted successors differ in it. Nothing follows about Structure, Perspective and Choice in other classes, about other targets, or about what reality contains. The possibility that such a baseline suffices for some other independently justified target remains open.
+
+### Gates
+
+| Gate | Disposition |
+| --- | --- |
+| G1 Frozen class | Met: unchanged from Phase 0A |
+| G2 Anti-encoding | Met: $B$ contains neither $w$ nor $P$ |
+| G3 Baseline sufficiency | Resolved: insufficient on $M_0$, by one explicit pair |
+| G4 Potential extension relevance | Resolved without an extension study: $w$, or a rule that fixes it, determines $P$. No question remains for #283 |
+| G5 Observational relevance | Not applicable: no $O$ is declared and none is needed to answer the question |
+| G6 Choice provenance | Declared: $a$ is supplied. No selection rule, agency or probability is modeled |
+| G7 Scope and no ontology | Kept: the result is relative to $M_0$, $B$ and $P$ |
+| G8 Sources and bounded eligibility | **Not met:** B-1 is unread, B-2 does not apply to the pilot, and B-3 gives definitions only. No source-backed informative candidate results |
+
+The verdict does not depend on Beth's paper. Points 1 to 3 and the counterexample are local arguments.
+
+### Decision packet for #286
+
+These are the parts #286 needs, so that the disposition can be made without reopening the audit.
+
+| Part | Where it is recorded |
+| --- | --- |
+| Pinned Phase 0A evidence | Commit [a91dccc](https://github.com/cdcavell/RCDS/blob/a91dccc740290c23a406bd28018d3d09aca7e543/docs/rcds-012-preliminary-definitions.md) |
+| Class, baseline, target and comparison | [Pilot](#provisional-pilot-stated-exactly) and [freeze](#maintainer-confirmation-and-freeze) |
+| Control matrix K1–K9 | [Phase 0A controls](#what-the-pilot-settles-by-hand), reused unchanged; K1 is worked in full under [Baseline sufficiency](#baseline-sufficiency) |
+| Sources, locators and access limits | [Source register](#source-register); the three-route cap is spent, including the inaccessible Beth route |
+| Gate dispositions G1–G8 | [Gates](#gates) |
+| RCDS-011 compatibility | Compatible and not transferred: the form of K1 matches RCDS-011's Table 3, but its graph views, observation map and acyclicity candidate are not used, and its Revise/defer disposition is unchanged |
+| Limits | No independent review; no computation; the result is relative to $M_0$, $B$ and $P$ |
+
+Closing #282 records that this audit is finished. It does not close #283 as not planned, retire or complete RCDS-012, or settle #280. Those steps belong to #286.
+
+### Hard gate: recommendation and next action
+
+**Outcome: insufficient on the frozen class, and no eligible target.** The target is independently specified, non-circular and non-vacuous, but it is not mathematically informative. The Phase 0A triviality concern is confirmed by the audit.
+
+**Recommendation: stop substantive planning and route directly to #286.** For the disposition there, the drafting assistant recommends **C0, no suitable bounded target**, limited to this pilot and these three routes. It would not be an impossibility result. Revise/defer is the alternative if the maintainer wants to keep the question open for a replacement pilot. The decision belongs to the maintainer and is **not** made here.
+
+| Alternative | Disposition |
+| --- | --- |
+| Proceed to #283 | Not recommended: no unresolved extension or observation question was identified |
+| Replace the target, or make it a relation so that a definability theorem has content | Not attempted: #282 forbids a new target search |
+| Treat K1 as a result about Structure, Perspective and Choice | Rejected: it reflects only the omitted successor |
+| Treat the finite failure in B-2 as applying to the pilot | Rejected: it concerns a different kind of target |
+
+**Added to the Phase 0A reopening conditions.** If a later proposal relies on a definability theorem, its target should be a relation on the structure, not one yes/no fact. It should also state whether infinite structures are included.
+
+**Unresolved.** Beth's original text; comparison of B-2 and B-3 with their original printings; independent human review. #283 and #286 are not authorized by this supplement. No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews, the four methodology reviews, #207 and the deferred publication steps listed above are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Phase 0A packet. The definitions, the pilot and the stop rules come from #280 and #281, which were drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. The exact typing, controls, disqualification check and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
 - 2026-12-23: Review follow-up in PR #287, before merge. Clarified what the maintainer's confirmation covers, stated the label conventions and added control K9. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). K1 to K8, the disqualification check and the decision are unchanged. A second pass of that review led to the explicit statement of what K9 does and does not show.
 
-**Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls were checked by the drafting assistant only.
+- 2026-12-23: Phase 0B supplement. Source search, page reading, sufficiency audit, gate dispositions and recommendation prepared with AI assistance (Anthropic Claude) at the maintainer's request under #282. The Phase 0A sections are unchanged except for the current-checkpoint paragraph.
+- 2026-12-23: Review follow-up in PR #288, before merge. Limited the definability argument to one sentence with a yes/no target, stated that the pilot target is neither implicitly nor explicitly defined on $M_0$, tied the finite failure to the copy of Gurevich consulted, recorded the Beth route as spent and added the decision packet for #286. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). The counterexample, gate dispositions and recommendation are unchanged.
+
+**Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls and the Phase 0B arguments were checked by the drafting assistant only.
