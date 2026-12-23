@@ -3811,9 +3811,10 @@ class Rcds012Phase0ATests(unittest.TestCase):
     def test_packet_scope_and_limits(self) -> None:
         for phrase in ("148c8037be8b0f47291a132e87aee9affb12276c", "No literature was searched",
                        "unchecked lead", "Realized outcome", "## Disqualification check on the pilot",
-                       "## Maintainer confirmation and freeze", "Send the pilot to #282", "No target is selected"):
+                       "## Maintainer confirmation and freeze", "Send the pilot to #282", "No target is selected for reproduction",
+                       "It is not a finding that the pilot is non-elementary or eligible", "trivial-choice boundary case"):
             self.assertIn(phrase, self.source)
-        self.assertEqual([f"K{n}" for n in range(1, 9)], re.findall(r"^\| (K\d),", self.source, re.M))
+        self.assertEqual([f"K{n}" for n in range(1, 10)], re.findall(r"^\| (K\d),", self.source, re.M))
 
 
 if __name__ == "__main__":

@@ -57,6 +57,13 @@ The class $M_0$ contains all such models. The baseline is $S=(Q,A,R)$, $V=v$, $C
 
 **Comparison.** Baselines are compared by equality, or by a bijection of vertices that preserves and reflects every labeled transition, keeps each label fixed and carries mark to mark. Relabeling is not allowed. $P$ is invariant under such a bijection when it also carries $w$ to $w$. The two comparisons give the same determination question on any class closed under these bijections, because one model can be transported onto the other's baseline.
 
+**Conventions that make the pilot more exact than #281.** Each is a choice or a consequence of the typing, not a finding.
+
+- *Finite label set.* #281 says the transition structure is finite and nonempty; this record reads that as covering $A$ as well as $Q$. No argument below uses the finiteness of $A$.
+- *Nonempty label set.* This excludes no model. A full model contains a label $a\in A$ and a vertex $v\in Q$, so neither set can be empty. It is stated only to keep the class visibly non-vacuous.
+- *Single label.* When $A$ has one element, $C$ adds nothing to $S$ and $V$: this is the trivial-choice boundary case. The pilot can still be undetermined there, because K1 uses only one label.
+- *Labels fixed.* Models are compared as labeled models, not up to a permutation of labels. $P$ quantifies over every label, so it is well typed with or without this convention, and renaming the labels in $R$ and $a$ together does not change it (K9). The convention fixes what counts as the same baseline; it does not affect the answers below.
+
 **Time.** $R$ records which transitions are admissible. “Successor” and “terminal” are names for positions in $R$; no duration, before-and-after or physical dynamics is supplied or derived.
 
 ## What the pilot settles by hand
@@ -77,6 +84,7 @@ Write $R_a(v)$ for the set of $x$ with $(v,a,x)\in R$. It is nonempty on $M_0$.
 | K6, outcome supplied | Any | $w$ added to $B$ | Determined at once, because $P$ is a function of $R$ and $w$ |
 | K7, resolution rule supplied | Any | A rule giving $w$ from $(S,v,a)$ is imposed | Determined; the rule supplies the outcome |
 | K8, target encoded | Any | $P$ added to $B$ | Determined vacuously; excluded as an explanation |
+| K9, relabeling | K4 with $a$ and $b$ exchanged: $(0,b,1)$, $(0,a,2)$, $(2,b,1)$ | $v=0$; exchanged in $R$ and $C$: label $b$ gives $w=1$; exchanged in $R$ only: label $a$ gives $w=2$ | From K4 with label $a$: exchanging both keeps $P$ (terminal); exchanging in $R$ only changes the baseline and here changes $P$ |
 
 K1 and K2 show that neither answer is vacuous. K4 and K5 show that Perspective and Choice are not idle. K6 and K7 close the gap with ordinary outcome information, which is no evidence of a new primitive. A declared probability law would fix how likely each value of $P$ is, but not the individual outcome when both values have positive probability.
 
@@ -117,7 +125,7 @@ These are the criteria the pilot, or any approved replacement, must meet. They a
 
 **Drafting recommendation: early stop, routed to #286.** #281 states that a pilot found elementary must be rejected for target selection, not inflated into a result or replaced by a broad search. The drafting assistant recommended a stop on that ground.
 
-**Maintainer decision: send the pilot to #282 unchanged.** The maintainer chose this on 2026-12-23 with the recommendation and its reason in view. The two criteria marked *met* above stay on record as an open concern for the #282 hard gate, which can still stop the programme. Sending the pilot to audit does not select it as a target, and it is not a finding that Structure, Perspective and Choice are sufficient or insufficient in general.
+**Maintainer decision: send the pilot to #282 unchanged.** The maintainer chose this on 2026-12-23 with the recommendation and its reason in view. The two criteria marked *met* above stay on record as an open concern for the #282 hard gate, which can still stop the programme. This records a decision to audit the pilot. It does not select a target for reproduction. It is not a finding that the pilot is non-elementary or eligible, that Structure, Perspective and Choice are sufficient or insufficient in general, or that the baseline lacks anything beyond the realized successor it omits.
 
 | Alternative | Disposition |
 | --- | --- |
@@ -141,14 +149,15 @@ These are the criteria the pilot, or any approved replacement, must meet. They a
 | Disposition | **Send the pilot to #282**, with the triviality concern on record |
 | Freeze | The baseline, class, target and comparison are frozen for #282 |
 
-The confirmation was given on the wording of #281. The exact typing above was drafted from that wording; where it is more specific (a finite nonempty label set, labels held fixed under comparison), the maintainer accepts it by merging this packet. If the two are ever found to differ, #281 governs until a correction is recorded.
+The confirmation was given on the wording of #281. The exact typing above was drafted from that wording; where it is more specific (the [stated conventions](#provisional-pilot-stated-exactly): a finite nonempty label set, and labels held fixed under comparison), the maintainer accepts it by merging this packet. Confirmation covers planning conventions and the decision to audit, not eligibility. If the two are ever found to differ, #281 governs until a correction is recorded.
 
 A change to a frozen item needs a separately documented stop or revision. #282 begins only after this packet is merged and the maintainer separately instructs it. #283 and #286 are not authorized.
 
-No target is selected, no investigation activated and no proof obligation created. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), their coordination under #207 and the deferred publication steps (#23, #134) are unchanged.
+No target is selected for reproduction, no investigation activated and no proof obligation created. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), their coordination under #207 and the deferred publication steps (#23, #134) are unchanged.
 
 ## Revision and attribution
 
 - 2026-12-23: Phase 0A packet. The definitions, the pilot and the stop rules come from #280 and #281, which were drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. The exact typing, controls, disqualification check and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
+- 2026-12-23: Review follow-up in PR #287, before merge. Clarified what the maintainer's confirmation covers, stated the label conventions and added control K9. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). K1 to K8, the disqualification check and the decision are unchanged.
 
 **Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls were checked by the drafting assistant only.
