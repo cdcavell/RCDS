@@ -3972,6 +3972,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for phrase in ("were **not found** in the passages checked", "**No novelty is claimed.**",
                        "Nothing is selected or activated here", "**Target $B_{13}$ (reproduction).**",
                        "Activation is a **separate** maintainer decision", "chose “Read Dean and Keller first”", "were not found there either.**",
+                       "were not found in Avann either.**", "L1 should be credited to Avann's Theorem 1",
                        "It is spent.", "| C0, no suitable bounded target | Not recommended",
                        "**This record uses the letters the other way round:**"):
             self.assertIn(phrase, supplement)

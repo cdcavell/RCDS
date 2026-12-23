@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) read; the revised target was not found there either. The target decision is awaited; nothing is selected or activated. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The target decision is awaited; nothing is selected or activated. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -274,6 +274,7 @@ No target is selected for reproduction, no investigation is activated and no pro
 **Result in brief.**
 
 - The maintainer then chose to have Dean and Keller (1968) read before choosing a target. Its §1 has the insertion formula and the single-pair covers, but not $Q_{13}$; see the [follow-up](#follow-up-on-dean-and-keller).
+- The maintainer then supplied Avann (1972), which was read in full. Its Theorem 1 already implies L1 and the main condition in Bouc's Theorem 4.1(2), but not $Q_{13}$; see the [follow-up](#follow-up-on-avann).
 - One checked source, Bouc (2013), studies exactly the frozen class: all partial orders on a fixed finite set, compared by inclusion. It proves the single-pair facts that Phase 0A derived by hand (H3, and H2 for steps that add one pair).
 - Parts 1 to 4 of $Q_{13}$ were **not found** in the passages checked. That is a statement about the sources consulted, not a claim of novelty.
 - $Q_{13}$ therefore cannot be a *reproduction* target: no checked source states it. A bounded part of Bouc's paper can.
@@ -320,7 +321,32 @@ All three were read on 2026-12-23 as text extracted from the arXiv files; pages 
 
 **Effect on the recommendation.** $B_{13}$ is still recommended. Dean and Keller are earlier and were published in a journal, but their §1 lacks the condition in Theorem 4.1(2), which is the most informative part for histories. If $B_{13}$ is selected, their Lemmas 1.2 to 1.4 should be cited beside Bouc's Lemma 3.4.
 
-**New lead, not read.** S. P. Avann, “The lattice of natural partial orders”, Aequationes Mathematicae 8 (1972), 95–102, DOI 10.1007/BF01832739. The publisher's page shows only a subscription preview, whose reference list cites Dean and Keller. By its title it could contain chain results that bear on L1 or $Q_{13}$. Nothing is attributed to it.
+**New lead, since read.** This reading located S. P. Avann's “The lattice of natural partial orders” (1972), whose publisher page offers only a subscription preview. The maintainer then supplied a library scan; see the next follow-up.
+
+#### Follow-up on Avann
+
+**Maintainer input, 2026-12-23.** Asked again to choose a target, the maintainer instead located and supplied the volume from the Göttingen digitization center. The disposition therefore stayed **Revise/defer** while it was read. This is a fifth source, on the maintainer's initiative.
+
+**What was read.** Avann [@avann1972lattice], [Göttingen scan of the volume](http://resolver.sub.uni-goettingen.de/purl?PPN356261603_0008), as page images on 2026-12-23: the complete paper, pp. 95–102. The scan is not copied into this repository, because the library's terms do not allow redistribution.
+
+**Setting.** The natural partial orders of $\{0,\ldots,n\}$ ordered by inclusion, that is, Dean and Keller's lattice with the index shifted by one. A finite lattice is *lower locally distributive* when, for every element $a$ with $d$ the meet of all elements that $a$ covers, the interval from $d$ to $a$ is a Boolean algebra generated by those elements (p. 95).
+
+| Source result (S) | Relation to RCDS-013 | What it does not establish |
+| --- | --- | --- |
+| Theorem 1, p. 96: the lattice is lower locally distributive, meet is intersection, and the rank of an order is its number of pairs | With the two deductions below, this gives L1 and the order-theoretic content of Bouc's Theorem 4.1(2) | Anything about steps that add several pairs |
+| Proof of Theorem 1, p. 96, and the definition of dual rank, p. 98: all maximal chains between two orders have the same length | One-pair-at-a-time histories from $S$ to $R$ all have $\lvert D\rvert$ steps. This is the upper end of J3 and the last step of L2 | The lengths of other genuine histories, or how many histories there are |
+| Theorems 2 to 7, pp. 96–102: numbers of irreducible elements, and of orders by length, dual rank and rank | These count orders, not histories. Not used | Not needed here. Proof details for several of them are omitted in the source |
+
+**Deductions (L).** Both use the [transfer to unlabeled carriers](#follow-up-on-dean-and-keller) and are not independently reviewed.
+
+1. *Theorem 4.1(2).* The orders that $R$ covers are $R$ with one covering pair removed, so their meet is $\Phi(R)$. If $R$ has $k$ covering pairs, Theorem 1 makes the interval from $\Phi(R)$ to $R$ a Boolean algebra with $2^k$ elements. Only $2^k$ sets of pairs lie between them, so every one of those sets is an order. This holds in particular for the sets that contain $S$, whenever $\Phi(R)\subseteq S$.
+2. *L1.* An interval of a lower locally distributive lattice has the same property, because the elements that $a$ covers inside the interval are some of those it covers in the whole lattice. Ardila and Maneva (p. 6, quoting another work) state that these lattices, there called meet-distributive, are exactly the lattices of closed sets of convex geometries.
+
+**A wording point in the source.** The proof of Theorem 1 says that the covers of an order $A$ arise by adding a pair $(r,s)$ with $r$ minimal and $s$ maximal in $A$. Read literally this is too narrow: with $0\prec1$ and $0\prec2$, adding $(1,2)$ gives a cover although $1$ is not minimal. Dean and Keller's Lemma 1.4 has the correct relative condition. The fact that the theorem needs, that each cover adds one pair, is unaffected. Theorem 1 also rests on Theorem 5.5 of an earlier paper by Avann, attributed there to Dilworth, which was not opened.
+
+**Finding.** The paper has no genuine histories in the sense of D9, no tokens, no retained stages, no recovery question and no nested criterion. **Parts 1 to 4 of $Q_{13}$ were not found in Avann either.** It does show that the framework behind them, including L1, was available by 1972. L1 should be credited to Avann's Theorem 1 and not presented as a local observation with no source. L2's equivalence with the number of genuine histories was not found.
+
+**Effect on the recommendation.** $B_{13}$ is still recommended, for a narrower reason than before. The condition in Theorem 4.1(2) is no longer distinctive to Bouc, since it follows from Avann in a few lines. Bouc remains the best text to *reproduce*: it states the condition directly, for unlabeled finite sets, with complete proofs, while Avann's route depends on an unread theorem. If $B_{13}$ is selected, Dean and Keller's Lemmas 1.2 to 1.4 and Avann's Theorem 1 should be cited beside it. The concern that the target is elementary, and now long established, is stronger.
 
 **Search record.** Queries combined: Edelman, Jamison, convex geometry and transitive closure; Dean, Keller and orders ordered by inclusion; sequences of added relations and maximal chains; Bouc and publication details; covering pairs with convex geometry or antimatroid; convex shelling and greedoids. The causal-set route was opened from the Phase 0A lead, without a query. Search summaries were used to find sources, not as evidence. Two further arXiv files were skimmed and rejected as not bearing on the target: 2405.12660 (bouquets of convex geometries) and 2511.11785v2 (linear extensions as convex sets of a graph).
 
@@ -360,7 +386,7 @@ The Phase 0A packet asked this first. The answer has three parts.
 
 **The model is known.** The class, its covering steps and the structure of the interval between two orders are in Bouc's paper; the insertion formula and the covering steps are already in Dean and Keller. The packet's H3, and H2 for single-pair steps, should be credited there and not presented as local observations with no source. H1, H4 to H7, and H2 for larger steps were not located in the passages checked.
 
-**The general framework is known (L).** The next two arguments are local, elementary and not independently reviewed. They connect the sources to $Q_{13}$.
+**The general framework is known (L).** The next two arguments are elementary and not independently reviewed. They connect the sources to $Q_{13}$. They were written before Avann was read; L1 has since been found to follow from [Avann's Theorem 1](#follow-up-on-avann).
 
 - **L1, convex geometry.** For orders $S\subseteq R$, take as closed sets the sets $C\setminus S$ for all orders $C$ with $S\subseteq C\subseteq R$, on the ground set $D(S,R)$. (N1) holds with $C=R$, and (N2) holds because an intersection of orders is an order. For (N3) let $C\ne R$ and choose $(x,y)\in R\setminus C$ minimal for $C^{(2)}$, meaning that no other pair $(u,v)\in R\setminus C$ has $u\preceq x$ and $y\preceq v$ in $C$. Any pair $(u,v)$ below it in that sense lies in $R$, so if $(u,v)$ is unrelated in $C$ it equals $(x,y)$. Also $(y,x)\notin C$, since $(x,y)\in R$. So Lemma 3.4(3) applies and $C\cup\{(x,y)\}$ is an order. Its extreme points are the new pairs whose removal from $R$ leaves an order, and by Lemma 3.4(1) and (2) these are the essential pairs $K(S,R)$. The source's statement that the extreme points form the unique minimal set with the given closure is then the core of J1.
 - **L2, when the number of steps carries no information.** For orders $S\subseteq R$ these are equivalent: (a) $\Phi(R)\subseteq S\cup\Delta$, which is Bouc's hypothesis; (b) every new pair is essential, $D=K$; (c) all genuine histories from $S$ to $R$ have the same number of steps. When they hold there are exactly $\lvert D\rvert!$ genuine histories. *Argument.* (a) and (b) both say that no non-covering pair of $R$ is new. If (b) holds, every history contains all of $K=D$ by J1 and has no other or repeated token, and every arrangement of $K$ is a history; so the histories are the $\lvert D\rvert!$ arrangements, all of length $\lvert D\rvert$. If (c) holds, compare an arrangement of $K$, of length $\lvert K\rvert$, with a history that adds one pair at a time, of length $\lvert D\rvert$, which exists by (N3) in L1. Hence $\lvert K\rvert=\lvert D\rvert$.
@@ -404,7 +430,7 @@ Rideout and Sorkin's text speaks of growth, passage of time and physical dynamic
 | Stop criterion of Phase 0A | Finding |
 | --- | --- |
 | 2. No checkable primary source on the frozen class and rule | **Not met.** Route A covers both the class and the closure formula |
-| 3. Only an exercise, with nothing informative left | **Open concern.** $B_{13}$ is a short, elementary argument and H1 to H7 already settle much of #295 and #296. What remains informative is the boundary in Theorem 4.1(2) and its use in L2 |
+| 3. Only an exercise, with nothing informative left | **Open concern.** $B_{13}$ is a short, elementary argument and H1 to H7 already settle much of #295 and #296. What remains informative is the boundary in Theorem 4.1(2) and its use in L2. After Avann the concern is stronger: that boundary follows from a 1972 theorem |
 | 4. Kept only by changing frozen definitions or supplying the answer | Not met. D1 to D10 are unchanged |
 | 5. Counterexample to H1 to H5 or J1 to J6 | None found. The J arguments were reread, not independently checked |
 | 6. Needs a physical, temporal or agency premise | Not met |
@@ -414,12 +440,12 @@ Rideout and Sorkin's text speaks of growth, passage of time and physical dynamic
 | Alternative | Disposition |
 | --- | --- |
 | $Q_{13}$ as the reproduction target | Not recommended: no checked source states it, so there is nothing to reproduce |
-| Revise/defer | The maintainer's choice until Dean and Keller had been read. Still reasonable if $B_{13}$ is judged too elementary, or if Avann should be read first |
+| Revise/defer | The maintainer's position while Dean and Keller, then Avann, were read. Still reasonable if $B_{13}$ is judged too elementary or too well established |
 | C0, no suitable bounded target | Not recommended: a checkable source on the exact class exists |
 
-**Decision requested, again, after the follow-up.** Approving $B_{13}$ would select it as the target. Activation is a **separate** maintainer decision with its own record change, and #295 depends on it. Until then RCDS-013 stays Planned, no proof obligation is created, and #295 to #300 are not authorized. The *Not started* entry for #294 in the Phase 0A decision gate is historical.
+**Decision requested, again, after both follow-ups.** Approving $B_{13}$ would select it as the target. Activation is a **separate** maintainer decision with its own record change, and #295 depends on it. Until then RCDS-013 stays Planned, no proof obligation is created, and #295 to #300 are not authorized. The *Not started* entry for #294 in the Phase 0A decision gate is historical.
 
-**Unresolved.** Avann, and Edelman and Jamison, both unread; §§2 to 4 of Dean and Keller; comparison of routes B and C with their printed versions; whether Bouc's paper was published; independent human review of H1 to H7, J1 to J6, L1 and L2. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+**Unresolved.** Edelman and Jamison, unread; Theorem 5.5 of Avann's 1961 paper, on which Avann's Theorem 1 relies, unread; §§2 to 4 of Dean and Keller; comparison of routes B and C with their printed versions; whether Bouc's paper was published; independent human review of H1 to H7, J1 to J6, L1 and L2. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
 
 ## Revision and attribution
 
@@ -431,5 +457,6 @@ Rideout and Sorkin's text speaks of growth, passage of time and physical dynamic
 - 2026-12-23: Recorded the maintainer's approval of $Q_{13}$ for the #294 audit (Anthropic Claude). The target is unchanged.
 - 2026-12-23: Phase 0B supplement. Source search, reading, crosswalk, L1, L2 and the recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request under #294. The Phase 0A sections are unchanged except the current-checkpoint paragraph and the review-status line.
 - 2026-12-23: Phase 0B follow-up. On the maintainer's decision, §1 of Dean and Keller was read and recorded (Anthropic Claude). The recommendation is unchanged and Avann is added as an unread lead.
+- 2026-12-23: Phase 0B second follow-up. The maintainer located and supplied Avann (1972); it was read in full and recorded (Anthropic Claude). L1 is now credited to it, and the reason for recommending $B_{13}$ is narrowed.
 
 **Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants; L1 and L2 by the drafting assistant only.
