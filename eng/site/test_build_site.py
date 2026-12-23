@@ -392,7 +392,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 23, 2026-12-22", self.html)
+        self.assertIn("Revision 24, 2026-12-23", self.html)
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
@@ -422,12 +422,35 @@ class LivingPreprintTests(unittest.TestCase):
             'id="tentative-vocabulary-and-proposed-phase-1-boundary"', 1)[0]
         anchor = "141-rcds-011-boolean-analysis-three-recorded-planning-tables"
         manuscript_section = self.html.split(f'id="{anchor}"', 1)[1].split(
-            'id="finalized-research-paper"', 1)[0]
+            'id="15-completed-planning-rcds-012"', 1)[0]
         record_tables = re.findall(r"<table>.*?</table>", record_section, re.S)
         self.assertEqual(3, len(record_tables))
         self.assertEqual(record_tables, re.findall(r"<table>.*?</table>", manuscript_section, re.S))
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
+
+    def test_rcds012_planning_summary_matches_the_record(self) -> None:
+        planning = (self.out / "docs/rcds-012-preliminary-definitions.html").read_text(encoding="utf-8")
+        record_section = planning.split('id="control-matrix"', 1)[1].split('id="distinctions-kept-apart"', 1)[0]
+        section = self.html.split('id="15-completed-planning-rcds-012"', 1)[1].split(
+            'id="finalized-research-paper"', 1)[0]
+        anchor = "151-rcds-012-extra-information-controls-the-recorded-matrix"
+        matrix = section.split(f'id="{anchor}"', 1)[1]
+        record_tables = re.findall(r"<table>.*?</table>", record_section, re.S)
+        self.assertEqual(1, len(record_tables))
+        self.assertEqual(record_tables, re.findall(r"<table>.*?</table>", matrix, re.S))
+        for phrase in ("C0, no suitable bounded target", "not independently reviewed", "not an impossibility result",
+                       "not evidence for a further ingredient", "RCDS-012 is not retired", "was not run",
+                       "K1 equal-baseline pair", "on this frozen pilot class only", "stays unread and is not relied on",
+                       "covers one sentence and yes/no targets only", "expressly selected C0",
+                       "ce44f16a32cc41ca000a6f9ede1bd3eb8aead309"):
+            self.assertIn(phrase, section)
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
+        self.assertIn("RCDS-008 through RCDS-012 have read-only planning summaries", homepage)
+        self.assertIn("C0: no suitable bounded target found in this audit. Not a finding or impossibility result, "
+                      "not independently reviewed. No target selected or activated.", homepage)
+        self.assertIn('href="docs/paper/preprint.html#152-decision-provenance"', homepage)
 
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)

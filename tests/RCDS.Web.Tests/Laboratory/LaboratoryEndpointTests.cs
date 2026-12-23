@@ -118,6 +118,52 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task LandingPage_ShowsRcds012PlanningAndRecordedControls()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+        Assert.Contains("id=\"rcds-012-planning\"", body, StringComparison.Ordinal);
+        Assert.Contains("/Laboratory#rcds-012-planning", body, StringComparison.Ordinal);
+        Assert.Contains("#maintainer-decision-c0-no-suitable-bounded-target-issue-286", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("/Laboratory/Rcds012", body, StringComparison.Ordinal);
+
+        int start = body.IndexOf("id=\"rcds-012-controls\"", StringComparison.Ordinal);
+        int end = body.IndexOf("</section>", start, StringComparison.Ordinal);
+        string controls = body[start..end];
+        Assert.Contains("C0 is not an impossibility result", controls, StringComparison.Ordinal);
+        Assert.DoesNotContain("<form", controls, StringComparison.Ordinal);
+
+        // Every cell of the matrix, header included, must match the planning record: a correct
+        // determination answer is not enough if a reason or an eligibility verdict drifts.
+        string record = await File.ReadAllTextAsync(
+            Path.Combine(AppContext.BaseDirectory, "Laboratory", "rcds-012-preliminary-definitions.md"),
+            TestContext.Current.CancellationToken);
+        string[][] expected = record.ReplaceLineEndings("\n").Split("### Control matrix\n", StringSplitOptions.None)[1]
+            .Split("\n### ", StringSplitOptions.None)[0].Split('\n')
+            .Where(line => line.StartsWith("| ", StringComparison.Ordinal) && !line.StartsWith("| ---", StringComparison.Ordinal))
+            .Select(line => line.Trim('|').Split(" | ", StringSplitOptions.None).Select(NormalizeRecordCell).ToArray())
+            .ToArray();
+        string[][] actual = controls.Split("<tr>", StringSplitOptions.None).Skip(1)
+            .Select(row => row.Split("</tr>", StringSplitOptions.None)[0]
+                .Split(["</td>", "</th>"], StringSplitOptions.None).SkipLast(1)
+                .Select(cell => WithoutWhitespace(WebUtility.HtmlDecode(cell[(cell.IndexOf('>', StringComparison.Ordinal) + 1)..])))
+                .ToArray())
+            .ToArray();
+        Assert.Equal(9, expected.Length);
+        Assert.All(expected, row => Assert.Equal(6, row.Length));
+        Assert.Equal(expected, actual);
+        Assert.Contains("not laboratory results, findings or proof obligations", controls, StringComparison.Ordinal);
+        Assert.Contains("No target selected or activated.", body, StringComparison.Ordinal);
+    }
+
+    private static string NormalizeRecordCell(string cell) => WithoutWhitespace(cell
+        .Replace("$", string.Empty, StringComparison.Ordinal)
+        .Replace("M_0", "M<sub>0</sub>", StringComparison.Ordinal)
+        .Replace("\\in", "\u2208", StringComparison.Ordinal)
+        .Replace("\\rho", "\u03c1", StringComparison.Ordinal));
+
+    private static string WithoutWhitespace(string text) => string.Concat(text.Where(c => !char.IsWhiteSpace(c)));
+
+    [Fact]
     public async Task LandingPage_ShowsThreeRecordedBooleanTables()
     {
         string body = await GetBodyAsync("/Laboratory");

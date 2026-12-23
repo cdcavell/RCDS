@@ -105,7 +105,7 @@
 
 <section id="planning" aria-labelledby="planning-title">
     <h2 id="planning-title">Planning-only investigations</h2>
-    <p>Read-only summaries of RCDS-008 through RCDS-011. These are planning dispositions, not mathematical findings.
+    <p>Read-only summaries of RCDS-008 through RCDS-012. These are planning dispositions, not mathematical findings.
         No target is selected or activated; no calculator, proof obligation or research computation is authorized.
         C0 is a bounded no-fit decision, not an impossibility theorem; Revise/defer is not C0.</p>
     <div class="lab-cards">
@@ -141,6 +141,16 @@
                 <a href="https://cdcavell.github.io/RCDS/docs/rcds-011-planning-review-packet.html">Review packet</a> ·
                 <a href="https://github.com/cdcavell/RCDS/issues/276">Methodology review #276</a> (pending)</p>
             <p><a href="#rcds-011-boolean-tables">Read the three recorded Boolean analysis tables</a></p>
+        </article>
+        <article class="lab-card" id="rcds-012-planning">
+            <h3>RCDS-012: When is a structural description sufficient?</h3>
+            <p><strong>Planned · C0, no suitable bounded target</strong> · Phase 0A–0C complete; not independently reviewed.</p>
+            <p><strong>Planning only.</strong> C0: no suitable bounded target found in this audit. Not a finding or impossibility result, not independently reviewed. No target selected or activated.</p>
+            <p>On the one frozen pilot class, Structure, Perspective and Choice as defined there do not determine the pilot target: the K1 equal-baseline pair has equal baselines and different target values. The gap is exactly the realized successor the baseline omits, which is ordinary missing outcome data, not evidence for a further ingredient. Any extra datum sufficient for the target already carries the target relative to the baseline. Observation was not applicable to this pilot. Three source routes were used; Beth (1953) was not accessible and is not relied on.</p>
+            <p class="lab-meta"><a href="https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#maintainer-decision-c0-no-suitable-bounded-target-issue-286">Planning decision (#286)</a> ·
+                <a href="https://cdcavell.github.io/RCDS/docs/rcds-012-preliminary-definitions.html">Planning record</a> ·
+                No review packet or review issue exists</p>
+            <p><a href="#rcds-012-controls">Read the recorded hand-control matrix (X1–X8)</a></p>
         </article>
     </div>
     <section id="rcds-011-boolean-tables" aria-labelledby="boolean-tables-title">
@@ -207,12 +217,44 @@
             For these nonempty compatibility classes, a property is determined true or false by a reading if and only if every compatible model has the corresponding value; if both values occur, the reading does not determine it.
             Global truth and model-relative determination differ. No fundamental binary polarity, free will, consciousness, time or universal observer limitation follows.</p>
     </section>
+    <section id="rcds-012-controls" aria-labelledby="rcds-012-controls-title">
+        <h2 id="rcds-012-controls-title">RCDS-012 extra-information controls</h2>
+        <p>The recorded hand-control matrix X1–X8, transcribed read-only from the
+            <a href="https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#control-matrix">pinned Phase 0C record</a>.
+            These are planning controls worked by hand, not laboratory results, findings or proof obligations, and they have not been independently reviewed.</p>
+        <p>A full model is a finite labeled transition relation R with a marked vertex v, a selected label a and a realized successor w, where (v,a,w) ∈ R.
+            The baseline B is everything except w. The target P is “w is terminal”: no transition in R leaves w. M<sub>0</sub> is the class of all such models.</p>
+        <p><strong>K1 equal-baseline pair.</strong> With transitions (0,a,1), (0,a,2), (2,a,1) and v = 0, the models with w = 1 and w = 2 have equal baselines,
+            but 1 is terminal and 2 is not. So B does not determine P on this frozen pilot class M<sub>0</sub>. K1 shows nothing beyond that class and target, and it does not show that no suitable target exists.</p>
+        <p>The matrix asks which extra datum E closes that gap. Unless a row says otherwise, v = 0, the selected label is a, and the transitions are exactly
+            (0,a,1), (0,a,2), (0,a,3), (0,a,4), (2,a,1), (4,a,1), (0,b,3), (0,b,4). The permitted successors are 1, 2, 3, 4; 1 and 3 are terminal, 2 and 4 are not.
+            Labels K2, K3 and K6 to K8 refer to the <a href="https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#what-the-pilot-settles-by-hand">Phase 0A controls</a>.</p>
+        <div class="lab-table-wrap lab-table-sticky" role="region" aria-labelledby="rcds-012-matrix-caption" tabindex="0">
+            <table>
+                <caption id="rcds-012-matrix-caption">Recorded hand-control matrix X1–X8 for the frozen pilot</caption>
+                <thead><tr><th scope="col">Control</th><th scope="col">Extra datum E</th><th scope="col">Function of B?</th><th scope="col">Varies over the baseline?</th><th scope="col">(B, E) determines P on M<sub>0</sub>?</th><th scope="col">Eligible as an informative extension?</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">X1, redundant</th><td>The number of a-successors of v</td><td>Yes</td><td>No, always 4</td><td>No</td><td>No: E = f(B) adds nothing</td></tr>
+                    <tr><th scope="row">X2, varies but irrelevant</th><td>Whether (v,b,w) ∈ R</td><td>No</td><td>Yes: false for 1,2; true for 3,4</td><td>No: each value covers a terminal and a nonterminal successor</td><td>No: nonredundant, yet irrelevant to P here</td></tr>
+                    <tr><th scope="row">X3, relevant but insufficient</th><td>Whether w = v, on the baseline with (0,a,0), (0,a,1), (0,a,2), (2,a,1)</td><td>No</td><td>Yes: true for 0; false for 1,2</td><td>No: “true” forces nonterminal, “false” leaves 1 and 2 open</td><td>No: relevance is not sufficiency</td></tr>
+                    <tr><th scope="row">X4, omitted outcome</th><td>The realized successor w</td><td>No</td><td>Yes</td><td>Yes, by definition: P is a property of w</td><td>No: ordinary outcome information (K6)</td></tr>
+                    <tr><th scope="row">X5, omitted rule</th><td>A rule ρ giving a permitted successor for each baseline, with w = ρ(B) required</td><td>One imposed rule adds no datum but changes the class; a rule that may differ between models is not a function of B</td><td>Only if different rules are admitted</td><td>Yes, once the rule is imposed or supplied</td><td>No: ordinary rule information (K7); see below</td></tr>
+                    <tr><th scope="row">X6, target encoded</th><td>P</td><td>No</td><td>Yes</td><td>Yes, vacuously</td><td>No: excluded as an explanation (K8)</td></tr>
+                    <tr><th scope="row">X7, changed class</th><td>None; only baselines with uniform successors are admitted</td><td>Not applicable</td><td>Not applicable</td><td>Not a question about M<sub>0</sub>; on the smaller class B alone does</td><td>No: the class changed, not the information (K2, K3)</td></tr>
+                    <tr><th scope="row">X8, alternative datum</th><td>The number of transitions leaving w</td><td>No</td><td>Yes: 0,1,0,1 for 1,2,3,4</td><td>Yes: P holds exactly when it is 0</td><td>No: it carries P by definition, without identifying w, since 1 and 3 agree</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>On X5: one fixed rule for the whole class changes the class, while a rule that may differ between models is a further component that must be supplied.</p>
+        <p>Every sufficient datum already carries P relative to B, so this pilot cannot single out an independent further ingredient. C0 is not an impossibility result,
+            and nothing follows about whether Structure, Perspective and Choice are complete.</p>
+    </section>
 </section>
 
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries and Boolean tables above are read-only transcriptions, not calculator results.</li>
+        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries, Boolean tables and RCDS-012 control matrix above are read-only transcriptions, not calculator results.</li>
         <li>It does not prove, verify or review any infinite-dimensional statement, statement about infinite streams or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
         <li>It does not validate physics, physical causality, horizons, observers or emergent time. The RCDS-004 pages use Minkowski coordinates as a mathematical setting; the RCDS-007 page uses a supplied clock parameter in one finite quantum model and does not derive temporal order. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>

@@ -443,6 +443,14 @@ thead th {
     background: #f6f8fa;
 }
 
+/* Keep row labels visible while a wide table scrolls sideways. */
+.lab-table-sticky th[scope="row"],
+.lab-table-sticky thead th:first-child {
+    position: sticky;
+    left: 0;
+    background: #f6f8fa;
+}
+
 .lab-observed {
     background: #ddf4ff;
 }
