@@ -449,6 +449,14 @@ A methodology review could usefully check K1 to K9, the Phase 0B definability ar
 
 There is no authoritative investigation record, proof obligation, computation, engine or laboratory change, finding, novelty claim, preprint revision, release or project creation. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), #207 and the deferred publication steps (#23, #134) are unchanged.
 
+## Review-packet preparation supplement
+
+**Date:** 2026-12-23. After the C0 decision and the Site, Preprint and Laboratory reconciliation, the maintainer authorized preparation of an [RCDS-012 Phase 0 literature and methodology review packet](rcds-012-phase-0-review-packet.md) while expressly leaving the independent-review gate unopened.
+
+This adds review scope and navigation only. It does not alter Phase 0A–0C, the source register, K1–K9, X1–X8, G1–G8, the C0 disposition or the four reopening conditions. The statement in the decision entry that no packet had been created records the state when that decision was drafted; this later supplement supersedes only that administrative fact. No review issue exists, no review is being solicited, no outreach is authorized and the review status remains **not independently reviewed**.
+
+The packet is pinned to the merged decision record at `ce44f16a32cc41ca000a6f9ede1bd3eb8aead309` and separately identifies the presentation checkpoint at `976d1c2e8cd49bbe8689072328cb19c2e779e307`. Packet preparation opened no source, ran no mathematical computation and established no finding.
+
 ## Revision and attribution
 
 - 2026-12-23: Phase 0A packet. The definitions, the pilot and the stop rules come from #280 and #281, which were drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. The exact typing, controls, disqualification check and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -459,5 +467,6 @@ There is no authoritative investigation record, proof obligation, computation, e
 - 2026-12-23: Phase 0C supplement. Extra-datum definitions, controls X1 to X8, the not-applicable observation finding and the synthesis prepared with AI assistance (Anthropic Claude) at the maintainer's request under #283. The Phase 0A and 0B sections are unchanged except for the current-checkpoint paragraph.
 - 2026-12-23: Maintainer decision under #286. Decision made by Christopher D. Cavell; entry drafted with AI assistance (Anthropic Claude) at the maintainer's request. The Phase 0A to 0C sections are unchanged except for the current-checkpoint paragraph. The decision completes the planning phase; it is not independent review or mathematical validation.
 - 2026-12-23: Review follow-up in PR #289, before merge. Stated why Phase 0C follows a gate that recommended stopping and what it was limited to; gave the fiber form of the criterion; added the function-of-$B$ and eligibility columns to the X matrix; explained the not-applicable observation finding; recorded the alternatives, provenance and issue closure in the decision entry. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). The review described the C0 selection as following a Meta AI recommendation; the record instead gives the order found in the pull request history. No control result, recommendation or decision changed.
+- 2026-12-23: Review-packet preparation supplement. Added the bounded A–D review scope and reconciled links across Site, Preprint and Laboratory while retaining C0 and leaving the independent-review gate unopened. Prepared with AI assistance (OpenAI Codex) at the maintainer's request. No source was opened, no review issue or outreach was created and no independent review occurred.
 
 **Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls and the Phase 0B and 0C arguments were checked by the drafting assistant only.

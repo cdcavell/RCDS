@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- Prepared the commit-pinned [RCDS-012 Phase 0 literature and methodology review packet](docs/rcds-012-phase-0-review-packet.md) and reconciled its status across the Site, living preprint revision 25 and read-only Interactive Laboratory summary. The packet covers sources and access limits, the frozen pilot and K1–K9, definability, X1–X8, observation non-applicability, G1–G8 and the bounded C0 disposition. C0 is retained and the independent-review gate remains unopened: no review issue, invitation, submission route, outreach, activation, finding or independent review. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
+
 ## [0.0.0-alpha-12] - 2026-12-23
 
 RCDS-012 completed bounded Phase 0 planning with the maintainer-selected disposition C0, no suitable bounded target. On the frozen labeled class, the baseline does not determine the pilot target because it omits the realized successor; the gap is ordinary missing outcome data, not evidence for a further ingredient. The separately instructed Phase 0C controls show that any sufficient extra datum already carries the target relative to the baseline, and observation is not applicable. RCDS-012 remains Planned and not independently reviewed, with no target selected, activation, authoritative investigation record, review issue or finding. Living preprint revision 24, GitHub Pages and the local Interactive Laboratory present the decision and the read-only K1 and X1–X8 controls. All seven mathematical reviews and four separate methodology reviews remain open under coordination #207; no accepted finding, new computational explorer, outreach or finalized paper is authorized.
