@@ -3836,11 +3836,10 @@ class Rcds012Phase0ATests(unittest.TestCase):
         self.assertNotIn("#282 not started", status)
         self.assertIn("### Decision packet for #286", audit)
         self.assertIn("does not express it", audit)
-        # Each summary keeps the scope and leaves the disposition to #286.
+        # Each summary keeps the scope of the result.
         for path in ("README.md", "RESEARCH_STATUS.md", "docs/investigations/README.md", "site/index.html", "CHANGELOG.md"):
             text = (self.repo / path).read_text(encoding="utf-8")
             self.assertIn("on the frozen labeled class the baseline does not determine", text.replace("On the", "on the"), path)
-            self.assertIn("the maintainer disposition in #286 is awaited", text, path)
 
     def test_phase_0c_controls_and_synthesis(self) -> None:
         """Issue #283: extra-datum controls, observation not applicable, no disposition made."""
@@ -3855,6 +3854,27 @@ class Rcds012Phase0ATests(unittest.TestCase):
         self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
             self.assertIn(f"rcds-012-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_maintainer_decision_c0(self) -> None:
+        """Issue #286: an express C0 disposition, not a finding or an activation."""
+        decision = self.source.split("\n## Maintainer decision: C0", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("expressly selected **C0, no suitable bounded target**", "**Lifecycle:** Planned.",
+                       "**Review:** not independently reviewed.", "It is not a proof that no such target exists",
+                       "80dbda232381e03503c059db34dcfc81e85061c2", "RCDS-012 is not retired", "**not run**",
+                       "No review issue or packet is created"):
+            self.assertIn(phrase, decision)
+        anchor = "maintainer-decision-c0-no-suitable-bounded-target-issue-286"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn(f"rcds-012-preliminary-definitions.html#{anchor}", text, path)
+            if path != "changelog.html":  # its Phase 0B entry keeps the wording of that date
+                self.assertNotIn("the maintainer disposition in #286 is awaited", text, path)
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-012</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Phase 0 complete (C0: no suitable bounded target)", row)
 
 
 if __name__ == "__main__":

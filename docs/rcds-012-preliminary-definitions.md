@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and provisional target — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#280](https://github.com/cdcavell/RCDS/issues/280); this phase [#281](https://github.com/cdcavell/RCDS/issues/281). The maintainer instructed Phase 0A on 2026-12-23, in parallel with the outstanding independent reviews; that overrides the scheduling preference in #280, not any review requirement. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer [confirmed the definitions and the pilot](#maintainer-confirmation-and-freeze) on 2026-12-23 and chose to send the pilot to [#282](https://github.com/cdcavell/RCDS/issues/282). The pilot is well typed but elementary, and it meets two of its own disqualification criteria; that concern was carried to the #282 hard gate. [Phase 0B](#phase-0b-source-and-sufficiency-audit-issue-282) (#282, dated 2026-12-23) reports the audit: on the frozen labeled class the baseline does not determine the target (K1), and the gap is exactly the omitted realized successor. 0B hard gate: no eligible target, stop and C0 recommended, awaiting maintainer disposition in [#286](https://github.com/cdcavell/RCDS/issues/286). The maintainer then expressly instructed #283; [Phase 0C](#phase-0c-additional-information-controls-and-synthesis-issue-283) (dated 2026-12-23) works through extra-information controls, marks observation not applicable and leaves the recommendation unchanged. The sections before Phase 0B are the Phase 0A record as merged; its decision and early-stop concern are unchanged.
+**Current checkpoint:** the maintainer [confirmed the definitions and the pilot](#maintainer-confirmation-and-freeze) on 2026-12-23 and chose to send the pilot to [#282](https://github.com/cdcavell/RCDS/issues/282). The pilot is well typed but elementary, and it meets two of its own disqualification criteria; that concern was carried to the #282 hard gate. [Phase 0B](#phase-0b-source-and-sufficiency-audit-issue-282) (#282, dated 2026-12-23) reports the audit: on the frozen labeled class the baseline does not determine the target (K1), and the gap is exactly the omitted realized successor. The 0B hard gate found no eligible target and recommended stopping. The maintainer then expressly instructed #283; [Phase 0C](#phase-0c-additional-information-controls-and-synthesis-issue-283) (dated 2026-12-23) works through extra-information controls, marks observation not applicable and leaves the recommendation unchanged. The maintainer then selected [C0, no suitable bounded target](#maintainer-decision-c0-no-suitable-bounded-target-issue-286), under [#286](https://github.com/cdcavell/RCDS/issues/286); bounded planning is complete. The sections before Phase 0B are the Phase 0A record as merged; its decision and early-stop concern are unchanged.
 
 ## Question and limits
 
@@ -368,6 +368,54 @@ Choosing a reading now would add a modeling choice without a question for it to 
 
 No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews, the four methodology reviews, #207 and the deferred publication steps listed above are unchanged.
 
+## Maintainer decision: C0, no suitable bounded target (issue #286)
+
+**Decision date:** 2026-12-23. **Lifecycle:** Planned. **Review:** not independently reviewed. **Phase 0:** complete, as a bounded, access-limited planning audit only.
+
+Christopher D. Cavell expressly selected **C0, no suitable bounded target**, for [#286](https://github.com/cdcavell/RCDS/issues/286). The selection answered a direct question that offered C0, Revise/defer and Retire. The fourth option in #286, proposing a source-backed target, was not offered because no candidate exists. The question recommended C0 and gave the Phase 0B audit as the reason. It was asked before the Phase 0C supplement was drafted, so the decision rests on the merged Phase 0B packet; Phase 0C agrees with it but was not its stated basis. The decision was not inferred from the recommendation or from a merge. The “awaiting” wording above is kept as history.
+
+C0 is an administrative disposition: no reproduction target is selected. It is not a proof that no such target exists. It does not show that Structure, Perspective and Choice are complete or incomplete, and it is not evidence for or against a further ingredient.
+
+### Decision basis
+
+| Part | State | Where |
+| --- | --- | --- |
+| Definitions and target | Confirmed and frozen in Phase 0A | [PR #287](https://github.com/cdcavell/RCDS/pull/287), commit [a91dccc](https://github.com/cdcavell/RCDS/blob/a91dccc740290c23a406bd28018d3d09aca7e543/docs/rcds-012-preliminary-definitions.md) |
+| Baseline sufficiency | Insufficient on $M_0$, by K1; the gap is exactly the omitted realized successor | [Decision packet](#decision-packet-for-286), [PR #288](https://github.com/cdcavell/RCDS/pull/288), commit [80dbda2](https://github.com/cdcavell/RCDS/blob/80dbda232381e03503c059db34dcfc81e85061c2/docs/rcds-012-preliminary-definitions.md#decision-packet-for-286) |
+| Extension relevance | Ordinary outcome information closes the gap; every sufficient extra datum carries $P$ relative to $B$ | Gate G4 in Phase 0B; worked out in [Phase 0C](#phase-0c-additional-information-controls-and-synthesis-issue-283) |
+| Observation | Not applicable and **not run**; not a negative finding | [Phase 0C](#observation-not-applicable) |
+| Sources | Beth (1953) unread; Gurevich (1984) and Plotkin (1981) checked in part, in copies not compared with their original printings; route cap spent | [Source register](#source-register) |
+| RCDS-011 overlap | Same form of test as its Table 3; nothing transferred and its Revise/defer disposition unchanged | [Phase 0A](#disqualification-check-on-the-pilot), [Phase 0B](#decision-packet-for-286) |
+
+Phase 0C is added in the same pull request as this entry, on the maintainer's instruction to work #283 and #286 together. #283 was therefore executed and is not marked “not planned”. #284 and #285 were superseded by administrative consolidation; they were never executed.
+
+### Rationale
+
+- The pilot is well posed but not informative: its target is a property of the one item the baseline omits.
+- No checked source supplies an informative result about it, and gate G8 is not met.
+- Phase 0C gives no reason to change that. The least extra datum that settles the target is the target itself.
+
+### Stop rule and reopening
+
+Phase 0 ends here. No further source, target or phase is authorized. RCDS-012 is not retired. It may be reconsidered only through a separate maintainer authorization and a new bounded proposal that has:
+
+1. a baseline justified independently of the target;
+2. a target that is not simply a property of the omitted item, with an answer not visible by inspection;
+3. if it relies on a definability theorem, a target that is a relation on the structure rather than one yes/no fact, and a statement of whether infinite structures are included;
+4. a checked source with exact locators, and a stop rule.
+
+The first three come from the Phase 0A and 0B [reopening conditions](#recommendation-decision-and-rejected-alternatives); the fourth restates the source requirement of gate G8. Activation would need its own express decision, an authoritative investigation record and agreed proof obligations.
+
+### Independent review assessment (proposal only)
+
+A methodology review could usefully check K1 to K9, the Phase 0B definability argument for one sentence with a yes/no target, the reading of the two consulted sources, and the Phase 0C criterion with X1 to X8. This is a possible scope only. No review issue or packet is created and no outreach is made. A substantive independent mathematical review under [#207](https://github.com/cdcavell/RCDS/issues/207) stays the priority.
+
+### Closure and boundaries
+
+[#283](https://github.com/cdcavell/RCDS/issues/283), [#286](https://github.com/cdcavell/RCDS/issues/286) and the parent [#280](https://github.com/cdcavell/RCDS/issues/280) close together when the pull request with this entry merges. Closure completes the bounded planning only. It is not validation, target selection or activation.
+
+There is no authoritative investigation record, proof obligation, computation, engine or laboratory change, finding, novelty claim, preprint revision, release or project creation. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), #207 and the deferred publication steps (#23, #134) are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Phase 0A packet. The definitions, the pilot and the stop rules come from #280 and #281, which were drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. The exact typing, controls, disqualification check and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -376,5 +424,6 @@ No target is selected for reproduction, no investigation is activated and no pro
 - 2026-12-23: Phase 0B supplement. Source search, page reading, sufficiency audit, gate dispositions and recommendation prepared with AI assistance (Anthropic Claude) at the maintainer's request under #282. The Phase 0A sections are unchanged except for the current-checkpoint paragraph.
 - 2026-12-23: Review follow-up in PR #288, before merge. Limited the definability argument to one sentence with a yes/no target, stated that the pilot target is neither implicitly nor explicitly defined on $M_0$, tied the finite failure to the copy of Gurevich consulted, recorded the Beth route as spent and added the decision packet for #286. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). The counterexample, gate dispositions and recommendation are unchanged.
 - 2026-12-23: Phase 0C supplement. Extra-datum definitions, controls X1 to X8, the not-applicable observation finding and the synthesis prepared with AI assistance (Anthropic Claude) at the maintainer's request under #283. The Phase 0A and 0B sections are unchanged except for the current-checkpoint paragraph.
+- 2026-12-23: Maintainer decision under #286. Decision made by Christopher D. Cavell; entry drafted with AI assistance (Anthropic Claude) at the maintainer's request. The Phase 0A to 0C sections are unchanged except for the current-checkpoint paragraph. The decision completes the planning phase; it is not independent review or mathematical validation.
 
 **Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls and the Phase 0B and 0C arguments were checked by the drafting assistant only.
