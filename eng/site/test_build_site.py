@@ -3958,7 +3958,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
                        "## What the decoder is given", "## Stop criteria", "## Decision gate",
                        "**Open concern, reduced**", "**Drafting check, not evidence.**", "## Revised bounded target",
                        "*Superseded 2026-12-23 by $Q_{13}$", "### Test against the RCDS-012 concerns",
-                       "Merging this packet does not approve the target",
+                       "**Approved for the #294 source audit**", "The approval allows a source audit only",
                        "No target is selected for reproduction"):
             self.assertIn(phrase, self.source)
         for prefix, count in (("E", 8), ("F", 6), ("N", 7)):

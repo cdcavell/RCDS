@@ -1,8 +1,8 @@
 # RCDS-013 — Internal realization, structural transformation, and recoverable traces
 
-**Phase 0A definitions and proposed target — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
+**Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. It [awaits a maintainer decision](#decision-gate). Draft arguments for it are recorded, and so is the concern that it may still be elementary. [#294](https://github.com/cdcavell/RCDS/issues/294) has not started and needs a separate instruction.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [#294](https://github.com/cdcavell/RCDS/issues/294) has not started and needs a separate instruction.
 
 ## Question and limits
 
@@ -256,12 +256,14 @@ Work stops, with C0 or Revise/defer as a legitimate outcome, if any of these hol
 | Question and D1 to D7, D9 and D10 | Proposed; frozen as packet version 2 when this record is merged |
 | D8 | Provisional; #297 may refine it in a recorded revision |
 | First target $P_{13}$ | **Not approved.** The maintainer chose “Revise the target first”, 2026-12-23; superseded |
-| Revised target $Q_{13}$ | **Proposed; maintainer decision pending** |
-| #294 | Not started; needs the target decision and a separate instruction |
+| Revised target $Q_{13}$ | **Approved for the #294 source audit** by the maintainer, 2026-12-23, with the concern about its elementary character on record |
+| #294 | Not started; needs a separate instruction |
 
-**Drafting recommendation:** send $Q_{13}$ to #294, with the remaining concern on record. The audit should ask first whether parts 1 to 4 are already known. The maintainer rated C0 premature on 2026-12-23 and would consider it only if a carefully bounded revision also fails. The alternatives are a further revision, for example to unnamed comparison, or C0.
+**Maintainer decision, 2026-12-23.** Asked whether the revised history target should go to the #294 audit, the maintainer chose “Approve it for the #294 audit” over extending it to unnamed structures and over C0.
 
-Merging this packet does not approve the target. Approval would allow a source audit only. It would not select a target for reproduction, activate RCDS-013 or accept H1 to H7 or J1 to J6. A later change to a frozen item needs a dated revision that keeps the old text.
+**Drafting recommendation, as made before that decision:** send $Q_{13}$ to #294, with the remaining concern on record. The audit should ask first whether parts 1 to 4 are already known. The maintainer rated C0 premature on 2026-12-23 and would consider it only if a carefully bounded revision also fails. The alternatives are a further revision, for example to unnamed comparison, or C0.
+
+The approval allows a source audit only. It does not select a target for reproduction, activate RCDS-013 or accept H1 to H7 or J1 to J6. #294 can still stop the programme. A later change to a frozen item needs a dated revision that keeps the old text.
 
 No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews (#21, #89, #104, #122, #141, #187, #204), the four methodology reviews (#232, #250, #266, #276), their coordination under #207 and the deferred publication steps (#23, #134) are unchanged.
 
@@ -272,5 +274,6 @@ No target is selected for reproduction, no investigation is activated and no pro
 - 2026-12-23: Packet version 2, before merge. On the maintainer's instruction, $P_{13}$ was superseded by $Q_{13}$, a target about realization histories. The maintainer supplied the question and the three concerns to test. D9, D10, the ladder, the statement, F1 to F6, J1 to J6 and the drafting check were prepared with AI assistance (Anthropic Claude). D1 to D8, E1 to E8, N1 to N7 and H1 to H7 are unchanged.
 - 2026-12-23: Pre-merge review of packet version 2 (OpenAI Codex) made explicit the empty-history convention, qualified the motivation for excluding identity steps, and expanded the induction in J3 and the necessity and sufficiency in J6. The proposed criteria and decision gate are unchanged.
 - 2026-12-23: Second pre-merge review of packet version 2 (Anthropic Claude), at the maintainer's request. Defined *covering* and *chain* before their first use, stated which part of the frozen question $Q_{13}$ addresses, and clarified the B3 consequence. The proposed criteria and decision gate are unchanged.
+- 2026-12-23: Recorded the maintainer's approval of $Q_{13}$ for the #294 audit (Anthropic Claude). The target is unchanged.
 
 **Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants.
