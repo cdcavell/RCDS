@@ -4,7 +4,7 @@ Established: 2026-12-08. RCDS-005 is active and open for independent review ([Is
 
 RCDS-011 is Planned and not independently reviewed; [Phases 0–5 planning](docs/rcds-011-preliminary-definitions.md) is complete under #269. The maintainer approved **Revise/defer**, retaining the title and single Phase 2 acyclicity candidate unactivated; temporal comparison is not applicable in the fixed model. [Independent Phases 0–5 methodology review #276](https://github.com/cdcavell/RCDS/issues/276) and its [packet](docs/rcds-011-planning-review-packet.md) are separate from the completed #269 planning programme. No C0 decision, target selection, activation, proof obligation or further research is authorized.
 
-RCDS-012 is Planned and not independently reviewed; its [Phase 0A definitions packet](docs/rcds-012-preliminary-definitions.md) was prepared under #281 (parent #280). The maintainer confirmed the definitions and the pilot target and chose to send the pilot to #282, with its elementary character recorded as an open concern. #282 needs a separate instruction; no target is selected and no activation or source search is authorized.
+RCDS-012 is Planned and not independently reviewed; its [Phase 0A definitions packet](docs/rcds-012-preliminary-definitions.md) was prepared under #281 (parent #280). The maintainer confirmed the definitions and the provisional pilot and chose to send the pilot to #282, with its elementary character recorded as an open concern. This confirmation is not target selection. #282 needs a separate instruction; no target is selected and no activation or source search is authorized.
 
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
