@@ -3781,5 +3781,41 @@ class Rcds011Phase0Tests(unittest.TestCase):
             self.assertIn("#276", (self.repo / "docs/_reviewer-outreach" / name).read_text(encoding="utf-8"))
 
 
+class Rcds012Phase0ATests(unittest.TestCase):
+    """Issue #281: definitions and one provisional target, not activation."""
+
+    PAGE = "docs/rcds-012-preliminary-definitions.html"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+        cls.source = (cls.repo / "docs/rcds-012-preliminary-definitions.md").read_text(encoding="utf-8")
+
+    def test_status_and_navigation(self) -> None:
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html"):
+            self.assertIn("rcds-012-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"))
+            assert_internal_links_resolve(self, self.out, path)
+        assert_internal_links_resolve(self, self.out, self.PAGE)
+        self.assertIn("docs/rcds-012-preliminary-definitions.md", (self.repo / "README.md").read_text(encoding="utf-8"))
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr\b[^>]*>\s*<td\b[^>]*>RCDS-012</td>.*?</tr>", status, re.S)
+        self.assertEqual(2, len(rows))
+        for row in rows:
+            self.assertIn("Planned (lifecycle); not independently reviewed (review status)", row)
+        self.assertFalse((self.out / "docs/investigations/RCDS-012.html").exists())
+        self.assertIn("RCDS-012 Phase 0A (issue #281)", (self.out / "changelog.html").read_text(encoding="utf-8"))
+
+    def test_packet_scope_and_limits(self) -> None:
+        for phrase in ("148c8037be8b0f47291a132e87aee9affb12276c", "No literature was searched",
+                       "unchecked lead", "Realized outcome", "## Disqualification check on the pilot",
+                       "## Maintainer confirmation and freeze", "Send the pilot to #282", "No target is selected for reproduction",
+                       "It is not a finding that the pilot is non-elementary or eligible", "trivial-choice boundary case"):
+            self.assertIn(phrase, self.source)
+        self.assertEqual([f"K{n}" for n in range(1, 10)], re.findall(r"^\| (K\d),", self.source, re.M))
+
+
 if __name__ == "__main__":
     unittest.main()
