@@ -62,7 +62,7 @@ The class $M_0$ contains all such models. The baseline is $S=(Q,A,R)$, $V=v$, $C
 - *Finite label set.* #281 says the transition structure is finite and nonempty; this record reads that as covering $A$ as well as $Q$. No argument below uses the finiteness of $A$.
 - *Nonempty label set.* This excludes no model. A full model contains a label $a\in A$ and a vertex $v\in Q$, so neither set can be empty. It is stated only to keep the class visibly non-vacuous.
 - *Single label.* When $A$ has one element, $C$ adds nothing to $S$ and $V$: this is the trivial-choice boundary case. The pilot can still be undetermined there, because K1 uses only one label.
-- *Labels fixed.* Models are compared as labeled models, not up to a permutation of labels. $P$ quantifies over every label, so it is well typed with or without this convention, and renaming the labels in $R$ and $a$ together does not change it (K9). The convention fixes what counts as the same baseline; it does not affect the answers below.
+- *Labels fixed.* Models are compared as labeled models, not up to a permutation of labels. $P$ quantifies over every label, so it is well typed with or without this convention, and renaming the labels in $R$ and $a$ together does not change it (K9). The convention fixes what counts as the same baseline; it does not affect the answers below. Under it, both relabeled versions of K4 are different labeled models with different baselines, so K9 is a typing and scope control. It is not an equal-baseline pair and does not bear on sufficiency.
 
 **Time.** $R$ records which transitions are admissible. “Successor” and “terminal” are names for positions in $R$; no duration, before-and-after or physical dynamics is supplied or derived.
 
@@ -158,6 +158,6 @@ No target is selected for reproduction, no investigation activated and no proof 
 ## Revision and attribution
 
 - 2026-12-23: Phase 0A packet. The definitions, the pilot and the stop rules come from #280 and #281, which were drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. The exact typing, controls, disqualification check and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
-- 2026-12-23: Review follow-up in PR #287, before merge. Clarified what the maintainer's confirmation covers, stated the label conventions and added control K9. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). K1 to K8, the disqualification check and the decision are unchanged.
+- 2026-12-23: Review follow-up in PR #287, before merge. Clarified what the maintainer's confirmation covers, stated the label conventions and added control K9. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). K1 to K8, the disqualification check and the decision are unchanged. A second pass of that review led to the explicit statement of what K9 does and does not show.
 
 **Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls were checked by the drafting assistant only.
