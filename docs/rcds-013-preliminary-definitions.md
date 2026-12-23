@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The target decision is awaited; nothing is selected or activated. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -278,7 +278,7 @@ No target is selected for reproduction, no investigation is activated and no pro
 - One checked source, Bouc (2013), studies exactly the frozen class: all partial orders on a fixed finite set, compared by inclusion. It proves the single-pair facts that Phase 0A derived by hand (H3, and H2 for steps that add one pair).
 - Parts 1 to 4 of $Q_{13}$ were **not found** in the passages checked. That is a statement about the sources consulted, not a claim of novelty.
 - $Q_{13}$ therefore cannot be a *reproduction* target: no checked source states it. A bounded part of Bouc's paper can.
-- **Recommendation:** the target [$B_{13}$](#recommended-target) below, with $Q_{13}$ kept as a separate local proposal. The [stop gate](#stop-gate-and-recommendation) awaits the maintainer. Nothing is selected or activated here.
+- **Recommendation:** the target [$B_{13}$](#recommended-target) below, with $Q_{13}$ kept as a separate local proposal. The maintainer has since chosen [Revise/defer](#maintainer-decision-revisedefer-issue-294). Nothing is selected or activated here.
 
 ### Source register
 
@@ -443,9 +443,26 @@ Rideout and Sorkin's text speaks of growth, passage of time and physical dynamic
 | Revise/defer | The maintainer's position while Dean and Keller, then Avann, were read. Still reasonable if $B_{13}$ is judged too elementary or too well established |
 | C0, no suitable bounded target | Not recommended: a checkable source on the exact class exists |
 
-**Decision requested, again, after both follow-ups.** Approving $B_{13}$ would select it as the target. Activation is a **separate** maintainer decision with its own record change, and #295 depends on it. Until then RCDS-013 stays Planned, no proof obligation is created, and #295 to #300 are not authorized. The *Not started* entry for #294 in the Phase 0A decision gate is historical.
+**Decision requested, again, after both follow-ups** (answered [below](#maintainer-decision-revisedefer-issue-294))**.** Approving $B_{13}$ would select it as the target. Activation is a **separate** maintainer decision with its own record change, and #295 depends on it. Until then RCDS-013 stays Planned, no proof obligation is created, and #295 to #300 are not authorized. The *Not started* entry for #294 in the Phase 0A decision gate is historical.
 
 **Unresolved.** Edelman and Jamison, unread; Theorem 5.5 of Avann's 1961 paper, on which Avann's Theorem 1 relies, unread; §§2 to 4 of Dean and Keller; comparison of routes B and C with their printed versions; whether Bouc's paper was published; independent human review of H1 to H7, J1 to J6, L1 and L2. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
+## Maintainer decision: Revise/defer (issue #294)
+
+**Date:** 2026-12-23. After both follow-ups, the maintainer was offered $B_{13}$, Revise/defer and C0, and chose **Revise/defer**. No reason was stated, and none is supplied here.
+
+| Item | State |
+| --- | --- |
+| $B_{13}$ | Offered with a recommendation, **not selected**. Kept as a recorded candidate |
+| $Q_{13}$ | Kept as a local proposal. Not found in the passages checked, not a reproduction target, not accepted as a result |
+| C0, no suitable bounded target | Offered, not selected |
+| Lifecycle and review | Planned; not independently reviewed; not activated |
+| [#295](https://github.com/cdcavell/RCDS/issues/295) to [#300](https://github.com/cdcavell/RCDS/issues/300) | Not authorized. #295 depends on a selected target and a separate activation |
+| Parent [#292](https://github.com/cdcavell/RCDS/issues/292) | Open |
+
+This is not a finding that no suitable target exists. The recommendation above is kept as it was made before the decision.
+
+**Reopening (suggested by the drafting assistant, not a maintainer condition).** The choice can be reopened on the maintainer's instruction, for example with a dated revision of the question that the checked sources do not already settle. Candidates already on record are unnamed comparison (F6), an unknown starting structure and access through a horizon (D8). None has been searched or argued for.
 
 ## Revision and attribution
 
@@ -458,5 +475,6 @@ Rideout and Sorkin's text speaks of growth, passage of time and physical dynamic
 - 2026-12-23: Phase 0B supplement. Source search, reading, crosswalk, L1, L2 and the recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request under #294. The Phase 0A sections are unchanged except the current-checkpoint paragraph and the review-status line.
 - 2026-12-23: Phase 0B follow-up. On the maintainer's decision, §1 of Dean and Keller was read and recorded (Anthropic Claude). The recommendation is unchanged and Avann is added as an unread lead.
 - 2026-12-23: Phase 0B second follow-up. The maintainer located and supplied Avann (1972); it was read in full and recorded (Anthropic Claude). L1 is now credited to it, and the reason for recommending $B_{13}$ is narrowed.
+- 2026-12-23: Recorded the maintainer's Revise/defer decision (Anthropic Claude). The audit, the candidate and the recommendation are unchanged.
 
 **Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants; L1 and L2 by the drafting assistant only.
