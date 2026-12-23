@@ -468,7 +468,7 @@ This is not a finding that no suitable target exists. The recommendation above i
 
 **Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed work on [#295](https://github.com/cdcavell/RCDS/issues/295) on 2026-12-23, after [PR #304](https://github.com/cdcavell/RCDS/pull/304) merged.
 
-**Dependency not met.** #295 depends on a source-backed target and a separate activation. Neither exists: [Revise/defer](#maintainer-decision-revisedefer-issue-294) stands. The drafting assistant read the instruction as permission to answer the tasks of #295 on the definitions already merged (D1 to D6), and not as a target selection or an activation. This section therefore creates no proof obligation, changes no frozen item and authorizes nothing in #296 to #300. $B_{13}$ and $Q_{13}$ stay unselected.
+**Dependency not met.** #295 depends on a source-backed target and a separate activation. Neither exists: [Revise/defer](#maintainer-decision-revisedefer-issue-294) stands. The maintainer was offered three ways forward: planning only, selecting $B_{13}$ with activation, or holding #295. The drafting assistant first recommended planning only and, once the draft showed how little it adds, leaned towards holding. The maintainer chose **planning only** on 2026-12-23: the tasks of #295 are answered on the definitions already merged (D1 to D6), without a target selection or an activation. This section therefore creates no proof obligation, changes no frozen item and authorizes nothing in #296 to #300. $B_{13}$ and $Q_{13}$ stay unselected.
 
 **Result in brief.**
 
@@ -589,7 +589,7 @@ Classes are those of the [research methodology](research-methodology.md#claim-cl
 | Necessity and sufficiency within fixed hypotheses | V1, V2, V3 part 2 and V5. The hypotheses of V2 are shown to matter by W4 and W7 |
 | Reproduction | **None attempted.** No target is selected, so there is nothing to reproduce or to fail to reproduce |
 
-**State after this section.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #296 to #300 are not authorized. Whether #295 is complete on this planning basis is for the maintainer to decide. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+**State after this section.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #296 to #300 are not authorized. #295 is answered on this planning basis only; its dependency on a target and activation was not met. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
 
 ## Revision and attribution
 

@@ -4003,7 +4003,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
     def test_phase_0c_structural_change(self) -> None:
         """Issue #295: planning-only propositions, without a target or an activation."""
         section = self.source.split("\n## Phase 0C: ", 1)[1].split("\n## ", 1)[0]
-        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met.**",
+        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met.**", "The maintainer chose **planning only**",
                        "**exactly when $x$ and $y$ are incomparable**", "| Reproduction | **None attempted.**",
                        "**Drafting check, not evidence.**", "No novelty is claimed.",
                        "nothing is activated, and #296 to #300 are not authorized"):
