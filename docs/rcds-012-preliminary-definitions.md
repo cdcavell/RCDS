@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and provisional target — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#280](https://github.com/cdcavell/RCDS/issues/280); this phase [#281](https://github.com/cdcavell/RCDS/issues/281). The maintainer instructed Phase 0A on 2026-12-23, in parallel with the outstanding independent reviews; that overrides the scheduling preference in #280, not any review requirement. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer [confirmed the definitions and the pilot](#maintainer-confirmation-and-freeze) on 2026-12-23 and chose to send the pilot to [#282](https://github.com/cdcavell/RCDS/issues/282). The pilot is well typed but elementary, and it meets two of its own disqualification criteria; that concern was carried to the #282 hard gate. [Phase 0B](#phase-0b-source-and-sufficiency-audit-issue-282) (#282, dated 2026-12-23) reports the audit: on the frozen labeled class the baseline does not determine the target (K1), and the gap is exactly the omitted realized successor. 0B hard gate: no eligible target, stop and C0 recommended, awaiting maintainer disposition in [#286](https://github.com/cdcavell/RCDS/issues/286); #283 not authorized. The sections before Phase 0B are the Phase 0A record as merged; its decision and early-stop concern are unchanged.
+**Current checkpoint:** the maintainer [confirmed the definitions and the pilot](#maintainer-confirmation-and-freeze) on 2026-12-23 and chose to send the pilot to [#282](https://github.com/cdcavell/RCDS/issues/282). The pilot is well typed but elementary, and it meets two of its own disqualification criteria; that concern was carried to the #282 hard gate. [Phase 0B](#phase-0b-source-and-sufficiency-audit-issue-282) (#282, dated 2026-12-23) reports the audit: on the frozen labeled class the baseline does not determine the target (K1), and the gap is exactly the omitted realized successor. 0B hard gate: no eligible target, stop and C0 recommended, awaiting maintainer disposition in [#286](https://github.com/cdcavell/RCDS/issues/286). The maintainer then expressly instructed #283; [Phase 0C](#phase-0c-additional-information-controls-and-synthesis-issue-283) (dated 2026-12-23) works through extra-information controls, marks observation not applicable and leaves the recommendation unchanged. The sections before Phase 0B are the Phase 0A record as merged; its decision and early-stop concern are unchanged.
 
 ## Question and limits
 
@@ -278,6 +278,96 @@ Closing #282 records that this audit is finished. It does not close #283 as not 
 
 **Unresolved.** Beth's original text; comparison of B-2 and B-3 with their original printings; independent human review. #283 and #286 are not authorized by this supplement. No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews, the four methodology reviews, #207 and the deferred publication steps listed above are unchanged.
 
+## Phase 0C: additional-information controls and synthesis (issue #283)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The Phase 0B text above is pinned at [80dbda2](https://github.com/cdcavell/RCDS/blob/80dbda232381e03503c059db34dcfc81e85061c2/docs/rcds-012-preliminary-definitions.md), the merge of [PR #288](https://github.com/cdcavell/RCDS/pull/288), and kept as history. No frozen item changes. No source was opened, no bibliography entry was added and nothing was computed by the engine.
+
+**Authorization, stated exactly.** The Phase 0B gate recommended skipping this phase, and #283 asks for a maintainer go decision that names a specific unanswered question. On 2026-12-23, after PR #288 merged, the maintainer expressly instructed work on #283 together with #286. The instruction did not name a question. This supplement therefore takes only the question #283 itself poses for the frozen pilot, and it does not claim that Phase 0B had left one open.
+
+**Question.** For the frozen $M_0$, $B$ and $P$, which kinds of extra datum $E$ make $B$ together with $E$ determine $P$, and does any of them amount to more than ordinary missing information?
+
+**Result in brief.** An extra datum is enough exactly when, over each baseline, it separates the terminal permitted successors from the nonterminal ones. Any datum that does so already yields $P$ once $B$ is known, so $P$ itself is the least such datum. The realized successor is sufficient, but it is neither necessary nor unique. The observation part is **not applicable**. No eligible target results. This confirms the Phase 0B recommendation to stop.
+
+### What an extra datum is
+
+An *extra datum* $E$ is a function on the full models of $M_0$, with values in a declared set or in the model's own vertices. It must respect the frozen comparison: a bijection that carries one full model to another also carries the value of $E$.
+
+- **Expansion:** the baseline $B$ becomes $(B,E)$.
+- **Reduct:** forgetting $E$ returns $B$.
+- **Projection:** a full model $m$ is sent to $(B(m),E(m))$, and determination is tested on that pair as in [Phase 0A](#baseline-definitions).
+
+The *models over a baseline* are the full models with that baseline. They correspond to the permitted successors $R_a(v)$.
+
+**Criterion (L).** $(B,E)$ determines $P$ on $M_0$ exactly when, over every baseline, no terminal and nonterminal permitted successor share a value of $E$. This unfolds the definition of determination, as the Phase 0A observation did. Three consequences follow directly:
+
+1. *A function of $B$ never helps.* If $E=f(B)$, it is constant over each baseline and separates nothing.
+2. *$P$ is the least sufficient datum.* If $(B,E)$ determines $P$, then $P=g(B,E)$ for some function $g$. So every sufficient $E$ contains the answer relative to $B$, and supplying $P$ itself is always enough.
+3. *No particular datum is necessary.* What is necessary is the separation, and different data can provide it.
+
+### Control matrix
+
+Unless a row says otherwise, use this one baseline: $Q=\{0,1,2,3,4\}$, $A=\{a,b\}$, $v=0$, selected label $a$, and exactly the transitions $(0,a,1)$, $(0,a,2)$, $(0,a,3)$, $(0,a,4)$, $(2,a,1)$, $(4,a,1)$, $(0,b,3)$, $(0,b,4)$. The permitted successors are $1,2,3,4$; $1$ and $3$ are terminal, $2$ and $4$ are not.
+
+| Control | Extra datum $E$ | Varies over the baseline? | $(B,E)$ determines $P$? | Reading |
+| --- | --- | --- | --- | --- |
+| X1, redundant | The number of $a$-successors of $v$ | No, always $4$ | No | $E=f(B)$ adds nothing |
+| X2, varies but irrelevant | Whether $(v,b,w)\in R$ | Yes: false for $1,2$; true for $3,4$ | No: each value covers a terminal and a nonterminal successor | Variation is not relevance |
+| X3, relevant but insufficient | Whether $w=v$, on the baseline with $(0,a,0)$, $(0,a,1)$, $(0,a,2)$, $(2,a,1)$ | Yes: true for $0$; false for $1,2$ | No: “true” forces nonterminal, “false” leaves $1$ and $2$ open | Relevance is not sufficiency |
+| X4, omitted outcome | The realized successor $w$ | Yes | Yes, on all of $M_0$ | Ordinary outcome information (K6) |
+| X5, omitted rule | A rule $\rho$ giving a permitted successor for each baseline, with $w=\rho(B)$ required | Only if different rules are admitted | Yes | Ordinary rule information (K7); see below |
+| X6, target encoded | $P$ | Yes | Yes, vacuously | Excluded as an explanation (K8) |
+| X7, changed class | None; only baselines with uniform successors are admitted | Not applicable | $B$ alone does | The class changed, not the information (K2, K3) |
+| X8, alternative datum | The number of transitions leaving $w$ | Yes: $0,1,0,1$ for $1,2,3,4$ | Yes, on all of $M_0$: $P$ holds exactly when it is $0$ | Sufficient without identifying $w$, since $1$ and $3$ agree; it carries $P$ by definition |
+
+**On X5.** One fixed rule for the whole class restricts the class to the models that obey it, and then $B$ alone determines $w$. If the rule may differ between models, it is a further component of the full model and must be supplied. A single rule on all of $M_0$ also cannot respect the frozen comparison. With only $(0,a,1)$ and $(0,a,2)$ admissible and $v=0$, exchanging $1$ and $2$ preserves the baseline but moves either choice. Such a rule therefore needs information beyond the baseline. This is a typing limit on rules, not a finding about Choice.
+
+### Distinctions kept apart
+
+| Notion | Status for the pilot |
+| --- | --- |
+| Variation over a baseline | Shown for X2, X3, X4, X6 and X8 |
+| Scoped relevance | Shown for X3, X4, X6 and X8: some value of $E$ settles $P$ over a baseline that leaves it open |
+| Scoped sufficiency | Shown for X4, X6 and X8 on $M_0$; X5 needs its rule imposed or supplied |
+| Necessity | Not a property of any listed datum: X4 and X8 are each sufficient, and X8 does not determine $w$ |
+| Uniqueness and minimality | $w$ is neither unique nor minimal; the least sufficient datum, relative to $B$, is $P$ itself |
+| Definability | With $w$ supplied, $P$ is the formula $\tau(w)$ of [Phase 0B](#does-the-definability-distinction-apply); without it, no baseline definition exists on $M_0$ |
+| Independence of axioms | Not assessed: no axiom system for the three baseline notions was fixed |
+| Ontology | Nothing follows |
+
+**Why this gives no fourth ingredient.** Each sufficient row supplies the outcome, a rule for the outcome, or a property of the outcome. By consequence 2, the search for the least extra datum returns the target that was asked about. The pilot therefore cannot single out an independent further ingredient, whatever it is called.
+
+### Observation: not applicable
+
+#283 allows an observation control only if it is well typed and useful for the same target. No accessible reading $O$ was declared in Phase 0A or 0B, and the frozen pilot does not supply one.
+
+- A reading that depends only on $B$ cannot settle $P$ where $B$ does not (consequence 1).
+- A reading that also depends on $w$ is an extra datum in the sense above, so the criterion and the X controls already cover it.
+- Full access to the model settles $P$ at once and tests nothing.
+
+Choosing a reading now would add a modeling choice without a question for it to answer. The portion is marked **not applicable** and stops here. It was not run; this is not a negative observational finding. Equal $B$ and equal $O$ remain different comparisons. No RCDS-011 view, root or reading is used.
+
+### Synthesis
+
+| Part | State |
+| --- | --- |
+| Pinned evidence | Phase 0A at [a91dccc](https://github.com/cdcavell/RCDS/blob/a91dccc740290c23a406bd28018d3d09aca7e543/docs/rcds-012-preliminary-definitions.md); Phase 0B at [80dbda2](https://github.com/cdcavell/RCDS/blob/80dbda232381e03503c059db34dcfc81e85061c2/docs/rcds-012-preliminary-definitions.md) |
+| Class, baseline, target, comparison | Frozen in Phase 0A and unchanged |
+| Baseline sufficiency | Insufficient on $M_0$ (K1); sufficient on the uniform-successor classes, which are different classes |
+| Extension | Redundant (X1), irrelevant (X2), relevant but insufficient (X3) and scoped sufficient (X4, X8) data all exist; every sufficient one carries $P$ relative to $B$ |
+| Observation | Not applicable; not run |
+| Sources and access | Unchanged from the [source register](#source-register): Beth (1953) unread, Gurevich (1984) and Plotkin (1981) checked in part; the three-route cap is spent |
+| Provenance of Choice | The label is supplied; no selection rule, agency or probability is modeled |
+| Gates | As in the [Phase 0B gates](#gates). G4 is now worked out by the X controls with the same answer, G5 stays not applicable and G8 stays **not met** |
+| RCDS-011 | Compatible and not transferred; its Revise/defer disposition is unchanged |
+| Bounded source-backed candidate | **None** |
+| Limits | Local elementary arguments checked by the drafting assistant only; no independent review; no novelty claimed and no search made for earlier statements |
+
+**Rejected alternatives.** Treating $w$, or a rule for it, as a fourth primitive; treating X8 as an explanation, because it carries $P$ by definition; inventing a reading $O$ to fill the observation portion; replacing the target.
+
+**Recommendation.** Unchanged from Phase 0B: **C0, no suitable bounded target**, limited to this pilot and the three routes, and not an impossibility result. Revise/defer remains the alternative if the maintainer wants to keep the question open for a replacement pilot. The disposition is made separately under [#286](https://github.com/cdcavell/RCDS/issues/286), not by this supplement. The [reopening conditions](#recommendation-decision-and-rejected-alternatives) of Phase 0A and the Phase 0B addition stand. Consequence 2 gives a practical test for a later proposal: name an extra datum whose sufficiency is informative although it must carry $P$ relative to $B$.
+
+No target is selected for reproduction, no investigation is activated and no proof obligation is created. The seven mathematical reviews, the four methodology reviews, #207 and the deferred publication steps listed above are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Phase 0A packet. The definitions, the pilot and the stop rules come from #280 and #281, which were drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. The exact typing, controls, disqualification check and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -285,5 +375,6 @@ Closing #282 records that this audit is finished. It does not close #283 as not 
 
 - 2026-12-23: Phase 0B supplement. Source search, page reading, sufficiency audit, gate dispositions and recommendation prepared with AI assistance (Anthropic Claude) at the maintainer's request under #282. The Phase 0A sections are unchanged except for the current-checkpoint paragraph.
 - 2026-12-23: Review follow-up in PR #288, before merge. Limited the definability argument to one sentence with a yes/no target, stated that the pilot target is neither implicitly nor explicitly defined on $M_0$, tied the finite failure to the copy of Gurevich consulted, recorded the Beth route as spent and added the decision packet for #286. Suggested by an AI-assisted review (Meta AI) supplied by the maintainer; checked and applied with AI assistance (Anthropic Claude). The counterexample, gate dispositions and recommendation are unchanged.
+- 2026-12-23: Phase 0C supplement. Extra-datum definitions, controls X1 to X8, the not-applicable observation finding and the synthesis prepared with AI assistance (Anthropic Claude) at the maintainer's request under #283. The Phase 0A and 0B sections are unchanged except for the current-checkpoint paragraph.
 
-**Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls and the Phase 0B arguments were checked by the drafting assistant only.
+**Review status:** not independently reviewed. The maintainer confirmed the definitions and pilot as planning conventions, which is not a mathematical review. The hand controls and the Phase 0B and 0C arguments were checked by the drafting assistant only.

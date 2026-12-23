@@ -3818,7 +3818,7 @@ class Rcds012Phase0ATests(unittest.TestCase):
 
     def test_phase_0b_audit_and_hard_gate(self) -> None:
         """Issue #282: bounded audit with a recommendation, not a disposition."""
-        audit = self.source.split("## Phase 0B: source and sufficiency audit (issue #282)", 1)[1]
+        audit = self.source.split("## Phase 0B: source and sufficiency audit (issue #282)", 1)[1].split("\n## Phase 0C: ", 1)[0]
         for phrase in ("a91dccc740290c23a406bd28018d3d09aca7e543", "**Inaccessible.**", "no eligible target",
                        "Determination is not the same as implicit definability", "without #283",
                        "**not** made here", "No target is selected for reproduction"):
@@ -3840,7 +3840,21 @@ class Rcds012Phase0ATests(unittest.TestCase):
         for path in ("README.md", "RESEARCH_STATUS.md", "docs/investigations/README.md", "site/index.html", "CHANGELOG.md"):
             text = (self.repo / path).read_text(encoding="utf-8")
             self.assertIn("on the frozen labeled class the baseline does not determine", text.replace("On the", "on the"), path)
-            self.assertIn("the maintainer disposition in #286 is awaited and #283 is not authorized", text, path)
+            self.assertIn("the maintainer disposition in #286 is awaited", text, path)
+
+    def test_phase_0c_controls_and_synthesis(self) -> None:
+        """Issue #283: extra-datum controls, observation not applicable, no disposition made."""
+        supplement = self.source.split("\n## Phase 0C: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("80dbda232381e03503c059db34dcfc81e85061c2", "The instruction did not name a question",
+                       "$P$ is the least sufficient datum", "### Observation: not applicable", "It was not run",
+                       "Why this gives no fourth ingredient", "| Bounded source-backed candidate | **None** |",
+                       "not by this supplement", "No target is selected for reproduction"):
+            self.assertIn(phrase, supplement)
+        self.assertEqual([f"X{n}" for n in range(1, 9)], re.findall(r"^\| (X\d),", supplement, re.M))
+        anchor = "phase-0c-additional-information-controls-and-synthesis-issue-283"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-012-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
 
 
 if __name__ == "__main__":
