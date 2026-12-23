@@ -392,7 +392,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 24, 2026-12-23", self.html)
+        self.assertIn("Revision 25, 2026-12-23", self.html)
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
@@ -451,6 +451,28 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("C0: no suitable bounded target found in this audit. Not a finding or impossibility result, "
                       "not independently reviewed. No target selected or activated.", homepage)
         self.assertIn('href="docs/paper/preprint.html#152-decision-provenance"', homepage)
+
+    def test_rcds012_packet_is_prepared_with_gate_unopened(self) -> None:
+        packet_path = self.out / "docs/rcds-012-phase-0-review-packet.html"
+        self.assertTrue(packet_path.is_file())
+        packet = packet_path.read_text(encoding="utf-8")
+        for phrase in ("Prepared packet; independent-review gate not opened",
+                       "C0, no suitable bounded target", "not independently reviewed",
+                       "no review issue", "not a review invitation", "authorizes no outreach",
+                       "ce44f16a32cc41ca000a6f9ede1bd3eb8aead309",
+                       "976d1c2e8cd49bbe8689072328cb19c2e779e307",
+                       "Site, Preprint and Laboratory reconciliation"):
+            self.assertIn(phrase, packet)
+        assert_internal_links_resolve(self, self.out, "docs/rcds-012-phase-0-review-packet.html")
+
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        review = (self.out / "docs/independent-review.html").read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        for surface in (homepage, review, status, self.html):
+            self.assertIn("rcds-012-phase-0-review-packet.html", surface)
+        self.assertIn("packet prepared, gate unopened", homepage)
+        self.assertIn("Its independent-review gate is not open", review)
+        self.assertIn("no methodology-review issue", self.html)
 
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)

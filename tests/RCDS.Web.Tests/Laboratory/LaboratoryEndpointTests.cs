@@ -124,6 +124,8 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("id=\"rcds-012-planning\"", body, StringComparison.Ordinal);
         Assert.Contains("/Laboratory#rcds-012-planning", body, StringComparison.Ordinal);
         Assert.Contains("#maintainer-decision-c0-no-suitable-bounded-target-issue-286", body, StringComparison.Ordinal);
+        Assert.Contains("/docs/rcds-012-phase-0-review-packet.html", body, StringComparison.Ordinal);
+        Assert.Contains("Review gate unopened; no review issue or submission route", body, StringComparison.Ordinal);
         Assert.DoesNotContain("/Laboratory/Rcds012", body, StringComparison.Ordinal);
 
         int start = body.IndexOf("id=\"rcds-012-controls\"", StringComparison.Ordinal);
