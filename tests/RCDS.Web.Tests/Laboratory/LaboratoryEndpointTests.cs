@@ -118,6 +118,30 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task LandingPage_ShowsRcds012PlanningAndRecordedControls()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+        Assert.Contains("id=\"rcds-012-planning\"", body, StringComparison.Ordinal);
+        Assert.Contains("/Laboratory#rcds-012-planning", body, StringComparison.Ordinal);
+        Assert.Contains("#maintainer-decision-c0-no-suitable-bounded-target-issue-286", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("/Laboratory/Rcds012", body, StringComparison.Ordinal);
+
+        int start = body.IndexOf("id=\"rcds-012-controls\"", StringComparison.Ordinal);
+        int end = body.IndexOf("</section>", start, StringComparison.Ordinal);
+        string controls = body[start..end];
+        Assert.Contains("C0 is not an impossibility result", controls, StringComparison.Ordinal);
+        Assert.DoesNotContain("<form", controls, StringComparison.Ordinal);
+
+        // Each recorded row in order: the control, then whether (B, E) determines P.
+        string[] rows = controls.Split("<tbody>", StringSplitOptions.None)[1].Split("</tbody>", StringSplitOptions.None)[0]
+            .Split("<tr>", StringSplitOptions.None).Skip(1)
+            .Select(r => r.Split("<td>", StringSplitOptions.None))
+            .Select(c => $"{c[1].Split(',')[0]}|{c[5].Split(',', ':', '<')[0]}")
+            .ToArray();
+        Assert.Equal(["X1|No", "X2|No", "X3|No", "X4|Yes", "X5|Yes", "X6|Yes", "X7|Not a question about M", "X8|Yes"], rows);
+    }
+
+    [Fact]
     public async Task LandingPage_ShowsThreeRecordedBooleanTables()
     {
         string body = await GetBodyAsync("/Laboratory");
