@@ -274,7 +274,7 @@ No target is selected for reproduction, no investigation is activated and no pro
 **Result in brief.**
 
 - The maintainer then chose to have Dean and Keller (1968) read before choosing a target. Its §1 has the insertion formula and the single-pair covers, but not $Q_{13}$; see the [follow-up](#follow-up-on-dean-and-keller).
-- The maintainer then supplied Avann (1972), which was read in full. Its Theorem 1 already implies L1 and the main condition in Bouc's Theorem 4.1(2), but not $Q_{13}$; see the [follow-up](#follow-up-on-avann).
+- The maintainer then supplied Avann (1972), which was read in full. Its Theorem 1, together with the single-pair cover characterization, supplies the framework for L1 and implies the Boolean-interval conclusion of Bouc's Theorem 4.1(2) under its stated hypothesis. $Q_{13}$ was not found; see the [follow-up](#follow-up-on-avann).
 - One checked source, Bouc (2013), studies exactly the frozen class: all partial orders on a fixed finite set, compared by inclusion. It proves the single-pair facts that Phase 0A derived by hand (H3, and H2 for steps that add one pair).
 - Parts 1 to 4 of $Q_{13}$ were **not found** in the passages checked. That is a statement about the sources consulted, not a claim of novelty.
 - $Q_{13}$ therefore cannot be a *reproduction* target: no checked source states it. A bounded part of Bouc's paper can.
@@ -315,7 +315,7 @@ All three were read on 2026-12-23 as text extracted from the arXiv files; pages 
 | Lemma 1.4 and the construction after it, pp. 537–538 | When adding a pair gives a cover, and how to find one. Compare Bouc's Lemma 3.4(3) | Anything about sequences |
 | Theorem 1.2, p. 538: the lattice is lower semimodular | Consistent with L1 | L1 itself; convex geometries are not mentioned in §1 |
 
-**Transfer to unlabeled carriers (L).** For finite orders $S\subseteq R$, label the carrier by a linear extension of $R$. Every order between $S$ and $R$ is then natural, so these results apply to each interval that $Q_{13}$ considers.
+**Transfer to arbitrary fixed carriers (L).** For finite orders $S\subseteq R$, relabel the carrier by one linear extension of $R$. Every order between $S$ and $R$ is then natural, so these results apply to each interval that $Q_{13}$ considers. This is a single common relabeling of the interval and preserves named comparisons; it does not quotient histories by isomorphism or supply the decoder with additional information.
 
 **Finding.** §1 contains no sequence of additions as an object, no step count, no retained stages, no recovery question and no counterpart of Theorem 4.1(2). **Parts 1 to 4 of $Q_{13}$ were not found there either.** The paper does show that the insertion formula and the single-pair covers were in print by 1968, so they should be credited to Dean and Keller as well as to Bouc.
 
@@ -333,20 +333,20 @@ All three were read on 2026-12-23 as text extracted from the arXiv files; pages 
 
 | Source result (S) | Relation to RCDS-013 | What it does not establish |
 | --- | --- | --- |
-| Theorem 1, p. 96: the lattice is lower locally distributive, meet is intersection, and the rank of an order is its number of pairs | With the two deductions below, this gives L1 and the order-theoretic content of Bouc's Theorem 4.1(2) | Anything about steps that add several pairs |
+| Theorem 1, p. 96: the lattice is lower locally distributive, meet is intersection, and the rank of an order counts its strict pairs | With the single-pair cover characterization and the two deductions below, this gives the framework for L1 and the order-theoretic content of Bouc's Theorem 4.1(2) | Anything about steps that add several pairs |
 | Proof of Theorem 1, p. 96, and the definition of dual rank, p. 98: all maximal chains between two orders have the same length | One-pair-at-a-time histories from $S$ to $R$ all have $\lvert D\rvert$ steps. This is the upper end of J3 and the last step of L2 | The lengths of other genuine histories, or how many histories there are |
 | Theorems 2 to 7, pp. 96–102: numbers of irreducible elements, and of orders by length, dual rank and rank | These count orders, not histories. Not used | Not needed here. Proof details for several of them are omitted in the source |
 
-**Deductions (L).** Both use the [transfer to unlabeled carriers](#follow-up-on-dean-and-keller) and are not independently reviewed.
+**Deductions (L).** Both use the [transfer to arbitrary fixed carriers](#follow-up-on-dean-and-keller) and are not independently reviewed.
 
-1. *Theorem 4.1(2).* The orders that $R$ covers are $R$ with one covering pair removed, so their meet is $\Phi(R)$. If $R$ has $k$ covering pairs, Theorem 1 makes the interval from $\Phi(R)$ to $R$ a Boolean algebra with $2^k$ elements. Only $2^k$ sets of pairs lie between them, so every one of those sets is an order. This holds in particular for the sets that contain $S$, whenever $\Phi(R)\subseteq S$.
-2. *L1.* An interval of a lower locally distributive lattice has the same property, because the elements that $a$ covers inside the interval are some of those it covers in the whole lattice. Ardila and Maneva (p. 6, quoting another work) state that these lattices, there called meet-distributive, are exactly the lattices of closed sets of convex geometries.
+1. *Theorem 4.1(2).* In reflexive form, the orders that $R$ covers are $R$ with one covering pair removed, so their meet is $\Phi(R)$ (for $R=\Delta$ the interval is the singleton). If $R$ has $k$ covering pairs, Theorem 1 makes the interval from $\Phi(R)$ to $R$ a Boolean algebra with $2^k$ elements. Only $2^k$ sets of pairs lie between them, so every one of those sets is an order. This holds in particular for the sets that contain $S$, whenever $\Phi(R)\subseteq S$. The hypothesis is a restriction on the chosen endpoints, not a consequence of lower local distributivity.
+2. *L1.* An interval of a lower locally distributive lattice has the same property, because the elements that $a$ covers inside the interval are some of those it covers in the whole lattice; they belong to the Boolean interval below $a$, and the subinterval from their meet to $a$ is also Boolean. Ardila and Maneva (p. 6, quoting another work) identify these lattices as meet-distributive and as lattices of closed sets of convex geometries. This establishes the abstract lattice framework. For the particular representation of L1, with ground set $D(S,R)$, intersection is the meet and the upper endpoint is the full ground set. Each covering step has exactly one new pair by Dean and Keller's Lemma 1.3, so every proper intermediate order can be enlarged by one pair toward $R$. These facts give (N1)–(N3) on that specified ground set, as the direct argument in L1 also shows.
 
 **A wording point in the source.** The proof of Theorem 1 says that the covers of an order $A$ arise by adding a pair $(r,s)$ with $r$ minimal and $s$ maximal in $A$. Read literally this is too narrow: with $0\prec1$ and $0\prec2$, adding $(1,2)$ gives a cover although $1$ is not minimal. Dean and Keller's Lemma 1.4 has the correct relative condition. The fact that the theorem needs, that each cover adds one pair, is unaffected. Theorem 1 also rests on Theorem 5.5 of an earlier paper by Avann, attributed there to Dilworth, which was not opened.
 
 **Finding.** The paper has no genuine histories in the sense of D9, no tokens, no retained stages, no recovery question and no nested criterion. **Parts 1 to 4 of $Q_{13}$ were not found in Avann either.** It does show that the framework behind them, including L1, was available by 1972. L1 should be credited to Avann's Theorem 1 and not presented as a local observation with no source. L2's equivalence with the number of genuine histories was not found.
 
-**Effect on the recommendation.** $B_{13}$ is still recommended, for a narrower reason than before. The condition in Theorem 4.1(2) is no longer distinctive to Bouc, since it follows from Avann in a few lines. Bouc remains the best text to *reproduce*: it states the condition directly, for unlabeled finite sets, with complete proofs, while Avann's route depends on an unread theorem. If $B_{13}$ is selected, Dean and Keller's Lemmas 1.2 to 1.4 and Avann's Theorem 1 should be cited beside it. The concern that the target is elementary, and now long established, is stronger.
+**Effect on the recommendation.** $B_{13}$ is still recommended, for a narrower reason than before. The Boolean-interval conclusion under the hypothesis of Theorem 4.1(2) follows from Avann and the covering-pair characterization in a few lines. Bouc remains the best text to *reproduce*: it states the implication directly for arbitrary fixed finite carriers, with complete proofs, while Avann's route depends on an unread theorem. If $B_{13}$ is selected, Dean and Keller's Lemmas 1.2 to 1.4 and Avann's Theorem 1 should be cited beside it. The concern that the target is elementary, and now long established, is stronger.
 
 **Search record.** Queries combined: Edelman, Jamison, convex geometry and transitive closure; Dean, Keller and orders ordered by inclusion; sequences of added relations and maximal chains; Bouc and publication details; covering pairs with convex geometry or antimatroid; convex shelling and greedoids. The causal-set route was opened from the Phase 0A lead, without a query. Search summaries were used to find sources, not as evidence. Two further arXiv files were skimmed and rejected as not bearing on the target: 2405.12660 (bouquets of convex geometries) and 2511.11785v2 (linear extensions as convex sets of a graph).
 
@@ -371,8 +371,8 @@ Bouc's orders are reflexive and D1's are strict; adding or removing the diagonal
 | Bouc, Lemma 3.4(2), p. 4 (S) | No order lies strictly between the two | The orders differ by one pair, which is covering in the larger. This is H2 for steps that add one pair | H2 for steps that add several pairs |
 | Bouc, Lemma 3.4(3), p. 4, and the closure formula in its proof, p. 5 (S) | Pair unrelated in the smaller order; for the lemma, minimal in the order $S^{(2)}$ of Notation 3.3 | The formula is D4. The lemma says when a realization adds exactly one pair | Anything about sequences |
 | Bouc, Proposition 3.8, p. 5 (S) | Finite set | $\Phi(R)$ is what all maximal smaller orders share: $\Delta$ and the non-covering pairs | Any reading of $\Phi(R)$ as a trace |
-| Bouc, Theorem 4.1(2), p. 5 (S) | $\Phi(R)\subseteq S$ | Every set of pairs between $S$ and $R$ is then an order, so new pairs can be added in any order, one at a time (L2 below) | Counting or recovering histories |
-| Bouc, Theorem 4.1(1) and Corollary 4.2, pp. 5–6 (S) | $\Phi(R)\not\subseteq S$ for 4.1(1) | Topology and Möbius function of the interval. Not used | Not needed for any RCDS-013 question |
+| Bouc, Theorem 4.1(2), p. 5 (S) | $\Phi(R)\subseteq S\cup\Delta$ in the strict-order convention | Every set of pairs between $S$ and $R$ is then an order, so new pairs can be added in any order, one at a time (L2 below) | Counting or recovering histories |
+| Bouc, Theorem 4.1(1) and Corollary 4.2, pp. 5–6 (S) | $\Phi(R)\not\subseteq S\cup\Delta$ for 4.1(1) in the strict-order convention | Topology and Möbius function of the interval. Not used | Not needed for any RCDS-013 question |
 | Rideout and Sorkin, §1.1, pp. 3–4 (S) | Growth by birth of new elements; structures up to isomorphism | A natural labeling fixes a path to the final causal set. Different paths can reach the same one, and the authors treat the difference as “pure gauge” | Anything on a fixed carrier. Theirs is control N3, not D4 |
 | Rideout and Sorkin, footnote 2, p. 3, and p. 5 (S) | As above | Natural labelings are linear extensions. The precursor of a transition is normally, but not always, fixed by parent and child up to automorphism | H5, which is for named structures and a different rule |
 | Rideout and Sorkin, pp. 9–10 (S) | Probabilities on transitions | A *condition* that path probabilities do not depend on birth order | That histories are indistinguishable in general: it is imposed, not derived |
@@ -421,7 +421,7 @@ Rideout and Sorkin's text speaks of growth, passage of time and physical dynamic
 | Later phase | What $B_{13}$ would supply | What stays local or open |
 | --- | --- | --- |
 | [#295](https://github.com/cdcavell/RCDS/issues/295) change | Lemma 3.4: the smallest changes | H1 and steps that add several pairs |
-| [#296](https://github.com/cdcavell/RCDS/issues/296) recovery | Lemma 3.4(1): each covering pair of the result is a possible last step | H4, H5 and unnamed comparison |
+| [#296](https://github.com/cdcavell/RCDS/issues/296) recovery | Lemma 3.4(1): each covering pair of the result is a possible last token when the original is unknown; if the initial order is fixed, only new covering pairs qualify (J1, J3) | H4, H5 and unnamed comparison |
 | [#297](https://github.com/cdcavell/RCDS/issues/297) horizon | Nothing | H6. No route bears on D8 |
 | [#298](https://github.com/cdcavell/RCDS/issues/298) history | Theorem 4.1(2): when new pairs can come in any order | L2 and $Q_{13}$ |
 
@@ -477,4 +477,6 @@ This is not a finding that no suitable target exists. The recommendation above i
 - 2026-12-23: Phase 0B second follow-up. The maintainer located and supplied Avann (1972); it was read in full and recorded (Anthropic Claude). L1 is now credited to it, and the reason for recommending $B_{13}$ is narrowed.
 - 2026-12-23: Recorded the maintainer's Revise/defer decision (Anthropic Claude). The audit, the candidate and the recommendation are unchanged.
 
-**Review status:** not independently reviewed. H1 to H7 and J1 to J6 were checked by the drafting and reviewing AI assistants; L1 and L2 by the drafting assistant only.
+- 2026-12-23: Pre-merge review (OpenAI Codex) clarified the fixed-carrier transfer, the distinction between Bouc's hypothesis and its Boolean-interval conclusion, the concrete convex-geometry ground set, and the known-start restriction on possible last tokens. The checked-source limits and maintainer disposition are retained.
+
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. The pre-merge review rechecked the arXiv passages relevant to the local arguments; it did not reopen the Dean and Keller or Avann page images.
