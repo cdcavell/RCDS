@@ -4029,7 +4029,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertEqual([f"M{n}" for n in range(1, 7)], re.findall(r"^\*\*(M\d),", section, re.M))
         self.assertEqual([f"Z{n}" for n in range(1, 10)], re.findall(r"^\| (Z\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
         status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
-        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0F")):
+        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0G")):
             self.assertRegex(status, rf"(?m)^\| {record} \|.*Phases {phases} packet only")
         fibre = section.split("### Table 1", 1)[1].split("### Table 2", 1)[0]
         self.assertEqual(3, len(re.findall(r"^\|.*\| No \|", fibre, re.M)))
@@ -4067,6 +4067,37 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertEqual([f"L{n}" for n in range(3, 11)], re.findall(r"^\*\*(L\d+),", section, re.M))
         self.assertEqual([f"PW{n}" for n in range(1, 13)], re.findall(r"^\| (PW\d+), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
         anchor = "phase-0f-reconstructing-event-order-and-path-issue-298"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_phase_0g_specimen(self) -> None:
+        """Issue #299: a C# specimen without activation, whose stated counts match the C# tests."""
+        section = self.source.split("\n## Phase 0G: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met, and how it was handled.**",
+                       "**the C# specimen only, no activation**", "**It proves none of the statements**",
+                       "### What was not computed", "### Failures investigated", "### Preliminary decision packet",
+                       "| Interactive Laboratory presentation | **Not added.**", "no novelty is claimed",
+                       "nothing is activated, and #300 is not authorized"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"R{n}" for n in range(1, 5)], re.findall(r"^\| (R\d) \|", section, re.M))
+        tests = self.repo / "tests/RCDS.Core.Tests/Rcds013"
+        for name in ("StructuralChangeTests", "RecoveryTests", "HorizonTests", "HistoryTests"):
+            self.assertIn(f"`{name}`", section)
+            self.assertTrue((tests / f"{name}.cs").is_file(), name)
+        for name in re.findall(r"^\| `(\w+)` \|", section, re.M):
+            sources = (self.repo / "src/RCDS.Core/Rcds013").glob("*.cs")
+            self.assertTrue(any(re.search(rf"\b(class|record|struct) {name}\b", path.read_text(encoding="utf-8"))
+                                for path in sources), name)
+        rows = {int(n): [cell.strip().replace(",", "") for cell in rest.split("|")]
+                for n, rest in re.findall(r"^\| (\d) \| (.*) \|$", section, re.M)}
+        steps = (tests / "StructuralChangeTests.cs").read_text(encoding="utf-8")
+        histories = (tests / "HistoryTests.cs").read_text(encoding="utf-8")
+        for n in range(1, 6):
+            self.assertIn(f"[InlineData({', '.join([str(n), *rows[n][:3]])})]", steps)
+        for n in range(1, 5):
+            self.assertIn(f"[InlineData({', '.join([str(n), *rows[n][3:]])})]", histories)
+        anchor = "phase-0g-bounded-c-specimen-and-synthesis-issue-299"
         self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)

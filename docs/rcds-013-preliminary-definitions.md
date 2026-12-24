@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. [Phase 0E](#phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297) (#297, dated 2026-12-23) asks, again for planning only, which of those traces can be read from a marked element instead of the full result. [Phase 0F](#phase-0f-reconstructing-event-order-and-path-issue-298) (#298, dated 2026-12-23) asks, again for planning only, whether the order and path of several steps can be recovered. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. [Phase 0E](#phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297) (#297, dated 2026-12-23) asks, again for planning only, which of those traces can be read from a marked element instead of the full result. [Phase 0F](#phase-0f-reconstructing-event-order-and-path-issue-298) (#298, dated 2026-12-23) asks, again for planning only, whether the order and path of several steps can be recovered. [Phase 0G](#phase-0g-bounded-c-specimen-and-synthesis-issue-299) (#299, dated 2026-12-23) adds a bounded C# specimen that compares these statements with direct enumeration on small carriers, on the maintainer's choice of a specimen without activation. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -1152,6 +1152,148 @@ All are provisional.
 
 **State after Phase 0F.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #299 and #300 are not authorized. #298 is answered on this planning basis only. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
 
+## Phase 0G: bounded C# specimen and synthesis (issue #299)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed work on [#299](https://github.com/cdcavell/RCDS/issues/299) on 2026-12-23, after [PR #308](https://github.com/cdcavell/RCDS/pull/308) merged.
+
+**Dependency not met, and how it was handled.** #299 asks for the specimen “following activation” and says to mark the issue not applicable, rather than build a speculative interface, if Phase 0B stops. No target is selected and nothing is activated: [Revise/defer](#maintainer-decision-revisedefer-issue-294) stands. The maintainer was offered three ways forward: a C# specimen only, without activation; selecting $B_{13}$ and activating it first; or marking #299 not applicable. The maintainer chose **the C# specimen only, no activation** on 2026-12-23. So this section records a computation on the merged planning statements. It creates no proof obligation, selects neither $B_{13}$ nor $Q_{13}$, adds no Interactive Laboratory page and authorizes nothing in [#300](https://github.com/cdcavell/RCDS/issues/300).
+
+**Result in brief.**
+
+- The rules and access maps of Phases 0A to 0F are now implemented once, in C#, with exact finite data and no floating point or randomness.
+- On every carrier of one to five elements for single steps, and one to four for histories, direct enumeration **agrees with every statement that was compared**. No counterexample was found.
+- That is a computational finding on small carriers. **It proves none of the statements**, says nothing about larger carriers and is not independent review.
+- Several statements were not compared, or cannot be. They are [listed](#what-was-not-computed).
+- The specimen does not make the topic less elementary. The [concern that it is an exercise](#stop-gate-and-recommendation) is unchanged.
+
+### The specimen
+
+The code is in [`src/RCDS.Core/Rcds013`](../src/RCDS.Core/Rcds013/) and its tests are in [`tests/RCDS.Core.Tests/Rcds013`](../tests/RCDS.Core.Tests/Rcds013/). It has no package dependency.
+
+| Type | Implements | Definitions |
+| --- | --- | --- |
+| `StrictOrder` | A strict order on a named carrier of at most eight elements, stored as an exact set of pairs; transitive closure, covering pairs, height, width, components, renaming and isomorphism by trying every bijection | D1, D5 |
+| `Realization` | Admissibility and the insertion rule, applied literally | D3, D4 |
+| `ControlRules` | Reversal, insertion without forced pairs, reset and exchange. Controls only, not realizations under D4 | W5, W9, PW8 to PW10 |
+| `RealizationCensus` | Every strict order and every admissible step on one carrier, and the fibre over a result | D7, M1 |
+| `HorizonReading` | The reading from a nonempty set of marked elements, named or up to renaming | D8, D11 |
+| `RealizationHistory` | Composition with each token tested at its own stage, and the list of all genuine histories from a start | D9, D12 |
+
+**Method.** Orders are found by visiting all $3^{n(n-1)/2}$ choices of at most one direction for each pair of elements and keeping the transitive ones. A recovery question is answered by grouping all enumerated cases by what the decoder is given and looking at what still varies in each group. The stated criterion is computed separately and compared. Two checks avoid the insertion formula altogether: V1 compares it with the intersection of all enumerated orders that contain the original and the token, and L3 compares composition with a transitive closure.
+
+**Finite cutoffs and expected values.** The tests assert these numbers.
+
+| Elements | Orders | Admissible steps | Steps that change the structure | Genuine histories | Pairs $S\subseteq R$ | Pairs of a start and a token set | Histories with a choice of retained stages |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 2 | 3 | 4 | 2 | 5 | 5 | 5 | 5 |
+| 3 | 19 | 78 | 42 | 133 | 79 | 97 | 253 |
+| 4 | 219 | 1,836 | 1,044 | 37,383 | 3,221 | 6,449 | 421,215 |
+| 5 | 4,231 | 60,140 | 35,660 | Not enumerated | Not enumerated | Not enumerated | Not enumerated |
+
+Empty histories and empty token sets are included. The step totals over one to five elements are 62,058 and 36,748, the same as in the earlier drafting checks.
+
+**How to run it**, from the repository root with the .NET SDK pinned in `global.json`:
+
+```bash
+dotnet restore --locked-mode
+dotnet build --configuration Release --no-restore
+dotnet test --project tests/RCDS.Core.Tests --configuration Release --no-build --filter-namespace RCDS.Core.Tests.Rcds013
+```
+
+**Recorded run, 2026-12-23** (SDK 10.0.404, Linux x64): 163 test cases in this namespace, 163 passed, 0 failed, 0 skipped.
+
+### Crosswalk: source, assumption, argument and computation
+
+“Largest carrier” is the largest number of elements enumerated. Every smaller carrier is covered too, except where a cell says otherwise. All rows assume a finite carrier, the rule D4 and, unless noted, named comparison. “Local” means derived from local definitions, with no source located or claimed.
+
+| Statement | Source | Argument | Test | Largest carrier | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| D6, renaming | Local | [D6](#definitions) | `StructuralChangeTests` | 4 | Agrees |
+| V1, insertion | Dean and Keller, Lemma 1.2; Bouc, Lemma 3.4(3) | [V1](#propositions) | `StructuralChangeTests` | 5 | Agrees |
+| V2 (H1), change | Proved, source not located | [V2](#propositions) | `StructuralChangeTests` | 5, isomorphism included | Agrees |
+| V3, parts 2 and 3; V4; V5 | V3, part 2: Bouc, Lemma 3.4(3); Dean and Keller, Lemma 1.4. Rest local | [V3 to V5](#propositions) | `StructuralChangeTests` | 5 | Agrees |
+| M1 to M3 (H2 to H5) | Covering-pair removal: Bouc, Lemma 3.4(1). Rest local | [M1 to M3](#recovery-propositions) | `RecoveryTests` | 5 | Agrees |
+| M4 and the A1 rows, unnamed | Local | [M4](#recovery-propositions) | `RecoveryTests` | 5 | Agrees |
+| M5; M6 bounds | Local | [M5, M6](#recovery-propositions) | `RecoveryTests` | 5; one six-element example for width | Agrees |
+| Table 1 | Local, by hand | [Table 1](#table-1-every-way-to-reach-the-three-element-chain) | `RecoveryTests` | 3 only | The same seven rows |
+| Y1, parts 1 and 2; Y2, part 4 | Local | [Y1, Y2](#horizon-propositions) | `HorizonTests` | 4, every family (single marks for Y2, part 4) | Agrees |
+| Y1, parts 3 and 4; Y2, parts 1 to 3 (H6); Y3; Y4; Y5 | Local | [Y1 to Y5](#horizon-propositions) | `HorizonTests` | 5, every family | Agrees |
+| L1, convex geometry | Follows from Avann, Theorem 1 | [L1](#is-the-target-already-known) | `HistoryTests` | 4 | Agrees |
+| L2, (b) and (c), and the count $\lvert D\rvert!$ | Local | [L2](#is-the-target-already-known) | `HistoryTests` | 4 | Agrees |
+| L3 (H7) | Local, from V1 | [L3](#composition-propositions) | `HistoryTests` | 4, sequences of at most 3 tokens; 2 and 3, at most 5 tokens | Agrees |
+| L4, L6 to L8, L9 for nonempty histories, and J3 | Local | [L4 to L9](#composition-propositions), [J3](#draft-arguments) | `HistoryTests` | 4 | Agrees |
+| L5, parts 1 and 2 | Local | [L5](#composition-propositions) | `HistoryTests` | 3 only, sequences of at most 5 tokens | Agrees |
+| L10 | Local | [L10](#composition-propositions) | `HistoryTests` | 4, for the one selection in PW11; part 3 for the order with no relations | Agrees |
+| $Q_{13}$, parts 1 to 4 | Local proposal, not selected | [J1 to J6](#draft-arguments) | `HistoryTests` | 4 | Agrees |
+
+**Negative examples and controls with their own test:** E1 to E8, F1 to F6 and N7; W3 to W6 and W9; the three V4 counterexamples; Z1 to Z9; X1 to X10; PW1 to PW12. W1 and W2 are E1 and E5, N1 is W6, N4 is W4, and N6 is PW12. The tests for W6, Z9, X8 and PW12 only show that a supplied mark, log or position carries the answer.
+
+### What was not computed
+
+- **Infinite carriers.** W7 and both local-finiteness statements cannot be represented.
+- **Rules outside the model.** W8 and N3 add an element. N2 and N5 are constant or identity maps whose behavior is immediate. None is implemented.
+- **Entries marked “not settled” in Phase 0F** stay unsettled. No computation was used to suggest an answer.
+- **Parts of the access tables.** The start and the certain precedences in the B3 row were not compared.
+- **L10 for other selections**, and unnamed histories beyond the token comparison in F6.
+- **L5, part 3**, was not compared separately. It follows from L3 as stated.
+- **Larger carriers.** The earlier throwaway checks of L6, L7 and L9 at five elements, and of M4 at up to eight, were not repeated here and remain unrecorded.
+- **The arguments themselves.** A test compares conclusions. It cannot show that a proof is correct.
+
+### Failures investigated
+
+| Finding | What was done |
+| --- | --- |
+| No enumerated case contradicted a compared statement | Recorded as agreement on the stated carriers only |
+| Four expected step counts, for four and five elements, were wrong in the first draft of the tests. The drafting assistant had guessed how the earlier totals split by size | The enumerated counts replaced them. Their sums over one to five elements match the totals recorded in Phase 0C, and V5 checks the number of changing steps of each order separately |
+| Would the tests notice an error? Eight deliberate faults were introduced one at a time: a weaker D3, D4 without its later elements, a horizon without its own mark, covering pairs replaced by all pairs, symmetries reduced to the identity, and three false criteria (for $Q_{13}$, part 4, for L7 and for M5) | Each made at least two test cases fail. The faults were removed and are not in the repository |
+
+### What Phases 0A to 0G support
+
+The parent question asks when an internally realized outcome alters the structure, and which distinctions between realizations remain recoverable. Within the finite model and the one declared rule:
+
+1. **Change.** Exactly when the outcome relates two incomparable elements (V2). An outcome can be realized and change nothing.
+2. **Recovery from the result.** Never the original and never the fact of change. With change known, the event exactly when the result has one related pair (M3).
+3. **Surviving traces.** Some earlier relations are certain even when the event is not (M5).
+4. **Horizon.** With three or more elements no single mark recovers the event from the result (Y3). A kept earlier reading that differs does, as side information (Y5).
+5. **Order.** Nothing from the result alone (L9). From a known start and token set, only what the promise of genuine steps forces (L7).
+
+The answers are elementary, depend on the declared rule and are not independently reviewed. They support no statement about time, memory, observers, physical causation or spacetime, and no novelty is claimed.
+
+### Preliminary decision packet
+
+**No decision is recorded here beyond the choice stated at the top of this section.** The options for the maintainer are:
+
+| Option | Consequence |
+| --- | --- |
+| Keep Revise/defer (**recommended by the drafting assistant**) | RCDS-013 stays Planned with a tested planning record. Nothing in the specimen removes the reason for caution: the results are elementary and no source-backed target has been selected |
+| Select $B_{13}$ | A separate selection and activation, an authoritative record and proof obligations would be needed. The specimen already contains the covering-pair and closure operations for it, but does not test Theorem 4.1(2) as stated by Bouc |
+| C0, no suitable bounded target | Closes the planning question. Phase 0B did not recommend it, because a checkable source on the exact class exists |
+| Revise the question | Candidates on record: unnamed histories, an unknown start with a partial promise, and sequences of horizon readings |
+
+[#300](https://github.com/cdcavell/RCDS/issues/300) would reconcile the site, preprint and laboratory with whichever disposition is chosen. It needs its own instruction.
+
+**Bounded independent-review obligations, if review is wanted.** None is opened, assigned or announced.
+
+| Obligation | Background | Question for the reviewer |
+| --- | --- | --- |
+| R1 | Order theory | Are V2, M2 and M4 (1 implies 3) proved as written? |
+| R2 | Order theory or combinatorics | Are J3, J4, J6, L6 and L7 proved as written, and are L6, L7 and $Q_{13}$ known? |
+| R3 | Order theory | Are Y3, Y5 and L9, part 3, proved as written, with the side information counted correctly? |
+| R4 | Software | Do the types above implement D1 to D12, and does each test group cases by exactly what its access row supplies? |
+
+### Answers to the tasks of #299
+
+| Task | Answer |
+| --- | --- |
+| Pure C# domain logic with deterministic tests for admissibility, transformations, equivalence, collisions, horizon access and sequence order | The specimen. Done without activation, on the maintainer's choice |
+| Cutoffs, enumeration method, expected values, commands, limitations, negative examples | The specimen, the crosswalk and [What was not computed](#what-was-not-computed) |
+| Interactive Laboratory presentation | **Not added.** The maintainer chose the specimen without a laboratory page |
+| Crosswalk, investigated failures, preliminary decision packet | Above |
+| Maintainer adjudication; bounded review obligations | Options and R1 to R4 above. The disposition is the maintainer's |
+
+**State after Phase 0G.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #300 is not authorized. #299 is answered on this planning basis only. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -1184,4 +1326,6 @@ All are provisional.
 
 - 2026-12-23: Pre-merge review of Phase 0F (OpenAI Codex) clarified the universal quantifier and conditional precedences in L7, the empty-history boundary, and L10's distinction between a deterministic trajectory and its realized prefix. The planning-only scope and target decision are unchanged.
 
-**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting and reviewing AI assistants. L3 to L10 and PW1 to PW12 were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C, 0D, 0E and 0F reviews were confined to the existing record and local arguments.
+- 2026-12-23: Phase 0G, under #299 on the maintainer's choice of a C# specimen without activation or a laboratory page. The code, tests, crosswalk, decision packet and review obligations were prepared with AI assistance (Anthropic Claude). Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
+
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting and reviewing AI assistants. L3 to L10 and PW1 to PW12 were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C, 0D, 0E and 0F reviews were confined to the existing record and local arguments. The Phase 0G specimen was written and tested by the drafting AI assistant; agreement on small carriers is not a review of any argument.
