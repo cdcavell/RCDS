@@ -485,7 +485,7 @@ This is not a finding that no suitable target exists. The recommendation above i
 | --- | --- | --- |
 | Typing | Input: $S\in\mathcal S$ and an ordered pair of elements of its carrier. Output: a structure on the same carrier | D1, D2, D4 |
 | Precondition | $x\ne y$ and not $y\prec x$ | D3; necessary by V1 |
-| Closure | The output is in $\mathcal S$, so further tokens can be realized | V1 |
+| Closure | The output is in $\mathcal S$ and may serve as the input of another application with an admissible token. This guarantees neither another genuine change nor an admissible token on every member of $\mathcal S$ | V1, V5 |
 | Postcondition 1 | $x\prec'y$, and $\prec$ is contained in $\prec'$ | D4 |
 | Postcondition 2 | $\prec'$ is contained in every strict order that contains $\prec$ and $(x,y)$ | V1 |
 | Postcondition 3 | $S'=S$ or $S'$ is not isomorphic to $S$ | V2 |
@@ -504,7 +504,7 @@ This is not a finding that no suitable target exists. The recommendation above i
 3. $S'$ is not isomorphic to $S$;
 4. $S'$ has more related pairs than $S$.
 
-So under $T$ strict inequality and non-isomorphism coincide.
+So for an admissible step under $T$, inequality of the named orders, proper inclusion of their relations, and non-isomorphism coincide.
 
 *Proof.* (1 implies 2) If $x$ and $y$ are comparable, admissibility leaves only $x\prec y$. Every $(u,v)$ with $u\preceq x$ and $y\preceq v$ is then already related, so $S'=S$. (2 implies 4) $(x,y)$ is new, nothing is removed, and $U$ is finite. (4 implies 3) Isomorphic finite orders have equally many related pairs. (3 implies 1) Equal structures are isomorphic. ∎
 
@@ -524,7 +524,7 @@ So under $T$ strict inequality and non-isomorphism coincide.
 
 1. *Always preserved:* the carrier; irreflexivity and transitivity, hence the absence of directed cycles; finiteness of the set strictly between any two elements; every pair related in $S$.
 2. *Changed in one direction only:* the height (largest number of elements in a chain) never falls, and the width (largest number of pairwise incomparable elements) never rises.
-3. *Changed in a determined way:* the minimal elements of $S'$ are those of $S$ except $y$, and the maximal elements are those of $S$ except $x$. The number of connected components of the comparability graph falls by one if $x$ and $y$ lie in different components, and is otherwise unchanged.
+3. *Changed in a determined way:* the minimal elements of $S'$ are those of $S$ except $y$, and the maximal elements are those of $S$ except $x$. In the undirected comparability graph (vertices are elements of $U$ and edges join distinct comparable elements), the number of connected components falls by one if $x$ and $y$ lie in different components, and is otherwise unchanged.
 4. *Not preserved in general:* covering pairs, the number of covering pairs, incomparability, height, width and the number of components.
 
 *Proof.* Part 1 is V1 with the finiteness of $U$. For part 2, a chain of $S$ is a chain of $S'$, and a set that is pairwise incomparable in $S'$ is so in $S$. For part 3, $v$ gains a predecessor only if $y\preceq v$. If $y\prec v$, it was not minimal before. If $v=y$, it has the predecessor $x$ afterwards. The maximal case is the same with the order reversed. In the comparability graph every new edge joins an element of $\mathord{\downarrow}x$, which lies in the component of $x$, to an element of $\mathord{\uparrow}y$, which lies in the component of $y$, and $(x,y)$ is an edge of the new graph. Part 4 is shown by the counterexamples below. ∎
@@ -541,7 +541,7 @@ So under $T$ strict inequality and non-isomorphism coincide.
 
 ### Control table
 
-“Level” is the first applicable line of [What counts as change](#what-counts-as-change). W1 to W3 obey the rule. W4 to W9 change one ingredient each.
+“Level” records the applicable structural comparison from [What counts as change](#what-counts-as-change), including whether the isomorphism type changes. W1 to W3 obey the frozen rule and class. W4 to W9 deliberately depart from its hypotheses or codomain; they are boundary controls, not additional realizations under D4.
 
 | Control | Case | Level reached | What it shows | Classification |
 | --- | --- | --- | --- | --- |
@@ -549,16 +549,16 @@ So under $T$ strict inequality and non-isomorphism coincide.
 | W2, change (E5) | No relations; $r=(a,b)$ | Causal relation and isomorphism type | V2 in the smallest case | Example, derived from local definitions |
 | W3, no room to change | Chain on $\{a,b,c\}$, any admissible $r$ | Identity | V5: admissibility does not imply that change is possible | Example, derived from local definitions |
 | W4, rule that removes pairs (N4) | Exchange $a$ and $b$ in $a\prec b$ | Causal relation, same isomorphism type | Inequality does not imply non-isomorphism without the add-only hypothesis | Counterexample to V2 for other rules |
-| W5, internal rule that reverses | $S\mapsto(U,\succ)$, with $r$ ignored | Causal relation; same type for the chain, different type for $a\prec b$, $a\prec c$ | A rule that satisfies D6 can fall on either side of W4 | Counterexample to “internal implies V2” |
+| W5, internal rule that reverses | Keep D3 and let the output be $(U,\succ)$ for admissible $r$, ignoring the token in the transformation | Causal relation; same type for a two-element chain, different type for $a\prec b$, $a\prec c$ | Reversal commutes with renaming. The chain is isomorphic to its reversal, but the fork has one minimal and two maximal elements while its reversal has two minimal and one maximal element | Counterexample to “internal implies V2” |
 | W6, decoration only (N1) | $S\mapsto(S,\text{mark }r)$ | Decoration | Two decorated structures can differ while the causal structure is identical. The mark also supplies the answer | Example, derived from local definitions |
-| W7, infinite carrier | Infinitely many separate two-element chains and infinitely many unrelated elements (countably many of each); $r$ joins two of the unrelated elements | Causal relation, same isomorphism type | V2 fails without finiteness: one more two-element chain and two fewer unrelated elements give an isomorphic order | Counterexample outside $\mathcal S$ |
-| W8, changed carrier (N3) | A new element is added | Carrier | The result is never equal or isomorphic to a finite original. Change is automatic, so nothing is learned from it | Example, derived from local definitions |
+| W7, infinite carrier | Infinitely many separate two-element chains and infinitely many unrelated elements (countably many of each); $r$ joins two of the unrelated elements | Causal relation, same isomorphism type | Both orders have countably infinitely many two-element chain components and singleton components. Bijections between the two families of components, preserving positions in each chain, give an order isomorphism despite a new pair | Counterexample to the non-isomorphism and strict pair-count implications of V2 outside $\mathcal S$ |
+| W8, changed carrier (N3) | A new element is added | Carrier | The result is never equal or isomorphic to a finite original. The fact that a change occurred alone cannot distinguish different ways of adjoining the new element | Example, derived from local definitions |
 | W9, no forced pairs | $a\prec b$; add only $(b,c)$ | Class | $a\prec b\prec c$ without $a\prec c$ is not transitive. The forced pairs in D4 cannot be dropped | Counterexample to closure of the shortened rule |
 
 **Local finiteness outside the class.** Every structure in D1 is finite, so V4 says nothing informative about local finiteness, the property that only finitely many elements lie between any two. The same formula can be tested on an infinite carrier. This is a boundary check and does not extend D1.
 
-- *One step preserves it.* Let $u\prec'v\prec'w$. If both pairs are old, $v$ is between $u$ and $w$ in $S$. If the first is old and the second added, then $u\prec v\preceq x$. If the first is added and the second old, then $y\preceq v\prec w$. Both cannot be added. So the elements between $u$ and $w$ lie in a union of at most three finite sets.
-- *Infinitely many steps need not.* Start with unrelated elements $a$, $b$ and $c_1,c_2,\ldots$, and realize $(a,c_n)$ and $(c_n,b)$ for every $n$. After finitely many steps the order is locally finite. The union of all stages has infinitely many elements between $a$ and $b$. D9 allows only finite histories, so this limit is not a history in this record.
+- *One step preserves it.* Suppose $S$ is any locally finite strict partial order, with no finiteness assumption on the carrier, and $(x,y)$ satisfies D3. The proof of V1 does not use finiteness, so the formula still defines a strict partial order $S'$. Fix $u\prec'w$ and let $u\prec'v\prec'w$. If both pairs are old, $v$ is between $u$ and $w$ in $S$. If the first is old and the second added, then $u\prec v\preceq x$. If the first is added and the second old, then $y\preceq v\prec w$. Both cannot be added. Each of these three sets of possible $v$ is finite: the latter two are strict intervals with at most one endpoint added, or are empty when the necessary comparison does not hold. Their union is finite, establishing local finiteness of $S'$.
+- *Infinitely many steps need not.* Start with unrelated elements $a$, $b$ and $c_1,c_2,\ldots$, and for $n=1,2,\ldots$ realize first $(a,c_n)$ and then $(c_n,b)$. All steps are admissible: the order with $a\prec c_n\prec b$ for all $n$ is a strict partial order containing the original and every inserted pair, so no intermediate stage can contain the reverse of the next token. After finitely many steps the order is locally finite. The union of the increasing stages is itself a strict partial order (any two composable pairs occur together at a sufficiently late finite stage), but it has infinitely many elements between $a$ and $b$. D9 allows only finite histories, so this limit is not a history in this record.
 
 ### Claims and classifications
 
@@ -607,4 +607,6 @@ Classes are those of the [research methodology](research-methodology.md#claim-cl
 - 2026-12-23: Pre-merge review (OpenAI Codex) clarified the fixed-carrier transfer, the distinction between Bouc's hypothesis and its Boolean-interval conclusion, the concrete convex-geometry ground set, and the known-start restriction on possible last tokens. The checked-source limits and maintainer disposition are retained.
 - 2026-12-23: Phase 0C, under #295 on the maintainer's instruction and without a selected target or activation. V1 to V5, W1 to W9 and the drafting check were prepared with AI assistance (Anthropic Claude). Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
 
-**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5 and W1 to W9 were checked only by the drafting assistant. The pre-merge review rechecked the arXiv passages relevant to the local arguments; it did not reopen the Dean and Keller or Avann page images.
+- 2026-12-23: Pre-merge review of Phase 0C (OpenAI Codex) clarified closure versus availability of further genuine changes, the scope of the boundary controls, and the hypotheses and finite-interval argument for one-step local finiteness. No target, activation or further phase is authorized by this review.
+
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C review was confined to the existing record and local arguments.
