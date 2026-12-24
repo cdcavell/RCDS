@@ -3964,7 +3964,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for prefix, count in (("E", 8), ("F", 6), ("N", 7)):
             self.assertEqual([f"{prefix}{n}" for n in range(1, count + 1)],
                              re.findall(rf"^\| ({prefix}\d),", self.source, re.M))
-        self.assertEqual([f"D{n}" for n in range(1, 12)], re.findall(r"^\*\*(D\d+),", self.source, re.M))
+        self.assertEqual([f"D{n}" for n in range(1, 13)], re.findall(r"^\*\*(D\d+),", self.source, re.M))
         phase_0a = self.source.split("\n## Phase 0B: ", 1)[0]
         self.assertEqual("D10", re.findall(r"^\*\*(D\d+),", phase_0a, re.M)[-1])
 
@@ -4029,7 +4029,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertEqual([f"M{n}" for n in range(1, 7)], re.findall(r"^\*\*(M\d),", section, re.M))
         self.assertEqual([f"Z{n}" for n in range(1, 10)], re.findall(r"^\| (Z\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
         status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
-        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0E")):
+        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0F")):
             self.assertRegex(status, rf"(?m)^\| {record} \|.*Phases {phases} packet only")
         fibre = section.split("### Table 1", 1)[1].split("### Table 2", 1)[0]
         self.assertEqual(3, len(re.findall(r"^\|.*\| No \|", fibre, re.M)))
@@ -4051,6 +4051,22 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertEqual([f"Y{n}" for n in range(1, 6)], re.findall(r"^\*\*(Y\d),", section, re.M))
         self.assertEqual([f"X{n}" for n in range(1, 11)], re.findall(r"^\| (X\d+), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
         anchor = "phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_phase_0f_event_order(self) -> None:
+        """Issue #298: planning-only order and path recovery, without a claim about time."""
+        section = self.source.split("\n## Phase 0F: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met.**",
+                       "**D12, step map and composition.**", "### What each access recovers", "### Table 4: path witnesses",
+                       "**Circularity check.**", "**No emergence of time.**", "| Reproduction | **None attempted.**",
+                       "**Drafting check, not evidence.**", "no novelty is claimed",
+                       "nothing is activated, and #299 and #300 are not authorized"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"L{n}" for n in range(3, 11)], re.findall(r"^\*\*(L\d+),", section, re.M))
+        self.assertEqual([f"PW{n}" for n in range(1, 13)], re.findall(r"^\| (PW\d+), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
+        anchor = "phase-0f-reconstructing-event-order-and-path-issue-298"
         self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
