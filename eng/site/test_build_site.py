@@ -514,6 +514,9 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("https://github.com/cdcavell/RCDS/issues/312", homepage)
         self.assertIn("https://github.com/cdcavell/RCDS/issues/312", review)
         self.assertIn("no methodology-review issue", self.html)
+        for guide in ("docs/paper/index.html", "docs/roadmap.html", "docs/software-laboratory.html"):
+            content = (self.out / guide).read_text(encoding="utf-8")
+            self.assertIn('href="https://github.com/cdcavell/RCDS/issues/312"', content, guide)
 
     def test_rcds008_is_planning_only(self) -> None:
         self.assertIn('id="13-proposed-research-after-rcds-007-rcds-008"', self.html)
