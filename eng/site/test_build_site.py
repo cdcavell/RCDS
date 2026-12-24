@@ -3964,7 +3964,9 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for prefix, count in (("E", 8), ("F", 6), ("N", 7)):
             self.assertEqual([f"{prefix}{n}" for n in range(1, count + 1)],
                              re.findall(rf"^\| ({prefix}\d),", self.source, re.M))
-        self.assertEqual([f"D{n}" for n in range(1, 11)], re.findall(r"^\*\*(D\d+),", self.source, re.M))
+        self.assertEqual([f"D{n}" for n in range(1, 12)], re.findall(r"^\*\*(D\d+),", self.source, re.M))
+        phase_0a = self.source.split("\n## Phase 0B: ", 1)[0]
+        self.assertEqual("D10", re.findall(r"^\*\*(D\d+),", phase_0a, re.M)[-1])
 
     def test_phase_0b_source_audit(self) -> None:
         """Issue #294: sources checked and a target recommended, not selected or activated."""
@@ -4027,12 +4029,28 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertEqual([f"M{n}" for n in range(1, 7)], re.findall(r"^\*\*(M\d),", section, re.M))
         self.assertEqual([f"Z{n}" for n in range(1, 10)], re.findall(r"^\| (Z\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
         status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
-        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0D")):
+        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0E")):
             self.assertRegex(status, rf"(?m)^\| {record} \|.*Phases {phases} packet only")
         fibre = section.split("### Table 1", 1)[1].split("### Table 2", 1)[0]
         self.assertEqual(3, len(re.findall(r"^\|.*\| No \|", fibre, re.M)))
         self.assertEqual(4, len(re.findall(r"^\|.*\| Yes \|", fibre, re.M)))
         anchor = "phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_phase_0e_horizon_access(self) -> None:
+        """Issue #297: planning-only horizon access, with the kept reading counted as side information."""
+        section = self.source.split("\n## Phase 0E: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met.**",
+                       "**D11, observer family and reading.**", "### Table 3: separation, non-separation and update witnesses",
+                       "### Overlap audit", "**Not a physical horizon.**", "Nothing here shows that a structure or an observer has memory.",
+                       "| Reproduction | **None attempted.**", "**Drafting check, not evidence.**", "no novelty is claimed",
+                       "nothing is activated, and #298 to #300 are not authorized"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"Y{n}" for n in range(1, 6)], re.findall(r"^\*\*(Y\d),", section, re.M))
+        self.assertEqual([f"X{n}" for n in range(1, 11)], re.findall(r"^\| (X\d+), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
+        anchor = "phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297"
         self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
