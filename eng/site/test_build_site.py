@@ -4181,6 +4181,23 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-013-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_expansion_phase_e1(self) -> None:
+        """Issue #320: the audit cites checked sources and recommends C0 without selecting or activating a target."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        audit = source.split("\n## Phase E1: source audit", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**C0: no suitable bounded target for this expansion.**",
+                       "No target is selected, nothing is activated", "#321 to #326 are not authorized",
+                       "Strongest candidate, not recommended"):
+            self.assertIn(phrase, audit)
+        self.assertEqual(["AU1", "AU2", "AU3"], re.findall(r"^\*\*(AU\d+),", audit, re.M))
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        for key in ("henson2017onset", "koziel2020uniform", "goranci2025fully", "arrighi2026causal",
+                    "bouc2013posetofposets", "dean1968natural", "avann1972lattice"):
+            self.assertIn(f"[@{key}]", audit)
+            self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        anchor = 'id="phase-e1-source-audit-and-target-recommendation-issue-320"'
+        self.assertIn(anchor, (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
