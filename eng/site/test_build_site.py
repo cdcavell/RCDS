@@ -4015,6 +4015,28 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_phase_0d_recovery(self) -> None:
+        """Issue #296: planning-only recovery statements, with side information counted."""
+        section = self.source.split("\n## Phase 0D: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**Dependency not met.**",
+                       "**The result alone never identifies the original**", "### Information-access inventory",
+                       "| A6, event log |", "**No memory claim.**", "| Reproduction | **None attempted.**",
+                       "**Drafting check, not evidence.**", "No novelty is claimed.",
+                       "nothing is activated, and #297 to #300 are not authorized"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"M{n}" for n in range(1, 7)], re.findall(r"^\*\*(M\d),", section, re.M))
+        self.assertEqual([f"Z{n}" for n in range(1, 10)], re.findall(r"^\| (Z\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
+        status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
+        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0D")):
+            self.assertRegex(status, rf"(?m)^\| {record} \|.*Phases {phases} packet only")
+        fibre = section.split("### Table 1", 1)[1].split("### Table 2", 1)[0]
+        self.assertEqual(3, len(re.findall(r"^\|.*\| No \|", fibre, re.M)))
+        self.assertEqual(4, len(re.findall(r"^\|.*\| Yes \|", fibre, re.M)))
+        anchor = "phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
 
 if __name__ == "__main__":
     unittest.main()
