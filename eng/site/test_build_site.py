@@ -490,7 +490,7 @@ class LivingPreprintTests(unittest.TestCase):
             self.assertIn(phrase, section)
         card = homepage.split('id="rcds-013-planning"', 1)[1].split("</div>", 1)[0]
         for phrase in ("Planned &mdash; Revise/defer.", "No target is selected and nothing is activated",
-                       "not independently reviewed", "which is not a proof", "No review packet or review issue"):
+                       "not independently reviewed", "which is not a proof", "https://github.com/cdcavell/RCDS/issues/315"):
             self.assertIn(phrase, card)
 
     def test_rcds012_packet_routes_open_review(self) -> None:

@@ -10,6 +10,8 @@ RCDS-013 is Planned and not independently reviewed; its [Phase 0A definitions pa
 
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
+Independent literature and methodology review of Phases 0A–0H is open under [#315](https://github.com/cdcavell/RCDS/issues/315), coordinated under [#207](https://github.com/cdcavell/RCDS/issues/207). RCDS-013 remains Planned under Revise/defer and awaits independent assessment.
+
 This is a research motivation, not a proved universal statement. No original theorem, physical prediction or independently validated reproduction is claimed at this stage. The RCDS-specific code implements bounded exact specimens for all seven active investigations, with tests. It also holds one planning specimen, for RCDS-013 (issue #299), which is not an active investigation. The local interactive laboratory presents RCDS-001 through RCDS-007 calculations; the RCDS-007 specimen was separately authorized after issue #203 and is limited to exact quarter turns in its declared two-spin instance. It also has a planning-only explorer for the RCDS-013 specimen (issue #300). These computational artifacts illustrate finite cases; they do not establish the general mathematical statements, including the RCDS-001 stream-chain and guarded-feedback arguments or the RCDS-007 continuous identity and temporal interpretation. Short, parallel summaries of six of the seven investigations open for independent review are under [Start here](README.md#start-here-the-current-mathematical-result) in the README, with a fuller RCDS-005 summary under [RCDS-005 in detail](README.md#rcds-005-in-detail); the investigation records are authoritative.
 
 ## Current priority
