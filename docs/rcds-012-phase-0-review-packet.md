@@ -1,13 +1,13 @@
 # RCDS-012 Phase 0 literature and methodology review packet
 
-> **Prepared packet; independent-review gate not opened.** RCDS-012 remains **Planned**, **not independently reviewed**, with the maintainer-selected disposition **C0, no suitable bounded target**. This packet fixes a possible future review scope. It is not a review invitation, creates no review issue, solicits no submission and authorizes no outreach. Opening a gate requires a separate maintainer decision.
+> **Independent Phase 0 review open.** The maintainer opened [review #312](https://github.com/cdcavell/RCDS/issues/312), coordinated under [#207](https://github.com/cdcavell/RCDS/issues/207). RCDS-012 remains **Planned**, **not independently reviewed**, with the maintainer-selected disposition **C0, no suitable bounded target**.
 
 ## Exact snapshot and status
 
 - **Evidence to review:** [`ce44f16a32cc41ca000a6f9ede1bd3eb8aead309`](https://github.com/cdcavell/RCDS/commit/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309), the squash merge of [PR #289](https://github.com/cdcavell/RCDS/pull/289). Use the [pinned planning record](https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md), not a later moving copy, for the Phase 0 evidence and decision.
 - **Presentation checkpoint:** [`976d1c2e8cd49bbe8689072328cb19c2e779e307`](https://github.com/cdcavell/RCDS/commit/976d1c2e8cd49bbe8689072328cb19c2e779e307), the merge of [PR #290](https://github.com/cdcavell/RCDS/pull/290), reconciled the Site, living preprint revision 24 and local Interactive Laboratory with that evidence. The current pages add navigation to this packet but do not change the planning evidence.
 - **Decision:** Christopher D. Cavell expressly selected [C0 under #286](https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#maintainer-decision-c0-no-suitable-bounded-target-issue-286) on 2026-12-23. C0 is an administrative bounded no-fit disposition, not a proof that no suitable target exists.
-- **What does not exist:** no selected reproduction target, activation, authoritative investigation record, proof obligation, accepted finding, RCDS-012 engine or calculator, methodology-review issue, independent-review outcome or outreach authorization.
+- **What does not exist:** no selected reproduction target, activation, authoritative investigation record, proof obligation, accepted finding, RCDS-012 engine or calculator, independent-review outcome or outreach authorization.
 
 Preparing this packet involved no new source search, source reading, proof execution, computation or independent review. The original C0 decision is retained.
 
@@ -33,7 +33,7 @@ The three-route cap is spent. Keller and de Bouvère were search leads only and 
 
 ## Choose a bounded part
 
-The possible future gate should require collective coverage of A–D. Partial assessments could cover one named part, but packet publication itself is not a request for them.
+Review #312 requires collective coverage of A–D. Partial assessments may cover one named part.
 
 | Scope | Material to assess |
 | --- | --- |
@@ -46,7 +46,7 @@ Suggested backgrounds are finite model theory or logic for A and C; transition s
 
 ## Site, Preprint and Laboratory reconciliation
 
-All three public presentations must retain the same status and point back to the pinned record. They summarize; they do not become parallel authorities.
+The table records the presentation checkpoint before the review opened. For current submission routing, use #312. The presentations summarize the pinned record.
 
 | Surface | What it presents | Required boundary |
 | --- | --- | --- |
@@ -58,10 +58,10 @@ If a summary differs from the pinned planning record, the record governs. A late
 
 ## Gate-opening and later submission requirements
 
-There is currently nowhere to submit an RCDS-012 independent review. If the maintainer later opens a gate, that separate decision should:
+Submit a scoped report on [#312](https://github.com/cdcavell/RCDS/issues/312) or arrange private submission with the maintainer. The gate-opening decision applies these requirements:
 
-1. create or name the dedicated methodology-review issue and link it from this packet and the review navigation;
-2. retain the exact evidence commit above, or explicitly identify and justify a replacement snapshot;
+1. use the dedicated methodology-review issue #312, linked from the [review navigation](independent-review.md);
+2. review the exact evidence commit above;
 3. require attributable, technically informed human coverage of A–D, with expertise, independence from producing the preparation, date, exact sources/locators personally checked, unchecked material, reasoning, corrections or counterexamples, implications for C0, and disclosed AI assistance;
 4. use **supported as written**, **supported with correction**, **unresolved** or **disagrees** for each assessed part; and
 5. reconcile qualifying reports in a dated planning-record supplement before any separate maintainer decision changes C0 or review status.
@@ -71,3 +71,5 @@ AI assessment, maintainer approval, CI, source-location confirmation alone, pack
 ## Attribution
 
 Prepared with AI assistance (OpenAI Codex) at Christopher D. Cavell's request from the merged RCDS-012 planning record and presentation checkpoint. No source was newly opened and no independent review was performed.
+
+OpenAI Codex updated the submission routing at the maintainer's request when #312 opened. The evidence snapshot and C0 disposition are retained.

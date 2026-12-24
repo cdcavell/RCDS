@@ -493,13 +493,13 @@ class LivingPreprintTests(unittest.TestCase):
                        "not independently reviewed", "which is not a proof", "No review packet or review issue"):
             self.assertIn(phrase, card)
 
-    def test_rcds012_packet_is_prepared_with_gate_unopened(self) -> None:
+    def test_rcds012_packet_routes_open_review(self) -> None:
         packet_path = self.out / "docs/rcds-012-phase-0-review-packet.html"
         self.assertTrue(packet_path.is_file())
         packet = packet_path.read_text(encoding="utf-8")
-        for phrase in ("Prepared packet; independent-review gate not opened",
+        for phrase in ("Independent Phase 0 review open",
                        "C0, no suitable bounded target", "not independently reviewed",
-                       "no review issue", "not a review invitation", "authorizes no outreach",
+                       "https://github.com/cdcavell/RCDS/issues/312",
                        "ce44f16a32cc41ca000a6f9ede1bd3eb8aead309",
                        "976d1c2e8cd49bbe8689072328cb19c2e779e307",
                        "Site, Preprint and Laboratory reconciliation"):
@@ -511,8 +511,8 @@ class LivingPreprintTests(unittest.TestCase):
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
         for surface in (homepage, review, status, self.html):
             self.assertIn("rcds-012-phase-0-review-packet.html", surface)
-        self.assertIn("packet prepared, gate unopened", homepage)
-        self.assertIn("Its independent-review gate is not open", review)
+        self.assertIn("https://github.com/cdcavell/RCDS/issues/312", homepage)
+        self.assertIn("https://github.com/cdcavell/RCDS/issues/312", review)
         self.assertIn("no methodology-review issue", self.html)
 
     def test_rcds008_is_planning_only(self) -> None:
