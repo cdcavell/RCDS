@@ -1336,6 +1336,7 @@ On the maintainer's choice the laboratory has a **planning-only explorer** that 
 - **Bounds.** They are the enumeration cutoffs of [Phase 0G](#the-specimen), although the core types accept eight elements. A sequence with a step that changes nothing is limited further, to 3 outcomes on four elements and 5 on fewer, as in the L3 test.
 - **Method.** Each page lists the enumerated cases that agree with what is supplied and counts what still varies. It does not apply the criteria of this packet.
 - **Side information** is named wherever it is used: knowledge that a change occurred, a kept earlier reading, and the promise of genuine steps.
+- The history table distinguishes values supplied to the decoder from values uniquely determined by the supplied data. The web layer reuses one bounded Core history census per carrier size across requests.
 - **Not offered.** The control rules, retained stages, selections, families of several marks and comparison up to renaming.
 
 An example on a small order illustrates these statements and proves none of them. The landing page keeps its planning card and the two recorded tables. Tests reproduce Table 1, W1, X2, X5 and PW1 to PW7 through the pages.
@@ -1397,5 +1398,7 @@ An example on a small order illustrates these statements and proves none of them
 - 2026-12-23: Pre-merge review of Phase 0G (OpenAI Codex) corrected index validation, unnamed horizon canonicalization over the visible carrier, and defensive copying of cached symmetry arrays; added three regression cases and recorded the separate review run. The original computation and its scope remain recorded.
 
 - 2026-12-23: Phase 0H, under #300 on the maintainer's instruction. The consistency matrix, the matching site and preprint text and, on the maintainer's choice, the laboratory explorer were prepared with AI assistance (Anthropic Claude). No definition, argument, recorded computation or source check was added. Earlier sections are unchanged except the current-checkpoint paragraph.
+
+- 2026-12-23: Phase 0H pre-merge review (OpenAI Codex) distinguished supplied and recovered values in the explorer, added an endpoint regression, and reused the bounded history census across requests. The specimen, evidence pin and research scope are retained.
 
 **Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting and reviewing AI assistants. L3 to L10 and PW1 to PW12 were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C, 0D, 0E and 0F reviews were confined to the existing record and local arguments. The Phase 0G specimen was written and tested by the drafting AI assistant, and checked and corrected by the reviewing AI assistant; agreement on small carriers is not a review of any argument.

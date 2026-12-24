@@ -9,7 +9,10 @@
     string basePath = Url.Content("~/Laboratory/Rcds013/History");
     string Preset(int size, string start, string outcomes) =>
         basePath + $"?size={size}&start={Uri.EscapeDataString(start)}&outcomes={Uri.EscapeDataString(outcomes)}";
-    string Count(int count) => count == 1 ? "1 (recovered)" : LaboratoryFormat.Number(count);
+    string Count(int count, bool supplied = false) => supplied ? "1 (supplied)" : count == 1 ? "1 (recovered)" : LaboratoryFormat.Number(count);
+    string Lengths(Rcds013HistoryAccess row) => row.Lengths.Count == 1
+        ? $"{LaboratoryFormat.Number(row.Lengths[0])} ({(row.LengthSupplied ? "supplied" : "recovered")})"
+        : string.Join(", ", row.Lengths);
 }
 <p class="eyebrow">RCDS-013 · Planning explorer B</p>
 <h1>Several outcomes</h1>
@@ -108,13 +111,13 @@
                         {
                             <tr>
                                 <th scope="row">@row.Access</th>
-                                <td>@row.Histories</td><td>@Count(row.Starts)</td><td>@string.Join(", ", row.Lengths)</td><td>@Count(row.TokenSets)</td><td>@Count(row.Sequences)</td>
+                                <td>@row.Histories</td><td>@Count(row.Starts, row.StartSupplied)</td><td>@Lengths(row)</td><td>@Count(row.TokenSets, row.TokenSetSupplied)</td><td>@Count(row.Sequences)</td>
                             </tr>
                         }
                     </tbody>
                 </table>
             </div>
-            <p>“Recovered” covers what was supplied as well as what follows from it.</p>
+            <p>“Supplied” marks information given to the decoder. “Recovered” means exactly one possibility follows from what was supplied.</p>
             <h3>Arrangements of these outcomes</h3>
             <p>Genuine arrangements from the same start: @result.Arrangements.Count.</p>
             <ul>

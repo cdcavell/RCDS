@@ -161,6 +161,17 @@ public sealed class Rcds013EndpointTests(Rcds013EndpointTests.ShippedApplication
     }
 
     [Fact]
+    public async Task SequenceAccess_DistinguishesSuppliedAndRecoveredValues()
+    {
+        string body = await GetBodyAsync(_history + "size=2&start=&outcomes=ab");
+
+        Assert.Contains("<th scope=\"row\">The result</th>", body, StringComparison.Ordinal);
+        Assert.Contains("<td>1</td><td>1 (recovered)</td><td>1 (recovered)</td><td>1 (recovered)</td><td>1 (recovered)</td>", body, StringComparison.Ordinal);
+        Assert.Contains("<td>1</td><td>1 (supplied)</td><td>1 (supplied)</td><td>1 (recovered)</td><td>1 (recovered)</td>", body, StringComparison.Ordinal);
+        Assert.Contains("<td>1</td><td>1 (supplied)</td><td>1 (recovered)</td><td>1 (supplied)</td><td>1 (recovered)</td>", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Bounds_AreTheRecordedCutoffs()
     {
         Assert.Equal(5, Rcds013Limits.MaxStepSize);

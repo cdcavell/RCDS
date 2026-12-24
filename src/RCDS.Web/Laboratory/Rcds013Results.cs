@@ -51,7 +51,12 @@ public sealed record Rcds013StepResult(
 /// <param name="Lengths">The possible lengths, ascending.</param>
 /// <param name="TokenSets">The number of possible sets of outcomes.</param>
 /// <param name="Sequences">The number of possible sequences of outcomes.</param>
-public sealed record Rcds013HistoryAccess(string Access, int Histories, int Starts, IReadOnlyList<int> Lengths, int TokenSets, int Sequences);
+/// <param name="StartSupplied">Whether the start was given to the decoder.</param>
+/// <param name="LengthSupplied">Whether the length was given to the decoder.</param>
+/// <param name="TokenSetSupplied">Whether the token set was given to the decoder.</param>
+public sealed record Rcds013HistoryAccess(
+    string Access, int Histories, int Starts, IReadOnlyList<int> Lengths, int TokenSets, int Sequences,
+    bool StartSupplied, bool LengthSupplied, bool TokenSetSupplied);
 
 /// <summary>The result of the history explorer.</summary>
 /// <param name="Start">The entered start.</param>

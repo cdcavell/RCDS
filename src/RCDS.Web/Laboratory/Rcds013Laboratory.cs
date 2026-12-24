@@ -12,6 +12,12 @@ public static class Rcds013Laboratory
     // A census depends on the carrier size only, never on a request, so each size is enumerated once per process.
     private static readonly Lazy<RealizationCensus>[] _censuses =
         [.. Enumerable.Range(1, Rcds013Limits.MaxStepSize).Select(n => new Lazy<RealizationCensus>(() => RealizationCensus.Create(n)))];
+    private static readonly Lazy<ILookup<StrictOrder, RealizationHistory>>[] _historiesByResult =
+    [
+        .. Enumerable.Range(1, Rcds013Limits.MaxHistorySize).Select(n => new Lazy<ILookup<StrictOrder, RealizationHistory>>(
+            () => _censuses[n - 1].Value.Orders.SelectMany(RealizationHistory.AllGenuine)
+                .Where(history => history.Length > 0).ToLookup(history => history.Result))),
+    ];
 
     /// <summary>Realizes one outcome and compares what five kinds of access leave open.</summary>
     /// <param name="start">The original, on at most <see cref="Rcds013Limits.MaxStepSize"/> elements.</param>
@@ -61,12 +67,7 @@ public static class Rcds013Laboratory
             return new Rcds013HistoryResult(start, history, null, [], []);
         }
 
-        RealizationHistory[] sameResult =
-        [
-            .. _censuses[history.Start.Size - 1].Value.Orders
-                .SelectMany(RealizationHistory.AllGenuine)
-                .Where(other => other.Length > 0 && other.Result.Equals(history.Result)),
-        ];
+        RealizationHistory[] sameResult = [.. _historiesByResult[history.Start.Size - 1].Value[history.Result]];
         RealizationHistory[] sameEnds = [.. sameResult.Where(other => other.Start.Equals(history.Start))];
         ulong tokens = TokenSet(history);
 
@@ -77,11 +78,12 @@ public static class Rcds013Laboratory
             history,
             [
                 Compare("The result", sameResult),
-                Compare("The start and the result", sameEnds),
-                Compare("The start, the result and the number of steps", [.. sameEnds.Where(other => other.Length == history.Length)]),
-                Compare("The start and the set of outcomes", sameTokens),
+                Compare("The start and the result", sameEnds, startSupplied: true),
+                Compare("The start, the result and the number of steps", [.. sameEnds.Where(other => other.Length == history.Length)],
+                    startSupplied: true, lengthSupplied: true),
+                Compare("The start and the set of outcomes", sameTokens, startSupplied: true, tokenSetSupplied: true),
             ],
-            [.. sameTokens.Select(other => other.Tokens)],
+            [.. sameTokens.Select(other => (IReadOnlyList<ElementPair>)other.Tokens.ToArray())],
             [
                 .. from earlier in history.Tokens
                    from later in history.Tokens
@@ -124,13 +126,17 @@ public static class Rcds013Laboratory
     private static string Relations(IReadOnlyList<ElementPair> pairs) =>
         pairs.Count == 0 ? "none" : string.Join(", ", pairs.Select(pair => $"{Element(pair.First)} ≺ {Element(pair.Second)}"));
 
-    private static Rcds013HistoryAccess Compare(string access, RealizationHistory[] histories) => new(
+    private static Rcds013HistoryAccess Compare(
+        string access, RealizationHistory[] histories, bool startSupplied = false, bool lengthSupplied = false, bool tokenSetSupplied = false) => new(
         access,
         histories.Length,
         histories.Select(history => history.Start).Distinct().Count(),
         [.. histories.Select(history => history.Length).Distinct().Order()],
         histories.Select(TokenSet).Distinct().Count(),
-        histories.Select(history => string.Concat(history.Tokens)).Distinct(StringComparer.Ordinal).Count());
+        histories.Select(history => string.Concat(history.Tokens)).Distinct(StringComparer.Ordinal).Count(),
+        startSupplied,
+        lengthSupplied,
+        tokenSetSupplied);
 
     private static ulong TokenSet(RealizationHistory history) => StrictOrder.CodeOf(history.Start.Size, history.Tokens);
 
