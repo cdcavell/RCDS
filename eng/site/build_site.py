@@ -30,6 +30,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 import markdown
 from latex2mathml.converter import convert as latex_to_mathml
+from markdown.blockprocessors import HashHeaderProcessor
 from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
 from markdown.preprocessors import Preprocessor
@@ -491,6 +492,22 @@ class MathCitationExtension(Extension):
         md.inlinePatterns.register(CitationProcessor(md, self.page, self.entries, self.errors), "rcds_citation", 175)
 
 
+class SpacedHeadingProcessor(HashHeaderProcessor):
+    """Require a space after the # marks of a heading, as GitHub does.
+
+    Python-Markdown alone would turn a line or list item that starts with an
+    issue reference, such as "#294 finds ...", into a heading.
+    """
+
+    RE = re.compile(HashHeaderProcessor.RE.pattern.replace("(?P<level>#{1,6})", r"(?P<level>#{1,6})(?=[ \t\n]|$)"))
+
+
+class SpacedHeadingExtension(Extension):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:  # noqa: N802 (Markdown API name)
+        # Same name and priority as the built-in processor, which this replaces.
+        md.parser.blockprocessors.register(SpacedHeadingProcessor(md.parser), "hashheader", 70)
+
+
 def render_template(template: str, **values: str) -> str:
     return re.sub(r"\{(\w+)\}", lambda m: values[m.group(1)], template)
 
@@ -552,6 +569,7 @@ def render_markdown(text: str, page: Page, published: dict[str, str], repo: Path
             "fenced_code",
             "toc",
             "sane_lists",
+            SpacedHeadingExtension(),
             MathCitationExtension(page, entries, errors),
             LinkRewriterExtension(page, published, repo),
         ],
