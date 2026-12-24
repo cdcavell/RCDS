@@ -4126,7 +4126,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
 
     def test_phase_0h_rectification(self) -> None:
-        """Issue #300: the public pages state the standing disposition; the laboratory stays read-only."""
+        """Issue #300: the public pages state the standing disposition; the laboratory explorer stays planning-only."""
         section = self.source.split("\n## Phase 0H: ", 1)[1].split("\n## ", 1)[0]
         for phrase in ("**Planning only; not independently reviewed.**", "### Consistency matrix", "### Not verified here",
                        "No target is selected and nothing is activated", "**retain Revise/defer and add a bounded Interactive Laboratory explorer**", "**planning-only explorer**", "No release is authorized"):
@@ -4141,6 +4141,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
             text = (self.out / path).read_text(encoding="utf-8")
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", text, path)
             self.assertNotIn("there is no laboratory page", text, path)
+            self.assertNotIn("still missing. #300 is not authorized", text, path)
 
 
 if __name__ == "__main__":
