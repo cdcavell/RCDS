@@ -8,6 +8,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+- Opened the independent literature and methodology review of RCDS-013 Phases 0A–0H under [#315](https://github.com/cdcavell/RCDS/issues/315), coordinated under #207. Added links to the review while retaining the Planned lifecycle and Revise/defer disposition. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
+
 - Corrected RCDS-012 review routing in the working-paper guide, roadmap, and laboratory guide. The open review is #312. C0 and the historical preprint and release snapshots are retained. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 
 - Opened RCDS-012’s independent Phase 0 literature and methodology review under [#312](https://github.com/cdcavell/RCDS/issues/312), coordinated under #207. Routed reviewers to the existing pinned packet. C0 remains in place and the RCDS-013 review is deferred. Prepared with AI assistance (OpenAI Codex) at the maintainer’s request.

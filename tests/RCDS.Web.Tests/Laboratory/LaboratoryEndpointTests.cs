@@ -156,6 +156,7 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("/Laboratory#rcds-013-planning", body, StringComparison.Ordinal);
         Assert.Contains("#maintainer-decision-revisedefer-issue-294", body, StringComparison.Ordinal);
         Assert.Contains("href=\"/Laboratory/Rcds013\"", body, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://github.com/cdcavell/RCDS/issues/315\"", body, StringComparison.Ordinal);
 
         int start = body.IndexOf("id=\"rcds-013-records\"", StringComparison.Ordinal);
         int end = body.IndexOf("</section>", start, StringComparison.Ordinal);
