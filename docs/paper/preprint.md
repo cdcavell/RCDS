@@ -543,7 +543,7 @@ This is an administrative planning outcome, like those in [§14](#14-completed-p
 
 Except for V2 and the credited formula, these statements are *derived from local definitions*.
 
-**Sources and target.** Bouc [-@bouc2013posetofposets] treats the exact class of orders. A bounded part of that paper was recommended as a reproduction target and was **not selected**. A local question about which information separates histories with the same endpoints was not found in the passages checked, including Avann [-@avann1972lattice], and is not accepted as a result. The maintainer chose Revise/defer over that target and over C0, no suitable bounded target, and gave no reason. This is not a finding that no suitable target exists.
+**Sources and target.** Bouc [-@bouc2013posetofposets] treats the exact class of orders. A bounded part of that paper was recommended as a reproduction target and was **not selected**. A local question about which information separates histories with the same endpoints was not found in the passages checked, including Avann [-@avann1972lattice], and is not accepted as a result. The maintainer chose Revise/defer over that target and over C0, no suitable bounded target, gave no reason, and retained it on 2026-12-23 under [#300](https://github.com/cdcavell/RCDS/issues/300). This is not a finding that no suitable target exists.
 
 **Limits.** The concern that the topic is an exercise is on record and stands. Nothing here supports a statement about time, memory, observers, agency, physical causation or spacetime, and the horizon is not a physical one. Reopening the target question needs the maintainer's instruction. The seven mathematical reviews and the four methodology reviews are unchanged.
 
@@ -565,7 +565,7 @@ One result has four types of original, three possible outcomes and both answers 
 
 ### 16.2 RCDS-013: enumeration counts
 
-The following table is reproduced from the [pinned Phase 0G section](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#the-specimen). The exact C# specimen in `src/RCDS.Core/Rcds013` compares the planning statements with complete enumeration: single steps on one to five elements and histories on one to four. No counterexample was found among the statements compared. This is a *computational finding* on small carriers. It proves none of the statements and says nothing about larger carriers. The record lists [what was not computed](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#what-was-not-computed).
+The following table is reproduced from the [pinned Phase 0G section](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#the-specimen). The exact C# specimen in `src/RCDS.Core/Rcds013` compares the planning statements with complete enumeration: single steps on one to five elements and histories on one to four. No counterexample was found among the statements compared. This is a *computational finding* on small carriers. It proves none of the statements and says nothing about larger carriers. The local laboratory has a [planning-only explorer](../software-laboratory.md#rcds-013-planning-explorer-issue-300) that runs the specimen within these cutoffs; an example computed there is an illustration and adds no evidence. The record lists [what was not computed](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#what-was-not-computed).
 
 | Elements | Orders | Admissible steps | Steps that change the structure | Genuine histories | Pairs $S\subseteq R$ | Pairs of a start and a token set | Histories with a choice of retained stages |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -579,7 +579,7 @@ $S$ is a start and $R$ a result. Empty histories and empty token sets are includ
 
 ### 16.3 RCDS-013: provenance
 
-The maintainer supplied the revised question and the paper by Avann, and made the target, planning-only and specimen decisions listed in the record. Anthropic Claude drafted the packet, the arguments, the C# specimen and this summary; OpenAI Codex reviewed and corrected the packet and the specimen. None of this is independent human review.
+The maintainer supplied the revised question and the paper by Avann, and made the target, planning-only and specimen decisions listed in the record. Anthropic Claude drafted the packet, the arguments, the C# specimen, the laboratory explorer and this summary; OpenAI Codex reviewed and corrected the packet and the specimen. None of this is independent human review.
 
 ## Finalized research paper
 

@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "RCDS-013 planning explorer";
+    ViewData["Specimen"] = "RCDS-013";
+}
+<p class="eyebrow">RCDS-013 · Planning only · Revise/defer</p>
+<h1>RCDS-013 planning explorer</h1>
+<p class="lead">
+    RCDS-013 asks when a realized outcome changes a finite causal order, and what can be recovered from the result. No target is selected and
+    nothing is activated. These pages run the bounded C# planning specimen on small orders that you enter.
+</p>
+
+<section aria-labelledby="panels-title">
+    <h2 id="panels-title">Explorers</h2>
+    <div class="lab-cards">
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds013/Realization">A. One outcome</a></h3>
+            <p>Realize one outcome on one to five elements. See what changed, what a marked element sees, and which originals and outcomes the result leaves open.</p>
+        </article>
+        <article class="lab-card">
+            <h3><a href="~/Laboratory/Rcds013/History">B. Several outcomes</a></h3>
+            <p>Realize a sequence of outcomes on one to four elements. See each stage, and how much of the start, the outcomes and their order can be recovered.</p>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="model-title">
+    <h2 id="model-title">The model</h2>
+    <ul>
+        <li>A structure is a finite set of named elements with a strict partial order ≺. (<a href="@LaboratoryLinks.Rcds013Section("definitions")">D1</a>)</li>
+        <li>An outcome is an ordered pair (x,y) of different elements. It is admissible when y does not already precede x. (D2, D3)</li>
+        <li>Realizing (x,y) adds it and every pair that transitivity then forces. (D4)</li>
+        <li>A marked element h sees the elements at or before it, with their order. The mark is chosen from outside, and this is not a physical horizon. (D8)</li>
+        <li>A history is genuine when every step changes the structure. That is a promise about the history, supplied as extra information. (D9)</li>
+        <li>Which outcome is realized is your input. Nothing here selects one.</li>
+    </ul>
+</section>
+
+<section aria-labelledby="method-title">
+    <h2 id="method-title">How recovery is computed</h2>
+    <p>
+        The laboratory lists every enumerated case that agrees with what is given and counts what still varies. A quantity is recovered when only
+        one value is left. The packet's own criteria are not used. The code is the shared C# component
+        <a href="@LaboratoryLinks.Rcds013Source">src/RCDS.Core/Rcds013</a>, with exact finite data.
+    </p>
+    <p>
+        The bounds are the tested cutoffs of <a href="@LaboratoryLinks.Rcds013Section("the-specimen")">Phase 0G</a>:
+        @Rcds013Limits.MaxStepSize elements for one step and @Rcds013Limits.MaxHistorySize for histories.
+    </p>
+</section>
+
+<section aria-labelledby="cannot-title">
+    <h2 id="cannot-title">What finite checks cannot establish</h2>
+    <ul>
+        <li>One example illustrates the planning statements and proves none of them. Nothing follows for larger or infinite carriers, or for other rules.</li>
+        <li>The statements are elementary and not independently reviewed, and no novelty is claimed.</li>
+        <li>Nothing here is a claim about time, memory, observers, agency, physical causation or spacetime. The position of a step in a sequence is an input.</li>
+    </ul>
+</section>

@@ -1,0 +1,147 @@
+@model LaboratoryPageViewModel<Rcds013HistoryResult>
+@{
+    ViewData["Title"] = "Several outcomes";
+    ViewData["Specimen"] = "RCDS-013";
+    Rcds013HistoryResult? result = Model.Result;
+    string? sizeError = Model.ErrorFor("size");
+    string outcomesHint = $"Pairs in the order they are realized, at most {Rcds013Limits.MaxTokens}. Each must be admissible at its own stage. "
+        + $"A sequence with a step that changes nothing may have at most {Rcds013Limits.MaxTokensWithIdentityStep(3)} outcomes, or {Rcds013Limits.MaxTokensWithIdentityStep(4)} on four elements.";
+    string basePath = Url.Content("~/Laboratory/Rcds013/History");
+    string Preset(int size, string start, string outcomes) =>
+        basePath + $"?size={size}&start={Uri.EscapeDataString(start)}&outcomes={Uri.EscapeDataString(outcomes)}";
+    string Count(int count) => count == 1 ? "1 (recovered)" : LaboratoryFormat.Number(count);
+}
+<p class="eyebrow">RCDS-013 · Planning explorer B</p>
+<h1>Several outcomes</h1>
+<p class="lead">
+    Enter a start and a sequence of outcomes. The laboratory composes them, then lists every genuine history that agrees with what a decoder is given.
+    The order of the steps is your input. It is not a time.
+</p>
+<p class="lab-sources">
+    Planning packet: <a href="@LaboratoryLinks.Rcds013Section("typed-composition")">composition (D12)</a>,
+    <a href="@LaboratoryLinks.Rcds013Section("composition-propositions")">propositions L3 to L10</a>,
+    <a href="@LaboratoryLinks.Rcds013Section("what-each-access-recovers")">what each access recovers</a>,
+    <a href="@LaboratoryLinks.Rcds013Section("what-order-means-here")">what “order” means here</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds013/History" novalidate>
+    <div class="lab-field@(sizeError is null ? string.Empty : " lab-field-invalid")">
+        <label for="size">Number of elements</label>
+        <p class="lab-hint" id="size-hint">From 1 to @Rcds013Limits.MaxHistorySize. The elements are the first letters of the alphabet.</p>
+        @if (sizeError is not null)
+        {
+            <p class="lab-field-error" id="size-error">@sizeError</p>
+        }
+        <select id="size" name="size" aria-describedby="@(sizeError is null ? "size-hint" : "size-hint size-error")" aria-invalid="@(sizeError is null ? "false" : "true")">
+            @for (int n = 1; n <= Rcds013Limits.MaxHistorySize; n++)
+            {
+                string value = LaboratoryFormat.Number(n);
+                <option value="@value" selected="@(Model.ValueOf("size", "4") == value)">@value</option>
+            }
+        </select>
+    </div>
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("start", "Start", Model.ValueOf("start", "ab"), "Pairs separated by spaces: ab means a ≺ b. Pairs forced by transitivity are added and reported. Leave blank for no relations.", Model.ErrorFor("start"))' />
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("outcomes", "Outcomes", Model.ValueOf("outcomes", "ac bc ad"), outcomesHint, Model.ErrorFor("outcomes"))' />
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds013/History">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Path witnesses from the packet</h2>
+    <ul>
+        <li><a href="@Preset(3, "", "ac bc")">PW1: the order is lost</a></li>
+        <li><a href="@Preset(3, "ab", "bc")">PW2: the length is lost</a></li>
+        <li><a href="@Preset(4, "ab bc", "ad cd")">PW3: the length does not fix the set of outcomes</a></li>
+        <li><a href="@Preset(4, "ab bc", "ad bd cd")">PW4: start, result and number of steps recover everything</a></li>
+        <li><a href="@Preset(3, "", "ab ac bc")">PW5: no precedence is certain, yet only four of six arrangements are genuine</a></li>
+        <li><a href="@Preset(4, "ab", "ac bc ad")">PW6: a certain precedence without a total order</a></li>
+        <li><a href="@Preset(3, "ab", "bc ac")">PW7: a step that changes nothing removes the promise</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p>
+            <strong>@(result.History.Length == 0 ? "No outcome was realized." : result.History.IsGenuine ? "Every step changed the structure." : "At least one step changed nothing.")</strong>
+            Added to your start by transitivity: @Rcds013Laboratory.Pairs(result.Start.Added).
+        </p>
+        <div class="lab-table-wrap" role="region" aria-labelledby="stages-caption" tabindex="0">
+            <table>
+                <caption id="stages-caption">Stages</caption>
+                <thead><tr><th scope="col">Stage</th><th scope="col">Outcome</th><th scope="col">Relations</th><th scope="col">Changed</th></tr></thead>
+                <tbody>
+                    @for (int i = 0; i < result.History.Stages.Count; i++)
+                    {
+                        <tr>
+                            <th scope="row">@i</th>
+                            <td>@(i == 0 ? "Start" : Rcds013Laboratory.Pair(result.History.Tokens[i - 1]))</td>
+                            <td>@Rcds013Laboratory.Relations(result.History.Stages[i])</td>
+                            <td>@(i == 0 ? "—" : result.History.Stages[i].Equals(result.History.Stages[i - 1]) ? "No" : "Yes")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <h3>What can be recovered</h3>
+        @if (result.Access is null)
+        {
+            <p>
+                Not compared. The comparison covers histories with at least one step in which every step changes the structure. Without that promise, no order
+                between two different outcomes is recoverable from the start, the result and the outcomes (L5).
+            </p>
+        }
+        else
+        {
+            <p>The decoder is also promised that every step changed the structure and that there was at least one step. That promise is extra information.</p>
+            <div class="lab-table-wrap lab-table-sticky" role="region" aria-labelledby="access-caption" tabindex="0">
+                <table>
+                    <caption id="access-caption">Possibilities left open by each kind of access</caption>
+                    <thead><tr><th scope="col">Given</th><th scope="col">Agreeing histories</th><th scope="col">Starts</th><th scope="col">Lengths</th><th scope="col">Sets of outcomes</th><th scope="col">Sequences</th></tr></thead>
+                    <tbody>
+                        @foreach (Rcds013HistoryAccess row in result.Access)
+                        {
+                            <tr>
+                                <th scope="row">@row.Access</th>
+                                <td>@row.Histories</td><td>@Count(row.Starts)</td><td>@string.Join(", ", row.Lengths)</td><td>@Count(row.TokenSets)</td><td>@Count(row.Sequences)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p>“Recovered” covers what was supplied as well as what follows from it.</p>
+            <h3>Arrangements of these outcomes</h3>
+            <p>Genuine arrangements from the same start: @result.Arrangements.Count.</p>
+            <ul>
+                @foreach (IReadOnlyList<RCDS.Core.Rcds013.ElementPair> arrangement in result.Arrangements)
+                {
+                    <li>@Rcds013Laboratory.Pairs([.. arrangement])</li>
+                }
+            </ul>
+            <p>
+                Certain precedences, from the start, the set of outcomes and the promise:
+                @(result.CertainPrecedences.Count == 0
+                    ? "none"
+                    : string.Join("; ", result.CertainPrecedences.Select(pair => $"{Rcds013Laboratory.Pair(pair.Earlier)} before {Rcds013Laboratory.Pair(pair.Later)}"))).
+            </p>
+        }
+        <ul class="lab-notes">
+            <li>The counts are complete for this number of elements only. They illustrate the planning statements and prove none of them.</li>
+            <li>Recovering a sequence from supplied data is not evidence that time emerges. The promise already refers to the order of the steps.</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>At most @Rcds013Limits.MaxHistorySize named elements, the tested cutoff for histories, and one declared rule. Retained stages, selection rules and the control rules of the packet are not offered.</li>
+        <li>RCDS-013 is planning only and not independently reviewed. No target is selected and nothing is activated.</li>
+    </ul>
+</section>

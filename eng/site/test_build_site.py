@@ -4129,7 +4129,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         """Issue #300: the public pages state the standing disposition; the laboratory stays read-only."""
         section = self.source.split("\n## Phase 0H: ", 1)[1].split("\n## ", 1)[0]
         for phrase in ("**Planning only; not independently reviewed.**", "### Consistency matrix", "### Not verified here",
-                       "No target is selected and nothing is activated", "**does not run it**", "No release is authorized"):
+                       "No target is selected and nothing is activated", "**retain Revise/defer and add a bounded Interactive Laboratory explorer**", "**planning-only explorer**", "No release is authorized"):
             self.assertIn(phrase, section)
         matrix = section.split("### Consistency matrix", 1)[1].split("\n### ", 1)[0]
         rows = [line for line in matrix.splitlines() if line.startswith("| ")]

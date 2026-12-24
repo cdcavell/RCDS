@@ -155,7 +155,7 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("id=\"rcds-013-planning\"", body, StringComparison.Ordinal);
         Assert.Contains("/Laboratory#rcds-013-planning", body, StringComparison.Ordinal);
         Assert.Contains("#maintainer-decision-revisedefer-issue-294", body, StringComparison.Ordinal);
-        Assert.DoesNotContain("/Laboratory/Rcds013", body, StringComparison.Ordinal);
+        Assert.Contains("href=\"/Laboratory/Rcds013\"", body, StringComparison.Ordinal);
 
         int start = body.IndexOf("id=\"rcds-013-records\"", StringComparison.Ordinal);
         int end = body.IndexOf("</section>", start, StringComparison.Ordinal);
@@ -288,7 +288,7 @@ public sealed class LaboratoryEndpointTests
             "/Rcds005/Observation", "/Rcds006", "/Rcds006/Pair", "/Rcds006/Family", "/Rcds003", "/Rcds003/Functor",
             "/Rcds003/Morphisms", "/Rcds003/FixedPoints", "/Rcds003/Pairing", "/Rcds001", "/Rcds001/Feedback", "/Rcds001/Chains",
             "/Rcds002", "/Rcds002/Gluing", "/Rcds002/Sectors", "/Rcds002/Digits", "/Rcds002/Coalgebras", "/Rcds002/Comparisons",
-            "/Rcds004", "/Rcds004/CausalSet", "/Rcds004/Isomorphism", "/Rcds007"];
+            "/Rcds004", "/Rcds004/CausalSet", "/Rcds004/Isomorphism", "/Rcds007", "/Rcds013", "/Rcds013/Realization", "/Rcds013/History"];
         foreach (string route in routes)
         {
             Assert.Contains($"href=\"/Laboratory{route}\"", navigation, StringComparison.Ordinal);

@@ -105,9 +105,9 @@
 
 <section id="planning" aria-labelledby="planning-title">
     <h2 id="planning-title">Planning-only investigations</h2>
-    <p>Read-only summaries of RCDS-008 through RCDS-013. These are planning dispositions, not mathematical findings.
-        No target is selected or activated; no calculator or proof obligation is authorized.
-        The maintainer authorized one bounded planning computation, the RCDS-013 C# specimen; it runs in the test suite, not here.
+    <p>Summaries of RCDS-008 through RCDS-013. These are planning dispositions, not mathematical findings.
+        No target is selected or activated; no proof obligation is authorized.
+        RCDS-008 through RCDS-012 have no calculator. For RCDS-013 the maintainer authorized one bounded planning explorer.
         C0 is a bounded no-fit decision, not an impossibility theorem; Revise/defer is not C0.</p>
     <div class="lab-cards">
         <article class="lab-card" id="rcds-008-planning">
@@ -155,9 +155,9 @@
             <p><a href="#rcds-012-controls">Read the recorded hand-control matrix (X1–X8)</a></p>
         </article>
         <article class="lab-card" id="rcds-013-planning">
-            <h3>RCDS-013: Internal realization, structural transformation, and recoverable traces</h3>
+            <h3><a href="~/Laboratory/Rcds013">RCDS-013: Internal realization, structural transformation, and recoverable traces</a></h3>
             <p><strong>Planned · Revise/defer</strong> · Phases 0A–0G complete for planning only; not independently reviewed.</p>
-            <p><strong>No calculator.</strong> No target is selected and nothing is activated. A recommended reproduction target and a local proposal stay on record, unselected.</p>
+            <p><strong>Planning explorer.</strong> Try the declared rule on small orders, within the tested cutoffs. No target is selected and nothing is activated. A recommended reproduction target and a local proposal stay on record, unselected.</p>
             <p>In the declared model, an outcome adds one relation to a finite strict order. It changes the structure exactly when it relates two incomparable elements. The result alone never recovers the original, or whether anything changed. With three or more elements no single horizon recovers the outcome or the original from the result; a kept earlier reading that differs does recover the outcome, as side information. From the result alone, no order between outcomes is certain. These statements are elementary and no novelty is claimed. Nothing here is a claim about memory, time or physical causation.</p>
             <p class="lab-meta"><a href="https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#maintainer-decision-revisedefer-issue-294">Planning decision (#294)</a> ·
                 <a href="https://cdcavell.github.io/RCDS/docs/rcds-013-preliminary-definitions.html">Planning record</a> ·
@@ -265,7 +265,7 @@
         <h2 id="rcds-013-records-title">RCDS-013 recorded tables</h2>
         <p>Two tables transcribed read-only from the
             <a href="https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md">pinned planning record</a>.
-            This page does not compute them and offers no RCDS-013 calculator. They are planning records, not proof obligations or accepted findings, and they have not been independently reviewed.</p>
+            This page does not compute them; the <a href="~/Laboratory/Rcds013">planning explorer</a> computes single cases. They are planning records, not proof obligations or accepted findings, and they have not been independently reviewed.</p>
         <h3>Every way to reach the three-element chain</h3>
         <p>The result is always the chain a ≺ b ≺ c with a ≺ c. Each row is an original order and a realized outcome that lead to it.
             The table was worked by hand, and the C# specimen lists the same seven rows
@@ -309,7 +309,7 @@
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries, Boolean tables, RCDS-012 control matrix and RCDS-013 recorded tables above are read-only transcriptions, not calculator results.</li>
+        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. The RCDS-013 explorer is planning only. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries, Boolean tables, RCDS-012 control matrix and RCDS-013 recorded tables above are read-only transcriptions, not calculator results.</li>
         <li>It does not prove, verify or review any infinite-dimensional statement, statement about infinite streams or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
         <li>It does not validate physics, physical causality, horizons, observers or emergent time. The RCDS-004 pages use Minkowski coordinates as a mathematical setting; the RCDS-007 page uses a supplied clock parameter in one finite quantum model and does not derive temporal order. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>

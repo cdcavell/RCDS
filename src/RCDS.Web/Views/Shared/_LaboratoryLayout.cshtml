@@ -97,7 +97,7 @@
                 </li>
                 <li>
                     <details class="lab-nav-dropdown" name="laboratory-explorers">
-                        <summary>Planning only</summary>
+                        <summary class="@(specimen == "RCDS-013" ? "lab-nav-active" : null)">Planning only</summary>
                         <ul>
                             <li><a href="~/Laboratory#rcds-008-planning">RCDS-008 planning</a></li>
                             <li><a href="~/Laboratory#rcds-009-planning">RCDS-009 planning</a></li>
@@ -105,6 +105,9 @@
                             <li><a href="~/Laboratory#rcds-011-planning">RCDS-011 planning</a></li>
                             <li><a href="~/Laboratory#rcds-012-planning">RCDS-012 planning</a></li>
                             <li><a href="~/Laboratory#rcds-013-planning">RCDS-013 planning</a></li>
+                            <li><a href="~/Laboratory/Rcds013" aria-current="@CurrentPage("Rcds013")">RCDS-013 explorer</a></li>
+                            <li><a href="~/Laboratory/Rcds013/Realization" aria-current="@CurrentPage("RealizationStep")">RCDS-013: one outcome</a></li>
+                            <li><a href="~/Laboratory/Rcds013/History" aria-current="@CurrentPage("RealizationSequence")">RCDS-013: several outcomes</a></li>
                         </ul>
                     </details>
                 </li>
@@ -151,6 +154,11 @@
             {
                 <text>Bounded exact quarter-turn illustration of the
                 <a href="https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-007.md">RCDS-007 record</a>; supplied clock data do not derive temporal order.</text>
+            }
+            else if (specimen == "RCDS-013")
+            {
+                <text>Planning-only illustration of the
+                <a href="https://github.com/cdcavell/RCDS/blob/main/docs/rcds-013-preliminary-definitions.md">RCDS-013 planning packet</a>; small orders do not establish the planning statements or any claim about time, memory or physical causation.</text>
             }
             else
             {
