@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. [Phase 0E](#phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297) (#297, dated 2026-12-23) asks, again for planning only, which of those traces can be read from a marked element instead of the full result. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -772,6 +772,191 @@ All are provisional.
 
 **State after Phase 0D.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #297 to #300 are not authorized. #296 is answered on this planning basis only. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
 
+## Phase 0E: access to surviving traces from an observational horizon (issue #297)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed work on [#297](https://github.com/cdcavell/RCDS/issues/297) on 2026-12-23, after [PR #306](https://github.com/cdcavell/RCDS/pull/306) merged.
+
+**Dependency not met.** #297 depends on the prior applicable phases, and no target has been selected or activated: [Revise/defer](#maintainer-decision-revisedefer-issue-294) stands. The maintainer chose planning only for #295. This section reads the instruction for #297 on the same basis, as Phase 0D did for #296, and says so here because the choice was not restated. It uses D1 to D8 as merged and adds one definition, D11. It creates no proof obligation, selects neither $B_{13}$ nor $Q_{13}$ and authorizes nothing in #298 to #300.
+
+**Result in brief.**
+
+- **A genuine change $(x,y)$ is visible exactly to the elements at or after $y$.** So $y$ always sees it and $x$ never does (Y2).
+- **From a single horizon in a structure of three or more elements, the result alone never identifies the outcome or the original**, even when it is known that something changed (Y3). The full result sometimes does. A family of horizons can restore what each member loses (X2).
+- Whether a visible relation certainly belonged to the original can be decided inside the horizon, with the same answer as from the full result. No relation outside the horizon is ever certain (Y4).
+- **If the reading from before the step is also kept and the two readings differ, the outcome is recovered** (Y5). The kept reading is side information. The final structure does not supply it.
+- A relation can become newly visible without being new. Accessibility and retention are different things (Y5, X5).
+- The arguments are short and elementary. The [concern that the topic is an exercise](#stop-gate-and-recommendation) is not reduced.
+
+### Observer locus and observation signatures
+
+**D11, observer family and reading.** Fix the carrier $U$ with $n$ elements. An *observer locus* is a marked element $h\in U$, and an *observer family* is a nonempty set $H\subseteq U$ of marked elements. The family is declared before any realization and may not depend on $S$, $r$ or the result. Write $\mathord{\downarrow}H$ for the union of the sets $\mathord{\downarrow}h$ with $h\in H$. The *reading* $O_H(S)$ is the set $\mathord{\downarrow}H$ with the order inherited from $S$ and the marks $H$. For $H=\{h\}$ this is $O_h$ of D8, which is unchanged.
+
+| Signature | Input | Output | Equality |
+| --- | --- | --- | --- |
+| $O_h$, single and named | A structure on $U$ | $\mathord{\downarrow}h$, its order and the mark | Same set, same order |
+| $O_H$, joint and named | A structure on $U$ | $\mathord{\downarrow}H$, its order and the marks | Same set, same order |
+| Unnamed single reading | A structure on $U$ | $O_h$ up to isomorphism | An order isomorphism that matches the marks |
+| Separate unnamed readings | A structure on $U$ | One unnamed single reading for each $h\in H$ | Each reading matched on its own (X9) |
+
+Two structures are *observationally equivalent* for $H$ when their readings are equal. Unless stated otherwise readings are named.
+
+**What is internal here and what is not.**
+
+- The reading commutes with renaming: $O_{\phi H}(\phi S)=\phi\,O_H(S)$. The rule is therefore internal in the sense of D6. The mark is not: the structure does not select $h$, and D11 supplies it.
+- “Observer” means a marked element and nothing more. No claim is made that $h$ knows, stores or computes its reading. Recovery statements are about a decoder that receives the reading.
+- The decoder also knows $U$, by the named convention. That is information from outside the horizon. The reading does not show whether $\mathord{\downarrow}H$ is all of $U$, so an observer without $U$ could not tell whether it sees the whole structure. Statements that use $U$ are marked below.
+- Reading the past set $\mathord{\downarrow}h$ is a choice. With $\mathord{\uparrow}h$ instead, reversing every order turns each statement into its mirror image: a change is then visible exactly when $h\preceq x$, so $x$ sees it and $y$ does not.
+
+**Access rows.** These complete the row left open in the [Phase 0D inventory](#information-access-inventory).
+
+| Access | Side information counted | Original $S$ | Outcome $r$ | Whether it changed |
+| --- | --- | --- | --- | --- |
+| A5, reading of the result | $H$ and $U$ | Never | Only if exactly one token is possible (Y3) | Never |
+| A5 with change known | $H$, $U$ and “the structure changed” | Exactly in the two cases of Y3 | In the same two cases | Supplied |
+| A7, readings before and after, different | $H$ and the kept reading $O_H(S)$ | On $\mathord{\downarrow}H$ of the result; all of $S$ exactly when that set is $U$ | Always | Always |
+| A7, readings before and after, equal | As above, and $U$ | Y5, part 4 | Y5, part 4 | Only that nothing changed, exactly when $\mathord{\downarrow}H=U$ |
+
+### Horizon propositions
+
+**Notation.** $R=T(S,r)$ with $r=(x,y)$. For the reading $\omega=O_H(R)$, write $D=\mathord{\downarrow}H$ in $R$, $K(\omega)$ for the covering pairs of $\omega$, and $\overline D=U\setminus D$ for the elements outside. Since $D$ contains everything before each of its elements, a pair of $R$ is in $\omega$ exactly when its second entry is in $D$. Everything between two elements of $D$ is also in $D$, so $K(\omega)$ consists of the covering pairs of $R$ whose second entry is in $D$.
+
+**Y1, equal structures and equal readings.** Let $R$ and $R'$ be structures on $U$.
+
+1. $O_H(R)=O_H(R')$ exactly when every element of $\mathord{\downarrow}H$ in $R$ has the same predecessors in $R$ and in $R'$.
+2. The joint named reading and the list of single named readings $O_h$, $h\in H$, determine each other.
+3. $R$ is the only structure on $U$ with its reading exactly when $\mathord{\downarrow}H=U$ in $R$, that is, when $H$ contains every maximal element of $R$.
+4. For $n\ge2$, $O_H$ separates all structures on $U$ exactly when $H=U$.
+
+*Proof.* Part 1: equal readings give equal predecessors, because all predecessors of an element of $D$ are in $D$. Conversely, if the predecessors agree on $D$, then each $h\in H$ has the same past in both, so the two sets are equal and carry the same order. Part 2: a pair with second entry in $D$ has that entry in some $\mathord{\downarrow}h$, and then the pair is in $O_h$. Part 3: if $\overline D$ is empty, use part 1. If $g\in\overline D$, the order $\omega$ with nothing else related and the same order with every element of $\mathord{\downarrow}h$ placed before $g$, for one $h\in H$, have the same reading and differ. Every element lies at or before a maximal one, which gives the last form. Part 4: the order with no relations has every element maximal. ∎
+
+**Y2, when a step changes the reading.** Let $(x,y)$ be admissible for $S$, and let $D_0=\mathord{\downarrow}H$ in $S$.
+
+1. $O_H(R)\ne O_H(S)$ exactly when the step changes $S$ and $y\in D_0$. For one mark this is H6.
+2. Then $D=D_0\cup\mathord{\downarrow}x$. The set seen grows exactly when $x\notin D_0$. Otherwise only the order on it changes. It never shrinks.
+3. Among single observers, those who see a genuine change are exactly the elements of $\mathord{\uparrow}y$. This includes $y$ and excludes $x$, so no genuine change is seen by every element or by none.
+4. The same steps are visible in unnamed single readings.
+
+*Proof.* Every new pair $(u,v)$ has $y\preceq v$. If $y\notin D_0$, no such $v$ is in $D_0$, so no element of $D_0$ gains a predecessor and Y1 applies. If $y\in D_0$ and the step changes $S$, then $x$ is a new predecessor of $y$. This proves part 1. For part 2, the elements that gain predecessors gain members of $\mathord{\downarrow}x$, and $y\in D_0$ gains all of them that it lacked. Part 3 is part 1 for $H=\{h\}$, with $x\notin\mathord{\uparrow}y$ by D3. For part 4, a visible change adds pairs to the reading and removes none, so the finite number of related pairs in it grows. ∎
+
+**Y3, what the reading of the result says about the outcome.** Let $\omega$ be the reading of a result.
+
+1. With change known, the possible tokens are exactly the pairs in $K(\omega)$ and all pairs $(u,v)$ with $v\in\overline D$ and $u\ne v$. There are $\lvert K(\omega)\rvert+\lvert\overline D\rvert(n-1)$ of them.
+2. So with change known the outcome is recoverable exactly when either $\overline D$ is empty and $R$ has a single related pair, or $n=2$ and $\overline D$ is not empty. The original is recoverable in the same cases, and it is then the order with no relations.
+3. For one mark both cases have $n=2$. Hence for $n\ge3$ no single horizon recovers the outcome or the original.
+4. Without change known, the possible tokens are the related pairs of $\omega$ and all pairs $(u,v)$ with $v\in\overline D$ and $u\ne v$. Neither the original nor the fact of change is ever recoverable.
+5. With change known, it is certain that the change was inside the horizon ($y\in D$) exactly when $\overline D$ is empty, and certain that it was not exactly when $\omega$ has no related pair.
+
+*Proof.* *A construction.* For $v\in\overline D$ and $u\ne v$, let $R_{uv}$ consist of $\omega$ and the pairs $(w,v)$ with $w=u$ or $w\prec u$ in $\omega$. Nothing in $\omega$ involves $v$, so this is a strict order. No element of $D$ gains a predecessor, so its reading is $\omega$. The pair $(u,v)$ is covering in it, because every other predecessor of $v$ is before $u$.
+
+*Part 1.* By H2 a token that changed the structure is a covering pair of some result with reading $\omega$. If its second entry is in $D$ it is in $K(\omega)$; otherwise it is of the second kind. Conversely, H3 applies to the order $\omega$ itself for a pair in $K(\omega)$, and to $R_{uv}$ for the others. *Part 2.* The count is one exactly when $\overline D$ is empty and $\lvert K(\omega)\rvert=1$, or when $\lvert\overline D\rvert(n-1)=1$ and $K(\omega)$ is empty. A single covering pair generates only itself, and for $n=2$ with $\overline D$ not empty, $D$ has one element. In both cases the only changed original has no relations. Otherwise there are two different originals. If $\overline D$ is empty, use M3. If $\overline D$ is not empty and $\omega$ has a covering pair $k$, then $\omega\setminus\{k\}$ is one, and $\omega$ itself is another, by the step $(u,v)$ with $v\in\overline D$ and $u$ minimal in $\omega$. If $\omega$ has no related pair and $n\ge3$, take $v\in\overline D$ and two further elements $u,w$. The order with only $(u,v)$ and $(w,v)$ has reading $\omega$, and removing either pair gives two different originals. *Part 3.* If $\overline D$ is empty for one mark $h$, every other element is before $h$, so a single related pair means $n=2$. *Part 4.* The identity steps on results with reading $\omega$ add exactly the related pairs of those results; those with second entry in $D$ are in $\omega$, and the others are of the second kind. For $R$ itself both an identity step and a genuine step are possible (M1), with different originals. *Part 5* follows from part 1, since $\omega$ has a covering pair exactly when it has a related pair. ∎
+
+**Y4, certain relations of the original.** Let $\omega$ be the reading of a result, and let $u\ne v$.
+
+1. $(u,v)$ was certainly related in the original exactly when it is in $\omega$ and no covering pair lies on every cover chain from $u$ to $v$. For pairs with $v\in D$ this is the same answer as M5 gives from the full result. For $v\in\overline D$ it is never certain, whatever the full result shows. Knowing that a change occurred does not alter this.
+2. $(u,v)$ was certainly unrelated in that direction exactly when $v\in D$ and $(u,v)$ is not in $\omega$. With change known this also holds, except in the cases of Y3, part 2, where the original is known to have no relations.
+
+*Proof.* Part 1: for $v\in D$, every cover chain from $u$ to $v$ lies in $D$, so all results with reading $\omega$ have the same ones, and M5 applies to each of them. If the condition fails, M5 for $R$ gives a source of $R$, and in its proof a changed one, without the pair. For $v\in\overline D$ take the order $\omega$ with nothing else related if $\omega$ has a related pair, and otherwise an order whose only pair is $(h,g)$ with $h\in D$ and $g\in\overline D$. It is a result with reading $\omega$. In the first case each of its sources lacks $(u,v)$, and one of them is changed. In the second its changed source has no relations. Part 2: a source is contained in its result, which settles $v\in D$ in one direction. If $(u,v)$ is in $\omega$ or $v\in\overline D$, some result with reading $\omega$ contains it, namely $R$ or $R_{uv}$, and an identity step has that result as its source. With change known, M5 gives a changed source containing the pair as soon as the result has two related pairs. If $(u,v)$ is the only pair of $\omega$ and $\overline D$ is not empty, any $R_{u'v'}$ with $v'\in\overline D$ has two. If $v\in\overline D$, $n\ge3$ and $R_{uv}$ has only one, add $(w,v)$ for a third element $w$. Then $\omega$ has no related pair and the enlarged relation is an order with reading $\omega$. If $\overline D$ is empty, $R$ is the only result, and the exception is a result with one pair. ∎
+
+**Y5, the readings before and after.** Suppose the decoder has both $\omega_0=O_H(S)$ and $\omega=O_H(R)$, with $D_0$ and $D$ the sets they show.
+
+1. *New to the view and new in the structure.* Let $(u,v)$ be in $\omega$ and not in $\omega_0$. If $v\in D_0$, the step created it. If $v\notin D_0$, it was already related in $S$ and has only become visible.
+2. *Outcome.* If $\omega\ne\omega_0$, the token is recovered. It is the only created pair $(x,y)$ in $\omega$ for which every created pair $(u,v)$ in $\omega$ satisfies $u\preceq x$ and $y\preceq v$.
+3. *Original.* If $\omega\ne\omega_0$, the order of $S$ on $D$ is recovered by removing the created pairs from $\omega$. This includes elements of $D$ that were outside the horizon before. All of $S$ is recovered exactly when $D=U$.
+4. *No visible difference.* If $\omega=\omega_0$, an identity step is always possible. A genuine change is possible exactly when $\overline D$ is not empty, and its possible tokens are then all pairs $(u,v)$ with $v\in\overline D$ and $u\ne v$. With a genuine change known, the outcome and the original are recoverable exactly when $n=2$. If $\overline D$ is empty, then $S=R$ and the token may be any related pair of $R$. If $\overline D$ is not empty and change is not known, the possible tokens are the related pairs of $\omega$ and all pairs $(u,v)$ with $v\in\overline D$ and $u\ne v$.
+
+*Proof.* Part 1: $\omega_0$ shows all predecessors in $S$ of an element of $D_0$. If $v\in D\setminus D_0$, then $v\preceq x$ by Y2, and a created pair would need $y\preceq v\preceq x$, against D3. Part 2: by Y2, $y\in D_0$, so $(x,y)$ is created and in $\omega$. All created pairs are in $\mathord{\downarrow}x\times\mathord{\uparrow}y$. Two pairs with the stated property would each bound the other, so they are equal. By part 1 the decoder can tell which pairs are created. The order relations used are between elements of $D$, and they are the same in $R$ as in $S$: a created pair with second entry $x$ would need $y\preceq x$, and one with first entry $y$ would need $y\preceq x$ as well. Part 3: a pair of $\omega$ is either created or in $S$, and the elements of $D$ have no other predecessors in $S$. If $g\in\overline D$, let $S'$ agree with $S$ on $D$ and have no other relations, and let $S''$ be $S'$ with $\mathord{\downarrow}h$ taken in $S'$ and placed before $g$, for one $h\in H$. The token is admissible for both. Both give the readings $\omega_0$ and $\omega$, because these depend only on the predecessors of elements of $D$. Part 4: if $\omega=\omega_0$, then $r$ is an identity step or has $y\notin D_0$, by Y2. If $\overline D$ is empty, $S=R$. Otherwise, for $v\in\overline D$ and $u\ne v$ the order $\omega_0$ with nothing else related admits $(u,v)$ as a genuine and invisible step. An identity step on $R$ is always possible by M1, and it leaves the reading as it is. The number of possible tokens is $\lvert\overline D\rvert(n-1)$, which is one only for $n=2$, and then a changed $S$ has no relations. The last two statements list the tokens of identity steps, as in Y3, part 4. For $n\ge3$ there are two originals. One is $\omega_0$ with nothing else related. The other is an order $R_{uv}$ built from $\omega_0$ with $v\in\overline D$ and $u$ minimal. It has the same reading, and any third element $w$ gives it a genuine invisible step. Since $u$ is the only predecessor of $v$ and $v$ precedes nothing, $w$ and $v$ are unrelated, and $(w,v)$ is such a step because $v\in\overline D$. ∎
+
+*Which statements use the carrier.* Y4, part 1, for visible pairs and Y5, parts 1 to 3 except its last sentence, use only the readings. The count in Y3, every condition that $\overline D$ is empty, and Y5, part 4, also use $U$.
+
+### Recoverable from the full result and recoverable from a horizon
+
+The reading is a function of the full result. So with the same side information, whatever is recoverable from $O_H(R)$ is recoverable from $R$. There is no genuine converse: a horizon never adds information. X5 and X8 look like converses, and in each the extra information comes from elsewhere.
+
+| Question about a result $R$ | From $R$ | From $O_h(R)$ | Do they differ? |
+| --- | --- | --- | --- |
+| Which original, or did it change? | Never (M3) | Never (Y3) | No |
+| Outcome or original, change known | Exactly when $R$ has one related pair | For $n\ge3$, never | **Yes** (X2) |
+| Was $(u,v)$ certainly in the original, $v\preceq h$? | M5 | The same test, inside the horizon | No |
+| Was $(u,v)$ certainly in the original, not $v\preceq h$? | M5 | Never | **Yes** (X4) |
+| Was $(u,v)$ certainly not in the original? | Exactly when it is not related in $R$ | Exactly when it is not related in $R$ and $v\preceq h$ | **Yes** (X1) |
+
+The last row assumes that change is not supplied.
+
+### Table 3: separation, non-separation and update witnesses
+
+| Witness | Case | What it shows | Classification |
+| --- | --- | --- | --- |
+| X1, one horizon separates and another does not | Results $a\prec b$ with $c$ unrelated, and the chain $a\prec b\prec c$ | $O_b$ is equal for both and $O_c$ differs. $R\ne R'$ does not imply $O_b(R)\ne O_b(R')$. In the first result $(b,c)$ was certainly not in the original, and $b$ cannot tell | Counterexample to “different structures are different to every observer” |
+| X2, recoverable in full, by neither horizon alone, jointly again | Result $a\prec b$ with $c$ unrelated, change known (E5) | From $R$: the outcome is $(a,b)$ and the original has no relations. From $b$, which sees the whole change: also $(a,c)$ and $(b,c)$ are possible outcomes. From $c$: four outcomes. From $H=\{b,c\}$: recovered | Counterexample to “recoverable from the result implies recoverable from a horizon”; positive control for a family |
+| X3, a horizon that loses nothing | The chain, $h=c$ | $\mathord{\downarrow}c=U$, so the reading is the whole result. The outcome is still not recoverable, as in Table 1. The loss is in the result and not in the horizon | Example, derived from local definitions |
+| X4, a certain trace out of reach | Result of Z6 with $a\prec d$ certain; $h=d$ and $h=b$ | $d$ can decide that $a\prec d$ was in the original. From $b$ nothing about $d$ is visible, so the same trace survives and is not accessible | Counterexample to “survival implies accessibility” |
+| X5, newly visible and not new | $a\prec b$ with $r=(b,c)$, $h=c$ (E2) | Before: $c$ alone. After: the chain. $(a,c)$ and $(b,c)$ are created; $(a,b)$ was there and has only become visible. With both readings the outcome and the original are recovered, which the full result alone does not allow. The kept reading makes the difference | Counterexample to “newly accessible implies newly created”; control for hidden side information |
+| X6, change without update | No relations with $(a,b)$, or $a\prec b$ with $(a,b)$; $h=c$ | $c$ reads $c$ alone before and after in both cases. An unchanged reading does not show that nothing happened | Counterexample to “no update implies no change” |
+| X7, update without a larger horizon | $a\prec c$, $b\prec c$ with $r=(a,b)$, $h=c$ | The set seen stays $\{a,b,c\}$ and its order changes | Example, derived from local definitions |
+| X8, mark chosen by the outcome | The chain, change known, with the mark declared to be the second entry of the token | The mark alone decides between $(a,b)$ and $(b,c)$, which the unmarked result leaves open. D11 excludes such marks | Control for hidden answer encoding |
+| X9, separate unnamed readings do not combine | On $\{c,d,g,h\}$: $c\prec g$, $c\prec h$; or $c\prec g$, $d\prec h$; marks $g$ and $h$ | Each mark reads a two-element chain in both structures. Only the joint reading shows whether the two chains share an element. Y1, part 2, needs names | Counterexample to Y1, part 2, for unnamed readings |
+| X10, no horizon helps | E2 and E3 | The result is the same, so every reading of it is the same for every $H$, and the outcomes differ | Example, derived from local definitions |
+
+### Updates, accessibility and retention
+
+Four statements about a related pair are kept apart.
+
+1. *Survival:* it was in $S$ and is in $R$. In this class every pair of $S$ survives (V4). What is lost is the distinction between old and created pairs.
+2. *Accessibility:* it is in $O_H(R)$.
+3. *Certainty:* every original compatible with what is supplied contains it.
+4. *Retention of a reading:* $O_H(S)$ itself is still available after the step. D4 does not provide this. It is an assumption of access A7.
+
+A pair may survive and be inaccessible (X4), be accessible and not certain (any covering pair), or become accessible without any change to it (X5). An update is a comparison of two readings, so noticing one presupposes retention. The final reading alone never shows that an update took place (Y3, part 4). Nothing here shows that a structure or an observer has memory.
+
+### Overlap audit
+
+**RCDS-006.** That record concerns linear maps on a finite-dimensional real vector space. It excludes the set-theoretic parallel and does not use *horizon* as a mathematical term. The table says what carries over. Nothing is imported as a premise and nothing is added to that record.
+
+| [RCDS-006](investigations/RCDS-006.md) item | Counterpart here | Compatible? |
+| --- | --- | --- |
+| D1, vector space $V$ | The finite set of strict orders on $U$ | No. It has no addition used here |
+| D2, linear maps $T_i$ | $O_h$ for $h\in U$ | Only as a family of functions on one domain. Which pairs $O_h$ shows depends on the structure |
+| D3, joint map $T_J$ | $O_H$ | Yes in form: equality is componentwise, by Y1, part 2, for named readings. $H$ is nonempty here |
+| D4, common kernel | None | No. The sets of structures with equal readings are used directly |
+| D5, exact distinguishability | Injectivity on a stated domain | Yes, as a general notion, restated locally |
+| P1 and P2, kernel criterion and finite reduction | None | Not applicable. $U$ is finite, and by Y1, part 4, separating all structures needs every mark, so no smaller family suffices |
+| P3, joint separation without single separation | X2 and Y1 show the same pattern | Similar in form only; shown here directly |
+
+Review #89 stays open and does not bear on this section.
+
+**RCDS-011.** Its readings are rooted views of port-labeled graphs, compared up to isomorphism, with no vertex names and no known size. Here names and carrier are supplied, which is much stronger access, and the relation is an order. Its warning that equal readings need not come from equal models applies in the same general form (Y1). Its views, classes, acyclicity candidate and choice of root are not used. Revise/defer and review #276 are unchanged.
+
+**RCDS-012.** Its question was whether a baseline suffices and what an added datum carries. The kept reading in A7 is such a datum. By Y5, when it differs from the later reading, the two together fix the outcome. This is counted as side information and is not evidence for a further ingredient. C0 is unchanged, and its premises are not used.
+
+**Not a physical horizon.** $\mathord{\downarrow}h$ is a set of elements of a finite order. There is no spacetime, signal, surface or initial data here, so it is not a Cauchy horizon, an event horizon or a model of either.
+
+### Claims of Phase 0E and their classification
+
+All are provisional.
+
+| Claim | Class | Basis and limit |
+| --- | --- | --- |
+| Y1 and Y2 | Derived from local definitions | Unfold D4, D8 and D11. Y2, part 1, extends H6 to families |
+| Y3 and Y4 | Derived from local definitions | Assemble M1, M3 and M5 with one construction. Named comparison only |
+| Y5 | Derived from local definitions | Extends H5 from the full original to a reading of it. Needs the kept reading |
+| X1, X2, X4 to X6, X9 | Counterexample | Each is stated in full |
+
+**Not claimed.** No source search was made for this section, so nothing is said about whether these statements are known, and no novelty is claimed. Recovery from unnamed readings is not settled beyond Y2, part 4, and X9. Infinite carriers, other rules and other shapes of horizon are not covered, except for the mirror image noted under D11. Several steps belong to #298.
+
+**Drafting check, not evidence.** The drafting assistant ran a throwaway C# enumeration of every admissible case on one to five named elements (62,058 cases, 36,748 of them genuine changes) with every observer family $H$. It compared Y1, part 3, Y2, parts 1 and 2 and the growth in part 4, Y3, parts 1, 2 and 4, Y4 and Y5 with direct computation and found no disagreement. The remaining parts and the unnamed comparison were not computed separately. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#299](https://github.com/cdcavell/RCDS/issues/299).
+
+### Answers to the tasks of #297
+
+| Task | Answer |
+| --- | --- |
+| Observer locus, observation function, families and joint observations | D11 and the signature table |
+| Equality of final structures against observational equivalence; full recovery without local recovery; converse controls | Y1, Y3, Y4, the comparison table, X1 to X4; converse controls X5 and X8 |
+| RCDS-006 definitions only with a compatibility mapping; no global self-view; no Cauchy horizon | Overlap audit and the notes under D11 |
+| Observational updates without equating accessibility with retention | Y2, Y5, X5 to X7 and the four statements above |
+| Reproduction | **None attempted.** No target is selected |
+
+**State after Phase 0E.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #298 to #300 are not authorized. #297 is answered on this planning basis only. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -796,4 +981,6 @@ All are provisional.
 
 - 2026-12-23: Pre-merge review of Phase 0D (OpenAI Codex) clarified named and unnamed decoder access, the cover-chain convention in M2, the exact range and recovery criterion for the pair count in M6, the scope of its sharpness examples, and the distinction between supplied and recovered outcomes in the property/event table. No target or activation decision is made.
 
-**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C and 0D reviews were confined to the existing record and local arguments.
+- 2026-12-23: Phase 0E, under #297 on the maintainer's instruction and without a selected target or activation. D11, Y1 to Y5, Table 3 (X1 to X10), the RCDS-006 mapping and the drafting check were prepared with AI assistance (Anthropic Claude). D8 is unchanged and D11 extends it to families. Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
+
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting AI assistant only. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C and 0D reviews were confined to the existing record and local arguments.
