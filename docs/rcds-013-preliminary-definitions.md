@@ -965,7 +965,7 @@ All are provisional.
 
 **Result in brief.**
 
-- **Under the rule $T$ the order of the steps never affects the result.** Eligibility and result depend only on which tokens occur (L3). If identity steps are allowed, no order can be recovered, even from the start and the full list of tokens without positions (L5).
+- **Under the rule $T$ the order of the steps never affects the result.** Eligibility and result depend only on which tokens occur (L3). If identity steps are allowed, no precedence between distinct tokens can be recovered, even from the start and the multiset of tokens without positions (L5).
 - **Order becomes partly recoverable only through the promise that every step changed the structure.** With the start and the set of tokens known, $p$ certainly came before $q$ exactly when $q$ alone would already have forced $p$ (L7). That promise is side information. The result does not show it.
 - From the two endpoints, the number of steps and the set of tokens are recoverable under the same condition, and the full order almost never is (L8).
 - **From the result alone, no precedence between two tokens is ever certain** (L9).
@@ -974,7 +974,7 @@ All are provisional.
 
 ### Typed composition
 
-**D12, step map and composition.** For an ordered pair $r$ of distinct elements of $U$, the *step map* $T_r$ is the partial map $S\mapsto T(S,r)$ on the orders on $U$. Its domain is the set of $S$ with $\mathrm{Adm}(S,r)$. The composition $T_{r_2}\circ T_{r_1}$ is defined at $S$ exactly when $\mathrm{Adm}(S,r_1)$ and $\mathrm{Adm}(T(S,r_1),r_2)$ both hold. So $r_2$ is tested on the intermediate structure and not on $S$. A *history* from $S$ is a finite sequence $r_1,\ldots,r_n$ whose composition is defined at $S$. It is *genuine* when every step changes the structure, as in D9.
+**D12, step map and composition.** For an ordered pair $r$ of distinct elements of $U$, the *step map* $T_r$ is the partial map $S\mapsto T(S,r)$ on the orders on $U$. Its domain is the set of $S$ with $\mathrm{Adm}(S,r)$. The composition $T_{r_2}\circ T_{r_1}$ is defined at $S$ exactly when $\mathrm{Adm}(S,r_1)$ and $\mathrm{Adm}(T(S,r_1),r_2)$ both hold. So $r_2$ is tested on the intermediate structure and not on $S$. A *history* from $S$ is a finite sequence $r_1,\ldots,r_n$ whose composition is defined at $S$. It is *genuine* when every step changes the structure, as in D9. The empty sequence is allowed, with the identity map as its composition and result $S$.
 
 *No clock.* The index $i$ is the position in the composition and nothing else. It has no duration, date or physical reading, and it is not part of any stage. “Before” and “after” for tokens mean a smaller or larger position.
 
@@ -987,7 +987,7 @@ All are provisional.
 | Partial order | The precedences shared by all histories that agree with everything supplied |
 | Total order | The full sequence |
 
-The partial order is not a function of one history alone. It is what remains certain about the total order once the access is fixed.
+The partial order is not a function of one history alone. It is what remains certain about the total order once the access is fixed. When the possible token sets vary, a stated precedence between $p$ and $q$ is conditional on both occurring, and is asserted only if at least one compatible history contains both. This is distinct from knowing that either token actually occurred.
 
 ### Composition propositions
 
@@ -1020,11 +1020,11 @@ The partial order is not a function of one history alone. It is what remains cer
 
 *Proof.* Part 1: induct on $\lvert A\rvert$. The empty case is clear. If $A$ is not empty then $C\ne S$, and $K(S,C)$ is not empty because the covering pairs of $C$ generate $C$. As in L5, $K(S,C)\subseteq A$. Take $k\in K(S,C)$. By H3, $C\setminus\{k\}$ is an order. It contains $S$ and $A\setminus\{k\}$, so $k\notin S\vee(A\setminus\{k\})$. By induction there is a genuine history with tokens $A\setminus\{k\}$, and $k$ can follow it. By H2 a last token is a covering pair of $C$, and it is not in $S$. Part 2: tokens of a genuine history are new pairs, and they contain $K$ by J1. Conversely, if $K\subseteq A\subseteq D$ then $S\vee A=R$, and part 1 applies. ∎
 
-**L7, the forced order.** For distinct pairs $p,q$ not related in $S$, say that $q$ *forces* $p$ at $S$ when $p\in T(S,q)$, with $q$ admissible at $S$. For $p=(u,v)$ and $q=(x,y)$ this means $u\preceq x$ and $y\preceq v$ in $S$. On any set $A$ as in L6 this is a strict partial order, computed from $S$ alone.
+**L7, the forced order.** For distinct pairs $p,q$ not related in $S$, say that $q$ *forces* $p$ at $S$ when $p\in T(S,q)$, with $q$ admissible at $S$. For $p=(u,v)$ and $q=(x,y)$ this means $u\preceq x$ and $y\preceq v$ in $S$. On any set $A$ as in L6, the precedence relation defined by $p<_{F}q$ if $q$ forces $p$ is a strict partial order, computed from $S$ alone.
 
-1. *Start and token set known.* In every genuine history from $S$ with token set $A$, $p$ comes before $q$ if and only if $q$ forces $p$.
+1. *Start and token set known.* The token $p$ comes before $q$ in every genuine history from $S$ with token set $A$ if and only if $q$ forces $p$.
 2. So the recoverable partial order is exactly the forced order on $A$, and the total order is recoverable exactly when the forced order on $A$ is total, that is, when $A$ is nested in the sense of $Q_{13}$.
-3. *Endpoints known.* Let $p,q\in D$ be distinct. In every genuine history from $S$ to $R$ that uses both, $p$ comes before $q$ if and only if $q$ forces $p$.
+3. *Endpoints known.* Let $p,q\in D$ be distinct. The token $p$ comes before $q$ in every genuine history from $S$ to $R$ that uses both if and only if $q$ forces $p$. Such histories exist by L6 for $A=K\cup\{p,q\}$.
 
 *Proof.* The coordinates are D4 together with $p\notin S$. Transitivity is transitivity of $\preceq$, and two pairs that force each other are equal by H5. Part 1: if $q$ forces $p$ and $q$ comes first, then $p$ is related at every later stage and its step is not genuine. For the converse, suppose $q$ does not force $p$. We find a genuine history with tokens $A$ and $q$ before $p$, by induction on $\lvert A\rvert$. Let $C=S\vee A$. If $p\in K(S,C)$, let $p$ be last, by L6. Otherwise, if $K(S,C)$ contains some $k\ne q$, let $k$ be last and apply the induction hypothesis to $A\setminus\{k\}$. The remaining case is $K(S,C)=\{q\}$. Then $C=T(S,q)$, which contains $p$, against the assumption. Part 2: the certain precedences are those of part 1. If every two members are comparable, only one sequence is possible. If two are not, both of their orders occur. Part 3: one direction is as in part 1. For the other, apply part 1 to $A=K\cup\{p,q\}$, which L6 allows. ∎
 
@@ -1045,17 +1045,17 @@ The partial order is not a function of one history alone. It is what remains cer
 3. If $n$ is also supplied, the start and the token set are each recoverable exactly when $n=m$; the start then has no relations. The total order is still recoverable only when $m=1$.
 4. For distinct related pairs $p,q$ of $R$, some genuine history to $R$ has $q$ before $p$. So no precedence is ever certain.
 
-If the empty history is also possible, the start $R$ and the length $0$ are always possible. Then nothing is recoverable for $m\ge1$.
+If the empty history is also possible, the start $R$ and the length $0$ are always possible. For $m\ge1$ the start, length, token set and full sequence are all undetermined. If $R$ has no relations, only the empty history is possible.
 
 *Proof.* Part 1: each step adds a pair, so $n\le m$. For $1\le n\le m$ and a covering pair $k$, remove $k$ and then remove covering pairs one at a time (H3) until $m-n$ pairs are left. Reversed, this is a genuine history of length $n$ with last token $k$. Part 2: for $m=1$ the only genuine history is the one step from no relations. For $m\ge2$ there are at least two covering pairs, so the total order is open. The lengths $1$ and $m$ both occur, and one-step histories already have two starts and two token sets (M3). Part 3: if $n=m$, every step adds one pair, the start has no relations and all $m$ pairs are tokens. The last token is still open if $m\ge2$. Let $n<m$. For any related pair $p$ of $R$, the order with only $p$ grows to $R$ by single-pair additions, as in J3, so some order with $m-n\ge1$ pairs contains $p$. If the start were unique it would contain every $p$, although it has fewer than $m$ pairs. Suppose the token set $A$ were unique. By part 1 it contains every covering pair of $R$. Take one, $k$, and a start with $m-n$ pairs that contains $k$. The $n$ remaining pairs are the tokens of a genuine history by L6, and $k$ is not among them, a contradiction. Part 4: start from no relations, where a pair forces only itself. L7, part 3, applies with $D$ equal to all of $R$. ∎
 
-**L10, a declared deterministic selection.** A *selection* $f$ assigns to each order on $U$ either “stop” or one token that changes it. It is declared before any realization. A history follows $f$ when each token is the one $f$ assigns to the stage at which it is realized.
+**L10, a declared deterministic selection.** A *selection* $f$ assigns to each order on $U$ either “stop” or one token that changes it. It is declared before any realization. A history follows $f$ when each token is the one $f$ assigns to the stage at which it is realized. A history following $f$ may end at any stage of the trajectory; reaching an instruction to stop is not assumed unless supplied separately.
 
-1. If $f$, the start $S$ and the result $R$ are known, the history is recovered.
+1. If $f$, the start $S$ and the result $R$ are known, and the history is known to follow $f$, the history is recovered.
 2. If $f$ and $R$ are known and the start is not, the history need not be recoverable, even when $f$ commutes with renaming and the length is supplied (PW11).
-3. If $f$ commutes with renaming, the token $f(S)$ is fixed by every symmetry of $S$. So on two or more elements $f$ must stop at the order with no relations.
+3. If $f$ commutes with renaming, whenever $f(S)$ is a token it is fixed by every symmetry of $S$. So on two or more elements $f$ must stop at the order with no relations.
 
-*Proof.* Part 1: from $S$ there is one sequence to follow, and by L4, part 3, it reaches $R$ at one position only. Part 3: a symmetry $\phi$ of $S$ gives $\phi f(S)=f(\phi S)=f(S)$. With no relations, exchanging $x$ and $y$ is a symmetry that moves $(x,y)$. ∎ A selection is not part of D4, and D6 already says that the structure does not select $r$. Part 3 adds that no internal selection could start from an order without relations. In part 1 the pair $(f,S)$ carries the whole answer, so this is supplied information and not a trace.
+*Proof.* Part 1: from $S$ there is one trajectory to follow. Given that the history follows $f$ and ends at $R$, that result selects a unique prefix, because by L4, part 3, no stage repeats. Part 3: a symmetry $\phi$ of $S$ gives $\phi f(S)=f(\phi S)=f(S)$. With no relations, exchanging $x$ and $y$ is a symmetry that moves $(x,y)$. ∎ A selection is not part of D4, and D6 already says that the structure does not select $r$. Part 3 adds that no internal selection could start from an order without relations. In part 1 the pair $(f,S)$ determines the trajectory, and $R$ fixes the realized prefix. Both the rule and the promise that it was followed supply additional information; the rule alone is not a trace in the result.
 
 ### What each access recovers
 
@@ -1064,12 +1064,12 @@ The history is genuine and the comparison is named. Each entry is the exact cond
 | Supplied | Start | Length | Set | Total order | Certain precedences |
 | --- | --- | --- | --- | --- | --- |
 | $R$ | $m=1$ | $m=1$ | $m=1$ | $m=1$ | None (L9) |
-| $R$, $n$ | $n=m$ | Supplied | $n=m$ | $m=1$ | None for $n=m$ by L9 and L7; not settled for $1<n<m$ |
+| $R$, $n$ | $n=m$ | Supplied | $n=m$ | $m=1$ | No distinct pair co-occurs if $n=1$; none for $n=m$ by L9 and L7; not settled for $1<n<m$ |
 | $S$, $R$ | Supplied | $D=K$ | $D=K$ | $\lvert D\rvert=1$ | The forced order, for tokens that both occur (L7) |
 | $S$, $R$, $n$ | Supplied | Supplied | $n=\lvert K\rvert$ or $n=\lvert D\rvert$ | $n=1$, or $n=\lvert D\rvert$ and $D$ nested | At least the forced order; whether more is not settled |
 | $S$ and the token set | Supplied | Always | Supplied | The set is nested | Exactly the forced order (L7) |
 | Retained stages (B3) | Always, as the smallest stage | $D=K$ in every gap | $D=K$ in every gap | Every gap adds one pair | Tokens of an earlier gap come first; inside a gap, the forced order at its lower stage |
-| $S$, $R$ and a selection $f$ | Supplied | Always | Always | Always | All (L10); $f$ and $S$ carry the answer |
+| $S$, $R$ and a selection $f$ that the history followed | Supplied | Always | Always | Always | All (L10); $f$ and $S$ fix the trajectory, $R$ fixes the prefix |
 | Event log with positions (A6) | Not by itself (Z3) | Always | Always | Always | All; the answer is supplied |
 
 A *gap* is the pair of consecutive retained stages, with $D$ and $K$ formed for that pair. The B3 row follows because gaps are independent when no count is given (J5). If the promise that the history was genuine is dropped, L5 replaces the table: with $S$, $R$ and even the multiset of tokens, no order between two different tokens is recoverable.
@@ -1099,9 +1099,9 @@ A *gap* is the pair of consecutive retained stages, with $D$ and $K$ formed for 
 | --- | --- | --- | --- | --- |
 | $T$ (D4) | Yes, wherever defined (L3) | Yes | No (Z3) | Nothing. Only the promise of genuine steps restricts it |
 | Reset (PW8) | No | Yes | No | The last token and nothing earlier |
-| Exchange (PW9, PW10) | Not in general | No: applying a token twice restores the start | Yes | Sometimes the order of a known set of tokens; never the length |
+| Exchange (PW9, PW10) | Not in general | No: applying a token twice restores the start | Yes | Sometimes the order of a known set of tokens; never the length on carriers with at least two elements |
 
-So commuting steps, idempotent steps and irreversible steps are three different properties, and none of them alone decides whether a path is recoverable. For the exchange rule the length is never recoverable from the endpoints, because a repeated pair of equal tokens can always be appended.
+So commuting steps, idempotent steps and irreversible steps are three different properties, and none of them alone decides whether a path is recoverable. For the exchange rule on a carrier with at least two elements the length is never recoverable from the endpoints, because a repeated pair of equal tokens can always be appended.
 
 ### What “order” means here
 
@@ -1182,4 +1182,6 @@ All are provisional.
 
 - 2026-12-23: Phase 0F, under #298 on the maintainer's instruction and without a selected target or activation. D12, L3 to L10, the access table, Table 4 (PW1 to PW12), the rule comparison and the drafting check were prepared with AI assistance (Anthropic Claude). L3 to L10 continue the numbering of L1 and L2. Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
 
-**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting and reviewing AI assistants. L3 to L10 and PW1 to PW12 were checked by the drafting AI assistant only. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C, 0D and 0E reviews were confined to the existing record and local arguments.
+- 2026-12-23: Pre-merge review of Phase 0F (OpenAI Codex) clarified the universal quantifier and conditional precedences in L7, the empty-history boundary, and L10's distinction between a deterministic trajectory and its realized prefix. The planning-only scope and target decision are unchanged.
+
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting and reviewing AI assistants. L3 to L10 and PW1 to PW12 were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C, 0D, 0E and 0F reviews were confined to the existing record and local arguments.
