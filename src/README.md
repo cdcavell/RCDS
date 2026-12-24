@@ -12,7 +12,7 @@
 
 `RCDS.Core/Rcds007/` contains the exact bounded quarter-turn evaluation used by the RCDS-007 laboratory specimen. It illustrates O1, O2, O4 and O5 in the declared two-spin instance; it does not prove the continuous identity or derive temporal order.
 
-`RCDS.Core/Rcds013/` contains the RCDS-013 planning specimen (issue #299): finite strict orders, the insertion rule and its controls, a complete census of single steps on at most five elements, horizon readings and histories. RCDS-013 is Planned, with no selected target or activation, and the specimen has no laboratory page. See [Phase 0G](../docs/rcds-013-preliminary-definitions.md#phase-0g-bounded-c-specimen-and-synthesis-issue-299) for cutoffs and limits.
+`RCDS.Core/Rcds013/` contains the RCDS-013 planning specimen (issue #299): finite strict orders, the insertion rule and its controls, a complete census of single steps on at most five elements, horizon readings and histories. RCDS-013 is Planned, with no selected target or activation, and the laboratory shows two recorded tables but does not run the specimen. See [Phase 0G](../docs/rcds-013-preliminary-definitions.md#phase-0g-bounded-c-specimen-and-synthesis-issue-299) for cutoffs and limits.
 
 ## Interactive Laboratory integration contract (issue #91)
 

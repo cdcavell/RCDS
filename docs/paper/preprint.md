@@ -5,13 +5,14 @@
 | Field | Value |
 | --- | --- |
 | Author | Christopher D. Cavell (maintainer) |
-| Revision | Revision 25, 2026-12-23 |
+| Revision | Revision 26, 2026-12-23 |
 | Manuscript status | Living synthesis; RCDS findings provisional; not peer reviewed; not independently reviewed |
 | Evidence snapshot | Records of RCDS-001, RCDS-003 and RCDS-006 and their register entries at commit [`b6be09a`](https://github.com/cdcavell/RCDS/tree/b6be09a3744fd536ec92417aa2f8cc82b24db254); RCDS-005 record at [`64cf1a3`](https://github.com/cdcavell/RCDS/blob/64cf1a347702a2b2930ec61d076d1ad20b46c0d3/docs/investigations/RCDS-005.md) (P2 source/classification update, #21); RCDS-002 record and its register entry at commit [`23162bd`](https://github.com/cdcavell/RCDS/tree/23162bd32c37cfc18651ea5688ea16882aabbfb5): provisional draft arguments for G1–G6 ([issue #138](https://github.com/cdcavell/RCDS/issues/138)), the provisional bounded comparisons with RCDS-005 ([issue #139](https://github.com/cdcavell/RCDS/issues/139)) and RCDS-003 ([issue #163](https://github.com/cdcavell/RCDS/issues/163)), and the open independent review ([issue #141](https://github.com/cdcavell/RCDS/issues/141)). Earlier RCDS-002 pins are listed in the [revision history](#revision-history). RCDS-004 record, including its bounded bridge to RCDS-005, at commit [`1c06ffc`](https://github.com/cdcavell/RCDS/blob/1c06ffc6763705364cea84e10997af5bde6dffd8/docs/investigations/RCDS-004.md): bounded reproduction completed ([issue #184](https://github.com/cdcavell/RCDS/issues/184)), provisional draft outcome *agrees*, bounded bridge to RCDS-005's coordinatewise order ([issue #185](https://github.com/cdcavell/RCDS/issues/185)) with provisional outcome *instance* at the level of order structure only, and open independent review ([issue #187](https://github.com/cdcavell/RCDS/issues/187)); convention C-3 kept as an isolated, documented source-reading uncertainty; RCDS-005 definitions D1, D2 and D5 used by the bridge remain pinned at [`ef93c00`](https://github.com/cdcavell/RCDS/blob/ef93c00543e9bc2dd3e1af4b7b4aa2652904180b/docs/investigations/RCDS-005.md#definitions-and-assumptions). Earlier RCDS-004 pins are listed in the [revision history](#revision-history) |
 | RCDS-007 evidence snapshot | Record at commit [`25001ea`](https://github.com/cdcavell/RCDS/blob/25001ea6cae0ffb123343714fa2560dd93c57305/docs/investigations/RCDS-007.md): bounded O1–O5 reproduction completed ([issue #203](https://github.com/cdcavell/RCDS/issues/203)), provisional draft outcome *mixed*, later exact bounded laboratory illustration, and open independent review ([issue #204](https://github.com/cdcavell/RCDS/issues/204)) |
 | RCDS-008 planning proposal | [Planning proposal at commit `1eab2e0edfca1d6ae19f83ffe9ddc80ab7cc348b`](https://github.com/cdcavell/RCDS/blob/1eab2e0edfca1d6ae19f83ffe9ddc80ab7cc348b/docs/rcds-008-preliminary-definitions.md): hypothesis and Phase 0 literature/definition audit only; no selected target, activation, proof obligation or finding |
 | RCDS-008–011 planning status snapshot | [Merged PR #277 evidence commit `af1eabddbebe54efd1752543c2bd9b5e8004c33e`](https://github.com/cdcavell/RCDS/tree/af1eabddbebe54efd1752543c2bd9b5e8004c33e); three bounded C0 decisions and one Revise/defer decision, with separate methodology reviews; see [§14](#14-completed-planning-and-methodology-review-rcds-008011) |
 | RCDS-012 planning status snapshot | [Merged PR #289 evidence commit `ce44f16a32cc41ca000a6f9ede1bd3eb8aead309`](https://github.com/cdcavell/RCDS/tree/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309); one bounded C0 decision, no methodology review issue; see [§15](#15-completed-planning-rcds-012) |
+| RCDS-013 planning status snapshot | [Merged PR #309 evidence commit `11d29507de153d353753781d97884f6803e8be90`](https://github.com/cdcavell/RCDS/tree/11d29507de153d353753781d97884f6803e8be90); Revise/defer, no target selected, bounded C# planning specimen, no methodology review issue; see [§16](#16-planning-summary-rcds-013) |
 | Canonical page | <https://cdcavell.github.io/RCDS/docs/paper/preprint.html> |
 | Source and history | [`docs/paper/preprint.md`](https://github.com/cdcavell/RCDS/blob/main/docs/paper/preprint.md) ([revision history on GitHub](https://github.com/cdcavell/RCDS/commits/main/docs/paper/preprint.md)) |
 | Finalized paper | None available; see [Finalized research paper](#finalized-research-paper) |
@@ -30,6 +31,8 @@ Revision 23 reconciles four completed planning programmes: RCDS-008–010 ended 
 Revision 24 adds the completed RCDS-012 planning, which asked when a structural description determines a chosen target. The audit of its one frozen pilot ended with a bounded C0 decision, no suitable bounded target. This is a planning disposition, not a finding or an impossibility result; nothing is activated or independently reviewed, and all earlier claims are unchanged.
 
 Revision 25 records preparation of the RCDS-012 Phase 0 literature and methodology review packet and reconciles its link across the Site, Preprint and Laboratory. C0 is retained. The independent-review gate remains unopened: no review issue, invitation, submission route or outreach exists, and no review has occurred.
+
+Revision 26 adds a planning summary of RCDS-013, which asked when a realized outcome changes a finite causal order and what can be recovered from the result. The maintainer chose Revise/defer: no target is selected and nothing is activated. The recorded statements are elementary and not independently reviewed, and a bounded C# enumeration on small orders found no counterexample, which is not a proof. All earlier claims are unchanged.
 
 ## 1. Introduction and scope
 
@@ -62,6 +65,8 @@ Revision 23 (2026-12-22) reconciles the historical RCDS-008 proposal with the co
 Revision 24 (2026-12-23) adds [§15](#15-completed-planning-rcds-012), a summary of the completed RCDS-012 planning at the merged PR #289 evidence snapshot, with its K1 equal-baseline pair and its recorded matrix of extra-information controls. It is a planning summary and adds no manuscript finding. All mathematical evidence pins, classifications and review gates remain unchanged.
 
 Revision 25 (2026-12-23) links the prepared [RCDS-012 Phase 0 review packet](../rcds-012-phase-0-review-packet.md) from §15 and records that the gate remains unopened. It adds no planning evidence, finding, classification, review issue or independent-review outcome.
+
+Revision 26 (2026-12-23) adds [§16](#16-planning-summary-rcds-013), a summary of the RCDS-013 planning at the merged PR #309 evidence snapshot, with one recorded recovery table and the recorded enumeration counts. It is a planning summary and adds no manuscript finding. All mathematical evidence pins, classifications and review gates remain unchanged.
 
 ## 2. Method
 
@@ -96,7 +101,7 @@ The programme follows the [research methodology](../research-methodology.md). Th
 
 The register in [RESEARCH_STATUS.md](../../RESEARCH_STATUS.md#investigation-register) sets the status of each investigation; this table restates it and never runs ahead of it. No finding of any investigation has been validated by an independent reviewer.
 
-Five additional investigations are Planned, not active; see the planning status tables in [§14](#14-completed-planning-and-methodology-review-rcds-008011) for RCDS-008–011 and [§15](#15-completed-planning-rcds-012) for RCDS-012.
+Six additional investigations are Planned, not active; see the planning status tables in [§14](#14-completed-planning-and-methodology-review-rcds-008011) for RCDS-008–011, [§15](#15-completed-planning-rcds-012) for RCDS-012 and [§16](#16-planning-summary-rcds-013) for RCDS-013.
 
 ## 4. Feedback and recursion: RCDS-001
 
@@ -516,6 +521,66 @@ Unless a row says otherwise, the baseline is $Q=\{0,1,2,3,4\}$, $A=\{a,b\}$, $v=
 
 The pinned record gives this [order of steps](https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#provenance-of-the-recommendation-and-the-decision). Anthropic Claude drafted the definitions packet, audit and controls from issue plans prepared with OpenAI ChatGPT, and first recommended C0 in PR #288. Meta AI reviewed PRs #287, #288 and #289 at the maintainer's request; the review of #288 left that recommendation unchanged, and the review of #289, supplied after the selection, supported it. Christopher D. Cavell expressly selected C0 on 2026-12-23. Anthropic Claude drafted the decision entry and this summary, and Meta AI also reviewed the pull request that added this summary. None of this is independent human review.
 
+## 16. Planning summary: RCDS-013
+
+This is an administrative planning outcome, like those in [§14](#14-completed-planning-and-methodology-review-rcds-008011) and [§15](#15-completed-planning-rcds-012), not a reproduction or an accepted finding. The arguments summarized here are elementary, were checked by AI assistants only and claim no novelty. This section summarizes the [planning record](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md) as merged to `main` in [PR #309](https://github.com/cdcavell/RCDS/pull/309) at commit `11d29507de153d353753781d97884f6803e8be90`. That pinned record governs where this summary differs.
+
+| Planning programme | Completion and disposition | Lifecycle and review | Evidence |
+| --- | --- | --- | --- |
+| RCDS-013: Internal realization, structural transformation, and recoverable traces | Phases 0A–0G complete for planning only; **Revise/defer**, no target selected ([#294](https://github.com/cdcavell/RCDS/issues/294)) | Planned; not activated; not independently reviewed; no review packet or review issue | [Pinned decision](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#maintainer-decision-revisedefer-issue-294) |
+
+**Question.** When does a realized outcome change a causal structure, and what about the original, the outcome or their order can be recovered from the result, or from a limited view of it? The answers below hold for one declared model and rule only.
+
+**Model.** A structure is a finite nonempty set $U$ with a strict partial order $\prec$. An outcome is an ordered pair $(x,y)$ of distinct elements with not $y\prec x$. Realizing it adds $(x,y)$ and every pair that transitivity then forces, which gives the smallest strict order containing $\prec$ and $(x,y)$. The insertion formula is known [@dean1968natural, Lemma 1.2, p. 536]. Which outcome is realized is supplied, not modeled. The order is called causal by convention, and no time or spacetime is attached to it. Elements are named, unless stated otherwise.
+
+**Change.** The outcome $(x,y)$ changes the structure exactly when $x$ and $y$ are incomparable, and the result is then never isomorphic to the original (V2; *proved, source not located*). An outcome can therefore be realized and change nothing. The statement about isomorphism needs a finite carrier and a rule that only adds relations.
+
+**Recovery from the result.** The result alone never identifies the original, nor whether anything changed. If a change is known, the original and the outcome are recovered exactly when the result has a single related pair (M3). Some relations of the original can still be certain when the event is not recoverable (M5).
+
+**Horizon.** A marked element $h$ sees the elements at or before it, with their order. A genuine change is visible exactly to the elements at or after $y$ (Y2). With three or more elements no single mark recovers the outcome or the original from the result, even with change known (Y3). If the reading from before the step was kept and differs from the later one, the outcome is recovered (Y5); that reading is side information.
+
+**Order.** The order of the steps never affects the result (L3). From the result alone no precedence between two outcomes is certain (L9). If the start and the set of outcomes are known, and every step is promised to have changed the structure, one outcome certainly came before another exactly when the later one alone would already have forced it (L7). That promise already refers to the order of the steps, so no order is derived from a premise without order.
+
+Except for V2 and the credited formula, these statements are *derived from local definitions*.
+
+**Sources and target.** Bouc [-@bouc2013posetofposets] treats the exact class of orders. A bounded part of that paper was recommended as a reproduction target and was **not selected**. A local question about which information separates histories with the same endpoints was not found in the passages checked, including Avann [-@avann1972lattice], and is not accepted as a result. The maintainer chose Revise/defer over that target and over C0, no suitable bounded target, and gave no reason. This is not a finding that no suitable target exists.
+
+**Limits.** The concern that the topic is an exercise is on record and stands. Nothing here supports a statement about time, memory, observers, agency, physical causation or spacetime, and the horizon is not a physical one. Reopening the target question needs the maintainer's instruction. The seven mathematical reviews and the four methodology reviews are unchanged.
+
+### 16.1 RCDS-013: every way to reach the three-element chain
+
+The following table is reproduced from the [pinned Phase 0D section](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#table-1-every-way-to-reach-the-three-element-chain). It was worked by hand, and the C# specimen lists the same seven rows. The result is always the chain $a\prec b\prec c$ with $a\prec c$.
+
+| Original $S$ | Outcome $r$ | Changed | Type of $S$ | Components of $S$ | Minimal elements of $S$ |
+| --- | --- | --- | --- | --- | --- |
+| Chain | $(a,b)$ | No | Chain | 1 | $a$ |
+| Chain | $(b,c)$ | No | Chain | 1 | $a$ |
+| Chain | $(a,c)$ | No | Chain | 1 | $a$ |
+| $b\prec c$ | $(a,b)$ | Yes | One pair and a separate element | 2 | $a,b$ |
+| $a\prec c$, $b\prec c$ | $(a,b)$ | Yes | Two elements before one | 1 | $a,b$ |
+| $a\prec b$ | $(b,c)$ | Yes | One pair and a separate element | 2 | $a,c$ |
+| $a\prec b$, $a\prec c$ | $(b,c)$ | Yes | One element before two | 1 | $a$ |
+
+One result has four types of original, three possible outcomes and both answers to “did it change?”.
+
+### 16.2 RCDS-013: enumeration counts
+
+The following table is reproduced from the [pinned Phase 0G section](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#the-specimen). The exact C# specimen in `src/RCDS.Core/Rcds013` compares the planning statements with complete enumeration: single steps on one to five elements and histories on one to four. No counterexample was found among the statements compared. This is a *computational finding* on small carriers. It proves none of the statements and says nothing about larger carriers. The record lists [what was not computed](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#what-was-not-computed).
+
+| Elements | Orders | Admissible steps | Steps that change the structure | Genuine histories | Pairs $S\subseteq R$ | Pairs of a start and a token set | Histories with a choice of retained stages |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 2 | 3 | 4 | 2 | 5 | 5 | 5 | 5 |
+| 3 | 19 | 78 | 42 | 133 | 79 | 97 | 253 |
+| 4 | 219 | 1,836 | 1,044 | 37,383 | 3,221 | 6,449 | 421,215 |
+| 5 | 4,231 | 60,140 | 35,660 | Not enumerated | Not enumerated | Not enumerated | Not enumerated |
+
+$S$ is a start and $R$ a result. Empty histories and empty token sets are included.
+
+### 16.3 RCDS-013: provenance
+
+The maintainer supplied the revised question and the paper by Avann, and made the target, planning-only and specimen decisions listed in the record. Anthropic Claude drafted the packet, the arguments, the C# specimen and this summary; OpenAI Codex reviewed and corrected the packet and the specimen. None of this is independent human review.
+
 ## Finalized research paper
 
 No finalized research paper is available. A fixed, versioned PDF is a separate future deliverable, tracked under [issue #134](https://github.com/cdcavell/RCDS/issues/134), and requires its own review and the maintainer's separate publication approval. This living page will link to it only after a real PDF is published, and that PDF will not change when this page is revised.
@@ -524,7 +589,7 @@ No finalized research paper is available. A fixed, versioned PDF is a separate f
 
 Cite the author, title, revision and date, the canonical page, and the immutable commit that holds the revision you read:
 
-> Cavell, Christopher D. *Recursive Causal Differentiable Structure (RCDS): A Living Mathematical Preprint.* Revision 25, 2026-12-23. <https://cdcavell.github.io/RCDS/docs/paper/preprint.html>. Source: `docs/paper/preprint.md` at commit *(the commit you read)* in <https://github.com/cdcavell/RCDS>.
+> Cavell, Christopher D. *Recursive Causal Differentiable Structure (RCDS): A Living Mathematical Preprint.* Revision 26, 2026-12-23. <https://cdcavell.github.io/RCDS/docs/paper/preprint.html>. Source: `docs/paper/preprint.md` at commit *(the commit you read)* in <https://github.com/cdcavell/RCDS>.
 
 The canonical page shows the latest deployed revision. In a main-branch GitHub Actions build, the generated page footer links to the immutable source commit for that build; use that commit when citing the displayed text. For local previews or earlier revisions, use the matching commit permalink from the [file history](https://github.com/cdcavell/RCDS/commits/main/docs/paper/preprint.md). The evidence snapshot above pins the underlying records, not the manuscript itself. This preprint has no DOI of its own. The Zenodo DOIs of the repository's software releases identify software snapshots, not this manuscript. The revision rules are in the [working-paper guide](README.md#living-preprint-revision-lifecycle).
 
@@ -557,6 +622,7 @@ The canonical page shows the latest deployed revision. In a main-branch GitHub A
 | 23 | 2026-12-22 | Header, abstract, §1.3, §3, §12–14, citation and attribution | [Merged PR #277 evidence commit](https://github.com/cdcavell/RCDS/tree/af1eabddbebe54efd1752543c2bd9b5e8004c33e); decisions #224, #241, #259, #269 | Reconciles historical planning proposal with three bounded C0 decisions and Revise/defer; reproduces the three recorded RCDS-011 Boolean planning tables; no claim classification or mathematical conclusion changes | Seven mathematical reviews unchanged; four separate methodology reviews pending (#232, #250, #266, #276) |
 | 24 | 2026-12-23 | Header, abstract, §1.3, §3, new §15, Appendix A note, citation and attribution | [Merged PR #289 evidence commit](https://github.com/cdcavell/RCDS/tree/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309); RCDS-012 decision [#286](https://github.com/cdcavell/RCDS/issues/286) | Adds a planning summary of RCDS-012: question, pilot, K1 equal-baseline pair, recorded extra-information matrix X1–X8, source and definability limits, the bounded C0 decision and its provenance. C0 is not a manuscript finding; prior claims and §14 are unchanged. No claim classification or mathematical conclusion of any investigation changes | Seven mathematical reviews and four methodology reviews unchanged; RCDS-012 not independently reviewed and has no review issue |
 | 25 | 2026-12-23 | Header, abstract, §1.3, §15, citation and attribution | RCDS-012 evidence unchanged at [`ce44f16`](https://github.com/cdcavell/RCDS/tree/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309); [prepared review packet](../rcds-012-phase-0-review-packet.md) | Records the packet-only status reconciliation across Site, Preprint and Laboratory. Retains C0 and all evidence and limits; adds no finding or classification change | RCDS-012 remains not independently reviewed; gate unopened, no review issue or submission route; the seven mathematical and four open methodology reviews are unchanged |
+| 26 | 2026-12-23 | Header, abstract, §1.3, §3, new §16, Appendix A note, citation and attribution | [Merged PR #309 evidence commit](https://github.com/cdcavell/RCDS/tree/11d29507de153d353753781d97884f6803e8be90); [#300](https://github.com/cdcavell/RCDS/issues/300) | Adds a planning summary of RCDS-013: question, model, statements on change, recovery, horizon and order, source and target status, the seven-row recovery table and the enumeration counts. Revise/defer is not a manuscript finding; prior claims, §14 and §15 are unchanged. No claim classification or mathematical conclusion of any investigation changes | Seven mathematical reviews and four methodology reviews unchanged; RCDS-013 not independently reviewed and has no review issue |
 
 ## Appendix A. Claim-evidence crosswalk
 
@@ -629,6 +695,8 @@ Revision 24 adds no claim-evidence row either: RCDS-012 has no authoritative inv
 
 Revision 25 also adds no claim-evidence row: preparing a dormant review packet changes neither the Phase 0 evidence nor its claim status.
 
+Revision 26 adds no claim-evidence row: RCDS-013 has no authoritative investigation record and no accepted finding, and its planning evidence is pinned in [§16](#16-planning-summary-rcds-013).
+
 ## Attribution
 
 Author: Christopher D. Cavell (maintainer). Revision 1 was drafted with AI assistance (Anthropic Claude) and reviewed and editorially corrected with AI assistance (OpenAI ChatGPT) at the maintainer's request, from the investigation records; the records themselves credit the AI assistance used in each derivation and review. The obligation-level review-outcome column and alpha-5 packet link were added editorially with AI assistance (OpenAI ChatGPT) on 2026-12-17, with no change to evidence, classifications, scope or review outcomes. Revisions 2 (the RCDS-002 activation), 3 (the RCDS-002 draft arguments), 4 (the RCDS-002 comparison with RCDS-005), 5 (the RCDS-002 comparison with RCDS-003), 6 (the RCDS-002 review-status update) and 7 (the RCDS-002 reconciliation section, issue #142) were drafted with AI assistance (Anthropic Claude) at the maintainer's request. Revision 8 (RCDS-005 P2 source/classification update, issue #21) was drafted with AI assistance (OpenAI ChatGPT) at the maintainer's request. Revisions 9 (the RCDS-004 activation, issue #183), 10 (the RCDS-004 draft arguments, issue #184) and 11 (the RCDS-004 L1 route decision) were drafted with AI assistance (Anthropic Claude) at the maintainer's request. Revisions 12 (the RCDS-004 L5 source and E4 classification update) and 13 (the RCDS-004 L1, L3 and L4 source follow-up) were drafted with AI assistance (OpenAI Codex). On 2026-12-19, after revision 11, the RCDS-004 item in §10 was edited with AI assistance (Anthropic Claude) to drop the L2 locator check from the open items once the maintainer confirmed those locators; no evidence, classification or outcome changed. Revisions 14 (the RCDS-004 completion status) and 15 (the RCDS-004 bridge to RCDS-005, issue #185) were drafted with AI assistance (Anthropic Claude) at the maintainer's request. Revisions 16 (the RCDS-004 L6 source and B-1 classification update) and 17 (the L6 reflexive-relation clarification) were researched and drafted with AI assistance (OpenAI Codex) at the maintainer's request. Revision 18 (the RCDS-004 reconciliation section, issue #188) was drafted with AI assistance (Anthropic Claude) and reviewed and corrected with AI assistance (OpenAI Codex) at the maintainer's request. The RCDS-005 and RCDS-006 dedicated review-packet links were added editorially with OpenAI Codex assistance at the maintainer's request on 2026-12-20; no preprint revision, evidence, classification, scope or review outcome changed. Revision 19 (RCDS-007 activation status only, issue #202) was drafted with OpenAI Codex assistance at the maintainer's request; it adds no result or evidence claim. The maintainer is responsible for the text. See the [attribution policy](../attribution-policy.md).
@@ -652,3 +720,5 @@ Revision 23 was drafted with OpenAI ChatGPT assistance and reviewed and editoria
 Revision 24 was drafted with Anthropic Claude assistance at the maintainer’s request, from the merged RCDS-012 planning record. No source was newly checked for it, and it is not independent review.
 
 Revision 25 was drafted with OpenAI Codex assistance at the maintainer's request. It reconciles packet status and navigation only; no source was opened, no review gate was opened and no independent review occurred.
+
+Revision 26 was drafted with Anthropic Claude assistance at the maintainer's request, from the merged RCDS-013 planning record. No source was newly checked for it, and it is not independent review.

@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. [Phase 0E](#phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297) (#297, dated 2026-12-23) asks, again for planning only, which of those traces can be read from a marked element instead of the full result. [Phase 0F](#phase-0f-reconstructing-event-order-and-path-issue-298) (#298, dated 2026-12-23) asks, again for planning only, whether the order and path of several steps can be recovered. [Phase 0G](#phase-0g-bounded-c-specimen-and-synthesis-issue-299) (#299, dated 2026-12-23) adds a bounded C# specimen that compares these statements with direct enumeration on small carriers, on the maintainer's choice of a specimen without activation. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. [Phase 0E](#phase-0e-access-to-surviving-traces-from-an-observational-horizon-issue-297) (#297, dated 2026-12-23) asks, again for planning only, which of those traces can be read from a marked element instead of the full result. [Phase 0F](#phase-0f-reconstructing-event-order-and-path-issue-298) (#298, dated 2026-12-23) asks, again for planning only, whether the order and path of several steps can be recovered. [Phase 0G](#phase-0g-bounded-c-specimen-and-synthesis-issue-299) (#299, dated 2026-12-23) adds a bounded C# specimen that compares these statements with direct enumeration on small carriers, on the maintainer's choice of a specimen without activation. [Phase 0H](#phase-0h-final-rectification-of-the-site-preprint-and-laboratory-issue-300) (#300, dated 2026-12-23) records how the site, preprint and laboratory state this outcome. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -1296,6 +1296,58 @@ The answers are elementary, depend on the declared rule and are not independentl
 
 **State after Phase 0G.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #300 is not authorized. #299 is answered on this planning basis only. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
 
+## Phase 0H: final rectification of the site, preprint and laboratory (issue #300)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed work on [#300](https://github.com/cdcavell/RCDS/issues/300) on 2026-12-23, after [PR #309](https://github.com/cdcavell/RCDS/pull/309) merged.
+
+**Disposition shown.** [Revise/defer](#maintainer-decision-revisedefer-issue-294), chosen by the maintainer under #294. No target is selected and nothing is activated. Phase 0G left open whether to keep it, and no later decision changes it.
+
+This section adds no definition, argument, computation or source check. It records where the public pages state the outcome of Phases 0A to 0G, and with which limits. The evidence those pages summarize is this packet at commit [`11d2950`](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md), the merge of PR #309. Where a page and this packet differ, the packet governs.
+
+### Consistency matrix
+
+Each row is one public statement. “Classification” uses the [research methodology](research-methodology.md#claim-classification); all are provisional. Every page carries the same lifecycle, **Planned**, and the same review status, **not independently reviewed**.
+
+| Statement | Classification | Argument in this record | Computation | [Site homepage](../site/index.html#rcds-013-planning) | [Preprint](paper/preprint.md#16-planning-summary-rcds-013) | Laboratory landing page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Disposition: Revise/defer, no target selected, not activated | Planning decision, not a claim | [Decision](#maintainer-decision-revisedefer-issue-294) | None | Status note, table and card | §16, first table | Card |
+| V2: a realized outcome changes the structure exactly when it relates two incomparable elements; the result is then not isomorphic to the original | Proved, source not located | [V2](#propositions) | `StructuralChangeTests`, 1 to 5 elements | Status note and card | §16, *Change* | Card |
+| M1 and M3: the result alone never recovers the original or the fact of change | Derived from local definitions | [M1, M3](#recovery-propositions) | `RecoveryTests`, 1 to 5 elements | Status note and card | §16, *Recovery from the result* | Card |
+| Table 1: seven ways to reach the three-element chain | Derived from local definitions | [Table 1](#table-1-every-way-to-reach-the-three-element-chain) | `RecoveryTests`, 3 elements | Link to the preprint | §16.1 | Recorded table |
+| Y3 and Y5: with three or more elements no single horizon recovers the outcome or the original from the result; a kept earlier reading that differs recovers the outcome | Derived from local definitions | [Y3, Y5](#horizon-propositions) | `HorizonTests`, 1 to 5 elements | Status note and card | §16, *Horizon* | Card |
+| L7 and L9: from the result alone no precedence is certain; with a known start, a known token set and only genuine steps, exactly the forced order is | Derived from local definitions | [L7, L9](#composition-propositions) | `HistoryTests`, 1 to 4 elements | Status note and card | §16, *Order* | Card |
+| Enumeration counts, no counterexample found | Computational finding, small carriers only | None: a count proves no statement | [Phase 0G](#the-specimen) | Status note and link to the preprint | §16.2 | Recorded table |
+| $Q_{13}$ and $B_{13}$ are unselected | Local proposal; recorded candidate | [Decision](#maintainer-decision-revisedefer-issue-294) | $Q_{13}$ only, 1 to 4 elements | Status note | §16, *Sources and target* | Card |
+| Not claimed: novelty, memory, emergence of time, physical causation, a physical horizon | Limit | [What Phases 0A to 0G support](#what-phases-0a-to-0g-support) | None | Status note and card | §16, *Limits* | Card and recorded tables |
+
+Other pages that carry the same status: [RESEARCH_STATUS.md](../RESEARCH_STATUS.md), the [README](../README.md), the [investigations index](investigations/README.md) and the [software laboratory guide](software-laboratory.md#interactive-laboratory-issue-93). RCDS-013 has no authoritative investigation record, because it was never activated. References are unchanged: the five checked works were already in the [bibliography](../literature/bibliography.bib).
+
+**How it is checked.** Site tests compare both preprint tables with this packet, and resolve the links and anchors. A web test compares every cell of both laboratory tables with this packet. An earlier site test compares the count table with the numbers asserted in the C# tests. These tests check that the pages agree, not that the mathematics is right.
+
+### Interactive Laboratory
+
+A C# specimen exists, but the laboratory **does not run it**. The landing page has a read-only card and two recorded tables, as for RCDS-011 and RCDS-012, and says that they are transcriptions. There is no form, route or calculator for RCDS-013, and no placeholder. The specimen runs through its [tests](#the-specimen).
+
+### Not verified here
+
+- **Deployment.** GitHub Pages deploys after a merge to `main`. The pages were built and checked locally, and the public site has not been inspected for this change.
+- **The laboratory is local only.** It is not hosted publicly.
+- **The mathematics.** The arguments remain unreviewed. R1 to R4 in Phase 0G stay unopened.
+
+### Answers to the tasks of #300
+
+| Task | Answer |
+| --- | --- |
+| Status, record, index, navigation, references, evidence links, classification, review status | Updated; see the matrix |
+| Research site from canonical Markdown; mathematics, citations, navigation | The generated pages come from the Markdown sources, and the homepage from `site/index.html`. Checked by the site tests |
+| Living preprint | Revision 26 adds [§16](paper/preprint.md#16-planning-summary-rcds-013) as a planning summary. No manuscript finding is added |
+| Interactive Laboratory | Read-only card and recorded tables; no calculator |
+| Changelog and release notes | An entry under Unreleased. No release is authorized or prepared |
+| Consistency matrix, test results, unverified deployment | Above; build and test results are in the pull request |
+| Parent issue | [#292](https://github.com/cdcavell/RCDS/issues/292) stays open until this change is merged and the maintainer closes it |
+
+**State after Phase 0H.** RCDS-013 stays Planned, on hold under Revise/defer and not independently reviewed. No target is selected and nothing is activated. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -1331,5 +1383,7 @@ The answers are elementary, depend on the declared rule and are not independentl
 - 2026-12-23: Phase 0G, under #299 on the maintainer's choice of a C# specimen without activation or a laboratory page. The code, tests, crosswalk, decision packet and review obligations were prepared with AI assistance (Anthropic Claude). Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
 
 - 2026-12-23: Pre-merge review of Phase 0G (OpenAI Codex) corrected index validation, unnamed horizon canonicalization over the visible carrier, and defensive copying of cached symmetry arrays; added three regression cases and recorded the separate review run. The original computation and its scope remain recorded.
+
+- 2026-12-23: Phase 0H, under #300 on the maintainer's instruction. The consistency matrix and the matching site, preprint and laboratory text were prepared with AI assistance (Anthropic Claude). No definition, argument, computation or source check was added. Earlier sections are unchanged except the current-checkpoint paragraph.
 
 **Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting and reviewing AI assistants. Y1 to Y5 and X1 to X10 were checked by the drafting and reviewing AI assistants. L3 to L10 and PW1 to PW12 were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C, 0D, 0E and 0F reviews were confined to the existing record and local arguments. The Phase 0G specimen was written and tested by the drafting AI assistant, and checked and corrected by the reviewing AI assistant; agreement on small carriers is not a review of any argument.

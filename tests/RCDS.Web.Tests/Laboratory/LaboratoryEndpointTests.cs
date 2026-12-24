@@ -139,17 +139,8 @@ public sealed class LaboratoryEndpointTests
         string record = await File.ReadAllTextAsync(
             Path.Combine(AppContext.BaseDirectory, "Laboratory", "rcds-012-preliminary-definitions.md"),
             TestContext.Current.CancellationToken);
-        string[][] expected = record.ReplaceLineEndings("\n").Split("### Control matrix\n", StringSplitOptions.None)[1]
-            .Split("\n### ", StringSplitOptions.None)[0].Split('\n')
-            .Where(line => line.StartsWith("| ", StringComparison.Ordinal) && !line.StartsWith("| ---", StringComparison.Ordinal))
-            .Select(line => line.Trim('|').Split(" | ", StringSplitOptions.None).Select(NormalizeRecordCell).ToArray())
-            .ToArray();
-        string[][] actual = controls.Split("<tr>", StringSplitOptions.None).Skip(1)
-            .Select(row => row.Split("</tr>", StringSplitOptions.None)[0]
-                .Split(["</td>", "</th>"], StringSplitOptions.None).SkipLast(1)
-                .Select(cell => WithoutWhitespace(WebUtility.HtmlDecode(cell[(cell.IndexOf('>', StringComparison.Ordinal) + 1)..])))
-                .ToArray())
-            .ToArray();
+        string[][] expected = RecordRows(record, "### Control matrix\n");
+        string[][] actual = PageRows(controls);
         Assert.Equal(9, expected.Length);
         Assert.All(expected, row => Assert.Equal(6, row.Length));
         Assert.Equal(expected, actual);
@@ -157,9 +148,52 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("No target selected or activated.", body, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task LandingPage_ShowsRcds013PlanningAndRecordedTables()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+        Assert.Contains("id=\"rcds-013-planning\"", body, StringComparison.Ordinal);
+        Assert.Contains("/Laboratory#rcds-013-planning", body, StringComparison.Ordinal);
+        Assert.Contains("#maintainer-decision-revisedefer-issue-294", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("/Laboratory/Rcds013", body, StringComparison.Ordinal);
+
+        int start = body.IndexOf("id=\"rcds-013-records\"", StringComparison.Ordinal);
+        int end = body.IndexOf("</section>", start, StringComparison.Ordinal);
+        string records = body[start..end];
+        Assert.DoesNotContain("<form", records, StringComparison.Ordinal);
+        Assert.Contains("it proves none of the statements", records, StringComparison.Ordinal);
+
+        string record = await File.ReadAllTextAsync(
+            Path.Combine(AppContext.BaseDirectory, "Laboratory", "rcds-013-preliminary-definitions.md"),
+            TestContext.Current.CancellationToken);
+        string[] tables = records.Split("</table>", StringSplitOptions.None);
+        Assert.Equal(3, tables.Length);
+        string[][] chain = RecordRows(record, "### Table 1: every way to reach the three-element chain\n");
+        Assert.Equal(8, chain.Length);
+        Assert.Equal(chain, PageRows(tables[0]));
+        string[][] counts = RecordRows(record, "**Finite cutoffs and expected values.** The tests assert these numbers.\n");
+        Assert.Equal(6, counts.Length);
+        Assert.Equal(counts, PageRows(tables[1]));
+    }
+
+    private static string[][] RecordRows(string record, string marker) => record.ReplaceLineEndings("\n")
+        .Split(marker, StringSplitOptions.None)[1].Split("\n### ", StringSplitOptions.None)[0].Split('\n')
+        .Where(line => line.StartsWith("| ", StringComparison.Ordinal) && !line.StartsWith("| ---", StringComparison.Ordinal))
+        .Select(line => line.Trim('|').Split(" | ", StringSplitOptions.None).Select(NormalizeRecordCell).ToArray())
+        .ToArray();
+
+    private static string[][] PageRows(string html) => html.Split("<tr>", StringSplitOptions.None).Skip(1)
+        .Select(row => row.Split("</tr>", StringSplitOptions.None)[0]
+            .Split(["</td>", "</th>"], StringSplitOptions.None).SkipLast(1)
+            .Select(cell => WithoutWhitespace(WebUtility.HtmlDecode(cell[(cell.IndexOf('>', StringComparison.Ordinal) + 1)..])))
+            .ToArray())
+        .ToArray();
+
     private static string NormalizeRecordCell(string cell) => WithoutWhitespace(cell
         .Replace("$", string.Empty, StringComparison.Ordinal)
         .Replace("M_0", "M<sub>0</sub>", StringComparison.Ordinal)
+        .Replace("\\subseteq", "\u2286", StringComparison.Ordinal)
+        .Replace("\\prec", "\u227a", StringComparison.Ordinal)
         .Replace("\\in", "\u2208", StringComparison.Ordinal)
         .Replace("\\rho", "\u03c1", StringComparison.Ordinal));
 
