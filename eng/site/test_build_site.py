@@ -4026,6 +4026,9 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(phrase, section)
         self.assertEqual([f"M{n}" for n in range(1, 7)], re.findall(r"^\*\*(M\d),", section, re.M))
         self.assertEqual([f"Z{n}" for n in range(1, 10)], re.findall(r"^\| (Z\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
+        status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
+        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0D")):
+            self.assertRegex(status, rf"(?m)^\| {record} \|.*Phases {phases} packet only")
         fibre = section.split("### Table 1", 1)[1].split("### Table 2", 1)[0]
         self.assertEqual(3, len(re.findall(r"^\|.*\| No \|", fibre, re.M)))
         self.assertEqual(4, len(re.findall(r"^\|.*\| Yes \|", fibre, re.M)))
