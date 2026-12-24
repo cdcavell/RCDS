@@ -168,6 +168,24 @@ class MarkdownTextTests(unittest.TestCase):
         self.assertEqual(b.first_paragraph(text), "Some bold link text.")
 
 
+class HeadingTests(unittest.TestCase):
+    def render(self, text: str) -> str:
+        return b.render_markdown(text, b.Page("docs/x.md", "docs/x.html"), {}, Path("."), {})
+
+    def test_issue_reference_at_line_start_is_not_a_heading(self) -> None:
+        for text in ("1. One.\n2. #294 finds nothing.", "- #294 finds nothing.", "#294 finds nothing.", "Text\n#294 finds nothing."):
+            body = self.render(text)
+            self.assertNotRegex(body, r"<h[1-6]", text)
+            self.assertIn("#294 finds nothing.", body, text)
+
+    def test_spaced_headings_still_work(self) -> None:
+        body = self.render("# Title\n\n## Part (#294) ##\nText\n\n###### Six\n\n####### Seven")
+        self.assertIn('<h1 id="title">Title</h1>', body)
+        self.assertRegex(body, r'<h2 id="[^"]+">Part \(#294\)</h2>')
+        self.assertIn('<h6 id="six">Six</h6>', body)
+        self.assertIn("<p>####### Seven</p>", body)
+
+
 class DiscoveryTests(unittest.TestCase):
     def test_nested_docs_and_readme_index(self) -> None:
         repo = Path(tempfile.mkdtemp())
