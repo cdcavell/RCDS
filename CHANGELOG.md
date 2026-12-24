@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- RCDS-013 expansion Phase E0 (issue #319, parent #318): added a separate [planning record](docs/rcds-013-expansion-preliminary-definitions.md) with typed models for deleting and rewiring relations in finite orders, local statements TS1 to TS9, controls TC1 to TC12, a falsification matrix and a recommendation of one model for the #320 source audit. The arguments are elementary and not independently reviewed, and no novelty is claimed. No code, source search, target selected for reproduction, activation or finding. The existing RCDS-013 packet, Revise/defer and review #315 are unchanged. Added status navigation and a site regression. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ## [0.0.0-alpha-13] - 2026-12-23
 
 RCDS-013 completed Phases 0A–0H as planning work. The software includes a bounded C# specimen and a local Interactive Laboratory explorer for small finite orders. RCDS-013 remains Planned under Revise/defer, with no target selected or activated. Independent literature and methodology reviews are open for RCDS-013 (#315) and RCDS-012 (#312). RCDS-012 retains C0, no suitable bounded target. Release preparation was performed with AI assistance (OpenAI Codex) at the maintainer’s request.

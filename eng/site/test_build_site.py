@@ -4164,6 +4164,23 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertNotIn("there is no laboratory page", text, path)
             self.assertNotIn("still missing. #300 is not authorized", text, path)
 
+    def test_expansion_phase_e0(self) -> None:
+        """Issue #319: typed models and controls in a separate record; no target, code or activation."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        for phrase in ("**not independently reviewed**", "No novelty is claimed", "**High for every model.**",
+                       "No target is selected for reproduction, nothing is activated", "## Recommendation"):
+            self.assertIn(phrase, source)
+        self.assertEqual([f"TS{n}" for n in range(1, 10)], re.findall(r"^\*\*(TS\d+),", source, re.M))
+        self.assertEqual([f"TC{n}" for n in range(1, 13)], re.findall(r"^\| (TC\d+), ", source, re.M))
+        matrix = source.split("\n## Falsification matrix", 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in matrix.splitlines() if re.match(r"\| \d\. ", line)]
+        self.assertEqual(9, len(rows))
+        self.assertTrue(all(row.count(" | ") == 5 for row in rows))
+        page = "docs/rcds-013-expansion-preliminary-definitions.html"
+        assert_internal_links_resolve(self, self.out, page)
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn("rcds-013-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
+
 
 if __name__ == "__main__":
     unittest.main()
