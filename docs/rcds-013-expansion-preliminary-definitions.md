@@ -47,6 +47,8 @@ $T$ is partial as a map on all state-token pairs. An inadmissible token is not a
 | Pointed observation | $O_h(S')$: the elements $u\preceq h$, their inherited order and the mark $h$, as in D8 of the existing packet | The same, and everything not at or below $h$ |
 | Augmented | One of the above with a listed extra item | Everything not listed |
 
+For GD, named and unnamed state comparisons use the directed generator graph, including redundant arcs. Order-only readings first take its closure. Pointed readings here use isomorphisms preserving the mark. A history augmented with extra information yields a joint reading of the final observation and the supplied information.
+
 The extra items used below are: a promise that at least one step occurred; the number of steps $n$; a reading $\alpha(S_0)$ of the start; and, as a control only, the event list. The mark $h$ is supplied from outside.
 
 ## Models
@@ -111,7 +113,9 @@ This is not a model on orders. $\{(a,b),(b,c)\}$ and $\{(a,b),(b,c),(a,c)\}$ gen
 - **Detector.** For an origin class $O$ and access $\alpha$, a map $d$ from readings to $\{0,1\}$. It is *sound* when $d(\alpha(S'))=1$ implies that every history from $O$ whose final state has that reading contains at least one step. It is *complete* when it returns 1 at every reading where that holds.
 - **Decoder.** A map from readings to starts, tokens or histories. It is correct on a stated domain when it returns the true value for every history in that domain.
 
-The five predicates that #318 separates have these typed forms. A history is *compatible* with a reading $v$ when it starts in $O$ and its final state has reading $v$.
+Restrict detector and decoder domains to attainable readings. For augmented access, compatibility requires agreement with every supplied item, including any promise. A step counts even when it is a no-op.
+
+The five predicates that #318 separates have these typed forms. A history is *compatible* with a reading $v$ when it starts in $O$ and its full reading is $v$.
 
 | Predicate at a reading $v$ | Meaning |
 | --- | --- |
@@ -125,7 +129,7 @@ The five predicates that #318 separates have these typed forms. A history is *co
 
 These are short arguments, *derived from local definitions*, provisional and not independently reviewed. They are not accepted results.
 
-**TS1, detection depends on the origin class.** For a reading $v$ of a reachable state, change is detectable exactly when $v\notin\alpha(O)$. If $v=\alpha(S_0)$ with $S_0\in O$, the empty history from $S_0$ is compatible. If not, no empty history is compatible. The only sound and complete detector is therefore “$v\notin\alpha(O)$”. With $O=\Sigma$ nothing is ever detectable, in any model. Under labeled access, detectable change is also net change, $S'\ne S_0$ for every compatible history; it need not be change of isomorphism type (TC4).
+**TS1, detection depends on the origin class.** For access $\alpha$ depending only on the final state and a reachable reading $v$, change is detectable exactly when $v\notin\alpha(O)$. If $v=\alpha(S_0)$ with $S_0\in O$, the empty history from $S_0$ is compatible. If not, no empty history is compatible. The only sound and complete detector is therefore “$v\notin\alpha(O)$”. With $O=\Sigma$ nothing is ever detectable, in any model under this access. For augmented access, exclude instead the joint readings of empty histories from $O$. For example, a positive supplied count rules out every empty history even for unrestricted starts. Under labeled access, detectable change is also net change, $S'\ne S_0$ for every compatible history; it need not be change of isomorphism type (TC4).
 
 **TS2, preserved quantities detect nothing.** If $I$ is an invariant and the decoder reads only $I(S')$, then $I(S')=I(S_0)\in I(O)$, and TS1 applies. This holds for every $O$. A monotone quantity can detect change: if $m$ falls by exactly one at each step and $m=k$ on all of $O$, then $k-m(S')$ is the number of steps. The evidence then comes from knowing $k$.
 
@@ -140,13 +144,13 @@ In each case the start is $R^{+}$. Part 1 is the definition read backwards. For 
 
 **TS5, RD never reveals its last event.** Let access be the labeled result, with $O=\Sigma$ and a promise that at least one step occurred. If $R$ is a total order, no step leads to it. Otherwise at least two starts and two tokens are possible. *Argument.* Take incomparable $x,y$ and put $R_1=\langle R\cup\{(x,y)\}\rangle$ and $R_2=\langle R\cup\{(y,x)\}\rangle$. From $R_1$, covering pairs outside $R$ can be removed one at a time (H3), staying an order that contains $R$, until one pair outside $R$ is left. That pair is a possible last token. The same holds for $R_2$. The two pairs differ, because a pair $(u,v)$ in both $R_1$ and $R_2$ but not in $R$ would have $u\preceq x$ and $x\preceq v$, hence $u\prec v$ in $R$ already.
 
-**TS6, CD results differ in what they reveal.** With the access of TS5, three cases occur:
+**TS6, CD results differ in what they reveal.** First classify labeled results with unrestricted starts before imposing the promise in TS5. Three cases occur:
 
-- *No possible last step.* $a\prec b$, $a\prec c$ on three elements. Relating $b$ and $c$ either way destroys a covering pair, so by TS3 no CD step ends here. If CD is the only rule, the history is empty.
+- *No possible last step.* $a\prec b$, $a\prec c$ on three elements. Relating $b$ and $c$ either way destroys a covering pair, so by TS3 no CD step ends here. Only the empty CD history fits, so the promise would be inconsistent.
 - *Exactly one.* $a\prec b\prec c$ and $a\prec d$ on four elements. By TS3 the pairs $(b,d)$ and $(c,d)$ destroy the cover $(a,d)$, and $(d,b)$ destroys $(a,b)$. Only $(d,c)$ remains. So the start had $a$ below $b$ and $d$, and both below $c$, and the last token was $(d,c)$.
 - *Several.* Two unrelated elements: the token was $(a,b)$ or $(b,a)$.
 
-The second case recovers an event and its start from the final state and the promise. Without the promise, TS1 applies and nothing is detected.
+The second case recovers the last event and its immediate predecessor given the promise. Here that predecessor is also the initial state. Its only incomparable pair is $b,d$, and either orientation destroys a cover from $a$ by TS3. Without the promise, TS1 applies and nothing is detected.
 
 **TS7, visibility from a marked element.** For a CD, RD or SD step deleting $(x,y)$, $O_h$ changes exactly when $y\preceq h$ in the start. If $y\preceq h$, the pair $(x,y)$ was in the reading and is not afterwards. If not, no relation at or below $h$ uses $(x,y)$ in its generation, so all of them remain. For RW, it is sufficient for no change that neither $y\preceq h$ in $S$ nor $v\preceq h$ in $S_p$. A necessary condition was not worked out.
 
@@ -165,7 +169,7 @@ Only listed relations and their consequences hold.
 | TC3, distinct starts, same endpoint | CD: the chain $a\prec b\prec c$ without $(a,b)$, and $a\prec c$, $b\prec c$ without $(a,c)$, both give $b\prec c$. The starts are not isomorphic. RW on $\{a,b,c\}$: $a\prec b$ and $b\prec c$ can both become $a\prec c$ | “The endpoint records the start” |
 | TC4, changed but isomorphic | RW on $\{a,b,c\}$: $a\prec b$ becomes $a\prec c$ | “A change of state is a change of type” |
 | TC5, change invisible at a horizon | Delete $(b,c)$ from $a\prec b\prec c$. $O_b$ is unchanged in CD and RD. $O_c$ becomes $c$ alone in CD and $a\prec c$ in RD | “Every element sees every change” |
-| TC6, non-isomorphic changes, same invariant value | CD on a four-element chain: deleting an end pair leaves chains of one and three elements; deleting the middle pair leaves two chains of two. Both results have two covering pairs | “Equal cover counts mean equal changes” |
+| TC6, non-isomorphic changes, same invariant value | In cover-preserving RW (TS8), start at $a\prec b\prec c$. Replace $(b,c)$ by $(a,c)$ or by $(c,a)$. Both moves preserve $(a,b)$ and the invariant cover count of two. The first result has two maximal elements and the second has one | “Equal cover counts mean equal changes” |
 | TC7, type changes, quantity does not | RW: $a\prec b\prec c$ becomes $a\prec b$, $a\prec c$ when $(b,c)$ is replaced by $(a,c)$. Both have two covering pairs | “A constant quantity means no change” |
 | TC8, constant on all states | $\lvert U\rvert$, in every model | “An invariant is a trace” |
 | TC9, step without net change | RW: replace $(a,b)$ by $(a,c)$, then $(a,c)$ by $(a,b)$ | “Same state, so nothing happened”, and recovery of the number of steps |
@@ -179,14 +183,14 @@ Only listed relations and their consequences hold.
 
 Suppose the decoder has $\alpha(S')$ and is also given $\alpha(S_0)$.
 
-- The reading $\alpha(S_0)$ is not a function of the final state. It is always a declared input, equivalent to replacing $O$ by the starts in $O$ that have this reading.
+- The reading $\alpha(S_0)$ need not be determined by the final state (TC3). It is always a declared input, equivalent to replacing $O$ by the starts in $O$ that have this reading.
 - It is *informative side information* at a final reading $v$ exactly when $\alpha(S_0)$ takes more than one value over the histories compatible with $v$. If it takes one value, for example because $O$ has a single member, the decoder could already compute it.
 - If $\alpha(S_0)\ne\alpha(S')$, a step certainly occurred. This is a comparison of two supplied readings, not evidence kept by the final state.
-- If the readings are equal, nothing follows. The history may be empty, invisible at that access (TC5) or self-cancelling (TC9).
+- Equal readings alone cannot certify a step. For labeled CD, RD or SD they force an empty history because every step strictly decreases the relation count. The history may be empty, invisible at that access (TC5) or self-cancelling (TC9).
 
 ## Falsification matrix
 
-Each row is a claim someone might make. *Refuted* names a counterexample, and *holds* names the argument. In rows 3 to 8 the decoder reads labeled states. Rows 3 to 5 use $O=\Sigma$. GD is read through its order $\langle E\rangle$ in rows 1 and 2 and through $E$ in the others.
+Each row is a claim someone might make. *Refuted* names a counterexample, and *holds* names the argument. In rows 3 to 8 the decoder reads labeled states. Rows 3 to 5 use $O=\Sigma$. GD is read through its order $\langle E\rangle$ in rows 1 and 2, through $E$ in rows 3 to 8 and through the pointed observation of its order in row 9.
 
 | Claim | CD | RD | RW | SD | GD (control) |
 | --- | --- | --- | --- | --- | --- |
@@ -259,5 +263,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 ## Revision and attribution
 
 - 2026-12-24: First version. The question, model families, required examples and acceptance criteria come from #318 and #319, which OpenAI ChatGPT drafted at the maintainer's request. The definitions, statements, controls, matrix, drafting check and recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): This revision supersedes the TC6 witness in [the initial draft](https://github.com/cdcavell/RCDS/blob/11c97b5ad44c7c317f4fb2dce93c1015613ac8ef/docs/rcds-013-expansion-preliminary-definitions.md). The two CD deletions gave equal counts, but each reduced the count from three to two (TS4). The replacement uses the invariant of restricted RW. Also clarified access, empty histories, TS6 and equal readings.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
