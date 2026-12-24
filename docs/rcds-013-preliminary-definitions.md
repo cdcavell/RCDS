@@ -2,7 +2,7 @@
 
 **Phase 0A definitions and target for audit — 2026-12-23.** Lifecycle: **Planned**. Review: **not independently reviewed**. Parent [#292](https://github.com/cdcavell/RCDS/issues/292); this phase [#293](https://github.com/cdcavell/RCDS/issues/293). Packet version 2. The maintainer instructed this phase on 2026-12-23. This is a planning record, not an authoritative investigation record or a mathematical finding.
 
-**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. The sections before Phase 0B are the Phase 0A record as merged.
+**Current checkpoint:** the maintainer chose to revise the first target before any source search. The [revised target](#revised-bounded-target) asks when distinct realization histories share the same endpoints and which structural information tells them apart. The maintainer [approved it for the source audit](#decision-gate) in #294 on 2026-12-23. That is not a selection for reproduction or an activation. Draft arguments for it are recorded, and so is the concern that it may still be elementary. [Phase 0B](#phase-0b-source-audit-and-target-recommendation-issue-294) (#294, dated 2026-12-23) reports that audit: a checked source, Bouc (2013), covers the exact class, parts 1 to 4 of the revised target were not found in the passages checked, and a bounded part of Bouc's paper is recommended as the single reproduction target. The maintainer first had Dean and Keller (1968) and Avann (1972) read; the revised target was not found there either. The maintainer then chose [Revise/defer](#maintainer-decision-revisedefer-issue-294): no target is selected and nothing is activated. [Phase 0C](#phase-0c-outcome-induced-structural-change-issue-295) (#295, dated 2026-12-23) then works out, for planning only, when a realized outcome changes the structure; the target and activation that #295 depends on are still missing. [Phase 0D](#phase-0d-recovery-of-the-original-the-outcome-and-their-traces-issue-296) (#296, dated 2026-12-23) asks, on the same planning-only basis, what the result alone recovers about the original, the outcome and their traces. The sections before Phase 0B are the Phase 0A record as merged.
 
 ## Question and limits
 
@@ -591,6 +591,181 @@ Classes are those of the [research methodology](research-methodology.md#claim-cl
 
 **State after this section.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #296 to #300 are not authorized. #295 is answered on this planning basis only; its dependency on a target and activation was not met. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
 
+## Phase 0D: recovery of the original, the outcome and their traces (issue #296)
+
+**Date:** 2026-12-23. **Planning only; not independently reviewed.** The maintainer instructed work on [#296](https://github.com/cdcavell/RCDS/issues/296) on 2026-12-23, after [PR #305](https://github.com/cdcavell/RCDS/pull/305) merged.
+
+**Dependency not met.** #296 depends on the prior applicable phases, and no target has been selected or activated: [Revise/defer](#maintainer-decision-revisedefer-issue-294) stands. The maintainer had chosen planning only for #295. This section reads the instruction for #296 on the same basis and says so here because the choice was not restated. It uses D1 to D7 as merged, creates no proof obligation, selects neither $B_{13}$ nor $Q_{13}$ and authorizes nothing in #297 to #300.
+
+**Result in brief.**
+
+- **The result alone never identifies the original**, and never shows whether anything changed. Every result can also come from an identity step (M1, M3).
+- If it is also known that the structure changed, the original and the outcome are recoverable **exactly when the result has a single related pair** (M3).
+- Up to renaming, with change known, the type of the original, the outcome and the two together are recoverable under one and the same condition: **the symmetries of the result carry any covering pair to any other** (M4).
+- Some facts about the original survive even when neither the original nor the outcome can be recovered (M5, M6). Recovering a property and recovering an event are different things.
+- The arguments are short and elementary. M3 mostly completes H4 and H5, so the [concern that the topic is an exercise](#stop-gate-and-recommendation) is not reduced.
+
+### The forward map and what recovery means
+
+Fix the finite carrier $U$. The forward map is $T$ of D4 on its domain of admissible pairs $(S,r)$. Its *fibre* over $R$ is the set of admissible pairs with $T(S,r)=R$. A *source* of $R$ is the first entry of a member of its fibre. The *change part* of the fibre keeps the members with $S\ne R$.
+
+By D7, a quantity $q$ is recoverable at $R$ when $q$ is constant, up to the stated comparison, on the part of the fibre that agrees with everything supplied. Reconstructing the whole pair is injectivity of $T$ up to that comparison. Three questions are kept apart:
+
+1. *Knowing the result.* $R$ is given. This says nothing yet about $S$.
+2. *Knowing the source.* All members of the fibre have the same $S$, or isomorphic ones.
+3. *Knowing the event.* All members have the same token $r$, or tokens matched by a symmetry of $R$.
+
+**Notation.** $m$ is the number of related pairs of $R$ and $K(R)$ is the set of its covering pairs. For $k\in K(R)$, let $G_k$ be the order generated by the other covering pairs, $K(R)\setminus\{k\}$. A *cover chain* from $u$ to $v$ is a sequence from $u$ to $v$ in which each step is a covering pair of $R$.
+
+### Information-access inventory
+
+Every decoder knows D1 to D6, the carrier and that exactly one admissible realization took place. Anything else is side information and is counted. The conditions are for a result with $m\ge1$; by M1 no other result occurs.
+
+| Access | Side information counted | Original $S$ | Outcome $r$ | Whether it changed |
+| --- | --- | --- | --- | --- |
+| A2, named result | None | Never | Exactly when $m=1$ | Never |
+| A2 with change known | “The structure changed” | Exactly when $m=1$ | Exactly when $m=1$ | Supplied |
+| A1, unnamed result | None | Never, even its type | Up to symmetry, exactly under the condition of M4 | Never |
+| A1 with change known | “The structure changed” | Its type, exactly under the condition of M4 | Up to symmetry, under the same condition | Supplied |
+| A3, known original | $S$ | Supplied | Exactly when $S\ne R$ or $m=1$ | Always |
+| A4, known outcome | $r$ | Exactly when $r$ is not a covering pair of $R$; then $S=R$ | Supplied | Under the same condition |
+| A4 with change known | $r$, then necessarily a covering pair, and “the structure changed” | Exactly when $G_r=R\setminus\{r\}$ | Supplied | Supplied |
+| A6, event log | A record of $r$ | As in A4. A log of the token does not by itself give the original | Supplied | As in A4 |
+| A5, horizon | A declared $h$ | Not examined; [#297](https://github.com/cdcavell/RCDS/issues/297) | Not examined | Not examined |
+
+Not supplied in any row unless named there: an event number, a time, provenance, a mark, or element names that encode any of these. A promise about the original, for example that it had no relations, is also side information (Z8).
+
+### Recovery propositions
+
+**M1, the fibre.** A result $R$ occurs exactly when $m\ge1$. Its fibre consists of the $m$ identity members $(R,p)$, one for each related pair $p$ of $R$, and the change part. The change part is never empty, and its tokens are exactly the covering pairs of $R$. Restricted to steps that change the structure, $T$ is injective on a carrier of $n$ elements exactly when $n\le2$. Without that restriction it is injective only for $n=1$, where its domain is empty.
+
+*Proof.* The result of a token contains that token, so $m\ge1$. If $p$ is related in $R$, then $T(R,p)=R$ by H1, and no unrelated token leaves $R$ unchanged. H2 and H3 give the tokens of the change part, and a finite order with a related pair has a covering pair. For $n=2$ the two genuine changes have different results, while E1 and E5 collide once identity steps are allowed. For $n\ge3$, E2 and E3 collide, with any further elements left unrelated. ∎
+
+**M2, all sources for a given outcome.** Let $k=(x,y)\in K(R)$.
+
+1. The sources $S\ne R$ with $T(S,k)=R$ are exactly the strict orders $S$ with $G_k\subseteq S\subseteq R\setminus\{k\}$. Both ends are such orders.
+2. So $R$ and $k$, with change known, fix the source exactly when $G_k=R\setminus\{k\}$.
+3. That holds exactly when every element covered by $x$ has a cover chain to $y$ that avoids $k$, and $x$ has a cover chain avoiding $k$ to every element that covers $y$. In particular it holds whenever no chain of $R$ has three elements.
+
+*Proof.* Part 1: let $S\ne R$ and $T(S,k)=R$. Then $S\subseteq R$ and $k\notin S$. A covering pair of $R$ other than $k$ must already be in $S$: by D4 every new pair other than $k$ has an element strictly between its ends in $R$. So $S$ contains $G_k$. Conversely, let $S$ be an order between the two. Then $k$ is admissible, since $R$ does not relate $y$ to $x$. The result contains all of $K(R)$, so it contains $R$, and by V1 it is contained in $R$. The upper end is an order by H3, and the lower end by definition. Part 2 follows. For part 3, the condition is necessary because the pairs it names lie in $R\setminus\{k\}$. For sufficiency take $(u,v)\in R\setminus\{k\}$. If not both $u\preceq x$ and $y\preceq v$ in $R$, no cover chain from $u$ to $v$ uses $k$. Otherwise suppose $u\prec x$. Choose $u'$ covered by $x$ with $u\preceq u'$. Go from $u$ to $u'$, from $u'$ to $y$ by assumption, and from $y$ to $v$. The first and last parts avoid $k$, because all their elements lie strictly below $x$, or at or above $y$. If $u=x$, then $y\prec v$, and the argument is the same with an element that covers $y$. ∎
+
+**M3, named recovery.** The A2, A3 and A4 rows of the inventory hold.
+
+*Proof.* *A2.* By M1 both $R$ and some $R\setminus\{k\}$ are sources, so neither $S$ nor the fact of change is determined. The possible tokens are all $m$ related pairs. *A2 with change known.* If $m=1$, the only source is the order with no relations and the token is the one pair. If $m\ge2$, there are at least two covering pairs, because a single one generates only itself. Both are possible tokens, and $R\setminus\{k\}$ differs for different $k$. *A3.* If $S\ne R$, use H5. If $S=R$, every related pair is possible. *A4.* If $r$ is not covering in $R$, M1 leaves only $S=R$. If it is, both $R$ and $R\setminus\{r\}$ are sources. With change known, use M2. ∎
+
+**M4, unnamed recovery.** Suppose the structure is known to have changed, and compare by isomorphism as in D5. The following are equivalent for a result $R$:
+
+1. the isomorphism type of the original is recoverable;
+2. the pair $(S,r)$ is recoverable up to isomorphism;
+3. the symmetries of $R$ carry any covering pair of $R$ to any other.
+
+When they hold, no chain of $R$ has three elements.
+
+*Proof.* Write $d(v)$ for the number of elements before $v$ in $R$, and $e(v)$ for the number after it.
+
+(1 implies 3) By M2 every $R\setminus\{k\}$ is a source, so these orders are all isomorphic. Removing $k=(x,y)$ lowers $\sum_v d(v)^2$ by $2d(y)-1$, so $d(y)$ is the same for every covering pair. Dually, $e(x)$ is the same for every covering pair. If $u,x,y$ were successive elements of a cover chain, then $d(x)<d(y)$, although $(u,x)$ and $(x,y)$ are both covering. So no chain has three elements, every related pair is covering, every element with a predecessor has the same number $d$ of them, and every element with a successor has the same number $e$. Let $\phi$ be an isomorphism from $R\setminus\{k\}$ to $R\setminus\{l\}$, with $l=(x',y')$. If $d\ge2$, then $y$ is the only element with exactly $d-1$ predecessors, and likewise $y'$, so $\phi(y)=y'$. If $d=1$, removing the pair leaves $y$ unrelated to everything, and likewise $y'$. The same holds for $x$, $x'$ and $e$. Unrelated elements can be exchanged freely without affecting an isomorphism, so $\phi$ can be adjusted on them to give $\phi(x)=x'$ and $\phi(y)=y'$. Then $\phi$ carries $k$ to $l$ and is a symmetry of $R$.
+
+(3 implies 2) Symmetries preserve $d$, so $d(y)$ is again the same for every covering pair and, as above, no chain has three elements. By M2 the only source for $k$ is $R\setminus\{k\}$. A symmetry carrying $k$ to $l$ carries $(R\setminus\{k\},k)$ to $(R\setminus\{l\},l)$. (2 implies 1) is immediate. ∎
+
+*The A1 rows.* Without knowing that a change occurred, the type of the original is never recoverable, because $R$ and $R\setminus\{k\}$ have different numbers of related pairs. The outcome is then recoverable up to a symmetry of $R$ exactly when the symmetries carry any related pair to any other. This is condition 3 again: symmetries carry covering pairs to covering pairs, and under condition 3 every related pair is covering.
+
+**M5, relations that certainly survive from the original.** Let $u\prec v$ in $R$. Then $(u,v)$ is related in every source of $R$ if and only if no covering pair lies on every cover chain from $u$ to $v$. A covering pair is never certain. Conversely, a pair not related in $R$ is related in no source. If $m\ge2$, every related pair of $R$ is related in some source even when a change is known.
+
+*Proof.* By M2 the pair is in every source exactly when it is in every $G_k$ (the source $R$ always contains it). It is in $G_k$ exactly when some cover chain from $u$ to $v$ avoids $k$. The only cover chain between the ends of a covering pair is the pair itself. Sources are contained in $R$. If $m\ge2$, choose a covering pair $k\ne(u,v)$; then $R\setminus\{k\}$ contains $(u,v)$. ∎
+
+**M6, invariants read from the result.** For every source $S$ of $R$:
+
+| Property of the original | What the result fixes | Status |
+| --- | --- | --- |
+| Carrier and number of elements | Its exact value | Preserved and recoverable |
+| Unrelated pairs of $R$ | They were unrelated in $S$ | Recoverable |
+| Pairs that satisfy M5 | They were related in $S$ | Recoverable |
+| Whether a covering pair of $R$ was already related | Nothing without side information | Erased; with change known, fixed only when $m=1$ |
+| Number of related pairs | At most $m$. With change known, from the smallest $\lvert G_k\rvert$ to $m-1$ | Conditionally recoverable |
+| Height $h$ (as in V4) | $h(R)\le2h(S)$ and $h(S)\le h(R)$ | Bounded; each end is attained |
+| Width $w$ (as in V4) | $w(R)\le w(S)\le2w(R)$ | Bounded; each end is attained |
+| Components of the comparability graph | The number in $R$, or one more | Bounded; both occur |
+| Minimal elements | Those of $R$, with at most one more | Bounded; both occur |
+| Covering pairs of $S$ | Not fixed: a pair covering in $S$ may be non-covering in $R$ (V4) | Erased in general |
+
+*Proof.* The first three rows are V4, D4 and M5. *Fourth row:* for a covering pair $k$, the sources $R$ and $R\setminus\{k\}$ disagree. With change known and $m\ge2$, M5 gives a changed source containing $k$, and $R\setminus\{k\}$ lacks it. *Related pairs:* M2. *Height and width:* one direction is V4. Let $r=(x,y)$ and split any subset of $U$ into the part in $\mathord{\downarrow}x$ and the rest. No new pair has both ends in the same part: a new pair $(u,v)$ has $u\preceq x$, and $v\preceq x$ would give $y\preceq v\preceq x$. So a chain of $R$ splits into two chains of $S$, and an antichain of $S$ splits into two antichains of $R$. The identity source attains equality. For the other ends, a chain of $2j$ elements cut at its middle covering pair has the source $G_k$, two separate chains of $j$ elements. For width, let $u_1,\ldots,u_w$ lie before $x$, $x$ before $y$, and $y$ before $v_1,\ldots,v_w$, with everything this forces. The width is $w$, and for $k=(x,y)$ the source $G_k$ leaves all $u_i$ and $v_j$ pairwise unrelated. *Components and minimal elements:* V4, part 3; Table 1 shows both cases. ∎
+
+### Table 1: every way to reach the three-element chain
+
+$R$ is the chain $a\prec b\prec c$ with $a\prec c$, so $m=3$ and $K(R)=\{(a,b),(b,c)\}$. By M1 and M2 its fibre has exactly seven members, which can be checked by hand from D4.
+
+| Original $S$ | Outcome $r$ | Changed | Type of $S$ | Components of $S$ | Minimal elements of $S$ |
+| --- | --- | --- | --- | --- | --- |
+| Chain | $(a,b)$ | No | Chain | 1 | $a$ |
+| Chain | $(b,c)$ | No | Chain | 1 | $a$ |
+| Chain | $(a,c)$ | No | Chain | 1 | $a$ |
+| $b\prec c$ | $(a,b)$ | Yes | One pair and a separate element | 2 | $a,b$ |
+| $a\prec c$, $b\prec c$ | $(a,b)$ | Yes | Two elements before one | 1 | $a,b$ |
+| $a\prec b$ | $(b,c)$ | Yes | One pair and a separate element | 2 | $a,c$ |
+| $a\prec b$, $a\prec c$ | $(b,c)$ | Yes | One element before two | 1 | $a$ |
+
+This one result has four original types, three possible outcomes, and both answers to “did it change?”. If the outcome $(a,c)$ is known, the original is recovered: it was the chain.
+
+### Table 2: collisions and recovery controls
+
+| Witness | Case | What it shows | Classification |
+| --- | --- | --- | --- |
+| Z1, change not visible | Result $a\prec b$, from itself or from no relations, both with $r=(a,b)$ | Same result and same outcome, different originals. The event is recoverable from $R$ and the original is not | Counterexample to “recovering the outcome recovers the original” |
+| Z2, different outcomes | $a\prec b$ with $(b,c)$; $b\prec c$ with $(a,b)$ (E2, E3) | Same result. The originals are isomorphic, but no isomorphism matches the tokens | Counterexample to “equal results and isomorphic originals mean the same event” |
+| Z3, different originals | $a\prec b$ with $(b,c)$; $a\prec b$, $a\prec c$ with $(b,c)$ (E2, E4) | Same result and outcome, change known, originals not isomorphic | Counterexample to recovery under A4 with change known |
+| Z4, positive control | No relations with $(a,b)$, change known (E5) | $m=1$: original and outcome both recovered | Example, derived from local definitions |
+| Z5, positive only up to symmetry | Result $a\prec b$, $c\prec d$, change known | The type of the original is certain (one pair and two separate elements), and the outcome is fixed up to symmetry. By name there are two answers for each | Example, derived from local definitions |
+| Z6, property without event | Result $a\prec b\prec d$, $a\prec c\prec d$, with $a\prec d$ | By M5, $a\prec d$ certainly held in the original. All four covering pairs remain possible outcomes, and even the type of the original is open | Counterexample to “recovering a property of the original recovers the event” |
+| Z7, symmetry fails | Result $a\prec b$ with $c\prec d$, $c\prec e$, change known | No chain has three elements, but removing $(a,b)$ or $(c,d)$ leaves different types. The last statement of M4 is not a sufficient condition | Counterexample to the converse of that statement |
+| Z8, promise about the original | As Z1, with the promise that the original had no relations | Everything is recovered, because the promise supplies $S$. This is A3 in other words | Control for hidden side information |
+| Z9, mark or log | N1 and N6 | The outcome is read from the mark, not from the structure | Control for hidden side information |
+
+### Property recovery and event identity
+
+| | Outcome recovered | Outcome not recovered |
+| --- | --- | --- |
+| Original recovered | Z4 | Identity step with $S=R$ known and $m\ge2$ (A3) |
+| Original not recovered, but some of its relations certain | None: when the result fixes the outcome, by name or up to symmetry, every related pair is covering, and M5 then makes none certain | Z6 |
+| Original not recovered, no relation certain | Z1 | Two separate pairs by name (Z5) |
+
+In the top right cell the original is supplied and not recovered from the result. By M3 the two always go together when only $R$ and the fact of change are known by name, and by M4 also up to renaming. They come apart when the fact of change is not known (Z1), or when only some property of the original is asked for (Z6).
+
+**No memory claim.** That two results differ, or that a pair satisfies M5, is a statement about which inputs are compatible with an output under a known rule. It does not say that the structure stores, represents or has access to its past, and nothing here speaks of an internal observer. Access from a horizon belongs to #297 and the order of several steps to #298.
+
+### Coordination with earlier records
+
+- [RCDS-006](investigations/RCDS-006.md) also reads failure of recovery from two inputs with one output. Its linear maps and kernels are not used, and review #89 stays open.
+- [RCDS-011](rcds-011-preliminary-definitions.md) uses the same wording for identifiability. Its views, roots and acyclicity candidate are not used.
+- [RCDS-012](rcds-012-preliminary-definitions.md) warns that a datum sufficient for the answer may simply carry it. Supplying $r$ or $S$ is that case, and it is counted above. The fact of change alone is not sufficient when $m\ge2$. C0 there is unchanged.
+
+### Claims of Phase 0D and their classification
+
+All are provisional.
+
+| Claim | Class | Basis and limit |
+| --- | --- | --- |
+| M1 and M3 | Derived from local definitions | Assemble H1 to H5. The covering-pair removal in H3 is Bouc's Lemma 3.4(1), an established result |
+| M2 | Derived from local definitions | The closure formula is Dean and Keller, Lemma 1.2. The interval of sources was not located in the passages checked in Phase 0B, which were not searched again for it |
+| M4 | Derived from local definitions | Finite carriers only. No source search was made. Similar questions about deleting one edge from a graph are likely to have a literature, and none was opened |
+| M5 and M6 | Derived from local definitions | Elementary consequences of M2 and V4. No source search was made |
+| Z1 to Z3, Z6, Z7 | Counterexample | Each is stated in full |
+
+**Not claimed.** No novelty is claimed. Nothing here is about spacetime, physical causation, time, memory or agency. Infinite carriers and other rules are not covered.
+
+**Drafting check, not evidence.** The drafting assistant ran a throwaway C# enumeration. On every strict order on one to five named elements (62,058 admissible cases) it compared the fibres in M1, the source intervals and the test in M2, the A2 rows of M3, the equivalence of 2 and 3 in M4, the certain pairs in M5 and the height, width and component bounds in M6 with direct computation. It also compared conditions 1 and 3 of M4 on every isomorphism type with two to eight elements (16,999 types at eight). It found no disagreement. The A3 and A4 rows, the A1 rows without knowledge of change and the minimal-element bound were not computed separately. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#299](https://github.com/cdcavell/RCDS/issues/299).
+
+### Answers to the tasks of #296
+
+| Task | Answer |
+| --- | --- |
+| Forward map; reconstruction as injectivity up to equivalence; knowing the result against knowing the source | The forward map section, M1, M3 and M4 |
+| Collision witnesses and positive controls | Tables 1 and 2 |
+| Preserved, erased and conditionally recoverable invariants; side information counted | M5, M6 and the access inventory |
+| Structural property against event identity | M4, Z1, Z5, Z6 and the comparison above |
+| Reproduction | **None attempted.** No target is selected |
+
+**State after Phase 0D.** RCDS-013 stays Planned and not independently reviewed. No target is selected, nothing is activated, and #297 to #300 are not authorized. #296 is answered on this planning basis only. All earlier dispositions, the seven mathematical and four methodology reviews, #207 and the deferred publication steps are unchanged.
+
 ## Revision and attribution
 
 - 2026-12-23: Packet version 1. The question, boundary and task list come from #292 and #293. The definitions, target, examples, controls, hand observations and recommendation were drafted with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -609,4 +784,6 @@ Classes are those of the [research methodology](research-methodology.md#claim-cl
 
 - 2026-12-23: Pre-merge review of Phase 0C (OpenAI Codex) clarified closure versus availability of further genuine changes, the scope of the boundary controls, and the hypotheses and finite-interval argument for one-step local finiteness. No target, activation or further phase is authorized by this review.
 
-**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C review was confined to the existing record and local arguments.
+- 2026-12-23: Phase 0D, under #296 on the maintainer's instruction and without a selected target or activation. M1 to M6, Tables 1 and 2 (Z1 to Z9), the access inventory and the drafting check were prepared with AI assistance (Anthropic Claude). Earlier sections are unchanged except the current-checkpoint paragraph and the review-status line.
+
+**Review status:** not independently reviewed. H1 to H7, J1 to J6, L1 and L2 were checked by AI assistants. V1 to V5, W1 to W9 and the local finiteness arguments were checked by the drafting and reviewing AI assistants. M1 to M6 and Z1 to Z9 were checked by the drafting AI assistant only. The Phase 0B pre-merge review rechecked the arXiv passages relevant to its local arguments; it did not reopen the Dean and Keller or Avann page images. Phase 0C review was confined to the existing record and local arguments.
