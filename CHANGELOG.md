@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-13] - 2026-12-23
+
+RCDS-013 completed Phases 0A–0H as planning work. The software includes a bounded C# specimen and a local Interactive Laboratory explorer for small finite orders. RCDS-013 remains Planned under Revise/defer, with no target selected or activated. Independent literature and methodology reviews are open for RCDS-013 (#315) and RCDS-012 (#312). RCDS-012 retains C0, no suitable bounded target. Release preparation was performed with AI assistance (OpenAI Codex) at the maintainer’s request.
+
 - Opened the independent literature and methodology review of RCDS-013 Phases 0A–0H under [#315](https://github.com/cdcavell/RCDS/issues/315), coordinated under #207. Added links to the review while retaining the Planned lifecycle and Revise/defer disposition. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
 
 - Corrected RCDS-012 review routing in the working-paper guide, roadmap, and laboratory guide. The open review is #312. C0 and the historical preprint and release snapshots are retained. Prepared with AI assistance (OpenAI Codex) at the maintainer's request.
