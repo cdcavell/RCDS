@@ -279,6 +279,19 @@ public sealed class HorizonTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => HorizonReading.Read(Order(3, "ab"), 0));
         Assert.Throws<ArgumentOutOfRangeException>(() => HorizonReading.Read(Order(3, "ab"), 8));
+        Assert.Throws<ArgumentOutOfRangeException>(() => HorizonReading.ReadFrom(Order(3, "ab"), 32));
+        Assert.Throws<ArgumentOutOfRangeException>(() => HorizonReading.ReadFrom(Order(3, "ab"), -1));
+    }
+
+    [Fact]
+    public void Unnamed_readings_do_not_encode_the_hidden_carrier()
+    {
+        HorizonReading full = HorizonReading.ReadFrom(Order(3, "ab ac bc"), 2);
+        HorizonReading partial = HorizonReading.ReadFrom(Order(5, "bc bd cd"), 3);
+
+        Assert.NotEqual(full, partial);
+        Assert.Equal(full.Unnamed(), partial.Unnamed());
+        Assert.NotEqual(full.Unnamed(), HorizonReading.ReadFrom(Order(5, "bd cd"), 3).Unnamed());
     }
 
     private static Dictionary<StrictOrder, HorizonReading> ReadAll(int size, int marks)

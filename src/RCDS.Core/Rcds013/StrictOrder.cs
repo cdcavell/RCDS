@@ -46,6 +46,9 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
     /// <summary>The bit that stands for the pair <c>(first, second)</c> on a carrier of <paramref name="size"/> elements.</summary>
     public static ulong Bit(int size, int first, int second)
     {
+        CheckSize(size);
+        CheckElement(size, first, nameof(first));
+        CheckElement(size, second, nameof(second));
         return 1UL << ((first * size) + second);
     }
 
@@ -163,6 +166,12 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
     /// <summary>The pairs of a bit set, in increasing order of the first and then the second entry.</summary>
     public static IReadOnlyList<ElementPair> PairsOf(int size, ulong code)
     {
+        CheckSize(size);
+        if (size * size < 64 && code >> (size * size) != 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(code), "The relation contains bits outside the carrier.");
+        }
+
         List<ElementPair> pairs = [];
         for (int u = 0; u < size; u++)
         {
@@ -181,13 +190,15 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
     /// <summary>Whether <paramref name="u"/> strictly precedes <paramref name="v"/>.</summary>
     public bool Precedes(int u, int v)
     {
+        CheckElement(Size, u, nameof(u));
+        CheckElement(Size, v, nameof(v));
         return (_future[u] & (1 << v)) != 0;
     }
 
     /// <summary>Whether <paramref name="u"/> precedes or equals <paramref name="v"/>.</summary>
     public bool PrecedesOrEquals(int u, int v)
     {
-        return u == v || Precedes(u, v);
+        return Precedes(u, v) || u == v;
     }
 
     /// <summary>Whether the pair is related.</summary>
@@ -206,12 +217,14 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
     /// <summary>The set of elements that precede or equal <paramref name="x"/>, as a bit set of elements.</summary>
     public int DownSet(int x)
     {
+        CheckElement(Size, x, nameof(x));
         return _past[x] | (1 << x);
     }
 
     /// <summary>The set of elements that <paramref name="y"/> precedes or equals, as a bit set of elements.</summary>
     public int UpSet(int y)
     {
+        CheckElement(Size, y, nameof(y));
         return _future[y] | (1 << y);
     }
 
@@ -326,10 +339,18 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
 
     /// <summary>
     /// The canonical form of the order together with a pair of distinct elements. Two such structures are isomorphic, by
-    /// one renaming that carries both the order and the pair (D5), exactly when the forms are equal.
+    /// one renaming that carries both the order and the pair (D5), exactly when the forms are equal on carriers of the
+    /// same size.
     /// </summary>
     public (ulong Code, ulong Pair) CanonicalCode(ElementPair pair)
     {
+        CheckElement(Size, pair.First, nameof(pair));
+        CheckElement(Size, pair.Second, nameof(pair));
+        if (pair.First == pair.Second)
+        {
+            throw new ArgumentException("The entries must be distinct.", nameof(pair));
+        }
+
         (ulong Code, ulong Pair) smallest = (ulong.MaxValue, ulong.MaxValue);
         foreach (int[] image in Permutations.All(Size))
         {
@@ -346,7 +367,7 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
     /// <summary>The renamings that leave the order unchanged.</summary>
     public IReadOnlyList<int[]> Symmetries()
     {
-        return [.. Permutations.All(Size).Where(image => RenameCode(image) == Code)];
+        return [.. Permutations.All(Size).Where(image => RenameCode(image) == Code).Select(image => (int[])image.Clone())];
     }
 
     /// <inheritdoc />
@@ -377,6 +398,12 @@ public sealed class StrictOrder : IEquatable<StrictOrder>
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(size, MaxSize);
+    }
+
+    private static void CheckElement(int size, int index, string parameterName)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index, parameterName);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, size, parameterName);
     }
 
     private ulong RenameCode(IReadOnlyList<int> image)

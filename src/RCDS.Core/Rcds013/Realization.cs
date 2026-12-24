@@ -10,7 +10,9 @@ public static class Realization
     public static bool IsAdmissible(StrictOrder original, ElementPair token)
     {
         ArgumentNullException.ThrowIfNull(original);
-        return token.First != token.Second && !original.Precedes(token.Second, token.First);
+        return token.First >= 0 && token.First < original.Size
+            && token.Second >= 0 && token.Second < original.Size
+            && token.First != token.Second && !original.Precedes(token.Second, token.First);
     }
 
     /// <summary>
@@ -53,6 +55,8 @@ public static class Realization
     /// <summary>Every ordered pair of distinct elements, in lexicographic order.</summary>
     public static IReadOnlyList<ElementPair> DistinctPairs(int size)
     {
+        ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, StrictOrder.MaxSize);
         List<ElementPair> pairs = [];
         for (int u = 0; u < size; u++)
         {

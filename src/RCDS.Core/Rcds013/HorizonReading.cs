@@ -48,35 +48,47 @@ public readonly record struct HorizonReading(int Size, int Marks, int Visible, u
     /// <summary>Reads a structure from one marked element, <c>O_h</c>.</summary>
     public static HorizonReading ReadFrom(StrictOrder structure, int mark)
     {
+        ArgumentNullException.ThrowIfNull(structure);
         ArgumentOutOfRangeException.ThrowIfNegative(mark);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(mark, structure.Size);
         return Read(structure, 1 << mark);
     }
 
     /// <summary>
     /// The reading up to renaming: the visible order, the marks inside it and the number of visible elements, minimized
-    /// over all renamings of the carrier.
+    /// over bijections of the visible carrier alone. Hidden elements and the full carrier size are not encoded.
     /// </summary>
     public (int VisibleCount, ulong Relation, int Marks) Unnamed()
     {
+        int visible = Visible;
+        int[] visibleElements = [.. Enumerable.Range(0, Size).Where(element => (visible & (1 << element)) != 0)];
+        int visibleCount = visibleElements.Length;
+        int[] localIndex = new int[Size];
+        for (int i = 0; i < visibleCount; i++)
+        {
+            localIndex[visibleElements[i]] = i;
+        }
+
+        IReadOnlyList<ElementPair> pairs = StrictOrder.PairsOf(Size, RelationCode);
         (int VisibleCount, ulong Relation, int Marks) smallest = (int.MaxValue, ulong.MaxValue, int.MaxValue);
-        foreach (int[] image in Permutations.All(Size))
+        foreach (int[] image in Permutations.All(visibleCount))
         {
             ulong relation = 0;
-            foreach (ElementPair pair in StrictOrder.PairsOf(Size, RelationCode))
+            foreach (ElementPair pair in pairs)
             {
-                relation |= StrictOrder.Bit(Size, image[pair.First], image[pair.Second]);
+                relation |= StrictOrder.Bit(visibleCount, image[localIndex[pair.First]], image[localIndex[pair.Second]]);
             }
 
             int marks = 0;
-            for (int h = 0; h < Size; h++)
+            for (int h = 0; h < visibleCount; h++)
             {
-                if ((Marks & (1 << h)) != 0)
+                if ((Marks & (1 << visibleElements[h])) != 0)
                 {
                     marks |= 1 << image[h];
                 }
             }
 
-            (int VisibleCount, ulong Relation, int Marks) candidate = (BitOperations.PopCount((uint)Visible), relation, marks);
+            (int VisibleCount, ulong Relation, int Marks) candidate = (visibleCount, relation, marks);
             if (candidate.CompareTo(smallest) < 0)
             {
                 smallest = candidate;

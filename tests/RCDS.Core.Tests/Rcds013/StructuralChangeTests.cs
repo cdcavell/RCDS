@@ -284,6 +284,34 @@ public sealed class StructuralChangeTests
         Assert.Throws<ArgumentOutOfRangeException>(() => RealizationCensus.Create(RealizationCensus.MaxSize + 1));
     }
 
+    [Fact]
+    public void Invalid_element_indices_cannot_alias_bits_on_the_carrier()
+    {
+        StrictOrder ab = Order(2, "ab");
+        ElementPair invalid = new(32, 1);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => StrictOrder.Bit(2, 32, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ab.Precedes(0, 33));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ab.PrecedesOrEquals(32, 32));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ab.DownSet(32));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ab.UpSet(-1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StrictOrder.PairsOf(2, 1UL << 4));
+        Assert.False(Realization.IsAdmissible(ab, invalid));
+        Assert.False(Realization.IsAdmissible(ab, new ElementPair(0, -1)));
+        Assert.Null(RealizationHistory.Compose(ab, invalid));
+    }
+
+    [Fact]
+    public void Returned_symmetries_do_not_allow_mutating_the_permutation_cache()
+    {
+        StrictOrder chain = Order(3, "ab ac bc");
+        int[] symmetry = Assert.Single(chain.Symmetries());
+        symmetry[0] = 1;
+
+        Assert.Equal(Enumerable.Range(0, chain.Size), Assert.Single(chain.Symmetries()));
+        Assert.Equal(chain.CanonicalCode(), chain.Rename([2, 1, 0]).CanonicalCode());
+    }
+
     private static bool InSameComponent(StrictOrder order, ElementPair pair)
     {
         int reached = 1 << pair.First;
