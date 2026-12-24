@@ -108,6 +108,20 @@ public static class LaboratoryLinks
     /// <summary>The shared RCDS-004 C# component on the default branch.</summary>
     public const string Rcds004Source = "https://github.com/cdcavell/RCDS/tree/main/src/RCDS.Core/Rcds004";
 
+    /// <summary>The RCDS-013 planning packet. RCDS-013 has no authoritative investigation record.</summary>
+    public const string Rcds013Packet = "https://github.com/cdcavell/RCDS/blob/main/docs/rcds-013-preliminary-definitions.md";
+
+    /// <summary>The issue that authorized the RCDS-013 planning explorer.</summary>
+    public const string Rcds013LaboratoryIssue = "https://github.com/cdcavell/RCDS/issues/300";
+
+    /// <summary>The shared RCDS-013 C# planning specimen on the default branch.</summary>
+    public const string Rcds013Source = "https://github.com/cdcavell/RCDS/tree/main/src/RCDS.Core/Rcds013";
+
+    /// <summary>Gets a link to a section of the RCDS-013 planning packet.</summary>
+    /// <param name="anchor">The GitHub heading anchor, without the leading <c>#</c>.</param>
+    /// <returns>The link.</returns>
+    public static string Rcds013Section(string anchor) => Rcds013Packet + "#" + anchor;
+
     /// <summary>Gets a link to a section of the RCDS-004 record.</summary>
     /// <param name="anchor">The GitHub heading anchor, without the leading <c>#</c>.</param>
     /// <returns>The link.</returns>

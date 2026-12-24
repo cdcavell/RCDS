@@ -4,6 +4,7 @@ using RCDS.Core.Rcds002;
 using RCDS.Core.Rcds003;
 using RCDS.Core.Rcds004;
 using RCDS.Core.Rcds007;
+using RCDS.Core.Rcds013;
 using RCDS.Web.Laboratory;
 using RCDS.Web.Models;
 
@@ -12,13 +13,14 @@ namespace RCDS.Web.Controllers;
 /// <summary>
 /// RCDS interactive laboratory: a landing page, the RCDS-001 guarded feedback explorer (issue #121), the RCDS-002 Freyd
 /// interval explorer (issue #140), the RCDS-004 finite causal-set explorer (issue #186), the RCDS-005 finite unfolding explorer (Stage 1, issue #93), the RCDS-006 joint
-/// observation explorer (Stage 3, issue #94), the RCDS-003 fixed-point explorer (Stage 4, issue #105) and the RCDS-007 relational-clock specimen.
+/// observation explorer (Stage 3, issue #94), the RCDS-003 fixed-point explorer (Stage 4, issue #105) the RCDS-007 relational-clock specimen
+/// and the planning-only RCDS-013 explorer (issue #300).
 /// </summary>
 /// <remarks>
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
 /// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>, <see cref="Rcds002Laboratory"/>, <see cref="Rcds004Laboratory"/>,
-/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/>, <see cref="Rcds003Laboratory"/> and <see cref="Rcds007RelationalClock"/>, which call RCDS.Core. The views only present
+/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/>, <see cref="Rcds003Laboratory"/>, <see cref="Rcds013Laboratory"/> and <see cref="Rcds007RelationalClock"/>, which call RCDS.Core. The views only present
 /// results.
 /// </remarks>
 [AllowAnonymous]
@@ -813,6 +815,146 @@ public sealed class LaboratoryController : Controller
         diagram = new IntervalDiagram(size0, size1, u!, v!);
         return true;
     }
+
+    /// <summary>Displays the planning-only RCDS-013 explorer overview.</summary>
+    /// <returns>The overview view.</returns>
+    [HttpGet("Rcds013")]
+    public IActionResult Rcds013() => View();
+
+    /// <summary>Single-step explorer: one realized outcome, its result, a horizon and what each access leaves open.</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds013/Realization")]
+    public IActionResult RealizationStep()
+    {
+        var form = new LaboratoryForm(Request.Query, ["size", "original", "outcome", "mark"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds013StepResult> { Form = form });
+        }
+
+        // Every other field is typed by the carrier, so it is parsed only once the size is accepted.
+        if (!form.TryChoice("size", "Number of elements", ["1", "2", "3", "4", "5"], out string sizeText))
+        {
+            form.Retain("original", "Original");
+            form.Retain("outcome", "Outcome");
+            form.Retain("mark", "Marked element");
+            return View(new LaboratoryPageViewModel<Rcds013StepResult> { Form = form });
+        }
+
+        int size = sizeText[0] - '0';
+        bool valid = TryReadOrder(form, "original", "Original", size, out Rcds013Order? original);
+        valid &= TryReadTokens(form, "outcome", "Outcome", size, out ElementPair[]? tokens);
+        valid &= form.TryParse(
+            "mark",
+            "Marked element",
+            (text, label, out value, out error) => Rcds013InputParser.TryParseElement(text, label, size, out value, out error),
+            out int mark);
+        if (valid && tokens!.Length != 1)
+        {
+            valid = false;
+            form.AddError("outcome", "Outcome must be exactly one pair, for example ab.");
+        }
+
+        if (valid && !Realization.IsAdmissible(original!.Order, tokens![0]))
+        {
+            valid = false;
+            form.AddError("outcome", NotAdmissible(tokens[0]) + " in the original.");
+        }
+
+        if (!valid)
+        {
+            return View(new LaboratoryPageViewModel<Rcds013StepResult> { Form = form });
+        }
+
+        Rcds013StepResult result = Rcds013Laboratory.Step(original!, tokens![0], mark);
+        return View(new LaboratoryPageViewModel<Rcds013StepResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds013Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    /// <summary>History explorer: a sequence of outcomes, its stages and what each access leaves open about it.</summary>
+    /// <returns>The explorer view.</returns>
+    [HttpGet("Rcds013/History")]
+    public IActionResult RealizationSequence()
+    {
+        var form = new LaboratoryForm(Request.Query, ["size", "start", "outcomes"]);
+        if (!form.Submitted)
+        {
+            return View(new LaboratoryPageViewModel<Rcds013HistoryResult> { Form = form });
+        }
+
+        if (!form.TryChoice("size", "Number of elements", ["1", "2", "3", "4"], out string sizeText))
+        {
+            form.Retain("start", "Start");
+            form.Retain("outcomes", "Outcomes");
+            return View(new LaboratoryPageViewModel<Rcds013HistoryResult> { Form = form });
+        }
+
+        int size = sizeText[0] - '0';
+        bool valid = TryReadOrder(form, "start", "Start", size, out Rcds013Order? start);
+        valid &= TryReadTokens(form, "outcomes", "Outcomes", size, out ElementPair[]? tokens);
+        RealizationHistory? history = valid ? ComposeHistory(form, start!.Order, tokens!) : null;
+        if (history is null)
+        {
+            return View(new LaboratoryPageViewModel<Rcds013HistoryResult> { Form = form });
+        }
+
+        Rcds013HistoryResult result = Rcds013Laboratory.History(start!, history);
+        return View(new LaboratoryPageViewModel<Rcds013HistoryResult>
+        {
+            Form = form,
+            Result = result,
+            Reproducibility = Rcds013Reproducibility.For(RequestFor(form), result),
+        });
+    }
+
+    private static RealizationHistory? ComposeHistory(LaboratoryForm form, StrictOrder start, ElementPair[] tokens)
+    {
+        if (tokens.Length > Rcds013Limits.MaxTokens)
+        {
+            form.AddError("outcomes", $"Outcomes has {tokens.Length} pairs; at most {Rcds013Limits.MaxTokens} are accepted.");
+            return null;
+        }
+
+        for (int i = 0; i < tokens.Length; i++)
+        {
+            if (RealizationHistory.Compose(start, tokens[..(i + 1)]) is null)
+            {
+                form.AddError("outcomes", $"Step {i + 1}: {NotAdmissible(tokens[i])} at that stage.");
+                return null;
+            }
+        }
+
+        RealizationHistory history = RealizationHistory.Compose(start, tokens)!;
+        int limit = Rcds013Limits.MaxTokensWithIdentityStep(start.Size);
+        if (!history.IsGenuine && history.Length > limit)
+        {
+            form.AddError(
+                "outcomes",
+                $"This sequence has a step that changes nothing. On {start.Size} elements such sequences were tested up to {limit} outcomes only, so longer ones are not accepted.");
+            return null;
+        }
+
+        return history;
+    }
+
+    private static string NotAdmissible(ElementPair token) =>
+        $"{Rcds013Laboratory.Pair(token)} is not admissible (D3), because {Rcds013Laboratory.Element(token.Second)} already precedes {Rcds013Laboratory.Element(token.First)}";
+
+    private static bool TryReadOrder(LaboratoryForm form, string field, string name, int size, out Rcds013Order? order) => form.TryParse(
+        field,
+        name,
+        (text, label, out value, out error) => Rcds013InputParser.TryParseOrder(text, label, size, out value, out error),
+        out order);
+
+    private static bool TryReadTokens(LaboratoryForm form, string field, string name, int size, out ElementPair[]? tokens) => form.TryParse(
+        field,
+        name,
+        (text, label, out value, out error) => Rcds013InputParser.TryParsePairs(text, label, size, out value, out error),
+        out tokens);
 
     private string RequestFor(LaboratoryForm form) =>
         Request.PathBase + Request.Path + QueryString.Create(form.Values.Select(pair => KeyValuePair.Create(pair.Key, (string?)pair.Value)));

@@ -1,0 +1,147 @@
+@model LaboratoryPageViewModel<Rcds013StepResult>
+@{
+    ViewData["Title"] = "One realized outcome";
+    ViewData["Specimen"] = "RCDS-013";
+    Rcds013StepResult? result = Model.Result;
+    string? sizeError = Model.ErrorFor("size");
+    string basePath = Url.Content("~/Laboratory/Rcds013/Realization");
+    string Preset(int size, string original, string outcome, string mark) =>
+        basePath + $"?size={size}&original={Uri.EscapeDataString(original)}&outcome={outcome}&mark={mark}";
+}
+<p class="eyebrow">RCDS-013 · Planning explorer A</p>
+<h1>One realized outcome</h1>
+<p class="lead">
+    Enter a finite strict order and one outcome. The laboratory applies the insertion rule, then lists every enumerated step that agrees with what a
+    decoder is given.
+</p>
+<p class="lab-sources">
+    Planning packet: <a href="@LaboratoryLinks.Rcds013Section("definitions")">definitions</a>,
+    <a href="@LaboratoryLinks.Rcds013Section("propositions")">change (V1 to V5)</a>,
+    <a href="@LaboratoryLinks.Rcds013Section("recovery-propositions")">recovery (M1 to M6)</a>,
+    <a href="@LaboratoryLinks.Rcds013Section("horizon-propositions")">horizon (Y1 to Y5)</a>.
+</p>
+
+<partial name="_LaboratoryErrors" model="Model.Form.Errors" />
+
+<form class="lab-form" method="get" action="~/Laboratory/Rcds013/Realization" novalidate>
+    <div class="lab-field@(sizeError is null ? string.Empty : " lab-field-invalid")">
+        <label for="size">Number of elements</label>
+        <p class="lab-hint" id="size-hint">From 1 to @Rcds013Limits.MaxStepSize. The elements are the first letters of the alphabet.</p>
+        @if (sizeError is not null)
+        {
+            <p class="lab-field-error" id="size-error">@sizeError</p>
+        }
+        <select id="size" name="size" aria-describedby="@(sizeError is null ? "size-hint" : "size-hint size-error")" aria-invalid="@(sizeError is null ? "false" : "true")">
+            @for (int n = 1; n <= Rcds013Limits.MaxStepSize; n++)
+            {
+                string value = LaboratoryFormat.Number(n);
+                <option value="@value" selected="@(Model.ValueOf("size", "3") == value)">@value</option>
+            }
+        </select>
+    </div>
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("original", "Original", Model.ValueOf("original", "ab"), "Pairs separated by spaces: ab means a ≺ b. Pairs forced by transitivity are added and reported. Leave blank for no relations.", Model.ErrorFor("original"))' />
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("outcome", "Outcome", Model.ValueOf("outcome", "bc"), "One pair: bc realizes b as preceding c. It must be admissible: c must not already precede b.", Model.ErrorFor("outcome"))' />
+    <partial name="_LaboratoryField" model='new LaboratoryFieldModel("mark", "Marked element", Model.ValueOf("mark", "c"), "One element h. It sees the elements at or before it.", Model.ErrorFor("mark"))' />
+    <div class="lab-actions">
+        <button type="submit">Calculate</button>
+        <a class="lab-button-secondary" href="~/Laboratory/Rcds013/Realization">Reset</a>
+    </div>
+</form>
+
+<section class="lab-presets" aria-labelledby="presets-title">
+    <h2 id="presets-title">Examples from the packet</h2>
+    <ul>
+        <li><a href="@Preset(2, "ab", "ab", "b")">W1: an outcome that changes nothing</a></li>
+        <li><a href="@Preset(3, "ab", "bc", "c")">E2 and X5: a chain is completed, and an old pair becomes visible to c</a></li>
+        <li><a href="@Preset(3, "", "ab", "b")">X2: recovered from the full result with change known, but not from b</a></li>
+        <li><a href="@Preset(3, "", "ab", "c")">X6: a change that c cannot see</a></li>
+        <li><a href="@Preset(3, "ac bc", "ab", "c")">X7: the reading changes, but c sees no new element</a></li>
+        <li><a href="@Preset(3, "ab", "ba", "c")">Rejected: an outcome that is not admissible</a></li>
+    </ul>
+</section>
+
+@if (result is not null)
+{
+    <section class="lab-result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <p>
+            <strong>@(result.Step.ChangesStructure ? "The outcome changed the structure." : "The outcome changed nothing.")</strong>
+            @(result.Step.ChangesStructure
+                ? "Its two elements were incomparable in the original (V2)."
+                : "Its pair was already related in the original, so this is an identity step.")
+        </p>
+        <dl class="lab-values">
+            <dt>Original</dt><dd>@Rcds013Laboratory.Relations(result.Step.Original)</dd>
+            <dt>Added to your pairs by transitivity</dt><dd>@Rcds013Laboratory.Pairs(result.Start.Added)</dd>
+            <dt>Outcome</dt><dd>@Rcds013Laboratory.Pair(result.Step.Token)</dd>
+            <dt>Result</dt><dd>@Rcds013Laboratory.Relations(result.Step.Result)</dd>
+            <dt>Created pairs</dt><dd>@Rcds013Laboratory.Pairs(result.Created)</dd>
+            <dt>Seen from @Rcds013Laboratory.Element(result.Mark) before</dt><dd>@Rcds013Laboratory.Reading(result.Before)</dd>
+            <dt>Seen from @Rcds013Laboratory.Element(result.Mark) after</dt><dd>@Rcds013Laboratory.Reading(result.After)</dd>
+        </dl>
+        <div class="lab-table-wrap" role="region" aria-labelledby="shape-caption" tabindex="0">
+            <table>
+                <caption id="shape-caption">Shape before and after (V4)</caption>
+                <thead><tr><th scope="col">Property</th><th scope="col">Original</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Related pairs</th><td>@result.Step.Original.RelatedPairCount</td><td>@result.Step.Result.RelatedPairCount</td></tr>
+                    <tr><th scope="row">Covering pairs</th><td>@Rcds013Laboratory.Pairs(result.Step.Original.CoveringPairs())</td><td>@Rcds013Laboratory.Pairs(result.Step.Result.CoveringPairs())</td></tr>
+                    <tr><th scope="row">Height</th><td>@result.Step.Original.Height()</td><td>@result.Step.Result.Height()</td></tr>
+                    <tr><th scope="row">Width</th><td>@result.Step.Original.Width()</td><td>@result.Step.Result.Width()</td></tr>
+                    <tr><th scope="row">Components</th><td>@result.Step.Original.ComponentCount()</td><td>@result.Step.Result.ComponentCount()</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>What can be recovered</h3>
+        <div class="lab-table-wrap lab-table-sticky" role="region" aria-labelledby="access-caption" tabindex="0">
+            <table>
+                <caption id="access-caption">What each kind of access leaves open. The “Given” column names any supplied information.</caption>
+                <thead><tr><th scope="col">Given</th><th scope="col">Agreeing steps</th><th scope="col">Possible originals</th><th scope="col">Possible outcomes</th><th scope="col">Did it change?</th></tr></thead>
+                <tbody>
+                    @foreach (Rcds013StepAccess row in result.Access)
+                    {
+                        <tr>
+                            <th scope="row">@row.Access</th>
+                            @if (row.Steps is null)
+                            {
+                                <td colspan="4">Not applicable: this step changed nothing</td>
+                            }
+                            else
+                            {
+                                <td>@row.Steps.Count</td><td>@row.Originals</td><td>@row.Outcomes.Count: @Rcds013Laboratory.Pairs(row.Outcomes)</td>
+                                <td>@(row.ChangeIsOpen ? "Open" : row.Steps[0].ChangesStructure ? "Yes" : "No")</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <h3>Every step with this result</h3>
+        <div class="lab-table-wrap" role="region" aria-labelledby="fibre-caption" tabindex="0">
+            <table>
+                <caption id="fibre-caption">All @result.Fibre.Count enumerated steps that lead to the same result (M1)</caption>
+                <thead><tr><th scope="col">Original</th><th scope="col">Outcome</th><th scope="col">Changed</th></tr></thead>
+                <tbody>
+                    @foreach (RCDS.Core.Rcds013.RealizationStep step in result.Fibre)
+                    {
+                        <tr><td>@Rcds013Laboratory.Relations(step.Original)</td><td>@Rcds013Laboratory.Pair(step.Token)</td><td>@(step.ChangesStructure ? "Yes" : "No")</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <ul class="lab-notes">
+            <li>“That the structure changed” and the reading from before are extra information. The result does not carry them.</li>
+            <li>The counts are complete for this number of elements only. They illustrate the planning statements and prove none of them.</li>
+        </ul>
+    </section>
+    <partial name="_LaboratoryReproducibility" model="Model.Reproducibility" />
+}
+
+<section class="lab-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        <li>At most @Rcds013Limits.MaxStepSize named elements, the tested cutoff, one declared rule and one marked element. Comparison up to renaming is not shown.</li>
+        <li>A marked element is not an observer with memory, and its horizon is not a physical one.</li>
+        <li>RCDS-013 is planning only and not independently reviewed. No target is selected and nothing is activated.</li>
+    </ul>
+</section>

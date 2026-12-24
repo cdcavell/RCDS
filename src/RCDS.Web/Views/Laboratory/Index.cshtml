@@ -105,8 +105,9 @@
 
 <section id="planning" aria-labelledby="planning-title">
     <h2 id="planning-title">Planning-only investigations</h2>
-    <p>Read-only summaries of RCDS-008 through RCDS-012. These are planning dispositions, not mathematical findings.
-        No target is selected or activated; no calculator, proof obligation or research computation is authorized.
+    <p>Summaries of RCDS-008 through RCDS-013. These are planning dispositions, not mathematical findings.
+        No target is selected or activated; no proof obligation is authorized.
+        RCDS-008 through RCDS-012 have no calculator. For RCDS-013 the maintainer authorized one bounded planning explorer.
         C0 is a bounded no-fit decision, not an impossibility theorem; Revise/defer is not C0.</p>
     <div class="lab-cards">
         <article class="lab-card" id="rcds-008-planning">
@@ -152,6 +153,16 @@
                 <a href="https://cdcavell.github.io/RCDS/docs/rcds-012-phase-0-review-packet.html">Prepared review packet</a> ·
                 Review gate unopened; no review issue or submission route</p>
             <p><a href="#rcds-012-controls">Read the recorded hand-control matrix (X1–X8)</a></p>
+        </article>
+        <article class="lab-card" id="rcds-013-planning">
+            <h3><a href="~/Laboratory/Rcds013">RCDS-013: Internal realization, structural transformation, and recoverable traces</a></h3>
+            <p><strong>Planned · Revise/defer</strong> · Phases 0A–0G complete for planning only; not independently reviewed.</p>
+            <p><strong>Planning explorer.</strong> Try the declared rule on small orders, within the tested cutoffs. No target is selected and nothing is activated. A recommended reproduction target and a local proposal stay on record, unselected.</p>
+            <p>In the declared model, an outcome adds one relation to a finite strict order. It changes the structure exactly when it relates two incomparable elements. The result alone never recovers the original, or whether anything changed. With three or more elements no single horizon recovers the outcome or the original from the result; a kept earlier reading that differs does recover the outcome, as side information. From the result alone, no order between outcomes is certain. These statements are elementary and no novelty is claimed. Nothing here is a claim about memory, time or physical causation.</p>
+            <p class="lab-meta"><a href="https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#maintainer-decision-revisedefer-issue-294">Planning decision (#294)</a> ·
+                <a href="https://cdcavell.github.io/RCDS/docs/rcds-013-preliminary-definitions.html">Planning record</a> ·
+                No review packet or review issue</p>
+            <p><a href="#rcds-013-records">Read the two recorded tables</a></p>
         </article>
     </div>
     <section id="rcds-011-boolean-tables" aria-labelledby="boolean-tables-title">
@@ -250,12 +261,55 @@
         <p>Every sufficient datum already carries P relative to B, so this pilot cannot single out an independent further ingredient. C0 is not an impossibility result,
             and nothing follows about whether Structure, Perspective and Choice are complete.</p>
     </section>
+    <section id="rcds-013-records" aria-labelledby="rcds-013-records-title">
+        <h2 id="rcds-013-records-title">RCDS-013 recorded tables</h2>
+        <p>Two tables transcribed read-only from the
+            <a href="https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md">pinned planning record</a>.
+            This page does not compute them; the <a href="~/Laboratory/Rcds013">planning explorer</a> computes single cases. They are planning records, not proof obligations or accepted findings, and they have not been independently reviewed.</p>
+        <h3>Every way to reach the three-element chain</h3>
+        <p>The result is always the chain a ≺ b ≺ c with a ≺ c. Each row is an original order and a realized outcome that lead to it.
+            The table was worked by hand, and the C# specimen lists the same seven rows
+            (<a href="https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#table-1-every-way-to-reach-the-three-element-chain">Phase 0D, Table 1</a>).</p>
+        <div class="lab-table-wrap lab-table-sticky" role="region" aria-labelledby="rcds-013-chain-caption" tabindex="0">
+            <table>
+                <caption id="rcds-013-chain-caption">Recorded originals and outcomes with the three-element chain as result</caption>
+                <thead><tr><th scope="col">Original S</th><th scope="col">Outcome r</th><th scope="col">Changed</th><th scope="col">Type of S</th><th scope="col">Components of S</th><th scope="col">Minimal elements of S</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Chain</th><td>(a,b)</td><td>No</td><td>Chain</td><td>1</td><td>a</td></tr>
+                    <tr><th scope="row">Chain</th><td>(b,c)</td><td>No</td><td>Chain</td><td>1</td><td>a</td></tr>
+                    <tr><th scope="row">Chain</th><td>(a,c)</td><td>No</td><td>Chain</td><td>1</td><td>a</td></tr>
+                    <tr><th scope="row">b ≺ c</th><td>(a,b)</td><td>Yes</td><td>One pair and a separate element</td><td>2</td><td>a,b</td></tr>
+                    <tr><th scope="row">a ≺ c, b ≺ c</th><td>(a,b)</td><td>Yes</td><td>Two elements before one</td><td>1</td><td>a,b</td></tr>
+                    <tr><th scope="row">a ≺ b</th><td>(b,c)</td><td>Yes</td><td>One pair and a separate element</td><td>2</td><td>a,c</td></tr>
+                    <tr><th scope="row">a ≺ b, a ≺ c</th><td>(b,c)</td><td>Yes</td><td>One element before two</td><td>1</td><td>a</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>One result has four types of original, three possible outcomes and both answers to “did it change?”.</p>
+        <h3>Enumeration counts</h3>
+        <p>The tests of the exact C# specimen in RCDS.Core assert these numbers
+            (<a href="https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#the-specimen">Phase 0G</a>). S is a start and R a result; empty histories and empty token sets are included.</p>
+        <div class="lab-table-wrap lab-table-sticky" role="region" aria-labelledby="rcds-013-counts-caption" tabindex="0">
+            <table>
+                <caption id="rcds-013-counts-caption">Recorded enumeration counts by number of elements</caption>
+                <thead><tr><th scope="col">Elements</th><th scope="col">Orders</th><th scope="col">Admissible steps</th><th scope="col">Steps that change the structure</th><th scope="col">Genuine histories</th><th scope="col">Pairs S ⊆ R</th><th scope="col">Pairs of a start and a token set</th><th scope="col">Histories with a choice of retained stages</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">1</th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><th scope="row">2</th><td>3</td><td>4</td><td>2</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+                    <tr><th scope="row">3</th><td>19</td><td>78</td><td>42</td><td>133</td><td>79</td><td>97</td><td>253</td></tr>
+                    <tr><th scope="row">4</th><td>219</td><td>1,836</td><td>1,044</td><td>37,383</td><td>3,221</td><td>6,449</td><td>421,215</td></tr>
+                    <tr><th scope="row">5</th><td>4,231</td><td>60,140</td><td>35,660</td><td>Not enumerated</td><td>Not enumerated</td><td>Not enumerated</td><td>Not enumerated</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>No counterexample was found among the statements compared. This is a computational finding on small carriers: it proves none of the statements and says nothing about larger carriers.</p>
+    </section>
 </section>
 
 <section aria-labelledby="scope-title">
     <h2 id="scope-title">What this laboratory is, and is not</h2>
     <ul>
-        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries, Boolean tables and RCDS-012 control matrix above are read-only transcriptions, not calculator results.</li>
+        <li>It is an educational interface to the bounded finite specimens recorded for RCDS-001 through RCDS-007. The RCDS-007 page samples the declared two-spin instance at exact quarter turns after the maintainer's separate authorization. The RCDS-013 explorer is planning only. Every calculator result is computed on the server by the RCDS.Core C# library; the browser only sends input and shows results. The planning summaries, Boolean tables, RCDS-012 control matrix and RCDS-013 recorded tables above are read-only transcriptions, not calculator results.</li>
         <li>It does not prove, verify or review any infinite-dimensional statement, statement about infinite streams or universal property, and a computed example is not empirical evidence. Proofs live in the investigation records.</li>
         <li>It does not validate physics, physical causality, horizons, observers or emergent time. The RCDS-004 pages use Minkowski coordinates as a mathematical setting; the RCDS-007 page uses a supplied clock parameter in one finite quantum model and does not derive temporal order. RCDS is not presented here as a physical theory.</li>
         <li>No sign-in is required. The laboratory does not persist calculations or collect them as research evidence. Inputs travel in the URL and may appear in browser history or request logs; use example numbers, not sensitive data.</li>

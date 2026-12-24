@@ -392,7 +392,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 25, 2026-12-23", self.html)
+        self.assertIn("Revision 26, 2026-12-23", self.html)
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
@@ -433,7 +433,7 @@ class LivingPreprintTests(unittest.TestCase):
         planning = (self.out / "docs/rcds-012-preliminary-definitions.html").read_text(encoding="utf-8")
         record_section = planning.split('id="control-matrix"', 1)[1].split('id="distinctions-kept-apart"', 1)[0]
         section = self.html.split('id="15-completed-planning-rcds-012"', 1)[1].split(
-            'id="finalized-research-paper"', 1)[0]
+            'id="16-planning-summary-rcds-013"', 1)[0]
         anchor = "151-rcds-012-extra-information-controls-the-recorded-matrix"
         matrix = section.split(f'id="{anchor}"', 1)[1]
         record_tables = re.findall(r"<table>.*?</table>", record_section, re.S)
@@ -447,10 +447,33 @@ class LivingPreprintTests(unittest.TestCase):
             self.assertIn(phrase, section)
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
-        self.assertIn("RCDS-008 through RCDS-012 have read-only planning summaries", homepage)
+        self.assertIn("RCDS-008 through RCDS-013 have read-only planning summaries", homepage)
         self.assertIn("C0: no suitable bounded target found in this audit. Not a finding or impossibility result, "
                       "not independently reviewed. No target selected or activated.", homepage)
         self.assertIn('href="docs/paper/preprint.html#152-decision-provenance"', homepage)
+
+    def test_rcds013_planning_summary_matches_the_record(self) -> None:
+        """Issue #300: preprint tables equal the record's, with the disposition and limits stated."""
+        planning = (self.out / "docs/rcds-013-preliminary-definitions.html").read_text(encoding="utf-8")
+        section = self.html.split('id="16-planning-summary-rcds-013"', 1)[1].split(
+            'id="finalized-research-paper"', 1)[0]
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        for record_anchor, anchor in (
+                ("table-1-every-way-to-reach-the-three-element-chain", "161-rcds-013-every-way-to-reach-the-three-element-chain"),
+                ("the-specimen", "162-rcds-013-enumeration-counts")):
+            record_tables = re.findall(r"<table>.*?</table>", planning.split(f'id="{record_anchor}"', 1)[1].split("<h3", 1)[0], re.S)
+            summary_tables = re.findall(r"<table>.*?</table>", section.split(f'id="{anchor}"', 1)[1].split("<h3", 1)[0], re.S)
+            self.assertEqual(record_tables[-1:], summary_tables, anchor)
+            self.assertEqual(1, len(summary_tables), anchor)
+            self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
+        for phrase in ("Revise/defer", "not independently reviewed", "claim no novelty", "side information",
+                       "not a finding that no suitable target exists", "It proves none of the statements",
+                       "11d29507de153d353753781d97884f6803e8be90"):
+            self.assertIn(phrase, section)
+        card = homepage.split('id="rcds-013-planning"', 1)[1].split("</div>", 1)[0]
+        for phrase in ("Planned &mdash; Revise/defer.", "No target is selected and nothing is activated",
+                       "not independently reviewed", "which is not a proof", "No review packet or review issue"):
+            self.assertIn(phrase, card)
 
     def test_rcds012_packet_is_prepared_with_gate_unopened(self) -> None:
         packet_path = self.out / "docs/rcds-012-phase-0-review-packet.html"
@@ -4029,7 +4052,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertEqual([f"M{n}" for n in range(1, 7)], re.findall(r"^\*\*(M\d),", section, re.M))
         self.assertEqual([f"Z{n}" for n in range(1, 10)], re.findall(r"^\| (Z\d), [^|]*\|[^|]*\|[^|]*\|[^|]*\|$", section, re.M))
         status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
-        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0G")):
+        for record, phases in (("RCDS-012", "0A–0C"), ("RCDS-013", "0A–0H")):
             self.assertRegex(status, rf"(?m)^\| {record} \|.*Phases {phases} packet only")
         fibre = section.split("### Table 1", 1)[1].split("### Table 2", 1)[0]
         self.assertEqual(3, len(re.findall(r"^\|.*\| No \|", fibre, re.M)))
@@ -4101,6 +4124,24 @@ class Rcds013Phase0ATests(unittest.TestCase):
         self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
         for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
             self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_phase_0h_rectification(self) -> None:
+        """Issue #300: the public pages state the standing disposition; the laboratory explorer stays planning-only."""
+        section = self.source.split("\n## Phase 0H: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "### Consistency matrix", "### Not verified here",
+                       "No target is selected and nothing is activated", "**retain Revise/defer and add a bounded Interactive Laboratory explorer**", "**planning-only explorer**", "No release is authorized"):
+            self.assertIn(phrase, section)
+        matrix = section.split("### Consistency matrix", 1)[1].split("\n### ", 1)[0]
+        rows = [line for line in matrix.splitlines() if line.startswith("| ")]
+        self.assertEqual(11, len(rows))
+        self.assertTrue(all(row.count(" | ") == 6 for row in rows[2:]))
+        anchor = "phase-0h-final-rectification-of-the-site-preprint-and-laboratory-issue-300"
+        self.assertIn(f'id="{anchor}"', (self.out / self.PAGE).read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn(f"rcds-013-preliminary-definitions.html#{anchor}", text, path)
+            self.assertNotIn("there is no laboratory page", text, path)
+            self.assertNotIn("still missing. #300 is not authorized", text, path)
 
 
 if __name__ == "__main__":
