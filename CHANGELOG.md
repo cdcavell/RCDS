@@ -8,6 +8,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+- Opened RCDS-012’s independent Phase 0 literature and methodology review under [#312](https://github.com/cdcavell/RCDS/issues/312), coordinated under #207. Routed reviewers to the existing pinned packet. C0 remains in place and the RCDS-013 review is deferred. Prepared with AI assistance (OpenAI Codex) at the maintainer’s request.
+
 ### Changed
 
 - RCDS-013 Phase 0H (issue #300): aligned the project site, living preprint revision 26 and the Interactive Laboratory with the disposition: the maintainer retained Revise/defer and chose to add a bounded laboratory explorer. Added a homepage planning card, [preprint §16](docs/paper/preprint.md#16-planning-summary-rcds-013), a laboratory card with two recorded tables, a [planning-only explorer](docs/software-laboratory.md#rcds-013-planning-explorer-issue-300) and a [consistency matrix](docs/rcds-013-preliminary-definitions.md#phase-0h-final-rectification-of-the-site-preprint-and-laboratory-issue-300) in the packet, with evidence pinned to merged PR #309. The explorer runs the existing `RCDS.Core.Rcds013` specimen unchanged, on at most five elements for one step and four for histories. No new definition, argument, recorded computation, source check, target selected for reproduction, activation, finding, release or independent review; all review gates are unchanged. Updated status navigation, site tests and web tests for the explorer and both laboratory tables. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
