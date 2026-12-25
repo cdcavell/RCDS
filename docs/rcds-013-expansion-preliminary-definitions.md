@@ -4,6 +4,8 @@
 
 **Outcome in brief.** Four finite order models are typed, with one further model kept as a control. A final state alone never shows that a step occurred unless the declared starting class excludes that state. A quantity preserved by every step never shows it at all. One model, deletion of a covering pair followed by closure, is [recommended for the source audit](#recommendation) in [#320](https://github.com/cdcavell/RCDS/issues/320), with a serious concern that the question is elementary or already known. No target is selected.
 
+**Phase E1 update, 2026-12-24.** The [source audit](#phase-e1-source-audit-and-target-recommendation-issue-320) for #320 found that model already published, with its inverse, and only elementary questions left. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-expansion-issue-320).
+
 **Relation to the existing packet.** This is a separate document. The [RCDS-013 packet](rcds-013-preliminary-definitions.md) covers a rule that only adds relations, and it is unchanged here because independent review [#315](https://github.com/cdcavell/RCDS/issues/315) is pinned to it. Statements quoted from it (H2, H3 and H6) are themselves local and not independently reviewed.
 
 ## Question and limits
@@ -260,10 +262,181 @@ The question for the audit: *which finite orders have no predecessor under CD, a
 
 No target is selected for reproduction, nothing is activated, and no proof obligation or code is created. #320 to #326 are not authorized by this record and each needs the maintainer's instruction. RCDS-013 stays Planned under Revise/defer, #315 stays open, and all other dispositions and review gates are unchanged. The site, preprint and laboratory summaries are left to #326.
 
+## Phase E1: source audit and target recommendation (issue #320)
+
+**Date:** 2026-12-24. **Planning only; not independently reviewed.** The maintainer instructed this phase after [PR #327](https://github.com/cdcavell/RCDS/pull/327) merged. The Phase E0 text above is pinned at [5e6dcc8](https://github.com/cdcavell/RCDS/blob/5e6dcc8/docs/rcds-013-expansion-preliminary-definitions.md) and unchanged except for the outcome summary at the top. Statements in E0 that no source was searched describe E0 only.
+
+**Result in brief.**
+
+- **The recommended deletion rule is already published.** CD and RD match the deletion branches of the *link move* and *relation move*, respectively, in Henson, Rideout, Sorkin and Surya (§3, pp. 8–10). Both moves also allow insertion and unchanged outcomes. The recovery claims below concern deletion-only histories. For natural labels the source requires $x<y$. For unrestricted named orders we apply TS3(2) to each orientation separately and call each qualifying ordered pair suitable.
+- The E0 audit question therefore asks which orders have no, or exactly one, suitable pair. No checked source states or answers it. What can be said beyond the definition is a short general fact about families closed under taking subsets ([AU2](#what-the-audit-adds-locally)), and not a fact about orders.
+- Every candidate for a history-sensitive quantity turned out to be a count, a supplied item, a stipulation or that general fact.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** E2 to E6 should not start. The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-expansion-issue-320).
+
+### Source register for Phase E1
+
+**S** marks what a source states and **L** marks local reasoning here. All were consulted on 2026-12-24.
+
+| Source and version | Checked here | Limits |
+| --- | --- | --- |
+| Henson, Rideout, Sorkin and Surya [@henson2017onset], [arXiv:1504.05902v1](https://arxiv.org/abs/1504.05902v1) | §2.1, pp. 3–4 (natural labels, *link*); §3, pp. 7–10 (Markov chain, both moves, both pair definitions, detailed balance) | Not compared with the Experimental Mathematics printing. Numerical results not audited |
+| Kozieł and Sulkowska [@koziel2020uniform], [arXiv:1810.05446v1](https://arxiv.org/abs/1810.05446v1) | §§3–4, pp. 3–7: Lemma 3.3, Definitions 4.1 and 4.3 | Not compared with the Information Sciences printing. Simulations not audited |
+| Goranci, Karczmarz, Momeni and Parotsidis [@goranci2025fully], [arXiv:2504.18161v1](https://arxiv.org/abs/2504.18161v1) | Introduction, pp. 1–2; Theorem 2.1, p. 5 | Used first as a secondary source for the theorem of Aho, Garey and Ullman. Algorithms not audited |
+| Aho, Garey and Ullman [@aho1972transitive], a scan of the journal article supplied by the maintainer | §§1–2, pp. 131–134: definitions, Theorem 1 and Lemmas 1 and 2 with proofs, p. 132, and the remark on redundant arcs, p. 133 | Added after the first version of this audit. The complexity results, pp. 135–137, were not audited. The scan is not copied here |
+| Arrighi, Costes and Maignan [@arrighi2026causal], [arXiv:2609.25188v1](https://arxiv.org/abs/2609.25188v1) | Introduction, p. 3; Definitions 1 and 2, p. 12; the acyclicity remark, p. 24; the closing remark on reversibility | Preprint. Theorems not audited |
+| Bouc [@bouc2013posetofposets], [arXiv:1311.2219v1](https://arxiv.org/abs/1311.2219v1) | Reread: Lemma 3.4, Proposition 3.8, Theorem 4.1, pp. 4–6. New: Lemma 5.1, Notation 5.3 and the statement of Theorem 5.4, pp. 6–7 | Homotopy statements not checked |
+| Dean and Keller [@dean1968natural], publisher PDF | Reread as page images: Lemmas 1.1 to 1.4 and the construction after them, pp. 536–538 | The rest of §1 rests on the [earlier reading](rcds-013-preliminary-definitions.md#follow-up-on-dean-and-keller) |
+| Avann [@avann1972lattice], the scan the maintainer supplied earlier | Reread as page images: pp. 95–98, including Theorem 1 | The rest rests on the [earlier reading](rcds-013-preliminary-definitions.md#follow-up-on-avann) |
+
+**Not opened.** Nothing is attributed to these beyond what a checked source says about them.
+
+| Lead | State |
+| --- | --- |
+| A. Björner and V. Welker, “Complexes of Directed Graphs”, SIAM Journal on Discrete Mathematics 12 (1999), 413–424, DOI 10.1137/S0895480198338724 | Still unread; no accessible copy was found. It might treat families of directed graphs closed under deletion, which is the setting of AU2 |
+| G. Brinkmann and B. D. McKay, “Posets on up to 16 Points”, Order (2002), DOI 10.1023/A:1016543307592 | Found by search only; the author's copy was not reachable. An enumeration, not needed for the recommendation |
+| Critical pairs in the dimension theory of ordered sets | Not searched. A likely place for TS5 |
+| Recovering the history of growing networks | Search results only. They concern random growth, which no model here has |
+
+**Search record.** Queries combined: maximal Hasse diagrams and transitively reduced graphs; orders compared by covering pairs; Markov chains on orders; maintaining a transitive reduction under insertion and deletion; complexes of directed graphs; states without a predecessor and graph rewriting; link moves for causal sets; exchange of covering pairs; and history recovery from a final network. Search summaries were used to find sources, not as evidence. No search was made for SD on its own, beyond the graph-rewriting query.
+
+### What the sources say about each model
+
+| Model | Source result (S) | Relation (L) | Not found |
+| --- | --- | --- | --- |
+| CD | Henson et al., p. 9: removing a link deletes all relations from the inclusive past of $x$ to the inclusive future of $y$ and restores those still implied. In the reverse direction a link is inserted for a suitable pair. They describe this as deleting or inserting an edge of the Hasse diagram | The same step as CD, by AU1. “Suitable pair”, p. 8, is the condition in TS3(2) for $x<y$. That the inverse move is the only way back, p. 10, is the core of TS3 | Orders with no or one suitable pair; histories; recovery |
+| RD | Henson et al., pp. 8–9: the relation move removes one linked pair, or adds a *critical pair*. Bouc, Lemma 5.1, p. 6: minimal incomparable pairs in the product order defined there are the incomparable $(x,y)$ with $\{z\prec x\}\subseteq\{z\prec y\}$ and $\{z\succ y\}\subseteq\{z\succ x\}$. Dean and Keller, Lemmas 1.3 and 1.4: covers under inclusion differ by one pair | By TS3(1) the inclusions are exactly what keeps a single insertion between incomparable elements transitive. The reverse is RD | TS5, that every order that is not total has at least two possible last RD tokens |
+| RW | No source checked treats the replacement of one covering pair as one step | A cover-preserving RW step is one link removal followed by one link insertion. A step that is not cover-preserving is not a pair of link moves | A treatment of RW itself |
+| SD | None | TS9 stays a routine consequence of TS4 and connectivity | Any source for this rule |
+| GD | Kozieł and Sulkowska, Definition 4.1, p. 5, after an earlier chain they cite: add or delete one arc of an acyclic graph. Lemma 3.3, p. 4: the number of graphs with the same closure is $2^{l-r}$, for $l$ arcs in the closure and $r$ in the reduction | GD is the deletion half. The lemma measures what a stored generating set adds to the order: $l-r$ independent yes-or-no choices | Anything on recovery |
+| Generators (TD2) | Aho, Garey and Ullman, Theorem 1, p. 132: a finite acyclic directed graph has exactly one minimal graph with the same closure, the intersection of all graphs with that closure. By p. 133 it is found by deleting redundant arcs in any order. Goranci et al., Theorem 2.1, restate this | $S=\langle C(S)\rangle$ and the least generating set in TD2, for graphs without loops. The closure fact in TS4 follows in one line: an arc redundant in a subset of $C(S)$ would be redundant in $C(S)$ | Deletion of an arc that is not redundant, which is a CD step; predecessors; histories |
+
+**Bouc, Dean and Keller, and Avann do not treat CD.** All three compare orders by inclusion of *related pairs*. CD compares them by inclusion of *covering pairs* (TS4), which is a different ordering of the same set. From $a\prec b\prec c$, deleting $(a,b)$ is one CD step, but the result has two related pairs fewer. Their support is therefore for RD and for the insertion formula (Dean and Keller, Lemma 1.2), and must not be cited for CD.
+
+**Graph rewriting.** Arrighi, Costes and Maignan rewrite acyclic graphs by local rules, so their admissible steps depend on the current graph, as in SD. Their vertices are events that carry time tags (Definition 1, p. 12), and the graphs are not closed or reduced. Under TD4 such a tag is a declared memory variable. The model does not transfer, and none of its physical language is used here.
+
+**A wording point in the source.** Henson et al. remark on p. 10 that a link inserted for a suitable pair creates no further links, and that this could serve as the definition. Read literally it is too weak: inserting any incomparable pair creates no covering pair other than itself (H2). With $a\prec b$ and $a\prec c$, inserting $(b,c)$ creates no further link, but it destroys $(a,c)$, and the pair is not suitable. The property that matches their definition on p. 8 is that no existing link is destroyed. Their algorithm uses the definition, so it is unaffected.
+
+### What the audit adds locally
+
+These are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
+
+**AU1, the deletion branch of the link move is CD.** Here “unrelated” means incomparable in TD1, excluding equality. Outside the indicated rectangle no generating path can use $(x,y)$, so those relations survive. Let $(x,y)$ be a covering pair of $S$. A pair $(u,v)$ with $u\preceq x$ and $y\preceq v$ survives the CD step exactly when some $w$ with $u\prec w\prec v$ is unrelated to $x$ or to $y$, which is the source's rule for restoring it. *Argument.* If $(u,v)$ survives, follow a chain of covering pairs from $u$ to $v$ that avoids $(x,y)$, and let $w$ be the first element on it that is not $\preceq x$. If $y\preceq w$, its predecessor $p\preceq x$ gives $p\preceq x\prec y\preceq w$, so $(p,w)=(x,y)$, which was avoided. So $w$ is neither $\preceq x$ nor $\succeq y$. Being related to both would then need $x\prec w\prec y$, which is excluded. Conversely, let $w$ be such an element. If a chain from $u$ to $w$ or from $w$ to $v$ used $(x,y)$, then $w$ would be related to both $x$ and $y$. So both chains survive.
+
+**AU2, one predecessor means one step.** Let $\mathcal F$ be any family of finite sets that contains every subset of its members, and let a step delete one element. If $R\in\mathcal F$ has exactly one predecessor $R\cup\{p\}$, then $R\cup\{p\}$ has none. *Argument.* If $R\cup\{p,q\}\in\mathcal F$ with $q\notin R\cup\{p\}$, then $R\cup\{q\}\in\mathcal F$ is a second predecessor of $R$.
+
+By TS4 the sets $C(S)$ form such a family, and CD deletes one element. So for CD, with unrestricted starts, labeled access and the promise that a step occurred, the following are equivalent: the last event is recoverable, the whole history is recoverable, and the result has exactly one suitable pair, in either orientation. The history then has exactly one step. This generalizes the second case of TS6.
+
+**What this means for the question.** CD's one positive answer covers only one-step histories. It uses nothing about orders except that deleting covers gives covers. It also needs the promise, as TS1 requires.
+
+**AU3, natural labels are extra information.** The source works with orders on $\{0,\ldots,n-1\}$ in which $x\prec y$ implies $x<y$. Take two unrelated elements $0$ and $1$. With natural labels and a promised CD deletion, the only possible last token is $(0,1)$. With unrestricted labels it may also be $(1,0)$. So the number of suitable pairs under natural labels must not be used for named orders without that restriction. In the terms of TD7, natural labeling is a restricted origin class.
+
+**Drafting check, not evidence.** A throwaway C# enumeration of all named orders on one to five elements compared the source's two link-move rules with CD (16,780 deletions on five elements), the suitable-pair condition with the actual CD predecessors, AU2 for CD, and the wording point. It found no counterexample, and gave the same none, one and several counts as E0. It is not in the repository and proves nothing for larger carriers.
+
+### Are the alleged traces nontrivial?
+
+| Candidate | Models | What it is | Verdict |
+| --- | --- | --- | --- |
+| Drop in the number of covering pairs | CD, SD | A step count, once the starting count is supplied (TS2) | Counting |
+| Drop in the number of related pairs | RD | Rank in Avann's Theorem 1 | Counting |
+| Set of deleted events, from both endpoints | CD, SD | A set difference (TS4) | Reads a supplied start |
+| Last event, given that a step occurred | CD | Exactly one suitable pair, hence a one-step history (AU2) | Genuine but elementary, and not specific to orders |
+| Last event, given that a step occurred | RD | Never recoverable (TS5) | Negative |
+| “No predecessor, so no CD step was last” | CD | Absence of a suitable pair | The definition restated. An insertion ending at this state would defeat the inference that the history was empty. It cannot make a CD deletion a possible last step |
+| Number of covering pairs | Cover-preserving RW | Preserved because the rule says so (TS8) | Stipulation; detects nothing (TS2) |
+| Components of the cover graph | SD | Preserved because the rule says so (TS9) | Stipulation; detects nothing |
+| Redundant generators | GD | Extra stored choices, counted by Lemma 3.3 of Kozieł and Sulkowska | Stored encoding |
+| Isomorphism class after one step from a chain | RD against CD | Separates events only because the start is declared to be total | Side information |
+
+**Removal compared with reorganization.**
+
+| Point | Removal (CD, RD) | Reorganization (RW) |
+| --- | --- | --- |
+| Prior art | Both step rules and their inverses are published | Not found as one step. Cover-preserving RW decomposes into two published moves |
+| Can a state repeat? | No. Each step loses a pair | Yes. Cover-preserving steps can be undone (TS8, TC9). A drop in cover count cannot be reversed by RW |
+| Evidence in the final state | None without a promise or restricted start. With the promise, CD recovers one-step histories only | On three or more elements, distinct starts can agree (TC3). The natural invariant is stipulated |
+| Suitable as a target? | No: the step is known, and what remains is elementary | No: there is no source to reproduce, and no evidence claim to test |
+
+### Comparison with the add-only packet and review #315
+
+| Add-only packet | This expansion |
+| --- | --- |
+| Rule: insert a pair, then close. A pair may destroy covers | CD inverts only the insertions that destroy no cover (TS3) |
+| Possible last tokens are the covering pairs of the result (H3), so they are read directly from the result | Possible last CD tokens are the suitable pairs of the result, which are incomparable in it |
+| $B_{13}$ covers inclusion of related pairs | Bears on RD, not on CD |
+| $Q_{13}$: endpoints known; when does the order of insertions matter? | For CD it never shows (TS4), so there is no counterpart to pursue |
+
+Review #315 is pinned to the add-only packet and its scopes A to D do not include this record. The rereading found nothing that changes the packet's attributions. RCDS-013 stays under Revise/defer, $B_{13}$ stays unselected and #315 stays open. Nothing here is a review of the packet.
+
+### Recommendation of Phase E1
+
+**C0: no suitable bounded target for this expansion.** This is a judgement about the models and sources considered, not a proof that no target exists.
+
+| Stop criterion from E0 | Finding |
+| --- | --- |
+| Found in a checked source with nothing left to reproduce | **Largely met.** The model, its inverse and the deciding condition are published. The question about no or one suitable pair was not found, so there is no source result to reproduce for it |
+| Kept only by restricting $O$, supplying a count or adding a stored variable *without declaring it* | Not met, because the inputs are declared. But every positive answer needs one |
+| Counterexample to TS3 to TS6 | None found |
+| Needs a physical or temporal premise | Not met |
+| #320: only elementary results | **Met** |
+
+**Strongest candidate, not recommended.** If the maintainer prefers a target, the only precise one that a checked source supports is the following.
+
+- **Proposition, $K_{13}$.** For a finite order $S$ and a covering pair $p=(x,y)$, removing $p$ by the link move gives the order generated by $C(S)\setminus\{p\}$, and $(x,y)$ is a suitable pair of the result. For an order $R$ and a suitable pair, insertion gives an order with covering pairs $C(R)\cup\{(x,y)\}$. The two moves are mutually inverse, and link moves connect any two orders.
+- **Assumptions.** Finite carrier with natural labels, as in the source; for named orders, transfer one step at a time along a linear extension of the larger order.
+- **Attribution.** Henson, Rideout, Sorkin and Surya, §3, pp. 8–10. The source argues briefly rather than stating a numbered theorem.
+- **Would refute it.** A removal that loses another covering pair or creates a new one; an insertion for a suitable pair that destroys a covering pair; or two orders not connected by link moves.
+- **Finite tests.** Compare the literal move with the closure definition on every order with at most five elements; test AU3's two-element case and the $(b,c)$ insertion above as negative controls.
+- **Why not.** It verifies a simulation step. It says nothing about evidence of past change, which is the question in #318.
+
+| Alternative | Assessment |
+| --- | --- |
+| Revise/defer | Reasonable if the maintainer wants to keep the question open for a new model. No revision tested here suggests one |
+| CD as a local proposition, without a source | Not recommended: AU2 already gives the informative part in two lines |
+| RW or SD | Not recommended: no source, and their invariants are stipulated |
+
+**What would justify reopening.** A checked source that characterizes orders by their suitable pairs in other terms; a rule in which evidence survives more than one step from an unrestricted start with only the promise; or a maintainer revision of the question. Unnamed comparison and horizon access were not audited for CD.
+
+### Gate and decision requested
+
+The maintainer was asked to choose C0, Revise/defer, or $K_{13}$ (answered [below](#maintainer-decision-c0-for-the-expansion-issue-320)). Choosing $K_{13}$ would select a target only. Activation would be a separate decision with its own record change.
+
+| Requirement of #320 | Where |
+| --- | --- |
+| Bounded audit with editions, locators, checks and gaps | [Source register](#source-register-for-phase-e1) |
+| Overlap with Bouc, Dean and Keller, and Avann | [Models and sources](#what-the-sources-say-about-each-model) |
+| Removal against reorganization; triviality of each invariant | [Traces](#are-the-alleged-traces-nontrivial) |
+| One candidate, or C0 | [Recommendation](#recommendation-of-phase-e1) |
+| Comparison with the add-only packet and #315 | [Comparison](#comparison-with-the-add-only-packet-and-review-315) |
+
+No target is selected, nothing is activated, and no proof obligation, recorded computation or code is created. #321 to #326 are not authorized. All earlier dispositions and review gates are unchanged.
+
+## Maintainer decision: C0 for the expansion (issue #320)
+
+**Date:** 2026-12-24. After the audit, the maintainer was offered C0, Revise/defer and $K_{13}$, and chose **C0: no suitable bounded target**. No reason was stated, and none is supplied here.
+
+| Item | State |
+| --- | --- |
+| The expansion proposed in [#318](https://github.com/cdcavell/RCDS/issues/318) | Stops at Phase E1 under its own gate |
+| CD, RD, RW, SD and GD | Kept as planning definitions. None is a target |
+| $K_{13}$ | Offered without a recommendation, not selected |
+| TS1 to TS9 and AU1 to AU3 | Local planning arguments; not independently reviewed and not accepted results |
+| [#321](https://github.com/cdcavell/RCDS/issues/321) to [#326](https://github.com/cdcavell/RCDS/issues/326) | Not authorized and not started. Whether to keep these issues or #318 open is the maintainer's choice |
+| RCDS-013 | Unchanged: Planned, under Revise/defer, not independently reviewed. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open |
+
+C0 applies to the models and sources considered here. It does not show that no target exists, and it does not answer the question in #318. Björner and Welker (1999) was unread when the decision was made. Reopening needs the maintainer's instruction; the [reopening conditions](#recommendation-of-phase-e1) above are suggestions of the drafting assistant.
+
 ## Revision and attribution
 
 - 2026-12-24: First version. The question, model families, required examples and acceptance criteria come from #318 and #319, which OpenAI ChatGPT drafted at the maintainer's request. The definitions, statements, controls, matrix, drafting check and recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): This revision supersedes the TC6 witness in [the initial draft](https://github.com/cdcavell/RCDS/blob/11c97b5ad44c7c317f4fb2dce93c1015613ac8ef/docs/rcds-013-expansion-preliminary-definitions.md). The two CD deletions gave equal counts, but each reduced the count from three to two (TS4). The replacement uses the invariant of restricted RW. Also clarified access, empty histories, TS6 and equal readings.
+
+- 2026-12-24 (Phase E1, issue #320): Added the source audit, AU1 to AU3, the comparison tables and the C0 recommendation. No E0 definition, statement or control was changed. The scope of the audit comes from #320, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E1, later the same day): The maintainer supplied Aho, Garey and Ullman (1972), which was read and added. It gives the primary source for TD2 and shows that the closure fact in TS4 is standard. The recommendation is unchanged. Björner and Welker (1999) remains unread. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (maintainer decision): Recorded the maintainer's choice of C0 for the expansion. The recommendation is kept as it was made. Recorded with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E1 comparison](https://github.com/cdcavell/RCDS/blob/271a875d7fef2485429be97eacaa2aa291412438/docs/rcds-013-expansion-preliminary-definitions.md) where it equated the deletion rules with entire Markov moves. Restored the incomparability hypothesis in the Bouc comparison and clarified the label, history and reversibility assumptions. C0 is unchanged.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
