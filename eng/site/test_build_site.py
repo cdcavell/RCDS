@@ -4152,6 +4152,43 @@ class Rcds004ExpansionTests(unittest.TestCase):
             self.assertIn(f"rcds-004-expansion-preliminary-definitions.html#{anchor}",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_phase_r4(self) -> None:
+        """Issue #354: finished maps, lead tested, recommendation kept apart from the decision, nothing activated."""
+        page = "docs/rcds-004-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        section = source.split("\n## Phase R4: synthesis", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "not an original contribution",
+                       "**The lead does not pass the target test.**", "not a decision", "#349 stays open until the maintainer closes it"):
+            self.assertIn(phrase, section)
+
+        def rows(heading: str) -> list[list[str]]:
+            table = section.split(f"\n### {heading}\n", 1)[1].split("\n### ", 1)[0]
+            lines = [line for line in table.splitlines() if line.startswith("| ") and not line.startswith("| ---")]
+            return [[cell.strip() for cell in line.strip("| ").split(" | ")] for line in lines[1:]]
+
+        continuum = rows("Final property map: continuum")
+        for row in continuum:
+            self.assertEqual(5, len(row), row)
+            self.assertRegex(row[2], r"^\*\*(Recoverable|Underdetermined|Open)")
+            self.assertEqual(row[2].startswith("**Open"), row[3] == "—", row)
+            if row[4] in ("RB5", "RB6"):
+                self.assertIn("provisional", row[2], row)
+        finite = rows("Final property map: finite orders")
+        self.assertEqual(["**Recoverable, by definition**", "**Underdetermined**", "**Underdetermined**"], [row[1] for row in finite])
+        for name in ("precedence", "Light-cone", "opology", "imension", "Duration", "olume", "metric geometry"):
+            self.assertTrue(any(name in row[0] for row in continuum), name)
+            self.assertTrue(any(name in row[0] for row in finite), name)
+        self.assertTrue(all(len(row) == 3 for row in rows("What happens when a hypothesis is dropped")))
+        self.assertLess(section.index("\n### Recommendation\n"), section.index("\n### Maintainer decision on #354\n"))
+        anchor = "phase-r4-synthesis-target-test-and-closeout-issue-354"
+        html = (self.out / f"{page}.html").read_text(encoding="utf-8")
+        self.assertIn(f'id="{anchor}"', html)
+        self.assertIn('id="maintainer-decision-on-354"', html)
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(f"rcds-004-expansion-preliminary-definitions.html#{anchor}",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
