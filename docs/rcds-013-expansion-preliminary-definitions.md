@@ -860,7 +860,7 @@ A final order that the assumed rule cannot produce says that an assumption is wr
 This does not contradict UH3, because $O$ is not closed under steps. Three limits apply.
 
 - *What the final order contributes is one number*, $k$. The rest comes from $O$ and the rule. In the terms of the [E1 table](#are-the-alleged-traces-nontrivial) this is counting.
-- *Names are lost.* For $k\le n-2$ there are $k!$ labeled starts, and for $k=n-1$ there are $n!$.
+- *Names are lost.* From the type alone, all $n!$ labeled total orders remain possible starts, for every $k$. If the labeled final order is given instead, the remaining chain is fixed and only the order of the released elements is open: $k!$ starts for $k\le n-2$. For $k=n-1$ no relation is left and all $n!$ remain.
 - *It depends on the rule and on $O$.* Under CD it fails for $n\ge3$: deleting either end pair of the chain leads to isomorphic results (UH4 for $n=3$). If $O$ also contains the orders reached by MD, the empty history fits every final order and nothing is detected (TS1).
 
 **SH7, a step is not a change.** In WD a token may leave the order as it was. Then even a promise that a step occurred does not imply that the order changed, and neither the final order nor both labeled endpoints ever fix the number of steps, since a wait can be added anywhere. A final order outside $O$ still shows that a deletion occurred. WD is memory-free, so the loss is due to the no-change token and not to a memory.
@@ -985,5 +985,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E3 summary and recovery table](https://github.com/cdcavell/RCDS/blob/5f0d41e61ead4bce6f1c8238117755802fe0fffe/docs/rcds-013-expansion-preliminary-definitions.md) on empty histories and cover loss. Added the RH2 two-token counterexample by hand after the drafting check. C0 is unchanged.
 
 - 2026-12-24 (Phase E4, issue #323, planning only): Added SH1 to SH7, the rules MD, BD, LD and WD, the classification of steps, the data-access ledger, a bounded source check and the assessment. No earlier definition, statement, control or decision was changed. The scope comes from #323, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E4, after a Microsoft Copilot AI-assisted PR review): Supersedes the count of labeled starts in [the initial SH6](https://github.com/cdcavell/RCDS/blob/15ad2d3f5decac3adb670630602c0a399f011600/docs/rcds-013-expansion-preliminary-definitions.md), which did not say that it assumed a labeled final order. The type-only and labeled counts are now separate. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
