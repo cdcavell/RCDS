@@ -14,7 +14,7 @@ No target is selected, nothing is activated, and #339 to #342 are not authorized
 
 **Phase X1 update, 2026-12-25.** At the maintainer's instruction, [hand controls for #339](#phase-x1-hand-controls-on-small-trees-issue-339) test the comparison. On all oriented trees only constant outputs agree. With exactly one outgoing edge promised, $\kappa-1=\rho$ holds, but the promise supplies it. No target is selected and #340 to #342 are not authorized.
 
-**Phase X2 update, 2026-12-25.** The [source audit for #340](#phase-x2-source-audit-and-selection-gate-issue-340) finds that the promised class is exactly the set on which the equality holds, and that the general question about shared outputs is a known one about partitions. It recommends C0, no suitable bounded target, for this expansion. The maintainer's decision is pending.
+**Phase X2 update, 2026-12-25.** The [source audit for #340](#phase-x2-source-audit-and-selection-gate-issue-340) finds that the promised class is exactly the set on which the equality holds, and that the general question about shared outputs is a known one about partitions. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340).
 
 **Relation to the existing packets.** This is a separate document. The [RCDS-011 packet](rcds-011-preliminary-definitions.md), covered by review [#276](https://github.com/cdcavell/RCDS/issues/276), and the [RCDS-013 packet](rcds-013-preliminary-definitions.md), covered by review [#315](https://github.com/cdcavell/RCDS/issues/315), are unchanged. Their definitions are used as written.
 
@@ -504,7 +504,7 @@ RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate
 - **The general question is a known one.** The outputs that two readings can share are the functions of the finest common coarsening of the two partitions they induce (QA2). Aumann (1976) uses that partition and describes it by the same chains. HS1 and HS2 compute it for this pair: one class on $\mathcal W$, and one class per root degree on $\mathcal W_1$.
 - **Neither full reading does any work.** Replacing the walk view by the degree alone, and the marked past by its count alone, leaves the same shared outputs (QA3). Ports, depth and the order beyond the immediate predecessors do not matter.
 - No checked source states this exact comparison. That is an absence in the passages checked, not evidence of novelty.
-- **Recommendation: C0, no suitable bounded target, for this expansion.** The decision is the maintainer's and is [requested below](#gate-and-decision-requested).
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340).
 
 ### Existing records checked first
 
@@ -651,7 +651,7 @@ These gaps are not material to the recommendation. It rests on QA1 to QA3, which
 
 ### Gate and decision requested
 
-The maintainer is asked to choose C0, Revise/defer, or to name a target. **The decision is pending.** It will be recorded separately from this recommendation.
+The maintainer was asked to choose C0, Revise/defer, or to name a target. The answer is recorded [separately](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340).
 
 | Requirement of #340 | Where |
 | --- | --- |
@@ -661,9 +661,24 @@ The maintainer is asked to choose C0, Revise/defer, or to name a target. **The d
 | Acceptance 1, crosswalk, novelty risk, sources apart from local arguments and gaps | [Crosswalk](#source-to-claim-crosswalk), [Findings and gaps](#findings-and-unresolved-gaps) |
 | Acceptance 2, one recommendation | [Recommendation](#recommendation-of-phase-x2) |
 | Acceptance 3, stop conditions, no substitute candidate | The stop-condition table |
-| Acceptance 4, maintainer's decision kept separate | This section |
+| Acceptance 4, maintainer's decision kept separate | [Maintainer decision](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340) |
 
 No target is selected, nothing is activated, and no proof obligation, code or computation is created. #341 applies only after a selection and a separate activation. #342 needs its own instruction. RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate unselected. The RCDS-011 and RCDS-013 packets, the RCDS-013 dispositions and reviews #276 and #315 are unchanged.
+
+## Maintainer decision: C0 for the RCDS-011 expansion (issue #340)
+
+**Date:** 2026-12-25. After the audit, the maintainer was offered C0, Revise/defer and naming a target, and chose **C0: no suitable bounded target**. No reason was stated, and none is supplied here.
+
+| Item | State |
+| --- | --- |
+| The expansion proposed in [#337](https://github.com/cdcavell/RCDS/issues/337) | No target selected. It goes to closeout under its own gate |
+| PD1 to PD7, PS1 to PS4, HS1 to HS3 and QA1 to QA4 | Local planning definitions and arguments; not independently reviewed and not accepted results |
+| [#341](https://github.com/cdcavell/RCDS/issues/341) | Inapplicable, because it needs a selected target. Whether to close it is the maintainer's choice |
+| [#342](https://github.com/cdcavell/RCDS/issues/342) | Not started. It needs separate instruction |
+| RCDS-011 | Unchanged: Planned, under Revise/defer, not independently reviewed. The acyclicity candidate stays unselected and review [#276](https://github.com/cdcavell/RCDS/issues/276) stays open |
+| RCDS-013 | Unchanged, with its own separate C0 for its expansion. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open |
+
+C0 applies to the pair, classes and sources considered here. It does not show that no target exists. Reopening needs the maintainer's instruction; the [reopening conditions](#recommendation-of-phase-x2) above are suggestions of the drafting assistant.
 
 ## Revision and attribution
 
@@ -678,5 +693,7 @@ No target is selected, nothing is activated, and no proof obligation, code or co
 2026-12-25 — OpenAI Codex assisted with PR review. This clarification supersedes the [initial X1 uniqueness wording](https://github.com/cdcavell/RCDS/blob/eb85da2b59315e6f466a50969ab89814148dc495/docs/rcds-011-expansion-preliminary-definitions.md). It distinguishes the common information from the choice of output, records the domain limit for subtraction and clarifies what the contrasting readings distinguish. The X0 definitions and X1 witness values are unchanged.
 
 2026-12-25 — Phase X2 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #340, whose text OpenAI Codex drafted at the maintainer's request. Added the source audit, QA1 to QA4, the decision test, a recommendation and the update note at the top. Four sources were read by the assistant in extracted text and two through a fetching tool, as marked in the register. No earlier definition, statement or witness was changed and no computation was run. This is not independent human review.
+
+2026-12-25 — The maintainer's choice of C0 was recorded with AI assistance (Anthropic Claude). The audit's findings and recommendation are unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

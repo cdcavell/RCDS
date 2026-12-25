@@ -3962,6 +3962,10 @@ class Rcds011Phase0Tests(unittest.TestCase):
                     "aumann1976agreeing", "csirmaz2023gacskorner"):
             self.assertIn(f"[@{key}]", register)
             self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        decision = source.split("\n## Maintainer decision: C0 for the RCDS-011 expansion", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("chose **C0: no suitable bounded target**", decision)
+        self.assertIn("Unchanged: Planned, under Revise/defer, not independently reviewed", decision)
+        self.assertNotIn("decision is pending", source)
         anchor = "phase-x2-source-audit-and-selection-gate-issue-340"
         self.assertIn(f'id="{anchor}"', (self.out / f"{page}.html").read_text(encoding="utf-8"))
         assert_internal_links_resolve(self, self.out, f"{page}.html")
