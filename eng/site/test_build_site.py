@@ -4257,6 +4257,26 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
 
 
+    def test_expansion_phase_e5_planning_only(self) -> None:
+        """Issue #324: planning on what a final reading can recover keeps C0 and selects or activates nothing."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        phase = source.split("\n## Phase E5, planning only", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**C0 stands.**",
+                       "No target is selected, nothing is activated", "#325 and #326 are not authorized",
+                       "does not support a novelty claim", "It is not a physical, causal or event horizon",
+                       "### Recovery matrix: final reading only", "### Positive and negative witnesses"):
+            self.assertIn(phrase, phase)
+        self.assertEqual([f"IR{n}" for n in range(1, 9)], re.findall(r"^\*\*(IR\d+),", phase, re.M))
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        for key in ("nguyen2023poset", "liu2019ppartition", "vandeberg2026sparse"):
+            self.assertIn(f"[@{key}]", phase)
+            self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        anchor = "phase-e5-planning-only-what-a-final-reading-can-recover-issue-324"
+        self.assertIn(f'id="{anchor}"', (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8"))
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
+
+
 
 if __name__ == "__main__":
     unittest.main()
