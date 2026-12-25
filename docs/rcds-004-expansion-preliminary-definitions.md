@@ -1199,14 +1199,14 @@ The reading is the **complete** order of all events (RL0) unless a row names mor
 | Topology | Strongly causal; $n\ge2$ | **Recoverable** (given map; procedure) | Order; strong causality assumed | RA3 |
 | Same | Past and future distinguishing; $n=4$ | **Recoverable** (given map) | Order; distinction and dimension assumed | A2, Theorem 2, with RA1 |
 | Same (row added in R4) | Past and future distinguishing, not strongly causal; $n\ne4$ | **Open here.** For $n\ge3$, A4 and A7 state more than this, by citation. No proof was read | — | RQ11 |
-| Same | Future (or past) distinguishing only; $n\ge2$ | **Underdetermined**, provisional | Not recoverable | RB6 |
+| Same | Future (or past) distinguishing only; $n\ge2$ | **Underdetermined**, provisional: conditional on the unresolved RB6 construction | Not recoverable | RB6 |
 | Dimension | Both future, or both past, distinguishing; $n\ge2$ | **Recoverable** | Order; one-sided condition assumed | A3, Proposition 4 |
 | Same | Only causal | **Open.** No pair was looked for | — | [R2 failures](#candidates-that-failed-or-fell-short) |
 | Light-cone structure | Strongly causal; same $n\ge3$ | **Recoverable up to conformal isometry (RD7)** (given map) | Order; strong causality and dimension assumed | A8, Lemma 19, with RA1 and A7, Theorem 4.55(b) |
 | Same | Past and future distinguishing; $n=4$ | **Recoverable up to conformal isometry (RD7)** (given map) | Order; distinction and dimension assumed | A2, Theorem 2, with RA1 |
 | Same | Past and future distinguishing, not strongly causal; $n=3$ or $n\ge5$ | **Open here** | — | RQ11 |
 | Same | Strongly causal, also globally hyperbolic; $n=2$ | **Underdetermined**, provisional | Not recoverable | RB5 |
-| Same | Future (or past) distinguishing only; $n\ge2$ | **Underdetermined**, provisional | Not recoverable | RB6 |
+| Same | Future (or past) distinguishing only; $n\ge2$ | **Underdetermined**, provisional: conditional on the unresolved RB6 construction | Not recoverable | RB6 |
 | Same, by an explicit procedure | The two positive classes above | **Open.** None found in the sources read | — | [Answers of R1](#answers-to-the-questions-of-351) |
 | Duration | Strongly causal, also globally hyperbolic; $n\ge2$ | **Underdetermined** | Not recoverable | RB2 |
 | Volume, on diamonds and in total | Same | **Underdetermined** | Not recoverable | RB2 |
@@ -1258,7 +1258,7 @@ The reading is the order on **finitely many** listed events. No row here is a sp
 
 ### Strongest counterexample, weakest step, sources not read
 
-**Strongest counterexample: RB4.** One bounded diamond carries two metrics with the same complete order and the same total volume, but different longest durations. Both are globally hyperbolic, in every dimension from 2 up. The proof is one integral and one length, and it uses no unreviewed construction. RC10 reaches further, since it also matches the sampling laws up to any chosen size, but its proof is longer. RB6 is more surprising, since it changes the topology, but it is the least secure.
+**Strongest counterexample: RB4.** One bounded diamond carries two metrics with the same complete order and the same total volume, but different longest durations. Both are globally hyperbolic, in every dimension from 2 up. The proof is one integral and one length. It is an elementary local construction, not independently reviewed, and it does not depend on RB5, RB6 or RB7. RC10 reaches further, since it also matches the sampling laws up to any chosen size, but its proof is longer. RB6 is more surprising, since it changes the topology, but it is the least secure.
 
 **Weakest step.**
 
@@ -1447,5 +1447,7 @@ This decision opens no review issue, approaches no reviewer and starts no litera
 2026-12-25 — Phase R4 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #354, whose text Claude also drafted at the maintainer's request. Added the synthesis, the final property maps, the table of dropped hypotheses, the target test, a recommendation and the closeout tables, with a note at the top. A5, A7 and the 1987 letter were reopened in extracted text for the passages cited. No earlier statement or verdict was edited, no new argument was added and no computation was run. This is not independent human review.
 
 2026-12-25 — The maintainer's selection of RB5, without activation, was recorded with AI assistance (Anthropic Claude). The recommendation, the target test and all verdicts are unchanged.
+
+2026-12-25 — After a review of PR 360 supplied by the maintainer, Claude made the dependence on RB6 explicit in the final property map and corrected the description of RB4, which is itself not independently reviewed. No verdict or decision changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

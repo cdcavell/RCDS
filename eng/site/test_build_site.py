@@ -4173,6 +4173,8 @@ class Rcds004ExpansionTests(unittest.TestCase):
             self.assertEqual(row[2].startswith("**Open"), row[3] == "—", row)
             if row[4] in ("RB5", "RB6"):
                 self.assertIn("provisional", row[2], row)
+            if row[4] == "RB6":
+                self.assertIn("conditional on the unresolved RB6 construction", row[2], row)
         finite = rows("Final property map: finite orders")
         self.assertEqual(["**Recoverable, by definition**", "**Underdetermined**", "**Underdetermined**"], [row[1] for row in finite])
         for name in ("precedence", "Light-cone", "opology", "imension", "Duration", "olume", "metric geometry"):
