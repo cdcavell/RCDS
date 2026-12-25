@@ -25,12 +25,12 @@ public sealed class RuleCensus
         ArgumentNullException.ThrowIfNull(rule);
         ArgumentNullException.ThrowIfNull(starts);
         Rule = rule;
-        Starts = starts;
-        Steps = [.. starts.SelectMany(rule.Steps)];
+        Starts = [.. starts];
+        Steps = [.. Starts.SelectMany(rule.Steps)];
         _byStart = Steps.ToLookup(step => step.Start);
         _byResult = Steps.ToLookup(step => step.Result);
-        _declared = [.. starts];
-        _predecessors = new Lazy<ILookup<StrictOrder, StrictOrder>>(() => Closure(starts, Successors)
+        _declared = [.. Starts];
+        _predecessors = new Lazy<ILookup<StrictOrder, StrictOrder>>(() => Closure(Starts, Successors)
             .SelectMany(order => Successors(order).Select(next => (Start: order, Result: next)))
             .ToLookup(step => step.Result, step => step.Start));
     }

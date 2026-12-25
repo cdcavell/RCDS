@@ -197,12 +197,16 @@ public static class CoverGraph
     /// <summary>Whether two elements are joined by a path that uses only the given pairs, in either direction.</summary>
     public static bool AreConnected(int size, ulong pairs, int first, int second)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(second);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(second, size);
         return (Component(size, pairs, first) & (1 << second)) != 0;
     }
 
     /// <summary>The number of components, counting an element without pairs as one.</summary>
     public static int ComponentCount(int size, ulong pairs)
     {
+        ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(size, StrictOrder.MaxSize);
         int count = 0;
         for (int rest = (1 << size) - 1; rest != 0; rest &= ~Component(size, pairs, BitOperations.TrailingZeroCount(rest)))
         {

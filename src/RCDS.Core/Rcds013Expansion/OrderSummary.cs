@@ -68,8 +68,9 @@ public sealed record OrderSummary(
     /// <param name="symmetric">Whether each pair also counts in the opposite direction.</param>
     public static string CharacteristicPolynomial(int size, ulong pairs, bool symmetric)
     {
+        IReadOnlyList<ElementPair> edges = StrictOrder.PairsOf(size, pairs);
         long[][] matrix = Zero(size);
-        foreach (ElementPair pair in StrictOrder.PairsOf(size, pairs))
+        foreach (ElementPair pair in edges)
         {
             matrix[pair.First][pair.Second] = 1;
             if (symmetric)

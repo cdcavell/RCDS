@@ -1362,7 +1362,7 @@ Every statement below keeps its class, *derived from local definitions*, provisi
 - **RH6 and RH7 in general.** Only the named examples and two totals were compared.
 - **IR4, part 1**, which is TS1 for one summary, the Q5 entries from a view, and the partial-view example after SH1.
 - **$K_{13}$ as a whole.** Its parts on removal and insertion are AU1 and TS3. That link moves connect any two orders was not coded.
-- **SH7 in general**, and the GD row of the classification table. GD was compared only for its failure of test 1 on two and three elements.
+- **SH7 in general**, and the GD row of the classification table. For the analogue of SH1 test 1, the GD comparison used reduced generators on two and three elements (agreement) and all acyclic generating sets on three (failure). TC1 and matrix row 5 have separate GD checks.
 - **The row 5 view of the Phase E2 comparison**, RW views in the matrix of readings before and after beyond the named witness, and SD and MD with views.
 - **Entries recorded as open** stay open. “None found” is not an answer.
 - **The arguments and sources.** A test compares conclusions. It cannot show that a proof is correct or that a source was read correctly.
@@ -1375,6 +1375,8 @@ Every statement below keeps its class, *derived from local definitions*, provisi
 | Several expected values in the first draft of the tests were wrong. For numbers that this record does not state (some step totals, the full-view counts, the fewest last tokens), the drafting assistant had guessed. One test also expected three types in TC6, where the second result is again a chain | The enumerated values replaced the guesses, so these numbers are regression values and not independent predictions. The TC6 test now asserts what TC6 says: the two results have different types |
 | The first count for the last tokens of rewiring counted pairs of a start and a token | It now counts distinct tokens, and two ways of listing them agree on two to five elements |
 | A Microsoft Copilot AI-assisted PR review found that `RuleCensus` followed several steps only through declared starts, so a census of one start missed later results. The tests used every order as a start, which hid this | Reachability now follows the rule through every order, and possible starts stay limited to the declared ones. A regression test with one start was added. No recorded count or comparison changed |
+| PR review found that a changed input list could alter the first reverse lookup, and two simultaneous traversals of one isomorphism sequence shared a permutation | The census snapshots its starts. Each traversal now owns its permutation |
+| Out-of-range indices could wrap in bit shifts, some invalid sizes bypassed validation or reached matrix allocation, and diagonal pairs other than the wait sentinel were reported as waits | Validate before shifting or allocating and recognize only the declared wait token. Four regression tests cover these and the preceding row |
 | Would the tests notice an error? Twelve deliberate faults were introduced one at a time: ten in the rules and enumerations (SD without its cycle condition, RW tested against $S$, cover loss ignored, MD at the wrong end, LD and BD altered, event types without the token, repeated types, a wrong matrix, CD keeping implied pairs) and two in the criteria (a strict form of TS3(2), orbits under the identity only) | Eleven runs finished, each with at least five failing cases. The run with CD keeping implied pairs also failed and was stopped after two minutes. The faults are not in the repository |
 
 ### Synthesis and effect on C0
@@ -1433,5 +1435,7 @@ No target is selected, nothing is activated, and no proof obligation, laboratory
 - 2026-12-24 (Phase E5, after the Codex review): Supersedes [one sentence after the IR1 table](https://github.com/cdcavell/RCDS/blob/e9b0e6d37e4b31db96406d2ee69597abc6e609e6/docs/rcds-013-expansion-preliminary-definitions.md), which said that the RD witness for Q3 has immediate predecessors of different types. Both histories pass through the same predecessor. An RW example now shows that a named token need not fix the event type. C0 is unchanged. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (Phase E6, issue #325): Added the C# specimen, its tests, the claim ledger and the synthesis. No earlier definition, statement, control or decision was changed. The scope comes from #325, which OpenAI ChatGPT drafted at the maintainer's request. Code, tests and text prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Added four implementation regressions and recorded the fixes above. Corrected the scope of the GD comparison. The original Linux run and research cutoffs are unchanged.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.

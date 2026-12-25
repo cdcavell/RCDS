@@ -44,6 +44,47 @@ public sealed class ModelTests
         Assert.Empty(census.EndingAt(none));
     }
 
+    [Fact]
+    public void TD7_lazy_reverse_reachability_uses_the_original_starts()
+    {
+        List<StrictOrder> starts = [Chain(3)];
+        RuleCensus census = new(CD, starts);
+        starts.Clear();
+
+        Assert.Equal(Chain(3), Assert.Single(census.Starts));
+        Assert.Equal(Chain(3), Assert.Single(census.Reaching(Covers(3, ""))));
+    }
+
+    [Fact]
+    public void TD1_rejects_indices_and_carriers_that_wrap_bit_shifts()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => CoverGraph.AreConnected(2, 0, 0, 32));
+        Assert.Throws<ArgumentOutOfRangeException>(() => CoverGraph.AreConnected(2, 0, 0, -1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => CoverGraph.ComponentCount(0, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => CoverGraph.ComponentCount(32, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => OrderSummary.CharacteristicPolynomial(-1, 0, true));
+    }
+
+    [Fact]
+    public void SH7_only_the_declared_wait_token_is_a_wait()
+    {
+        StepToken diagonal = new(new ElementPair(1, 1));
+        Assert.False(diagonal.IsWait);
+        Assert.Throws<ArgumentException>(() => OrderRule.DeletionWithWaiting.Apply(Chain(2), diagonal));
+    }
+
+    [Fact]
+    public void TD6_interleaved_isomorphism_enumerators_keep_separate_permutations()
+    {
+        StrictOrder empty = Covers(3, "");
+        IEnumerable<IReadOnlyList<int>> images = OrderTypes.Isomorphisms(empty, empty);
+        using IEnumerator<IReadOnlyList<int>> first = images.GetEnumerator();
+        Assert.True(first.MoveNext());
+        Assert.Equal(6, images.Count());
+        Assert.True(first.MoveNext());
+        Assert.Equal(3, first.Current.Distinct().Count());
+    }
+
     /// <summary>TD4: admissible tokens and results commute with every renaming.</summary>
     [Theory]
     [InlineData(2)]

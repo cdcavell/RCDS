@@ -53,8 +53,17 @@ public static class OrderTypes
         ArgumentNullException.ThrowIfNull(first);
         ArgumentNullException.ThrowIfNull(second);
         return first.Size == second.Size && first.RelatedPairCount == second.RelatedPairCount
-            ? Extend(first, second, new int[first.Size], 0, 0)
+            ? Enumerate()
             : [];
+
+        IEnumerable<IReadOnlyList<int>> Enumerate()
+        {
+            // Each traversal needs its own mutable partial permutation.
+            foreach (IReadOnlyList<int> image in Extend(first, second, new int[first.Size], 0, 0))
+            {
+                yield return image;
+            }
+        }
     }
 
     /// <summary>

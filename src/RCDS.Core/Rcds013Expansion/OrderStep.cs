@@ -15,7 +15,7 @@ public readonly record struct StepToken(ElementPair Removed, ElementPair? Insert
     public static StepToken Wait => default;
 
     /// <summary>Whether this is the token <see cref="Wait"/>.</summary>
-    public bool IsWait => Removed.First == Removed.Second && Inserted is null;
+    public bool IsWait => this == Wait;
 
     /// <inheritdoc />
     public override string ToString()
