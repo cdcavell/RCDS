@@ -764,7 +764,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 
 **Result in brief.**
 
-- **A test for hidden memory.** A rule is memory-free, from a declared class of starts, exactly when watching later steps never narrows the possible pasts of a known current order ([SH1](#when-is-a-rule-memory-free)). The class of starts matters: the same counting rule passes from one class and fails from another (SH2).
+- **A test for hidden memory.** For the augmented deletions below, the labeled order determines the allowed tokens from a declared class of starts exactly when watching later steps never narrows the possible pasts of a known current order ([SH1](#when-is-a-rule-memory-free)). The class of starts matters: the same counting rule passes from one class and fails from another (SH2).
 - **Same order, different futures.** A rule that remembers only its last token can make one order a dead end after one history and not after another, from the same start and the same two deletions (SH3).
 - **State rules can constrain endpoints.** SD reaches fewer orders than CD, and its histories can end apart (SH4). A second state rule, deletion from minimal elements only, also forces an order on some steps (SH5).
 - **When distinct histories meet.** Exact conditions are given for SD and for the second rule (SH4, SH5).
@@ -773,7 +773,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 
 ### Rules and conventions for Phase E4
 
-CD, SD, readings, the promise and *suitable pair* are those of the earlier phases. An order is written by its covering pairs, as in Phase E3, and $\{\}$ is the order with no relations. All rules here except RD, RW and GD change the order as CD does, so covering pairs are only removed, never created (TS4). All statements are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
+CD, SD, readings, the promise and *suitable pair* are those of the earlier phases. An order is written by its covering pairs, as in Phase E3, and $\{\}$ is the order with no relations. Each deletion under SD, MD, BD, LD or WD acts as in CD, so covering pairs are only removed, never created (TS4). All statements are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
 
 **Augmented rule.** The state is $(S,H)$, where $H$ is the history so far. The allowed tokens are a set $A(S,H)\subseteq C(S)$. A step deletes the token as in CD and appends it to $H$. Every history starts with an order in $O$ and an empty record.
 
@@ -788,7 +788,7 @@ All four commute with renaming. MD, WD and SD are memory-free in the sense of TD
 
 ### When is a rule memory-free?
 
-**SH1, three equivalent tests.** Fix an augmented rule and a class $O$. The following are equivalent.
+**SH1, three equivalent tests.** Fix an augmented deletion rule as defined above and a class $O$. Use labeled orders and finite feasible continuations, with no promise about the length of the past. The observation includes neither a stopping signal nor probabilities. The following are equivalent.
 
 1. Any two histories from $O$ with the same current order allow the same next tokens.
 2. Any two histories from $O$ with the same current order allow the same sequences of later tokens.
@@ -797,6 +797,10 @@ All four commute with renaming. MD, WD and SD are memory-free in the sense of TD
 *Argument.* Given 1, the same next token leads both histories to the same order, so induction gives 2. Statement 3 says that every continuation possible after one of the pasts is possible after all of them, which is 2. If 1 fails, some token $t$ is allowed after $H$ and not after $H'$ at the same order, and seeing $t$ excludes $H'$, so 3 fails.
 
 When the tests hold, the rule is *memory-free from $O$*: on the orders reachable from $O$ its allowed set is a function of the current order. If they fail, some extra item must be stored and declared.
+
+**Scope of SH1.** This tests whether the labeled order suffices for predicting allowed tokens. TD4 also requires the prediction to commute with renaming. For a rule commuting with renaming and a class $O$ closed under renaming, relabeling a witnessing history gives a history from $O$ with the relabeled tokens, so SH1 gives that property too.
+
+Without this closure, take BD with budget one and starts $\{ab,ac\}$ and $\{bc\}$ on three elements. After one deletion from the first start, $\{ab\}$ and $\{ac\}$ are exhausted. The isomorphic start $\{bc\}$ still allows its token. The only other reachable order is empty. SH1 passes because each labeled order has a fixed allowed set, yet no renaming-invariant rule on orders alone reproduces these choices. The distinction comes from the named starts.
 
 **What this means for evidence.** Under a memory-free rule, waiting for more events adds nothing about the past once the labeled current order is known. This does not carry over to partial views. Let $h$ be marked on $\{h,b,c\}$ and let the view show $h$ alone. A later labeled deletion of $(b,c)$ shows that $b\prec c$ was present, and so excludes pasts that end at $\{\}$. It informs about the hidden part of the current order, not about a memory.
 
@@ -820,13 +824,13 @@ LD also changes what endpoints show. From the chain to $\{\}$ it has two histori
 
 ### Do state rules change the reachable endpoints?
 
-Under CD, every subset of $C(S)$ can be what remains (TS4). A state rule can only remove possibilities.
+Under CD, every subset of $C(S)$ can be what remains (TS4). Restricting the admissible CD tokens without changing their effect can only remove possibilities.
 
 **SH4, deletion that keeps components.** Let $\beta(S)=\lvert C(S)\rvert-\lvert U\rvert+c(S)$, where $c(S)$ is the number of components of the cover graph. This is the number of independent cycles of that graph.
 
 1. Every SD history from $S$ that ends at a dead end has $\beta(S)$ steps. The dead ends reached are exactly the orders generated by a spanning tree of each component.
 2. If $\beta(S)\ge1$, at least two dead ends are reachable, so SD is not confluent. CD, RD and RW are (RH4).
-3. Two distinct SD histories from $S$ have the same endpoint exactly when $\beta(S)\ge2$.
+3. There exist two distinct SD histories from $S$ with the same endpoint exactly when $\beta(S)\ge2$.
 4. If $S$ has a covering pair, CD reaches $\{\}$ and SD does not.
 
 *Argument.* Each step removes one edge on a cycle, which lowers $\beta$ by one, and SD stops when no cycle is left. With TS9 this gives part 1. A graph with a cycle has more than one choice of spanning trees, and different sets of covering pairs are different orders. If $\beta(S)\ge2$, a dead end is reached by deleting at least two pairs, in any order (TS9). If $\beta(S)\le1$, a history has at most one step, and its endpoint shows which. Part 4 holds because SD keeps the components.
@@ -837,10 +841,10 @@ Under CD, every subset of $C(S)$ can be what remains (TS4). A state rule can onl
 
 1. *Reachable orders.* Let $D\subseteq C(S)$. MD can delete exactly the set $D$ when $D$ satisfies: if $(x,y)\in D$, then every $(w,x)\in C(S)$ is in $D$. The histories are exactly the orderings of $D$ in which each such $(w,x)$ comes before $(x,y)$.
 2. *Precedence.* So the two labeled endpoints force $(w,x)$ before $(x,y)$ whenever both were deleted. Here the partial order of RH6 describes every admissible schedule, which it need not do for RD.
-3. *Meeting histories.* Two distinct MD histories from $S$ have the same endpoint exactly when the elements that are related to something in $S$ do not form a chain.
+3. *Meeting histories.* There exist two distinct MD histories from $S$ with the same endpoint exactly when the elements that are related to something in $S$ do not form a chain.
 4. *Last event.* An MD step can end at $R$ exactly by deleting a suitable pair $(x,y)$ of $R$ with $x$ minimal in $R$. If there is exactly one such pair, then, given the promise, the history had exactly one step.
 
-*Argument.* Covering pairs are only removed, so $x$ is minimal in a later order exactly when all covering pairs $(w,x)$ of $S$ have been deleted. This gives parts 1 and 2. For part 3, if the related elements form a chain, only one token is ever allowed, so each endpoint has one history. Otherwise take $D=C(S)$. If all orderings but one were excluded, consecutive tokens would have to be of the form $(w,x)$, $(x,y)$, and $C(S)$ would be the covering pairs of one chain. For part 4, use TS3. Inserting $(x,y)$ puts nothing below $x$, because that would need $y\preceq x$, so $x$ is minimal before the deletion exactly when it is minimal in $R$. If a second step came earlier, its token $(x',y')$ is suitable for $R^{+}$ with $x'$ minimal there. Its insertion destroys no covering pair of $R^{+}$, so by TS4 $C(R)\cup\{(x',y')\}$ is the set of covering pairs of an order. Hence $(x',y')$ is also suitable for $R$, with $x'$ minimal in $R$. It differs from $(x,y)$, which contradicts uniqueness.
+*Argument.* Covering pairs are only removed, so $x$ is minimal in a later order exactly when all covering pairs $(w,x)$ of $S$ have been deleted. This gives parts 1 and 2. For part 3, if the related elements form a chain, only one token is ever allowed, so each endpoint has one history. Otherwise take $D=C(S)$. A schedule exists by repeatedly deleting any cover leaving a minimal element of a nontrivial component. Adjacent tokens without a direct precedence constraint can be swapped by part 1. If all orderings but one were excluded, consecutive tokens would have to be of the form $(w,x)$, $(x,y)$, and $C(S)$ would be the covering pairs of one chain. For part 4, use TS3. Inserting $(x,y)$ puts nothing below $x$, because that would need $y\preceq x$, so $x$ is minimal before the deletion exactly when it is minimal in $R$. Write $R^{+}$ for the immediate predecessor. If another step immediately preceded the last, its token $(x',y')$ is suitable for $R^{+}$ with $x'$ minimal there. Its insertion destroys no covering pair of $R^{+}$, so by TS4 $C(R)\cup\{(x',y')\}$ is the set of covering pairs of an order. Hence $(x',y')$ is also suitable for $R$, with $x'$ minimal in $R$. It differs from $(x,y)$, which contradicts uniqueness.
 
 *Comparison with CD.* From a chain on $n$ elements, CD reaches $2^{n-1}$ orders and MD reaches $n$: the lowest $k$ elements are released one by one. Both rules have $\{\}$ as their only dead end. So a state rule can change the reachable orders without changing where maximal histories end.
 
@@ -869,7 +873,7 @@ This does not contradict UH3, because $O$ is not closed under steps. Three limit
 
 ### Classification of steps
 
-A step from $S$ to $R$ is *reversible* when some history of the same rule leads from $R$ back to $S$. This is weaker than recovering $S$ from $R$ (RH2).
+A step between full states is *reversible* when the same rule can return from the result to the start. Reversibility and unique recovery from a labeled result with a promised step are independent. The reversible RW steps in TC3 have different starts and the same result. Conversely, the unique CD predecessor in TS6 is recoverable although deletion cannot be undone.
 
 | Rule | Reversible steps | No-change steps | Dead ends |
 | --- | --- | --- | --- |
@@ -877,12 +881,12 @@ A step from $S$ to $R$ is *reversible* when some history of the same rule leads 
 | SD | None | None | Orders whose cover graph has no cycle |
 | RW | Exactly the cover-preserving ones (TS8, RH2) | None in one step; a return needs at least two (TC9) | $\{\}$ only (RH1) |
 | BD | None | None | $\{\}$, and any order once the budget is used. Not visible in the order alone |
-| LD | None | None | $\{\}$, and any order in which no covering pair meets the last token. Not visible in the order alone |
+| LD | None | None | $\{\}$, and, after a deletion, any order in which no covering pair meets the last token. Not visible in the order alone |
 | WD | Only waiting | Waiting | None |
 | GD | None on $E$ | None on $E$. Deleting a redundant arc leaves the order unchanged | $E=\varnothing$ only |
 | RD with reclosure | Only the no-ops | Deleting a non-covering pair | $\{\}$ only |
 
-A step that destroys a cover in RW cannot be reversed, because the number of covering pairs never rises. GD, read through its order, fails test 1 of SH1 when the carrier has at least three elements: $\{ab,bc\}$ and $\{ab,bc,ac\}$ give the same order and allow different steps. The redundant arc plays the part of a stored item.
+A step that destroys a cover in RW cannot be reversed, because the number of covering pairs never rises. GD, from all generating sets and read through its order, fails the analogue of test 1 of SH1 when the carrier has at least three elements: $\{ab,bc\}$ and $\{ab,bc,ac\}$ give the same order and allow different steps. The redundant arc plays the part of a stored item.
 
 ### Data-access ledger
 
@@ -902,7 +906,7 @@ A step that destroys a cover in RW cannot be reversed, because the number of cov
 
 | Conclusion | Final reading | Supplied in addition |
 | --- | --- | --- |
-| A deletion occurred | Labeled order, or its type | $O$, with the reading not among the readings of $O$ (TS1) |
+| A deletion occurred under CD, RD, SD, MD, BD, LD or WD | Labeled order, or its type | $O$, with the reading not among the readings of $O$ (TS1) |
 | Which pairs were deleted, for CD, SD, MD, BD, LD | Labeled order | The labeled start (TS4) |
 | Order of some deletions, MD | Labeled order | The labeled start (SH5) |
 | Position of $bc$ in the LD example | Labeled order | The labeled start (SH3) |
@@ -945,7 +949,7 @@ SH1: a rule that passes one test and fails another from the same class. SH2: a b
 
 **C0 stands.** The theorem and counterexample that #323 asks for are SH1 with SH3, and SH4 and SH5 for when histories meet.
 
-- None of the reopening conditions suggested in Phase E1 is met. SH6 reads several steps from a final type, but only with a restricted start, and what it reads is a count. UH3 still rules out evidence of a second step from unrestricted starts.
+- None of the reopening conditions suggested in Phase E1 is met. SH6 reads several steps from a final type, but only with a restricted start, and what it reads is a count. UH3 applies when starts are unrestricted in the full state space. For BD and LD, allowing every initial order while resetting memory does not give closure under steps. For order-only access here, any nonempty deletion history can still be shortened to its last step because both rules allow every cover as a first deletion.
 - A stored history can leave evidence in later behaviour (SH3). It does so because the rule keeps a part of the record, which is what the question in #318 set out to avoid.
 - State rules without memory can force an order of steps, given the start (SH5). The mechanism is a known one, the removal of extreme elements.
 
@@ -987,5 +991,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (Phase E4, issue #323, planning only): Added SH1 to SH7, the rules MD, BD, LD and WD, the classification of steps, the data-access ledger, a bounded source check and the assessment. No earlier definition, statement, control or decision was changed. The scope comes from #323, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (Phase E4, after a Microsoft Copilot AI-assisted PR review): Supersedes the count of labeled starts in [the initial SH6](https://github.com/cdcavell/RCDS/blob/15ad2d3f5decac3adb670630602c0a399f011600/docs/rcds-013-expansion-preliminary-definitions.md), which did not say that it assumed a labeled final order. The type-only and labeled counts are now separate. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E4 interpretation](https://github.com/cdcavell/RCDS/blob/5f1beca8448301de5ba47cc49fd898094c74bc5d/docs/rcds-013-expansion-preliminary-definitions.md) where it conflated labeled prediction with TD4 or treated reversibility as weaker than recovery. Added a budget-one counterexample by hand and qualified the use of UH3 with reset memory. C0 is unchanged.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
