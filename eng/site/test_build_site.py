@@ -4136,6 +4136,10 @@ class Rcds004ExpansionTests(unittest.TestCase):
         self.assertEqual(["Causal precedence", "Light-cone structure", "Topology", "Dimension", "Duration", "Volume",
                           "Full metric geometry"], [row[0] for row in finite])
         self.assertEqual("**Recoverable, by definition**", finite[0][2])
+        self.assertIn("**Conditional on RB6**", section)
+        for row in ledger + rows("Finite versus continuum"):
+            if "One-sided distinction" in " ".join(row[1:]):
+                self.assertIn("provisional (RC4)", " ".join(row), row)
         self.assertEqual({"**Underdetermined**"}, {row[2] for row in finite[1:]})
         self.assertTrue(all(len(row) == 4 for row in rows("Finite versus continuum")))
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")

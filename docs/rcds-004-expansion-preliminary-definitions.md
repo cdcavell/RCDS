@@ -926,23 +926,26 @@ All were read in extracted text on 2026-12-25. *Followed* is used as in R1 and i
 
 *Argument.*
 
-1. *Local form.* $h$ is a homeomorphism (RA3). Around $x$ and $h(x)$ choose coordinate boxes $U,U'$ in which the null lines are $u=$ const and $v=$ const, both increasing to the future. By strong causality there are smaller neighborhoods such that causal curves with both ends in them stay in $U$, or in $U'$. Take a closed coordinate box $B$ around $x$ inside the first whose image lies in the second. On $B$ and on $h(B)$ the order is then the coordinatewise one, and $\ll$ means strict increase in both coordinates.
-2. *Null lines go to null lines.* By RA1, $h$ preserves the relation $\to$. The points of a null segment in $B$ are pairwise related by $\to$. Points of a coordinate box that are pairwise related by $\to$ lie on one null line. So each null segment goes into a null line. A horizontal and a vertical segment through one point go to different families, because $h$ is injective. Every vertical segment of $B$ meets every horizontal one, so the choice is the same throughout $B$. After renaming the target coordinates if needed, $h(u,v)=(f(u),k(v))$ with $f$ and $k$ continuous and strictly increasing.
+1. *Local form.* $h$ is a homeomorphism (RA3). Around $x$ choose an open set $U$ with coordinates that map it onto an open rectangle, in which the null lines are $u=$ const and $v=$ const, both increasing to the future. Choose $U'$ around $h(x)$ in the same way. By strong causality (A6, Lemma 3.21(ii)) there are neighborhoods $V\subseteq U$ of $x$ and $V'\subseteq U'$ of $h(x)$ such that every causal curve with both ends in $V$ stays in $U$, and the same for $V',U'$. Since $h$ is continuous, some closed rectangle $B=[a_1,a_2]\times[b_1,b_2]$ with $x$ in its interior satisfies $B\subseteq V$ and $h(B)\subseteq V'$. For two events of $B$, every causal curve between them stays in $U$, where both coordinates never decrease along it. So for them $\le$ is the coordinatewise order and $\ll$ is strict increase in both coordinates. All causal curves between them stay in the rectangle they span, hence in $B$. For events of $h(B)$ the same holds inside $U'$: the order is coordinatewise, and causal curves between them stay in the rectangle they span in $U'$.
+2. *Null lines go to null lines.* By RA1, $h$ preserves the relation $\to$. The points of a null segment in $B$ are pairwise related by $\to$. Points of a coordinate box that are pairwise related by $\to$ lie on one null line. So each null segment goes into a null line. A horizontal and a vertical segment through one point go to different families, because $h$ is injective. Every vertical segment of $B$ meets every horizontal one, so the choice is the same throughout $B$. After renaming the target coordinates if needed, $h(u,v)=(f(u),k(v))$ with $f$ and $k$ continuous and strictly increasing. So $h(B)$ is the closed rectangle $f([a_1,a_2])\times k([b_1,b_2])$.
 3. *Volumes give smoothness.* Write the volume as $\omega\,du\,dv$ and $\omega'\,du'\,dv'$, with $\omega,\omega'$ smooth and positive. The diamond between two corners is the whole open coordinate box, by step 1. Fix a $v$-interval $J$ and put $W(u)=\int_J\omega\,dv$, $W'(u')=\int_{k(J)}\omega'\,dv'$. Equal volumes say $\int_a^uW=\int_{f(a)}^{f(u)}W'$. Both sides are smooth functions with positive derivative, of $u$ and of $f(u)$. So $f$ is smooth with positive derivative. The same holds for $k$.
-4. *Isometry.* $h$ is now a diffeomorphism that keeps null directions and the future, hence conformal. The volume argument of RC2 gives $\Sigma=1$.
+4. *From boxes to the whole spacetime.* $h$ is one map defined on all of $M$, so nothing has to be glued. Smoothness and an invertible derivative are local properties. The interiors of the rectangles $B$ cover $M$, and steps 1 to 3 give both properties on each. Different rectangles may use different $f$ and $k$. A smooth bijection with invertible derivative everywhere is a diffeomorphism.
+5. *Isometry.* $h$ is now a diffeomorphism that keeps null directions and the future, hence conformal. The volume argument of RC2 gives $\Sigma=1$.
 
 So the ambiguity of RB5 disappears at this level: no order isomorphism between $\{v>-u\}$ and $\{v>-u^3\}$ preserves all diamond volumes, since these regions are not even conformally isometric. Without volumes the map $(u,v)\mapsto(u^3,v)$ is allowed.
 
-**RC4. One-sided distinction is not repaired by any of these.** Take the map $h:X\to X'$ of RB6 (or $Y\to Y'$ for $n=2$). Besides the order, it preserves:
+**RC4. One-sided distinction is not repaired by any of these.** **Conditional on RB6**, whose proof is local and unreviewed.
 
-- *the volume of every Borel set.* On the lower part and on the upper part $h$ is the identity on representatives, and the metric is the same there. Both parts are Borel sets, and the edge between them has volume zero;
+*The map.* Take $h:X\to X'$ of RB6 (or $Y\to Y'$ for $n=2$). Every event of $X$ has exactly one representative, either in the lower part $P\times\mathbb R^k$ ($t<0$) or in the upper part $W\times\mathbb R^k$ ($t\ge0$, edge included). The same holds for $X'$. $h$ sends the event with a given representative to the event of $X'$ with the **same** representative. The gluing identifies only collar names, which have $t<0$ and stand for lower events. It never identifies two representatives, so $h$ is a well-defined bijection. It is not the identity in collar names: on the second leg it reads $(t,x,y)\mapsto(t,x,\rho y)$ for $t<0$, and it is discontinuous at edge events with $y_1\ne0$. Neither fact matters below, because nothing uses continuity. RB6, steps 1 to 3, shows that $h$ preserves $\le$ and $\ll$ both ways. Besides the order, $h$ preserves:
+
+- *the volume of every Borel set.* The lower part is open and the upper part is its closed complement, in $X$ and in $X'$. On each part $h$ is a homeomorphism onto the matching part, so $h$ and its inverse are Borel maps. On the open sets $t<0$ and $t>0$ it is an isometry, since the metric in the representatives is the same. The edge $t=0$ is a smooth hypersurface in each spacetime, so it has volume zero. Adding the two parts gives the claim;
 - *every duration $d(p,q)$.* If both events are lower, or both upper, all causal curves between them stay in that part, so $d$ is the same. If $p$ is lower and $q$ is upper with $p\le q$, step 2 of RB6 gives timelike curves of any length from $p$ to every edge event. So $d(p,q)=\infty$ in both. Otherwise $d=0$ in both.
 
 Yet the two spacetimes are not homeomorphic.
 
 *Finite total volume.* Multiply both metrics by $\psi(t,\lvert y\rvert)^2$ with $\psi>0$ smooth and decaying fast enough in $t$ and $y$ (in $t$ only for $n=2$). This respects the gluings, keeps the order and gives a finite total. Near a given edge event $\psi$ is bounded below, so the lengths there still diverge. Everything above still holds. By RC7 all sampling laws agree as well.
 
-So for future (or past) distinguishing spacetimes, topology, light-cone structure and the metric stay **underdetermined** at levels RL2 to RL4, at RL5b, and with all of them together. This also shows that strong causality of one spacetime in A6, Theorem 3.34, and causal continuity in A4, Theorem 1.4, cannot be weakened to future distinction. As with RB6, a gap in that construction would reopen this.
+So for future (or past) distinguishing spacetimes, topology, light-cone structure and the metric stay **underdetermined, provisionally**, at levels RL2 to RL4, at RL5b, and with all of them together. On the same condition, strong causality of one spacetime in A6, Theorem 3.34, and causal continuity in A4, Theorem 1.4, cannot be weakened to future distinction. A gap in RB6 would reopen every one of these verdicts. Below they are marked *provisional (RC4)*.
 
 ### Total volume and a few durations
 
@@ -976,7 +979,7 @@ For small $s>0$, a small $r>0$ makes the total volume equal to that of $\eta$, b
 *The law sees only the order and the normalized volume.* Suppose a bijection $h$ preserves $\ll$ both ways, is Borel in both directions, and matches the **normalized** volumes. Then $h(X_i)$ has the law of the samples in the second spacetime and gives the same matrix. So the laws of $C^k$ agree for every $k$. Two uses:
 
 - $(D,\eta)$ and $(D,4\eta)$ have the same laws for every $k$ and are not isometric (RB2). So **equal total volume** in A4, Theorem 1.4, is a real input.
-- The pair of RC4 has the same laws for every $k$.
+- The pair of RC4 has the same laws for every $k$, on the same condition as RC4.
 
 **RC8. One finite sampled order determines nothing about its host.** Let $X$ be a causal spacetime of finite volume, of any dimension $n\ge2$. For every $k$, the outcome $X_1\ll X_2\ll\dots\ll X_k$ has positive probability. *Reason:* the set of such $k$-tuples is open, because $\ll$ is open, and it is not empty, because it contains $k$ successive points of a timelike curve. A9, p. 7, uses the chain in a similar way.
 
@@ -998,7 +1001,17 @@ Consequence for growing samples: for two **fixed** spacetimes in the class of A4
 1. The law for size $K$ fixes the laws for smaller sizes: use the first $k$ samples. It consists of at most $N=2^{K^2}$ numbers.
 2. Put $m=N+2$. In disjoint small balls of $D$ place translates $\varphi_1,\dots,\varphi_m$ of one nonzero smooth function $\varphi\ge0$ of compact support. For $\varepsilon>s_1>s_2>\dots>s_m>0$ let $g_s$ be the metric of RC5 with $w=1+\sum_is_i\varphi_i$. By RB1 all $g_s$ have the order of $\eta$ and are globally hyperbolic.
 3. The total volume and the $N$ probabilities are integrals of a density that depends continuously on $s$ and is bounded. They give a continuous map from an open subset of $\mathbb R^m$ to $\mathbb R^{N+1}$. Since $m>N+1$, it is not injective, by invariance of domain. So there are $s\ne s'$ with equal total volume and equal laws up to size $K$.
-4. $g_s$ and $g_{s'}$ are not isometric, because $s$ can be read off the scalar curvature $R$. In ball $i$, $\lvert R\rvert$ is a positive constant times $s_i\lvert\square\varphi_i\rvert(1+s_i\varphi_i)^{-(n+2)/(n-2)}$ for $n\ge3$, and $2s_i\lvert\square\varphi_i\rvert e^{-2s_i\varphi_i}$ for $n=2$. For small $\varepsilon$ this increases strictly in $s_i$ wherever $\square\varphi_i\ne0$. The set where $\square\varphi\ne0$ is not empty, by the wave equation argument in RC5. On each connected component of $\{R\ne0\}$ take the maximum of $\lvert R\rvert$. An isometry, time-reversing or not, preserves this list of values with multiplicities, and only finitely many exceed any positive number. The largest value fixes $s_1$. Remove the values that belong to $s_1$. The largest remaining value fixes $s_2$, and so on. Hence isometric metrics have $s=s'$.
+4. $g_s$ and $g_{s'}$ are not isometric, because $s$ can be recovered from the scalar curvature $R$, as follows.
+
+*Recovering $s$.* Choose $\varepsilon$ with $\varepsilon\max\varphi<\tfrac14$.
+
+- *Curvature in one ball.* $R=0$ outside the balls. At the point of ball $i$ that corresponds to $z$, $\lvert R\rvert=F(s_i,z)$. Here $F(s,z)=c_n\,s\,\lvert\square\varphi(z)\rvert\,(1+s\varphi(z))^{-(n+2)/(n-2)}$ with $c_n=4(n-1)/(n-2)$ for $n\ge3$, and $F(s,z)=2s\,\lvert\square\varphi(z)\rvert\,e^{-2s\varphi(z)}$ for $n=2$. Where $\square\varphi(z)\ne0$, the derivative in $s$ has the sign of $1-\frac{4}{n-2}s\varphi(z)$, or of $1-2s\varphi(z)$ for $n=2$. Both are positive by the choice of $\varepsilon$. So $F$ increases strictly in $s$.
+- *Components.* Let $G_1,G_2,\dots$ be the connected components of $\{\square\varphi\ne0\}$. There is at least one, by the wave equation argument in RC5, and there may be infinitely many. They do not depend on $i$ or $s$. Put $\sigma_j(s)=\sup_{G_j}F(s,\cdot)$. The supremum is attained inside $G_j$, because $\overline{G_j}$ is compact and $F=0$ on its boundary. So $\sigma_j$ is positive and strictly increasing in $s$.
+- *Finiteness.* For fixed $s$ and $\delta>0$ only finitely many $j$ have $\sigma_j(s)\ge\delta$. The set $\{F(s,\cdot)\ge\delta\}$ is compact and covered by the disjoint open sets $G_j$, so it meets finitely many. Hence $\tau(s)=\max_j\sigma_j(s)$ exists. It is strictly increasing: if $s<s'$ and $\tau(s)=\sigma_j(s)$, then $\tau(s')\ge\sigma_j(s')>\tau(s)$.
+- *The invariant.* Let $\Lambda(s)$ be the multiset of all values $\sigma_j(s_i)$, over all $i$ and $j$. Values from different balls or components may coincide, and are then counted with multiplicity. The components of $\{R\ne0\}$ for $g_s$ are exactly the copies of $G_j$ in ball $i$. An isometry, time-reversing or not, preserves $R$. It therefore carries these components one to one onto those of the other metric, with the same suprema. So isometric metrics have $\Lambda(s)=\Lambda(s')$.
+- *Recovery.* Suppose $\Lambda(s)=\Lambda(s')$. Since $s_1$ is the largest entry and $\tau$ increases, the largest element of $\Lambda(s)$ is $\tau(s_1)$. So $\tau(s_1)=\tau(s'_1)$ and $s_1=s'_1$. The multiset $\{\sigma_j(s_1)\}_j$ is then the same for both. Every multiplicity is finite, so it can be subtracted from both sides. What is left are the values from $s_2>\dots>s_m$ and $s'_2>\dots>s'_m$, and the step repeats. After $m$ steps $s=s'$.
+
+The subtraction uses the whole known multiset of $s_1$, so overlaps between the ranges of different balls do no harm. Since $s\ne s'$ in step 3, the two metrics are not isometric.
 
 For $n\ge3$ both metrics satisfy every hypothesis of A4, Theorem 1.4. So some larger size tells them apart, but no fixed finite list of sizes works for the whole class. The laws without labels agree up to size $K$ as well, since they are functions of the labeled ones.
 
@@ -1006,19 +1019,21 @@ For $n\ge3$ both metrics satisfy every hypothesis of A4, Theorem 1.4. So some la
 
 ### Completed ledger
 
+*Provisional (RC4)* marks an entry that depends on the unreviewed construction RB6.
+
 | Level | Ambiguity removed | Ambiguity left | Assumed | Source or argument |
 | --- | --- | --- | --- | --- |
 | **RL0**, complete order | See the [R1](#property-map-continuum-order-alone) and [R2](#property-map-after-phase-r2) tables | Duration, volume, metric; also conformal structure for $n=2$; also topology under one-sided distinction | RH4, a causality condition | R1, R2 |
 | **RL1**, plus a finite count | None | All of the above, and every volume | — | RS5, RC6 |
 | **RL2**, plus total volume | A constant scale | A position-dependent factor, hence duration and metric. The RB5 and RB6 cases | Finite volume, unit | RB4 and the paragraph before RC5 |
-| **RL3a**, plus volume on every Borel set | The whole conformal factor | One-sided distinction; the class of RQ11 | The measure; distinction with $n=4$, or strong causality with $n\ge2$ | A4, Theorem 1.3; RC1, RC3, RC4 |
-| **RL3b**, plus the volume of each diamond | The whole conformal factor; for $n=2$ also the smooth structure | One-sided distinction. A common constant if the unit is unknown | One number per pair; strong causality; same dimension | RC2, RC3, RC4 |
+| **RL3a**, plus volume on every Borel set | The whole conformal factor | One-sided distinction, provisional (RC4); the class of RQ11 | The measure; distinction with $n=4$, or strong causality with $n\ge2$ | A4, Theorem 1.3; RC1, RC3, RC4 |
+| **RL3b**, plus the volume of each diamond | The whole conformal factor; for $n=2$ also the smooth structure | One-sided distinction, provisional (RC4). A common constant if the unit is unknown | One number per pair; strong causality; same dimension | RC2, RC3, RC4 |
 | **RL4**, plus finitely many durations | The values listed | Metric, and unlisted durations, even with the total volume | Marks on the listed events (RH6) | RC5 |
-| RL4 with **all** durations | Everything | One-sided distinction | Same dimension, one spacetime strongly causal | A6, Theorem 3.34, proof not read; RC4 |
+| RL4 with **all** durations | Everything | One-sided distinction, provisional (RC4) | Same dimension, one spacetime strongly causal | A6, Theorem 3.34, proof not read; RC4 |
 | **RL5a**, one sampled order, sampling law, known density | None with certainty. Volumes of regions fixed in advance are **estimated** | Every property in the map except precedence among the listed events | Independent uniform samples; density; region or labels chosen before looking | RC7, RC8 |
 | RL5a, one **infinite** numbered sample | Everything, almost surely | Nothing in the stated classes. Outside them open | Numbering, total volume, and the class | A10, Theorem 2; A4 (RC9) |
 | **RL5b**, laws for sizes up to $K$ | At most finitely many numbers | Metric, even with order and total volume | As in the next row | RC10 |
-| RL5b, law for **every** size | Everything | The total volume, unless supplied. One-sided distinction | The inputs listed for Theorem 1.4 | A4, Theorem 1.4; RC4, RC7 |
+| RL5b, law for **every** size | Everything | The total volume, unless supplied. One-sided distinction, provisional (RC4) | The inputs listed for Theorem 1.4 | A4, Theorem 1.4; RC4, RC7 |
 
 ### Report under the stop condition of #353
 
@@ -1065,7 +1080,7 @@ For each continuum verdict of R1: does it survive for one finite sample, for one
 | Dimension, one-sided distinction (A3, Proposition 4) | **No** | Open here. A10, Theorem 2, prints no condition on dimension, but its proof cites the conformal theorem, which assumes equal dimension above 2 | Open here. A4 assumes equal dimension |
 | Conformal structure, strongly causal, $n\ge3$ (A8) | **No** | Yes in class C. Otherwise open | Yes in class C. Otherwise open |
 | Duration, volume, metric: *underdetermined* by order | Still underdetermined | **Changes to recoverable** in class C with the total volume supplied. This comes from sampling, not from order | The same change, for the same reason |
-| One-sided distinction: topology *underdetermined* (RB6) | Still underdetermined | Still underdetermined: $h$ of RC4 carries samples to samples with the same matrix | Still underdetermined (RC4) |
+| One-sided distinction: topology *underdetermined* (RB6) | Still underdetermined (RC8) | Still underdetermined, provisional (RC4): $h$ carries samples to samples with the same matrix | Still underdetermined, provisional (RC4) |
 
 No verdict other than precedence survives for one finite sample. The full law for every size is an exact distribution over infinitely many sizes. No finite observation supplies it, and RC10 shows that no finite part of it is enough.
 
@@ -1093,7 +1108,7 @@ K1 never establishes a faithful embedding, and nothing here changes that. A sing
 | Candidate | What happened |
 | --- | --- |
 | Use RB7 for the finite table | **Not needed.** Chains give witnesses with globally hyperbolic hosts that do not depend on the provisional gluing |
-| Diamond volumes to repair RB6 | **Fails.** The map of RB6 already preserves every volume and duration (RC4) |
+| Diamond volumes to repair RB6 | **Fails**, provisionally. The map of RB6 already preserves every volume and duration (RC4) |
 | Drop “equal volume” from A4, Theorem 1.4 | **Fails.** $(D,\eta)$ and $(D,4\eta)$ have the same laws (RC7) |
 | Cut “every sample size” to a finite list | **Fails** (RC10) |
 | One error bound for all intervals of a sample at once | **Not done.** It needs a stronger inequality than Chebyshev's, and no source was opened |
@@ -1125,7 +1140,7 @@ RQ10 to RQ16 keep the state recorded in R1 and R2.
 | RC1 | Restates A4, Theorem 1.3, with RA1 | Classes of R1 only |
 | RC2 | Unclassified: source pending. A small variation on A4, Theorem 1.3 | $n\ne4$ rests on A8, Lemma 19 |
 | RC3 | Unclassified: source pending (RQ17) | Local argument; needs checking |
-| RC4 | Counterexample to “volume, durations or laws repair one-sided distinction” | Inherits the provisional status of RB6 |
+| RC4 | Conditional counterexample to “volume, durations or laws repair one-sided distinction” | Holds only if RB6 does. Not independently reviewed |
 | RC5, RC6 | Counterexamples to “finitely many durations fix the metric” and “a count fixes a volume” | Elementary. Expected to be standard |
 | RC7 | Standard probability with local bookkeeping | Textbook source pending (RQ19) |
 | RC8 | Local statement, elementary | About certainty, not about statistical confidence |
@@ -1191,5 +1206,7 @@ The questions of #353 are answered, with the open cases marked. #354 is not auth
 2026-12-25 — At the maintainer's request Claude reviewed the whole of PR 358 and rechecked RB1 to RB8 by hand. No error was noticed in the arguments. The summaries now separate complete orders from finite observations, state the limits of the RB7 hosts, and mark the RB5 and RB6 rows as provisional, following the maintainer's corrected pull request description. No verdict changed. This is not independent human review.
 
 2026-12-25 — Phase R3 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #353, whose text Claude also drafted at the maintainer's request. Added RC1 to RC10, the completed ledger, the finite property table, the finite and continuum comparison, the report under the stop condition and lookups RQ17 to RQ21, with a note at the top and a pointer beside the R0 finite table. No earlier statement or verdict was edited. The arguments were worked by hand and no computation was run. This is not independent human review.
+
+2026-12-25 — A review generated with Microsoft Copilot and posted by the maintainer on PR 359 asked for more detail in RC3, RC4 and RC10. Claude wrote out the map and its measurability in RC4, marked the verdicts that rest on it as provisional, proved the recovery of the parameters in RC10 with multiplicities, and stated the box choices and the local-to-global step in RC3. RQ15, RQ17 and RQ20 stay open. No verdict was reversed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
