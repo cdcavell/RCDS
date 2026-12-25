@@ -3922,6 +3922,28 @@ class Rcds011Phase0Tests(unittest.TestCase):
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-011-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_expansion_phase_x1(self) -> None:
+        """Issue #339: hand controls with X0 frozen; failures kept, no disposition, code or activation."""
+        page = "docs/rcds-011-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        section = source.split("\n## Phase X1: hand controls", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**constant-only**", "**assumption-driven**",
+                       "No disposition is drawn here", "**Is the equality supplied by the promise?** Yes.",
+                       "The failed first comparison is kept", "no code was written and nothing was run",
+                       "issues #340 to #342 stay open and need separate instruction"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"HS{n}" for n in range(1, 4)], re.findall(r"^\*\*(HS\d+),", section, re.M))
+        rows = [[cell.strip() for cell in line.strip("| ").split(" | ")]
+                for line in section.splitlines() if re.match(r"\| HW\d+ \| ", line)]
+        self.assertEqual([f"HW{n}" for n in range(1, 13)], [row[0] for row in rows])
+        self.assertTrue(all(len(row) == 9 for row in rows))
+        built = (self.out / f"{page}.html").read_text(encoding="utf-8")
+        self.assertIn('id="phase-x1-hand-controls-on-small-trees-issue-339"', built)
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn("rcds-011-expansion-preliminary-definitions.html#phase-x1-hand-controls-on-small-trees-issue-339",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""

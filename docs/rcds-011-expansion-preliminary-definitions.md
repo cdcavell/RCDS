@@ -12,6 +12,8 @@
 
 No target is selected, nothing is activated, and #339 to #342 are not authorized. This phase stops for review.
 
+**Phase X1 update, 2026-12-25.** At the maintainer's instruction, [hand controls for #339](#phase-x1-hand-controls-on-small-trees-issue-339) test the comparison. On all oriented trees only constant outputs agree. With exactly one outgoing edge promised, $\kappa-1=\rho$ holds, but the promise supplies it. No target is selected and #340 to #342 are not authorized.
+
 **Relation to the existing packets.** This is a separate document. The [RCDS-011 packet](rcds-011-preliminary-definitions.md), covered by review [#276](https://github.com/cdcavell/RCDS/issues/276), and the [RCDS-013 packet](rcds-013-preliminary-definitions.md), covered by review [#315](https://github.com/cdcavell/RCDS/issues/315), are unchanged. Their definitions are used as written.
 
 **Labels.** Both packets number their definitions D1, D2 and so on, so they are cited here as 011-D3 or 013-D8. New labels are PD (definitions), PS (statements) and PC (controls). Phases X0 to X4 are the issues #338 to #342 and are unrelated to witnesses X1 to X10 of the RCDS-013 packet.
@@ -312,6 +314,184 @@ The definitions are proposed for the maintainer's review. #339 depends on their 
 
 RCDS-011 stays **Planned**, under **Revise/defer**, and is not independently reviewed. The acyclicity candidate stays unselected and unactivated. The RCDS-013 dispositions, including C0 for its expansion, and reviews #276 and #315 are unchanged. No code, computation, proof obligation, publication, release or outreach follows from this record. Parent #337 and issues #339 to #342 stay open and need separate instruction.
 
+## Phase X1: hand controls on small trees (issue #339)
+
+**Date:** 2026-12-25. **Planning only; not independently reviewed.** The maintainer merged the Phase X0 record in [PR #343](https://github.com/cdcavell/RCDS/pull/343) and then instructed work on #339. The project assistant reads the two together as acceptance of the X0 definitions for planning. That reading is the assistant's and not a quotation.
+
+**Definitions frozen.** PD1 to PD7, PS1 to PS4, T1 to T6, $\kappa$, $\rho$ and $\sigma$ are used as written at [bc8b2ca](https://github.com/cdcavell/RCDS/blob/bc8b2ca235510e20b70c98684192ae2efb29429b/docs/rcds-011-expansion-preliminary-definitions.md). None was changed to make a control pass. Above this section only a dated update note was added. New labels are HW (hand witnesses) and HS (local statements).
+
+**Result in brief.**
+
+- **On all oriented trees, only constants agree.** Any two functions of the separate readings that agree everywhere have one common value ([HS1](#unrestricted-orientations)). The first comparison, $\kappa=\rho$, already fails on two vertices.
+- **With exactly one outgoing edge promised, $\kappa-1=\rho$ holds and is not constant, but the promise supplies it.** It is the count “edges at $h$ = arcs in + arcs out” with the last term set to 1. Every other agreeing pair on that class is a function of the same count ([HS2](#the-promise-of-one-outgoing-edge)).
+- **Relaxing the promise in either direction leaves only constants** ([HS3](#relaxing-the-promise)).
+- **The hidden property stays hidden.** The path of #337 gives equal complete readings and different $\sigma$ (HW1, HW2).
+- **One comparison goes beyond discarded data.** For HW1 and HW4 the order reading itself changes and the outputs still agree. What drops the difference there is the count $\rho$, not the projection.
+
+In the terms of #339, the unrestricted outcome is **constant-only** and the restricted outcome is **assumption-driven**. Nothing tested was inconclusive. No disposition is drawn here.
+
+### Witnesses
+
+Letters are external names, as in PC1. Numbering the letters of each row in the order written gives a carrier $\{1,\ldots,n\}$, and by T1 the choice does not matter.
+
+**Ports, kept fixed throughout.** At $h$: port 1 to $a$, port 2 to $b$, port 3 to $d$. In HW8, HW9, HW11 and HW12 there is no $a$, and $h$ has only port 1, to $b$. At $b$: port 1 to $h$ and, when $c$ is present, port 2 to $c$. At $a$, $c$ and $d$: port 1.
+
+By PS2 the arcs in the second column are exactly the covers. The third column lists all strict relations. “Out” is the number of arcs leaving $h$, so a row is in $\mathcal W_1$ exactly when it is 1.
+
+| Witness | Arcs, which are the covers | Strict reachability | $\mathord{\downarrow}h$ in $R_S$ | $\kappa$ | $\rho$ | Out | $\kappa-1=\rho$? | $\sigma$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HW1 | $a\to h\to b\to c$ | $a\prec h,b,c$; $h\prec b,c$; $b\prec c$ | $a\prec h$ | 2 | 1 | 1 | Yes | 2 |
+| HW2 | $a\to h\to b\leftarrow c$ | $a\prec h,b$; $h\prec b$; $c\prec b$ | $a\prec h$ | 2 | 1 | 1 | Yes | 1 |
+| HW3 | $a\leftarrow h\to b\to c$ | $h\prec a,b,c$; $b\prec c$ | $h$ alone | 2 | 0 | 2 | No | 3 |
+| HW4 | $a\leftarrow h\leftarrow b\leftarrow c$ | $c\prec b,h,a$; $b\prec h,a$; $h\prec a$ | $c\prec b\prec h$ | 2 | 1 | 1 | Yes | 1 |
+| HW5 | $a\to h\to b$ | $a\prec h,b$; $h\prec b$ | $a\prec h$ | 2 | 1 | 1 | Yes | 1 |
+| HW6 | $a\to h\leftarrow b$ | $a\prec h$; $b\prec h$ | $a\prec h$ and $b\prec h$ | 2 | 2 | 0 | No | 0 |
+| HW7 | $a\leftarrow h\to b$ | $h\prec a,b$ | $h$ alone | 2 | 0 | 2 | No | 2 |
+| HW8 | $h\to b$ | $h\prec b$ | $h$ alone | 1 | 0 | 1 | Yes | 1 |
+| HW9 | $h\leftarrow b$ | $b\prec h$ | $b\prec h$ | 1 | 1 | 0 | No | 0 |
+| HW10 | $a\to h$, $d\to h$, $h\to b$ | $a\prec h,b$; $d\prec h,b$; $h\prec b$ | $a\prec h$ and $d\prec h$ | 3 | 2 | 1 | Yes | 1 |
+| HW11 | $h\to b\to c$ | $h\prec b,c$; $b\prec c$ | $h$ alone | 1 | 0 | 1 | Yes | 2 |
+| HW12 | $h\to b\leftarrow c$ | $h\prec b$; $c\prec b$ | $h$ alone | 1 | 0 | 1 | Yes | 1 |
+
+**Which walk views are equal, and why.** The groups HW1 to HW4, HW5 to HW7, HW8 with HW9, and HW11 with HW12 each have one underlying port-labeled tree and one mark. $R_G=\mathcal O\circ\pi_G$, and $\pi_G$ does not use the orientation. So within a group the complete infinite views are equal because they are built from the same input, not because finite parts were compared. Between groups the views differ. The groups with HW1 and HW5 both have two children of the root, but the child through port 2 has two children in the first group (back to $h$, and on to $c$) and one in the second. Likewise the only child of the root has one child for HW8 and two for HW11. HW10 has three children of the root.
+
+**Why a finite part would not be enough.** Extend the path of HW1 by one more vertex $e$ beyond $c$, with port 2 at $c$ and port 1 at $e$. Cut both views at depth one and keep the number of children of each cut node, as 011-D5 allows. The two results are equal: port 1 leads to a node with one child, port 2 to a node with two. The complete views differ, because the node for $c$ has one child in the first and two in the second.
+
+### Same graph, different directions away from the mark
+
+HW1 and HW2 differ only in the edge between $b$ and $c$.
+
+- **Graph reading.** Equal, by the argument above.
+- **Order reading.** Equal. In both, the elements at or before $h$ are $a$ and $h$, with $a\prec h$.
+- **The marked orders are not isomorphic.** In HW1 the mark is comparable to every other element. In HW2 there is an element, $c$, not comparable to the mark. An isomorphism matching the marks would preserve this. The statement uses no vertex name. The count $\sigma$, 2 against 1, gives the same conclusion.
+
+So equal complete readings, on both sides at once, force neither the marked order nor $\sigma$. The loss is by definition: the edge between $b$ and $c$ is not in $\mathord{\downarrow}h$, and its direction is not in $\pi_G$ (PS4). The agreement of outputs here says nothing extra, because each function receives the same input twice.
+
+HW11 and HW12 show the same thing on three vertices, with the vertex $a$ removed. This is noted so that the four-vertex path is not taken for the smallest case.
+
+### Does agreement on one side force agreement on the other?
+
+| Implication | Result | Witness |
+| --- | --- | --- |
+| Equal $R_G$ implies equal $R_S$ | **Fails** | HW1 and HW3, one root edge reversed. The pasts have two elements and one |
+| Equal $R_S$ implies equal $R_G$ | **Fails** | HW1 and HW5. The incoming part is fixed and the outgoing branch is shorter. Both are in $\mathcal W_1$ |
+| $\rho$ is a function of $R_G$ on $\mathcal W$ | **Fails** | HW8 and HW9. Equal $R_G$, with $\rho=0$ and $\rho=1$ |
+| $\kappa$ is a function of $R_S$ on $\mathcal W$ | **Fails** | HW5 and HW9. Both pasts are one element before the mark, with $\kappa=2$ and $\kappa=1$ |
+| Equal $R_G$ and equal $R_S$ together imply isomorphic marked orders, or equal $\sigma$ | **Fails** | HW1 and HW2, both in $\mathcal W_1$ |
+| Equal outputs imply equal readings, on $\mathcal W_1$ | **Fails** | HW1 and HW4 for $R_S$; HW1 and HW5 for $R_G$ |
+| $\kappa=\rho$ on $\mathcal W$ (first comparison) | **Fails** | HW8: $1\ne0$ |
+| $\kappa-1=\rho$ on $\mathcal W$ | **Fails** | HW9: $0\ne1$; also HW3, HW6 and HW7 |
+| $\kappa-1=\rho$ on $\mathcal W_1$ (second comparison) | **Holds** | HS2. Positive control: HW8, HW5 and HW10, with values 0, 1 and 2 |
+
+### Renaming, ports, mark and a different observable
+
+The first four rows change HW1. The last two change the output function on the witnesses named in the row.
+
+| Control | Change | $R_G$ | $R_S$ | $\kappa-1$ and $\rho$ | What it shows |
+| --- | --- | --- | --- | --- | --- |
+| Pure renaming (T1) | With $a,h,b,c$ numbered $1,2,3,4$, exchange 1 with 4 and 2 with 3, carrying ports, arcs and mark. The arcs become $4\to3\to2\to1$ and the mark is 3 | Equal | Equal | 1 and 1 | Names carry nothing. Keeping the mark at 2 would be a different object |
+| Port permutation (T4) | Exchange ports 1 and 2 at $h$ | **Changes.** The child through port 1 now has two children instead of one | Equal | 1 and 1 | A change of supplied data that both counts ignore. It is not a renaming |
+| Mark moved to $b$ (T6) | $a\to h\to b\to c$ marked at $b$ | **Changes.** The child through port 1 has two children instead of one | **Changes** to $a\prec h\prec b$ | 1 and 1 | Still one outgoing arc, so still in $\mathcal W_1$. Another vantage, with equal outputs |
+| Mark moved to $c$ (T6) | The same arcs marked at $c$ | **Changes** | **Changes** | 0 and 1 | No outgoing arc. The promise fails, and so does the equality |
+| Different order output | Replace $\rho$ by the number of **all** strict predecessors of the mark | – | – | In HW4: 1 against 2 | On $\mathcal W_1$ this output does not agree with $\kappa-1$. Agreement is not automatic for any count of the past |
+| Different graph output | Replace $\kappa-1$ by the number of vertices $n$, which $R_G$ determines (PS3) | – | – | HW1 has $n=4$, HW5 has $n=3$, with equal $R_S$ | On $\mathcal W_1$ no function of $R_S$ equals $n$ |
+
+### Unrestricted orientations
+
+**HS1, only constant common values on $\mathcal W$.** Let $a:\mathcal T\to Z$ and $b:\mathcal P\to Z$ satisfy $a(R_G(W))=b(R_S(W))$ for every $W\in\mathcal W$. Then the common value is the same for every $W\in\mathcal W$.
+
+*Argument.* Take any $W$ and orient all its edges away from $h$, keeping the tree, ports and mark. The result $W'$ is in $\mathcal W$, because PD1 allows every orientation. $R_G(W')=R_G(W)$. No arc of $W'$ enters $h$, so $R_S(W')$ is the marked one-element order, written $S_0$. Hence $a(R_G(W))=a(R_G(W'))=b(S_0)$, which does not depend on $W$. ∎
+
+Here and in HS2 and HS3, constancy and dependence on a count concern the common value on realized pairs. PD6 puts no constraint on the functions at readings that the comparison class never produces. For example, no tree in $\mathcal W$ produces the walk view of the cycle in the X0 cycle control: the cycle admits arbitrarily long reversal-free walks, unlike a finite tree.
+
+This answers the existence question of PD6 for $\mathcal W$: there is no nonconstant agreeing pair, whatever the output set. It is an argument about all pairs, which one example could not give. The cause is visible: when the order reading collapses to $S_0$, the graph reading keeps everything it had, so a shared output can retain nothing.
+
+**Constant-output control.** $a=b=0$ agrees on all of $\mathcal W$. It is invariant under every change T1 to T6 and says nothing about any $W$. Agreement and invariance alone are therefore no evidence. PD6 permits this pair but distinguishes it from the nonconstant agreement sought in #337.
+
+### The promise of one outgoing edge
+
+Write $S_k$ for the marked order with $k$ elements below the mark, each immediately below it and not comparable to one another.
+
+**HS2, agreement on $\mathcal W_1$.**
+
+1. $\kappa-1=\rho$ on $\mathcal W_1$, and the common value is not constant.
+2. Every agreeing pair on $\mathcal W_1$ has a common value that is a function of $\kappa-1$.
+
+*Argument.* Part 1: each edge at $h$ is either an arc into $h$ or an arc out of $h$, so $\kappa=\rho+{}$out on $\mathcal W$. The promise sets the last term to 1. HW8, HW5 and HW10 give 0, 1 and 2. Part 2: let $W\in\mathcal W_1$ have a mark of degree $d$. Keep the tree, ports and mark. Choose one edge at $h$ to point out, let the other $d-1$ point in, and direct every remaining edge away from $h$. The result $W'$ is in $\mathcal W_1$ with $R_G(W')=R_G(W)$. An element before $h$ other than a neighbor would need an arc directed toward $h$ that does not meet $h$, and there is none. So $R_S(W')=S_{d-1}$, and the common value at $W$ is $b(S_{d-1})$. ∎
+
+**Is the equality supplied by the promise?** Yes. Part 1 uses nothing about walks, ports, reachability or covers beyond the meaning of the two counts. The subtracted 1 is the promised number itself: a promise of exactly $k$ outgoing edges would give $\kappa-k=\rho$ on those objects. For $k>1$ the expression $\kappa-k$ alone does not define a natural-valued function on all of $\mathcal T$, since a root can have degree one. The total function $\max(0,\kappa-k)$ has the required values on the promised class. Part 2 adds that nothing else is hiding behind the count, since no agreeing pair on $\mathcal W_1$ retains more than the degree of $h$.
+
+*Scope note.* Part 2 is the argument of HS1 applied to the promised class. #339 asks whether the equality is supplied by the choice, and #340 must decide whether anything remains, so it is recorded here. It is not a search for another pair.
+
+### Relaxing the promise
+
+**HS3, one-sided promises leave only constants.** On the class with at most one outgoing edge at $h$, and on the class with at least one, every agreeing pair is constant.
+
+*Argument.* At least one: orienting every edge away from $h$ stays in the class, because $h$ has degree at least 1. The argument of HS1 applies. At most one: for a tree with a mark of degree $d$, the orientation in HS2 and the one with all $d$ edges at $h$ pointing in are both allowed. The remaining edges again point away from $h$. The graph reading is the same and the order readings are $S_{d-1}$ and $S_d$, so $b(S_{d-1})=b(S_d)$, and this is the common value at every member of the class with that tree, those ports and that mark. For every $d\ge1$ a star centered at the mark supplies such a tree. Hence $b(S_0)=b(S_1)=b(S_2)=\cdots$, and the common value is constant. ∎
+
+| Class | Smallest tested pair with equal $R_G$ and different $\rho$ | Nonconstant agreeing pair? |
+| --- | --- | --- |
+| Exactly one outgoing edge | None; $\rho=\kappa-1$ | Yes, and only functions of $\kappa-1$ |
+| At most one | HW8 and HW9 (also HW5 and HW6) | No |
+| At least one | HW5 and HW7 | No |
+| No restriction | HW8 and HW9 | No |
+
+So the promise matters as an exact number. A bound on one side is not enough.
+
+### Hidden organization beyond direction erasure
+
+| Pair, both in $\mathcal W_1$ | $R_G$ | $R_S$ | Outputs | $\sigma$ | Where the difference is lost |
+| --- | --- | --- | --- | --- | --- |
+| HW1 and HW2 | Equal | Equal | 1 and 1 | 2 and 1 | In the projection and the reading. Neither function ever receives it |
+| HW1 and HW4 | Equal | **Different**: $a\prec h$ against $c\prec b\prec h$ | 1 and 1 | 2 and 1 | The marked pasts have different sizes (2 and 3), but $\rho$ counts just the one immediate predecessor in each |
+| HW1 and HW5 | **Different** | Equal | 1 and 1 | 2 and 1 | The graph readings distinguish sizes 4 and 3 (PS3), but both roots have degree 2 |
+
+Distinguishing two rows does not mean recovering $\sigma$ on the class. HW2 and HW4 also have different marked pasts, yet both have $\sigma=1$. HW1 and HW2 already rule out recovering $\sigma$ even from the two readings together.
+
+HW1 and HW4 use the same tree and ports, with all three edges reversed. This is the comparison #339 asks for: a native reading changes and the candidate output does not. It is weaker than it may sound. Any output that is less detailed than its reading will agree on some different readings. This pair shows that $\rho$ is such an output. It does not show that the two descriptions share more than the count.
+
+### Smallest tested failures
+
+- For $\kappa=\rho$: HW8, two vertices.
+- For $\kappa-1=\rho$ without the promise: HW9, two vertices.
+- For recovering $\sigma$ from both readings together: HW11 and HW12, three vertices.
+
+These are the smallest among the twelve witnesses. PD1 starts at $n=2$, so the first two have no smaller competitor by definition. No minimality is claimed for the third, and no enumeration was made.
+
+### What this means for #340
+
+The concern recorded in Phase X0 is confirmed for this pair. Of the four classes compared in HS3, only $\mathcal W_1$ admits nonconstant agreement. HS2 limits the information shared on this class, not the choice of formula. For instance, taking parity on both sides also gives nonconstant agreement but distinguishes fewer counts (HW8 and HW10 both give even values). #337 lists a tautology, and a comparison that adds nothing beyond forgetting direction or supplying a count, as reasons to stop. The hand controls point that way. Whether the stop condition is met is for the source audit and the maintainer's decision under #340.
+
+**Falsifier for HS2(2).** An agreeing pair on all of $\mathcal W_1$ whose common value differs on two objects of the same root degree would refute part 2 even if the equality in part 1 still held.
+
+**Would refute this phase:** one row of the witness table with a wrong relation or count; one $W\in\mathcal W_1$ with $\kappa-1\ne\rho$; or a nonconstant agreeing pair on $\mathcal W$ or on either relaxed class.
+
+### Claims of Phase X1
+
+| Claim | Class | Limit |
+| --- | --- | --- |
+| HS1, HS2 and HS3 | Derived from local definitions | The declared classes and unnamed readings only; elementary; no source searched |
+| Each “Fails” in the implication table | Counterexample | The stated witnesses |
+| The walk view and the marked past share a structure beyond the count | Not supported | HS2 excludes any further common output on $\mathcal W_1$ under PD6 |
+| Any physical, causal or temporal reading | Not claimed | Outside this record |
+
+### Answers to #339
+
+| Item | Answer |
+| --- | --- |
+| Control 1, fixed graph and varied directions | [Same graph, different directions](#same-graph-different-directions-away-from-the-mark) |
+| Control 2, both implications and the four controls | [Implications](#does-agreement-on-one-side-force-agreement-on-the-other), [Renaming, ports, mark and a different observable](#renaming-ports-mark-and-a-different-observable) |
+| Control 3, unrestricted orientations first | HS1 and the constant-output control |
+| Control 4, the promise, two or more degrees, relaxation | HS2 with degrees 1, 2 and 3; HS3 |
+| Control 5, beyond direction erasure | [HW1 and HW4](#hidden-organization-beyond-direction-erasure) |
+| Acceptance 1, witness table with assumptions, positive control, counterexamples | [Witnesses](#witnesses) with ports and class membership; the implication table |
+| Acceptance 2, smallest tested failure and plain outcome | [Smallest tested failures](#smallest-tested-failures); constant-only and assumption-driven |
+| Acceptance 3, failures kept, no search or sweep | The failed first comparison is kept. No other pair of descriptions was tried, no code was written and nothing was run |
+
+### State after Phase X1
+
+RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate unselected. The RCDS-011 and RCDS-013 packets, the RCDS-013 dispositions and reviews #276 and #315 are unchanged. No target, activation, proof obligation, code, publication or outreach follows. Parent #337 and issues #340 to #342 stay open and need separate instruction.
+
 ## Revision and attribution
 
 2026-12-25 — Phase X0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #338. The issue text it answers was drafted by OpenAI Codex at the maintainer's request. The locators were read at the pin. The arguments were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
@@ -319,5 +499,9 @@ RCDS-011 stays **Planned**, under **Revise/defer**, and is not independently rev
 2026-12-25 — After a review comment prepared with Microsoft Copilot on PR #343, the reason why $\kappa-1$ is defined on all of $\mathcal T$ was stated from 011-D1 and 011-D4. Clarified with AI assistance (Anthropic Claude). No definition changed.
 
 2026-12-25 — OpenAI Codex assisted with PR review. This supersedes the [initial comparison of successor count and named reachability](https://github.com/cdcavell/RCDS/blob/9d3bd9481de8d51132cd882895fce1c2c77270e7/docs/rcds-011-expansion-preliminary-definitions.md) and the unqualified statement about the outgoing port. Clarified the fixed-carrier boundary of Y1, comparison across sizes and the information supplied by the promise. No change to PD1–PD7 or the disposition.
+
+2026-12-25 — Phase X1 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #339, whose text OpenAI Codex drafted at the maintainer's request. Added HW1 to HW12, HS1 to HS3, the control tables and the update note at the top. No X0 definition, statement or control was changed. The controls were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
+
+2026-12-25 — OpenAI Codex assisted with PR review. This clarification supersedes the [initial X1 uniqueness wording](https://github.com/cdcavell/RCDS/blob/eb85da2b59315e6f466a50969ab89814148dc495/docs/rcds-011-expansion-preliminary-definitions.md). It distinguishes the common information from the choice of output, records the domain limit for subtraction and clarifies what the contrasting readings distinguish. The X0 definitions and X1 witness values are unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
