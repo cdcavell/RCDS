@@ -197,7 +197,7 @@ Declared here, before any test of agreement.
 | Second comparison, on $\mathcal W_1$ | $a=\kappa-1$, $b=\rho$ | Both, separately, with the promise | For #339 |
 | Hidden property | $\sigma$, the number of strict successors of $h$ (PD7) | Neither reading | Proposed |
 
-**What the counts mean.** $\kappa(R_G(W))$ is the degree of $h$, by 011-D3. $\rho(R_S(W))$ is the number of arcs into $h$: by PS2 these are the covers ending at $h$, and an element between $u$ and $h$ would itself be in $\mathord{\downarrow}h$, so covers in the reading are covers in the whole order. $\kappa-1$ is a natural number because $n\ge2$ and the tree is connected.
+**What the counts mean.** $\kappa(R_G(W))$ is the degree of $h$, by 011-D3. $\rho(R_S(W))$ is the number of arcs into $h$: by PS2 these are the covers ending at $h$, and an element between $u$ and $h$ would itself be in $\mathord{\downarrow}h$, so covers in the reading are covers in the whole order. $\kappa-1$ is a function on all of $\mathcal T$ with values in $\mathbb N$, which here includes 0. By 011-D4, $\mathcal T$ contains only the views that arise from $\mathcal M$, and 011-D1 requires $n\ge2$ and a connected graph, so the root always has at least one child. The walk view of a one-vertex graph is not in $\mathcal T$. The least value, $\kappa-1=0$, occurs at a mark of degree one, as in PC3.
 
 ### Does “$h$ reaches $c$” need an extra mark?
 
@@ -313,5 +313,7 @@ RCDS-011 stays **Planned**, under **Revise/defer**, and is not independently rev
 ## Revision and attribution
 
 2026-12-25 — Phase X0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #338. The issue text it answers was drafted by OpenAI Codex at the maintainer's request. The locators were read at the pin. The arguments were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
+
+2026-12-25 — After a review comment prepared with Microsoft Copilot on PR #343, the reason why $\kappa-1$ is defined on all of $\mathcal T$ was stated from 011-D1 and 011-D4. Clarified with AI assistance (Anthropic Claude). No definition changed.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
