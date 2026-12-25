@@ -1426,7 +1426,7 @@ RCDS-013 has one lifecycle, **Planned**, and neither programme has a selected ta
 
 ### Presentation crosswalk
 
-Each row is one public statement. “Classification” uses the [research methodology](research-methodology.md#claim-classification); all are provisional. “Tests” names a class in `RCDS.Core.Tests/Rcds013Expansion` and its range of carrier sizes. The rules are named as in [Models](#models) and [Phase E4](#rules-and-conventions-for-phase-e4). All rows appear in the homepage card, in [preprint §17](paper/preprint.md#17-planning-summary-rcds-013-expansion) and in the laboratory card unless the last column says otherwise.
+Each row is one public statement. “Classification” uses the [research methodology](research-methodology.md#claim-classification); all are provisional. “Tests” names a class in `RCDS.Core.Tests/Rcds013Expansion` and its range of carrier sizes. The rules are named as in [Models](#models) and [Phase E4](#rules-and-conventions-for-phase-e4). In the last column, “All” means that the homepage card, [preprint §17](paper/preprint.md#17-planning-summary-rcds-013-expansion) and the laboratory card each state it in words. A link or a full table is named as such.
 
 | Statement | Classification | Argument or source | Tests | Where shown |
 | --- | --- | --- | --- | --- |
@@ -1438,7 +1438,7 @@ Each row is one public statement. “Classification” uses the [research method
 | The two endpoints never fix a nonempty rewiring history | Derived from local definitions | [RH5](#do-histories-meet) | `RewiringTests`, 2 to 5 | Preprint only |
 | A rule that stores its last token can give one order two different futures | Derived from local definitions | [SH3](#when-is-a-rule-memory-free) | `StoredHistoryTests`, to 5 | Preprint only |
 | With total orders as the only starts, the type of a CD result gives the number of steps | Derived from local definitions | [IR7](#one-deletion-from-a-total-order) | `FinalReadingTests`, 2 to 6 | Preprint only |
-| Enumeration agrees with every statement compared; the single-step counts | Computational finding, small carriers only | None: a count proves no statement | [Claim ledger](#claim-ledger) | All; the counts in preprint §17.2 and the laboratory |
+| Enumeration agrees with every statement compared; the single-step counts | Computational finding, small carriers only | None: a count proves no statement | [Claim ledger](#claim-ledger) | Agreement: all. Counts: full table in preprint §17.2 and on the laboratory page; link only on the homepage |
 
 ### What the public pages must not say
 
@@ -1512,5 +1512,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Added four implementation regressions and recorded the fixes above. Corrected the scope of the GD comparison. The original Linux run and research cutoffs are unchanged.
 
 - 2026-12-24 (Phase E7, issue #326): Added the comparison of the two programmes, the presentation crosswalk and the list of unsupported claims. No earlier definition, statement, control, count or decision was changed. The scope comes from #326, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E7, after a Microsoft Copilot AI-assisted PR review): The crosswalk now separates statements in words, links and full tables. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
