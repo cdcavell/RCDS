@@ -4180,12 +4180,22 @@ class Rcds004ExpansionTests(unittest.TestCase):
         for name in ("precedence", "Light-cone", "opology", "imension", "Duration", "olume", "metric geometry"):
             self.assertTrue(any(name in row[0] for row in continuum), name)
             self.assertTrue(any(name in row[0] for row in finite), name)
-        self.assertTrue(all(len(row) == 3 for row in rows("What happens when a hypothesis is dropped")))
+        dropped = rows("What happens when a hypothesis is dropped")
+        self.assertTrue(dropped)
+        for row in dropped:
+            self.assertEqual(3, len(row), row)
+            self.assertTrue(row[2], row)
+            if "No search was made" in row[2]:
+                self.assertIn("Not found", row[2], row)
         self.assertLess(section.index("\n### Recommendation\n"), section.index("\n### Maintainer decision on #354\n"))
         decision = section.split("\n### Maintainer decision on #354\n", 1)[1]
         for phrase in ("**Selected as the sole bounded target. Not activated**", "Qualified independent human review of RB5. None has taken place",
                        "Further literature verification", "**provisional, unselected** counterexample", "None is claimed"):
             self.assertIn(phrase, decision)
+        self.assertIn(["RB5", "**Selected as the sole bounded target. Not activated**"],
+                      rows("Maintainer decision on #354"))
+        self.assertIn("after both requirements are met", decision)
+        self.assertIn("RB5 is not added to the scope of #187", decision)
         anchor = "phase-r4-synthesis-target-test-and-closeout-issue-354"
         html = (self.out / f"{page}.html").read_text(encoding="utf-8")
         self.assertIn(f'id="{anchor}"', html)

@@ -1238,17 +1238,17 @@ The reading is the order on **finitely many** listed events. No row here is a sp
 | Same | All events listed | Finite chains, [R3 table](#property-map-finite-orders) |
 | Same | Equal dimension | None exists under these causality conditions: dimension follows from the order (A3, Proposition 4) |
 | Same | “Comes from a spacetime” (RH4) | Not applicable. The conclusion cannot be stated without it (RT1, RT3) |
-| Same | The bijection must preserve the order **both** ways | Not examined. It is part of the definition RD5 |
+| Same | The bijection must preserve the order **both** ways | **Not found.** No search was made. It is part of the definition RD5 |
 | $\le$ gives $\ll$ (RA1) | One-sided distinction | **Not found** (RQ12). On finite sets it fails (RS2) |
 | Topology by a rule (RA3) | Strong causality, weakened to one-sided distinction | RB6, local. With two-sided distinction and $n\ne4$: **not found** |
 | Order fixes dimension (A3, Proposition 4) | Distinction | **Not found** among causal spacetimes. Tori that are not causal lie outside the map and inherit the provisional status of E5(i) |
 | Order and diamond volumes fix the metric (RC2, RC3) | The volumes | RB2, RB3 |
 | Same | Volumes weakened to one total, or to finitely many durations | RB4, RC5 |
 | Same | Strong causality, weakened to one-sided distinction | RC4, conditional on RB6 |
-| Same | The order, keeping the volumes | Not examined. Diamonds are defined from the order |
+| Same | The order, keeping the volumes | **Not found.** No search was made. Diamonds are defined from the order |
 | All durations fix the metric (A6, Theorem 3.34) | Strong causality, weakened to one-sided distinction | RC4, conditional on RB6 |
 | Same | All durations, weakened to finitely many | RC5 |
-| Same | Equal dimension | Not examined |
+| Same | Equal dimension | **Not found.** No search was made |
 | The full sampling law fixes the metric (A4, Theorem 1.4) | Equal total volume | $(D,\eta)$ and $(D,4\eta)$, RC7 |
 | Same | Every size, weakened to finitely many sizes | RC10, local |
 | Same | Causal continuity **and** future chronocompleteness, replaced by future distinction | RC4, conditional on RB6. Dropping only one of the two: **not found** |
@@ -1262,7 +1262,7 @@ The reading is the order on **finitely many** listed events. No row here is a sp
 
 **Weakest step.**
 
-- *Among the negative results:* RB6. It needs a gluing, a winding argument near a degenerate edge, a one-sided causality check and a topological distinction, all local. The RB6 rows above and every *provisional (RC4)* entry of R3 fall with it.
+- *Among the negative results:* RB6. It needs a gluing, a winding argument near a null edge, a one-sided causality check and a topological distinction, all local. A gap would reopen the RB6 rows above and every *provisional (RC4)* entry of R3.
 - *Among the positive results:* the last step of A8, Lemma 19, for $n\ne4$ (RQ11). It is written with four coordinates. The light-cone row for $n=3$ and $n\ge5$, and RC2 in those dimensions, rest on the lemma as stated.
 - *At the edge of the map:* RB7. No verdict in either final table depends on it.
 
@@ -1298,7 +1298,7 @@ So the main answer to #349 is known. This expansion gives an account of it with 
 
 | Part of the lead | Found | Verdict on the objection |
 | --- | --- | --- |
-| The pair | A7, Corollary 1.13, gives the same cones for $g$ and $\Omega^2g$. With RB1 every such pair has the same order. Choosing a bounded region, so that the two are not isometric (RB2), is an exercise. No displayed pair was found in the passages read | **Holds** |
+| The pair | A7, Corollary 1.13, gives the same cones for $g$ and $\Omega^2g$. With RB1 every such pair has the same order. In RB2 the same bounded diamond has finite positive volume for $\eta$ and $4\eta$. Their total volumes differ by the factor $2^n$, which rules out an isometry. No displayed pair was found in the passages read | **Holds** |
 | The extra volume | A7, Corollary 1.14, prints it for one manifold and comments that a spacetime is “nothing but a distribution of round cones and a volume form”. A4, Theorem 1.3, prints it for two spacetimes | **Holds.** It is a restated theorem |
 | The dropped hypotheses | RB5 and RB6 have no located source as displayed pairs (RQ14, RQ15). A2, p. 1402, and Kim (2013) come close | **Does not hold, as far as is known.** Not finding a source is not evidence of novelty |
 
@@ -1311,7 +1311,7 @@ The lead is tested first. The other rows are statements **already in this record
 | 1. Exact typed statement, sourced or marked local | **Pass**, as RB2 or RB4 with RC2 and RC3 | **Pass.** Marked local |
 | 2. Nothing supplied that contains the answer | **Fail** for the positive half. The volumes are the missing factor ([R3 report](#report-under-the-stop-condition-of-353)). The pair alone passes | **Pass.** Order alone |
 | 3. More than a definition, relabeling or restated theorem, or labeled a reproduction | Only as a labeled reproduction | **Pass, provisionally.** RQ14 is open in part. Given Kim's classification a specialist may find it immediate |
-| 4. A stated way to fail | **Pass** | **Pass.** It fails if some conformal isometry between the two regions exists, or if $h$ is not an order isomorphism |
+| 4. A stated way to fail | **Pass** | **Pass.** A conformal isometry in either time direction would refute RB5. So would failure of global hyperbolicity in either region or a proof that no order isomorphism exists. A defect in the particular map $h$ alone would invalidate that proof step and leave the existence question open |
 | 5. Small enough to review | **Fail** as a whole, because it includes RB6. Pass without it | **Pass.** About one page |
 | 6. RCDS-004 arguments used, with #187 status | None | None |
 
@@ -1334,7 +1334,7 @@ The lead is tested first. The other rows are statements **already in this record
 - *Why not C0?* C0 says that no suitable bounded target exists. RB5 appears to pass every line, so that would say more than was found.
 - *The case for C0* is still reasonable. The lead fails, the main question is answered by known theorems, and RB5 can be read by anyone without the expansion staying open.
 
-After those outcomes: if RB5 is confirmed and has no source, the maintainer can decide whether to select it. If it is refuted, or found in print, C0 follows. No reviewer is approached and no review issue is opened by this record.
+Under the proposed deferral, confirmation without a located source would have led to a selection decision. Refutation or a published counterpart would have led to a C0 recommendation. The [actual decision](#maintainer-decision-on-354) supersedes this proposal. No reviewer is approached and no review issue is opened by this record.
 
 ### Evidence commits
 
@@ -1348,6 +1348,8 @@ After those outcomes: if RB5 is confirmed and has no source, the maintainer can 
 
 The merges followed AI-assisted review. That is not independent review.
 
+PR #360 records the R4 [recommendation](https://github.com/cdcavell/RCDS/pull/360/commits/628860f2cd38b0cadd377d0d6176d6ec7cb29f69) and the subsequent [maintainer decision](https://github.com/cdcavell/RCDS/pull/360/commits/1bb078b2b77537918e5f90ab897df2367e814183) in separate commits on 2026-12-25.
+
 ### Acceptance items of #349
 
 *Met* means that the planning record contains what was asked, not that an argument has been independently checked.
@@ -1356,7 +1358,7 @@ The merges followed AI-assisted review. That is not independent review.
 | --- | --- | --- |
 | Every entry has a verdict, hypotheses, a locator or local argument, and an origin, or is marked open | **Met** | The two final tables, with the R1 to R3 tables behind them. Locators still wait for the maintainer's confirmation (RQ10 and the lists in R1 to R3) |
 | Continuum and finite statements are never merged | **Met** | Separate tables; [Finite versus continuum](#finite-versus-continuum) |
-| Each dropped hypothesis has a checked counterexample, a sourced one, or “not found” | **Met, with limits** | The [table above](#what-happens-when-a-hypothesis-is-dropped). “Checked” means by the drafting assistants. Three rows are marked *not examined* |
+| Each dropped hypothesis has a checked counterexample, a sourced one, or “not found” | **Met, with limits** | The [table above](#what-happens-when-a-hypothesis-is-dropped). “Checked” means by the drafting assistants. Three rows explicitly report **not found** without a search. They remain unexamined |
 | A dated maintainer decision, recorded apart from the recommendation | **Met** | One precise target, RB5, selected on 2026-12-25 and not activated: [Maintainer decision](#maintainer-decision-on-354) |
 | The RCDS-004 record, its packet and #187 are unchanged | **Met, with a note** | See below |
 
@@ -1449,5 +1451,7 @@ This decision opens no review issue, approaches no reviewer and starts no litera
 2026-12-25 — The maintainer's selection of RB5, without activation, was recorded with AI assistance (Anthropic Claude). The recommendation, the target test and all verdicts are unchanged.
 
 2026-12-25 — After a review of PR 360 supplied by the maintainer, Claude made the dependence on RB6 explicit in the final property map and corrected the description of RB4, which is itself not independently reviewed. No verdict or decision changed. This is not independent human review.
+
+2026-12-25 — OpenAI Codex checked A7, p. 14 and A5, pp. 11–13, clarified the RB2 volume obstruction and the RB5 failure criteria, and distinguished unsearched cases from unsuccessful searches. The selection and activation conditions are unchanged. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
