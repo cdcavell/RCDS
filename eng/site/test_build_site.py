@@ -4089,6 +4089,13 @@ class Rcds004ExpansionTests(unittest.TestCase):
         self.assertTrue(all(len(row) == 8 for row in witnesses))
         verdicts = rows("Property map after Phase R2")
         self.assertEqual(7, len(verdicts))
+        self.assertIn("a procedure using only its stated input is impossible by RS3", section)
+        self.assertIn("distinct comparable pair", section)
+        self.assertNotIn("The *procedure* rows and the light-cone row", section)
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        for key in ("kim2015causal", "bergman2026products"):
+            self.assertIn(f"[@{key}]", section)
+            self.assertEqual(1, bibliography.count(f"{{{key},"), key)
         for row in verdicts:
             self.assertEqual("**Underdetermined**", row[3], row)
             self.assertTrue(set(row[4].split(", ")) <= {witness[0] for witness in witnesses}, row)
