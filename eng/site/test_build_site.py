@@ -4217,6 +4217,14 @@ class Rcds004ExpansionTests(unittest.TestCase):
         dropped = source.split("\n### What happens when a hypothesis is dropped\n", 1)[1].split("\n### ", 1)[0]
         unsearched = [line for line in dropped.splitlines() if "No search was made" in line or "none was sought" in line]
         self.assertEqual(4, len(unsearched))
+        failures = source.split("\n### Candidates that failed or fell short\n", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("different dimension", failures)
+        self.assertIn("were not looked for", failures)
+        self.assertIn("A fifth row, dimension among causal spacetimes", review)
+        self.assertIn("](#candidates-that-failed-or-fell-short)", review)
+        self.assertIn("[PR #348](https://github.com/cdcavell/RCDS/commit/913887d", review)
+        self.assertIn("[PR #355](https://github.com/cdcavell/RCDS/commit/9f319c9", review)
+        self.assertIn("#187 must record review coverage or the maintainer must record an explicit exception", review)
         for phrase in ("**Planning only; not independently reviewed.**", "Four rows of that table say so themselves",
                        "**not examined**", "None has taken place", "Not started", "A target is selected but not activated",
                        "discharges neither RB5 requirement", "activates nothing", "No novelty is claimed",

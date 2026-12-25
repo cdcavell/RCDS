@@ -1414,15 +1414,17 @@ This decision opens no review issue, approaches no reviewer and starts no litera
 | Continuum and finite statements are never merged | **Met** | Two separate maps, and a [comparison](#finite-versus-continuum) that keeps them apart |
 | Each dropped hypothesis has a checked counterexample, a sourced one, or an explicit “not found” | **Met, with limits** | The [R4 table](#what-happens-when-a-hypothesis-is-dropped). “Checked” means by the drafting assistants. Some “not found” entries had no search behind them; see the note below |
 | A dated maintainer decision, recorded separately from the recommendation | **Met** | [RB5 selected, not activated](#maintainer-decision-on-354), 2026-12-25. The [recommendation](#recommendation) was Revise/defer |
-| The RCDS-004 record, its packet and #187 are unchanged | **Met, with limits** | From the pin c28da75 to 10f3653 the record and its preparation record have no change. The packet was corrected once, by [PR #355](https://github.com/cdcavell/RCDS/pull/355) under #187 and not under this expansion. #187 is open and was last changed on 2026-12-22, before #349 was opened |
+| The RCDS-004 record, its packet and #187 are unchanged | **Met, with limits** | From the pin c28da75 to 10f3653 the record and its preparation record have no change. The expansion did not edit the packet. Two separate changes under #187 are detailed below. #187 is open and was last changed on 2026-12-22, before #349 was opened |
 
-**Note on “not found”.** The R4 closeout says that three rows report “not found” without a search. The count is low. Four rows of that table say so themselves: strong causality for $n=3$ or $n\ge5$, the order kept in one direction only, the volumes without the order, and equal dimension for the durations. A fifth row, dimension among causal spacetimes, does not say so, but [Phase R2](#lookups-after-r2) records that no such pair was looked for. In these five rows “not found” means **not examined**. It is no evidence that the hypothesis can be dropped. No verdict changes.
+**Correction to the R4 packet history.** This supersedes the packet history in [R4](#acceptance-items-of-349). Between the pin and 10f3653, [PR #348](https://github.com/cdcavell/RCDS/commit/913887d10146d3659769edcc484a94619a7f051c) added the public copy link for the 1987 letter. [PR #355](https://github.com/cdcavell/RCDS/commit/9f319c99a14da6f2572b32b803eb70141350a85e) corrected the invitation to distinguish the maintainer's source checks from the AI assistants' mathematical checks. Neither changed the commit to review or the scope of #187.
+
+**Note on “not found”.** The R4 closeout says that three rows report “not found” without a search. The count is low. Four rows of that table say so themselves: strong causality for $n=3$ or $n\ge5$, the order kept in one direction only, the volumes without the order, and equal dimension for the durations. A fifth row, dimension among causal spacetimes, does not say so, but [Phase R2, “Not found or not attempted”](#candidates-that-failed-or-fell-short) records that no such pair was looked for. These five rows document **not examined** cases. A “not found” label alone does not establish whether a search took place. None of these entries establishes that the hypothesis can be dropped. No verdict changes.
 
 ### Stop conditions of #349
 
 | Condition | Finding |
 | --- | --- |
-| The question reduces to a known theorem and no bounded reproduction is worth doing | The first half holds: the main answer is [already published](#what-is-already-published). The maintainer nevertheless selected RB5, a side question in dimension 2, so C0 was not recorded |
+| The question reduces to a known theorem and no bounded reproduction is worth doing | The [published answer](#what-is-already-published) covers the main reconstruction question. R4 rejected that lead. The expansion also asks what fails when hypotheses are dropped. The selected two-dimensional RB5 example addresses that question and remains provisional pending review and further source checks |
 | A statement works only with a promise that was not declared | Not found. The levels that work because the answer is supplied are declared and [reported](#report-under-the-stop-condition-of-353) |
 | No non-tautological bounded target remains | Does not apply while RB5 stands. A published counterpart or a refutation would change that |
 | The needed primary sources cannot be read | Did not stop the work. The [unread sources](#strongest-counterexample-weakest-step-sources-not-read) are listed, and the rows left open for want of a proof are marked |
@@ -1436,7 +1438,7 @@ No open issue tracks these items once #349 is closed. This record is where they 
 | RB5, requirement 1: qualified independent human review | None has taken place. No review issue exists and no reviewer has been approached |
 | RB5, requirement 2: further literature verification (rest of RQ14) | Not started |
 | RB5, activation | Needs its own later maintainer decision and record change |
-| Conditions of #349 on reproduction and code | They outlive the issue. The source audit is complete, with its open lookups recorded. A target is selected but not activated. That RB5 uses no RCDS-004 argument, so that #187 has nothing to cover, is a [reading](#target-test) the maintainer has not confirmed |
+| Conditions of #349 on reproduction and code | They outlive the issue. The source audit is complete, with its open lookups recorded. A target is selected but not activated. The maintainer has not confirmed the [assessment](#target-test) that RB5 uses no RCDS-004 arguments. For any parts used, #187 must record review coverage or the maintainer must record an explicit exception |
 | RB6 (RQ15) | Provisional and unselected. The rows that rest on it stay provisional |
 | RB7 (RQ16) | Source pending. A specialist proof audit has priority over more literature search |
 | Other lookups | RQ11 to RQ13 and RQ17 to RQ21, as recorded in the phases |
@@ -1505,5 +1507,7 @@ No open issue tracks these items once #349 is closed. This record is where they 
 2026-12-25 — OpenAI Codex checked A7, p. 14 and A5, pp. 11–13, clarified the RB2 volume obstruction and the RB5 failure criteria, and distinguished unsearched cases from unsuccessful searches. The selection and activation conditions are unchanged. This is not independent human review.
 
 2026-12-25 — Closing review of #349 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The acceptance items come from #349, whose text Claude also drafted at the maintainer's request. Added the check, a note that corrects the count of unsearched “not found” rows, the list of what stays open, and a note at the top. No earlier section, statement, verdict or decision was changed. This is not independent human review.
+
+2026-12-25 — OpenAI Codex checked the closing review against the issue and Git history, corrected the packet history and the evidence link for the fifth unsearched case, and clarified the continuing conditions of #349. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
