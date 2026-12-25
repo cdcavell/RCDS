@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-15] - 2026-12-25
+
+This release records the RCDS-004 expansion on what causal order determines about spacetime geometry. It includes living preprint revision 28, updated site summaries and a laboratory comparison of two chains with different durations. RB5 is selected but inactive. The expansion adds no independently reviewed finding.
+
 ### Added
 
 - Reconciled the site, [living preprint revision 28](docs/paper/preprint.md#18-planning-summary-rcds-004-expansion) and Interactive Laboratory with the RCDS-004 expansion. The existing explorer compares two chains with different durations (control E5(iii)). RB5 remains selected without activation. No new computation, review outcome or claim. Prepared with OpenAI Codex assistance and revised with Anthropic Claude assistance.
@@ -21,6 +25,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Changed
 
+- Updated the pinned .NET SDK 10.0.405 build image digest in the Dockerfile ([PR #364](https://github.com/cdcavell/RCDS/pull/364)).
 - RCDS-004 reviewer invitation (issue #187): revised the unsent draft as a message to one causal-set specialist, with three bounded starting points, and corrected its statement of who has checked the mathematics (AI tools only). The invitation and the review packet now link the public copy of the 1987 letter hosted by a co-author; OpenAI Codex verified the PDF against the pinned checksum and clarified the review request. Nothing was sent, and no recipient, argument, status or review scope changed. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 - RCDS-004 review packet (issue #187): corrected the opening statement of who has checked the arguments. The mathematics has been checked only by AI assistants; the maintainer confirmed page references for both sources and symbol readings for the Bombelli et al. paper. No argument, status or review scope changed. Anthropic Claude drafted the correction and OpenAI Codex clarified which symbol readings the maintainer confirmed.
 
