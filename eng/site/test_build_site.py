@@ -410,7 +410,21 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 27, 2026-12-24", self.html)
+        self.assertIn("Revision 28, 2026-12-25", self.html)
+
+    def test_rcds004_expansion_is_separate_from_the_finite_reproduction(self) -> None:
+        anchor = "18-planning-summary-rcds-004-expansion"
+        self.assertIn('href="#rcds-004-expansion"', (self.out / "index.html").read_text(encoding="utf-8"))
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'docs/paper/preprint.html#{anchor}', home)
+        for target in ("final-property-map-finite-orders", "final-property-map-continuum", "maintainer-decision-on-354"):
+            self.assertIn(f"docs/rcds-004-expansion-preliminary-definitions.html#{target}", home)
+        planning = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        self.assertIn("f46aad3e8918f182247291464a9e46c30c03f704", planning)
+        for phrase in ("RB5", "not activated", "Qualified independent human review", "further literature verification"):
+            self.assertIn(phrase, home.split('id="rcds-004-expansion"', 1)[1].split("</div>", 1)[0])
+            self.assertIn(phrase, planning)
+        self.assertIn("provisional and unselected", planning)
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
@@ -2040,20 +2054,20 @@ class HomepageTests(unittest.TestCase):
                      'href="docs/alpha-5-review-packet.html"'):
             self.assertLess(self.html.index(text), start, text)
 
-    def test_six_parallel_construction_summaries(self) -> None:
+    def test_seven_parallel_construction_summaries(self) -> None:
         start = self.html.index('id="start-here"')
         end = self.html.index("</section>", start)
         section = self.html[start:end]
         readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
         readme_section = readme[readme.index("## Start here"):readme.index("### Review route")]
         self.assertIn("do not share one functor", section)
-        for record, review in (("RCDS-001", 122), ("RCDS-002", 141), ("RCDS-003", 104), ("RCDS-005", 21), ("RCDS-006", 89), ("RCDS-007", 204)):
+        for record, review in (("RCDS-001", 122), ("RCDS-002", 141), ("RCDS-003", 104), ("RCDS-004", 187), ("RCDS-005", 21), ("RCDS-006", 89), ("RCDS-007", 204)):
             self.assertIn(f'href="docs/investigations/{record}.html"', section)
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
             self.assertIn(f"docs/investigations/{record}.md", readme_section)
             self.assertIn(f"https://github.com/cdcavell/RCDS/issues/{review}", readme_section)
-        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 6)
-        self.assertEqual(readme_section.count("**Provisional draft outcome.**"), 6)
+        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 7)
+        self.assertEqual(readme_section.count("**Provisional draft outcome.**"), 7)
 
     def test_fifteen_minute_review_routes(self) -> None:
         """Issue #146: four pinned routes near the top of the homepage and README, checked against the packet."""

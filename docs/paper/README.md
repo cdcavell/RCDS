@@ -38,6 +38,8 @@ Each layer is no stronger than the one before it. A claim moves to a later layer
 
 ## Living preprint revision lifecycle
 
+[Revision 28](preprint.md#18-planning-summary-rcds-004-expansion) summarizes the [RCDS-004 expansion](../rcds-004-expansion-preliminary-definitions.md#closing-review-of-parent-issue-349) as planning only. Its evidence pin is separate from the reproduction in §9.
+
 ### Citation identity
 
 A revision is identified by title, author, revision number, the date of the last substantive revision, the canonical URL, and the immutable Git commit that holds it. The page shows the date of the last substantive revision, not the build time. For a main-branch GitHub Actions build, the preprint footer links to the exact manuscript source at the build commit; local previews link to the current repository source instead. The pinned evidence commit identifies the underlying records and is not the manuscript's commit. The preprint has no DOI. The Zenodo DOIs of the repository's software releases identify software snapshots and are not presented as manuscript DOIs. The preprint's [How to cite this revision](preprint.md#how-to-cite-this-revision) section gives the citation form.

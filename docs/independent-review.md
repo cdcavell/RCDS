@@ -119,6 +119,8 @@ The [RCDS-003 independent mathematical review packet](rcds-003-review-packet.md)
 
 ## RCDS-004 review
 
+The [separate expansion](rcds-004-expansion-preliminary-definitions.md#maintainer-decision-on-354) selected RB5 without activation. Its required independent human review falls outside #187. Further literature verification is also required before a separate activation decision.
+
 RCDS-004 provisionally reproduces a construction from the definitions of Bombelli, Lee, Meyer and Sorkin (1987): a finite set of events in a causal spacetime, with the relation induced by the causal past, is a causal set (a locally finite partial order), and the inclusion satisfies their embedding condition (1). It does not claim a faithful embedding, sprinkling, approximation or any recovery of geometry. It came after the alpha-5 release, so it has its own packet: the [RCDS-004 independent mathematical review packet](rcds-004-review-packet.md), pinned to commit [`887d3e4`](https://github.com/cdcavell/RCDS/commit/887d3e4a0b06b5c1dedd89297f54abad530c3e09). It lists the obligations and conventions, L1, E1–E6, the outcome with convention C-3's documented uncertainty, and the bounded bridge to RCDS-005's coordinatewise order as separately reviewable parts, with exclusions and questions for the reviewer. Background: causal structure of Lorentzian manifolds (causal curves, $J^\pm$, causality conditions) and elementary order theory. Suggested start: [E3, noncircularity](https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e3-noncircularity). Review issue: [#187](https://github.com/cdcavell/RCDS/issues/187). Submission and independence requirements are the same as for the alpha-5 packet.
 
 ## RCDS-005 review

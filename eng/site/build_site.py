@@ -114,6 +114,10 @@ PAGE_DESCRIPTIONS = {
         "Commit-pinned RCDS-011 Phases 0–5 literature and methodology review invitation: port-labeled graph views, "
         "source fidelity, Boolean controls, eight gates and Revise/defer; Planned, not independently reviewed (#276)."
     ),
+    "docs/rcds-004-expansion-preliminary-definitions.md": (
+        "RCDS-004 expansion: what finite and complete causal orders determine about geometry. "
+        "Planning only. RB5 is selected but not activated and awaits independent review and literature verification."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."
