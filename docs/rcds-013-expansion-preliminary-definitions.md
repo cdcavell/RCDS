@@ -281,7 +281,8 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 | --- | --- | --- |
 | Henson, Rideout, Sorkin and Surya [@henson2017onset], [arXiv:1504.05902v1](https://arxiv.org/abs/1504.05902v1) | §2.1, pp. 3–4 (natural labels, *link*); §3, pp. 7–10 (Markov chain, both moves, both pair definitions, detailed balance) | Not compared with the Experimental Mathematics printing. Numerical results not audited |
 | Kozieł and Sulkowska [@koziel2020uniform], [arXiv:1810.05446v1](https://arxiv.org/abs/1810.05446v1) | §§3–4, pp. 3–7: Lemma 3.3, Definitions 4.1 and 4.3 | Not compared with the Information Sciences printing. Simulations not audited |
-| Goranci, Karczmarz, Momeni and Parotsidis [@goranci2025fully], [arXiv:2504.18161v1](https://arxiv.org/abs/2504.18161v1) | Introduction, pp. 1–2; Theorem 2.1, p. 5 | Used for its statement of a 1972 theorem. Algorithms not audited |
+| Goranci, Karczmarz, Momeni and Parotsidis [@goranci2025fully], [arXiv:2504.18161v1](https://arxiv.org/abs/2504.18161v1) | Introduction, pp. 1–2; Theorem 2.1, p. 5 | Used first as a secondary source for the theorem of Aho, Garey and Ullman. Algorithms not audited |
+| Aho, Garey and Ullman [@aho1972transitive], a scan of the journal article supplied by the maintainer | §§1–2, pp. 131–134: definitions, Theorem 1 and Lemmas 1 and 2 with proofs, p. 132, and the remark on redundant arcs, p. 133 | Added after the first version of this audit. The complexity results, pp. 135–137, were not audited. The scan is not copied here |
 | Arrighi, Costes and Maignan [@arrighi2026causal], [arXiv:2609.25188v1](https://arxiv.org/abs/2609.25188v1) | Introduction, p. 3; Definitions 1 and 2, p. 12; the acyclicity remark, p. 24; the closing remark on reversibility | Preprint. Theorems not audited |
 | Bouc [@bouc2013posetofposets], [arXiv:1311.2219v1](https://arxiv.org/abs/1311.2219v1) | Reread: Lemma 3.4, Proposition 3.8, Theorem 4.1, pp. 4–6. New: Lemma 5.1, Notation 5.3 and the statement of Theorem 5.4, pp. 6–7 | Homotopy statements not checked |
 | Dean and Keller [@dean1968natural], publisher PDF | Reread as page images: Lemmas 1.1 to 1.4 and the construction after them, pp. 536–538 | The rest of §1 rests on the [earlier reading](rcds-013-preliminary-definitions.md#follow-up-on-dean-and-keller) |
@@ -291,8 +292,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 
 | Lead | State |
 | --- | --- |
-| A. V. Aho, M. R. Garey and J. D. Ullman, “The Transitive Reduction of a Directed Graph”, SIAM Journal on Computing 1 (1972), 131–137, DOI 10.1137/0201008 | No open copy found. Goranci et al. quote its theorem that an acyclic directed graph has a unique transitive reduction |
-| A. Björner and V. Welker, “Complexes of Directed Graphs”, SIAM Journal on Discrete Mathematics, DOI 10.1137/S0895480198338724 | Found by search only. It might treat families of directed graphs closed under deletion, which is the setting of AU2 |
+| A. Björner and V. Welker, “Complexes of Directed Graphs”, SIAM Journal on Discrete Mathematics 12 (1999), 413–424, DOI 10.1137/S0895480198338724 | Still unread; no accessible copy was found. It might treat families of directed graphs closed under deletion, which is the setting of AU2 |
 | G. Brinkmann and B. D. McKay, “Posets on up to 16 Points”, Order (2002), DOI 10.1023/A:1016543307592 | Found by search only; the author's copy was not reachable. An enumeration, not needed for the recommendation |
 | Critical pairs in the dimension theory of ordered sets | Not searched. A likely place for TS5 |
 | Recovering the history of growing networks | Search results only. They concern random growth, which no model here has |
@@ -308,7 +308,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 | RW | No source checked treats the replacement of one covering pair as one step | A cover-preserving RW step is one link removal followed by one link insertion. A step that is not cover-preserving is not a pair of link moves | A treatment of RW itself |
 | SD | None | TS9 stays a routine consequence of TS4 and connectivity | Any source for this rule |
 | GD | Kozieł and Sulkowska, Definition 4.1, p. 5, after an earlier chain they cite: add or delete one arc of an acyclic graph. Lemma 3.3, p. 4: the number of graphs with the same closure is $2^{l-r}$, for $l$ arcs in the closure and $r$ in the reduction | GD is the deletion half. The lemma measures what a stored generating set adds to the order: $l-r$ independent yes-or-no choices | Anything on recovery |
-| Generators (TD2) | Goranci et al., Theorem 2.1, p. 5, credited there to Aho, Garey and Ullman: the reduction is unique and is obtained by deleting all redundant arcs | $S=\langle C(S)\rangle$ and the least generating set in TD2 are standard | — |
+| Generators (TD2) | Aho, Garey and Ullman, Theorem 1, p. 132: a finite acyclic directed graph has exactly one minimal graph with the same closure, the intersection of all graphs with that closure. By p. 133 it is found by deleting redundant arcs in any order. Goranci et al., Theorem 2.1, restate this | $S=\langle C(S)\rangle$ and the least generating set in TD2, for graphs without loops. The closure fact in TS4 follows in one line: an arc redundant in a subset of $C(S)$ would be redundant in $C(S)$ | Deletion of an arc that is not redundant, which is a CD step; predecessors; histories |
 
 **Bouc, Dean and Keller, and Avann do not treat CD.** All three compare orders by inclusion of *related pairs*. CD compares them by inclusion of *covering pairs* (TS4), which is a different ordering of the same set. From $a\prec b\prec c$, deleting $(a,b)$ is one CD step, but the result has two related pairs fewer. Their support is therefore for RD and for the insertion formula (Dean and Keller, Lemma 1.2), and must not be cited for CD.
 
@@ -417,5 +417,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): This revision supersedes the TC6 witness in [the initial draft](https://github.com/cdcavell/RCDS/blob/11c97b5ad44c7c317f4fb2dce93c1015613ac8ef/docs/rcds-013-expansion-preliminary-definitions.md). The two CD deletions gave equal counts, but each reduced the count from three to two (TS4). The replacement uses the invariant of restricted RW. Also clarified access, empty histories, TS6 and equal readings.
 
 - 2026-12-24 (Phase E1, issue #320): Added the source audit, AU1 to AU3, the comparison tables and the C0 recommendation. No E0 definition, statement or control was changed. The scope of the audit comes from #320, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E1, later the same day): The maintainer supplied Aho, Garey and Ullman (1972), which was read and added. It gives the primary source for TD2 and shows that the closure fact in TS4 is standard. The recommendation is unchanged. Björner and Welker (1999) remains unread. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.

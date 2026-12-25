@@ -4191,7 +4191,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(phrase, audit)
         self.assertEqual(["AU1", "AU2", "AU3"], re.findall(r"^\*\*(AU\d+),", audit, re.M))
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
-        for key in ("henson2017onset", "koziel2020uniform", "goranci2025fully", "arrighi2026causal",
+        for key in ("henson2017onset", "koziel2020uniform", "goranci2025fully", "arrighi2026causal", "aho1972transitive",
                     "bouc2013posetofposets", "dean1968natural", "avann1972lattice"):
             self.assertIn(f"[@{key}]", audit)
             self.assertEqual(1, bibliography.count(f"{{{key},"), key)
