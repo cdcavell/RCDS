@@ -177,6 +177,35 @@ public sealed class LaboratoryEndpointTests
         Assert.Equal(counts, PageRows(tables[1]));
     }
 
+    [Fact]
+    public async Task LandingPage_ShowsRcds013ExpansionAsSeparateReadOnlyPlanning()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+        Assert.Contains("/Laboratory#rcds-013-expansion-planning", body, StringComparison.Ordinal);
+        int cardStart = body.IndexOf("id=\"rcds-013-expansion-planning\"", StringComparison.Ordinal);
+        string card = body[cardStart..body.IndexOf("</article>", cardStart, StringComparison.Ordinal)];
+        Assert.Contains("C0, no suitable bounded target for the expansion", card, StringComparison.Ordinal);
+        Assert.Contains("which stays under Revise/defer", card, StringComparison.Ordinal);
+        Assert.Contains("not an impossibility result", card, StringComparison.Ordinal);
+        Assert.Contains("b4be8e4246ebbb4642a7b00e890d39ec903bd50d", card, StringComparison.Ordinal);
+        Assert.DoesNotContain("href=\"/Laboratory/", card, StringComparison.Ordinal);
+
+        int start = body.IndexOf("id=\"rcds-013-expansion-records\"", StringComparison.Ordinal);
+        string records = body[start..body.IndexOf("</section>", start, StringComparison.Ordinal)];
+        Assert.DoesNotContain("<form", records, StringComparison.Ordinal);
+        Assert.Contains("it proves none of the statements", records, StringComparison.Ordinal);
+        string record = await File.ReadAllTextAsync(
+            Path.Combine(AppContext.BaseDirectory, "Laboratory", "rcds-013-expansion-preliminary-definitions.md"),
+            TestContext.Current.CancellationToken);
+        string[][] counts = RecordRows(record, "The tests assert these numbers of single steps from every named order.\n");
+        Assert.Equal(6, counts.Length);
+        Assert.Equal(counts, PageRows(records));
+
+        string explorer = await GetBodyAsync("/Laboratory/Rcds013");
+        Assert.Contains("href=\"https://github.com/cdcavell/RCDS/issues/315\"", explorer, StringComparison.Ordinal);
+        Assert.Contains("ended with C0 and has no explorer", explorer, StringComparison.Ordinal);
+    }
+
     private static string[][] RecordRows(string record, string marker) => record.ReplaceLineEndings("\n")
         .Split(marker, StringSplitOptions.None)[1].Split("\n### ", StringSplitOptions.None)[0].Split('\n')
         .Where(line => line.StartsWith("| ", StringComparison.Ordinal) && !line.StartsWith("| ---", StringComparison.Ordinal))

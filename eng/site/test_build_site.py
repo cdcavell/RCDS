@@ -410,7 +410,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 26, 2026-12-23", self.html)
+        self.assertIn("Revision 27, 2026-12-24", self.html)
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
@@ -474,7 +474,7 @@ class LivingPreprintTests(unittest.TestCase):
         """Issue #300: preprint tables equal the record's, with the disposition and limits stated."""
         planning = (self.out / "docs/rcds-013-preliminary-definitions.html").read_text(encoding="utf-8")
         section = self.html.split('id="16-planning-summary-rcds-013"', 1)[1].split(
-            'id="finalized-research-paper"', 1)[0]
+            'id="17-planning-summary-rcds-013-expansion"', 1)[0]
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
         for record_anchor, anchor in (
                 ("table-1-every-way-to-reach-the-three-element-chain", "161-rcds-013-every-way-to-reach-the-three-element-chain"),
@@ -491,6 +491,29 @@ class LivingPreprintTests(unittest.TestCase):
         card = homepage.split('id="rcds-013-planning"', 1)[1].split("</div>", 1)[0]
         for phrase in ("Planned &mdash; Revise/defer.", "No target is selected and nothing is activated",
                        "not independently reviewed", "which is not a proof", "https://github.com/cdcavell/RCDS/issues/315"):
+            self.assertIn(phrase, card)
+
+    def test_rcds013_expansion_summary_matches_the_record(self) -> None:
+        """Issue #326: the expansion is shown as C0 planning, apart from the original Revise/defer planning."""
+        record = (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8")
+        section = self.html.split('id="17-planning-summary-rcds-013-expansion"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        homepage = (self.out / "index.html").read_text(encoding="utf-8")
+        anchor = "172-rcds-013-expansion-single-step-counts"
+        specimen = record.split('id="the-expansion-specimen"', 1)[1].split("<h3", 1)[0]
+        counts = section.split(f'id="{anchor}"', 1)[1].split("<h3", 1)[0]
+        tables = re.findall(r"<table>.*?</table>", counts, re.S)
+        self.assertEqual(1, len(tables))
+        self.assertEqual(re.findall(r"<table>.*?</table>", specimen, re.S)[-1:], tables)
+        self.assertIn(f'href="docs/paper/preprint.html#{anchor}"', homepage)
+        for phrase in ("separate from the original RCDS-013 planning", "no suitable bounded target for the expansion",
+                       "stays Planned under Revise/defer", "not independently reviewed", "claim no novelty",
+                       "C0 is not an impossibility result", "It proves none of the statements",
+                       "b4be8e4246ebbb4642a7b00e890d39ec903bd50d"):
+            self.assertIn(phrase, section)
+        card = homepage.split('id="rcds-013-expansion-planning"', 1)[1].split("</div>", 1)[0]
+        for phrase in ("C0, no suitable bounded target for the expansion", "No target is selected and nothing is activated",
+                       "which stays under Revise/defer", "not independently reviewed", "which is not a proof",
+                       "not an impossibility result", "covers the original planning only"):
             self.assertIn(phrase, card)
 
     def test_rcds012_packet_routes_open_review(self) -> None:
@@ -4299,6 +4322,29 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for path in ("research-status.html", "changelog.html"):
             self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_expansion_phase_e7_presentation(self) -> None:
+        """Issue #326: the crosswalk names real tests, keeps C0 and Revise/defer apart and opens no review."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        phase = source.split("\n## Phase E7: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "### Two programmes kept apart",
+                       "### Presentation crosswalk", "### What the public pages must not say", "### Review route",
+                       "No target is selected, nothing is activated", "none is opened here", "Not covered by #315",
+                       "RCDS-013 stays Planned under Revise/defer", "b4be8e4246ebbb4642a7b00e890d39ec903bd50d"):
+            self.assertIn(phrase, phase)
+        crosswalk = phase.split("### Presentation crosswalk", 1)[1].split("\n### ", 1)[0]
+        rows = [line for line in crosswalk.splitlines() if line.startswith("| ")]
+        self.assertEqual(11, len(rows))
+        self.assertTrue(all(row.count(" | ") == 4 for row in rows[2:]))
+        names = set(re.findall(r"`(\w+Tests)`", crosswalk))
+        self.assertEqual({"ModelTests", "HiddenNameTests", "RewiringTests", "StoredHistoryTests", "FinalReadingTests"}, names)
+        for name in names:
+            self.assertTrue((self.repo / f"tests/RCDS.Core.Tests/Rcds013Expansion/{name}.cs").is_file(), name)
+        anchor = "phase-e7-presentation-on-the-site-preprint-and-laboratory-issue-326"
+        self.assertIn(f'id="{anchor}"', (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8"))
+        for path in ("research-status.html", "index.html", "docs/investigations/index.html", "changelog.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn(f"rcds-013-expansion-preliminary-definitions.html#{anchor}", text, path)
+            self.assertIn("#maintainer-decision-c0-for-the-expansion-issue-320", text, path)
 
 
 if __name__ == "__main__":

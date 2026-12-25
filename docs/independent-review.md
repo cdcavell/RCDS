@@ -28,6 +28,7 @@ RCDS (Recursive Causal Differentiable Structure) invites specialists in function
 ## RCDS-013 literature and methodology review
 
 - **Phases 0A–0H:** [#315](https://github.com/cdcavell/RCDS/issues/315) pins the planning evidence and presentation. Reviewers can choose source fidelity and Revise/defer, local proofs and controls, decoder access, or specimen and presentation fidelity. Submit a scoped report in the issue or arrange private submission with the maintainer. RCDS-013 remains Planned under Revise/defer, with no target selected.
+- **Not included:** the later [RCDS-013 expansion](rcds-013-expansion-preliminary-definitions.md) (#318, C0) is outside the scope of #315. It has no review issue, packet or submission route.
 
 ## Review issues
 
