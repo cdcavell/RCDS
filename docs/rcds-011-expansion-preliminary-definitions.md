@@ -385,7 +385,7 @@ HW11 and HW12 show the same thing on three vertices, with the vertex $a$ removed
 
 ### Renaming, ports, mark and a different observable
 
-All rows start from HW1.
+The first four rows change HW1. The last two change the output function on the witnesses named in the row.
 
 | Control | Change | $R_G$ | $R_S$ | $\kappa-1$ and $\rho$ | What it shows |
 | --- | --- | --- | --- | --- | --- |
@@ -398,13 +398,15 @@ All rows start from HW1.
 
 ### Unrestricted orientations
 
-**HS1, only constant pairs agree on $\mathcal W$.** Let $a:\mathcal T\to Z$ and $b:\mathcal P\to Z$ satisfy $a(R_G(W))=b(R_S(W))$ for every $W\in\mathcal W$. Then the common value is the same for every $W\in\mathcal W$.
+**HS1, only constant common values on $\mathcal W$.** Let $a:\mathcal T\to Z$ and $b:\mathcal P\to Z$ satisfy $a(R_G(W))=b(R_S(W))$ for every $W\in\mathcal W$. Then the common value is the same for every $W\in\mathcal W$.
 
 *Argument.* Take any $W$ and orient all its edges away from $h$, keeping the tree, ports and mark. The result $W'$ is in $\mathcal W$, because PD1 allows every orientation. $R_G(W')=R_G(W)$. No arc of $W'$ enters $h$, so $R_S(W')$ is the marked one-element order, written $S_0$. Hence $a(R_G(W))=a(R_G(W'))=b(S_0)$, which does not depend on $W$. ∎
 
+Here and in HS2 and HS3, constancy and dependence on a count concern the common value on realized pairs. PD6 puts no constraint on the functions at readings that the comparison class never produces. For example, no tree in $\mathcal W$ produces the walk view of the cycle in the X0 cycle control: the cycle admits arbitrarily long reversal-free walks, unlike a finite tree.
+
 This answers the existence question of PD6 for $\mathcal W$: there is no nonconstant agreeing pair, whatever the output set. It is an argument about all pairs, which one example could not give. The cause is visible: when the order reading collapses to $S_0$, the graph reading keeps everything it had, so a shared output can retain nothing.
 
-**Constant-output control.** $a=b=0$ agrees on all of $\mathcal W$. It is invariant under every change T1 to T6 and says nothing about any $W$. Agreement and invariance alone are therefore no evidence. PD6 requires a nonconstant value for this reason.
+**Constant-output control.** $a=b=0$ agrees on all of $\mathcal W$. It is invariant under every change T1 to T6 and says nothing about any $W$. Agreement and invariance alone are therefore no evidence. PD6 permits this pair but distinguishes it from the nonconstant agreement sought in #337.
 
 ### The promise of one outgoing edge
 
@@ -417,7 +419,7 @@ Write $S_k$ for the marked order with $k$ elements below the mark, each immediat
 
 *Argument.* Part 1: each edge at $h$ is either an arc into $h$ or an arc out of $h$, so $\kappa=\rho+{}$out on $\mathcal W$. The promise sets the last term to 1. HW8, HW5 and HW10 give 0, 1 and 2. Part 2: let $W\in\mathcal W_1$ have a mark of degree $d$. Keep the tree, ports and mark. Choose one edge at $h$ to point out, let the other $d-1$ point in, and direct every remaining edge away from $h$. The result $W'$ is in $\mathcal W_1$ with $R_G(W')=R_G(W)$. An element before $h$ other than a neighbor would need an arc directed toward $h$ that does not meet $h$, and there is none. So $R_S(W')=S_{d-1}$, and the common value at $W$ is $b(S_{d-1})$. ∎
 
-**Is the equality supplied by the promise?** Yes. Part 1 uses nothing about walks, ports, reachability or covers beyond the meaning of the two counts. The subtracted 1 is the promised number itself: a promise of exactly $k$ outgoing edges would give $\kappa-k=\rho$ in the same way. Part 2 adds that nothing else is hiding behind the count, since no agreeing pair on $\mathcal W_1$ retains more than the degree of $h$.
+**Is the equality supplied by the promise?** Yes. Part 1 uses nothing about walks, ports, reachability or covers beyond the meaning of the two counts. The subtracted 1 is the promised number itself: a promise of exactly $k$ outgoing edges would give $\kappa-k=\rho$ on those objects. For $k>1$ the expression $\kappa-k$ alone does not define a natural-valued function on all of $\mathcal T$, since a root can have degree one. The total function $\max(0,\kappa-k)$ has the required values on the promised class. Part 2 adds that nothing else is hiding behind the count, since no agreeing pair on $\mathcal W_1$ retains more than the degree of $h$.
 
 *Scope note.* Part 2 is the argument of HS1 applied to the promised class. #339 asks whether the equality is supplied by the choice, and #340 must decide whether anything remains, so it is recorded here. It is not a search for another pair.
 
@@ -441,8 +443,10 @@ So the promise matters as an exact number. A bound on one side is not enough.
 | Pair, both in $\mathcal W_1$ | $R_G$ | $R_S$ | Outputs | $\sigma$ | Where the difference is lost |
 | --- | --- | --- | --- | --- | --- |
 | HW1 and HW2 | Equal | Equal | 1 and 1 | 2 and 1 | In the projection and the reading. Neither function ever receives it |
-| HW1 and HW4 | Equal | **Different**: $a\prec h$ against $c\prec b\prec h$ | 1 and 1 | 2 and 1 | In $\rho$. The order reading has it, and the count drops it |
-| HW1 and HW5 | **Different** | Equal | 1 and 1 | 2 and 1 | In $\kappa$. The graph reading has it, and the count drops it |
+| HW1 and HW4 | Equal | **Different**: $a\prec h$ against $c\prec b\prec h$ | 1 and 1 | 2 and 1 | The marked pasts have different sizes (2 and 3), but $\rho$ counts just the one immediate predecessor in each |
+| HW1 and HW5 | **Different** | Equal | 1 and 1 | 2 and 1 | The graph readings distinguish sizes 4 and 3 (PS3), but both roots have degree 2 |
+
+Distinguishing two rows does not mean recovering $\sigma$ on the class. HW2 and HW4 also have different marked pasts, yet both have $\sigma=1$. HW1 and HW2 already rule out recovering $\sigma$ even from the two readings together.
 
 HW1 and HW4 use the same tree and ports, with all three edges reversed. This is the comparison #339 asks for: a native reading changes and the candidate output does not. It is weaker than it may sound. Any output that is less detailed than its reading will agree on some different readings. This pair shows that $\rho$ is such an output. It does not show that the two descriptions share more than the count.
 
@@ -456,7 +460,9 @@ These are the smallest among the twelve witnesses. PD1 starts at $n=2$, so the f
 
 ### What this means for #340
 
-The concern recorded in Phase X0 is confirmed for this pair. A nonconstant agreement survives only on $\mathcal W_1$. There it is a counting identity completed by the promise, and it is the only one (HS2). #337 lists a tautology, and a comparison that adds nothing beyond forgetting direction or supplying a count, as reasons to stop. The hand controls point that way. Whether the stop condition is met is for the source audit and the maintainer's decision under #340.
+The concern recorded in Phase X0 is confirmed for this pair. Of the four classes compared in HS3, only $\mathcal W_1$ admits nonconstant agreement. HS2 limits the information shared on this class, not the choice of formula. For instance, taking parity on both sides also gives nonconstant agreement but distinguishes fewer counts (HW8 and HW10 both give even values). #337 lists a tautology, and a comparison that adds nothing beyond forgetting direction or supplying a count, as reasons to stop. The hand controls point that way. Whether the stop condition is met is for the source audit and the maintainer's decision under #340.
+
+**Falsifier for HS2(2).** An agreeing pair on all of $\mathcal W_1$ whose common value differs on two objects of the same root degree would refute part 2 even if the equality in part 1 still held.
 
 **Would refute this phase:** one row of the witness table with a wrong relation or count; one $W\in\mathcal W_1$ with $\kappa-1\ne\rho$; or a nonconstant agreeing pair on $\mathcal W$ or on either relaxed class.
 
@@ -495,5 +501,7 @@ RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate
 2026-12-25 — OpenAI Codex assisted with PR review. This supersedes the [initial comparison of successor count and named reachability](https://github.com/cdcavell/RCDS/blob/9d3bd9481de8d51132cd882895fce1c2c77270e7/docs/rcds-011-expansion-preliminary-definitions.md) and the unqualified statement about the outgoing port. Clarified the fixed-carrier boundary of Y1, comparison across sizes and the information supplied by the promise. No change to PD1–PD7 or the disposition.
 
 2026-12-25 — Phase X1 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #339, whose text OpenAI Codex drafted at the maintainer's request. Added HW1 to HW12, HS1 to HS3, the control tables and the update note at the top. No X0 definition, statement or control was changed. The controls were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
+
+2026-12-25 — OpenAI Codex assisted with PR review. This clarification supersedes the [initial X1 uniqueness wording](https://github.com/cdcavell/RCDS/blob/eb85da2b59315e6f466a50969ab89814148dc495/docs/rcds-011-expansion-preliminary-definitions.md). It distinguishes the common information from the choice of output, records the domain limit for subtraction and clarifies what the contrasting readings distinguish. The X0 definitions and X1 witness values are unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
