@@ -4041,15 +4041,15 @@ class Rcds004ExpansionTests(unittest.TestCase):
         source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
         section = source.split("\n## Phase R1: source audit", 1)[1].split("\n## ", 1)[0]
         for phrase in ("**Planning only; not independently reviewed.**", "No novelty is claimed", "**Not read.**",
-                       "**The maintainer is asked for a copy.**", "#352 to #354 are not authorized",
+                       "does not close the gap", "#352 to #354 are not authorized",
                        "No target is selected, nothing is activated"):
             self.assertIn(phrase, section)
         self.assertEqual([f"RA{n}" for n in range(1, 7)], re.findall(r"^\*\*(RA\d+)\. ", section, re.M))
         register = section.split("\n### Sources read", 1)[1].split("**Not read.**", 1)[0]
-        self.assertEqual([f"A{n}" for n in range(1, 7)], re.findall(r"^\| (A\d) \|", register, re.M))
+        self.assertEqual([f"A{n}" for n in range(1, 8)], re.findall(r"^\| (A\d) \|", register, re.M))
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
         for key in ("hawking1976topology", "malament1977topology", "parrikar2011causal", "braun2026reconstruction",
-                    "surya2019causalset", "minguzzi2008causalhierarchy"):
+                    "surya2019causalset", "minguzzi2008causalhierarchy", "minguzzi2019causality"):
             self.assertIn(f"[@{key}]", register)
             self.assertEqual(1, bibliography.count(f"{{{key},"), key)
         self.assertNotIn("Levichev, A", bibliography)
