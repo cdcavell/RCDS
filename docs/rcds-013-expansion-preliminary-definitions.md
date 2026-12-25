@@ -268,7 +268,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 
 **Result in brief.**
 
-- **The recommended model is already published.** Henson, Rideout, Sorkin and Surya use CD, with its exact inverse, as the *link move* of a Markov chain on finite orders. Their *relation move* is RD. The condition in TS3(2) is their definition of a *suitable pair*.
+- **The recommended deletion rule is already published.** CD and RD match the deletion branches of the *link move* and *relation move*, respectively, in Henson, Rideout, Sorkin and Surya (§3, pp. 8–10). Both moves also allow insertion and unchanged outcomes. The recovery claims below concern deletion-only histories. For natural labels the source requires $x<y$. For unrestricted named orders we apply TS3(2) to each orientation separately and call each qualifying ordered pair suitable.
 - The E0 audit question therefore asks which orders have no, or exactly one, suitable pair. No checked source states or answers it. What can be said beyond the definition is a short general fact about families closed under taking subsets ([AU2](#what-the-audit-adds-locally)), and not a fact about orders.
 - Every candidate for a history-sensitive quantity turned out to be a count, a supplied item, a stipulation or that general fact.
 - **Recommendation: C0, no suitable bounded target, for this expansion.** E2 to E6 should not start. The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-expansion-issue-320).
@@ -304,7 +304,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 | Model | Source result (S) | Relation (L) | Not found |
 | --- | --- | --- | --- |
 | CD | Henson et al., p. 9: removing a link deletes all relations from the inclusive past of $x$ to the inclusive future of $y$ and restores those still implied. In the reverse direction a link is inserted for a suitable pair. They describe this as deleting or inserting an edge of the Hasse diagram | The same step as CD, by AU1. “Suitable pair”, p. 8, is the condition in TS3(2) for $x<y$. That the inverse move is the only way back, p. 10, is the core of TS3 | Orders with no or one suitable pair; histories; recovery |
-| RD | Henson et al., pp. 8–9: the relation move removes one linked pair, or adds a *critical pair*. Bouc, Lemma 5.1: the pairs that can be added alone are those with $\{z\prec x\}\subseteq\{z\prec y\}$ and $\{z\succ y\}\subseteq\{z\succ x\}$. Dean and Keller, Lemmas 1.3 and 1.4: covers under inclusion differ by one pair | RD exactly, with TS3(1). It should be credited to these sources | TS5, that every order that is not total has at least two possible last RD tokens |
+| RD | Henson et al., pp. 8–9: the relation move removes one linked pair, or adds a *critical pair*. Bouc, Lemma 5.1, p. 6: minimal incomparable pairs in the product order defined there are the incomparable $(x,y)$ with $\{z\prec x\}\subseteq\{z\prec y\}$ and $\{z\succ y\}\subseteq\{z\succ x\}$. Dean and Keller, Lemmas 1.3 and 1.4: covers under inclusion differ by one pair | By TS3(1) the inclusions are exactly what keeps a single insertion between incomparable elements transitive. The reverse is RD | TS5, that every order that is not total has at least two possible last RD tokens |
 | RW | No source checked treats the replacement of one covering pair as one step | A cover-preserving RW step is one link removal followed by one link insertion. A step that is not cover-preserving is not a pair of link moves | A treatment of RW itself |
 | SD | None | TS9 stays a routine consequence of TS4 and connectivity | Any source for this rule |
 | GD | Kozieł and Sulkowska, Definition 4.1, p. 5, after an earlier chain they cite: add or delete one arc of an acyclic graph. Lemma 3.3, p. 4: the number of graphs with the same closure is $2^{l-r}$, for $l$ arcs in the closure and $r$ in the reduction | GD is the deletion half. The lemma measures what a stored generating set adds to the order: $l-r$ independent yes-or-no choices | Anything on recovery |
@@ -320,7 +320,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 
 These are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
 
-**AU1, the link move is CD.** Let $(x,y)$ be a covering pair of $S$. A pair $(u,v)$ with $u\preceq x$ and $y\preceq v$ survives the CD step exactly when some $w$ with $u\prec w\prec v$ is unrelated to $x$ or to $y$, which is the source's rule for restoring it. *Argument.* If $(u,v)$ survives, follow a chain of covering pairs from $u$ to $v$ that avoids $(x,y)$, and let $w$ be the first element on it that is not $\preceq x$. If $y\preceq w$, its predecessor $p\preceq x$ gives $p\preceq x\prec y\preceq w$, so $(p,w)=(x,y)$, which was avoided. So $w$ is neither $\preceq x$ nor $\succeq y$. Being related to both would then need $x\prec w\prec y$, which is excluded. Conversely, let $w$ be such an element. If a chain from $u$ to $w$ or from $w$ to $v$ used $(x,y)$, then $w$ would be related to both $x$ and $y$. So both chains survive.
+**AU1, the deletion branch of the link move is CD.** Here “unrelated” means incomparable in TD1, excluding equality. Outside the indicated rectangle no generating path can use $(x,y)$, so those relations survive. Let $(x,y)$ be a covering pair of $S$. A pair $(u,v)$ with $u\preceq x$ and $y\preceq v$ survives the CD step exactly when some $w$ with $u\prec w\prec v$ is unrelated to $x$ or to $y$, which is the source's rule for restoring it. *Argument.* If $(u,v)$ survives, follow a chain of covering pairs from $u$ to $v$ that avoids $(x,y)$, and let $w$ be the first element on it that is not $\preceq x$. If $y\preceq w$, its predecessor $p\preceq x$ gives $p\preceq x\prec y\preceq w$, so $(p,w)=(x,y)$, which was avoided. So $w$ is neither $\preceq x$ nor $\succeq y$. Being related to both would then need $x\prec w\prec y$, which is excluded. Conversely, let $w$ be such an element. If a chain from $u$ to $w$ or from $w$ to $v$ used $(x,y)$, then $w$ would be related to both $x$ and $y$. So both chains survive.
 
 **AU2, one predecessor means one step.** Let $\mathcal F$ be any family of finite sets that contains every subset of its members, and let a step delete one element. If $R\in\mathcal F$ has exactly one predecessor $R\cup\{p\}$, then $R\cup\{p\}$ has none. *Argument.* If $R\cup\{p,q\}\in\mathcal F$ with $q\notin R\cup\{p\}$, then $R\cup\{q\}\in\mathcal F$ is a second predecessor of $R$.
 
@@ -328,7 +328,7 @@ By TS4 the sets $C(S)$ form such a family, and CD deletes one element. So for CD
 
 **What this means for the question.** CD's one positive answer covers only one-step histories. It uses nothing about orders except that deleting covers gives covers. It also needs the promise, as TS1 requires.
 
-**AU3, natural labels are extra information.** The source works with orders on $\{0,\ldots,n-1\}$ in which $x\prec y$ implies $x<y$. Take two unrelated elements $0$ and $1$. There the only possible last token is $(0,1)$. In CD it may also be $(1,0)$. So the number of suitable pairs under natural labels must not be used for named orders without that restriction. In the terms of TD7, natural labeling is a restricted origin class.
+**AU3, natural labels are extra information.** The source works with orders on $\{0,\ldots,n-1\}$ in which $x\prec y$ implies $x<y$. Take two unrelated elements $0$ and $1$. With natural labels and a promised CD deletion, the only possible last token is $(0,1)$. With unrestricted labels it may also be $(1,0)$. So the number of suitable pairs under natural labels must not be used for named orders without that restriction. In the terms of TD7, natural labeling is a restricted origin class.
 
 **Drafting check, not evidence.** A throwaway C# enumeration of all named orders on one to five elements compared the source's two link-move rules with CD (16,780 deletions on five elements), the suitable-pair condition with the actual CD predecessors, AU2 for CD, and the wording point. It found no counterexample, and gave the same none, one and several counts as E0. It is not in the repository and proves nothing for larger carriers.
 
@@ -341,7 +341,7 @@ By TS4 the sets $C(S)$ form such a family, and CD deletes one element. So for CD
 | Set of deleted events, from both endpoints | CD, SD | A set difference (TS4) | Reads a supplied start |
 | Last event, given that a step occurred | CD | Exactly one suitable pair, hence a one-step history (AU2) | Genuine but elementary, and not specific to orders |
 | Last event, given that a step occurred | RD | Never recoverable (TS5) | Negative |
-| “No predecessor, so no CD step was last” | CD | Absence of a suitable pair | The definition restated. It is lost if any insertion is allowed |
+| “No predecessor, so no CD step was last” | CD | Absence of a suitable pair | The definition restated. An insertion ending at this state would defeat the inference that the history was empty. It cannot make a CD deletion a possible last step |
 | Number of covering pairs | Cover-preserving RW | Preserved because the rule says so (TS8) | Stipulation; detects nothing (TS2) |
 | Components of the cover graph | SD | Preserved because the rule says so (TS9) | Stipulation; detects nothing |
 | Redundant generators | GD | Extra stored choices, counted by Lemma 3.3 of Kozieł and Sulkowska | Stored encoding |
@@ -352,7 +352,7 @@ By TS4 the sets $C(S)$ form such a family, and CD deletes one element. So for CD
 | Point | Removal (CD, RD) | Reorganization (RW) |
 | --- | --- | --- |
 | Prior art | Both step rules and their inverses are published | Not found as one step. Cover-preserving RW decomposes into two published moves |
-| Can a state repeat? | No. Each step loses a pair | Yes. Steps can be undone (TS8, TC9) |
+| Can a state repeat? | No. Each step loses a pair | Yes. Cover-preserving steps can be undone (TS8, TC9). A drop in cover count cannot be reversed by RW |
 | Evidence in the final state | None without a promise or restricted start. With the promise, CD recovers one-step histories only | On three or more elements, distinct starts can agree (TC3). The natural invariant is stipulated |
 | Suitable as a target? | No: the step is known, and what remains is elementary | No: there is no source to reproduce, and no evidence claim to test |
 
@@ -436,5 +436,7 @@ C0 applies to the models and sources considered here. It does not show that no t
 - 2026-12-24 (Phase E1, later the same day): The maintainer supplied Aho, Garey and Ullman (1972), which was read and added. It gives the primary source for TD2 and shows that the closure fact in TS4 is standard. The recommendation is unchanged. Björner and Welker (1999) remains unread. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (maintainer decision): Recorded the maintainer's choice of C0 for the expansion. The recommendation is kept as it was made. Recorded with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E1 comparison](https://github.com/cdcavell/RCDS/blob/271a875d7fef2485429be97eacaa2aa291412438/docs/rcds-013-expansion-preliminary-definitions.md) where it equated the deletion rules with entire Markov moves. Restored the incomparability hypothesis in the Bouc comparison and clarified the label, history and reversibility assumptions. C0 is unchanged.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
