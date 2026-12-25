@@ -34,6 +34,7 @@
     <!-- The laboratory transcription of the RCDS-012 control matrix is checked against the planning record. -->
     <None Include="..\..\docs\rcds-012-preliminary-definitions.md" Link="Laboratory\rcds-012-preliminary-definitions.md" CopyToOutputDirectory="PreserveNewest" />
     <!-- The laboratory transcription of the RCDS-013 recorded tables (issue #300) is checked against the planning record. -->
+    <None Include="..\..\docs\rcds-013-expansion-preliminary-definitions.md" Link="Laboratory\rcds-013-expansion-preliminary-definitions.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\docs\rcds-013-preliminary-definitions.md" Link="Laboratory\rcds-013-preliminary-definitions.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

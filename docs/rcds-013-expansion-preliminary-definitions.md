@@ -16,6 +16,8 @@
 
 **Phase E6 update, 2026-12-24.** At the maintainer's instruction, a [bounded C# specimen for #325](#phase-e6-bounded-c-specimen-and-synthesis-issue-325) compares the statements of Phases E0 to E5 with complete enumeration on small orders. No counterexample was found, which proves none of them. C0 is unchanged.
 
+**Phase E7 update, 2026-12-24.** At the maintainer's instruction, the [site, preprint and laboratory](#phase-e7-presentation-on-the-site-preprint-and-laboratory-issue-326) now summarize this expansion for [#326](https://github.com/cdcavell/RCDS/issues/326), separately from the original add-only planning. C0 is unchanged.
+
 **Relation to the existing packet.** This is a separate document. The [RCDS-013 packet](rcds-013-preliminary-definitions.md) covers a rule that only adds relations, and it is unchanged here because independent review [#315](https://github.com/cdcavell/RCDS/issues/315) is pinned to it. Statements quoted from it (H2, H3 and H6) are themselves local and not independently reviewed.
 
 ## Question and limits
@@ -1400,6 +1402,77 @@ The answers are elementary and depend on the declared rule, starts, promise and 
 
 No target is selected, nothing is activated, and no proof obligation, laboratory page or finding about the general statements is created. #326 is not authorized. RCDS-013 stays Planned under Revise/defer, and review #315 stays open and pinned to the add-only packet.
 
+## Phase E7: presentation on the site, preprint and laboratory (issue #326)
+
+**Date:** 2026-12-24. **Planning only; not independently reviewed.** The maintainer instructed work on [#326](https://github.com/cdcavell/RCDS/issues/326) after [PR #334](https://github.com/cdcavell/RCDS/pull/334) merged. For an expansion that stays at C0, the issue asks to publish only the planning status and the negative decision. The project assistant read the instruction that way, with C0 unchanged, and told the maintainer so. That reading is the assistant's and not a quotation.
+
+This section adds no definition, argument, recorded computation or source check. The evidence that the public pages summarize is this record at commit [`b4be8e4`](https://github.com/cdcavell/RCDS/blob/b4be8e4246ebbb4642a7b00e890d39ec903bd50d/docs/rcds-013-expansion-preliminary-definitions.md), the merge of PR #334. Its E0 to E6 text is unchanged except for the update note at the top. Remarks there that #326 is not authorized, or that the summaries are left to it, describe the state at that time. Where a page and this record differ, the record governs.
+
+### Two programmes kept apart
+
+| | Original RCDS-013 | RCDS-013 expansion |
+| --- | --- | --- |
+| Question | When does adding a relation change a finite order, and what does the result reveal? | Can an order keep evidence of its own change without a record of every event? |
+| Rules | Relations are only added | Relations are deleted or rewired; some control rules store part of their history |
+| Record | [Phases 0A to 0H](rcds-013-preliminary-definitions.md) | This record, Phases E0 to E7 |
+| Parent issue | [#292](https://github.com/cdcavell/RCDS/issues/292), closed | [#318](https://github.com/cdcavell/RCDS/issues/318), open until the maintainer closes it |
+| Disposition | **Revise/defer** ([#294](rcds-013-preliminary-definitions.md#maintainer-decision-revisedefer-issue-294)) | **C0**, no suitable bounded target ([#320](#maintainer-decision-c0-for-the-expansion-issue-320)) |
+| Evidence shown | [`11d2950`](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md) | [`b4be8e4`](https://github.com/cdcavell/RCDS/blob/b4be8e4246ebbb4642a7b00e890d39ec903bd50d/docs/rcds-013-expansion-preliminary-definitions.md) |
+| C# specimen | `RCDS.Core.Rcds013` (#299) | `RCDS.Core.Rcds013Expansion` (#325) |
+| Laboratory | Planning card, recorded tables and a planning-only explorer | Read-only card and one recorded table |
+| Independent review | Open under [#315](https://github.com/cdcavell/RCDS/issues/315); no outcome | None. Not covered by #315 |
+
+RCDS-013 has one lifecycle, **Planned**, and neither programme has a selected target, an activation or an accepted finding.
+
+### Presentation crosswalk
+
+Each row is one public statement. “Classification” uses the [research methodology](research-methodology.md#claim-classification); all are provisional. “Tests” names a class in `RCDS.Core.Tests/Rcds013Expansion` and its range of carrier sizes. The rules are named as in [Models](#models) and [Phase E4](#rules-and-conventions-for-phase-e4). In the last column, “All” means that the homepage card, [preprint §17](paper/preprint.md#17-planning-summary-rcds-013-expansion) and the laboratory card each state it in words. A link or a full table is named as such.
+
+| Statement | Classification | Argument or source | Tests | Where shown |
+| --- | --- | --- | --- | --- |
+| C0 for the expansion; Revise/defer for RCDS-013 | Planning decision, not a claim | [Decision](#maintainer-decision-c0-for-the-expansion-issue-320) | None | All, with the status pages |
+| The deletion rule CD, recommended for audit, is the deletion branch of a published move | Source statement, with a local comparison | Henson, Rideout, Sorkin and Surya [@henson2017onset], arXiv v1, §3, pp. 9–10; [AU1](#what-the-audit-adds-locally) | `ModelTests`, to 5 | All |
+| If every order is a possible start, the final order alone never shows that a step occurred | Derived from local definitions | [TS1](#statements) | `ModelTests`, CD and RD only, 2 to 4 | All |
+| With such starts and the promise of a step, the last deletion is recoverable by name for some results under CD and for none under RD | Derived from local definitions | [TS5, TS6](#statements), [AU2](#what-the-audit-adds-locally) | `ModelTests`, to 5 | Preprint only |
+| If every order is a possible start, no final reading shows more than one step | Derived from local definitions | [UH3](#deletion-with-hidden-names) | `HiddenNameTests`, deletion rules only, 2 to 4 | All |
+| The two endpoints never fix a nonempty rewiring history | Derived from local definitions | [RH5](#do-histories-meet) | `RewiringTests`, 2 to 5 | Preprint only |
+| A rule that stores its last token can give one order two different futures | Derived from local definitions | [SH3](#when-is-a-rule-memory-free) | `StoredHistoryTests`, to 5 | Preprint only |
+| With total orders as the only starts, the type of a CD result gives the number of steps | Derived from local definitions | [IR7](#one-deletion-from-a-total-order) | `FinalReadingTests`, 2 to 6 | Preprint only |
+| Enumeration agrees with every statement compared; the single-step counts | Computational finding, small carriers only | None: a count proves no statement | [Claim ledger](#claim-ledger) | Agreement: all. Counts: full table in preprint §17.2 and on the laboratory page; link only on the homepage |
+
+### What the public pages must not say
+
+| Claim | Why it is unsupported |
+| --- | --- |
+| The expansion found a trace, or a structure that remembers | Every positive case needs a promise, a declared class of starts, a supplied reading or a stored item |
+| No suitable target exists | C0 is a judgement about the models and sources considered |
+| The C# tests prove or verify the statements | They compare conclusions on small carriers, and [some parts were not compared](#what-phase-e6-did-not-compute) |
+| The results are new | The searches were bounded, several sources stay unread and the arguments are elementary |
+| Review #315 covers the expansion, or its opening validates anything | It is pinned to the add-only packet, and no outcome is recorded |
+| A conclusion about time, memory, observers, physical causation or spacetime | Every object here is a finite mathematical one |
+| The expansion changes the original disposition | RCDS-013 stays under Revise/defer |
+
+### Review route
+
+Review #315 stays open, independent and unchanged. The expansion has no review issue, packet or submission route, and none is opened here. #326 allows recommending a scope once evidence exists, with routing authorized separately. If the maintainer wants one, the smallest useful scope would be Phase E1: source fidelity and the reasons for C0. This is a suggestion of the drafting assistant and authorizes nothing.
+
+### Checks and limits of Phase E7
+
+- Site tests compare the preprint table with this record and check the disposition, limits and links on each page. A web test compares every cell of the laboratory table with this record. They show that the pages agree, not that the mathematics is right.
+- The laboratory has no explorer for the expansion, and `RCDS.Core` is unchanged. An explorer would be a separate maintainer decision.
+- GitHub Pages deploys after a merge to `main`. The public site was not inspected for this change.
+
+| Deliverable of #326 | Where |
+| --- | --- |
+| Status-consistent expansion packet | This record, with the [status register](../RESEARCH_STATUS.md), [README](../README.md) and [investigations index](investigations/README.md) |
+| Presentation crosswalk; commit, locators, supported and unsupported claims | The three tables above |
+| Original and expansion planning distinguished on the site, preprint and laboratory | [Homepage](../site/index.html#rcds-013-expansion-planning), [preprint §17](paper/preprint.md#17-planning-summary-rcds-013-expansion), laboratory landing page |
+| Only planning status and the negative decision under C0 | Above; no manuscript finding or claim-evidence row |
+| #315 kept separate; review scope | [Review route](#review-route) |
+| AI disclosure | Below and on the preprint; in the changelog and pull request |
+
+No target is selected, nothing is activated, and no proof obligation, recorded computation, finding, release or review issue is created. RCDS-013 stays Planned under Revise/defer. With this phase the planned phases of #318 are complete; closing #318 is the maintainer's choice.
+
 ## Revision and attribution
 
 - 2026-12-24: First version. The question, model families, required examples and acceptance criteria come from #318 and #319, which OpenAI ChatGPT drafted at the maintainer's request. The definitions, statements, controls, matrix, drafting check and recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -1437,5 +1510,11 @@ No target is selected, nothing is activated, and no proof obligation, laboratory
 - 2026-12-24 (Phase E6, issue #325): Added the C# specimen, its tests, the claim ledger and the synthesis. No earlier definition, statement, control or decision was changed. The scope comes from #325, which OpenAI ChatGPT drafted at the maintainer's request. Code, tests and text prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Added four implementation regressions and recorded the fixes above. Corrected the scope of the GD comparison. The original Linux run and research cutoffs are unchanged.
+
+- 2026-12-24 (Phase E7, issue #326): Added the comparison of the two programmes, the presentation crosswalk and the list of unsupported claims. No earlier definition, statement, control, count or decision was changed. The scope comes from #326, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E7, after a Microsoft Copilot AI-assisted PR review): The crosswalk now separates statements in words, links and full tables. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E7, OpenAI Codex review): Clarified the count columns and SD condition, linked the pinned evidence from the homepage, added card disclosures and reconciled revision 27 with the open RCDS-012 review. The earlier revision history and evidence pins are preserved.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
