@@ -4238,6 +4238,24 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for path in ("research-status.html", "changelog.html"):
             self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_expansion_phase_e4_planning_only(self) -> None:
+        """Issue #323: planning on state rules and stored history keeps C0 and selects or activates nothing."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        phase = source.split("\n## Phase E4, planning only", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**C0 stands.**",
+                       "No target is selected, nothing is activated", "#324 to #326 are not authorized",
+                       "does not support a novelty claim", "### Data-access ledger"):
+            self.assertIn(phrase, phase)
+        self.assertEqual([f"SH{n}" for n in range(1, 8)], re.findall(r"^\*\*(SH\d+),", phase, re.M))
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        for key in ("vester2013alternating", "shalizi2001computational", "cardinal2017shelling"):
+            self.assertIn(f"[@{key}]", phase)
+            self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        anchor = "phase-e4-planning-only-state-rules-and-stored-history-issue-323"
+        self.assertIn(f'id="{anchor}"', (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8"))
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
+
 
 
 if __name__ == "__main__":
