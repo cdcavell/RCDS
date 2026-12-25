@@ -435,16 +435,16 @@ C0 applies to the models and sources considered here. It does not show that no t
 
 **Result in brief.**
 
-- **Hidden names.** The last deletion is recoverable up to renaming exactly when the suitable pairs of the result are all alike under its symmetries ([UH1](#deletion-with-hidden-names)). This happens for more results than with names, because the question asked is weaker.
+- **Hidden names.** The last deletion is recoverable up to renaming exactly when the possible last tokens form one orbit under the symmetries of the result ([UH1](#deletion-with-hidden-names)). This happens for more results than with names, because the question asked is weaker.
 - **Only the last step.** From an unrestricted start, no final reading can show that more than one step occurred, in any of the models here (UH3).
 - **Partial views.** A marked element that does not see the whole carrier cannot tell whether the last deletion was inside or outside its view (UH5). If it sees everything, the case reduces to hidden names (UH6).
 - **Assessment.** These are short general arguments about symmetry and about the last step of a history. They give no reason to revise C0.
 
 ### Conventions for this phase
 
-CD, RD, the readings and the predicates are those of [Phase E0](#common-definitions). *Suitable pair* is the condition of TS3(2), applied to ordered pairs. A *predecessor* of $R$ is a pair $(S,p)$ of a start and an admissible token with $T(S,p)=R$. Unless stated otherwise $O=\Sigma$, and the decoder is promised that at least one step occurred.
+CD, RD, the readings and the predicates are those of [Phase E0](#common-definitions). *Suitable pair* is the condition of TS3(2), applied to ordered pairs. A *predecessor* of $R$ is a pair $(S,p)$ of a start and an admissible token with $T(S,p)=R$. Detection questions drop the promise and admit empty histories. For recovery, unless stated otherwise $O=\Sigma$, and the decoder is promised that at least one step occurred.
 
-**Event type.** With names hidden, a token has no identity apart from its state. The *type* of an event is the isomorphism class of $(S,p)$, as TD6 requires. Recovering a type is a weaker achievement than recovering a named token, and the two must not be quoted as the same result.
+**Event type.** With names hidden, a token has no identity apart from its state. The *type* of an event is the isomorphism class of $(S,p)$, as TD6 requires. The mark belongs to the observation only. Event isomorphisms need not preserve it. Recovering a type is a weaker achievement than recovering a named token, and the two must not be quoted as the same result.
 
 ### Deletion with hidden names
 
@@ -464,7 +464,7 @@ So the last event type is recoverable exactly when there is one orbit. A result 
 1. no reading shows that two or more steps occurred;
 2. if a whole history is recoverable, even up to renaming, it has exactly one step.
 
-This uses nothing about orders and holds for CD, RD, RW, SD and GD under every final-state access in TD8. It fails when a count is supplied or when $O$ is not closed. For example, if every start has $k$ covering pairs, the cover count gives the number of CD steps (TS2).
+This uses nothing about orders and holds for CD, RD, RW, SD and GD under every final-state access in TD8. It can fail when a count is supplied or when $O$ is not closed. For example, if every start has $k$ covering pairs, the cover count gives the number of CD steps (TS2).
 
 **UH4, both endpoint types do not fix the event type.** With names, the two endpoints of a CD history fix which events occurred (TS4). Without names they need not. Deleting $(a,b)$ or $(b,c)$ from $a\prec b\prec c$ gives the same start type and the same result type, a two-element chain with a separate element. The chain has no symmetry exchanging the two covers, so the event types differ. The number of steps is still fixed, because the cover count depends only on the type.
 
@@ -474,11 +474,15 @@ This uses nothing about orders and holds for CD, RD, RW, SD and GD under every f
 
 The mark $h$ is supplied and fixed, and $n=\lvert U\rvert$ is known because the decoder knows the model. By TS7, a deletion of $(x,y)$ changes the reading $O_h$ exactly when $y\preceq h$ in the start.
 
-**UH5, a partial view never places the last event.** Suppose the reading $O_h(R)$ has fewer than $n$ elements. Then it is compatible with a last CD step that changed the reading and with one that did not. So neither the last event nor its type is recoverable, nor whether $h$'s view was affected. *Argument.* Take the state in which the elements outside the reading are unrelated to everything, and let $w$ be one of them. No covering pair involves $w$, so $(w,h)$ and $(h,w)$ are both suitable by TS3. Deleting $(w,h)$ from the start it defines removes $w$ from the view. Deleting $(h,w)$ from the start it defines leaves the view unchanged. Both give the same final reading. The conclusion also holds for RD, using $(w,h)$ and $(d,w)$ with $d$ a minimal element of the reading.
+**UH5, a partial view never places the last event.** Suppose the reading $O_h(R)$ has fewer than $n$ elements. Then it is compatible with a last CD step that changed the reading and with one that did not. The named token and visibility are both ambiguous. *Argument.* Take the state in which the elements outside the reading are unrelated to everything, and let $w$ be one of them. No covering pair involves $w$, so $(w,h)$ and $(h,w)$ are both suitable by TS3. Deleting $(w,h)$ from the start it defines removes $w$ from the view. Deleting $(h,w)$ from the start it defines leaves the view unchanged. Both give the same final reading. Both rules admit $(w,h)$ and $(d,w)$ with $d$ minimal in the reading. Each insertion adds just one pair because $w$ is isolated and $h$ is maximal or $d$ minimal, respectively. Only the first deletion changes the view.
 
-**UH6, a full view is the unnamed case.** If the reading has $n$ elements, $h$ is the maximum of $R$, and the reading is the isomorphism class of $R$. Every isomorphism preserves a maximum, so the mark adds nothing. UH1 applies and the last step was certainly visible. The smallest carrier on which the event type is recoverable has four elements: $a\prec b\prec h$ and $c\prec h$. The only suitable pair is $(a,c)$, so the start had $a$ below $b$ and $c$, and both below $h$. *Argument for the smallest size.* On at most three elements, an order with maximum $h$ and an incomparable pair is $a\prec h$, $b\prec h$. Either orientation of $a,b$ destroys a cover to $h$.
+**Exception for unmarked event types.** On two elements a partial reading consists of $h$ alone. Both orientations yield the same event type under either rule, a chain losing its only pair. Exchanging the elements moves the mark, so this does not settle visibility.
 
-**Detection from a view.** Let $O$ be the orders with $h$ as maximum. Then a step is certain exactly when the reading has fewer than $n$ elements: a full reading is itself the reading of a start in $O$. The evidence is the shortfall against a supplied $n$ under a supplied origin class. If $n$ were not supplied, no reading could be known to be full, and by UH5 nothing about the last event would be recoverable.
+For $n\ge3$ the type is ambiguous. If the view has at least two elements, $h$ was already nonminimal in the isolated extension. Adding $(w,h)$ preserves the number of minimal elements, whereas adding $(d,w)$ reduces it by one. The starts are nonisomorphic. For a singleton view choose distinct outsiders $w,z$. Compare deleting $(w,h)$ from the sole relation $w\prec h$ with deleting it from $w\prec h$, $w\prec z$, all remaining elements isolated. The starts have different relation counts and both results show only $h$.
+
+**UH6, a full view is the unnamed case.** If the reading has $n$ elements, $h$ is the maximum of $R$, and the reading is the isomorphism class of $R$. Every isomorphism preserves a maximum, so the mark adds nothing. UH1 applies and the last step was certainly visible. For CD the smallest carrier with a full reading and a recoverable event type has four elements: $a\prec b\prec h$ and $c\prec h$. The only suitable pair is $(a,c)$, so the start had $a$ below $b$ and $c$, and both below $h$. *Argument for the smallest size.* On at most three elements, an order with maximum $h$ and an incomparable pair is $a\prec h$, $b\prec h$. Either orientation of $a,b$ destroys a cover to $h$. For RD both orientations are admissible inverse insertions and are exchanged by symmetry, so three elements suffice. Smaller full views are total orders and have no RD predecessor.
+
+**Detection from a view.** Let $O$ be the orders with $h$ as maximum. Then a step is certain exactly when the reading has fewer than $n$ elements: a full reading is itself the reading of a start in $O$. The evidence is the shortfall against a supplied $n$ under a supplied origin class. If instead all finite carrier sizes and unrestricted starts are allowed, any reading admits a larger carrier with at least three elements. UH5 then rules out recovery of the token, its type and visibility. This argument drops the maximum-at-start restriction.
 
 ### Named, unnamed and pointed readings compared
 
@@ -487,10 +491,10 @@ All rows assume $O=\Sigma$. Rows 2 to 5 also assume the promise of at least one 
 | Question | CD, labeled | CD, type only | CD, view from $h$ | RD, labeled | RD, type only |
 | --- | --- | --- | --- | --- | --- |
 | 1. Is a step ever detectable without the promise? | No: TS1 | No: TS1 | No: TS1 | No: TS1 | No: TS1 |
-| 2. Is the last event ever recoverable? | Yes: exactly one suitable pair | Type only: exactly one orbit (UH1) | Type only, and only from a full view (UH5, UH6) | No: TS5 | Type only: exactly one orbit (UH1) |
+| 2. Is the last event ever recoverable? | Yes: exactly one suitable pair | Type only: exactly one orbit (UH1) | Type only: one orbit in a full view, or a partial view on two elements (UH5, UH6) | No: TS5 | Type only: exactly one orbit (UH1) |
 | 3. If so, was there only one step? | Yes: AU2 | Not always: UH2 | Not always: $a\prec b\prec h$, $d_1\prec h$, $d_2\prec h$ | Does not arise | Not always: three unrelated elements |
 | 4. Are two or more steps ever shown? | No: UH3 | No: UH3 | No: UH3 | No: UH3 | No: UH3 |
-| 5. Do both endpoint readings fix the events? | Yes: TS4 | No: UH4 | No: an unseen deletion can be any of several (TC5) | Yes: the set difference | No: see below |
+| 5. Do both endpoint readings fix the events? | Yes: TS4 | No: UH4 | No: with $h$ isolated, either cover of a disjoint three-element chain can be deleted (UH4) | Yes: the set difference | No: see below |
 
 *Row 3, view from $h$.* The suitable pairs of $a\prec b\prec h$, $d_1\prec h$, $d_2\prec h$ are $(a,d_1)$ and $(a,d_2)$, which form one orbit. After one is inserted the other is still suitable, so histories of one and two steps fit.
 
@@ -535,19 +539,19 @@ The drafting assistant ran a throwaway C# enumeration of all orders up to isomor
 | 5 | 63 | 17 | 17 | 10 | 29 |
 | 6 | 318 | 49 | 65 | 30 | 204 |
 
-UH3, the RD part of UH5 and the detection statements were argued by hand and not enumerated. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#325](https://github.com/cdcavell/RCDS/issues/325), which is not authorized.
+The reported check predates the UH5 correction and cannot validate the original blanket claim about event types. UH3, the RD part of UH5 and the detection statements were argued by hand and not enumerated. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#325](https://github.com/cdcavell/RCDS/issues/325), which is not authorized.
 
 ### What would refute the statements
 
-UH1: two predecessors of one result that are isomorphic without a matching automorphism. UH2: another suitable pair in the example. UH3: a class $O$ closed under steps with a final reading that fits a longer history and no one-step history. UH5: a partial reading for which one of the two deletions is inadmissible or changes the final reading. UH6: a full view on at most three elements with a recoverable event type.
+UH1: two predecessors of one result that are isomorphic without a matching automorphism. UH2: another suitable pair in the example. UH3: a class $O$ closed under steps with a final reading that fits a longer history and no one-step history. UH5: a partial reading fixing visibility, or fixing the unmarked type on at least three elements. UH6: a full view with a recoverable type below four elements for CD or below three for RD.
 
 ### Assessment and effect on C0
 
 **C0 stands.** The gaps are narrower than they were, and nothing found in them is a suitable target.
 
-- UH1 restates the question by symmetry. It is a routine orbit argument that applies to any deletion rule.
-- UH3 is negative and general. UH5 is negative.
-- UH2 needs a direct comparison with a reopening condition from Phase E1: “a rule in which evidence survives more than one step from an unrestricted start with only the promise”. In UH2 the type of the last event is recoverable even when several steps occurred. Read literally, that touches the condition. The drafting assistant does not consider it met: what is known concerns only the last step, the question was weakened from the event to its type, and by UH3 no earlier step leaves any evidence. The condition was a suggestion, and whether to reopen is the maintainer's decision.
+- UH1 restates the question by symmetry. The argument uses equivariance under renaming and the unique predecessor state for each possible last token (TS3).
+- UH3 is negative and general. UH5 rules out deciding visibility even in the two-element exception.
+- UH2 needs a direct comparison with a reopening condition from Phase E1: “a rule in which evidence survives more than one step from an unrestricted start with only the promise”. In UH2 the type of the last event is recoverable even when several steps occurred. Read literally, that touches the condition. The drafting assistant does not consider it met: what is known concerns only the last step, the question was weakened from the event to its type, and UH3 rules out certifying that an earlier step occurred. The condition was a suggestion, and whether to reopen is the maintainer's decision.
 
 **Still open.** Which orders have exactly one orbit of suitable pairs is not characterized. Unnamed and pointed access for RW and SD, several marks at once, and probabilistic readings were not treated. None is proposed as further work.
 
@@ -578,5 +582,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E1 comparison](https://github.com/cdcavell/RCDS/blob/271a875d7fef2485429be97eacaa2aa291412438/docs/rcds-013-expansion-preliminary-definitions.md) where it equated the deletion rules with entire Markov moves. Restored the incomparability hypothesis in the Bouc comparison and clarified the label, history and reversibility assumptions. C0 is unchanged.
 
 - 2026-12-24 (Phase E2, issue #321, planning only): Added UH1 to UH6, the comparison of readings, a bounded source check and the assessment. No earlier definition, statement, control or decision was changed. The scope comes from #321, which OpenAI ChatGPT drafted at the maintainer's request, and from the maintainer's instruction to keep C0. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes [the original UH5 type claim and UH6 size wording](https://github.com/cdcavell/RCDS/blob/a6ee20d90e2ef8d717d345b60cc77b5bd894e26a/docs/rcds-013-expansion-preliminary-definitions.md). Recorded the two-element counterexample, separated the CD and RD minima and clarified which promises and origin restrictions apply. C0 is unchanged.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
