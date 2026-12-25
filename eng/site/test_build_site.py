@@ -4362,6 +4362,8 @@ class Rcds013Phase0ATests(unittest.TestCase):
         for phrase in ("**Planning only; not independently reviewed.**", "They did not reverse C0",
                        "No target was approved", "Parent issue #318 remains open",
                        "Any exception and closure require an explicit maintainer decision",
+                       "### Maintainer disposition of #318",
+                       "without retroactively treating the criterion as satisfied",
                        "RCDS-013 stays Planned under Revise/defer",
                        "nothing is activated", "stays open, covers the add-only packet only"):
             self.assertIn(phrase, review)
