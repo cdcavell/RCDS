@@ -14,6 +14,8 @@ No target is selected, nothing is activated, and #339 to #342 are not authorized
 
 **Phase X1 update, 2026-12-25.** At the maintainer's instruction, [hand controls for #339](#phase-x1-hand-controls-on-small-trees-issue-339) test the comparison. On all oriented trees only constant outputs agree. With exactly one outgoing edge promised, $\kappa-1=\rho$ holds, but the promise supplies it. No target is selected and #340 to #342 are not authorized.
 
+**Phase X2 update, 2026-12-25.** The [source audit for #340](#phase-x2-source-audit-and-selection-gate-issue-340) finds that the promised class is exactly the set on which the equality holds, and that the general question about shared outputs is a known one about partitions. It recommends C0, no suitable bounded target, for this expansion. The maintainer's decision is pending.
+
 **Relation to the existing packets.** This is a separate document. The [RCDS-011 packet](rcds-011-preliminary-definitions.md), covered by review [#276](https://github.com/cdcavell/RCDS/issues/276), and the [RCDS-013 packet](rcds-013-preliminary-definitions.md), covered by review [#315](https://github.com/cdcavell/RCDS/issues/315), are unchanged. Their definitions are used as written.
 
 **Labels.** Both packets number their definitions D1, D2 and so on, so they are cited here as 011-D3 or 013-D8. New labels are PD (definitions), PS (statements) and PC (controls). Phases X0 to X4 are the issues #338 to #342 and are unrelated to witnesses X1 to X10 of the RCDS-013 packet.
@@ -492,6 +494,177 @@ The concern recorded in Phase X0 is confirmed for this pair. Of the four classes
 
 RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate unselected. The RCDS-011 and RCDS-013 packets, the RCDS-013 dispositions and reviews #276 and #315 are unchanged. No target, activation, proof obligation, code, publication or outreach follows. Parent #337 and issues #340 to #342 stay open and need separate instruction.
 
+## Phase X2: source audit and selection gate (issue #340)
+
+**Date:** 2026-12-25. **Planning only; not independently reviewed.** The maintainer merged Phase X1 in [PR #344](https://github.com/cdcavell/RCDS/pull/344) and then instructed work on #340. PD1 to PD7, PS1 to PS4 and HS1 to HS3 are used as written at [eca350a](https://github.com/cdcavell/RCDS/blob/eca350a74f8b640ff79049aeb0fbb2a61660b94e/docs/rcds-011-expansion-preliminary-definitions.md). Above this section only a dated update note was added. New labels are QA (local audit statements).
+
+**Result in brief.**
+
+- **The promise is the agreement.** $\mathcal W_1$ is exactly the set of objects on which $\kappa-1=\rho$ ([QA1](#local-audit-statements)). Restricting to it and then observing the equality returns what was put in.
+- **The general question is a known one.** The outputs that two readings can share are the functions of the finest common coarsening of the two partitions they induce (QA2). Aumann (1976) uses that partition and describes it by the same chains. HS1 and HS2 compute it for this pair: one class on $\mathcal W$, and one class per root degree on $\mathcal W_1$.
+- **Neither full reading does any work.** Replacing the walk view by the degree alone, and the marked past by its count alone, leaves the same shared outputs (QA3). Ports, depth and the order beyond the immediate predecessors do not matter.
+- No checked source states this exact comparison. That is an absence in the passages checked, not evidence of novelty.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The decision is the maintainer's and is [requested below](#gate-and-decision-requested).
+
+### Existing records checked first
+
+Read at [e674aad](https://github.com/cdcavell/RCDS/tree/e674aad9d41959b9e1d0feec60715491231fcd6f), as in Phase X0.
+
+| Record | What it already settles | Does it answer the narrow question? |
+| --- | --- | --- |
+| RCDS-011 Phases 1 to 3 | Root degree is [visible directly](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L209) and was ruled out as a candidate property. The [reversal-free walk argument](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L395-L402) is the same device as in PS3 | No. It has no orientation and no second signature. It does settle that $\kappa$ alone is not worth a target |
+| RCDS-011 [Phase 5](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L627) and [decision](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L650-L659) | Revise/defer, with the acyclicity candidate unselected | No. Nothing here is a correction to that packet or a need for its quotient formula |
+| RCDS-013 [D8](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L53) and [Phase 0E (#297)](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L777) | What a marked past shows about a structure and a step. A single past does not determine what lies outside it | No. Both sides there are orders. The loss of $\sigma$ on the order side is of the kind already recorded there |
+| RCDS-006 P1 and P3, as compared in [RCDS-011 Phase 3](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L417) | What several observations separate **together** | No. That is the common refinement of two partitions. This question concerns their common coarsening |
+
+*A naming hazard.* In [RCDS-006](rcds-006-preliminary-definitions.md), following Birkhoff, the *meet* of two partitions is their common **refinement**. Aumann calls the finest common **coarsening** the meet. The two conventions order partitions in opposite directions. This record avoids the word and says which one is meant.
+
+### Source register for Phase X2
+
+The search was limited to three routes with at most two primary texts each. All were consulted on 2026-12-25. *Direct* means that the drafting assistant read the text extracted from the PDF. *Tool-mediated* means that a fetching tool returned a summary with short quotations and the page itself was not seen.
+
+| Route | Source and version | Checked here | Reading and limits |
+| --- | --- | --- | --- |
+| 1, views | Dereniowski, Kosowski and Pająk [@dereniowski2015views], [arXiv:1407.2511v2](https://arxiv.org/abs/1407.2511v2) | §1, pp. 1–2; §2, pp. 2–3: consecutive ports, truncated and infinite view, Claim 2.1 on paths and non-backtracking paths | Direct. The lower-bound construction in §3 was not audited. Not compared with the journal printing |
+| 1, views | Hendrickx [@hendrickx2014views], [author copy](https://perso.uclouvain.be/julien.hendrickx/availablepublications/Hendrickx_depth_view_v2013.pdf) | §§I–II, Theorem 1 in §III, the paragraph on directed graphs in §III, §IV-A | Tool-mediated. The copy has no page numbers. Proofs not audited |
+| 2, orientations | Propp [@propp2025orientations], [arXiv:math/0209005v9](https://arxiv.org/abs/math/0209005v9) | §1, pp. 2–4: accessibility, pushing down, circulation, Theorem 1; Example 19, p. 13 | Direct. Proofs not audited. Not compared with the journal printing |
+| 2, orientations | Develin, Macauley and Reiner [@develin2016toric], [arXiv:1211.4247v1](https://arxiv.org/abs/1211.4247v1) | §1.1, pp. 1–2: posets, acyclic orientations, transitive closure, Hasse diagram; Definition 1.3, Theorem 1.4 and Example 1.5, p. 3 | Direct. Proofs not audited. Not compared with the journal printing |
+| 3, common functions | Aumann [@aumann1976agreeing], [hosted copy](https://people.hec.edu/lovo/wp-content/uploads/sites/28/2019/03/Agreing-to-disagree.pdf) | pp. 1236–1237: partitions, footnote 6, common knowledge, *reachable*, the Proposition and its proof | Tool-mediated, from a scan with damaged symbols |
+| 3, common functions | Csirmaz [@csirmaz2023gacskorner], [arXiv:2306.14718v2](https://arxiv.org/abs/2306.14718v2) | §I, p. 1, and the start of §II, p. 2: definition of Gács–Körner common information, the block-structure statement | Direct. Proof not audited. For the 1973 theorem it is a secondary source |
+
+**Not opened.** Nothing is attributed to these beyond what a checked source says.
+
+| Lead | State |
+| --- | --- |
+| P. Gács and J. Körner, “Common information is far less than mutual information” (1973) | No accessible copy was found. It is the original for the probabilistic route, which is not used here |
+| O. Pretzel (1986), on reorienting graphs | Named by both sources of route 2 as the origin of the local move. Not opened |
+| N. Norris, on the depth $n-1$ | Reported by both sources of route 1. Not opened. Still unchecked, as in the RCDS-011 packet |
+| D. Angluin (1980); Boldi and Vigna on fibrations | Not opened. The budget of route 1 was used |
+| I. Razenshteyn, “Common information revisited”, arXiv:1104.3207 | Downloaded; only the title and the opening of the abstract were seen. Outside the budget |
+
+**Search record.** Web searches on: depth to which port-labeled views must be compared; lattice structure for orientations, pushing down and cover graphs; tree orientations as posets with a given cover graph; maximal common function of two random variables, and Gács and Körner (three queries); “Agreeing to disagree” with the meet of partitions; and one direct query for the comparison itself (common function of a rooted view and a marked past, in-degree and orientation). The last gave no relevant title. Search results were used to find sources, not as evidence. Bibliographic data were compared with Crossref, except for Csirmaz, for which only the preprint was found.
+
+### Local audit statements
+
+QA1 to QA3 are *derived from local definitions*. QA4 also uses a source statement. All are elementary, none is independently reviewed and no novelty is claimed.
+
+**QA1, the promise is the agreement.** $\mathcal W_1=\{W\in\mathcal W:\kappa(R_G(W))-1=\rho(R_S(W))\}$.
+
+*Argument.* $\kappa=\rho+{}$out on $\mathcal W$ (HS2). So $\kappa-1=\rho$ exactly when out${}=1$, which is PD2. ∎
+
+*Consequence.* Every class on which $\kappa-1=\rho$ holds is contained in $\mathcal W_1$. The same step works for any two readings: choose functions $a$ and $b$, keep only the objects with $a=b$, and the agreement is then certain. An equality obtained in this way tests nothing.
+
+**QA2, what two readings can share.** Let $\mathcal V\subseteq\mathcal W$ be nonempty. Write $W\approx W'$ when a finite chain of objects of $\mathcal V$ leads from $W$ to $W'$ in which neighbors have equal $R_G$ or equal $R_S$. A function $q:\mathcal V\to Z$ is the common value of an agreeing pair exactly when it is constant on the classes of $\approx$.
+
+*Argument.* If $q=a\circ R_G=b\circ R_S$, then $q$ does not change along a step of a chain. Conversely, if $q$ is constant on the classes, equal $R_G$ forces equal $q$, so $q$ is a function of $R_G$ on the readings that occur, and it can be given any value in $Z$ elsewhere. The same holds for $R_S$. ∎
+
+*Values for this pair.* On $\mathcal W$ there is one class (HS1). On $\mathcal W_1$ the classes are the sets of equal root degree: the argument of HS2(2) joins any two objects of equal degree by a chain, and $\kappa-1$ is constant on classes by HS2(1). So $\kappa-1$ already carries the most that can be shared on $\mathcal W_1$. There is no better output left to look for.
+
+**QA3, the full readings are not needed.** Let $G$ be any map on $\mathcal W_1$ that is a function of $R_G$ and determines $\kappa$, and let $P$ be any map on $\mathcal W_1$ that is a function of $R_S$ and determines $\rho$. Then $G$ and $P$ have the same common values as $R_G$ and $R_S$, namely the functions of $\kappa-1$.
+
+*Argument.* A common value of $G$ and $P$ is one of $R_G$ and $R_S$ by composition, so HS2(2) applies. Conversely, a function of $\kappa-1$ is computed from $G$, and it equals the same function of $\rho$, which is computed from $P$. ∎
+
+*Consequence.* The extreme choice $G=\kappa$, $P=\rho$ is allowed: two numbers and no graph or order. So is any cut of the walk view that keeps the number of children of the root, and so is the walk view with its port numbers erased.
+
+**QA4, a move from the literature removes everything.** A *flip* at a vertex turns a source into a sink by reversing all its edges. Let $b:\mathcal P\to Z$ be such that $b\circ R_S$ is unchanged by every flip on $\mathcal W$. Then $b\circ R_S$ is constant on $\mathcal W$.
+
+*Argument.* By Example 1.5 of Develin, Macauley and Reiner, any two orientations of a tree are connected by flips. So $b(R_S(W))$ equals its value when all edges point away from $h$, which is $b(S_0)$. ∎ The source's statement was read and not re-proved.
+
+### Source-to-claim crosswalk
+
+**S** marks what a source states and **L** marks local reasoning.
+
+| Local claim | Closest checked passage (S) | Relation (L) | Gap | Novelty risk |
+| --- | --- | --- | --- | --- |
+| PS1, PS2: an oriented tree gives an order whose covers are its edges | Develin et al., p. 2: transitive closure and the unique smallest graph, the Hasse diagram. Example 1.5, p. 3: a tree has $2^{n-1}$ acyclic orientations “and induced partial orders” | Same objects. PS1 is implicit there | That the tree itself is the Hasse diagram is not stated in the passages checked | Very high: standard |
+| PS3: on trees the walk view determines the tree | Dereniowski et al., Claim 2.1, p. 3: views to a depth agree exactly when paths match, and non-backtracking paths suffice | PS3 applies this to trees, where those paths are the simple paths | The statement for trees was not found in the passages checked | Very high |
+| PS4(1): $2^{n-1}$ orientations share one undirected tree | The same count in Example 1.5; Propp, Example 19, p. 13, gives $2^n$ for a tree with $n$ edges | The same count | None | Known |
+| Finite depth against the complete view | Hendrickx, Theorem 1 and its account of Norris; Dereniowski et al., p. 1: depth $n-1$ suffices for two vertices of **one** graph with $n$ vertices | Does not conflict with the X1 example of equal cuts, which compares two graphs of different size with no size bound | None needed: by QA3 depth does not affect the output | Not applicable |
+| Effect of ports | Hendrickx, §III: with directed edges, whether views can be compared at bounded depth depends on which arcs carry ports | The present walk view has no directed edges. PC5 already excludes ports that encode direction | None needed: by QA3 ports do not affect the output | Not applicable |
+| HS1, HS2(2), QA2: shared outputs are constant on chains | Aumann, p. 1237: the finest common coarsening of two partitions, whose members are found by chains of cells that alternate and overlap | The same partition, applied to the two readings. Only the partition is used | Aumann does not state the factorization for functions in the passages checked. It is one line | Very high |
+| HS2(1), QA1: degree is arcs in plus arcs out | None sought | The meaning of the words | None | Not a result |
+| HW1 and HW2: equal readings, different $\sigma$ | None found | Follows from what the two maps discard | None needed | High: an exercise |
+
+**Deterministic, probabilistic and causal claims.** PD6 asks for equality on every object. It involves no probability.
+
+- Aumann's Proposition concerns equal *posterior probabilities* under a common prior and common knowledge. None of these is declared here, so the Proposition is not used. Agreement here is not agreement between observers.
+- Csirmaz, p. 1, reports from Gács and Körner that the common information of two random variables is zero unless their joint probability matrix has a block structure. The blocks resemble the classes of QA2. No distribution is declared on $\mathcal W$, so no such quantity is defined here and nothing is inferred from it.
+- No source in route 2 reads an orientation as causation, and neither does this record.
+
+### Decision test
+
+#340 asks whether a proposed output varies, factors through each reading, and survives a class of changes stated without reference to the output. The changes below are stated as operations on the tree, the ports, the arcs and the mark.
+
+| Change, stated without the output | Stays in $\mathcal W_1$? | $\kappa-1$ and $\rho$ | Comment |
+| --- | --- | --- | --- |
+| Renaming (T1) | Yes | Both unchanged | Required of any output |
+| Port permutation (T4) | Yes | Both unchanged | The counts never read port numbers |
+| Reversing edges that do not meet $h$ | Yes | Both unchanged | The counts read only the edges at $h$, and these are untouched |
+| Exchanging the directions of the outgoing edge at $h$ and one incoming edge | Yes | Both unchanged | $R_S$ can change. The numbers in and out are kept by the wording of the change |
+| Reversing one edge at $h$ | No | They separate | HW8 becomes HW9: 0 and 1 |
+| A flip | Not in general | They can separate | The flip at $h$ in HW8 also gives HW9. By QA4 no varying order-side output survives all flips on $\mathcal W$ |
+| Moving the mark (T6) | Not in general | Values can change, and they can separate | X1 control, mark moved to $c$ |
+
+**Result on $\mathcal W$:** fails at the first step, since only constants are shared. **Result on $\mathcal W_1$:** the output varies, factors through each reading, and survives the first four changes. Survival has a plain reason: the first and second change only names or port numbers, the third avoids the edges at $h$, and the fourth keeps the two numbers by its own wording. Survival also does not imply agreement. The number of vertices $n$ survives the same four changes, and no function of $R_S$ equals it (HW1 and HW5).
+
+| Comparison asked for in #340 | Finding |
+| --- | --- |
+| A constant | On $\mathcal W$ nothing more than a constant is shared. On $\mathcal W_1$ the output does vary, so it is not a constant |
+| The definition of degree | $\kappa$ is the degree of $h$ by definition, and it is visible at the root |
+| A supplied orientation count | $\rho$ is the degree minus the number of outgoing arcs. The promise supplies that number. This is the whole content |
+| A property copied into the pairing | Attaching any tag, such as $\sigma$, to both readings also gives a varying agreement by construction. By QA1 the promise plays a similar part: it admits exactly the objects on which the equality holds |
+
+**Strongest failed converse.** *Equal complete readings on both sides imply isomorphic marked orders, or at least equal $\sigma$.* This assumes the most that the two decoders could ever supply, and it still fails, already on three vertices (HW11 and HW12). Since outputs are functions of the readings, the weaker assumption of equal outputs fails with it.
+
+### Findings and unresolved gaps
+
+| Kind | Content |
+| --- | --- |
+| Source results | Definitions of views and their depth bounds; the tree example and flips; the finest common coarsening and its chains |
+| Local arguments | QA1 to QA3, with HS1 to HS3 and PS1 to PS4. QA4 combines a source statement with a local step |
+| Unresolved | Whether the exact pair of a walk view and a marked past appears in print. Originals by Gács and Körner, Pretzel, Norris and Angluin unread. Two sources read only through a tool. No source proof audited |
+
+These gaps are not material to the recommendation. It rests on QA1 to QA3, which use only local definitions, and finding the pair in print would strengthen it. Defer is therefore not recommended on grounds of evidence.
+
+### Recommendation of Phase X2
+
+**C0: no suitable bounded target for this expansion.** This is a judgement about the pair, classes and sources considered. It is not a proof that no target exists.
+
+| Stop condition of #340 | Finding |
+| --- | --- |
+| Only a counting identity remains | **Met** (HS2(1), QA1) |
+| Only an access restriction remains | **Met** for $\sigma$: it is hidden because both maps discard the data that fix it |
+| Only a relabeling remains | Not the reason. Renaming plays no part in the equality |
+| Only a known restatement remains | **Met** for the general form (QA2), subject to the tool-mediated reading of Aumann |
+| Material evidence gap, which would mean defer | Not met |
+
+| Alternative | Assessment |
+| --- | --- |
+| Revise/defer | Reasonable if the maintainer wants to keep the question open for another pair of descriptions. Nothing tested here suggests one, and proposing one is outside #340 |
+| Select one candidate | Not recommended, and none is offered. The only precise statements left are $\kappa-1=\rho$ on $\mathcal W_1$, which QA1 shows to be its own hypothesis, and QA2, which is a general fact about two maps and says nothing about graphs or orders |
+
+**An answer to #337 in plain words.** Yes, two descriptions can support the same varying consequence while the direction of edges elsewhere differs. In this pilot that happens only because the number of outgoing edges was fixed in advance, and what they share is a count. The agreement identifies nothing about the hidden directions.
+
+**What would justify reopening.** These are suggestions of the drafting assistant: a pair of descriptions and a class, stated without reference to the outputs, on which the classes of QA2 are finer than any supplied count; or a checked source that treats such a pair. Either would be a new question needing the maintainer's instruction.
+
+**Would refute this phase:** an object in $\mathcal W_1$ with $\kappa-1\ne\rho$, or one outside it with equality (QA1); an agreeing pair that is not constant on a class of $\approx$ (QA2); an agreeing pair on $\mathcal W_1$ that needs more than $\kappa-1$ (QA3); two orientations of one tree not connected by flips (QA4); or a cited passage that does not say what the crosswalk reports.
+
+### Gate and decision requested
+
+The maintainer is asked to choose C0, Revise/defer, or to name a target. **The decision is pending.** It will be recorded separately from this recommendation.
+
+| Requirement of #340 | Where |
+| --- | --- |
+| Existing records checked first | [Existing records](#existing-records-checked-first) |
+| Three routes, at most two texts each; queries, versions, dates, locators, inaccessible leads | [Source register](#source-register-for-phase-x2) |
+| Decision test, four comparisons, strongest failed converse | [Decision test](#decision-test) |
+| Acceptance 1, crosswalk, novelty risk, sources apart from local arguments and gaps | [Crosswalk](#source-to-claim-crosswalk), [Findings and gaps](#findings-and-unresolved-gaps) |
+| Acceptance 2, one recommendation | [Recommendation](#recommendation-of-phase-x2) |
+| Acceptance 3, stop conditions, no substitute candidate | The stop-condition table |
+| Acceptance 4, maintainer's decision kept separate | This section |
+
+No target is selected, nothing is activated, and no proof obligation, code or computation is created. #341 applies only after a selection and a separate activation. #342 needs its own instruction. RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate unselected. The RCDS-011 and RCDS-013 packets, the RCDS-013 dispositions and reviews #276 and #315 are unchanged.
+
 ## Revision and attribution
 
 2026-12-25 — Phase X0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #338. The issue text it answers was drafted by OpenAI Codex at the maintainer's request. The locators were read at the pin. The arguments were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
@@ -503,5 +676,7 @@ RCDS-011 stays **Planned** under **Revise/defer**, with the acyclicity candidate
 2026-12-25 — Phase X1 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #339, whose text OpenAI Codex drafted at the maintainer's request. Added HW1 to HW12, HS1 to HS3, the control tables and the update note at the top. No X0 definition, statement or control was changed. The controls were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
 
 2026-12-25 — OpenAI Codex assisted with PR review. This clarification supersedes the [initial X1 uniqueness wording](https://github.com/cdcavell/RCDS/blob/eb85da2b59315e6f466a50969ab89814148dc495/docs/rcds-011-expansion-preliminary-definitions.md). It distinguishes the common information from the choice of output, records the domain limit for subtraction and clarifies what the contrasting readings distinguish. The X0 definitions and X1 witness values are unchanged.
+
+2026-12-25 — Phase X2 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #340, whose text OpenAI Codex drafted at the maintainer's request. Added the source audit, QA1 to QA4, the decision test, a recommendation and the update note at the top. Four sources were read by the assistant in extracted text and two through a fetching tool, as marked in the register. No earlier definition, statement or witness was changed and no computation was run. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

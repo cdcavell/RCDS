@@ -3944,6 +3944,32 @@ class Rcds011Phase0Tests(unittest.TestCase):
             self.assertIn("rcds-011-expansion-preliminary-definitions.html#phase-x1-hand-controls-on-small-trees-issue-339",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_expansion_phase_x2(self) -> None:
+        """Issue #340: a bounded audit with checked sources; recommendation kept apart from the maintainer's decision."""
+        page = "docs/rcds-011-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        section = source.split("\n## Phase X2: source audit", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**The promise is the agreement.**",
+                       "**C0: no suitable bounded target for this expansion.**", "**Strongest failed converse.**",
+                       "No target is selected, nothing is activated", "#341 applies only after a selection"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"QA{n}" for n in range(1, 5)], re.findall(r"^\*\*(QA\d+),", section, re.M))
+        register = section.split("\n### Source register for Phase X2", 1)[1].split("**Not opened.**", 1)[0]
+        routes = re.findall(r"^\| ([123]), ", register, re.M)
+        self.assertEqual(["1", "1", "2", "2", "3", "3"], routes)
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        for key in ("dereniowski2015views", "hendrickx2014views", "propp2025orientations", "develin2016toric",
+                    "aumann1976agreeing", "csirmaz2023gacskorner"):
+            self.assertIn(f"[@{key}]", register)
+            self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        anchor = "phase-x2-source-audit-and-selection-gate-issue-340"
+        self.assertIn(f'id="{anchor}"', (self.out / f"{page}.html").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(f"rcds-011-expansion-preliminary-definitions.html#{anchor}",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
