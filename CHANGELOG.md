@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-14] - 2026-12-25
+
+This release includes the RCDS-013 expansion’s bounded C# specimen, laboratory and site summaries, and living preprint revision 27. It also records the RCDS-011 comparison of two ways to observe an oriented tree. Both expansions ended at C0 (no suitable bounded target). Both investigations remain Planned under Revise/defer. Neither expansion activates a target or adds an independently reviewed finding. OpenAI Codex assisted with release preparation at the maintainer’s request.
+
 ### Added
 
 - RCDS-011 expansion Phase X4 (issues #341 and #342, parent #337): added a [closeout](docs/rcds-011-expansion-preliminary-definitions.md#phase-x4-closeout-of-the-expansion-issues-341-and-342) with the evidence commits, a plain-language answer, a check of the acceptance items of #337 and a reconciliation with the earlier decisions. #341 is recorded as inapplicable, because C0 selected no target, and was not carried out. The planning items are met with stated limits, and none was found unmet or bypassed. The outcome is negative. The promise fixes the outgoing count at one. Every shared answer then depends only on the incoming count, which varies with the degree of the marked vertex. C0 is unchanged. The maintainer [accepted the closeout](docs/rcds-011-expansion-preliminary-definitions.md#maintainer-decision-closeout-of-the-rcds-011-expansion-issue-342) and chose to close #341, #342 and #337. No new definition, argument, source check, code, computation, target selected for reproduction, activation or finding. Phases X0 to X2, the RCDS-011 and RCDS-013 packets, their dispositions and reviews #276 and #315 are unchanged. Added status navigation and a site regression. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
