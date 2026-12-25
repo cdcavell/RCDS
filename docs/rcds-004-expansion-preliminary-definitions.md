@@ -852,7 +852,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 - **It repairs nothing under one-sided distinction.** The two spacetimes of RB6 agree in order, in the volume of every Borel set, in every duration and in every sampling law, but not in topology (RC4). This inherits the provisional status of RB6.
 - **Finitely many clock readings are not enough,** even with the total volume (RC5).
 - **A bare count says nothing about volume** (RC6). With a known density a count *estimates* a volume, with a stated error, and never determines it (RC7).
-- **One finite sampled order determines no geometric property,** whatever its size (RC8). One *infinite* sample, with its points numbered, does determine the geometry in the classes covered by two recent papers (RC9).
+- **One finite sampled order cannot always identify a geometric property of its host,** whatever its size (RC8). Some outcomes may exclude some hosts. One *infinite* sample, with its points numbered, does determine the geometry in the classes covered by two recent papers (RC9).
 - **In the law theorem, “every sample size” cannot be cut to finitely many sizes** (RC10). For each size $K$ there are two spacetimes that are not isometric but give the same law for all samples of up to $K$ points.
 
 **Stop condition met and reported.** Three levels work because the missing answer is supplied in another form: volume on every region, all durations, and the full sampling law. See the [report](#report-under-the-stop-condition-of-353).
@@ -1212,5 +1212,7 @@ The questions of #353 are answered, with the open cases marked. #354 is not auth
 2026-12-25 — A review generated with Microsoft Copilot and posted by the maintainer on PR 359 asked for more detail in RC3, RC4 and RC10. Claude wrote out the map and its measurability in RC4, marked the verdicts that rest on it as provisional, proved the recovery of the parameters in RC10 with multiplicities, and stated the box choices and the local-to-global step in RC3. RQ15, RQ17 and RQ20 stay open. No verdict was reversed. This is not independent human review.
 
 2026-12-25 — OpenAI Codex checked the R3 page references against the pinned texts, corrected the A4 definition list, expanded RC3–RC5 and RC10, and narrowed the RC4 and sampling claims. This is not independent human review.
+
+2026-12-25 — Claude read the Codex corrections to R3, found no problem in them, and matched the RC8 summary to the narrowed statement. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
