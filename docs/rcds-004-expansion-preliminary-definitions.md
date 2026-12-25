@@ -632,7 +632,7 @@ both with the flat metric.
 
 So for strongly causal spacetimes of dimension 2, light-cone structure up to RD7 is **underdetermined**, although topology is recoverable (RA3). The displayed order isomorphism has no smooth inverse. This proof rules out even a $C^1$ diffeomorphism respecting the two null families.
 
-**RB6. One-sided distinction: a pair with different topology.** This changes the example of Malament (A2, p. 1402, Fig. 1). The metric is his, and so is the reason that all of the past precedes the upper part. The regluing and the pair are local.
+**RB6. One-sided distinction: a pair with different topology.** This changes the example of Malament (A2, p. 1402, Fig. 1). The metric is his, and so is the reason that all of the past precedes the upper part. The regluing and the pair are local. **A2 does not establish this statement:** its example is one two-dimensional spacetime mapped to itself. The claim rests on the argument below, whose parts are attributed in [RB6: what is sourced and what is local](#rb6-what-is-sourced-and-what-is-local).
 
 *Pieces.* Let $c(t)=(\cosh t-1)^2$ and $g_0=c\,(dt^2-dx^2)+dt\,dx$, with timelike vectors positive, as in the source. In the direction $dx/dt=s$ its value is $c+s-cs^2$. For $t\ne0$ this is positive for $0\le s\le1/c$. The field $\partial_t+\partial_x$ has value 1 everywhere, and it fixes the time orientation. Along causal curves $t$ never decreases, and along timelike curves it increases strictly.
 
@@ -748,6 +748,23 @@ By RS4 an underdetermined verdict survives when the class is enlarged. So the RB
 
 RQ5 to RQ7 still belong to #353. RQ10 and the R1 locators still wait for the maintainer. **Locators checked by OpenAI Codex, still awaiting maintainer confirmation:** in A6, Lemma 3.21 and Definition 3.22, p. 26, and Definition 3.70, p. 42; in A7, §1.11, p. 16, for the Minkowski relation. The metric on p. 1402 of A2 was read again on the page image and agrees with R1.
 
+#### RB6: what is sourced and what is local
+
+The maintainer raised this limit on 2026-12-25 and supplied A2 and A3 again. Both files are byte-identical to the copies listed in R1. Claude reread A2, pp. 1401–1402, and all of A3 for this question.
+
+| Part of RB6 | Origin |
+| --- | --- |
+| The metric, the cylinder with half-lines removed, and future but not past distinction of that example | A2, p. 1402. RB6 proves distinction again for its own spacetimes |
+| Every event below the equator precedes every event of both slabs, so the two slabs can be exchanged without changing $\ll$ | A2, p. 1402, stated for its own two-dimensional example |
+| Dimension is preserved under one-sided distinction | A3, Proposition 4, p. 3. The pairs of RB6 agree with it |
+| Upper parts that stand on two legs, the factor $\mathbb R^k$, and the reflected gluing | Local |
+| The order depends only on the pieces, including unbounded length near the edge (steps 1 to 3) | Local |
+| Orientable against nonorientable for $n\ge3$; planar against nonplanar for $n=2$ | Local |
+
+*What A3 adds.* It marks the boundary from the other side. For one-sided distinction it claims equal **dimension** only (Proposition 4). Its topology for spacetimes that are not strongly causal is shown equal to the manifold topology for past **and** future distinguishing ones, under an extra condition (Proposition 24, p. 13), and p. 12 says that both sides are needed for that equality. It displays no pair of spacetimes with isomorphic orders and different topology, and it does not say that none exists. So it neither proves nor contradicts RB6.
+
+*State of the proof.* The full argument is written out in RB6. Claude checked it again on 2026-12-25, step by step: the gluing, the order in all three cases, causality, future distinction, and the topological difference. No gap was noticed. This is a recheck by the drafting assistant, not independent review. RB6 stays a local, unreviewed argument, and RQ15 stays open until an exact published counterpart is found or the lookup is ended.
+
 #### RB5 check with two spacelike Cauchy surfaces
 
 This is a local argument about Kim (2008), arXiv v1, Theorem 5.6, p. 18, using the admissibility conditions on pp. 14–17. No claim is made about the journal version. Keep the two metrics and regions of RB5 but change the order isomorphism.
@@ -766,7 +783,7 @@ This is a local argument about Kim (2008), arXiv v1, Theorem 5.6, p. 18, using t
 | RB2, RB3, RB4 | Counterexamples to “order fixes duration, volume or metric”, and RB4 to the same with total volume added | Elementary. Expected to be standard |
 | RB5 | Counterexample to “isomorphic orders imply conformally isometric” in dimension 2 | Not a counterexample to the theorems read with proofs in R1 (A2, Theorem 2; A8, Lemma 19), which exclude dimension 2. Like RA4, it rules out reading A7, Theorems 4.63 and 4.64, in dimension 2. Source pending (RQ14) |
 | RB5 spacelike check | Local counterexample to the conformal conclusion of Kim (2008), Theorem 5.6, in dimension 2 | arXiv v1 only. Not independently reviewed. No change to the causal classification in Kim (2013) |
-| RB6 | Counterexample to the same statement, and to its topological form, with one-sided distinction | The hypothesis of A2, Theorem 2, is not met. Based on A2, p. 1402. Source pending (RQ15) |
+| RB6 | Counterexample to the same statement, and to its topological form, with one-sided distinction | The hypothesis of A2, Theorem 2, is not met. Starts from A2, p. 1402, but neither A2 nor A3 establishes it; the proof is local. Source pending (RQ15) |
 | RB7 | Unclassified: source pending (RQ16) | Local construction. The hosts are artificial and no physical meaning is claimed |
 | RB8 | Counterexample to “every finite order in $1+2$ Minkowski space occurs in $1+1$”. Order obstruction sourced above (RQ16) | About two named hosts, not about dimension |
 
@@ -814,5 +831,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 2026-12-25 — The maintainer supplied Kim (2013). Claude read it and recorded what it gives for RB5. RQ14 is answered in part. No verdict changed. This is not independent human review.
 
 2026-12-25 — OpenAI Codex checked the cited Kim passages against the supplied PDFs, clarified the hypotheses of the extension statement and added the local spacelike check. RQ14 remains partly open. No independent review or new property verdict is recorded.
+
+2026-12-25 — At the maintainer's request Claude separated the sourced parts of RB6 from the local ones, using A2 and A3, and rechecked the local proof. No verdict changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
