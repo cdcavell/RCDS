@@ -73,7 +73,7 @@ C-3 reads the 1987 setting as *causal spacetime*, and that comparison stays open
 
 | Step | What the source supplies | Use here |
 | --- | --- | --- |
-| $\ll$ to $\le$ | Put $x$ below $y$ if $I^+(y)\subset I^+(x)$ and $I^-(x)\subset I^-(y)$ (Definition 2.22). This equals $\le$ in causally simple spacetimes (Theorem 3.69, p. 42) | Causal simplicity is an extra input. Not claimed for a weaker class |
+| $\ll$ to $\le$ | Put $x$ below $y$ if $I^+(y)\subseteq I^+(x)$ and $I^-(x)\subseteq I^-(y)$ (Definition 2.22). This equals $\le$ in causally simple spacetimes (Theorem 3.69, p. 42) | Causal simplicity is an extra input. Not claimed for a weaker class |
 | $\le$ to $\ll$ | Obtain $\to$ from $\le$ (Definition 2.22, item 3), then remove it. This gives $\to$ in causal spacetimes (Theorem 3.9, pp. 21–22) | **Not settled here.** The definition says “total linear order” but glosses it as a topological space isomorphic to $[0,1]$, and the printed proof uses that. Whether order alone is enough is lookup RQ2 |
 | Either one, on finitely many events | Nothing | Fails in both directions, by RS2 |
 
@@ -89,7 +89,7 @@ Each row compares two objects. The choice about time orientation is a local conv
 | Label | Equivalence | Map | Time orientation |
 | --- | --- | --- | --- |
 | RD5 | Order isomorphism | Bijection $h$ with $x\le y$ if and only if $h(x)\le h(y)$. *Chronological isomorphism* is the same with $\ll$ | Direction is preserved. Reversing time gives an order *anti*-isomorphism, which is not allowed |
-| RD6 | Homeomorphism | Bijection, continuous in both directions, between event sets that each have a topology | Not mentioned |
+| RD6 | Homeomorphism | Bijection, continuous in both directions, between event sets that each have a topology | No time-orientation condition in RD6 |
 | RD7 | Conformal isometry | Diffeomorphism $\Phi$ with $\Phi^*g'=e^{2u}g$ | Preserved, as in the source |
 | RD8 | Isometry | RD7 with $u=0$ | Preserved. **Choice.** The [E5(iii)](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/investigations/RCDS-004.md#e5-controls) argument allows isometries that reverse time, which makes its non-isometry claim stronger |
 | — | Approximate isometry | **Name only.** No definition is adopted | — |
@@ -100,6 +100,8 @@ Consequence of the choice in RD7 and RD8: two spacetimes that differ only by rev
 
 **RD9, reading and class.** A question fixes a class $\mathcal K$ of objects, a reading $R$ that each object gives, a property $P$ and an equivalence $\sim$ for that property. For the continuum, an object is a spacetime $X$ in RD3 and $R(X)=(M,\le)$ up to RD5. For the finite question, an object is a pair $(X,F)$ with $F\subseteq M$ finite and nonempty, and $R(X,F)=(F,\preceq_F)$ up to RD5.
 
+For a given-map question, keep the actual event sets and relations as representatives of the readings. Quantify over all isomorphisms between those representatives. An abstract isomorphism class alone has no specified correspondence between events.
+
 **RD10, three claims.** In the continuum case, with $\sim$ given by a kind of map such as RD7:
 
 | Claim | Quantifiers | Says |
@@ -108,7 +110,7 @@ Consequence of the choice in RD7 and RD8: two spacetimes that differ only by rev
 | **Existence** | For all $X,X'$ in $\mathcal K$: if **some** order isomorphism exists, then **some** map of that kind exists, possibly a different one | Uniqueness only |
 | **Procedure** | There is a rule $D$, stated using only the reading, that sends isomorphic readings to equivalent results, with $D(R(X))\sim P(X)$ for all $X$ in $\mathcal K$ | Construction |
 
-**RS3. Relations between the claims.** Given map implies existence: if the readings are isomorphic, take $h$. Procedure implies existence, for the property it returns: isomorphic readings give equivalent results. Existence implies neither by this argument. It does make “the class of any spacetime in $\mathcal K$ with this order” a well-defined function, but that function searches among spacetimes. It is not a construction from the order. For a number such as dimension there is no map to compare, so given map and existence coincide.
+**RS3. Relations between the claims.** Given map implies existence: if the readings are isomorphic, take $h$. Procedure implies existence, for the property it returns: isomorphic readings give equivalent results. Existence implies neither by this argument. It does make “the class of any spacetime in $\mathcal K$ with this order” a well-defined function, but that function searches among spacetimes. It is not a construction from the order. For a number such as dimension, ask whether isomorphic readings force equal values. There is no separate map condition on the number.
 
 **RD11, verdicts.** For one property, reading, class, equivalence and claim:
 
@@ -116,24 +118,27 @@ Consequence of the choice in RD7 and RD8: two spacetimes that differ only by rev
 - **recoverable up to a stated equivalence**: it holds with $\sim$, which must be named;
 - **recoverable with named extra information**: it holds for a richer reading (RL1 to RL5), which must be named;
 - **underdetermined**: two objects in $\mathcal K$ have isomorphic readings but inequivalent values. Both objects must be shown;
-- **open**: none of these is shown. This is the default.
+- **given map refuted**: exhibit an isomorphism of readings that fails the required property. This alone does not show underdetermination. A different map might work;
+- **open**: the claim remains unsettled. This is the default.
 
-**RS4. Assumptions are information.** Shrinking $\mathcal K$, or enriching the reading, keeps a positive verdict and may destroy an underdetermined one: fewer pairs remain to be compared, because an isomorphism of the richer reading is also one of the poorer reading. Enlarging $\mathcal K$ keeps an underdetermined verdict and may destroy a positive one. So a verdict without its class is not a verdict, and each condition on the class is recorded as something supplied.
+**RS4. Assumptions are information.** Fix the property, comparison and claim. Here *enriching* means that forgetting the extra data recovers the original reading, and each allowed map restricts to the same map on that reading. A procedure can ignore the extra data. Shrinking $\mathcal K$, or enriching the reading, keeps a positive verdict and may destroy an underdetermined one: fewer pairs remain to be compared, because an isomorphism of the richer reading is also one of the poorer reading. Enlarging $\mathcal K$ keeps an underdetermined verdict and may destroy a positive one. So a verdict without its class is not a verdict, and each condition on the class is recorded as something supplied.
 
 ## Access ledger
 
-*Decoder* means whoever must answer from the reading alone. RL0 is the base, and each other level adds only what its row names.
+*Decoder* means whoever must answer from the reading alone. RL1 to RL4 retain RL0. A map must preserve the order in both directions and match the supplied data, including marked pairs and their values. For measures it must match the region families and their measures. RL5 distinguishes several experiments.
 
 | Level | Decoder receives | Decoder does not receive | What must be declared |
 | --- | --- | --- | --- |
 | **RL0**, order alone | A set with $\le$, up to order isomorphism, and the direction of the order | Names, coordinates, topology, smooth structure, dimension, $\ll$ as a second relation, or any number. Not that the order comes from a spacetime | Which relation; whether all events or only some are listed; the class $\mathcal K$ |
 | **RL1**, plus a count | The number of listed events | A density, or any link between number and volume | For a complete finite order this **adds nothing** (RS5). For a continuum order the event set is infinite. A count matters only for a sample placed inside something else, and then that placement is a further input |
 | **RL2**, plus total volume | One number, $\mathrm{vol}_g(M)$ | Volume of any part, or where volume sits | That the volume is finite, and the unit |
-| **RL3**, plus volume on regions | **RL3a:** a measure on a stated family of sets. **RL3b:** only the number $\mathrm{vol}_g(I^+(p)\cap I^-(q))$ for each pair | Curve lengths and durations | RL3a: who supplies the family of sets. Borel sets need a topology, which RL0 lacks. RL3b: needs $\ll$, or the $\le$ form of the region |
+| **RL3**, plus volume on regions | **RL3a:** a measure on a stated family of sets. **RL3b:** only the number $\mathrm{vol}_g(I^+(p)\cap I^-(q))$ for each pair | Curve lengths and durations | RL3a: declare the measurable sets. A supplied Borel family need not identify the generating topology. RL3b: specify the event pairs indexing the numbers. The decoder need not receive the regions or chronology. Using causal rather than chronological diamonds would require a separate justification |
 | **RL4**, plus durations between chosen events | The value $d(p,q)$ for a finite list of pairs | Durations for other pairs | How the events are pointed to: marks on events are an input. If **all** pairs are given, $\ll$ is already contained in $d$ (Proposition 2.24(1)), so this is no longer “order plus a little” |
-| **RL5**, plus a sampling law | **RL5a:** one sampled finite order, with a promise about how it was drawn. **RL5b:** the exact probability law of the sampled order, for stated sample sizes | The host spacetime, and which event is which, unless labels are kept | Rule for drawing points; density; finite total volume if volume is normalized to 1, in which case the total itself is lost; whether sample labels are kept; one size or every size |
+| **RL5**, sampling | **RL5a:** a sampled finite order plus its sampling assumptions. **RL5b:** the exact distribution of sampled orders at stated sizes. Specify whether it accompanies RL0 or replaces it | The host spacetime, and which event is which, unless labels are kept | Rule for drawing points; density; finite total volume if volume is normalized to 1, in which case the total itself is lost; whether sample labels are kept; one size or every size |
 
-**RS5. Counting adds nothing to a complete finite order.** An order isomorphism is a bijection, so isomorphic finite orders have equally many elements. The count is a function of RL0. It becomes volume only through a supplied density. In the 1987 letter “volume is number” is a [postulate](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/rcds-004-preliminary-definitions.md#what-the-letter-says-by-item).
+For RL5b compare distributions for equality on the declared outcomes at each stated size. A law alone supplies no particular realization or correspondence of host events. RD10's given-map claim then has no event map to test. RS4 does not apply to replacing a reading by a law. Likewise, a single sample in RL5a does not retain the full continuum order.
+
+**RS5. Counting adds nothing to a complete finite order.** An order isomorphism is a bijection, so isomorphic finite orders have equally many elements. The count is a function of RL0. Interpreting the count as volume requires a separate assumption. A supplied sampling density alone does not make one random count an exact volume measurement. In the 1987 letter “volume is number” is a [postulate](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/rcds-004-preliminary-definitions.md#what-the-letter-says-by-item).
 
 ### Hidden inputs
 
@@ -154,7 +159,7 @@ A later claim is checked against every row. An input that is used but not declar
 | RH11 | Finite volume and units | Is the total finite? Is a scale supplied? |
 | RH12 | Which comparison | For a finite order: are the host spacetimes compared, or the placed events too? (RD12) |
 
-**Example of RH2.** Proposition 3.13, p. 24, of the source concludes that conformal structures agree, but it *assumes* that the order-preserving map is a diffeomorphism. That is a weaker statement than one that starts from a bare bijection. It is not used here and is passed to R1.
+**Example of RH2.** Proposition 3.13, p. 24, of the source concludes that conformal structures agree, but it *assumes* that the first spacetime is distinguishing and that the map preserving and reflecting causal order is a diffeomorphism. That is a weaker statement than one that starts from a bare bijection. It is not used here and is passed to R1.
 
 ## Typing the seven properties
 
@@ -247,7 +252,7 @@ Not filled in from memory. If a source uses a different definition, the differen
 | Label | Lookup |
 | --- | --- |
 | RQ1 | *Isometry*, *homeomorphism* and *conformal isometry* as each core source uses them, including smoothness and time orientation. RD6 and RD8 are local wording |
-| RQ2 | Does a bijection that preserves $\le$ also preserve $\ll$, and under which condition? Compare Theorem 3.9 with its topological gloss against the result credited to Levichev (1987) in #351 |
+| RQ2 | Does a bijection that preserves and reflects $\le$ also preserve and reflect $\ll$, and under which condition? Compare Theorem 3.9 with its topological gloss against the result credited to Levichev (1987) in #351 |
 | RQ3 | The definition of *spacetime* in each core source, especially dimension. #351 notes that both 1976–1977 papers fix dimension 4, while the source used here allows 2 or more |
 | RQ4 | Which form of distinguishing each theorem uses, matched to Lemma 3.10 |
 | RQ5 | The volume measure $\mathrm{vol}_g$ of a spacetime that need not be orientable, and the family of sets it is defined on. Do the diamond volumes RL3b determine it, and under which condition? |
@@ -286,5 +291,7 @@ The definitions are proposed for the maintainer's review. #351 depends on their 
 ## Revision and attribution
 
 2026-12-25 — Phase R0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #350, whose text Claude also drafted at the maintainer's request. This is not independent human review.
+
+2026-12-25 — OpenAI Codex reviewed R0 against #350 and clarified the map quantifiers, sampling inputs, volume assumptions and source conditions. All property verdicts remain open. This is not independent review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
