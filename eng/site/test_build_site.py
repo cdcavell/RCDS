@@ -4182,7 +4182,7 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn("rcds-013-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
 
     def test_expansion_phase_e1(self) -> None:
-        """Issue #320: the audit cites checked sources and recommends C0 without selecting or activating a target."""
+        """Issue #320: the audit cites checked sources and records the C0 decision without selecting or activating a target."""
         source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
         audit = source.split("\n## Phase E1: source audit", 1)[1].split("\n## ", 1)[0]
         for phrase in ("**Planning only; not independently reviewed.**", "**C0: no suitable bounded target for this expansion.**",
@@ -4195,6 +4195,10 @@ class Rcds013Phase0ATests(unittest.TestCase):
                     "bouc2013posetofposets", "dean1968natural", "avann1972lattice"):
             self.assertIn(f"[@{key}]", audit)
             self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        decision = source.split("\n## Maintainer decision: C0 for the expansion", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("chose **C0: no suitable bounded target**", decision)
+        self.assertIn("Unchanged: Planned, under Revise/defer, not independently reviewed", decision)
+        self.assertNotIn("decision is pending", source)
         anchor = 'id="phase-e1-source-audit-and-target-recommendation-issue-320"'
         self.assertIn(anchor, (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8"))
 

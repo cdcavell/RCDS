@@ -4,7 +4,7 @@
 
 **Outcome in brief.** Four finite order models are typed, with one further model kept as a control. A final state alone never shows that a step occurred unless the declared starting class excludes that state. A quantity preserved by every step never shows it at all. One model, deletion of a covering pair followed by closure, is [recommended for the source audit](#recommendation) in [#320](https://github.com/cdcavell/RCDS/issues/320), with a serious concern that the question is elementary or already known. No target is selected.
 
-**Phase E1 update, 2026-12-24.** The [source audit](#phase-e1-source-audit-and-target-recommendation-issue-320) for #320 found that model already published, with its inverse, and only elementary questions left. It recommends C0, no suitable bounded target, for this expansion. The maintainer's decision is pending.
+**Phase E1 update, 2026-12-24.** The [source audit](#phase-e1-source-audit-and-target-recommendation-issue-320) for #320 found that model already published, with its inverse, and only elementary questions left. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-expansion-issue-320).
 
 **Relation to the existing packet.** This is a separate document. The [RCDS-013 packet](rcds-013-preliminary-definitions.md) covers a rule that only adds relations, and it is unchanged here because independent review [#315](https://github.com/cdcavell/RCDS/issues/315) is pinned to it. Statements quoted from it (H2, H3 and H6) are themselves local and not independently reviewed.
 
@@ -271,7 +271,7 @@ No target is selected for reproduction, nothing is activated, and no proof oblig
 - **The recommended model is already published.** Henson, Rideout, Sorkin and Surya use CD, with its exact inverse, as the *link move* of a Markov chain on finite orders. Their *relation move* is RD. The condition in TS3(2) is their definition of a *suitable pair*.
 - The E0 audit question therefore asks which orders have no, or exactly one, suitable pair. No checked source states or answers it. What can be said beyond the definition is a short general fact about families closed under taking subsets ([AU2](#what-the-audit-adds-locally)), and not a fact about orders.
 - Every candidate for a history-sensitive quantity turned out to be a count, a supplied item, a stipulation or that general fact.
-- **Recommendation: C0, no suitable bounded target, for this expansion.** E2 to E6 should not start. The [maintainer's decision](#gate-and-decision-requested) is pending.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** E2 to E6 should not start. The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-expansion-issue-320).
 
 ### Source register for Phase E1
 
@@ -398,7 +398,7 @@ Review #315 is pinned to the add-only packet and its scopes A to D do not includ
 
 ### Gate and decision requested
 
-The maintainer is asked to choose C0, Revise/defer, or $K_{13}$. **Pending on 2026-12-24.** Choosing $K_{13}$ would select a target only. Activation would be a separate decision with its own record change.
+The maintainer was asked to choose C0, Revise/defer, or $K_{13}$ (answered [below](#maintainer-decision-c0-for-the-expansion-issue-320)). Choosing $K_{13}$ would select a target only. Activation would be a separate decision with its own record change.
 
 | Requirement of #320 | Where |
 | --- | --- |
@@ -410,6 +410,21 @@ The maintainer is asked to choose C0, Revise/defer, or $K_{13}$. **Pending on 20
 
 No target is selected, nothing is activated, and no proof obligation, recorded computation or code is created. #321 to #326 are not authorized. All earlier dispositions and review gates are unchanged.
 
+## Maintainer decision: C0 for the expansion (issue #320)
+
+**Date:** 2026-12-24. After the audit, the maintainer was offered C0, Revise/defer and $K_{13}$, and chose **C0: no suitable bounded target**. No reason was stated, and none is supplied here.
+
+| Item | State |
+| --- | --- |
+| The expansion proposed in [#318](https://github.com/cdcavell/RCDS/issues/318) | Stops at Phase E1 under its own gate |
+| CD, RD, RW, SD and GD | Kept as planning definitions. None is a target |
+| $K_{13}$ | Offered without a recommendation, not selected |
+| TS1 to TS9 and AU1 to AU3 | Local planning arguments; not independently reviewed and not accepted results |
+| [#321](https://github.com/cdcavell/RCDS/issues/321) to [#326](https://github.com/cdcavell/RCDS/issues/326) | Not authorized and not started. Whether to keep these issues or #318 open is the maintainer's choice |
+| RCDS-013 | Unchanged: Planned, under Revise/defer, not independently reviewed. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open |
+
+C0 applies to the models and sources considered here. It does not show that no target exists, and it does not answer the question in #318. Björner and Welker (1999) was unread when the decision was made. Reopening needs the maintainer's instruction; the [reopening conditions](#recommendation-of-phase-e1) above are suggestions of the drafting assistant.
+
 ## Revision and attribution
 
 - 2026-12-24: First version. The question, model families, required examples and acceptance criteria come from #318 and #319, which OpenAI ChatGPT drafted at the maintainer's request. The definitions, statements, controls, matrix, drafting check and recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -419,5 +434,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (Phase E1, issue #320): Added the source audit, AU1 to AU3, the comparison tables and the C0 recommendation. No E0 definition, statement or control was changed. The scope of the audit comes from #320, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (Phase E1, later the same day): The maintainer supplied Aho, Garey and Ullman (1972), which was read and added. It gives the primary source for TD2 and shows that the closure fact in TS4 is standard. The recommendation is unchanged. Björner and Welker (1999) remains unread. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (maintainer decision): Recorded the maintainer's choice of C0 for the expansion. The recommendation is kept as it was made. Recorded with AI assistance (Anthropic Claude) at the maintainer's request.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
