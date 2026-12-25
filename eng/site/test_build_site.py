@@ -3973,6 +3973,28 @@ class Rcds011Phase0Tests(unittest.TestCase):
             self.assertIn(f"rcds-011-expansion-preliminary-definitions.html#{anchor}",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_expansion_phase_x4(self) -> None:
+        """Issues #341 and #342: closeout under C0; #341 inapplicable, proposal kept apart from the decision."""
+        page = "docs/rcds-011-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        section = source.split("\n## Phase X4: closeout", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**#341 is inapplicable.**",
+                       "**Strongest counterexample.**", "**Simplest reason the approach might fail.**",
+                       "No shared physical mechanism is inferred", "**Proposed by the drafting assistant:**",
+                       "**For the maintainer to decide:**"):
+            self.assertIn(phrase, section)
+        for commit in ("e674aad9d41959b9e1d0feec60715491231fcd6f", "bc8b2ca235510e20b70c98684192ae2efb29429b",
+                       "eca350a74f8b640ff79049aeb0fbb2a61660b94e", "5fbf82e905ef551da883ca11ae1f3a1f22d325f0"):
+            self.assertIn(commit, section)
+        acceptance = section.split("\n### Acceptance items of #337", 1)[1].split("\n### ", 1)[0]
+        items = re.findall(r"^\| (\d[a-e]?)\. .+ \| \*\*Met", acceptance, re.M)
+        self.assertEqual(["1a", "1b", "1c", "2", "3a", "3b", "3c", "3d", "3e", "4", "5"], items)
+        anchor = "phase-x4-closeout-of-the-expansion-issues-341-and-342"
+        self.assertIn(f'id="{anchor}"', (self.out / f"{page}.html").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(f"rcds-011-expansion-preliminary-definitions.html#{anchor}",
+                          (self.out / path).read_text(encoding="utf-8"), path)
 
 
 class Rcds012Phase0ATests(unittest.TestCase):

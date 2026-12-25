@@ -16,6 +16,8 @@ No target is selected, nothing is activated, and #339 to #342 are not authorized
 
 **Phase X2 update, 2026-12-25.** The [source audit for #340](#phase-x2-source-audit-and-selection-gate-issue-340) finds that the promised class is exactly the set on which the equality holds, and that the general question about shared outputs is a known one about partitions. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340).
 
+**Phase X4 update, 2026-12-25.** The [closeout for #341 and #342](#phase-x4-closeout-of-the-expansion-issues-341-and-342) records #341 as inapplicable, because C0 selected no target, and checks the acceptance items of #337 against the evidence. C0 is unchanged. Accepting the closeout is left to the maintainer.
+
 **Relation to the existing packets.** This is a separate document. The [RCDS-011 packet](rcds-011-preliminary-definitions.md), covered by review [#276](https://github.com/cdcavell/RCDS/issues/276), and the [RCDS-013 packet](rcds-013-preliminary-definitions.md), covered by review [#315](https://github.com/cdcavell/RCDS/issues/315), are unchanged. Their definitions are used as written.
 
 **Labels.** Both packets number their definitions D1, D2 and so on, so they are cited here as 011-D3 or 013-D8. New labels are PD (definitions), PS (statements) and PC (controls). Phases X0 to X4 are the issues #338 to #342 and are unrelated to witnesses X1 to X10 of the RCDS-013 packet.
@@ -680,6 +682,134 @@ No target is selected, nothing is activated, and no proof obligation, code or co
 
 C0 applies to the pair, classes and sources considered here. It does not show that no target exists. Reopening needs the maintainer's instruction; the [reopening conditions](#recommendation-of-phase-x2) above are suggestions of the drafting assistant.
 
+## Phase X4: closeout of the expansion (issues #341 and #342)
+
+**Date:** 2026-12-25. **Planning only; not independently reviewed.** The maintainer merged Phase X2 in [PR #345](https://github.com/cdcavell/RCDS/pull/345) and then instructed work on [#341](https://github.com/cdcavell/RCDS/issues/341) and [#342](https://github.com/cdcavell/RCDS/issues/342) together. This section is a dated supplement in the expansion record. It is separate from the [Phases 0–5 packet](rcds-011-planning-review-packet.md) pinned for review #276. It adds no definition, argument, witness, source check or computation. Above this section only a dated update note was added.
+
+**Result in brief.**
+
+- **#341 is inapplicable.** It needs a selected target and a separate activation. C0 supplied neither. The instruction to work on it names no target and is not read as an activation or as a reversal of C0.
+- **#342 is answered here.** The planning acceptance items of #337 are met, with the limits stated in the [table](#acceptance-items-of-337). None is recorded as unmet or bypassed.
+- **The outcome is negative.** The one nonconstant agreement found is a count that the supplied restriction already fixes.
+- **Proposed outcome:** the expansion ends at C0. Accepting this closeout, and closing any issue, is the [maintainer's decision](#proposed-outcome-and-decision-requested).
+
+### Short answer in plain language
+
+Take a tree whose edges all have a direction, and mark one vertex. One reader sees the shape of the tree from the mark but no directions. The other sees only what leads into the mark. We asked whether both could work out the same changing quantity on their own while the directions elsewhere differ.
+
+Without further information they cannot: only an answer that never changes is common to both. If both are told in advance that exactly one edge leaves the mark, they can: the number of edges at the mark, minus one, is the number of edges coming in. That is counting, and the advance information supplies the missing number. Even then, both readers together can miss which way an edge further out points.
+
+### Evidence commits
+
+| Phase | Merged evidence | Reviewed in |
+| --- | --- | --- |
+| Pin for the existing RCDS-006, RCDS-011 and RCDS-013 records | [e674aad](https://github.com/cdcavell/RCDS/tree/e674aad9d41959b9e1d0feec60715491231fcd6f) | – |
+| X0, #338 | [bc8b2ca](https://github.com/cdcavell/RCDS/blob/bc8b2ca235510e20b70c98684192ae2efb29429b/docs/rcds-011-expansion-preliminary-definitions.md) | [PR #343](https://github.com/cdcavell/RCDS/pull/343) |
+| X1, #339 | [eca350a](https://github.com/cdcavell/RCDS/blob/eca350a74f8b640ff79049aeb0fbb2a61660b94e/docs/rcds-011-expansion-preliminary-definitions.md) | [PR #344](https://github.com/cdcavell/RCDS/pull/344) |
+| X2 and the C0 decision, #340 | [5fbf82e](https://github.com/cdcavell/RCDS/blob/5fbf82e905ef551da883ca11ae1f3a1f22d325f0/docs/rcds-011-expansion-preliminary-definitions.md) | [PR #345](https://github.com/cdcavell/RCDS/pull/345) |
+| X3, #341 | None. Not carried out | – |
+
+*Reviewed in* means AI-assisted review and the maintainer's merge. It is not independent review. A comparison of these commits showed that each later phase only added lines to this file. The RCDS-011 packet, its review packet, the RCDS-013 packet and the RCDS-013 expansion record are identical at e674aad and 5fbf82e.
+
+### Issue #341: inapplicable
+
+#341 says that without a selected target and a separate activation it is to be marked deferred or inapplicable. #337 says that a negative decision at #340 skips it. *Inapplicable* is used rather than *deferred*, because no target is waiting for it.
+
+Phases X1 and X2 touched some of its questions as controls. That does not carry out #341.
+
+| Question of #341 | What the planning record already contains | What was not done |
+| --- | --- | --- |
+| Allowed maps, fixed before the outputs are examined | T1 to T6 were [declared in X0](#transformations-and-the-side-they-act-on) before any test of agreement. Only the renamings T1 to T3 were required to preserve outputs | No admissible class of partial transformations was selected. Identity, inverses, composition and closure were not analyzed. The two narrower changes in the [X2 decision test](#decision-test) were written after the counts were known |
+| Agreement, preservation and reflection tested separately | HS1 to HS3 for agreement, the decision test for preservation, the [implication table](#does-agreement-on-one-side-force-agreement-on-the-other) for the failed converses | No proposition about a transformation class was stated or tested |
+| Coarsest and finest shared distinctions, maximality | QA2 and HS2(2) for this pair | No independent review and no further claim of completeness |
+| Changes invisible to an observer, or only to the summary | [HW1 with HW2, and HW1 with HW4](#hidden-organization-beyond-direction-erasure) | No systematic classification |
+
+### What each description reads and what it misses
+
+| Question of #342 | Answer | Evidence |
+| --- | --- | --- |
+| What the walk view reads | The whole undirected tree with its ports and the mark, but no direction | PS3, PS4(1) |
+| What the marked past reads | The elements at or before the mark and their order, but no ports, and nothing about an edge between two elements outside that past | PS4(2) |
+| What survives renaming | Both readings and every output | T1 to T3 |
+| What survives a port permutation | Both counts and the order reading. The walk view can change | T4, X1 control |
+| What survives reversing edges that do not meet the mark | Both counts and the walk view. In HW1 and HW2 the order reading is unchanged too | HW1 and HW2, decision test |
+| What survives in the one pair with all edges reversed | The walk view and both counts. The order reading changes | HW1 and HW4 |
+| What does not survive | Reversing one edge at the mark breaks the equality and leaves the promised class | HW8 and HW9 |
+| What can differ inside | The number of strict successors of the mark, even when both complete readings are equal | HW1 and HW2; HW11 and HW12 |
+| What came from the chosen pairing | One object was built to give both readings, with a common mark. Neither decoder receives that object | PD1, PD3, [access inventory](#provenance-and-access-inventory) |
+| What came from the labels | Nothing in the agreement. Names are not read and the counts do not use port numbers. A property that needed a name, “$h$ reaches $c$”, was a type failure | T1, T4, [access check](#access-check) |
+| What came from the supplied restriction | The equality itself. $\mathcal W_1$ is exactly the set where $\kappa-1=\rho$ | HS2(1), QA1 |
+
+**Strongest counterexample.** HW11, $h\to b\to c$, and HW12, $h\to b\leftarrow c$. Both have exactly one edge leaving $h$, the same complete walk view and the same marked past. The mark has two strict successors in the first and one in the second. No output computed from these readings, separately or together, can tell them apart.
+
+**Simplest reason the approach might fail.** The restriction that makes the agreement true is the agreement (QA1). One can always choose two functions, keep the objects on which they agree, and then observe agreement. The test then tests nothing.
+
+### Three separate findings about the agreement
+
+| Question | Finding |
+| --- | --- |
+| Is it nonconstant? | On all oriented trees, no: only constants are shared (HS1). With exactly one outgoing edge promised, yes: the values 0, 1 and 2 occur (HW8, HW5, HW10). With a bound on one side only, no (HS3) |
+| Is it only a definition or a count? | Yes. Degree is arcs in plus arcs out, and the promise sets arcs out to 1. Two plain counts in place of the full readings share the same outputs (QA3) |
+| Does it bear on comparisons outside the pilot? | It gives no evidence about any other pair of descriptions. Two general remarks carry over because they concern any two maps: shared outputs are the functions constant on the chains of QA2, and an agreement secured by keeping only the agreeing objects is empty (QA1). Both are elementary, and the first is a known kind of statement |
+
+No shared physical mechanism is inferred. The two readings agree because both were computed from one object built by the analyst.
+
+### Acceptance items of #337
+
+*Met* means that the planning document contains what was asked. It does not mean that an argument has been independently checked.
+
+| Item | Status | Evidence and limits |
+| --- | --- | --- |
+| 1a. One typed pair, observable and hidden property | **Met** | PD1 to PD7. The observable and hidden property were declared before any test |
+| 1b. Fixed transformation class | **Met for planning, with a limit** | T1 to T6 were fixed in X0, and T1 to T3 are the class under which invariance is required. A class for a preservation result was never selected. That belonged to #341. Reading this item as met is the drafting assistant's judgement |
+| 1c. Side-information ledger and hand controls | **Met** | [Access inventory](#provenance-and-access-inventory); PC1 to PC5 and HW1 to HW12 |
+| 2. Bounded, versioned source comparison with exact checked locators, overlap, gaps and failure cases | **Met, with limits** | [Register](#source-register-for-phase-x2) and [crosswalk](#source-to-claim-crosswalk). Six texts on three routes. Hendrickx and Aumann were read only through a fetching tool, and the Hendrickx copy has no page numbers. Originals by Gács and Körner, Pretzel, Norris and Angluin were not read. No source proof was audited |
+| 3a. Agreement of outputs | **Met** | HS1 to HS3, QA2 |
+| 3b. Preservation under transformations | **Met for planning** | [X1 controls](#renaming-ports-mark-and-a-different-observable) and the decision test. The systematic analysis was conditional in #341 |
+| 3c. Reflection of structure | **Met**, with a negative answer | Implication table: equal outputs do not force equal readings, and equal readings do not force isomorphic marked orders |
+| 3d. Identification of hidden relations | **Met**, with a negative answer | HW11 and HW12 |
+| 3e. Whether a nonconstant comparison survives | **Met** | It survives only under the exact promise, as a count |
+| 4. Dated disposition with limitations; each conditional task completed or explicitly set aside | **Met** | [C0, 2026-12-25](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340); #341 is recorded above as inapplicable. No prerequisite was waived |
+| 5. Claims classified, conventions and AI assistance disclosed, no novelty or physical inference | **Met** | Claim tables of [X0](#claims-and-classification) and [X1](#claims-of-phase-x1), the crosswalk and findings of X2, and [Revision and attribution](#revision-and-attribution) |
+
+| Kind | Content |
+| --- | --- |
+| Completed | X0 to X2, the C0 decision, and this closeout as a draft for the maintainer |
+| Conditional and never authorized | The analysis in #341; activation; a proof obligation; any code or finite specimen |
+| Genuinely unmet criteria | None found. The limits above are limits of evidence, not waived criteria |
+
+### Reconciliation with the earlier decisions
+
+| Earlier item | State after this closeout |
+| --- | --- |
+| [Revise/defer for RCDS-011](rcds-011-preliminary-definitions.md#maintainer-decision-revise-and-defer-issue-269) | Unchanged. The expansion has its own C0 and does not turn Revise/defer into C0. It offers no correction to the identifiability argument and no need for the quotient formula. PS3 uses a similar device on trees and is not a review of that argument |
+| Acyclicity candidate | Retained, unselected and unactivated. Every object in $\mathcal W$ is acyclic, so the expansion gives no evidence about it |
+| Review [#276](https://github.com/cdcavell/RCDS/issues/276) | Open. Its scope is Phases 0 to 5 at its own pin. The expansion is not part of it |
+| RCDS-013 Revise/defer, and the separate C0 for its expansion | Unchanged. 013-D8 was used as written, in the unnamed form already declared there |
+| Review [#315](https://github.com/cdcavell/RCDS/issues/315) | Open, with its original scope |
+
+No earlier result is revised here.
+
+### Conditional future work
+
+None is planned or recommended. If the maintainer later wants to return to this question, the [reopening conditions](#recommendation-of-phase-x2) of Phase X2 apply as suggestions. Reading the unread originals could improve the attribution of QA2 and QA4 and would not by itself change C0. Independent review of this record would need its own instruction. No code, publication or review is presumed.
+
+### Proposed outcome and decision requested
+
+**Proposed by the drafting assistant:** accept this closeout with C0 unchanged, record #341 as inapplicable, and treat the planning of #337 as complete with a negative result. This would establish no mathematical result.
+
+**For the maintainer to decide:** whether to accept the closeout, and whether to close #341, #342 and the parent #337. No answer is recorded yet. Merging this section does not close the parent.
+
+| Requirement of #342 | Where |
+| --- | --- |
+| Evidence commits, plain answer, acceptance table | [Evidence commits](#evidence-commits), [Short answer](#short-answer-in-plain-language), [Acceptance items](#acceptance-items-of-337) |
+| What each reads, survives, differs and was supplied; strongest counterexample; reason for failure | [What each description reads](#what-each-description-reads-and-what-it-misses) |
+| Nonconstant, count, bearing outside the pilot | [Three separate findings](#three-separate-findings-about-the-agreement) |
+| Reconciliation; future work conditional | [Reconciliation](#reconciliation-with-the-earlier-decisions), [Conditional future work](#conditional-future-work) |
+| Proposal kept apart from the decision | This subsection |
+
+RCDS-011 stays **Planned** under **Revise/defer** and is not independently reviewed. There is no activation, code, site, preprint or laboratory presentation, release, outreach or new review gate.
+
 ## Revision and attribution
 
 2026-12-25 — Phase X0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #338. The issue text it answers was drafted by OpenAI Codex at the maintainer's request. The locators were read at the pin. The arguments were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
@@ -697,5 +827,7 @@ C0 applies to the pair, classes and sources considered here. It does not show th
 2026-12-25 — The maintainer's choice of C0 was recorded with AI assistance (Anthropic Claude). The audit's findings and recommendation are unchanged.
 
 2026-12-25 — OpenAI Codex reviewed Phase X2 and corrected the explanation of what the count reveals, the tag condition and the source register. The revised Hendrickx crosswalk distinguishes the Norris bound from Theorem 1 and limits the port claim to the bounds discussed in §III. The recommendation and maintainer decision are unchanged.
+
+2026-12-25 — Phase X4 closeout drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #341 and #342, whose texts OpenAI Codex drafted at the maintainer's request. Added the closeout section and the update note at the top. No earlier definition, statement, witness, source entry or decision was changed. No source was opened and no computation was run. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
