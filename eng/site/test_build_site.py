@@ -4112,6 +4112,42 @@ class Rcds004ExpansionTests(unittest.TestCase):
             self.assertIn(f"rcds-004-expansion-preliminary-definitions.html#{anchor}",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_phase_r3(self) -> None:
+        """Issue #353: completed ledger and finite table; supplied answers reported, nothing activated."""
+        page = "docs/rcds-004-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        section = source.split("\n## Phase R3: what volume", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "No computation was run", "**Stop condition met and reported.**",
+                       "#354 is not authorized", "No target is selected, nothing is activated",
+                       "K1 never establishes a faithful embedding", "Neither is attempted here"):
+            self.assertIn(phrase, section)
+        self.assertEqual([f"RC{n}" for n in range(1, 11)], re.findall(r"^\*\*(RC\d+)\. ", section, re.M))
+
+        def rows(heading: str) -> list[list[str]]:
+            table = section.split(f"\n### {heading}\n", 1)[1].split("\n### ", 1)[0]
+            lines = [line for line in table.splitlines() if line.startswith("| ") and not line.startswith("| ---")]
+            return [[cell.strip() for cell in line.strip("| ").split(" | ")] for line in lines[1:]]
+
+        ledger = rows("Completed ledger")
+        self.assertTrue(all(len(row) == 5 for row in ledger))
+        for level in ("RL0", "RL1", "RL2", "RL3a", "RL3b", "RL4", "RL5a", "RL5b"):
+            self.assertTrue(any(f"**{level}**" in row[0] for row in ledger), level)
+        finite = rows("Property map: finite orders")
+        self.assertEqual(["Causal precedence", "Light-cone structure", "Topology", "Dimension", "Duration", "Volume",
+                          "Full metric geometry"], [row[0] for row in finite])
+        self.assertEqual("**Recoverable, by definition**", finite[0][2])
+        self.assertEqual({"**Underdetermined**"}, {row[2] for row in finite[1:]})
+        self.assertTrue(all(len(row) == 4 for row in rows("Finite versus continuum")))
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        self.assertIn("[@bombelli2000statistical]", section)
+        self.assertEqual(1, bibliography.count("{bombelli2000statistical,"))
+        anchor = "phase-r3-what-volume-and-counting-add-issue-353"
+        self.assertIn(f'id="{anchor}"', (self.out / f"{page}.html").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(f"rcds-004-expansion-preliminary-definitions.html#{anchor}",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""

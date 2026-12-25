@@ -20,6 +20,8 @@ No target is selected, nothing is activated, and #351 to #354 are not authorized
 
 **Phase R2 update, 2026-12-25.** The [counterexamples for #352](#phase-r2-counterexamples-to-what-order-fixes-issue-352) display pairs of spacetimes with the same order and different geometry. Duration, volume and metric are underdetermined by the complete order. Duration and metric stay so when the total volume is added. In dimension 2 conformal structure is underdetermined too, and under one-sided distinction so is topology. These concern complete orders. Separately, a finite order alone excludes no dimension, by a provisional construction of hosts that are not globally hyperbolic. The arguments are local and not independently reviewed. #353 and #354 are not authorized.
 
+**Phase R3 update, 2026-12-25.** The [volume and counting phase for #353](#phase-r3-what-volume-and-counting-add-issue-353) climbs the access ledger. For strongly causal spacetimes the order together with the volume of every diamond fixes the metric, in dimension 2 as well. A finite count, a total volume, finitely many durations, one finite sample or finitely many sample sizes do not. The finite part of the property map is filled in: a finite order alone fixes only precedence. The levels that succeed do so because they supply the missing volume in some form, and this is reported under the stop condition. The local arguments are not independently reviewed. #354 is not authorized.
+
 ## Question and limits
 
 **Question, from #349.** Given only the causal order of events, which geometric properties are uniquely determined, which only up to a stated equivalence, which need more information, and which stay undetermined?
@@ -209,7 +211,7 @@ Empty on purpose. Every verdict is **open**. R1 and R2 fill the continuum table 
 | Volume | On regions; total | Open | — | — | — |
 | Full metric geometry | RD8 | Open | — | — | — |
 
-**Finite: the induced order on finitely many events, reading RL0**
+**Finite: the induced order on finitely many events, reading RL0** (superseded on 2026-12-25 by the [Phase R3 table](#property-map-finite-orders); kept as recorded)
 
 | Property | Compared by | Verdict | Claim and hypotheses | Origin | Evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -840,6 +842,312 @@ The arguments were worked by hand by the drafting assistant. No computation was 
 
 Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
 
+## Phase R3: what volume and counting add (issue #353)
+
+**Planning only; not independently reviewed.** Dated 2026-12-25. The maintainer instructed this phase after #352 was merged and closed. It climbs the [access ledger](#access-ledger) one level at a time for [#353](https://github.com/cdcavell/RCDS/issues/353) and fills in the finite part of the property map. Order means $\le$ (RD4). $D$, $\eta$, $u$ and $v$ are as in [Phase R2](#conventions-for-this-phase).
+
+**Result in brief.**
+
+- **Volume on regions repairs what order loses, for strongly causal spacetimes.** Order together with the volume of every diamond fixes the metric (RC2). In dimension 2 the volumes also restore the smoothness that order alone loses (RC3).
+- **It repairs nothing under one-sided distinction.** The two spacetimes of RB6 agree in order, in the volume of every Borel set, in every duration and in every sampling law, but not in topology (RC4). This inherits the provisional status of RB6.
+- **Finitely many clock readings are not enough,** even with the total volume (RC5).
+- **A bare count says nothing about volume** (RC6). With a known density a count *estimates* a volume, with a stated error, and never determines it (RC7).
+- **One finite sampled order determines no geometric property,** whatever its size (RC8). One *infinite* sample, with its points numbered, does determine the geometry in the classes covered by two recent papers (RC9).
+- **In the law theorem, “every sample size” cannot be cut to finitely many sizes** (RC10). For each size $K$ there are two spacetimes that are not isometric but give the same law for all samples of up to $K$ points.
+
+**Stop condition met and reported.** Three levels work because the missing answer is supplied in another form: volume on every region, all durations, and the full sampling law. See the [report](#report-under-the-stop-condition-of-353).
+
+The positive results for dimension 3 and above are published or follow quickly from published ones. No novelty is claimed for the local statements.
+
+### Sources read for R3
+
+All were read in extracted text on 2026-12-25. *Followed* is used as in R1 and is not an independent proof check.
+
+| Label | Source and copy | Read | Proofs |
+| --- | --- | --- | --- |
+| A4 | Braun [@braun2026reconstruction], arXiv v1, the copy pinned in R1 | §§1 to 3, pp. 2–14 | Theorem 1.3, Lemma 3.2, Theorem 3.3, Lemma 3.7, Corollary 3.9 and §§3.3 and 3.4 followed, taking cited results as given |
+| A5 | Surya [@surya2019causalset], arXiv v2, the copy pinned in R1 | pp. 12, 14, 16, 18–20, 25–26 | Review; none given |
+| A6 | Minguzzi and Sánchez [@minguzzi2008causalhierarchy], the copy pinned in R0 | Figure 4, p. 19; Theorem 3.34, p. 30; §3.7.1, pp. 30–31 | Theorem 3.34 is credited there to a textbook, not proved |
+| A7 | Minguzzi [@minguzzi2019causality], the copy pinned in R1 | p. 108, on the measure of $\partial I^+(p)$ | Not needed |
+| A9 | Bombelli (2000) [@bombelli2000statistical], arXiv v2, 22 pages, SHA-256 `d25ea7c51f579fbfed6a24a056993f76efc320359f9685fa8ddb94e03180e7fb` | §§I to III, pp. 2–8 | Statements read. Equations (3) and (4), p. 4, are the binomial law and its Poisson limit |
+| A10 | Müller [@muller2025hauptvermutung], arXiv v4, the copy pinned in R2 | pp. 1–7 | Theorems 1 to 3 read; not verified |
+
+**Not read.** The published form of A4, so differences from v1 are unknown. Brightwell and Gregory (1991), which A4, p. 3, names for recovering time separation from sampled orders. No textbook on probability was opened (RQ19).
+
+### Checking the two theorems of Braun
+
+**Theorem 1.3, p. 3** (order and volume). A map between distinguishing spacetimes of the same dimension, at least 3, is a smooth isometry if and only if it is a volume-preserving chronological isomorphism.
+
+| Step | What it uses | Result of this pass |
+| --- | --- | --- |
+| The map $\iota$ is a smooth conformal isometry, $\iota^*g'=\Sigma^2g$ | Theorem 1.1 of A4, cited from A1 and A2 | Inherits the R1 verdicts: proof read for $n=4$ (A2), and for strongly causal spacetimes with $n\ge3$ (A8, Lemma 19, with the coordinate step of RQ11). Open here otherwise |
+| “Volume-preserving” makes sense | $\iota$ is a homeomorphism, so it matches Borel sets | Holds, but only after the first step |
+| $\mathrm{vol}_g=\mathrm{vol}_{\iota^*g'}=\mathrm{vol}_{\Sigma^2g}=\Sigma^d\,\mathrm{vol}_g$ | Change of variables, Lemma 2.2, p. 7 | Holds with $\lvert\Sigma\rvert^d$. Only $\Sigma^2$ matters, so take $\Sigma>0$ |
+| $\Sigma=1$ everywhere | $\Sigma$ is continuous and every nonempty open set has positive volume | Holds |
+| “Only if” is “trivially true” | An isometry preserves $\ll$ | **Fails as printed.** Definition 2.11, p. 9, lets an isometry reverse time. Then $t\mapsto-t$ on Minkowski space is an isometry that reverses $\ll$. It holds with RD8. R1 noted the same for Theorem 1.1 |
+
+**Theorem 1.4, p. 4** (the law of the sampled order). Let $X_1,X_2,\dots$ be independent samples from the normalized volume, and let $C^k$ be the 0–1 matrix that says which $X_i\ll X_j$. If $C^k$ has the same law in both spacetimes for **every** $k$, the spacetimes are smoothly isometric.
+
+*Everything supplied:*
+
+| Input | Where | What it does |
+| --- | --- | --- |
+| Finite volume | p. 4 | Makes the normalized volume a probability |
+| **Equal** total volume $\lambda$ | p. 4 | Restores the scale, which no law contains (RC7) |
+| Equal dimension, at least 3 | Convention, p. 2 | Needed to cite Theorem 1.1 |
+| Causal continuity: distinguishing and reflecting | Definitions 2.4 to 2.6, p. 8 | Extends the map from the sample to all events. By the causal ladder (A6, Figure 4, p. 19) it implies strong causality |
+| Future chronocompleteness: an increasing sequence for $\ll$ with an upper bound in the spacetime converges | Definition 2.8, p. 8 | The same. It holds for globally hyperbolic spacetimes (Lemma 2.10, p. 9) |
+| Independent samples from the normalized volume | Eq. (1.2), p. 3 | This is where volume enters |
+| Labels: entry $(i,j)$ of $C^k$ is about the $i$-th and $j$-th sample | Eq. (1.3), p. 4; Remark 3.10, p. 14 | Matches the samples of the two spacetimes one by one |
+| The law itself, for every $k$ | Eq. (1.4), p. 4 | An exact probability distribution, not data |
+| Both orders come from spacetimes (RH4) | Throughout | As in every row of the property map |
+
+*How the proof runs.* The laws for all $k$ give one law on infinite matrices. Almost every infinite sample is dense and has the right frequencies (Lemma 3.7 and Corollary 3.9, p. 12). So some sample in one spacetime and some sample in the other have the same matrix. Matching them gives a map between dense sets that keeps $\ll$. It extends to all events (Theorem 3.3, p. 11). The frequencies make it volume-preserving, and Theorem 1.3 applies. No gap was noticed.
+
+*Remarks.*
+
+- The “only if” half has the same time-orientation problem as above. Reversing time replaces each matrix by its transpose. With RD8 the half holds.
+- Printing slips, none of which affects the argument: Definition 2.9(b), p. 9, asks $I^+(x)\cap I^-(y)$ to be compact where $J$ is meant; Definition 2.11(b) puts $\Sigma$ on $M'$, while it is used on $M$; and the proof of Theorem 3.3 uses reflectivity of $M'$ where $M$ is printed.
+- The dimension enters the proof, as far as noticed, only through Theorem 1.1. If so, equal dimension follows from A3, Proposition 4, and RC3 would cover $n=2$. This is a local remark, not a claim of the source.
+
+### Volume on regions
+
+**RC1. Order and a measure on every Borel set (RL3a).** Where R1 has a positive given-map row for light-cone structure, an order isomorphism that also preserves the volume of every Borel set is an isometry (RD8). This is Theorem 1.3 above, with RA1 to pass from $\le$ to $\ll$. The remaining open class is that of RQ11.
+
+**RC2. Diamond volumes are enough (RL3b), strongly causal, same dimension $n\ge3$.** Let $h$ be an order isomorphism with $\mathrm{vol}_{g'}(I^+(hp)\cap I^-(hq))=\mathrm{vol}_g(I^+(p)\cap I^-(q))$ for all $p,q$. Then $h$ is an isometry.
+
+*Argument.* By R1, $h$ is a smooth conformal isometry, $h^*g'=\Sigma^2g$ with $\Sigma>0$. By RA1 it carries diamonds onto diamonds. So $\int_{I^+(p)\cap I^-(q)}(\Sigma^n-1)\,d\mathrm{vol}_g=0$ for every diamond of finite volume. Suppose $\Sigma(x)>1$. Then $\Sigma>1$ on a neighborhood of $x$ with compact closure. By strong causality this neighborhood contains a diamond around $x$ (RA3), whose volume is finite and positive. The integral is then positive, a contradiction. The case $\Sigma(x)<1$ is the same.
+
+- *Regions need not be named (RH10).* The diamonds are defined from the order by RA1. Only their numbers are supplied.
+- *Units (RH11).* If the volumes match only up to one common positive constant $c$, the same argument gives $\Sigma^n=c$. The metric is then fixed up to a constant scale.
+- For $n\ne4$ this rests on A8, Lemma 19, as in R1.
+
+**RC3. The same in dimension 2.** Let $M,M'$ be strongly causal of dimension 2 and $h$ an order isomorphism that preserves the volume of every diamond. Then $h$ is a smooth isometry.
+
+*Argument.*
+
+1. *Local form.* $h$ is a homeomorphism (RA3). Around $x$ and $h(x)$ choose coordinate boxes $U,U'$ in which the null lines are $u=$ const and $v=$ const, both increasing to the future. By strong causality there are smaller neighborhoods such that causal curves with both ends in them stay in $U$, or in $U'$. Take a closed coordinate box $B$ around $x$ inside the first whose image lies in the second. On $B$ and on $h(B)$ the order is then the coordinatewise one, and $\ll$ means strict increase in both coordinates.
+2. *Null lines go to null lines.* By RA1, $h$ preserves the relation $\to$. The points of a null segment in $B$ are pairwise related by $\to$. Points of a coordinate box that are pairwise related by $\to$ lie on one null line. So each null segment goes into a null line. A horizontal and a vertical segment through one point go to different families, because $h$ is injective. Every vertical segment of $B$ meets every horizontal one, so the choice is the same throughout $B$. After renaming the target coordinates if needed, $h(u,v)=(f(u),k(v))$ with $f$ and $k$ continuous and strictly increasing.
+3. *Volumes give smoothness.* Write the volume as $\omega\,du\,dv$ and $\omega'\,du'\,dv'$, with $\omega,\omega'$ smooth and positive. The diamond between two corners is the whole open coordinate box, by step 1. Fix a $v$-interval $J$ and put $W(u)=\int_J\omega\,dv$, $W'(u')=\int_{k(J)}\omega'\,dv'$. Equal volumes say $\int_a^uW=\int_{f(a)}^{f(u)}W'$. Both sides are smooth functions with positive derivative, of $u$ and of $f(u)$. So $f$ is smooth with positive derivative. The same holds for $k$.
+4. *Isometry.* $h$ is now a diffeomorphism that keeps null directions and the future, hence conformal. The volume argument of RC2 gives $\Sigma=1$.
+
+So the ambiguity of RB5 disappears at this level: no order isomorphism between $\{v>-u\}$ and $\{v>-u^3\}$ preserves all diamond volumes, since these regions are not even conformally isometric. Without volumes the map $(u,v)\mapsto(u^3,v)$ is allowed.
+
+**RC4. One-sided distinction is not repaired by any of these.** Take the map $h:X\to X'$ of RB6 (or $Y\to Y'$ for $n=2$). Besides the order, it preserves:
+
+- *the volume of every Borel set.* On the lower part and on the upper part $h$ is the identity on representatives, and the metric is the same there. Both parts are Borel sets, and the edge between them has volume zero;
+- *every duration $d(p,q)$.* If both events are lower, or both upper, all causal curves between them stay in that part, so $d$ is the same. If $p$ is lower and $q$ is upper with $p\le q$, step 2 of RB6 gives timelike curves of any length from $p$ to every edge event. So $d(p,q)=\infty$ in both. Otherwise $d=0$ in both.
+
+Yet the two spacetimes are not homeomorphic.
+
+*Finite total volume.* Multiply both metrics by $\psi(t,\lvert y\rvert)^2$ with $\psi>0$ smooth and decaying fast enough in $t$ and $y$ (in $t$ only for $n=2$). This respects the gluings, keeps the order and gives a finite total. Near a given edge event $\psi$ is bounded below, so the lengths there still diverge. Everything above still holds. By RC7 all sampling laws agree as well.
+
+So for future (or past) distinguishing spacetimes, topology, light-cone structure and the metric stay **underdetermined** at levels RL2 to RL4, at RL5b, and with all of them together. This also shows that strong causality of one spacetime in A6, Theorem 3.34, and causal continuity in A4, Theorem 1.4, cannot be weakened to future distinction. As with RB6, a gap in that construction would reopen this.
+
+### Total volume and a few durations
+
+**What total volume (RL2) adds.** If two metrics are known to differ by a **constant** factor, a finite total volume fixes the constant. That removes the ambiguity of RB2, and only that one. RB4 shows that a position-dependent factor remains. RB5 and RB6 remain too: conformal factors can give both members of each pair the same finite total without changing order, topology or conformal class.
+
+**RC5. Finitely many durations (RL4) leave the metric open.** Take any finite list of pairs in the diamond $(D,\eta)$, $n\ge2$. There is a metric $g'$ on $D$ with the same order, the same total volume and the same $d$ on every listed pair, and $(D,g')$ is not isometric to $(D,\eta)$.
+
+*Argument.* Let $K$ be the union of the sets $J^+(p)\cap J^-(q)$ over the listed pairs. It is compact, since $(D,\eta)$ is globally hyperbolic, and every causal curve between listed events lies in it. $D$ is not compact, so $D\setminus K$ contains two disjoint small balls. Let $\varphi_1,\varphi_2\ge0$ be nonzero smooth functions supported in them. Put $w=1+s\varphi_1-r\varphi_2$ and
+$$g'=w^{4/(n-2)}\eta\ \ (n\ge3),\qquad g'=e^{2(w-1)}\eta\ \ (n=2).$$
+For small $s>0$, a small $r>0$ makes the total volume equal to that of $\eta$, by continuity. The order is the same by RB1. The metric is unchanged on $K$, so the listed durations are the same, and so are the volumes of the listed diamonds. The scalar curvature of $g'$ is a nonvanishing factor times $\square w$, with $\square$ the wave operator of $\eta$. If it vanished everywhere, $w-1$ would be a solution of the wave equation with compact support. Its data vanish at early times, so it would be zero everywhere, which it is not. So $g'$ is not flat, and $\eta$ is.
+
+*All pairs.* If **every** time separation is supplied, A6, Theorem 3.34, p. 30, gives an isometry: same dimension, one spacetime strongly causal, and a map onto that preserves $d$. The proof was not read. It follows that no order isomorphism between the two metrics above preserves all of $d$. So durations of unlisted pairs are underdetermined too. Whether an infinite but smaller list suffices was not studied.
+
+### Counting and sampling
+
+**RC6. A bare count carries no volume (RL1).** Let $F\subset D$ be any finite set. For $\lambda>0$ the pairs $((D,\eta),F)$ and $((D,\lambda^2\eta),F)$ have the same order and the same number of events. The total volumes are $V$ and $\lambda^nV$. So one count is compatible with **every** positive volume. Durations scale by $\lambda$, which is the effect seen in [E5(iii)](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/investigations/RCDS-004.md#e5-controls), but this argument does not use E5(iii). In the 1987 letter “volume is number” is a [postulate](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/rcds-004-preliminary-definitions.md#what-the-letter-says-by-item).
+
+**RC7. With a sampling law, a count estimates volume.** Two models must be kept apart. In both, the region $A$ is fixed **before** sampling.
+
+| Model | Supplied | Law of the count $N(A)$ | Estimate and error | What stays unknown |
+| --- | --- | --- | --- | --- |
+| Fixed number $k$ of independent samples from normalized volume (A9, Eqs. (1) to (3), p. 4) | Finite total $V$; uniform sampling | Binomial with $p=\mathrm{vol}(A)/V$ | $N(A)/k$ has mean $p$ and standard deviation $\sqrt{p(1-p)/k}$ | The total $V$. Only the **fraction** is estimated |
+| Poisson sampling at density $\rho$ (A9, Eq. (4), p. 4, as a limit; A5, pp. 14–18) | $\rho$ | Poisson with mean $\rho\,\mathrm{vol}(A)$ | $N(A)/\rho$ has mean $\mathrm{vol}(A)$ and standard deviation $\sqrt{\mathrm{vol}(A)/\rho}$; relative error $1/\sqrt{\rho\,\mathrm{vol}(A)}$ | If $\rho$ is not supplied, only the product $\rho\,\mathrm{vol}(A)$ |
+
+- *Size of the error.* A relative standard deviation of 10% needs an expected count of 100, and 1% needs 10,000.
+- *A bound.* Chebyshev's inequality gives $P(\lvert N(A)/\rho-\mathrm{vol}(A)\rvert\ge\varepsilon)\le\mathrm{vol}(A)/(\rho\varepsilon^2)$. The binomial variance is the sum of $k$ equal variances $p(1-p)$ of independent indicators. The Poisson variance equals its mean. These are textbook facts (RQ19).
+- *Estimated, never determined.* For $\mathrm{vol}(A)>0$ every value $0,1,2,\dots$ of a Poisson count has positive probability. So no count excludes any positive volume. The average being right does not make a single count exact.
+- *Naming the region from the sample.* With $k$ independent samples, given $X_i=p$ and $X_j=q$, the number of other samples between them is binomial with $k-2$ trials and $p=\mathrm{vol}(I^+(p)\cap I^-(q))/V$. This works for a pair of labels chosen in advance. If the pair is chosen **after** looking, for example because its interval is the largest, this law no longer applies.
+- *$\le$ or $\ll$.* It makes no difference here. $\partial I^+(p)$ has volume zero (A7, p. 108; A6, p. 31, for the comparable measures there), so almost surely no two sampled events are related by $\le$ but not by $\ll$.
+
+*The law sees only the order and the normalized volume.* Suppose a bijection $h$ preserves $\ll$ both ways, is Borel in both directions, and matches the **normalized** volumes. Then $h(X_i)$ has the law of the samples in the second spacetime and gives the same matrix. So the laws of $C^k$ agree for every $k$. Two uses:
+
+- $(D,\eta)$ and $(D,4\eta)$ have the same laws for every $k$ and are not isometric (RB2). So **equal total volume** in A4, Theorem 1.4, is a real input.
+- The pair of RC4 has the same laws for every $k$.
+
+**RC8. One finite sampled order determines nothing about its host.** Let $X$ be a causal spacetime of finite volume, of any dimension $n\ge2$. For every $k$, the outcome $X_1\ll X_2\ll\dots\ll X_k$ has positive probability. *Reason:* the set of such $k$-tuples is open, because $\ll$ is open, and it is not empty, because it contains $k$ successive points of a timelike curve. A9, p. 7, uses the chain in a similar way.
+
+So the chain of $k$ events can come from every such host. A rule that reads one sampled order of size $k$ must give the same answer on that outcome. It is therefore wrong with positive probability for one of any two hosts that differ in the property asked about. This holds for dimension, topology, conformal structure, duration, volume and metric. It also holds when the sampling rule, the density and the total volume are all known. Statistical confidence between *stated* candidates is a different matter, and can be high.
+
+**RC9. One infinite sample, with its points numbered, is enough in two published classes.**
+
+- *A10, Theorem 2, p. 3 (“countable Hauptvermutung”).* For spatially compact Cauchy slabs of **unit volume**, at most one, up to isometry, can produce a given order on $\mathbb N$ through a sequence that satisfies the volume law of Eq. (1), p. 2. This is a statement about one sequence, not about probabilities. No condition on dimension is printed. The proof cites the conformal theorem, so it needs that theorem's conditions, or RC3 for $n=2$. The proof was read and not verified.
+- *A4, read off its proof.* If one generic sequence in $M$ and one in $M'$ have the same infinite matrix, §§3.3 and 3.4 already give the isometry. So under the hypotheses of Theorem 1.4, two spacetimes that are not isometric give disjoint sets of matrices of generic sequences. Each set has probability 1 for its own spacetime. A4 does not state this form.
+
+Consequence for growing samples: for two **fixed** spacetimes in the class of A4 that are not isometric, some test based on the first $k$ samples has error probabilities that tend to 0 as $k\to\infty$. (The two laws on infinite matrices are carried by disjoint sets, and events there are approximated by events about finitely many samples.) No rate is given, and RC10 shows that no rate can hold for the whole class at once.
+
+*What the numbering does.* The frequency of samples in a region is a limit along the numbering. If the infinite set is given **without** it, an order isomorphism between two dense samples still extends to a chronological isomorphism (A4, Corollary 3.4, p. 11), so conformal structure is kept. Whether volume is kept was not settled (RQ18).
+
+**RC10. Finitely many sample sizes are not enough.** For every $n\ge2$ and every $K$ there are two globally hyperbolic metrics on $D$ with the same order and the same finite total volume that are **not isometric**, although the laws of $C^k$ agree for every $k\le K$.
+
+*Argument.*
+
+1. The law for size $K$ fixes the laws for smaller sizes: use the first $k$ samples. It consists of at most $N=2^{K^2}$ numbers.
+2. Put $m=N+2$. In disjoint small balls of $D$ place translates $\varphi_1,\dots,\varphi_m$ of one nonzero smooth function $\varphi\ge0$ of compact support. For $\varepsilon>s_1>s_2>\dots>s_m>0$ let $g_s$ be the metric of RC5 with $w=1+\sum_is_i\varphi_i$. By RB1 all $g_s$ have the order of $\eta$ and are globally hyperbolic.
+3. The total volume and the $N$ probabilities are integrals of a density that depends continuously on $s$ and is bounded. They give a continuous map from an open subset of $\mathbb R^m$ to $\mathbb R^{N+1}$. Since $m>N+1$, it is not injective, by invariance of domain. So there are $s\ne s'$ with equal total volume and equal laws up to size $K$.
+4. $g_s$ and $g_{s'}$ are not isometric, because $s$ can be read off the scalar curvature $R$. In ball $i$, $\lvert R\rvert$ is a positive constant times $s_i\lvert\square\varphi_i\rvert(1+s_i\varphi_i)^{-(n+2)/(n-2)}$ for $n\ge3$, and $2s_i\lvert\square\varphi_i\rvert e^{-2s_i\varphi_i}$ for $n=2$. For small $\varepsilon$ this increases strictly in $s_i$ wherever $\square\varphi_i\ne0$. The set where $\square\varphi\ne0$ is not empty, by the wave equation argument in RC5. On each connected component of $\{R\ne0\}$ take the maximum of $\lvert R\rvert$. An isometry, time-reversing or not, preserves this list of values with multiplicities, and only finitely many exceed any positive number. The largest value fixes $s_1$. Remove the values that belong to $s_1$. The largest remaining value fixes $s_2$, and so on. Hence isometric metrics have $s=s'$.
+
+For $n\ge3$ both metrics satisfy every hypothesis of A4, Theorem 1.4. So some larger size tells them apart, but no fixed finite list of sizes works for the whole class. The laws without labels agree up to size $K$ as well, since they are functions of the labeled ones.
+
+*Compared with published work.* A9, p. 7, notes that finitely many probabilities cannot capture an infinite-dimensional space of geometries, which is the idea made precise here. It does not conflict with conjecture (ii) of A9, p. 8, where the size may depend on the family. A10, Theorem 3, p. 4, gives spacetimes far apart in one distance whose laws for one size are *nearly* equal. RC10 gives equality, with no claim about distance.
+
+### Completed ledger
+
+| Level | Ambiguity removed | Ambiguity left | Assumed | Source or argument |
+| --- | --- | --- | --- | --- |
+| **RL0**, complete order | See the [R1](#property-map-continuum-order-alone) and [R2](#property-map-after-phase-r2) tables | Duration, volume, metric; also conformal structure for $n=2$; also topology under one-sided distinction | RH4, a causality condition | R1, R2 |
+| **RL1**, plus a finite count | None | All of the above, and every volume | — | RS5, RC6 |
+| **RL2**, plus total volume | A constant scale | A position-dependent factor, hence duration and metric. The RB5 and RB6 cases | Finite volume, unit | RB4 and the paragraph before RC5 |
+| **RL3a**, plus volume on every Borel set | The whole conformal factor | One-sided distinction; the class of RQ11 | The measure; distinction with $n=4$, or strong causality with $n\ge2$ | A4, Theorem 1.3; RC1, RC3, RC4 |
+| **RL3b**, plus the volume of each diamond | The whole conformal factor; for $n=2$ also the smooth structure | One-sided distinction. A common constant if the unit is unknown | One number per pair; strong causality; same dimension | RC2, RC3, RC4 |
+| **RL4**, plus finitely many durations | The values listed | Metric, and unlisted durations, even with the total volume | Marks on the listed events (RH6) | RC5 |
+| RL4 with **all** durations | Everything | One-sided distinction | Same dimension, one spacetime strongly causal | A6, Theorem 3.34, proof not read; RC4 |
+| **RL5a**, one sampled order, sampling law, known density | None with certainty. Volumes of regions fixed in advance are **estimated** | Every property in the map except precedence among the listed events | Independent uniform samples; density; region or labels chosen before looking | RC7, RC8 |
+| RL5a, one **infinite** numbered sample | Everything, almost surely | Nothing in the stated classes. Outside them open | Numbering, total volume, and the class | A10, Theorem 2; A4 (RC9) |
+| **RL5b**, laws for sizes up to $K$ | At most finitely many numbers | Metric, even with order and total volume | As in the next row | RC10 |
+| RL5b, law for **every** size | Everything | The total volume, unless supplied. One-sided distinction | The inputs listed for Theorem 1.4 | A4, Theorem 1.4; RC4, RC7 |
+
+### Report under the stop condition of #353
+
+#353 asks to stop and report if a level only works because the answer was supplied. That is the case, in different degrees, at three levels.
+
+1. **RL3a and RL3b.** A metric is its conformal class together with one positive function, the volume density. Order gives the first. A volume for every Borel set *is* the second. So “order plus volume gives geometry” adds the missing function by hand. RL3b supplies the same function as limits over small diamonds. What remains to prove is the conformal theorem of R1, and in dimension 2 the smoothness in RC3.
+2. **All durations.** $d$ on all pairs already contains $\ll$ (A6, Proposition 2.24(1), p. 13) and the lengths of curves in the small.
+3. **RL5b for every size.** The laws for all $k$ are one probability law on infinite matrices. Almost every matrix drawn from it contains the order on a dense set and the volume of every diamond as a frequency. So this level holds RL0 and normalized RL3b in another form, and the total volume is a separate input.
+
+These are correct theorems. They show that the pieces of information are **equivalent**. They do not show that geometry comes from order or from finite counting. The levels that supply less (RL1, RL2, finitely many durations, one finite sample, finitely many sizes) all fail to fix the metric.
+
+### Property map: finite orders
+
+This table supersedes the finite table of the [R0 property map](#property-map), which is kept as recorded. The reading is RL0: the order on finitely many listed events. Hosts are globally hyperbolic, with RH4 supplied. By RS3 no procedure exists for an underdetermined row.
+
+**Witnesses, for every $k\ge1$.** A chain of $k$ events lies on a timelike curve of any host. So any two hosts share the reading “chain of $k$ events”.
+
+| Property | Compared by | Verdict | Pair, each with a chain of $k$ events | Origin of the information |
+| --- | --- | --- | --- | --- |
+| Causal precedence | Equality along $h$ | **Recoverable, by definition** | — | The order. It is the reading itself |
+| Light-cone structure | Host, RD7 | **Underdetermined** | Minkowski space $\mathbb R^n$ and the flat cylinder $\mathbb R\times S^1\times\mathbb R^{n-2}$. Not even homeomorphic | Not recoverable |
+| Topology | Host, RD6 | **Underdetermined** | The same pair | Not recoverable |
+| Dimension | Host | **Underdetermined** | Minkowski spaces of dimensions 2 and 3 | Not recoverable |
+| Duration | Pairs in $F$; $k\ge2$ | **Underdetermined** | One chain for $\ll$ in $(D,\eta)$ and in $(D,4\eta)$. The only order isomorphism doubles every positive duration | Not recoverable |
+| Volume | Host total, or diamonds between listed events with $k\ge2$ | **Underdetermined** | The same pair. Volumes are multiplied by $2^n$ | Not recoverable |
+| Full metric geometry | Host; placed (RD12) | **Underdetermined** | The same pair. A placed isometry would be a host isometry | Not recoverable |
+
+*The cylinder.* Its relation is the image of the Minkowski one. $t$ increases along causal curves, so it is causal. $J^+(p)\cap J^-(q)$ is the image of finitely many compact Minkowski diamonds, so it is compact.
+
+*Scope.* These pairs show that **some** finite order of each size fails to decide. That is what RD11 asks for. RB7 says more, that **every** finite order fails to decide between dimensions among strongly causal hosts, but it is provisional and its hosts are not globally hyperbolic. A finite order can still exclude a *named* host (RB8).
+
+**At the higher levels, for one finite sample.** A count adds nothing (RS5). A supplied total volume settles that one number and nothing else in the table except by assumption. A supplied density gives estimates (RC7). RC8 shows that all rows except the first stay undecided with certainty.
+
+### Finite versus continuum
+
+For each continuum verdict of R1: does it survive for one finite sample, for one growing sample, or only for the full law? *Growing* means one infinite sample with its points numbered. The last two columns also use the normalized volume built into the sampling, so they are **not** order-alone results. “Class C” means the hypotheses of A4, Theorem 1.4, or for growing samples also those of A10, Theorem 2.
+
+| Continuum verdict, from the complete order | One finite sample | One growing sample | Full law, every size |
+| --- | --- | --- | --- |
+| Precedence, by definition | Yes, on the listed events only | On the sampled events | As probabilities only. A law contains no particular events |
+| $\le$ determines $\ll$ (RA1) | **No** by a rule (RS2). For random samples the two agree almost surely (RC7), so nothing needs to be recovered | The same | The same |
+| Topology, strongly causal (RA3) | **No** (RC8, finite table) | Yes in class C (RC9). Otherwise open | Yes in class C. Otherwise open |
+| Topology and conformal structure, $n=4$, distinguishing (A2) | **No** | Yes in class C. Otherwise open | Yes in class C. Otherwise open |
+| Dimension, one-sided distinction (A3, Proposition 4) | **No** | Open here. A10, Theorem 2, prints no condition on dimension, but its proof cites the conformal theorem, which assumes equal dimension above 2 | Open here. A4 assumes equal dimension |
+| Conformal structure, strongly causal, $n\ge3$ (A8) | **No** | Yes in class C. Otherwise open | Yes in class C. Otherwise open |
+| Duration, volume, metric: *underdetermined* by order | Still underdetermined | **Changes to recoverable** in class C with the total volume supplied. This comes from sampling, not from order | The same change, for the same reason |
+| One-sided distinction: topology *underdetermined* (RB6) | Still underdetermined | Still underdetermined: $h$ of RC4 carries samples to samples with the same matrix | Still underdetermined (RC4) |
+
+No verdict other than precedence survives for one finite sample. The full law for every size is an exact distribution over infinitely many sizes. No finite observation supplies it, and RC10 shows that no finite part of it is enough.
+
+**Open problems, cited only.** Neither is attempted here.
+
+- *Bombelli's conjecture.* The conclusion of A4, Theorem 1.4, should hold for the laws **without** labels (A4, Remark 3.10, p. 14). A9, p. 8, conjecture (iii), is an earlier form: for two different geometries some finite size separates the laws of unlabeled orders. A4 calls its theorem a weak version. The remark names two obstacles: the unlabeled laws do not form a consistent family, and shuffling can destroy genericity.
+- *The* Hauptvermutung. A5, p. 19, states it: one causal set embeds faithfully at one density into two spacetimes if and only if these are approximately isometric. A5 defines *approximately isometric* only informally, as differing at scales below the density, and A4 calls the rigorous formulation open. A10 proves and refutes several precise versions, and says that they probably do not match what is expected in the field. The project adopts none of them.
+
+### Compared with RCDS-004
+
+K1 supplies condition (1) of the 1987 letter, and nothing else. Conditions (2), uniform distribution at unit density, and (3), a geometry that varies slowly on the scale of the spacing, are [informal there](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/rcds-004-preliminary-definitions.md#what-the-letter-says-by-item).
+
+| Level | Condition (1) | Condition (2) | Condition (3) |
+| --- | --- | --- | --- |
+| RL0, finite | Holds by construction in K1 | Not supplied | Not supplied |
+| RL1 | As above | **Needed** before a count means volume. K1 does not give it | Not used for the count itself |
+| RL2, RL3, RL4 | The complete order plays this role | Does not apply: volumes or durations are supplied directly, not counted | Does not apply |
+| RL5a, one finite sample | Holds for the sampled order | Replaced by an explicit sampling law, which is an **assumption** | Needed for any approximate reading of the geometry. By footnote 10 of the letter, density alone does not fix the metric without it |
+| RL5b, or an infinite sample | Holds | Built into independent uniform sampling, up to the total volume | Not used. Unlimited sample size resolves every scale |
+
+K1 never establishes a faithful embedding, and nothing here changes that. A single finite sample from uniform sampling need not satisfy condition (2) either. RC8 gives the chain positive probability in every host.
+
+### Candidates that failed or fell short in R3
+
+| Candidate | What happened |
+| --- | --- |
+| Use RB7 for the finite table | **Not needed.** Chains give witnesses with globally hyperbolic hosts that do not depend on the provisional gluing |
+| Diamond volumes to repair RB6 | **Fails.** The map of RB6 already preserves every volume and duration (RC4) |
+| Drop “equal volume” from A4, Theorem 1.4 | **Fails.** $(D,\eta)$ and $(D,4\eta)$ have the same laws (RC7) |
+| Cut “every sample size” to a finite list | **Fails** (RC10) |
+| One error bound for all intervals of a sample at once | **Not done.** It needs a stronger inequality than Chebyshev's, and no source was opened |
+| Volume from an infinite sample without numbering | **Not settled** (RQ18) |
+
+### Lookups after R3
+
+| Lookup | State |
+| --- | --- |
+| RQ5 | **Answered for the classes used.** A6, §3.7.1, p. 31, builds a measure on a manifold that need not be orientable through the oriented double cover, as a Borel measure that may be completed. A4, Lemma 2.2, p. 7, works with Borel measures. Diamond volumes together with the order determine the measure for strongly causal spacetimes of equal dimension (RC2, RC3) |
+| RQ6 | **Answered.** *Random adjacency matrix*: A4, p. 4. *Future chronocomplete*: Definition 2.8, p. 8. *Sampling law*: Eqs. (1.2) and (1.3), pp. 3–4. *Volume-preserving* has no numbered definition there. The proof on p. 3 uses it for the pushforward measure |
+| RQ7 | **Answered as far as intended.** See the open problems above. No definition is adopted |
+| RQ8 | Theorem 3.34 of A6 is used for *all* durations. Its proof was not read |
+| RQ17 (new) | A source for RC3: in dimension 2, order and diamond volumes fix a strongly causal metric |
+| RQ18 (new) | Does one infinite sampled order **without** numbering fix the volume density, given the class of A4 and the total volume? |
+| RQ19 (new) | A textbook with exact hypotheses for the binomial and Poisson variance, Chebyshev's inequality and invariance of domain. The laws themselves are sourced to A9, p. 4 |
+| RQ20 (new) | A source for RC10, or for the weaker statement that a finite list of sizes does not suffice |
+| RQ21 (new) | Does the published version of A4 differ from arXiv v1 in Theorems 1.3 and 1.4 or in the points noted above? |
+
+RQ10 to RQ16 keep the state recorded in R1 and R2.
+
+**Locators for the maintainer to confirm.** In A4: Theorem 1.3, p. 3; Eqs. (1.2) to (1.4) and Theorem 1.4, pp. 3–4; Lemma 2.2, p. 7; Definitions 2.4 to 2.9, pp. 8–9; Lemma 2.10 and Definition 2.11, p. 9; Theorem 3.3 and Corollary 3.4, p. 11; Lemma 3.7 and Corollary 3.9, p. 12; Remark 3.10, p. 14. In A5: pp. 14, 16, 18, 19. In A6: Figure 4, p. 19; Theorem 3.34, p. 30; §3.7.1, p. 31. In A7: p. 108. In A9: Eqs. (1) to (4), p. 4; pp. 7 and 8. In A10: Eq. (1), p. 2; Theorem 2, p. 3; Theorem 3, p. 4.
+
+### Claims and classification: Phase R3
+
+| Claim | Class | Limit |
+| --- | --- | --- |
+| A4, Theorems 1.3 and 1.4; A6, Theorem 3.34; A10, Theorem 2 | Results reported from the sources, attributed | A4 followed, not independently checked. The other two proofs not verified. A10 is a preprint |
+| RC1 | Restates A4, Theorem 1.3, with RA1 | Classes of R1 only |
+| RC2 | Unclassified: source pending. A small variation on A4, Theorem 1.3 | $n\ne4$ rests on A8, Lemma 19 |
+| RC3 | Unclassified: source pending (RQ17) | Local argument; needs checking |
+| RC4 | Counterexample to “volume, durations or laws repair one-sided distinction” | Inherits the provisional status of RB6 |
+| RC5, RC6 | Counterexamples to “finitely many durations fix the metric” and “a count fixes a volume” | Elementary. Expected to be standard |
+| RC7 | Standard probability with local bookkeeping | Textbook source pending (RQ19) |
+| RC8 | Local statement, elementary | About certainty, not about statistical confidence |
+| RC9 | First part: result reported from A10. Second part: read off the proof of A4 | A4 does not state it |
+| RC10 | Counterexample to “finitely many sample sizes suffice” | Local argument; needs checking (RQ20) |
+
+The arguments were worked by hand by the drafting assistant. No computation was run, no sample was drawn and nothing is independently reviewed. Only the sources listed above were consulted for overlap, so this is not a literature search, and no originality is claimed.
+
+### Acceptance items of #353
+
+| Item | Answer |
+| --- | --- |
+| Completed ledger | [Completed ledger](#completed-ledger) |
+| Finite column of the property map | [Property map: finite orders](#property-map-finite-orders). Every row is filled |
+| No finite result presented as a continuum theorem, or the reverse | [Finite versus continuum](#finite-versus-continuum) keeps four kinds of information apart |
+| Probability statements cited with exact hypotheses, or listed as open | Laws: A9, p. 4. Law theorem: A4. Elementary facts: argument given and textbook source listed as open (RQ19) |
+| Stop and report if a level only works because the answer was supplied | **Reported** for three levels [above](#report-under-the-stop-condition-of-353) |
+
+### State after Phase R3
+
+The questions of #353 are answered, with the open cases marked. #354 is not authorized and needs separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
+
 ## Revision and attribution
 
 2026-12-25 — Phase R0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #350, whose text Claude also drafted at the maintainer's request. This is not independent human review.
@@ -881,5 +1189,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 2026-12-25 — OpenAI Codex checked the reflected collar formula and clarified the two directions of the order test in RB6. RQ15 and RQ16 remain open for RB6 and RB7.
 
 2026-12-25 — At the maintainer's request Claude reviewed the whole of PR 358 and rechecked RB1 to RB8 by hand. No error was noticed in the arguments. The summaries now separate complete orders from finite observations, state the limits of the RB7 hosts, and mark the RB5 and RB6 rows as provisional, following the maintainer's corrected pull request description. No verdict changed. This is not independent human review.
+
+2026-12-25 — Phase R3 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #353, whose text Claude also drafted at the maintainer's request. Added RC1 to RC10, the completed ledger, the finite property table, the finite and continuum comparison, the report under the stop condition and lookups RQ17 to RQ21, with a note at the top and a pointer beside the R0 finite table. No earlier statement or verdict was edited. The arguments were worked by hand and no computation was run. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
