@@ -62,8 +62,8 @@ The working question is whether a structure can be described by reversible recur
 ### RCDS-004: causal orders and spacetime
 
 - **Construction.** Take finitely many events in a causal spacetime and keep their causal order.
-- **Provisional draft outcome.** The result is a locally finite partial order. The inclusion preserves and reflects the order, satisfying condition (1) of Bombelli et al. (1987).
-- **Not shown.** A faithful embedding or recovery of elapsed time from the order.
+- **Provisional draft outcome.** *Agrees.* The result is a locally finite partial order. The inclusion preserves and reflects the order, satisfying condition (1) of Bombelli et al. (1987) (E1–E4). Whether causal spacetimes cover the letter's entire setting stays an open source-reading question (convention C-3).
+- **Not shown.** A faithful embedding, sprinkling, recovery of elapsed time or other geometry from the order, and any physical reading. No novelty is claimed.
 - **Record and review.** [RCDS-004 record](docs/investigations/RCDS-004.md) · [review packet](docs/rcds-004-review-packet.md) · [independent review #187](https://github.com/cdcavell/RCDS/issues/187) (pending)
 
 The [separate expansion](docs/rcds-004-expansion-preliminary-definitions.md#short-answer-in-plain-language) asks how much geometry the order determines. Two chains can agree in order but differ in duration. Even a complete order in a strongly causal spacetime of dimension at least three leaves the local scale undetermined. The [two-dimensional example RB5](docs/rcds-004-expansion-preliminary-definitions.md#maintainer-decision-on-354) is selected but not activated. Qualified independent human review and further literature verification must precede a separate activation decision.

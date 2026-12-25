@@ -425,6 +425,8 @@ class LivingPreprintTests(unittest.TestCase):
             self.assertIn(phrase, home.split('id="rcds-004-expansion"', 1)[1].split("</div>", 1)[0])
             self.assertIn(phrase, planning)
         self.assertIn("provisional and unselected", planning)
+        self.assertIn("E5(iii)", planning)
+        self.assertIn('href="#93-negative-findings-and-controls"', planning)
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")
