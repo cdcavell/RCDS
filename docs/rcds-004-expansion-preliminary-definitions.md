@@ -18,6 +18,8 @@ No target is selected, nothing is activated, and #351 to #354 are not authorized
 
 **Phase R1 update, 2026-12-25.** The [source audit for #351](#phase-r1-source-audit-of-the-order-theorems-issue-351) reads the order theorems at their sources and fills in the continuum, order-alone part of the property map. In dimension 4, and for past and future distinguishing spacetimes, the complete order fixes the conformal structure. For strongly causal spacetimes this holds in every dimension from 3 up. #352 to #354 are not authorized.
 
+**Phase R2 update, 2026-12-25.** The [counterexamples for #352](#phase-r2-counterexamples-to-what-order-fixes-issue-352) display pairs of spacetimes with the same order and different geometry. Duration, volume and metric are underdetermined by the complete order. Duration and metric stay so when the total volume is added. In dimension 2 conformal structure is underdetermined too, and under one-sided distinction so is topology. A finite order alone excludes no dimension. #353 and #354 are not authorized.
+
 ## Question and limits
 
 **Question, from #349.** Given only the causal order of events, which geometric properties are uniquely determined, which only up to a stated equivalence, which need more information, and which stay undetermined?
@@ -457,6 +459,8 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 | Full metric geometry | Strongly causal; $n\ge2$ | Given map | **Given map refuted** | — | RA6 |
 | Duration, volume, full metric | Same | Existence | **Open.** RD11 requires a displayed pair | — | Passed to R2, items 3 to 5 of #352 |
 
+The existence rows marked *Passed to R2* are superseded by the [Phase R2 table](#property-map-after-phase-r2). They are kept as recorded.
+
 ### Answers to the questions of #351
 
 | Question | Answer |
@@ -524,6 +528,227 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 
 All five core sources were accessed. RQ11 distinguishes a missing proof for the weaker causality hypothesis from a coordinate step still to check in the strongly causal case. The dependency of #352 allows for that: R1 completed, or its gaps recorded. #352 to #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
 
+## Phase R2: counterexamples to what order fixes (issue #352)
+
+**Planning only; not independently reviewed.** Dated 2026-12-25. The maintainer instructed this phase after #351 was merged and closed. It works the candidates of [#352](https://github.com/cdcavell/RCDS/issues/352) by hand. Order means $\le$ (RD4). Input is order alone (RL0), except in RB4, which also supplies the total volume.
+
+**Result in brief.**
+
+- **Duration, volume and metric are underdetermined** by the complete order, even in globally hyperbolic spacetimes of any dimension $n\ge2$ (RB2). The pair is one bounded diamond with two scales.
+- **Adding the total volume is not enough.** Two metrics on the same diamond have the same order and the same total volume, but different longest durations (RB4).
+- **Dimension 2 really is an exception.** Two flat, globally hyperbolic regions of $1+1$ Minkowski space have isomorphic orders, but no conformal isometry exists between them (RB5). R1 had refuted only the given map.
+- **One-sided distinction is not enough for topology, even in dimension 4.** A change to Malament's example gives two future distinguishing spacetimes with isomorphic orders, one orientable and the other not (RB6). R1 had left this open.
+- **A finite order excludes no dimension on its own.** Every nonempty finite order sits inside a strongly causal spacetime of every dimension $n\ge2$ (RB7). It can exclude a *named* host: a six-event order fits in $1+2$ but not in $1+1$ Minkowski space (RB8).
+- Candidates that did not work are [kept below](#candidates-that-failed-or-fell-short).
+
+RB5, RB6 and RB7 go beyond the examples named in #352 and most need checking. No literature search was made and no novelty is claimed.
+
+### Conventions for this phase
+
+- $\eta=-dt^2+\lvert dx\rvert^2$ on $\mathbb R^n$, $n\ge2$. Its relation is $(t,x)\le(t',x')$ if and only if $t'-t\ge\lvert x'-x\rvert$, with $>$ for $\ll$ (A7, §1.11, p. 16). RCDS-004 uses the same fact as lookup L1, which is provisional there.
+- In dimension 2, $u=t+x$ and $v=t-x$. Then $\le$ means $u\le u'$ and $v\le v'$.
+- $d$ is the time separation, and *longest duration* is the supremum of $d$ over all pairs. An isometry preserves total volume and longest duration, **even if it reverses time**. So the examples do not rest on the orientation choice in RD8.
+- *Strongly causal* and *globally hyperbolic* are Definitions 3.22 (with Lemma 3.21), p. 26, and 3.70, p. 42, of A6. Globally hyperbolic means causal, with every $J^+(p)\cap J^-(q)$ compact.
+- **Convex regions.** Let $N\subseteq\mathbb R^n$ be open, convex and *causally convex* (if $a\le z\le b$ with $a,b\in N$, then $z\in N$). The straight segment between related events stays in $N$, so the order of $(N,\eta)$ is the Minkowski order restricted to $N$. Each $J^+(a)\cap J^-(b)$ is the compact Minkowski one, so $(N,\eta)$ is globally hyperbolic, and hence strongly causal.
+
+### A. The same complete order, different geometry
+
+**RB1. Invariance.** Let $\Omega>0$ be smooth. A vector is causal, or timelike, for $\Omega^2g$ exactly when it is for $g$, because $\Omega^2g(w,w)$ has the sign of $g(w,w)$ (A6, §2.2, pp. 6–7). With the time orientation kept, the causal curves are the same. So $\le$, $\ll$ and every causality condition defined from causal curves are the same, and the identity is an order isomorphism. Lengths are integrated with an extra factor $\Omega$, and volumes with $\Omega^n$.
+
+**RB2. One diamond, two scales.** Let $D=\{(t,x):\lvert t\rvert+\lvert x\rvert<1\}$, the open diamond between $(-1,0)$ and $(1,0)$. Compare $(D,\eta)$ and $(D,4\eta)$.
+
+- *Hypotheses.* $D$ is convex. It is causally convex, since it equals $I^+(-1,0)\cap I^-(1,0)$. So both spacetimes are globally hyperbolic. Every condition used in R1 holds, except a dimension condition when $n=2$.
+- *Order.* The same, by RB1.
+- *Not isometric.* The total volumes are $V$ and $2^nV$, with $0<V<\infty$.
+- *Durations.* In $(D,\eta)$ a causal curve has length at most its increase in $t$, so $d<2$. The time axis shows that the supremum is 2. In $(D,4\eta)$ it is 4. So **no** order isomorphism at all preserves $d$.
+- *Diamond volumes.* The supremum of $\mathrm{vol}(I^+(p)\cap I^-(q))$ is $V$ in one and $2^nV$ in the other. So no order isomorphism matches these volumes either.
+
+Duration, volume (total and on diamonds) and full metric geometry are therefore **underdetermined** in the sense of RD11. This does not contradict A2, Theorem 2. For $n=4$ every order isomorphism between the two is a conformal isometry.
+
+**RB3. A position-dependent factor.** Let $H=\{t<0\}\subset\mathbb R^n$. Compare $(H,\eta)$ and $(H,t^{-2}\eta)$. $H$ is convex and causally convex, so both are globally hyperbolic with the same order.
+
+- *By curvature.* Put $\tau=-\ln(-t)$. The second metric becomes $-d\tau^2+e^{2\tau}\lvert dx\rvert^2$. Its nonzero Christoffel symbols are $\Gamma^i_{\tau j}=\Gamma^i_{j\tau}=\delta^i_j$ and $\Gamma^\tau_{ij}=e^{2\tau}\delta_{ij}$. Hence $\mathrm{Ric}_{\tau\tau}=-\partial_\tau\Gamma^i_{i\tau}-\Gamma^i_{\tau j}\Gamma^j_{i\tau}=-(n-1)\ne0$. The first metric is flat. So they are not isometric.
+- *By duration, as a second check.* In $(H,\eta)$, no event $p$ has a future duration longer than $\lvert t_p\rvert$. In $(H,t^{-2}\eta)$, a vertical line has infinite length to the future (as $t\to0^-$) and to the past (as $t\to-\infty$), because $\int dt/\lvert t\rvert$ diverges at both ends. No isometry, time-reversing or not, can match these.
+
+**RB4. The same order and the same total volume.** On the diamond $D$ of RB2, let $m$ be the mean of $\lvert x\rvert^2$ for $\eta$-volume, and let
+$$g'=\Omega^2\eta,\qquad \Omega=\left(1+m-\lvert x\rvert^2\right)^{1/n},\qquad m=\frac{n(n-1)}{(n+1)(n+2)}.$$
+
+- *The mean.* With $k=n-1$ space dimensions, the slice at radius $r=\lvert x\rvert$ has length $2(1-r)$ in $t$. So $m=\int_0^1r^{k+1}(1-r)\,dr\big/\int_0^1r^{k-1}(1-r)\,dr=\frac{k(k+1)}{(k+2)(k+3)}$. For $n=2$ it is $1/6$, and for $n=4$ it is $2/5$.
+- *Allowed factor.* $\lvert x\rvert<1$ on $D$, so $\Omega^n>m>0$, and $\Omega$ is smooth.
+- *Same volume.* $\int_D\Omega^n=\int_D(1+m-\lvert x\rvert^2)=V$.
+- *Not isometric.* On the time axis $\Omega=(1+m)^{1/n}>1$. The axis has length $2(1+m)^{1/n}>2$ in $g'$, so the longest duration is more than 2. For $\eta$ it is 2.
+
+So the order together with the total volume (RL2) does not fix durations or the metric. What volume on every region would add is left to #353.
+
+### B. Finite orders
+
+**Known starting case.** [E5(iii)](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/investigations/RCDS-004.md#e5-controls) of RCDS-004 gives two two-event chains with durations 1 and 2. They have the same order and the same number of events. Both lie in one spacetime, so this is a limit on finite data and not a conformal ambiguity. It is provisional, and nothing below uses it.
+
+**RB7. Every finite order has a host of every dimension $n\ge2$.** Let $C$ be a nonempty finite order. There is a strongly causal, flat spacetime $M_C$ of dimension $n$ that contains $C$ with exactly its own order. This is condition (1) of the 1987 letter.
+
+*Construction, $n=2$.* Choose an injective $\ell:C\to\{1,\dots,N\}$ with $\ell(x)<\ell(y)$ whenever $x\prec y$. All pieces carry $-dt^2+ds^2$.
+
+1. For each $x\in C$ take an open rectangle $U_x$ with $\lvert s\rvert<1$ and $\lvert t-10\ell(x)\rvert<2$. Place the event $x$ at its center.
+2. Take one extra rectangle $U_0$ with $\lvert t-10(N+1)\rvert<2$ and no listed event.
+3. For each pair $x\prec y$, join the top of $U_x$ to the bottom of $U_y$ by a narrow vertical strip $S_{xy}$ with $10\ell(x)+1<t<10\ell(y)-1$. Overlaps have height 1 and are glued by translations in $s$ only. Also join the top of every $U_x$ to $U_0$ in the same way. Strips at one edge use intervals with disjoint closures, and strips are not glued to each other.
+
+*It is a spacetime.* There are finitely many flat pieces, $U_0$ makes the result connected, and $t$ and $\partial_t$ are globally defined. It is Hausdorff: a rectangle and a strip share only $I\times(\text{an interval of height }1)$. A boundary point of that overlap that lies in the rectangle is at the sides or the inner end. One that lies in the strip is at the other end. So the two never have the same coordinates.
+
+*It is strongly causal.* $t$ increases along every causal curve. Take an event $p$ and a coordinate box of size $r$ around it, and inside it a much smaller open diamond around $p$. A causal curve that leaves the box must raise $t$ by a fixed amount, about $r$, so it cannot return to the diamond. Inside the box the diamond is causally convex.
+
+*The order is exact.* If $x\prec y$, go from $x$ by a timelike segment to the strip $S_{xy}$, whose entry is at height more than 1 above $x$ and at a sideways distance less than 1. Then go up the strip and to $y$ in the same way. So $x\ll y$. Conversely, a causal curve can leave a rectangle only upward, through a strip. A curve from $x$ to $y\ne x$ passes through $U_x,U_{z_1},\dots,U_y$ with $x\prec z_1\prec\dots\prec y$, so $x\prec y$ by transitivity. No strip leaves $U_0$.
+
+*Higher dimensions.* Use $M_C\times(0,1)^{n-2}$ with the flat product metric, and place all events over one point of the cube. A causal curve projects to a causal curve of $M_C$, and a causal curve of $M_C$ lifts with the extra coordinates constant. The argument for strong causality is the same.
+
+*Consequences.* Each of these keeps the same finite order $C$ and gives two strongly causal hosts.
+
+| Property | Pair of hosts | Why they differ |
+| --- | --- | --- |
+| Dimension | $M_C$ in dimensions $n\ne n'$ | The numbers differ |
+| Volume, metric | $M_C$ with $g$ and with $4g$ | Total volume is finite, and is multiplied by $2^n$ |
+| Duration on pairs in $C$, if $C$ has a related pair | The same | The largest duration within $C$ is positive and finite, and it doubles |
+| Topology, light-cone structure | $M_C$, and $M_C$ without one event $z$ of $U_0$ | No causal curve between listed events enters $U_0$. Removing a point from a connected noncompact $n$-manifold raises the rank of $H_{n-1}$ by one, and the rank is finite here. So they are not homeomorphic |
+
+**RB8. What a finite order can still exclude.** Every finite order found in $1+1$ Minkowski space is also found in $1+2$, by $(t,x)\mapsto(t,x,0)$. The converse fails. Let $C_6$ have events $a_1,a_2,a_3,b_1,b_2,b_3$ and only the relations $a_i\prec b_j$ for $i\ne j$.
+
+- *In $1+2$.* Take three unit vectors $e_1,e_2,e_3$ in the plane at $120^\circ$, so that $e_1+e_2+e_3=0$. Put $a_i=(0,e_i)$ and $b_i=(\tfrac32,-e_i)$. For $i\ne j$, $\lvert -e_j-e_i\rvert=1\le\tfrac32$. For $i=j$ the distance is $2>\tfrac32$. Events at equal times are unrelated. So the order is $C_6$. The same works in every $1+k$ Minkowski space with $k\ge2$.
+- *Not in $1+1$.* For each $i$, $a_i\not\le b_i$, so $u(a_i)>u(b_i)$ or $v(a_i)>v(b_i)$. Two of the three indices use the same coordinate. Say it is $u$, with indices 1 and 2. Then $u(a_1)>u(b_1)\ge u(a_2)>u(b_2)\ge u(a_1)$, a contradiction.
+
+So $C_6$ excludes one named host. By RB7 it does **not** exclude dimension 2, since $C_6$ has a strongly causal host of dimension 2. A finite order can exclude something only after the class of hosts has been restricted, and that restriction is an input (RH1, RH4).
+
+### C. Hypotheses dropped
+
+**RB5. Dimension 2: a pair with no conformal isometry.** In light-line coordinates on $1+1$ Minkowski space let
+$$M_1=\{v>-u\},\qquad M_2=\{v>-u^3\},$$
+both with the flat metric.
+
+- *Hypotheses.* If $a\in M_i$ and $a\le b$, then $b\in M_i$, because $-u$ and $-u^3$ decrease. So $M_i$ contains the whole Minkowski set $J^+(a)\cap J^-(b)$, including the segment. As for convex regions, its order is the restricted one and it is globally hyperbolic. Only the dimension condition of A8, Lemma 19, and A2, Theorem 2, is missing.
+- *Order isomorphism.* $h(u,v)=(u^3,v)$ maps $M_2$ onto $M_1$ and preserves $\le$ both ways. It is also a homeomorphism, so the topologies agree.
+- *No conformal isometry, of either time direction.* Suppose $\Phi:M_1\to M_2$ is a diffeomorphism that is conformal. It takes null directions to null directions. By connectedness it either keeps or swaps the two families. Lines of constant $u$ or $v$ meet $M_1$ in connected sets, so $\Phi=(f(u),g(v))$ or $\Phi=(f(v),g(u))$, with $f$ and $g$ smooth and $f',g'$ never zero. Both coordinates take all real values on $M_2$, so $f$ and $g$ map $\mathbb R$ onto $\mathbb R$.
+  - *Kept.* Since $f\times g$ is injective on $\mathbb R^2$ and takes $M_1$ exactly onto $M_2$, we have $v>-u$ if and only if $g(v)>-f(u)^3$. For fixed $u$ this forces $g$ to increase and $g(-u)=-f(u)^3$ for every $u$. Differentiate at a zero $u_0$ of $f$: $-g'(-u_0)=-3f(u_0)^2f'(u_0)=0$. This contradicts $g'\ne0$.
+  - *Swapped.* The same argument gives $g(-v)=-f(v)^3$ for every $v$, with the same contradiction.
+
+So for strongly causal spacetimes of dimension 2, light-cone structure up to RD7 is **underdetermined**, although topology is recoverable (RA3). The order sees the edge of the region only up to a continuous relabeling of each light-line coordinate. Smoothness is what it misses.
+
+**RB6. One-sided distinction: a pair with different topology.** This changes the example of Malament (A2, p. 1402, Fig. 1). The metric is his, and so is the reason that all of the past precedes the upper part. The regluing and the pair are local.
+
+*Pieces.* Let $c(t)=(\cosh t-1)^2$ and $g_0=c\,(dt^2-dx^2)+dt\,dx$, with timelike vectors positive, as in the source. In the direction $dx/dt=s$ its value is $c+s-cs^2$. For $t\ne0$ this is positive for $0\le s\le1/c$. The field $\partial_t+\partial_x$ has value 1 everywhere, and it fixes the time orientation. Along causal curves $t$ never decreases, and along timelike curves it increases strictly.
+
+- *Lower part* $P$: the cylinder $x\sim x+2$ with $t<0$.
+- *Upper part* $W$: all $(t,x)$ with $t\ge0$ and $0<x<3$, where $x$ must lie in $(0,1)\cup(2,3)$ while $t\le1$. It is one sheet standing on two legs.
+
+For $n\ge3$ use $P\times\mathbb R^k$ and $W\times\mathbb R^k$ with $k=n-2$ and metric $g_0-\lvert dy\rvert^2$. Attach the edge $t=0$ of the legs to the top of the cylinder, by $x\mapsto x$ on the first leg and $x\mapsto x-1$ on the second. The metric does not depend on $x$, so the result is a smooth spacetime. It is Hausdorff, because $P$ has no events at $t=0$ and the closed half-lines above $x=0$ and $x=1$ are absent. There are two versions:
+
+- $X$: both legs are attached with $y\mapsto y$;
+- $X'$: the second leg is attached with $y_1\mapsto-y_1$. This also preserves the metric.
+
+*Order.* Let $h:X\to X'$ be the identity on $P\times\mathbb R^k$ and on $W\times\mathbb R^k$.
+
+1. Since $t$ never decreases, a causal curve between two events of the lower part stays there, and one that starts in the upper part stays there. So these relations do not depend on the gluing.
+2. Let $p$ be in the lower part and $w$ in the upper part. If $p\le w$, the curve crosses the edge, so some edge event is $\le w$. Conversely, every lower event precedes **every** edge event $e=(0,x_0,y_0)$. Near $t=0$ we have $c\approx t^4/4$. Speeds up to $1/c$ are allowed, and $\int dt/c$ diverges at $t=0$, so a timelike curve can go around the cylinder and reach any $x$ before $t=0$. At speed $s=1/(2c)$ the length element is $\sqrt{c+1/(4c)}\,dt\ge dt/(2\sqrt c)$, whose integral also diverges. So the curve can first collect any length $L$, then reach $x_0-\varepsilon$ at $t=-\varepsilon$, and finish along $dx=dt$, where the value of $g_0$ is 1. With $L$ greater than the distance to be covered in $y$, it lifts to a timelike curve that reaches $e$.
+3. Hence $p\le w$ if and only if some edge event is $\le w$ within the upper part. This does not depend on the gluing.
+
+So $h$ preserves $\le$ both ways. The same three steps work for $\ll$.
+
+*Causality.* A closed causal curve would have constant $t$. This is possible only at $t=0$, where $x$ increases inside an open interval, so it cannot close. Both spacetimes are therefore causal.
+
+- *Future distinguishing.* Suppose $I^+(a)=I^+(b)$. Each of $a,b$ is a limit of its own future, hence of the other's, so $t_a=t_b=T$. If $T\ne0$, speeds in $x$ and $y$ are bounded near $T$, so the only event at height $T$ in the closure of $I^+(a)$ is $a$, and $b=a$. If $T=0$, curves from $a$ stay in its leg for $t\le1$, and $x\ge x_a-\int_0^tc$ along them. So $b$ is in the same leg with $x_b\ge x_a$, and by symmetry $x_b=x_a$. For $y$: a curve from $a$ that rises by $\Delta t$ and moves by $\Delta x$ changes $y$ by at most $\int\sqrt{c+s}\,dt\le\sqrt{\Delta t\,(\int c\,dt+\Delta x)}$, which tends to 0 as $\Delta t,\Delta x\to0$. So $b=a$.
+- *Not past distinguishing.* Every edge event has the whole lower part as its chronological past.
+
+*Not homeomorphic.* Cover each spacetime by the lower part and the upper part with its legs extended slightly below $t=0$. Both are connected and orientable, and they overlap in two connected pieces, one for each leg. In $X$ the two gluings have the same orientation sign, so $X$ is orientable. In $X'$ the signs are opposite, so $X'$ is not. A spacetime need not be orientable (Definitions 2.1 and 2.5 of A6 ask only for time orientation).
+
+*Dimension 2.* There is no $y$ to reflect. Use a cylinder $x\sim x+4$ and **two** copies of $W$. In $Y$ the first copy stands on $(0,1)$ and $(1,2)$, and the second on $(2,3)$ and $(3,4)$. In $Y'$ the first stands on $(0,1)$ and $(2,3)$, and the second on $(1,2)$ and $(3,4)$. The order argument is unchanged. $Y$ embeds in the plane, as an annulus with two separate handles outside it, so every simple closed curve in $Y$ separates it. In $Y'$ the handles interlock. A loop through one copy of $W$ and a loop through the other can be drawn to cross exactly once, so neither separates. Hence $Y$ and $Y'$ are not homeomorphic.
+
+So for future distinguishing spacetimes, topology and light-cone structure are **underdetermined** in every dimension $n\ge2$. Reversing time gives the same for past distinguishing ones. Only the past condition of A2, Theorem 2, is missing for $n=4$. Dimension is still recoverable for this class (A3, Proposition 4), and the pair agrees with that.
+
+**The torus, for comparison.** In [E5(i)](https://github.com/cdcavell/RCDS/blob/c28da75dc055923b0b2da36c9bc600bb4aa7476b/docs/investigations/RCDS-004.md#e5-controls) every event of the flat torus precedes every other. The same argument works for the flat torus of dimension 3. Both relations relate all pairs, and both sets have the cardinality of $\mathbb R$, so *any* bijection is an isomorphism. Even dimension is lost. These spacetimes are not causal, so they lie outside RD3 and outside the property map. This inherits the provisional status of E5(i).
+
+### Witness table
+
+| Label | Pair | Order isomorphism | Property that differs | Why it differs | Hypotheses met | Dropped or missing | Origin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RB2 | $(D,\eta)$, $(D,4\eta)$ | Identity | Duration, volume, metric | Volumes $V$ and $2^nV$; longest durations 2 and 4 | Globally hyperbolic, $n\ge2$ | None. The theorems never promised these | Candidate of #352 |
+| RB3 | $(H,\eta)$, $(H,t^{-2}\eta)$ | Identity | Metric, duration | Flat and not flat | Globally hyperbolic, $n\ge2$ | None | Local choice for item 4 |
+| RB4 | $(D,\eta)$, $(D,\Omega^2\eta)$ | Identity | Metric, duration | Longest duration 2 and more than 2 | Globally hyperbolic, equal total volume | Volume on regions | Local |
+| RB5 | $\{v>-u\}$, $\{v>-u^3\}$ | $(u^3,v)$ | Conformal structure | A smooth map with nonzero derivative cannot straighten the edge | Globally hyperbolic | Dimension at least 3 | Local, from item 9 |
+| RB6 | $X$, $X'$; $Y$, $Y'$ | Identity on each part | Topology, conformal structure | Orientable and not; planar and not | Future distinguishing, $n\ge2$ | Past distinguishing | Changed from A2, p. 1402 |
+| RB7 | Hosts of one finite order | Identity on $C$ | All seven properties except precedence | Table in RB7 | Strongly causal, $n\ge2$ | Completeness: only finitely many events | Local |
+
+### Positive controls
+
+Cases where the order does decide, so that the method is not one that finds a difference everywhere.
+
+1. **$1+1$ and $1+2$ Minkowski space have non-isomorphic orders.** An isomorphism would carry a copy of $C_6$ into $1+1$ Minkowski space, against RB8. This is a local check of one case of dimension recovery (A3, Proposition 4).
+2. **RB2 in dimension 4.** The scale is lost, but by A2, Theorem 2, with RA1, every order isomorphism between the two diamonds is a smooth conformal isometry. Dimension, topology and light-cone structure are kept.
+3. **RB5.** Topology is kept, as RA3 requires.
+
+### Property map after Phase R2
+
+These rows supersede the matching **existence** rows of the [R1 table](#property-map-continuum-order-alone), which is kept as recorded. All other R1 rows stand. The input is RL0 except in the last row. RH4 is supplied throughout. *Underdetermined* is used as in RD11, with the pair displayed.
+
+| Property | Class of spacetimes | Claim | Verdict | Evidence |
+| --- | --- | --- | --- | --- |
+| Topology | Future (or past) distinguishing only; every $n\ge2$ | Existence | **Underdetermined** | RB6 |
+| Light-cone structure (RD7) | Strongly causal, also globally hyperbolic; $n=2$ | Existence | **Underdetermined** | RB5 |
+| Light-cone structure (RD7) | Future (or past) distinguishing only; every $n\ge2$ | Existence | **Underdetermined** | RB6 |
+| Duration | Strongly causal, also globally hyperbolic; every $n\ge2$ | Existence | **Underdetermined** | RB2 |
+| Volume, on diamonds and in total | Same | Existence | **Underdetermined** | RB2 |
+| Full metric geometry (RD8) | Same | Existence | **Underdetermined** | RB2, RB3 |
+| Duration, full metric geometry | Same, with total volume supplied (**RL2**) | Existence | **Underdetermined** | RB4 |
+
+By RS4 an underdetermined verdict survives when the class is enlarged. So the RB6 and RB2 rows also hold for all causal spacetimes. The *procedure* rows and the light-cone row for spacetimes that are past and future distinguishing but not strongly causal (RQ11) stay **open**.
+
+**Finite table.** RB7 supplies a displayed pair for each property except precedence, for host comparisons and, for duration, on pairs in $C$. The finite table of R0 is left as recorded, because #353 is the phase that fills it.
+
+### Candidates that failed or fell short
+
+| Candidate | What happened |
+| --- | --- |
+| Minkowski space with $\eta$ and with $\lambda^2\eta$ | **Fails.** $x\mapsto\lambda x$ is an isometry from $(\mathbb R^n,\lambda^2\eta)$ to $(\mathbb R^n,\eta)$. It is the same geometry with other labels |
+| $(u,v)\mapsto(u^3,v)$ on all of $1+1$ Minkowski space (item 9) | Defeats the given map only (RA4). The space is the same on both sides. Moving the cube into the *edge* of a region gave RB5 |
+| Malament's example as printed (item 10) | Defeats the given map only (RA5). Again one spacetime |
+| Exchanging plain slabs of equal width in that example | **Fails.** It gives the same spacetime back. The upper part needs pieces with two legs |
+| The pair $Y,Y'$ times $\mathbb R^k$ for higher dimensions | **Not used.** No topological difference was shown after taking the product. The reflected gluing in RB6 replaces it |
+| $C_6$ as an order that excludes dimension 2 | **Fails.** It excludes $1+1$ Minkowski space only (RB7, RB8) |
+
+**Not found or not attempted.** Two causal spacetimes of *different dimension* with isomorphic orders, when neither side condition holds, were not looked for. No pair was found for the open light-cone row of RQ11, and none was sought.
+
+### Lookups after R2
+
+| Lookup | State |
+| --- | --- |
+| RQ14 (new) | A source for RB5: conformal classes of simply connected Lorentzian surfaces, and whether order alone separates them |
+| RQ15 (new) | A source for RB6: a displayed pair showing that one-sided distinction does not fix topology |
+| RQ16 (new) | A source for RB7: finite orders induced in two-dimensional spacetimes. Also for the exclusion in RB8, which is expected to be standard |
+
+RQ5 to RQ7 still belong to #353. RQ10 and the R1 locators still wait for the maintainer. **New locators to confirm:** in A6, Lemma 3.21 and Definition 3.22, p. 26, and Definition 3.70, p. 42; in A7, §1.11, p. 16, for the Minkowski relation. The metric on p. 1402 of A2 was read again on the page image and agrees with R1.
+
+### Claims and classification: Phase R2
+
+| Claim | Class | Limit |
+| --- | --- | --- |
+| RB1 | Established result (A6, §2.2) | Source proof not checked; the short reason is given |
+| RB2, RB3, RB4 | Counterexamples to “order fixes duration, volume or metric”, and RB4 to the same with total volume added | Elementary. Expected to be standard |
+| RB5 | Counterexample to “isomorphic orders imply conformally isometric” in dimension 2 | Not a counterexample to the theorems read with proofs in R1 (A2, Theorem 2; A8, Lemma 19), which exclude dimension 2. Like RA4, it rules out reading A7, Theorems 4.63 and 4.64, in dimension 2. Source pending (RQ14) |
+| RB6 | Counterexample to the same statement, and to its topological form, with one-sided distinction | The hypothesis of A2, Theorem 2, is not met. Based on A2, p. 1402. Source pending (RQ15) |
+| RB7 | Unclassified: source pending (RQ16) | Local construction. The hosts are artificial and no physical meaning is claimed |
+| RB8 | Counterexample to “every finite order in $1+2$ Minkowski space occurs in $1+1$”. Source pending (RQ16) | About two named hosts, not about dimension |
+
+The arguments were worked by hand by the drafting assistant. No computation was run and nothing is independently reviewed. No originality is claimed for any item.
+
+### Acceptance items of #352
+
+| Item | Answer |
+| --- | --- |
+| Witness table | [Witness table](#witness-table) |
+| A positive control | [Positive controls](#positive-controls), three |
+| Classified, with “counterexample” only where the hypotheses hold and the conclusion fails | [Claims and classification: Phase R2](#claims-and-classification-phase-r2). Each names the statement it defeats |
+| No code or sweeps; long arguments recorded as open | None was run. No argument was left out for length |
+
+### State after Phase R2
+
+Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
+
 ## Revision and attribution
 
 2026-12-25 — Phase R0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #350, whose text Claude also drafted at the maintainer's request. This is not independent human review.
@@ -539,5 +764,7 @@ All five core sources were accessed. RQ11 distinguishes a missing proof for the 
 2026-12-25 — The maintainer supplied Hawking (2014). Claude read the passages listed for A8 and changed one verdict before merge: the light-cone row for dimension 3 or more is split, and is positive for strongly causal spacetimes. The rest of that row stays open. This is not independent human review.
 
 2026-12-25 — OpenAI Codex checked the supplied A8 checksum and the definitions and coordinate step on pp. 57 and 64–65. The verdict relies on the stated lemma. The proof coverage qualification in RQ11 is not independent review.
+
+2026-12-25 — Phase R2 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #352, whose text Claude also drafted at the maintainer's request. Added RB1 to RB8, the witness table, the superseding property rows, the failed candidates and lookups RQ14 to RQ16, with pointers at the top and beside the R1 table. No R0 or R1 statement or verdict was edited. The arguments were worked by hand and no computation was run. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
