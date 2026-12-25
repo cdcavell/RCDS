@@ -977,7 +977,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 **Result in brief.**
 
 - **Five questions, not one ladder.** Knowing the last event does not always give the start, and knowing the start does not always give the history. For some rules and starts the questions do coincide ([IR1, IR2](#five-questions-and-how-they-are-related)).
-- **Start up to renaming.** For deletion of a single pair (RD), the start is recoverable up to renaming exactly when the final order has one incomparable pair (IR3).
+- **Start up to renaming.** For RD with unrestricted starts and at least one promised step, the start is recoverable up to renaming exactly when the final order has one incomparable pair (IR3).
 - **Summaries are weak evidence.** Ten common summaries taken together can miss which of two deletions was made from one known start (IR5).
 - **Type and view can each win.** For one deletion from a total order, a marked maximum can locate the deleted pair where the isomorphism type cannot. After several deletions, the type gives their number where the view may not (IR6, IR7).
 - **Rewiring.** With unrestricted starts and the promise of a step, no final state fixes the named start, and no function of the state is certain to have changed (IR8).
@@ -987,7 +987,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 
 Rules, readings, the promise and *suitable pair* are those of the earlier phases. An order is written by its covering pairs. *Type* is the isomorphism class, and *view* is the pointed reading $O_h$. All statements are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
 
-A *summary* is a function $J$ of the isomorphism type. Reading only $J(S')$ is a further, coarser access than those in TD8. The candidates are the numbers of related pairs, covering pairs, order ideals (sets containing everything below their members, the empty set included) and components of the cover graph; the height (elements in a longest chain); the width (elements in a largest antichain); the number of automorphisms; the *profile*, which lists for each element how many elements are below and above it, without names; and the spectra of the comparability graph and of the undirected cover graph. The *comparability graph* joins two elements when they are related.
+A *summary* is a function $J$ of the isomorphism type. Reading only $J(S')$ is a function of the full type. Its relation to a pointed view depends on the summary and domain. The candidates are the numbers of related pairs, covering pairs, order ideals (sets containing everything below their members, the empty set included) and components of the cover graph; the height (elements in a longest chain); the width (elements in a largest antichain); the number of automorphisms; the *profile*, which lists for each element how many elements are below and above it, without names; and the adjacency spectra (with multiplicities) of the comparability graph and of the undirected cover graph. The *comparability graph* joins two elements when they are related.
 
 ### Five questions and how they are related
 
@@ -1001,21 +1001,23 @@ At an attainable reading $v$, with declared $O$ and any declared promise:
 | Q4. What was the start? | Every compatible history has the same start |
 | Q5. What was the history? | Exactly one history is compatible |
 
-With names hidden, “the same” in Q3 to Q5 means up to renaming, as in Phase E2. A named answer and an answer up to renaming are different achievements.
+With names hidden, “the same” in Q3 to Q5 means up to renaming, as in Phase E2. For Q3 the named target is the token alone. The unnamed target is the type of the immediate predecessor together with its token (UH1). These targets need not determine each other. For Q5 a single renaming must carry the entire history. Q1 counts even a wait, unlike the order-change predicate in SH7.
 
 **IR1, what follows from what.**
 
-1. *Finer readings.* If a reading $\beta$ is a function of $\alpha$ and a question is answered at $\beta(S')$, then the same question is answered at $\alpha(S')$. The set of compatible histories can only shrink. Type and view are both functions of the labeled state. Neither is a function of the other.
-2. *Implications.* Q5 gives Q4 and settles whether a step occurred. Q2 and either form of Q3 give Q1.
-3. *No others in general.* The table gives a witness for each failure.
+1. *Finer readings.* If a reading $\beta$ is a function of $\alpha$ and a question is answered at $\beta(S')$, then the same question is answered at $\alpha(S')$. The set of compatible histories can only shrink. Keep the target, domain and promises fixed. In particular, this does not turn an event type into a named token (UH1). Type and view are both functions of the labeled state. Neither determines the other in general. With $h$ fixed, $\{ah\}$ and $\{ha\}$ have the same type and different views, while $\{ab\}$ and $\{\}$ on $a,b,h$ have the same view and different types.
+2. *Implications.* Q5 gives Q4 and settles whether a step occurred. If the unique history is nonempty, it also gives the last event. Q2 and either form of Q3 give Q1.
+3. *No others in general.* For Q3 use the last token in the table. Q1 and Q2 are affirmative predicates, so knowing that no step occurred does not satisfy Q1.
 
 | Claim that fails | Witness, labeled final state |
 | --- | --- |
 | Q1 gives Q2 | RW on three elements, $O$ containing only $\{ab\}$, final $\{ac\}$. A step is certain, and every summary is unchanged because the type is |
 | Q2 gives Q3 | CD on two elements, unrestricted starts, promise, final $\{\}$. The number of related pairs fell, and the last token was $(a,b)$ or $(b,a)$ |
-| Q3 gives Q4 | RD, $O$ containing $\{ab,bc\}$ and $\{ab,ac\}$, final $\{ab\}$. The last token was $(a,c)$ from either start |
+| Q3 gives Q4 | RD, $O$ consisting only of $\{ab,bc\}$ and $\{ab,ac\}$, final $\{ab\}$. The last token was $(a,c)$ from either start |
 | Q4 gives Q5 | CD, $O$ containing only $\{ab,cd\}$, final $\{\}$. Two orders of deletion fit |
 | Q4 gives Q1 | Any rule, $O$ containing only $S$, final $S$. The start is known and the empty history fits |
+
+The two-element CD witness for Q2 also refutes Q1 or Q2 implying Q3, Q4 or Q5: either orientation is a possible start. The RD witness for Q3 also rules out Q5. Its two possible immediate predecessors have different types, so knowing the named token does not even fix the event type. Conversely, UH1 gives a type without a named token. For Q3 without Q2, take RW on two elements with the promise and result $\{ab\}$. The last token must be $ba\to ab$, yet a round trip from the result preserves every summary. Finally, CD from the sole start $\{\}$ has only the empty history. Thus even Q5 with Q4 need not give Q1, Q2 or a last token without the promise.
 
 **IR2, when the questions coincide.** Use the labeled final state and the promise.
 
@@ -1061,7 +1063,7 @@ This is stronger than recovering the event type, which UH1 allows for more resul
 
 **A partial step count.** If the starting height is supplied, a longest chain cut by $k$ CD steps leaves a piece with at least $h(S_0)/(k+1)$ elements. So $k\ge h(S_0)/h(S')-1$. Under RD, $k$ is at least the fall in height and at least the rise in width. These are bounds from supplied values, not records of events.
 
-**A spectrum that says nothing.** The matrix of the strict order itself, not made symmetric, has only the eigenvalue zero, because no chain of relations leads from an element back to itself. It is the same for every order on $U$. A decoder reading it learns only $\lvert U\rvert$.
+**A spectrum that says nothing.** The matrix of the strict order itself, not made symmetric, has only the eigenvalue zero, because no chain of relations leads from an element back to itself. Only the spectrum is constant across orders on $U$. Reading that spectrum reveals only $\lvert U\rvert$.
 
 **IR5, collisions.** A summary *distinguishes* two types when its values differ.
 
@@ -1099,14 +1101,14 @@ So “several invariants agree” does not mean “the same event”. Here the s
 
 The view from the maximum recovers the CD event where the type does not. This does not contradict UH5, which has unrestricted starts. The mark is itself supplied information: it says which end of the chain is the top. For the cover spectrum, reversal shows that at most the unordered pair is fixed. For CD it is fixed, because the largest eigenvalue of a path grows with its length. For RD this was only computed, for $n\le7$.
 
-**IR7, several deletions from a total order.** Let $O$ be the total orders on $n\ge2$ elements under CD, with any number of steps and no promise. Take the event types up to renaming.
+**IR7, several deletions from a total order.** Let $O$ be the total orders on $n\ge2$ elements under CD, with any number of steps and no promise. Number positions in the original chain from the bottom. Positions refer to that start throughout, even after cuts. They are not the event types of UH1.
 
 1. *From the type.* The final order is a set of disjoint chains. The number of steps is the number of chains minus one. The set of deleted positions is recoverable exactly when all chains have the same length. The whole history is recoverable exactly when there was no step, or one step that left two equal chains.
 2. *From the view of the maximum $h$ of the start.* Let the view have $s$ elements. If $s=n$, nothing happened. If $s<n$, the pair at position $n-s$ was certainly deleted. The number of steps can be anything from $1$ to $n-s$. The whole history is recoverable exactly when $s\ge n-1$.
 
 *Argument.* Deleting positions cuts the chain into consecutive pieces, and any set of positions may be cut in any order. Part 1: the type gives the lengths of the pieces but not their arrangement, which is unique exactly when the lengths agree. Two or more cuts can be made in different orders, which are not isomorphic histories, because a total order has no nontrivial automorphism. Part 2: the view is the top piece. Its lower end is the cut at $n-s$, there is no cut above it, and the $n-s-1$ positions below it are free.
 
-In part 2 the weaker form of Q3 is answered for every $s<n$: each compatible history contains the deletion at position $n-s$. The number of steps, and so the whole history, stays open when $s\le n-2$. The type answers the number and may leave the positions open. For $n=3$, the type of $\{bc\}$ gives one step at an unknown end, and the view from $c$ gives that step exactly. The type of $\{\}$ gives two steps, while the view from $c$ allows one or two.
+In part 2 the weaker form of Q3 is answered for every $s<n$. Each compatible history deletes the original pair at position $n-s$. At that step the upper endpoint has exactly $s$ elements at or above it, including itself, because no cut occurs higher up. This gives a class defined on the immediate predecessor and token. The exact event type can still vary. On $a\prec b\prec h$, deleting $bh$ directly or after $ab$ cuts the same original position and leaves the same singleton view, but the immediate predecessors have different cover counts. The number of steps, and so the whole history, stays open when $s\le n-2$. The type answers the number and may leave the positions open. For $n=3$, the type of $\{bc\}$ gives one step at an unknown end, and the view from $c$ gives that step exactly. The type of $\{\}$ gives two steps, while the view from $c$ allows one or two.
 
 ### Rewiring
 
@@ -1118,7 +1120,7 @@ In part 2 the weaker form of Q3 is answered for every $s<n$: each compatible his
 
 *Argument.* By RH5 some cover-preserving token at $R$ leads to an order $R'\ne R$, and its reverse leads back. So $R'$ in one step and $R$ in two steps are both possible starts. In the second history nothing differs between start and end. For part 3, one covering pair can only come from one covering pair (RH4), and all such orders are isomorphic. For two covering pairs, every order with two or more is a start (RH4), and on three elements these already include $\{ab,bc\}$ and $\{ab,ac\}$.
 
-For three or more covering pairs the question up to renaming was not settled in general. The enumeration found no recoverable start on at most five elements.
+For three or more covering pairs the question up to renaming was not settled in general. For results with at least three covers, the enumeration found no recoverable start type on at most five elements.
 
 ### Recovery matrix: final reading only
 
@@ -1142,7 +1144,9 @@ Unrestricted starts throughout. Q2 to Q5 assume the promise of at least one step
 
 ### Recovery matrix: readings before and after
 
-Both readings are of the same kind and are declared inputs, with no promise and unrestricted starts. The start itself is then supplied for labeled readings, so Q4 is not a question there.
+Both readings are of the same kind and are declared inputs, with no promise and unrestricted starts. For Q4, the first labeled reading supplies the start and the first type supplies its type. A full initial view also supplies the type. Two partial views need not do so: on $a,b,h$, either $\{\}$ or $\{ab\}$ with no steps shows $h$ alone twice under all three rules.
+
+For Q2, labeled or type readings give both values of every summary directly. With views alone even a change in the number of related pairs can be ambiguous. With $h$ isolated, deleting $ab$ from $\{ab\}$ under CD or RD is invisible, as is rewiring $bc\to ac$ from $\{ab,bc\}$ under RW. Each lowers the relation count and gives the same two views as doing nothing. For Q5, the named schedule together with the labeled start determines the history. Ambiguity even with labeled endpoints (TC2) persists up to renaming whenever the histories cannot be matched by a symmetry of the start, for example the two orders of CD cuts in IR7.
 
 | Question | Readings | CD | RD | RW |
 | --- | --- | --- | --- | --- |
@@ -1166,7 +1170,7 @@ Both readings are of the same kind and are declared inputs, with no promise and 
 | A summary can locate one deletion | Profile, for RD from a total order | All ten together: $S$ minus $dg$ or $af$ (IR5) |
 | A final type can give the number of steps | CD from total orders (IR7) | Unrestricted starts: UH2, UH3 |
 | The start can be recovered | RD with one incomparable pair, up to renaming (IR3) | RW, by name (IR8); RD, by name (TS5) |
-| A structure “remembers” | Only in the sense of these rows: a declared rule, starts, promise and reading | The same final order with $O=\Sigma$ and no promise shows nothing (TS1) |
+| A structure “remembers” | Only in the sense of these rows: a declared rule, starts, promise and reading | With $O=\Sigma$ and no promise the final order cannot establish that a step occurred (TS1) |
 
 ### Boundary to RCDS-006, review #315 and physical horizons
 
@@ -1222,7 +1226,7 @@ IR1: a question answered at a coarse reading and not at a finer one, or a failed
 
 - None of the reopening conditions suggested in Phase E1 is met. No source characterizing orders by their suitable pairs was found. IR7 reads several steps from a final type, but only from a restricted start, and what it reads is a count and a set of lengths. The question was not revised.
 - Every positive entry uses a declared rule and at least one of a restricted start, a promise or a supplied earlier reading. “Structure remembers its past” is not supported without them.
-- IR3 is an exact condition, but a narrow one: RD reveals its start only when the final order is one pair short of total.
+- IR3 is an exact condition, but a narrow one: with unrestricted starts and the promise, RD reveals the start type exactly when the final order is one pair short of total.
 
 **Still open.** Whether, for CD, a start recoverable up to renaming always gives the event type; whether an RW result on three or more elements can fix its last event or, with three or more covering pairs, its start up to renaming; and views under SD and MD. None is proposed as further work.
 
@@ -1267,5 +1271,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E4 interpretation](https://github.com/cdcavell/RCDS/blob/5f1beca8448301de5ba47cc49fd898094c74bc5d/docs/rcds-013-expansion-preliminary-definitions.md) where it conflated labeled prediction with TD4 or treated reversibility as weaker than recovery. Added a budget-one counterexample by hand and qualified the use of UH3 with reset memory. C0 is unchanged.
 
 - 2026-12-24 (Phase E5, issue #324, planning only): Added IR1 to IR8, the behaviour of ten summaries, two recovery matrices, the witness table, a bounded source check and the assessment. No earlier definition, statement, control or decision was changed. The scope comes from #324, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E5 wording](https://github.com/cdcavell/RCDS/blob/349cecb0c17ec4d208679e124301f6e948d6402e/docs/rcds-013-expansion-preliminary-definitions.md) on summary access and original cut positions. Clarified the recovery targets, supplied missing implication witnesses and expanded the pre/post comparison by hand. C0 is unchanged.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
