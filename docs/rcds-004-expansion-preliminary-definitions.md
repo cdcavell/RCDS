@@ -18,7 +18,7 @@ No target is selected, nothing is activated, and #351 to #354 are not authorized
 
 **Phase R1 update, 2026-12-25.** The [source audit for #351](#phase-r1-source-audit-of-the-order-theorems-issue-351) reads the order theorems at their sources and fills in the continuum, order-alone part of the property map. In dimension 4, and for past and future distinguishing spacetimes, the complete order fixes the conformal structure. For strongly causal spacetimes this holds in every dimension from 3 up. #352 to #354 are not authorized.
 
-**Phase R2 update, 2026-12-25.** The [counterexamples for #352](#phase-r2-counterexamples-to-what-order-fixes-issue-352) display pairs of spacetimes with the same order and different geometry. Duration, volume and metric are underdetermined by the complete order. Duration and metric stay so when the total volume is added. In dimension 2 conformal structure is underdetermined too, and under one-sided distinction so is topology. A finite order alone excludes no dimension. #353 and #354 are not authorized.
+**Phase R2 update, 2026-12-25.** The [counterexamples for #352](#phase-r2-counterexamples-to-what-order-fixes-issue-352) display pairs of spacetimes with the same order and different geometry. Duration, volume and metric are underdetermined by the complete order. Duration and metric stay so when the total volume is added. In dimension 2 conformal structure is underdetermined too, and under one-sided distinction so is topology. These concern complete orders. Separately, a finite order alone excludes no dimension, by a provisional construction of hosts that are not globally hyperbolic. The arguments are local and not independently reviewed. #353 and #354 are not authorized.
 
 ## Question and limits
 
@@ -532,13 +532,13 @@ All five core sources were accessed. RQ11 distinguishes a missing proof for the 
 
 **Planning only; not independently reviewed.** Dated 2026-12-25. The maintainer instructed this phase after #351 was merged and closed. It works the candidates of [#352](https://github.com/cdcavell/RCDS/issues/352) by hand. Order means $\le$ (RD4). Input is order alone (RL0), except in RB4, which also supplies the total volume.
 
-**Result in brief.**
+**Result in brief.** RB2 to RB6 compare spacetimes whose **complete** orders are isomorphic. RB7 and RB8 compare only the order induced on **finitely many events**. Agreement there does not imply that the complete orders of the hosts agree.
 
 - **Duration, volume and metric are underdetermined** by the complete order, even in globally hyperbolic spacetimes of any dimension $n\ge2$ (RB2). The pair is one bounded diamond with two scales.
 - **Adding the total volume is not enough.** Two metrics on the same diamond have the same order and the same total volume, but different longest durations (RB4).
 - **Dimension 2 really is an exception.** Two flat, globally hyperbolic regions of $1+1$ Minkowski space have isomorphic orders, but no conformal isometry exists between them (RB5). R1 had refuted only the given map.
 - **One-sided distinction is not enough for topology, even in dimension 4.** A change to Malament's example gives two future distinguishing spacetimes with isomorphic orders, one orientable and the other not (RB6). R1 had left this open.
-- **A finite order excludes no dimension on its own.** Every nonempty finite order sits inside a strongly causal spacetime of every dimension $n\ge2$ (RB7). It can exclude a *named* host: a six-event order fits in $1+2$ but not in $1+1$ Minkowski space (RB8).
+- **A finite order excludes no dimension on its own.** Every nonempty finite order sits inside a strongly causal spacetime of every dimension $n\ge2$ (RB7). The host is built to fit the order and is not globally hyperbolic, and the construction awaits a specialist audit. A finite order can exclude a *named* host: a six-event order fits in $1+2$ but not in $1+1$ Minkowski space (RB8).
 - Candidates that did not work are [kept below](#candidates-that-failed-or-fell-short).
 
 RB5, RB6 and RB7 go beyond the examples named in #352 and most need checking. The [bounded source check](#lookups-after-r2) leaves the three constructions open for attribution, and no novelty is claimed.
@@ -696,7 +696,7 @@ Cases where the order does decide, so that the method is not one that finds a di
 
 ### Property map after Phase R2
 
-These rows supersede the matching **existence** rows of the [R1 table](#property-map-continuum-order-alone), which is kept as recorded. The corresponding procedure claims are also resolved below. Other R1 rows stand. The input is RL0 except in the last row. RH4 is supplied throughout. *Underdetermined* is used as in RD11, with the pair displayed.
+These rows supersede the matching **existence** rows of the [R1 table](#property-map-continuum-order-alone), which is kept as recorded. The corresponding procedure claims are also resolved below. Other R1 rows stand. The input is RL0 except in the last row. RH4 is supplied throughout. *Underdetermined* is used as in RD11, with the pair displayed. The rows that cite RB5 or RB6 rest on local arguments that are not independently reviewed and have no located source (RQ14, RQ15). They are provisional in that sense, and a gap found in either argument would reopen them.
 
 | Property | Class of spacetimes | Claim | Verdict | Evidence |
 | --- | --- | --- | --- | --- |
@@ -739,7 +739,7 @@ By RS4 an underdetermined verdict survives when the class is enlarged. So the RB
   - The remark after Theorem 4.2, p. 8, extends that description to causal isomorphisms between **two** open subsets of the plane, if each contains the $x$-axis as a Cauchy surface. It credits Theorem 4.3 of Kim (2013), the next source in this list.
   - Lemma 5.2, p. 14, assumes a globally hyperbolic open domain with the $x$-axis as a Cauchy surface and a smooth conformal diffeomorphism onto an open image containing that axis. It gives the matching form: one smooth diffeomorphism of $\mathbb R$ for each light-line coordinate. Its proof is a sketch. It agrees with the form derived in RB5. It does not apply to $M_2$ as displayed, because $v>-u^3$ contains no complete straight spacelike line. RB5 therefore keeps its own argument.
   - Page 12 uses the cube in **both** light-line coordinates as a smooth causal automorphism of the plane that is not a conformal diffeomorphism. This is a related example in the cited preprint. Again it is one space mapped to itself.
-  - No statement was found that two such spacetimes with isomorphic orders can fail to be conformally isometric. RQ14 stays open.
+  - No statement was found that two such spacetimes with isomorphic orders can fail to be conformally isometric. This paper leaves RQ14 open; Kim (2013), next, answers part of it.
   - Page 3 says that Malament showed the conformal conclusion for a causal isomorphism “on any spacetime”. A2, Theorem 2, assumes past and future distinguishing, and A2, p. 1402, shows that one side is not enough. The wording of A2 is followed here.
 - Kim [@kim2013classification], supplied by the maintainer (publisher PDF, 8 pages, SHA-256 `9192c12e7ab0933ba8ece9ec57d94ff2546bd4bfb9758017fb82894fa0cd2422`), was read by Claude in extracted text on 2026-12-25. Proofs were not checked. It is the closest source found for RB5, and it classifies the spacetimes RB5 belongs to: two-dimensional, with noncompact Cauchy surfaces, **up to causal isomorphism**.
   - Theorem 3.6, p. 254, places every such spacetime, with its order, inside the diamond $D$ of dimension 2. Theorems 4.2 and 4.3, p. 255, specify the images: connected open subsets containing $I_0$ and satisfying the boundary condition. At every boundary point at least one of its chronological future and past misses the subset. A causal isomorphism between two such images extends uniquely to a causal automorphism of $D$. By the formulas in its proof, p. 256, this is one homeomorphism for each light-line coordinate. Theorems 4.6, p. 257, and 5.3, p. 258, give the classes as orbits, of the regions or of their boundaries.
@@ -879,5 +879,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 2026-12-25 — A review generated with Microsoft Copilot and posted by the maintainer on PR 358 questioned whether the RB6 map is well defined on the overlap collars. Claude found that it is, because each event has one representative and collar points are lower events, but that the text did not say so. The map is now written out, with its reflected form in collar names and its discontinuity. No verdict changed. This is not independent human review.
 
 2026-12-25 — OpenAI Codex checked the reflected collar formula and clarified the two directions of the order test in RB6. RQ15 and RQ16 remain open for RB6 and RB7.
+
+2026-12-25 — At the maintainer's request Claude reviewed the whole of PR 358 and rechecked RB1 to RB8 by hand. No error was noticed in the arguments. The summaries now separate complete orders from finite observations, state the limits of the RB7 hosts, and mark the RB5 and RB6 rows as provisional, following the maintainer's corrected pull request description. No verdict changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

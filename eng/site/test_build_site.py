@@ -4092,6 +4092,8 @@ class Rcds004ExpansionTests(unittest.TestCase):
         self.assertIn("a procedure using only its stated input is impossible by RS3", section)
         self.assertIn("distinct comparable pair", section)
         self.assertIn("**exactly one representative**", section)
+        self.assertIn("Agreement there does not imply that the complete orders of the hosts agree", section)
+        self.assertIn("not globally hyperbolic", section.split("\n### ", 1)[0])
         self.assertNotIn("The *procedure* rows and the light-cone row", section)
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
         for key in ("kim2015causal", "kim2008noncompact", "kim2013classification", "bergman2026products",
