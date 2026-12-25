@@ -8,6 +8,8 @@
 
 **Phase E2 update, 2026-12-24.** The maintainer kept C0 and authorized [planning only for #321](#phase-e2-planning-only-hidden-names-and-partial-views-issue-321), on deletion with hidden names and partial views. The results are elementary and give no reason to revise C0.
 
+**Phase E3 update, 2026-12-24.** At the maintainer's instruction, [planning only for #322](#phase-e3-planning-only-reorganization-and-competing-histories-issue-322) covers rewiring, competing histories and inferred precedence. C0 is unchanged.
+
 **Relation to the existing packet.** This is a separate document. The [RCDS-013 packet](rcds-013-preliminary-definitions.md) covers a rule that only adds relations, and it is unchanged here because independent review [#315](https://github.com/cdcavell/RCDS/issues/315) is pinned to it. Statements quoted from it (H2, H3 and H6) are themselves local and not independently reviewed.
 
 ## Question and limits
@@ -567,6 +569,189 @@ UH1: two predecessors of one result that are isomorphic without a matching autom
 
 No target is selected, nothing is activated, and no proof obligation, recorded computation or code is created. #322 to #326 are not authorized. RCDS-013 stays Planned under Revise/defer, and review #315 stays open and pinned to the add-only packet.
 
+## Phase E3, planning only: reorganization and competing histories (issue #322)
+
+**Date:** 2026-12-24. **Planning only; not independently reviewed.** Issue #322 is conditional on an approved target, and [C0](#maintainer-decision-c0-for-the-expansion-issue-320) left none. The maintainer was told that #322 was not authorized under C0, was offered planning-only work of the kind done for #321, and then instructed work on #322. This section therefore covers planning only and leaves C0 unchanged. The E0 to E2 text is pinned at [00c0e35](https://github.com/cdcavell/RCDS/blob/00c0e35/docs/rcds-013-expansion-preliminary-definitions.md) and unchanged except for the update note at the top.
+
+**The gaps.** Phase E0 defined rewiring (RW) and left one matrix entry open: whether RW endpoints can ever fix the order of events (row 7). It did not treat noncommuting steps, confluence or path independence, and it did not say which extra inputs make an order of steps inferable.
+
+**Result in brief.**
+
+- **Undoing is not recovering.** Every rewiring can be answered by the reverse exchange, but this restores the start only for cover-preserving steps. Otherwise even the final state with the complete list of steps does not fix the start ([RH2](#the-operator-and-its-reversal)).
+- **Order can matter.** Two rewirings can both be possible in either order and still end differently (RH3).
+- **Histories meet.** On three or more elements, every order with at least two covering pairs can be rewired into every order with exactly two (RH4). Such a final state says almost nothing about where it came from.
+- **Endpoints never fix an RW history** (RH5). This settles the open matrix entry.
+- **Some precedence can be inferred from supplied data.** Given the start and the unordered set of steps, the rule can force one step before another. This is a constraint on admissible schedules, not a time order (RH6).
+- **Assessment.** The results are elementary and mostly negative. They give no reason to revise C0.
+
+### Conventions for this phase
+
+RW, histories, readings and the promise are those of [Phase E0](#common-definitions). An order is written here by its covering pairs, so $\{ab,ac\}$ is the order with $a\prec b$ and $a\prec c$. The rewiring token $(p,q)$ is written $p\to q$. A pair is *suitable* for an order when it satisfies TS3(2), so that inserting it destroys no covering pair. Elements not mentioned are unrelated to everything. All statements are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
+
+### The operator and its reversal
+
+**RH1, the checks an RW step needs.** Let $p\in C(S)$, $q=(u,v)$ and $S_p=\langle C(S)\setminus\{p\}\rangle$.
+
+| Check | Condition | If omitted |
+| --- | --- | --- |
+| Acyclic | $v\not\preceq u$ in $S_p$ | On $\{ab,bc\}$, the token $ab\to cb$ would create a cycle |
+| Not already implied | $u\not\prec v$ in $S_p$ | On $\{ab,ac,bd\}$, the token $ac\to ad$ would be a plain deletion |
+| Different pair | $q\ne p$ | The token would be a no-op |
+| Transitive | Closure is part of the transition | On $\{ab,cd\}$, the token $cd\to bc$ would leave $a\prec b\prec c$ without $a\prec c$ |
+
+The first two checks refer to $S_p$, not to $S$. On $\{ab,bc\}$ the token $ab\to ac$ is admissible, because $a\prec c$ is lost with $ab$. Testing $q$ against $S$ would reject it, and would define a smaller rule. The exchange $ab\to ba$ is always admissible, so every order with a covering pair has an RW step.
+
+**RH2, an invertible rule is not a recoverable past.** Let $R=T(S,p\to q)$.
+
+1. The reverse token $q\to p$ is admissible at $R$. It returns $S$ exactly when the step was cover-preserving.
+2. Among cover-preserving steps, $R$ and the token fix $S$. Among all RW steps they do not.
+
+*Argument.* $q$ is covering in $R$ (H2), and $p$ is incomparable in $S_p$, hence also in $R_q=\langle C(R)\setminus\{q\}\rangle\subseteq S_p$. If no cover was destroyed, $C(R)\setminus\{q\}=C(S_p)$ and the reverse step returns $S$, which is then $\langle (C(R)\setminus\{q\})\cup\{p\}\rangle$. If a cover $d$ of $S_p$ was destroyed, then $d\in C(S)$, but the reverse result is generated by $(C(R)\setminus\{q\})\cup\{p\}$, which does not contain $d$. A covering pair belongs to every generating set (TD2), so that result is not $S$. For the second part, the token $ab\to cd$ takes both $\{ab,ac\}$ and $\{ab,ac,ad\}$ to $\{ac,cd\}$. In the second case it destroys $ad$.
+
+Three claims must therefore be kept apart:
+
+| Claim | Status |
+| --- | --- |
+| The exchange can be reversed by another exchange | Holds for cover-preserving steps only |
+| The start can be computed from the final state and the full ordered token list | Holds if every step was cover-preserving; fails in general, although the list is an event log (TC12) |
+| The start or the token can be computed from the final state alone | Fails on three or more elements in general (TC3), even when every step is cover-preserving |
+
+### Do updates commute?
+
+**RH3, commuting and competing steps.** Take two distinct tokens, each admissible at $S$.
+
+1. *CD and RD.* Both orders are admissible and give the same result. For CD this is TS4. For RD, a covering pair stays covering when another pair is deleted.
+2. *SD.* The two orders are both admissible or both inadmissible, and they agree when admissible. For $\{ac,ad,bc,bd\}$, whose cover graph is one cycle, any deletion excludes every other one.
+3. *RW, cover-preserving.* If both orders are admissible and all four steps are cover-preserving, the results agree: the covering pairs are $(C(S)\setminus\{p_1,p_2\})\cup\{q_1,q_2\}$ either way.
+4. *RW in general.* Both of these fail, already for the start $\{ab,ac,ad\}$ on four elements.
+
+| Tokens | First token first | Second token first |
+| --- | --- | --- |
+| $ab\to bc$ and $ac\to bd$ | $\{ad,bc,bd\}$ | $\{bc,bd\}$ |
+| $ab\to ba$ and $ac\to bd$ | Second token inadmissible: $b\prec a\prec d$ already holds | $\{ba,bd\}$ |
+
+In the first row, inserting $bd$ destroys $ad$ only while $ab$ is still present. Both schedules are legitimate, and neither result is an error. The difference comes from a destroyed cover and not from any stored history. In the second row one step makes the other impossible.
+
+### Do histories meet?
+
+**RH4, rewiring forgets almost everything.** Let $\lvert U\rvert\ge3$.
+
+1. From an order with at least two covering pairs, every state reached by RW has at least two, and every order with exactly two is reachable.
+2. From an order with one covering pair, exactly the orders with one covering pair are reachable.
+3. Hence any two states reached from a common start can be rewired to a common state. RW is *confluent*.
+
+*Argument.* The number of covers never rises (TS8). *It does not fall below two.* Let $S$ have at least two covers and let $q=(x,y)$ be inserted into $S_p$, which has at least one. If nothing is destroyed, the count is unchanged. If a cover $(a,b)$ is destroyed, then $a\preceq x$, $y\preceq b$ and either $a\prec x$ or $y\prec b$. Say $a\prec x$. A cover $(a',b')$ on a chain from $a$ to $x$ has $b'\preceq x$, so it is not destroyed, since $y\preceq b'$ would give $y\preceq x$. It survives beside $q$. The other case is dual.
+
+*It can be lowered to two.* Let $S$ have $k\ge3$ covers. Suppose first that some element $a$ has two upper covers $b$ and $x$. Delete a third covering pair and insert $(x,b)$, which is incomparable and destroys $(a,b)$. The count falls. Two lower covers are dual. Otherwise the covering pairs form disjoint chains. Take a covering pair $(x,y)$ with $y$ maximal, and another covering pair $(a,b)$. Here $a\ne x$, since $b$ would be a second upper cover of $x$. Replace $(x,y)$ by $(a,y)$. After the deletion $y$ is isolated, so nothing is destroyed, and $a$ now has two upper covers. Repeat until two covers are left.
+
+*States with two covers are connected.* Such states are the sets of two distinct pairs that are not opposite, and any pair may replace one of the two if it is neither equal nor opposite to the other. Let the start be $\{e_1,e_2\}$ and the goal $\{f_1,f_2\}$. If $f_1$ is neither $e_2$ nor its opposite, replace $e_1$ by $f_1$ and then $e_2$ by $f_2$. Otherwise $f_2$ is neither $e_2$ nor its opposite; replace $e_1$ by $f_2$ and then $e_2$ by $f_1$. Omit a replacement that changes nothing. States with one cover are connected in one step. This gives parts 1 and 2. For part 3, both states can be taken to the same order with two covers, or with one; an order without covers has no step.
+
+**What it means for evidence.** Let $O$ be the orders with at least two covering pairs. A final state with exactly two is compatible with every start in $O$. Confluence is therefore a reason why histories cannot be told apart, not a trace of them. CD and RD are confluent for a simpler reason: every order can be reduced to the one with no relations.
+
+**Different paths, same end.** On three elements, $\{ab\}$ becomes $\{ac\}$ directly by $ab\to ac$, or through $\{bc\}$ by $ab\to bc$ and $bc\to ac$. The intermediate states differ and so do the lengths. TC2 gives examples of equal length.
+
+**RH5, endpoints never fix an RW history.** If a nonempty RW history leads from $S$ to $R$, then a strictly longer one does too, so there are histories of unbounded length. Moreover, an RW step can end at $R$ exactly when $R$ admits a cover-preserving token. *Argument.* A cover-preserving token at $R$ can be undone, and undoing it is a step that ends at $R$. Conversely, let $p\to q$ be a step ending at $R$. If it is cover-preserving, so is its reverse, which starts at $R$. If it destroys a cover $d$, consider the order generated by $(C(R)\setminus\{q\})\cup\{d\}$. This set is contained in $C(S_p)$, so it is the set of covering pairs of that order (TS4). There $d\to q$ is admissible, gives $R$ and destroys nothing. Its reverse $q\to d$ is then a cover-preserving token at $R$. In both cases, going out from $R$ and back adds two steps.
+
+This settles row 7 of the [falsification matrix](#falsification-matrix) for RW in this sense: no endpoint pair has exactly one compatible nonempty history. It does not exclude some weaker feature shared by all compatible histories. Two further consequences:
+
+- *Some states end no RW step.* The diamond $\{ab,ad,bc,dc\}$ admits no cover-preserving token. Deleting $dc$ leaves an order whose only suitable pair is $(d,c)$ (TS6), and the other three deletions are the same case up to symmetry and reversal of the order. So only the empty RW history ends there. The conclusion depends on RW being the only rule: a single insertion can end at the diamond.
+- *The last token.* If a step that is not cover-preserving can end at $R$, at least two last tokens are possible, $p\to q$ and $d\to q$. On two elements the last token is recoverable, given the promise. Whether it ever is on three or more elements was not proved. The drafting check found no case on three to six elements.
+
+### When can precedence be inferred?
+
+**RH6, precedence as a constraint on schedules.** Fix a start $S_0$ and a finite set $M$ of distinct tokens, each used once, and a reading of the final state. Let $L$ be the set of orderings of $M$ that are admissible from $S_0$ and compatible with the reading. Say that $t$ *must precede* $t'$ when it does so in every ordering in $L$. If $L$ is not empty, this is a strict partial order on $M$. It is computed from supplied data, not observed.
+
+| Model | With $S_0$ and $M$ supplied | Example |
+| --- | --- | --- |
+| CD, SD | Nothing must precede anything (TS4, TS9) | Any order of the same deletions |
+| RD | Sometimes | From the chain $\{ab,bc\}$, delete $bc$ and $ac$: $bc$ must go first |
+| RW, by creation | Sometimes | From $\{ab\}$, the tokens $ab\to ac$ and $ac\to bc$: the second removes what the first inserted |
+| RW, by result | Sometimes, if the final state is also supplied | First row of the table in RH3: both orders are admissible, and the final state tells which was used |
+
+Precedence can be partial. On six elements, start from $\{ab,de\}$ with the tokens $ab\to ac$, $ac\to bc$ and $de\to df$. The first must precede the second, and the third is unordered with both.
+
+**Precedence can lose information.** Under RD, delete all three pairs of the chain $a\prec b\prec c$. The pair $ac$ becomes admissible once $ab$ *or* $bc$ is gone. Four of the six orderings are admissible, and no token must precede another. Still, $ac$ cannot go first. The set $L$ carries this “one of the two first” condition, and the partial order does not.
+
+**What must be supplied.**
+
+| Supplied | What can be inferred about order |
+| --- | --- |
+| Final state only, unrestricted start | Nothing about two or more steps (UH3) |
+| Both labeled endpoints | CD and SD: which events, never their order (TS4, TS9). RD: sometimes the order (row 7). RW: never a unique history (RH5) |
+| Both endpoints and the number of steps | RW: sometimes a unique history. On two elements, two steps from $\{ab\}$ back to $\{ab\}$ can only be $ab\to ba$, then $ba\to ab$ |
+| Start and unordered token set, with or without the final state | The precedence above. Never for CD or SD |
+| Ordered token list | The order, because it was supplied (TC12). Nothing is inferred |
+
+Every row also assumes the rule itself: that one token acts at a time, that no other rule acted, and that inadmissible tokens never occur. Without these the inference fails. “Precede” means position in an admissible schedule. It is not a duration, a clock, physical causation or the relation $\prec$ on $U$, and no emergence of time is claimed.
+
+### Path independence
+
+**RH7, a path-independent total is a function of the endpoints.** Give every admissible step a number $f(S,t)$ in any of the models, and add these along a history from a fixed start $S_0$. The total depends only on the final state exactly when there is a function $\Phi$ on the states reachable from $S_0$ with $f(S,t)=\Phi(T(S,t))-\Phi(S)$ at every step between such states. *Argument.* If the total depends only on the final state, let $\Phi$ be that total and compare a history with its extension by one step. The converse is a telescoping sum.
+
+So a path-independent total cannot distinguish two histories with the same labeled endpoints, and a path-dependent one cannot always be read from them. The fall in the number of covering pairs is path-independent by definition. The number of steps is path-independent for CD, RD and SD (row 8), and path-dependent for RW, as the two routes from $\{ab\}$ to $\{ac\}$ show.
+
+### Preserved and lost under rewiring
+
+| Quantity | Behaviour under RW | What it can show |
+| --- | --- | --- |
+| Number of covering pairs | Never rises (TS8). Stays at least two if it was (RH4) | A fall shows that some step was not cover-preserving, if the starting count is supplied |
+| Having exactly one covering pair | Preserved in both directions (RH4) | Nothing: an invariant (TS2) |
+| Number of related pairs | Can rise or fall: $\{ab,bc\}$ and $\{ab,ac\}$ become each other | Not a step count |
+| Number of steps | Not fixed by the endpoints (RH5) | Must be supplied |
+| Destroyed covers | Lost unless stored | Needed, with the ordered tokens, to compute the start (RH2) |
+
+### Sources for Phase E3
+
+The search was bounded and does not support a novelty claim. Four queries combined trace monoids and commuting actions; parallel independence in graph rewriting; event structures with alternative causes; and exchange of covering pairs in Hasse diagrams. Three new sources were opened. The last query returned Henson et al. [@henson2017onset], audited in [Phase E1](#source-register-for-phase-e1), and no result whose title indicated the replacement of one covering pair as a single step. **S** marks what a source states and **L** marks local reasoning.
+
+| Source and version | Checked here | Relation |
+| --- | --- | --- |
+| Boy de la Tour [@boydelatour2021parallel], [arXiv:2102.02366v1](https://arxiv.org/abs/2102.02366v1) | §1, p. 62 | S: parallel independence characterizes when transformations can be applied in any order with the same result; for two transformations this is the diamond property, and pairs that are not independent are central in proving confluence. L: RH3 asks this question for orders. The source treats attributed graphs without closure, so its theorems are not transferred |
+| Diekert, Kausch and Lohrey [@diekert2012logspace], [arXiv:1201.3174v1](https://arxiv.org/abs/1201.3174v1) | §4, p. 11 | S: with a fixed independence relation on letters, words that differ by exchanging independent neighbours form a trace, described by a dependence graph whose closure is a labeled partial order. L: the precedence in RH6 is a similar idea, but here independence depends on the current state, so this theory does not apply directly |
+| de Visme and Winskel [@devisme2016strategies], [arXiv:1607.03747v1](https://arxiv.org/abs/1607.03747v1) | §1, pp. 1–2; §2.2, p. 2 | S: general event structures let an event be enabled in distinct but compatible ways, by one cause “or” another. L: the RD example in RH6 has this form. Nothing about games or probability is used |
+
+**Not opened.** Nothing is attributed to these: the primary sources on trace monoids by Mazurkiewicz, on confluence by Newman and Huet, and on event structures by Winskel. No source was found for RH2, RH4 or RH5 as statements about orders, and the search was too narrow to say that none exists.
+
+### Drafting check for Phase E3, not evidence
+
+The drafting assistant ran a throwaway C# enumeration of RW on every named order with one to five elements. It compared RH2, the cover-preserving case and the two failures in RH3, the RD part of RH3, part 1 of RH4, and the criterion in RH5 for a step to end at $R$. It also ran the witnesses in RH2 and RH3, the two three-element RW examples and the RD chain example. It found no counterexample. The table counts unordered pairs of distinct tokens admissible at the same state.
+
+| Elements | RW steps | Of these, not cover-preserving | Pairs, both orders, same result | Pairs, both orders, different results | Pairs, one order only | Pairs, neither order |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 3 | 102 | 0 | 60 | 0 | 0 | 180 |
+| 4 | 3,876 | 552 | 12,180 | 984 | 2,256 | 17,808 |
+| 5 | 179,380 | 50,880 | 1,534,740 | 251,160 | 464,640 | 1,548,780 |
+
+A second enumeration on six elements (130,023 orders) counted possible last tokens. Every order that some RW step reaches had at least six. The SD statement, RH6 beyond the named examples, RH7 and the RH1 table were argued by hand and not enumerated. The code is not in the repository, is not a research artifact and proves nothing for larger carriers. A recorded computation belongs to [#325](https://github.com/cdcavell/RCDS/issues/325), which is not authorized.
+
+### What would refute the Phase E3 statements
+
+RH2: a step that destroys a cover and is undone by the reverse token, or two starts with the same result and token by cover-preserving steps. RH3: two CD or RD tokens admissible together whose order matters, or a cover-preserving case that does not commute. RH4: an order with at least two covers that cannot reach some order with exactly two, or reaches one with fewer. RH5: endpoints with exactly one nonempty RW history. RH6: two CD deletions of which one must go first. RH7: a total that depends only on the final state and is not a difference of a state function.
+
+### Assessment of Phase E3 and effect on C0
+
+**C0 stands.** The bounded proposition that #322 asks for is RH4 with RH5. Both are negative for the question in #318: rewiring makes histories meet, and endpoints do not tell them apart.
+
+- None of the reopening conditions suggested in Phase E1 is met. No source characterizing orders by their suitable pairs was found. By UH3, evidence of more than one step does not survive from an unrestricted start with only the promise. The question was not revised.
+- The positive cases in RH6 depend on a supplied token set or step count. They reconstruct a schedule from most of its content.
+- RW still has no source treating it as one step, as Phase E1 found.
+
+**Still open.** Whether an RW result on three or more elements can ever have a single possible last token; which orders admit no cover-preserving token; and RW with hidden names or a partial view. None is proposed as further work.
+
+| Item of #322 | Where |
+| --- | --- |
+| One small operator with acyclicity, transitivity and admissibility checks | [RW](#rw-rewiring-of-one-covering-pair), RH1 |
+| Invertible rule against recovery of an unknown event or history | RH2 |
+| Noncommuting updates, confluence, path independence | RH3, RH4, RH7 |
+| Do distinct histories meet at the same structure? | RH4, RH5 |
+| Different intermediate states, same endpoints | Example after RH4; TC2 |
+| Ordering supplied by the event sequence, not inferred | Last row of [what must be supplied](#when-can-precedence-be-inferred); TC12 |
+| Assumptions that allow partial precedence | RH6 |
+| Bounded proposition, negative controls, link to the literature audit | RH4 and RH5; witnesses in RH2, RH3 and RH6; [sources](#sources-for-phase-e3) |
+
+No target is selected, nothing is activated, and no proof obligation, recorded computation or code is created. #323 to #326 are not authorized. RCDS-013 stays Planned under Revise/defer, and review #315 stays open and pinned to the add-only packet.
+
 ## Revision and attribution
 
 - 2026-12-24: First version. The question, model families, required examples and acceptance criteria come from #318 and #319, which OpenAI ChatGPT drafted at the maintainer's request. The definitions, statements, controls, matrix, drafting check and recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -584,5 +769,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (Phase E2, issue #321, planning only): Added UH1 to UH6, the comparison of readings, a bounded source check and the assessment. No earlier definition, statement, control or decision was changed. The scope comes from #321, which OpenAI ChatGPT drafted at the maintainer's request, and from the maintainer's instruction to keep C0. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes [the original UH5 type claim and UH6 size wording](https://github.com/cdcavell/RCDS/blob/a6ee20d90e2ef8d717d345b60cc77b5bd894e26a/docs/rcds-013-expansion-preliminary-definitions.md). Recorded the two-element counterexample, separated the CD and RD minima and clarified which promises and origin restrictions apply. C0 is unchanged.
+
+- 2026-12-24 (Phase E3, issue #322, planning only): Added RH1 to RH7, the precedence and path-independence tables, a bounded source check and the assessment. RH5 answers the RW entry left open in row 7 of the falsification matrix, which is kept as written. No earlier definition, statement, control or decision was changed. The scope comes from #322, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
