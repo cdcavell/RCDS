@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- RCDS-004 reviewer invitation (issue #187): revised the unsent draft as a message to one causal-set specialist, with three bounded starting points, and corrected its statement of who has checked the mathematics (AI tools only). The invitation and the review packet now link the public copy of the 1987 letter hosted by a co-author; OpenAI Codex verified the PDF against the pinned checksum and clarified the review request. Nothing was sent, and no recipient, argument, status or review scope changed. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ## [0.0.0-alpha-14] - 2026-12-25
 
 This release includes the RCDS-013 expansion’s bounded C# specimen, laboratory and site summaries, and living preprint revision 27. It also records the RCDS-011 comparison of two ways to observe an oriented tree. Both expansions ended at C0 (no suitable bounded target). Both investigations remain Planned under Revise/defer. Neither expansion activates a target or adds an independently reviewed finding. OpenAI Codex assisted with release preparation at the maintainer’s request.
