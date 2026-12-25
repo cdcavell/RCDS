@@ -22,6 +22,8 @@ No target is selected, nothing is activated, and #351 to #354 are not authorized
 
 **Phase R3 update, 2026-12-25.** The [volume and counting phase for #353](#phase-r3-what-volume-and-counting-add-issue-353) climbs the access ledger. For strongly causal spacetimes the order together with the volume of every diamond fixes the metric, in dimension 2 as well. A finite count, a total volume, finitely many durations, one finite sample or finitely many sample sizes do not. The finite part of the property map is filled in: a finite order alone fixes only precedence. The levels that succeed do so because they supply the missing volume in some form, and this is reported under the stop condition. The local arguments are not independently reviewed. #354 is not authorized.
 
+**Phase R4 update, 2026-12-25.** The [synthesis and target test for #354](#phase-r4-synthesis-target-test-and-closeout-issue-354) completes the property map and tests the one lead of #354. The textbook objection to that lead holds, so it is not proposed as a target. The drafting assistant recommended Revise/defer. The maintainer instead [selected RB5](#maintainer-decision-on-354) as the sole bounded target, **without activating it**. Qualified independent human review and further literature verification are required before activation. RB6 stays provisional and unselected.
+
 ## Question and limits
 
 **Question, from #349.** Given only the causal order of events, which geometric properties are uniquely determined, which only up to a stated equivalence, which need more information, and which stay undetermined?
@@ -1165,6 +1167,235 @@ The arguments were worked by hand by the drafting assistant. No computation was 
 
 The questions of #353 are answered, with the open cases marked. #354 is not authorized and needs separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
 
+## Phase R4: synthesis, target test and closeout (issue #354)
+
+**Planning only; not independently reviewed.** Dated 2026-12-25. The maintainer instructed this phase after #353 was merged and closed. It gathers the results of R0 to R3 for [#354](https://github.com/cdcavell/RCDS/issues/354), tests the one lead named there, and makes a recommendation. It adds no definition, proof or counterexample. Earlier sections stand as recorded.
+
+**Result in brief.**
+
+- **The map is complete.** Every property has a verdict or is marked open, and every verdict says where the information came from. One row that R1 had left out is added, as open.
+- **The lead does not pass the target test.** The textbook objection holds: its central statement is printed in a review article, and the 1987 letter already names the gap. The volume that settles the difference is the missing answer itself.
+- **What is not in the sources read is a small set of local counterexamples.** RB5, in dimension 2, is the only one that appears to pass every line of the test. Its argument is already written out. What it lacks is a qualified reader, not more drafting.
+- **Recommendation of the drafting assistant: Revise/defer,** waiting for a qualified human check of RB5 and RB6.
+- **Maintainer's decision: RB5 is selected as the sole bounded target and is not activated.** Qualified independent human review and further literature verification come first. RB6 stays provisional and unselected. See the [decision](#maintainer-decision-on-354).
+
+### Short answer in plain language
+
+*How much geometry is in the order?* Suppose we are told which events can influence which, for **all** events of a spacetime with at least three dimensions, and that spacetime has no near-loops in time (strong causality). Then the order fixes the shape of the space, the number of dimensions and the light cones. One thing is missing: a size at each event. The order cannot say how long a clock runs or how large a region is.
+
+*How much was supplied?* More than it seems. We were told that the order comes from a spacetime, that the list of events is complete, and that a causality condition holds. The missing size can be supplied as the volume of each region, but that is handing over the missing piece, not finding it in the order.
+
+*What stays undetermined?* Durations, volumes and the metric, in every class of spacetimes considered here. In two dimensions the light-cone structure as well, in the smooth sense used here. If the causality condition is imposed in one time direction only, even the overall shape, on an argument that nobody independent has checked. From **finitely many** events the order fixes none of these properties in general. It fixes only itself.
+
+### Final property map: continuum
+
+The reading is the **complete** order of all events (RL0) unless a row names more. RH4, “this order comes from a spacetime”, is supplied in every row. *Origin* uses the four kinds of #349. This table collects the [R1](#property-map-continuum-order-alone) and [R2](#property-map-after-phase-r2) tables and the [R3 ledger](#completed-ledger). Those keep the full conditions.
+
+| Property | Class of spacetimes | Verdict | Origin of the information | Evidence |
+| --- | --- | --- | --- | --- |
+| Causal precedence | Causal | **Recoverable, by definition** | Order | RD4 |
+| Chronological relation | Each future or past distinguishing; $n\ge2$ | **Recoverable** (given map; procedure) | Order; causality condition assumed | RA1 |
+| Same | Only causal | **Open** | — | RQ12 |
+| Topology | Strongly causal; $n\ge2$ | **Recoverable** (given map; procedure) | Order; strong causality assumed | RA3 |
+| Same | Past and future distinguishing; $n=4$ | **Recoverable** (given map) | Order; distinction and dimension assumed | A2, Theorem 2, with RA1 |
+| Same (row added in R4) | Past and future distinguishing, not strongly causal; $n\ne4$ | **Open here.** For $n\ge3$, A4 and A7 state more than this, by citation. No proof was read | — | RQ11 |
+| Same | Future (or past) distinguishing only; $n\ge2$ | **Underdetermined**, provisional: conditional on the unresolved RB6 construction | Not recoverable | RB6 |
+| Dimension | Both future, or both past, distinguishing; $n\ge2$ | **Recoverable** | Order; one-sided condition assumed | A3, Proposition 4 |
+| Same | Only causal | **Open.** No pair was looked for | — | [R2 failures](#candidates-that-failed-or-fell-short) |
+| Light-cone structure | Strongly causal; same $n\ge3$ | **Recoverable up to conformal isometry (RD7)** (given map) | Order; strong causality and dimension assumed | A8, Lemma 19, with RA1 and A7, Theorem 4.55(b) |
+| Same | Past and future distinguishing; $n=4$ | **Recoverable up to conformal isometry (RD7)** (given map) | Order; distinction and dimension assumed | A2, Theorem 2, with RA1 |
+| Same | Past and future distinguishing, not strongly causal; $n=3$ or $n\ge5$ | **Open here** | — | RQ11 |
+| Same | Strongly causal, also globally hyperbolic; $n=2$ | **Underdetermined**, provisional | Not recoverable | RB5 |
+| Same | Future (or past) distinguishing only; $n\ge2$ | **Underdetermined**, provisional: conditional on the unresolved RB6 construction | Not recoverable | RB6 |
+| Same, by an explicit procedure | The two positive classes above | **Open.** None found in the sources read | — | [Answers of R1](#answers-to-the-questions-of-351) |
+| Duration | Strongly causal, also globally hyperbolic; $n\ge2$ | **Underdetermined** | Not recoverable | RB2 |
+| Volume, on diamonds and in total | Same | **Underdetermined** | Not recoverable | RB2 |
+| Full metric geometry | Same | **Underdetermined** | Not recoverable | RB2, RB3 |
+| Duration and metric, with the total volume | Same | **Underdetermined** | One number supplied by measurement; not enough | RB4 |
+| Metric, hence duration and volume, with the volume of every diamond | Strongly causal; same $n\ge2$ | **Recoverable with named extra information** (given map) | Order for the light cones if $n\ge3$; the size at each event **supplied** as volume | RC2 for $n\ge3$; RC3 for $n=2$ (local, unreviewed) |
+| The same, with every duration instead | Same dimension, one spacetime strongly causal | **Recoverable with named extra information** (given map) | Supplied by measurement | A6, Theorem 3.34, proof not read |
+| Metric, from the sampling law for every size instead of the order | Class of A4, Theorem 1.4, with equal total volume | **Recoverable with named extra information** | Sampling, which has volume built in | A4, Theorem 1.4 |
+
+### Final property map: finite orders
+
+The reading is the order on **finitely many** listed events. No row here is a special case of a row above (RS1, RT7). The verdicts and pairs are those of the [R3 table](#property-map-finite-orders), whose hosts are globally hyperbolic.
+
+| Property | Verdict | Origin of the information |
+| --- | --- | --- |
+| Causal precedence | **Recoverable, by definition** | Order, on the listed events only |
+| Light-cone structure, topology, dimension | **Underdetermined** | Not recoverable |
+| Duration (at least two events), volume, full metric geometry | **Underdetermined** | Not recoverable. A count adds nothing (RS5, RC6). With a sampling law and a known density a count **estimates** the volume of a region fixed in advance (RC7) |
+
+*Underdetermined* means that some finite order of each size fails to decide. RB7 would say this for dimension and **every** finite order, but it waits for a specialist audit.
+
+### What happens when a hypothesis is dropped
+
+| Statement | Hypothesis dropped or weakened | Counterexample |
+| --- | --- | --- |
+| Order fixes light-cone structure (A2, Theorem 2; A8, Lemma 19) | Dimension at least 3 | RB5, local. RA4 defeats the given map only |
+| Same | Distinction on both sides, kept on one | RB6, local. RA5 (from A2, p. 1402) defeats the given map only |
+| Same | Strong causality, with two-sided distinction kept; $n=3$ or $n\ge5$ | **Not found**, and none was sought (RQ11). For $n=4$ it is not needed |
+| Same | All events listed | Finite chains, [R3 table](#property-map-finite-orders) |
+| Same | Equal dimension | None exists under these causality conditions: dimension follows from the order (A3, Proposition 4) |
+| Same | “Comes from a spacetime” (RH4) | Not applicable. The conclusion cannot be stated without it (RT1, RT3) |
+| Same | The bijection must preserve the order **both** ways | **Not found.** No search was made. It is part of the definition RD5 |
+| $\le$ gives $\ll$ (RA1) | One-sided distinction | **Not found** (RQ12). On finite sets it fails (RS2) |
+| Topology by a rule (RA3) | Strong causality, weakened to one-sided distinction | RB6, local. With two-sided distinction and $n\ne4$: **not found** |
+| Order fixes dimension (A3, Proposition 4) | Distinction | **Not found** among causal spacetimes. Tori that are not causal lie outside the map and inherit the provisional status of E5(i) |
+| Order and diamond volumes fix the metric (RC2, RC3) | The volumes | RB2, RB3 |
+| Same | Volumes weakened to one total, or to finitely many durations | RB4, RC5 |
+| Same | Strong causality, weakened to one-sided distinction | RC4, conditional on RB6 |
+| Same | The order, keeping the volumes | **Not found.** No search was made. Diamonds are defined from the order |
+| All durations fix the metric (A6, Theorem 3.34) | Strong causality, weakened to one-sided distinction | RC4, conditional on RB6 |
+| Same | All durations, weakened to finitely many | RC5 |
+| Same | Equal dimension | **Not found.** No search was made |
+| The full sampling law fixes the metric (A4, Theorem 1.4) | Equal total volume | $(D,\eta)$ and $(D,4\eta)$, RC7 |
+| Same | Every size, weakened to finitely many sizes | RC10, local |
+| Same | Causal continuity **and** future chronocompleteness, replaced by future distinction | RC4, conditional on RB6. Dropping only one of the two: **not found** |
+| Same | Labels on the samples | **Not found.** This is Bombelli's conjecture, an open problem |
+| Same | Finite volume | Not applicable. The law is not defined without it |
+| Same | Equal dimension at least 3 | **Not found.** An R3 remark suggests it may not be needed |
+
+### Strongest counterexample, weakest step, sources not read
+
+**Strongest counterexample: RB4.** One bounded diamond carries two metrics with the same complete order and the same total volume, but different longest durations. Both are globally hyperbolic, in every dimension from 2 up. The proof is one integral and one length. It is an elementary local construction, not independently reviewed, and it does not depend on RB5, RB6 or RB7. RC10 reaches further, since it also matches the sampling laws up to any chosen size, but its proof is longer. RB6 is more surprising, since it changes the topology, but it is the least secure.
+
+**Weakest step.**
+
+- *Among the negative results:* RB6. It needs a gluing, a winding argument near a null edge, a one-sided causality check and a topological distinction, all local. A gap would reopen the RB6 rows above and every *provisional (RC4)* entry of R3.
+- *Among the positive results:* the last step of A8, Lemma 19, for $n\ne4$ (RQ11). It is written with four coordinates. The light-cone row for $n=3$ and $n\ge5$, and RC2 in those dimensions, rest on the lemma as stated.
+- *At the edge of the map:* RB7. No verdict in either final table depends on it.
+
+**Not read, or read without checking the proof.**
+
+| Source | Where it matters |
+| --- | --- |
+| Vyas and Akolia (1984) | RA2 (RQ13) |
+| Levichev (1987); Kronheimer and Penrose (1967) | Attribution only. A3 prints its own argument |
+| The theorem of Penrose cited by A3 | RA1 |
+| The published form of A4; Brightwell and Gregory (1991) | RQ21; background |
+| Fullwood (1992); Felsner, Fishburn and Trotter (1999) | Comparison with Kim (2008); background to RB7 |
+| Textbooks behind A6, Theorem 3.34, and the facts in RQ19 | The row on all durations; RC7 and RC10 |
+| Proofs of A2, Theorem 1, of A10 and of the Kim papers: read or reported, not verified | The $n=4$ rows; RC9; RQ14 |
+
+### What is already published
+
+| Statement | Where |
+| --- | --- |
+| Order fixes topology and conformal structure, with a causality condition | A2, Theorem 2; A8, Lemma 19; cited in A3, A4, A5 and A7 |
+| Order fixes dimension | A3, Proposition 4 |
+| Two metrics on one manifold have the same light cones exactly when they differ by a positive factor | A7, Corollary 1.13, p. 14 |
+| Same cones and same volume form, on one oriented manifold, exactly when the metrics are equal | A7, Corollary 1.14, p. 14 |
+| Order and volume fix the metric | A4, Theorem 1.3, p. 3, called folklore there; A5, Eq. (4), p. 12, as a slogan |
+| The order lacks the conformal factor; counting is proposed to supply it | Bombelli et al. [@bombelli1987causalset], pp. 521–522, as motivation |
+| The full sampling law fixes the metric | A4, Theorem 1.4 |
+
+So the main answer to #349 is known. This expansion gives an account of it with the hypotheses, the meaning of “recover” and the supplied inputs written out. That is an acceptable outcome under #354 and **not an original contribution**.
+
+### Testing the textbook objection
+
+#354 asks for this first. The lead was: exhibit two non-isometric spacetimes with the same complete order and different duration and volume, say which extra volume information settles the difference, and give one counterexample for each dropped hypothesis. The three parts were compared with passages in sources already listed. A5, A7 and the 1987 letter were reopened on 2026-12-25 for the passages cited here, in copies with the recorded checksums. No new source was opened and no search was made.
+
+| Part of the lead | Found | Verdict on the objection |
+| --- | --- | --- |
+| The pair | A7, Corollary 1.13, gives the same cones for $g$ and $\Omega^2g$. With RB1 every such pair has the same order. In RB2 the same bounded diamond has finite positive volume for $\eta$ and $4\eta$. Their total volumes differ by the factor $2^n$, which rules out an isometry. No displayed pair was found in the passages read | **Holds** |
+| The extra volume | A7, Corollary 1.14, prints it for one manifold and comments that a spacetime is “nothing but a distribution of round cones and a volume form”. A4, Theorem 1.3, prints it for two spacetimes | **Holds.** It is a restated theorem |
+| The dropped hypotheses | RB5 and RB6 have no located source as displayed pairs (RQ14, RQ15). A2, p. 1402, and Kim (2013) come close | **Does not hold, as far as is known.** Not finding a source is not evidence of novelty |
+
+### Target test
+
+The lead is tested first. The other rows are statements **already in this record**. They are screened so that the recommendation is not blind to them. No replacement was searched for.
+
+| Line of #354 | The lead | RB5 alone |
+| --- | --- | --- |
+| 1. Exact typed statement, sourced or marked local | **Pass**, as RB2 or RB4 with RC2 and RC3 | **Pass.** Marked local |
+| 2. Nothing supplied that contains the answer | **Fail** for the positive half. The volumes are the missing factor ([R3 report](#report-under-the-stop-condition-of-353)). The pair alone passes | **Pass.** Order alone |
+| 3. More than a definition, relabeling or restated theorem, or labeled a reproduction | Only as a labeled reproduction | **Pass, provisionally.** RQ14 is open in part. Given Kim's classification a specialist may find it immediate |
+| 4. A stated way to fail | **Pass** | **Pass.** A conformal isometry in either time direction would refute RB5. So would failure of global hyperbolicity in either region or a proof that no order isomorphism exists. A defect in the particular map $h$ alone would invalidate that proof step and leave the existence question open |
+| 5. Small enough to review | **Fail** as a whole, because it includes RB6. Pass without it | **Pass.** About one page |
+| 6. RCDS-004 arguments used, with #187 status | None | None |
+
+| Other statement | Why it is not proposed |
+| --- | --- |
+| RB6 | Line 5 is doubtful: a long gluing argument. It needs a reader first |
+| RB7 | A specialist audit has priority, by the maintainer's disposition of RQ16 |
+| RC3 | Fails line 2, since the volumes supply the missing density. Source pending (RQ17) |
+| RC10 | Line 5 is doubtful. Source pending (RQ20) |
+
+*On line 6.* Neither the lead nor RB5 uses E1 to E6 or the #185 bridge. The Minkowski relation is derived in the [R2 conventions](#conventions-for-this-phase), so L1 is not used either. If so, the #187 condition of #349 has nothing to cover. That reading is for the maintainer to confirm. It gives no status to #187 itself.
+
+### Recommendation
+
+**Revise/defer.** This is the drafting assistant's proposal, not a decision.
+
+- *Missing review outcome:* a check by a qualified human reader of **RB5**, and of **RB6** with it. RB5 decides whether a small target exists. RB6 decides whether the provisional rows of the map stand.
+- *Missing source:* a published counterpart of RB5 (rest of RQ14). If one is found, RB5 becomes an attributed example and the case for a target disappears.
+- *Why not select RB5 now?* Its argument is complete in this record. Activation would copy it and add nothing. Drafting by an AI assistant cannot supply the independent check that it lacks.
+- *Why not C0?* C0 says that no suitable bounded target exists. RB5 appears to pass every line, so that would say more than was found.
+- *The case for C0* is still reasonable. The lead fails, the main question is answered by known theorems, and RB5 can be read by anyone without the expansion staying open.
+
+Under the proposed deferral, confirmation without a located source would have led to a selection decision. Refutation or a published counterpart would have led to a C0 recommendation. The [actual decision](#maintainer-decision-on-354) supersedes this proposal. No reviewer is approached and no review issue is opened by this record.
+
+### Evidence commits
+
+| Phase | Merged evidence | Merged in |
+| --- | --- | --- |
+| Pin for the RCDS-004 record | [c28da75](https://github.com/cdcavell/RCDS/tree/c28da75dc055923b0b2da36c9bc600bb4aa7476b) | – |
+| R0, #350 | [2d9ab03](https://github.com/cdcavell/RCDS/blob/2d9ab036ddf76c483a1cd06ec2cf472901c4405f/docs/rcds-004-expansion-preliminary-definitions.md) | [PR #356](https://github.com/cdcavell/RCDS/pull/356) |
+| R1, #351 | [009863d](https://github.com/cdcavell/RCDS/blob/009863d1c3f35b886a9d5b6e71228342a81c6788/docs/rcds-004-expansion-preliminary-definitions.md) | [PR #357](https://github.com/cdcavell/RCDS/pull/357) |
+| R2, #352 | [08da9b2](https://github.com/cdcavell/RCDS/blob/08da9b2c775bf39b120b6008d3d6e4483070471d/docs/rcds-004-expansion-preliminary-definitions.md) | [PR #358](https://github.com/cdcavell/RCDS/pull/358) |
+| R3, #353 | [c14be43](https://github.com/cdcavell/RCDS/blob/c14be43a9797910e3232223bfb1785b5714a78da/docs/rcds-004-expansion-preliminary-definitions.md) | [PR #359](https://github.com/cdcavell/RCDS/pull/359) |
+
+The merges followed AI-assisted review. That is not independent review.
+
+PR #360 records the R4 [recommendation](https://github.com/cdcavell/RCDS/pull/360/commits/628860f2cd38b0cadd377d0d6176d6ec7cb29f69) and the subsequent [maintainer decision](https://github.com/cdcavell/RCDS/pull/360/commits/1bb078b2b77537918e5f90ab897df2367e814183) in separate commits on 2026-12-25.
+
+### Acceptance items of #349
+
+*Met* means that the planning record contains what was asked, not that an argument has been independently checked.
+
+| Item | Status | Evidence and limits |
+| --- | --- | --- |
+| Every entry has a verdict, hypotheses, a locator or local argument, and an origin, or is marked open | **Met** | The two final tables, with the R1 to R3 tables behind them. Locators still wait for the maintainer's confirmation (RQ10 and the lists in R1 to R3) |
+| Continuum and finite statements are never merged | **Met** | Separate tables; [Finite versus continuum](#finite-versus-continuum) |
+| Each dropped hypothesis has a checked counterexample, a sourced one, or “not found” | **Met, with limits** | The [table above](#what-happens-when-a-hypothesis-is-dropped). “Checked” means by the drafting assistants. Three rows explicitly report **not found** without a search. They remain unexamined |
+| A dated maintainer decision, recorded apart from the recommendation | **Met** | One precise target, RB5, selected on 2026-12-25 and not activated: [Maintainer decision](#maintainer-decision-on-354) |
+| The RCDS-004 record, its packet and #187 are unchanged | **Met, with a note** | See below |
+
+**Unchanged items.** Between the pin c28da75 and c14be43 the RCDS-004 record and its preparation record, which hold E1 to E6 and the #185 bridge, have no change. The review packet has one: [PR #355](https://github.com/cdcavell/RCDS/pull/355), made under #187 and not under this expansion, corrected who has checked the arguments and added a public copy of the 1987 letter. The commit to review named in the packet is the same. #187 is open, with its scope and tasks as they were.
+
+### Answers to #354
+
+| Requirement | Where |
+| --- | --- |
+| Finished map, continuum and finite, with origins | [Continuum](#final-property-map-continuum), [finite](#final-property-map-finite-orders) |
+| Plain-language answer | [Short answer](#short-answer-in-plain-language) |
+| Strongest counterexample, weakest step, unread sources | [Here](#strongest-counterexample-weakest-step-sources-not-read) |
+| What is published | [Here](#what-is-already-published) |
+| Textbook objection tested first; target test | [Objection](#testing-the-textbook-objection), [test](#target-test) |
+| Recommendation and decision kept apart | [Recommendation](#recommendation), [decision](#maintainer-decision-on-354) |
+| No automatic closure of #349, and no automatic review issue, site, preprint or laboratory change | None is made. #349 stays open until the maintainer closes it |
+
+### Maintainer decision on #354
+
+**Date:** 2026-12-25. After the recommendation above was drafted in [PR #360](https://github.com/cdcavell/RCDS/pull/360), the maintainer was offered C0, Revise/defer, or RB5 as the target. The maintainer did not follow the recommendation and wrote: “Select RB5 as the sole bounded target. Do not activate it. Require qualified independent human review and further literature verification before activation. Retain RB6 as a provisional, unselected counterexample. Make no novelty claim.”
+
+**Selected statement.** RB5, as recorded in [Phase R2](#c-hypotheses-dropped): the regions $\{v>-u\}$ and $\{v>-u^3\}$ of $1+1$ Minkowski space, with the flat metric, are globally hyperbolic and have isomorphic causal orders, but no conformal isometry exists between them, whether or not it keeps the direction of time. Selection changes nothing in its argument or its class: it stays a local, provisional counterexample that is not independently reviewed.
+
+| Item | State after the decision |
+| --- | --- |
+| RB5 | **Selected as the sole bounded target. Not activated** |
+| Required before activation (1) | Qualified independent human review of RB5. None has taken place. AI review, CI and maintainer self-review do not count, as in #187 |
+| Required before activation (2) | Further literature verification: a source for RB5, or a documented search that finds none (the open part of RQ14). Not started |
+| Activation | Needs its own later maintainer decision and record change, also after both requirements are met. The conditions of #349 on reproduction and code still apply |
+| RB6 | Retained as a **provisional, unselected** counterexample. RQ15 stays open, and the entries that rest on it stay provisional |
+| Novelty | None is claimed, for RB5 or anything else here |
+| #354 | Closed when PR #360 is merged |
+| #349 | Open, until the maintainer closes it |
+| RCDS-004, its packet, E1 to E6 and #187 | Unchanged. RB5 is not added to the scope of #187 |
+
+This decision opens no review issue, approaches no reviewer and starts no literature search. Each needs a separate instruction.
+
 ## Revision and attribution
 
 2026-12-25 — Phase R0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #350, whose text Claude also drafted at the maintainer's request. This is not independent human review.
@@ -1214,5 +1445,13 @@ The questions of #353 are answered, with the open cases marked. #354 is not auth
 2026-12-25 — OpenAI Codex checked the R3 page references against the pinned texts, corrected the A4 definition list, expanded RC3–RC5 and RC10, and narrowed the RC4 and sampling claims. This is not independent human review.
 
 2026-12-25 — Claude read the Codex corrections to R3, found no problem in them, and matched the RC8 summary to the narrowed statement. This is not independent human review.
+
+2026-12-25 — Phase R4 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #354, whose text Claude also drafted at the maintainer's request. Added the synthesis, the final property maps, the table of dropped hypotheses, the target test, a recommendation and the closeout tables, with a note at the top. A5, A7 and the 1987 letter were reopened in extracted text for the passages cited. No earlier statement or verdict was edited, no new argument was added and no computation was run. This is not independent human review.
+
+2026-12-25 — The maintainer's selection of RB5, without activation, was recorded with AI assistance (Anthropic Claude). The recommendation, the target test and all verdicts are unchanged.
+
+2026-12-25 — After a review of PR 360 supplied by the maintainer, Claude made the dependence on RB6 explicit in the final property map and corrected the description of RB4, which is itself not independently reviewed. No verdict or decision changed. This is not independent human review.
+
+2026-12-25 — OpenAI Codex checked A7, p. 14 and A5, pp. 11–13, clarified the RB2 volume obstruction and the RB5 failure criteria, and distinguished unsearched cases from unsuccessful searches. The selection and activation conditions are unchanged. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
