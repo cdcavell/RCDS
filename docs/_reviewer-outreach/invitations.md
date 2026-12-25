@@ -83,7 +83,7 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 
 ## RCDS-004 (Lorentzian causal structure)
 
-Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causality specialist; the maintainer chooses the recipient and authorizes each message separately. Fill in the two bracketed fields before sending. Links point to commit `887d3e4a0b06b5c1dedd89297f54abad530c3e09`.
+Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causality specialist; the maintainer chooses the recipient and authorizes each message separately. Fill in the two bracketed fields before sending. The three argument links point to commit `887d3e4a0b06b5c1dedd89297f54abad530c3e09`. OpenAI Codex clarified the C-3 question and the submission requirements during review.
 
 > **Subject:** Would you check one short causal-set argument?
 >
@@ -95,7 +95,7 @@ Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causal
 >
 > Any one of these would help:
 >
-> 1. **A question of reading.** The letter assumes a metric "free of closed timelike or null curves". The record reads that as a causal spacetime in the sense of Minguzzi and Sánchez, which excludes causal loops, including loops that do not close smoothly. The sources consulted do not settle whether the two conditions agree. Do they? The open case is the "Convention C-3, narrowed" item here: <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#limitations-and-open-steps>
+> 1. **A question of reading.** The letter assumes a metric "free of closed timelike or null curves". The record reads that as a causal spacetime in the sense of Minguzzi and Sánchez, which excludes causal loops, including loops that do not close smoothly. The remaining question is whether a spacetime can have a timelike loop yet no closed timelike or null curve under these definitions. Can you point to an argument or reference that settles this? It affects how much of the letter’s setting we cover. E3 and E4 assume causality throughout. See the "Convention C-3, narrowed" item here: <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#limitations-and-open-steps>
 > 2. **The main argument.** Are E3 (the induced relation is noncircular) and E4 (causal set and condition (1)) correct as written? <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e3-noncircularity>
 > 3. **The limit on geometry.** Control E5(iii) gives two pairs of events in 1+1 Minkowski space with the same causal order but proper-time separations 1 and 2, and argues that no isometry relates them. Is it correct, and does the record claim no more than it shows? <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e5-controls>
 >
@@ -103,7 +103,7 @@ Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causal
 >
 > **Please be aware:** the arguments were drafted with AI assistance and their mathematics has been checked only by AI tools. I confirmed the page references for the two main sources, not the proofs. **Nothing here is independently validated.** Corrections, refutations and "unresolved" are as welcome as support.
 >
-> **If you are willing:** say which part you checked, whether it is supported as written, supported with corrections, unresolved or refuted, and why. Please include your relevant background, your independence from the project, any AI assistance you used and what you did not check. You can post on <https://github.com/cdcavell/RCDS/issues/187>, or reply to me first if you would prefer a private arrangement. No software is needed. A copy of the 1987 letter is on co-author David Meyer's site: <https://mathweb.ucsd.edu/~dmeyer/research/publications/SpacetimeCausalSet/SpacetimeCausalSet.pdf> (publisher's version: <https://doi.org/10.1103/PhysRevLett.59.521>).
+> **If you are willing:** say which part you checked, whether it is supported as written, supported with corrections, unresolved or refuted, and why. Please include your name or attributable identity, relevant expertise, review date, commit (887d3e4a0b06b5c1dedd89297f54abad530c3e09), source editions and pages consulted, and any gaps in coverage. Please state your independence from producing the arguments and distinguish your own assessment from any AI assistance. You can post on <https://github.com/cdcavell/RCDS/issues/187>, or reply to me first if you would prefer a private arrangement. No software is needed. A copy of the 1987 letter is on co-author David Meyer's site: <https://mathweb.ucsd.edu/~dmeyer/research/publications/SpacetimeCausalSet/SpacetimeCausalSet.pdf> (publisher's version: <https://doi.org/10.1103/PhysRevLett.59.521>).
 >
 > The review packet lists every part, the sources and what is excluded: <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html>. The submission requirements are at <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html#how-to-submit-a-review>.
 >
