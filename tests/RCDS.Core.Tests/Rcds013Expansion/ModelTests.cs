@@ -29,6 +29,21 @@ public sealed class ModelTests
                 Steps(MD, size).Steps.Count, Steps(RW, size).Steps.Count));
     }
 
+    /// <summary>Reachability follows the rule through orders that are not declared starts; possible starts stay declared (TD7).</summary>
+    [Fact]
+    public void A_census_with_one_start_still_follows_every_step()
+    {
+        RuleCensus census = new(CD, [Chain(3)]);
+        StrictOrder none = Covers(3, "");
+
+        Assert.Equal(new HashSet<StrictOrder> { Chain(3), Covers(3, "ab"), Covers(3, "bc"), none }, census.ReachableFrom(Chain(3)));
+        Assert.Equal(new HashSet<StrictOrder> { none }, census.ReachableFrom(none));
+        Assert.Equal(new HashSet<StrictOrder> { Chain(3) }, census.Reaching(none));
+        Assert.Equal(new HashSet<StrictOrder> { Chain(3) }, census.Reaching(Chain(3)));
+        Assert.Empty(census.Reaching(Covers(3, "ac")));
+        Assert.Empty(census.EndingAt(none));
+    }
+
     /// <summary>TD4: admissible tokens and results commute with every renaming.</summary>
     [Theory]
     [InlineData(2)]

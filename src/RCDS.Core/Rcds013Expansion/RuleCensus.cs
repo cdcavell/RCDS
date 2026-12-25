@@ -14,6 +14,8 @@ public sealed class RuleCensus
 {
     private readonly ILookup<StrictOrder, OrderStep> _byStart;
     private readonly ILookup<StrictOrder, OrderStep> _byResult;
+    private readonly HashSet<StrictOrder> _declared;
+    private readonly Lazy<ILookup<StrictOrder, StrictOrder>> _predecessors;
 
     /// <summary>Enumerates the steps.</summary>
     /// <param name="rule">The rule.</param>
@@ -27,6 +29,10 @@ public sealed class RuleCensus
         Steps = [.. starts.SelectMany(rule.Steps)];
         _byStart = Steps.ToLookup(step => step.Start);
         _byResult = Steps.ToLookup(step => step.Result);
+        _declared = [.. starts];
+        _predecessors = new Lazy<ILookup<StrictOrder, StrictOrder>>(() => Closure(starts, Successors)
+            .SelectMany(order => Successors(order).Select(next => (Start: order, Result: next)))
+            .ToLookup(step => step.Result, step => step.Start));
     }
 
     /// <summary>The rule.</summary>
@@ -44,27 +50,42 @@ public sealed class RuleCensus
         return _byStart[start];
     }
 
-    /// <summary>The steps that end at one result.</summary>
+    /// <summary>The single steps from the declared starts that end at one result.</summary>
     public IEnumerable<OrderStep> EndingAt(StrictOrder result)
     {
         return _byResult[result];
     }
 
-    /// <summary>The orders reached from one order by any number of steps, itself included.</summary>
+    /// <summary>
+    /// The orders reached from one order by any number of steps of the rule, itself included. Orders on the way need not be
+    /// declared starts.
+    /// </summary>
     public IReadOnlySet<StrictOrder> ReachableFrom(StrictOrder start)
     {
-        return Closure(start, order => _byStart[order].Select(step => step.Result));
+        ArgumentNullException.ThrowIfNull(start);
+        return Closure([start], Successors);
     }
 
-    /// <summary>The orders from which one order is reached by any number of steps, itself included.</summary>
+    /// <summary>
+    /// The declared starts from which one order is reached by any number of steps of the rule. Orders on the way need not be
+    /// declared starts. The order itself is included exactly when it is a declared start, by the empty history.
+    /// </summary>
     public IReadOnlySet<StrictOrder> Reaching(StrictOrder result)
     {
-        return Closure(result, order => _byResult[order].Select(step => step.Start));
+        ArgumentNullException.ThrowIfNull(result);
+        HashSet<StrictOrder> found = Closure([result], order => _predecessors.Value[order]);
+        found.IntersectWith(_declared);
+        return found;
     }
 
-    private static HashSet<StrictOrder> Closure(StrictOrder origin, Func<StrictOrder, IEnumerable<StrictOrder>> next)
+    private IEnumerable<StrictOrder> Successors(StrictOrder order)
     {
-        HashSet<StrictOrder> found = [origin];
+        return (_declared.Contains(order) ? _byStart[order] : Rule.Steps(order)).Select(step => step.Result);
+    }
+
+    private static HashSet<StrictOrder> Closure(IEnumerable<StrictOrder> origins, Func<StrictOrder, IEnumerable<StrictOrder>> next)
+    {
+        HashSet<StrictOrder> found = [.. origins];
         Stack<StrictOrder> open = new(found);
         while (open.TryPop(out StrictOrder? order))
         {

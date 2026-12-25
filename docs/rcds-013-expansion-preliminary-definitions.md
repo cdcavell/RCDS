@@ -1292,7 +1292,7 @@ dotnet build --configuration Release --no-restore
 dotnet test --project tests/RCDS.Core.Tests --configuration Release --no-build --filter-namespace RCDS.Core.Tests.Rcds013Expansion
 ```
 
-**Recorded run, 2026-12-24** (SDK 10.0.404, Linux x64): 259 test cases in this namespace, 259 passed, 0 failed, 0 skipped.
+**Recorded run, 2026-12-24** (SDK 10.0.404, Linux x64): 260 test cases in this namespace, 260 passed, 0 failed, 0 skipped.
 
 ### Claim ledger
 
@@ -1374,6 +1374,7 @@ Every statement below keeps its class, *derived from local definitions*, provisi
 | No enumerated case contradicted a compared statement | Recorded as agreement on the stated carriers only |
 | Several expected values in the first draft of the tests were wrong. For numbers that this record does not state (some step totals, the full-view counts, the fewest last tokens), the drafting assistant had guessed. One test also expected three types in TC6, where the second result is again a chain | The enumerated values replaced the guesses, so these numbers are regression values and not independent predictions. The TC6 test now asserts what TC6 says: the two results have different types |
 | The first count for the last tokens of rewiring counted pairs of a start and a token | It now counts distinct tokens, and two ways of listing them agree on two to five elements |
+| A Microsoft Copilot AI-assisted PR review found that `RuleCensus` followed several steps only through declared starts, so a census of one start missed later results. The tests used every order as a start, which hid this | Reachability now follows the rule through every order, and possible starts stay limited to the declared ones. A regression test with one start was added. No recorded count or comparison changed |
 | Would the tests notice an error? Twelve deliberate faults were introduced one at a time: ten in the rules and enumerations (SD without its cycle condition, RW tested against $S$, cover loss ignored, MD at the wrong end, LD and BD altered, event types without the token, repeated types, a wrong matrix, CD keeping implied pairs) and two in the criteria (a strict form of TS3(2), orbits under the identity only) | Eleven runs finished, each with at least five failing cases. The run with CD keeping implied pairs also failed and was stopped after two minutes. The faults are not in the repository |
 
 ### Synthesis and effect on C0
