@@ -1,0 +1,317 @@
+# RCDS-011 expansion — Paired descriptions and observation maps
+
+**Phase X0 planning record — 2026-12-25.** Lifecycle of RCDS-011: **Planned**, under Revise/defer. Review: **not independently reviewed**. Parent [#337](https://github.com/cdcavell/RCDS/issues/337); this phase [#338](https://github.com/cdcavell/RCDS/issues/338). The maintainer instructed this phase on 2026-12-25. This is a planning record, not an authoritative investigation record or a mathematical finding.
+
+**Outcome in brief.**
+
+- The proposed comparison can be typed. A finite tree with ports, an orientation on each edge and a marked vertex $h$ has two separate readings: an undirected walk view and a marked past in a strict order. Each has its own function into the natural numbers.
+- No undeclared access is needed for the two readings or for the proposed observable. One reading must be taken in the unnamed form that RCDS-013 already declares, because its named form would pass vertex names to the decoder.
+- **“$h$ reaches $c$” fails as a property of the paired object.** It needs a second mark or another declared pointer to $c$. The label-free property “number of strict successors of $h$” needs neither, and is proposed instead.
+- On trees the walk view determines the whole undirected port-labeled tree and its root. That is much more than it determines on the original RCDS-011 class. What it loses here is exactly the orientation.
+- A concern is passed on to #339 and #340: the proposed relation may be no more than counting the edges at $h$.
+
+No target is selected, nothing is activated, and #339 to #342 are not authorized. This phase stops for review.
+
+**Relation to the existing packets.** This is a separate document. The [RCDS-011 packet](rcds-011-preliminary-definitions.md), covered by review [#276](https://github.com/cdcavell/RCDS/issues/276), and the [RCDS-013 packet](rcds-013-preliminary-definitions.md), covered by review [#315](https://github.com/cdcavell/RCDS/issues/315), are unchanged. Their definitions are used as written.
+
+**Labels.** Both packets number their definitions D1, D2 and so on, so they are cited here as 011-D3 or 013-D8. New labels are PD (definitions), PS (statements) and PC (controls). Phases X0 to X4 are the issues #338 to #342 and are unrelated to witnesses X1 to X10 of the RCDS-013 packet.
+
+## Question and limits
+
+**Question, from #337.** Can two different mathematical descriptions support the same nonconstant observable consequence while differing in internal directed organization?
+
+**This phase** fixes the types needed to ask that. It does not answer it. The observable and the hidden property are declared [below](#proposed-observable-and-hidden-property) before any test of agreement.
+
+**Not assumed.** The pairing is an example built by the analyst, not a shared ontology. The orientation is supplied and the order it generates is not claimed to be physical causality. *Reading*, *decoder* and *reaches* name the typed objects below. They do not describe an observer, a signal or a passage of time.
+
+**Evidence boundary.** Every record is read at commit [e674aad](https://github.com/cdcavell/RCDS/tree/e674aad9d41959b9e1d0feec60715491231fcd6f), the pin used in #337. No external source was searched or opened, and no bibliography entry was added. No computation was run. The arguments are short, local and elementary, and no novelty is claimed.
+
+## Exact locators
+
+| Item | Location at the pin | Use here |
+| --- | --- | --- |
+| 011-D1, carriers, edges and ports | [line 181](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L181) | The undirected side of PD1 |
+| 011-D2, admissible roots and the class $\mathcal M$ | [line 183](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L183) | PD1 is a subclass with extra data; $h$ is the root |
+| 011-D3, tree of all finite walks, reversals included | [line 185](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L185) | The first reading |
+| 011-D4, comparison of readings and of pointed models | [line 187](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L187) | Equality within the first signature |
+| 011-D5, one reading at one root, no oracles | [line 189](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L189) | Access limits of the first decoder |
+| 013-D1, finite strict order | [line 32](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L32) | The directed side of PD3 |
+| 013-D5, named and unnamed comparison | [lines 44–47](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L44-L47) | Order isomorphism as a comparison |
+| 013-D7, decoder and recovery | [line 51](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L51) | “Recoverable” means that equal readings force equal values |
+| 013-D8, marked past $O_h$ | [line 53](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L53) | The second reading |
+| 013-D11, the unnamed single reading | [line 794](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L794) and [line 800](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L800) | The form of 013-D8 used here |
+| RCDS-011 Phase 5, what a new temporal proposal needs | [line 627](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L627) | Source of the criteria below |
+| RCDS-011 decision, reconsideration conditions | [line 659](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L659) | The three routes to reconsideration |
+
+**Reconsideration conditions.** The decision names three routes: a material correction to the identifiability argument, a concrete need for the exact quotient formula, or “a separately scoped question with the typed model, primitives, access rule and falsification criteria described in Phase 5”. Only the third is relevant. The Phase 5 list was written for a temporal proposal, and this question is not temporal, so it is used only as a checklist.
+
+| Phase 5 item | State after this phase |
+| --- | --- |
+| Separately declared model class | PD1, a new class. 011-D1 to 011-D5 are not altered |
+| Primitive provenance | [Provenance and access inventory](#provenance-and-access-inventory) |
+| A named varying property | The count in PD6 and the hidden property in PD7 both vary (PC1, PC2) |
+| Access and comparison rule | PD4 to PD6 |
+| Source scope | **Not set here.** It belongs to #340 |
+| Falsification criterion | [Falsifiers](#falsifiers) |
+
+Whether this amounts to a reason for reconsideration is the maintainer's decision. This record does not claim that it does. Revise/defer stands.
+
+## What is new in the question
+
+| Earlier work | What it settled or compared | What this question adds | What it does not add |
+| --- | --- | --- | --- |
+| RCDS-011 graph controls: [cycle pair](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L208), [three-vertex path](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L299) | One undirected signature. Models with equal walk views can differ in size | A second signature with different data, and an orientation that the first signature never had | Root degree is not a new observable. Phase 1 already calls it [directly visible](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L209) and not an eligible candidate property |
+| RCDS-006 separation, [P1](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/investigations/RCDS-006.md?plain=1#L132) and [P3](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/investigations/RCDS-006.md?plain=1#L178), compared in [RCDS-011 Phase 3](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L417) | Several linear maps on one vector space. The question is whether their **joint** output separates inputs | The opposite direction: which output can be computed from **each** reading alone | No linearity, kernel or dimension bound carries over |
+| RCDS-013 recovery tables: [access inventory](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L622), [full result against horizon](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L873), [histories](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L1062) | Orders before and after a step. The question is what a reading recovers about the outcome, the original or the history | There is no step. The other description is a port-labeled graph, not another order | That a marked past says nothing certain about elements outside it is already recorded there ([Y1](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-013-preliminary-definitions.md?plain=1#L825)) |
+
+So the new part is narrow: two readings in different signatures, taken from one paired object, and a common output that each must supply on its own. Loss of direction on one side and loss of the future on the other are built into the definitions and are not discoveries.
+
+## Definitions
+
+Each definition is a choice made for this record.
+
+**PD1, paired object.** $W=(U,E,f,o,h)$, where
+
+- $U=\{1,\ldots,n\}$ with $n\ge2$, and $(U,E)$ is a finite connected simple graph without cycles, that is, a tree;
+- $f=(f_u)_{u\in U}$ is a family of port bijections as in 011-D1;
+- $o$ chooses, independently for each edge $\{u,w\}\in E$, exactly one of the arcs $u\to w$ and $w\to u$;
+- $h\in U$ is the mark.
+
+$\mathcal W$ is the class of all such $W$. Every combination of ports, orientation and mark is allowed. In particular, no rule links port numbers to directions (PC5).
+
+**PD2, supplied restriction.** $\mathcal W_1\subset\mathcal W$ contains the objects with exactly one arc leaving $h$. Membership in $\mathcal W_1$ is a promise, and it is counted as information in the inventory. #337 asks for $\mathcal W$ to be tested first.
+
+**PD3, projections.**
+
+- $\pi_G(W)=((U,E,f),h)$. It forgets $o$. The result is in the class $\mathcal M$ of 011-D2.
+- $\pi_S(W)=((U,\prec_o),h)$, where $u\prec_o v$ means that there is a directed path with at least one arc from $u$ to $v$. It forgets $E$ and $f$. By PS1 the result is a finite strict order as in 013-D1, with a mark.
+
+**PD4, readings.** Each has its own codomain.
+
+- $R_G(W)=\mathcal O(\pi_G(W))\in\mathcal T$: the rooted tree of all finite walks from $h$, including immediate reversals, with both port numbers on each tree edge, up to rooted label-preserving isomorphism (011-D3 and 011-D4).
+- $R_S(W)=[O_h(\pi_S(W))]\in\mathcal P$: the set $\mathord{\downarrow}h=\{u:u\preceq_o h\}$ with its inherited order and the mark, up to order isomorphism matching the marks. $\mathcal P$ is the set of isomorphism classes of finite strict orders with one marked element that all others precede.
+
+*Choice.* 013-D8 is read here in its unnamed form, which 013-D11 already lists as a separate signature. The named form would give the decoder the names in $U$. This selects a declared signature. It does not change 013-D8.
+
+**PD5, the walk tree is not the graph.** The tree in $R_G(W)$ is always infinite, because every walk can be extended by reversing. The tree $(U,E)$ is finite. PS3 says how one determines the other. They are not the same object.
+
+**PD6, agreement.** Fix one output set $Z$ and a subclass $\mathcal V\subseteq\mathcal W$. An *agreeing pair* on $\mathcal V$ is a pair of functions $a:\mathcal T\to Z$ and $b:\mathcal P\to Z$, chosen before any $W$, with
+
+$$a(R_G(W))=b(R_S(W))\qquad\text{for every }W\in\mathcal V.$$
+
+It is *nonconstant* on $\mathcal V$ when the common value differs for some two members of $\mathcal V$. Each function has one argument, its own reading. The equation is required for every allowed pairing, that is, for every pair $(R_G(W),R_S(W))$ with $W\in\mathcal V$. It says nothing about pairs $(t,p)$ that no $W\in\mathcal V$ produces.
+
+**PD7, hidden property.** $\sigma(W)=\lvert\{u\in U:h\prec_o u\}\rvert$, the number of strict successors of $h$.
+
+### Table of maps
+
+| Map | Domain | Codomain | Equality used in the codomain | What it discards |
+| --- | --- | --- | --- | --- |
+| $\pi_G$ | $\mathcal W$ | Trees in $\mathcal M$ | Pointed port-preserving graph isomorphism (011-D4) | The orientation |
+| $\pi_S$ | $\mathcal W$ | Marked finite strict orders | Order isomorphism matching the marks (013-D5, 013-D11) | Ports. The edges survive as covers (PS2) |
+| $\mathcal O$ | $\mathcal M$ | $\mathcal T$ | Rooted tree isomorphism preserving both labels of each edge | Vertex names; on trees nothing else (PS3) |
+| $[O_h]$ | Marked finite strict orders | $\mathcal P$ | Order isomorphism matching the marks | Element names, and every element not at or before $h$ |
+| $a$ | $\mathcal T$ | $Z$ | Equality in $Z$ | Depends on $a$ |
+| $b$ | $\mathcal P$ | $Z$ | Equality in $Z$ | Depends on $b$ |
+
+The composites are $a\circ\mathcal O\circ\pi_G$ and $b\circ[O_h]\circ\pi_S$, both $\mathcal W\to Z$.
+
+**Within a signature and across signatures.** Two walk views can be equal or not, and so can two marked pasts. A walk view and a marked past are never compared, because no equality between $\mathcal T$ and $\mathcal P$ is defined. Only the values in $Z$ are compared. A shared $Z$ does not match a node of the walk tree with an element of the order. It also does not transfer the truth of a statement about one description to the other.
+
+### Quantifiers
+
+| Statement | Form | Refuted by |
+| --- | --- | --- |
+| A given pair agrees on $\mathcal V$ | For all $W\in\mathcal V$, $a(R_G(W))=b(R_S(W))$ | One $W\in\mathcal V$ with different values |
+| Some nonconstant pair agrees on $\mathcal V$ | There are $a,b$ such that for all $W\in\mathcal V$ the values agree, and there are $W,W'\in\mathcal V$ with different common values | An argument about all pairs $a,b$; one example is not enough |
+| A property $q$ is recoverable from $R$ on $\mathcal V$ | For all $W,W'\in\mathcal V$, $R(W)=R(W')$ implies $q(W)=q(W')$ | One pair with equal readings and different $q$ |
+
+The functions are chosen first. Allowing $a$ or $b$ to depend on $W$ would make agreement trivial.
+
+## Local statements
+
+All are *derived from local definitions*, using finite paths and elementary counting. None is independently reviewed.
+
+**PS1, reachability on an oriented tree is a strict order.** For every $W\in\mathcal W$, $\prec_o$ is irreflexive and transitive.
+
+*Argument.* Joining two directed paths gives a directed walk. A directed walk cannot reverse an edge at once, because each edge has one direction. A walk in a tree that never reverses at once does not repeat a vertex. So every directed walk is a simple path. This gives transitivity, and it excludes a directed walk with at least one arc from $u$ to $u$. ∎
+
+**PS2, the edges are exactly the covers.** For $W\in\mathcal W$, $u\to w$ is an arc exactly when $u\prec_o w$ and no $z$ satisfies $u\prec_o z\prec_o w$.
+
+*Argument.* If $u\to w$ is an arc and $u\prec_o z\prec_o w$, the two directed paths join to a simple path from $u$ to $w$ through $z$. A tree has only one simple path between two vertices, and here it is the single edge. This is a contradiction. Conversely, if $u\prec_o w$ has nothing in between, a directed path from $u$ to $w$ has no inner vertex, so it is one arc. ∎
+
+**PS3, the walk view determines the undirected tree.** For $W,W'\in\mathcal W$, $R_G(W)=R_G(W')$ exactly when $\pi_G(W)$ and $\pi_G(W')$ are isomorphic as pointed port-labeled graphs.
+
+*Argument.* 011-D4 gives one direction. For the other, call a walk reversal-free when no step departs through the port by which the previous step arrived. This is visible in the reading. In a tree the reversal-free walks from $h$ are the simple paths, one for each vertex. So the subtree of $R_G(W)$ formed by them, with its labels, is a copy of $((U,E,f),h)$. An isomorphism of walk views preserves labels, so it restricts to an isomorphism of these copies. ∎
+
+*Consequences.* On $\mathcal W$ the number of vertices is recoverable from $R_G$, although it is not on the full class $\mathcal M$ (the [cycle pair](https://github.com/cdcavell/RCDS/blob/e674aad9d41959b9e1d0feec60715491231fcd6f/docs/rcds-011-preliminary-definitions.md?plain=1#L208)). The unselected acyclicity candidate is constant on $\mathcal W$, so this class says nothing about it.
+
+**PS4, what each reading loses.**
+
+1. Fix the undirected data $((U,E,f),h)$. Its $2^{n-1}$ orientations have the same $R_G$, and no two of the resulting paired objects are isomorphic in the sense of [T1](#transformations-and-the-side-they-act-on).
+2. $R_S(W)$ does not depend on the ports, nor on arcs between two elements outside $\mathord{\downarrow}h$. In it, each element other than $h$ has exactly one immediate successor.
+
+*Argument.* Part 1: $\pi_G$ does not use $o$. An isomorphism of the undirected data with itself fixes $h$ and preserves ports, so it fixes every neighbor of a fixed vertex, and by connectedness it is the identity. It therefore cannot carry one orientation to a different one. Part 2: the first sentence follows from PD3 and PD4. If $x\ne h$ is in $\mathord{\downarrow}h$ and $x\to u$ with $u\preceq_o h$, then $u$ is the second vertex on the one simple path from $x$ to $h$. So $u$ is unique. By PS2 it is the immediate successor. ∎
+
+### Why a tree, and what breaks with cycles
+
+For a finite simple graph the following are equivalent: (i) it has no cycle; (ii) every orientation has a strict reachability order; (iii) in every orientation without a directed cycle, the arcs are exactly the covers.
+
+*Argument.* The arguments for PS1 and PS2 apply to each component of a graph without cycles, so (i) gives (ii) and (iii). If there is a cycle, directing it all the way round makes a vertex precede itself, so (ii) fails. For (iii), list the cycle as $v_1,\ldots,v_k$ with $k\ge3$, extend the list to all vertices and direct every edge from earlier to later. There is no directed cycle, but the arc $v_1\to v_k$ is not a cover, because $v_1\prec v_2\prec v_k$. ∎
+
+So trees are the connected graphs for which the orientation can be chosen freely and both projections stay typed. With cycles:
+
+| What breaks | Smallest illustration |
+| --- | --- |
+| $\pi_S$ is no longer defined for every orientation. This is a **type failure**, not a counterexample | The triangle $a\to b\to c\to a$ |
+| Arcs need not be covers, so counting arcs into $h$ and counting immediate predecessors of $h$ differ | $a\to b\to h$ with $a\to h$: two arcs into $h$, one immediate predecessor |
+| The walk view no longer determines the graph | The recorded $C_4$ and $C_5$ pair |
+| An element of the past can have several immediate successors | $a\to b\to h$ and $a\to c\to h$ |
+
+A tree is sufficient but not necessary for a single orientation. In the last row the underlying graph is a four-cycle, and its arcs are still exactly the covers. In general, for an orientation without directed cycles, arcs and covers coincide exactly when no arc $u\to w$ has a second directed path from $u$ to $w$. A class defined by that condition would depend on the orientation, which the graph side must not be told, so it is not used.
+
+## Transformations and the side they act on
+
+| Label and change | Stays in $\mathcal W$? | Effect on $R_G$ | Effect on $R_S$ | Kind |
+| --- | --- | --- | --- | --- |
+| T1, renaming: a bijection of $U$ carried through $E$, $f$, $o$ and $h$ | Yes; also in $\mathcal W_1$ | None | None | Representation change of the pair |
+| T2, renaming the graph description alone (011-D4) | Acts on $\pi_G(W)$ | None | Not acted on | Representation change of one side |
+| T3, renaming the marked order alone | Acts on $\pi_S(W)$ | Not acted on | None | Representation change of one side |
+| T4, permuting ports at a vertex | Yes; also in $\mathcal W_1$ | Can change | None | Change of supplied data, not a renaming |
+| T5, reversing one edge | Yes; can leave $\mathcal W_1$ if the edge meets $h$ | None | Can change | Change of the hidden organization |
+| T6, moving the mark | Yes; can leave $\mathcal W_1$ | Can change | Can change | A different vantage; not an operation of either decoder |
+
+**Required invariance.** Every declared output and property must be unchanged under T1. In addition, $a$ must be unchanged under T2 and $b$ under T3, each on its own. Two renamings applied separately need not match, and nothing in the comparison may rely on their matching. This holds automatically for functions on $\mathcal T$ and $\mathcal P$, because the elements of those sets are isomorphism classes. $\sigma$ is unchanged under T1, because a renaming carries successors of $h$ to successors of the new mark.
+
+T4 to T6 are not representation changes. No invariance under them is assumed. Whether an output survives a class of such changes is a question for the later phases, and that class must be stated without mentioning the output.
+
+## Proposed observable and hidden property
+
+Declared here, before any test of agreement.
+
+| Item | Definition | Reads | Status |
+| --- | --- | --- | --- |
+| Graph count $\kappa:\mathcal T\to\mathbb N$ | Number of children of the root | $R_G$ only, at depth zero (011-D5) | Proposed |
+| Order count $\rho:\mathcal P\to\mathbb N$ | Number of immediate predecessors of the mark | $R_S$ only | Proposed |
+| First comparison, on $\mathcal W$ | Is there a nonconstant agreeing pair $a,b$? The pair $a=\kappa$, $b=\rho$ is the first to test | Both, separately | For #339, before the next row |
+| Second comparison, on $\mathcal W_1$ | $a=\kappa-1$, $b=\rho$ | Both, separately, with the promise | For #339 |
+| Hidden property | $\sigma$, the number of strict successors of $h$ (PD7) | Neither reading | Proposed |
+
+**What the counts mean.** $\kappa(R_G(W))$ is the degree of $h$, by 011-D3. $\rho(R_S(W))$ is the number of arcs into $h$: by PS2 these are the covers ending at $h$, and an element between $u$ and $h$ would itself be in $\mathord{\downarrow}h$, so covers in the reading are covers in the whole order. $\kappa-1$ is a natural number because $n\ge2$ and the tree is connected.
+
+### Does “$h$ reaches $c$” need an extra mark?
+
+**Yes, as a property of $W$. Recorded as a type failure.** $W$ contains one mark. The letter $c$ is a vertex name, and names are not part of any reading.
+
+*Witness.* Let $W$ have $U=\{1,2,3,4\}$, mark $2$ and arcs $1\to2$, $2\to3$, $4\to3$. Exchange the names $3$ and $4$ by T1. The result has arcs $1\to2$, $2\to4$, $3\to4$. “$2$ reaches $4$” is false in the first and true in the second, although they are the same paired object up to renaming. So the statement is not a property of the object.
+
+| Way to supply $c$ | Typed? | What it costs |
+| --- | --- | --- |
+| Vertex name | No | Depends on the representation |
+| Second mark: objects $(W,c)$ with T1 carrying both marks | Yes, on a different class | An extra input. If a decoder is told where $c$ is, that is new access |
+| Port word: “the vertex reached from $h$ through ports $2,2$” | Yes, for pairs of $W$ and a word that is valid in $W$ | An extra input, and it exists only on the graph side, since the order has no ports |
+| Shape description: “the vertex at distance two from $h$” | Only where that vertex is unique | Works on the path in #337 and fails on most trees |
+| **None: use $\sigma$** | **Yes, on all of $\mathcal W$** | **Nothing. This is the proposed choice** |
+
+$\sigma$ is weaker than reaching a chosen vertex: it counts successors without saying which they are. “$h$ reaches $c$” can still be used by the analyst as an external remark about a drawn example, with $c$ marked in the drawing. It is not an input or an output of either decoder.
+
+### Controls for the typing only
+
+These show that the declarations are well typed and not constant. Comparing the complete readings and testing agreement are left to #339.
+
+| Control | Case | What it checks |
+| --- | --- | --- |
+| PC1, the path of #337 | Edges $a$–$h$, $h$–$b$, $b$–$c$. Ports: $a$ has 1; $h$ has 1 to $a$ and 2 to $b$; $b$ has 1 to $h$ and 2 to $c$; $c$ has 1. Orientations $a\to h\to b\to c$ and $a\to h\to b\leftarrow c$ | Both are in $\mathcal W_1$. $\sigma$ is 2 in the first ($b$ and $c$) and 1 in the second ($b$), so $\sigma$ varies with the undirected data fixed |
+| PC2, two stars centered at $h$ | Two or three leaves, all arcs into $h$ | $\kappa$ and $\rho$ each take the values 2 and 3, so neither is constant. $\sigma=0$ in both. Neither object is in $\mathcal W_1$ |
+| PC3, smallest objects | $n=2$, arc into $h$ or out of $h$ | Both are in $\mathcal W$ and only the second is in $\mathcal W_1$. In the second, $\mathord{\downarrow}h=\{h\}$ and $\rho=0$ is defined |
+| PC4, cyclic orientation | The triangle $a\to b\to c\to a$ | Outside $\mathcal W$. $\pi_S$ is undefined, so no comparison is made |
+| PC5, ports that encode direction | A subclass in which port 1 always marks an outgoing arc at every vertex that has one | Would pass part of the orientation to the graph decoder. Excluded as an undeclared promise |
+
+## Provenance and access inventory
+
+*Supplied* means given as input or as a known rule. *Derived* means determined by what is supplied.
+
+| Item | Analyst | Graph decoder ($a$) | Order decoder ($b$) | Pairing witness |
+| --- | --- | --- | --- | --- |
+| What it receives | $W$ | $R_G(W)$ only | $R_S(W)$ only | $W$ and both values in $Z$ |
+| Class rules: tree, $n\ge2$, one arc per edge | Supplied; chosen by the analyst | Supplied | Supplied | Supplied |
+| Ports | Supplied | Supplied, both ends of each walk edge | **Not supplied** | Supplied |
+| Mark | Supplied | Root of the view, with no name | Marked element, with no name | Knows that both marks come from the same $h$ |
+| Orientation | Supplied | **Not supplied** | Derived only for the edges inside $\mathord{\downarrow}h$; the rest not supplied | Supplied |
+| Size $n$ | Supplied | Derived (PS3) | Only $n\ge\lvert\mathord{\downarrow}h\rvert$ and $n\ge2$ | Supplied |
+| Observation depth | Chooses the complete view | Complete; $\kappa$ needs only depth zero | No depth; the whole of $\mathord{\downarrow}h$ | Not applicable |
+| Edge and vertex names | Supplied, as external labels | **Not supplied** | **Not supplied** | Supplied |
+| Endpoint equality of walks | Known | No oracle. Derived on trees from ports (PS3) | Not applicable | Known |
+| Other roots | Known | No second reading. Views from other roots are derived (PS3) | **Not supplied** | Not used |
+| The other reading | Known | **Not supplied** | **Not supplied** | Supplied |
+| Promise of $\mathcal W_1$, when used | Supplied | Supplied | Supplied | Supplied |
+| $\sigma$ | Known | Not supplied | Not supplied | Known |
+
+**Two different senses of “not supplied”.** 011-D5 refuses the graph decoder an endpoint oracle, other roots and the size. On trees these can still be inferred from its one reading. This is a consequence of choosing trees. It is not added access, but it makes this decoder much stronger than on $\mathcal M$.
+
+**What the promise of $\mathcal W_1$ supplies.** At a mark of degree $d$ there are $2^d$ orientations of the edges at $h$, and the promise leaves $d$ of them. It tells the graph decoder how many of the edges at $h$ point in, namely $d-1$, but not which. It tells the order decoder that $\sigma\ge1$, a fact about elements outside its reading.
+
+**Pairing witness.** A witness is one $W$ with its two readings. It is used to check or refute agreement from outside. That both readings come from one $W$ with one mark is known to the analyst and the witness. Neither decoder can use it, because each function has a single argument.
+
+## Access check
+
+| Map or statement | Needs only what is declared? | Result |
+| --- | --- | --- |
+| $R_G$ | Yes | Typed; 011-D1 to 011-D5 unchanged |
+| $R_S$ in unnamed form | Yes | Typed; 013-D8 unchanged |
+| $R_S$ in named form | No, it passes the names in $U$ | **Not used** |
+| $\kappa$, $\rho$ and $\kappa-1$ | Yes | Typed |
+| $\sigma$ | Yes, as a property of $W$ that neither decoder receives | Typed |
+| “$h$ reaches $c$” | No, it needs a pointer to $c$ | **Type failure**, kept on record and not repaired |
+| $\pi_S$ on oriented graphs with cycles | No strict order in general | **Type failure** outside $\mathcal W$ (PC4) |
+| Direct comparison of $R_G(W)$ with $R_S(W)$ | No equality is defined | **Not typed**; only outputs are compared |
+
+## Falsifiers
+
+- PS1 to PS4 or the statement on cycles fails if one finite oriented tree or graph, as described there, contradicts it.
+- The typing fails if computing $\kappa$ or $\rho$ turns out to need anything marked “not supplied”. The record must then report a type failure. Labels are not to be added.
+- An agreement claim on $\mathcal V$ fails at one $W\in\mathcal V$ with different outputs.
+- The comparison has no content on $\mathcal V$ if only constant pairs agree there.
+- $\sigma$ stops being hidden from a reading on $\mathcal V$ if equal readings force equal $\sigma$ there.
+
+## Concern passed on to #339 and #340
+
+The degree of $h$ is the number of arcs into $h$ plus the number of arcs out of $h$. So $\kappa=\rho+{}$(arcs out of $h$) on all of $\mathcal W$, directly from the definitions. On $\mathcal W_1$ the last term is 1 by the promise. The second comparison may therefore be a counting identity whose content is supplied by the promise. That is one of the stop conditions in #337 and #340.
+
+This is recorded now so that the definitions are not frozen on a false expectation. No disposition is drawn from it here. #339 tests the comparison, including the unrestricted class and what happens when the promise is relaxed. #340 decides whether anything remains.
+
+## Claims and classification
+
+| Claim | Class | Limit |
+| --- | --- | --- |
+| PS1 to PS4 and the equivalence for graphs with cycles | Derived from local definitions | Finite graphs; elementary path arguments; no source searched, so nothing is said about where they appear in print |
+| “$h$ reaches $c$” is not a property of $W$ | Counterexample | The four-vertex witness, stated in full |
+| An arc need not be a cover when there are cycles | Counterexample | The triangle, stated in full |
+| Any reading of the order as causation, or of the mark as an observer | Not claimed | Outside this record |
+
+These are standard kinds of facts about trees and finite orders. No originality is claimed. The source check belongs to #340.
+
+## Answers to the tasks of #338
+
+| Task | Answer |
+| --- | --- |
+| Exact locators; what is new in the question | [Exact locators](#exact-locators), [What is new](#what-is-new-in-the-question) |
+| Comparison domain; why a tree; what breaks for cycles; when edges are covers | PD1, PS1, PS2, [Why a tree](#why-a-tree-and-what-breaks-with-cycles) |
+| Both projections, observation maps and equivalences; walk tree not identified with the graph | PD3 to PD5, PS3, [Table of maps](#table-of-maps) |
+| Two functions of separate readings into one output set; every allowed pairing; invariance and sides | PD6, [Quantifiers](#quantifiers), [Transformations](#transformations-and-the-side-they-act-on) |
+| Inventory for analyst, decoders and pairing witness | [Provenance and access inventory](#provenance-and-access-inventory) |
+| Acceptance 1: typed table; equality within and across signatures | [Table of maps](#table-of-maps) and the paragraph after it |
+| Acceptance 2: observable and hidden property declared first; extra mark tested; label-free alternative | [Proposed observable and hidden property](#proposed-observable-and-hidden-property) |
+| Acceptance 3: type failures recorded, not repaired | [Access check](#access-check) |
+
+## State after this phase
+
+The definitions are proposed for the maintainer's review. #339 depends on their being accepted for planning and freezes them first. It is not started.
+
+RCDS-011 stays **Planned**, under **Revise/defer**, and is not independently reviewed. The acyclicity candidate stays unselected and unactivated. The RCDS-013 dispositions, including C0 for its expansion, and reviews #276 and #315 are unchanged. No code, computation, proof obligation, publication, release or outreach follows from this record. Parent #337 and issues #339 to #342 stay open and need separate instruction.
+
+## Revision and attribution
+
+2026-12-25 — Phase X0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #338. The issue text it answers was drafted by OpenAI Codex at the maintainer's request. The locators were read at the pin. The arguments were worked by hand by the drafting assistant. No source was opened and no computation was run. This is not independent human review.
+
+**Review status:** not yet reviewed by the maintainer; not independently reviewed.

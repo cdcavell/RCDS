@@ -3898,6 +3898,30 @@ class Rcds011Phase0Tests(unittest.TestCase):
         for name in ("invitations.md", "engagement-log.md"):
             self.assertIn("#276", (self.repo / "docs/_reviewer-outreach" / name).read_text(encoding="utf-8"))
 
+    def test_expansion_phase_x0(self) -> None:
+        """Issue #338: typed maps in a separate record; type failures kept, no test of agreement or activation."""
+        page = "docs/rcds-011-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        for phrase in ("**not independently reviewed**", "no novelty is claimed", "No computation was run",
+                       "No target is selected, nothing is activated, and #339 to #342 are not authorized",
+                       "Recorded as a type failure.", "## Concern passed on to #339 and #340",
+                       "not yet reviewed by the maintainer"):
+            self.assertIn(phrase, source)
+        self.assertEqual([f"PD{n}" for n in range(1, 8)], re.findall(r"^\*\*(PD\d+),", source, re.M))
+        self.assertEqual([f"PS{n}" for n in range(1, 5)], re.findall(r"^\*\*(PS\d+),", source, re.M))
+        self.assertEqual([f"PC{n}" for n in range(1, 6)], re.findall(r"^\| (PC\d+), ", source, re.M))
+        self.assertEqual([f"T{n}" for n in range(1, 7)], re.findall(r"^\| (T\d+), ", source, re.M))
+        inventory = source.split("\n## Provenance and access inventory", 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in inventory.splitlines() if line.startswith("| ")]
+        self.assertEqual(15, len(rows))
+        self.assertTrue(all(row.count(" | ") == 4 for row in rows if not row.startswith("| ---")))
+        pins = re.findall(r"RCDS/blob/([0-9a-f]+)/\S+?\.md(\?plain=1)?#L", source)
+        self.assertTrue(pins)
+        self.assertEqual({("e674aad9d41959b9e1d0feec60715491231fcd6f", "?plain=1")}, set(pins))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn("rcds-011-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
