@@ -16,7 +16,7 @@ No target is selected, nothing is activated, and #339 to #342 are not authorized
 
 **Phase X2 update, 2026-12-25.** The [source audit for #340](#phase-x2-source-audit-and-selection-gate-issue-340) finds that the promised class is exactly the set on which the equality holds, and that the general question about shared outputs is a known one about partitions. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340).
 
-**Phase X4 update, 2026-12-25.** The [closeout for #341 and #342](#phase-x4-closeout-of-the-expansion-issues-341-and-342) records #341 as inapplicable, because C0 selected no target, and checks the acceptance items of #337 against the evidence. C0 is unchanged. Accepting the closeout is left to the maintainer.
+**Phase X4 update, 2026-12-25.** The [closeout for #341 and #342](#phase-x4-closeout-of-the-expansion-issues-341-and-342) records #341 as inapplicable, because C0 selected no target, and checks the acceptance items of #337 against the evidence. C0 is unchanged. The maintainer [accepted the closeout](#maintainer-decision-closeout-of-the-rcds-011-expansion-issue-342) on the same day.
 
 **Relation to the existing packets.** This is a separate document. The [RCDS-011 packet](rcds-011-preliminary-definitions.md), covered by review [#276](https://github.com/cdcavell/RCDS/issues/276), and the [RCDS-013 packet](rcds-013-preliminary-definitions.md), covered by review [#315](https://github.com/cdcavell/RCDS/issues/315), are unchanged. Their definitions are used as written.
 
@@ -691,7 +691,7 @@ C0 applies to the pair, classes and sources considered here. It does not show th
 - **#341 is inapplicable.** It needs a selected target and a separate activation. C0 supplied neither. The instruction to work on it names no target and is not read as an activation or as a reversal of C0.
 - **#342 is answered here.** The planning acceptance items of #337 are met, with the limits stated in the [table](#acceptance-items-of-337). None is recorded as unmet or bypassed.
 - **The outcome is negative.** The one nonconstant agreement found is a count that the supplied restriction already fixes.
-- **Proposed outcome:** the expansion ends at C0. Accepting this closeout, and closing any issue, is the [maintainer's decision](#proposed-outcome-and-decision-requested).
+- **Proposed outcome:** the expansion ends at C0. The maintainer has since [accepted this closeout](#maintainer-decision-closeout-of-the-rcds-011-expansion-issue-342).
 
 ### Short answer in plain language
 
@@ -774,7 +774,7 @@ No shared physical mechanism is inferred. The two readings agree because both we
 
 | Kind | Content |
 | --- | --- |
-| Completed | X0 to X2, the C0 decision, and this closeout as a draft for the maintainer |
+| Completed | X0 to X2, the C0 decision, and this closeout |
 | Conditional and never authorized | The analysis in #341; activation; a proof obligation; any code or finite specimen |
 | Genuinely unmet criteria | None found. The limits above are limits of evidence, not waived criteria |
 
@@ -798,7 +798,7 @@ None is planned or recommended. If the maintainer later wants to return to this 
 
 **Proposed by the drafting assistant:** accept this closeout with C0 unchanged, record #341 as inapplicable, and treat the planning of #337 as complete with a negative result. This would establish no mathematical result.
 
-**For the maintainer to decide:** whether to accept the closeout, and whether to close #341, #342 and the parent #337. No answer is recorded yet. Merging this section does not close the parent.
+**For the maintainer to decide:** whether to accept the closeout, and whether to close #341, #342 and the parent #337. The answer is recorded [separately](#maintainer-decision-closeout-of-the-rcds-011-expansion-issue-342).
 
 | Requirement of #342 | Where |
 | --- | --- |
@@ -806,9 +806,23 @@ None is planned or recommended. If the maintainer later wants to return to this 
 | What each reads, survives, differs and was supplied; strongest counterexample; reason for failure | [What each description reads](#what-each-description-reads-and-what-it-misses) |
 | Nonconstant, count, bearing outside the pilot | [Three separate findings](#three-separate-findings-about-the-agreement) |
 | Reconciliation; future work conditional | [Reconciliation](#reconciliation-with-the-earlier-decisions), [Conditional future work](#conditional-future-work) |
-| Proposal kept apart from the decision | This subsection |
+| Proposal kept apart from the decision | This subsection and the [maintainer decision](#maintainer-decision-closeout-of-the-rcds-011-expansion-issue-342) |
 
 RCDS-011 stays **Planned** under **Revise/defer** and is not independently reviewed. There is no activation, code, site, preprint or laboratory presentation, release, outreach or new review gate.
+
+## Maintainer decision: closeout of the RCDS-011 expansion (issue #342)
+
+**Date:** 2026-12-25. After the closeout was drafted in [PR #346](https://github.com/cdcavell/RCDS/pull/346), the maintainer was offered three options: accept it and close #341, #342 and #337; accept it and close only #341 and #342; or have #341 carried out as planning only first. The maintainer chose **“Accept, close #341, #342 and #337”**. No reason was stated, and none is supplied here.
+
+| Item | State once PR #346 is merged |
+| --- | --- |
+| [#341](https://github.com/cdcavell/RCDS/issues/341) | Closed as inapplicable. Its analysis was not carried out |
+| [#342](https://github.com/cdcavell/RCDS/issues/342) | Closed. The closeout is accepted |
+| [#337](https://github.com/cdcavell/RCDS/issues/337) | Closed as completed planning with a negative result. C0 is unchanged |
+| RCDS-011 | Unchanged: Planned, under Revise/defer, not independently reviewed. The acyclicity candidate stays unselected |
+| Reviews [#276](https://github.com/cdcavell/RCDS/issues/276) and [#315](https://github.com/cdcavell/RCDS/issues/315) | Open, with their original scopes |
+
+Acceptance closes the planning. It is not independent review, does not make any local argument an accepted result and authorizes no further work.
 
 ## Revision and attribution
 
@@ -829,5 +843,7 @@ RCDS-011 stays **Planned** under **Revise/defer** and is not independently revie
 2026-12-25 — OpenAI Codex reviewed Phase X2 and corrected the explanation of what the count reveals, the tag condition and the source register. The revised Hendrickx crosswalk distinguishes the Norris bound from Theorem 1 and limits the port claim to the bounds discussed in §III. The recommendation and maintainer decision are unchanged.
 
 2026-12-25 — Phase X4 closeout drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #341 and #342, whose texts OpenAI Codex drafted at the maintainer's request. Added the closeout section and the update note at the top. No earlier definition, statement, witness, source entry or decision was changed. No source was opened and no computation was run. This is not independent human review.
+
+2026-12-25 — The maintainer's acceptance of the closeout was recorded with AI assistance (Anthropic Claude). The findings and the proposed outcome are unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

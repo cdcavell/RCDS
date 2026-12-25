@@ -3989,6 +3989,10 @@ class Rcds011Phase0Tests(unittest.TestCase):
         acceptance = section.split("\n### Acceptance items of #337", 1)[1].split("\n### ", 1)[0]
         items = re.findall(r"^\| (\d[a-e]?)\. .+ \| \*\*Met", acceptance, re.M)
         self.assertEqual(["1a", "1b", "1c", "2", "3a", "3b", "3c", "3d", "3e", "4", "5"], items)
+        decision = source.split("\n## Maintainer decision: closeout of the RCDS-011 expansion", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("chose **“Accept, close #341, #342 and #337”**", decision)
+        self.assertIn("It is not independent review", decision)
+        self.assertNotIn("No answer is recorded yet", source)
         anchor = "phase-x4-closeout-of-the-expansion-issues-341-and-342"
         self.assertIn(f'id="{anchor}"', (self.out / f"{page}.html").read_text(encoding="utf-8"))
         assert_internal_links_resolve(self, self.out, f"{page}.html")
