@@ -301,8 +301,8 @@ The definitions are proposed for the maintainer's review. #351 depends on their 
 - **The step from $\le$ to $\ll$ is settled where it is needed.** A rule stated only in terms of $\le$ gives $\ll$ in every future or past distinguishing spacetime (RA1). This answers RQ2 for that class. It stays open for spacetimes that are only causal.
 - **Dimension is an output, not an input,** when both spacetimes are future distinguishing, or both past distinguishing.
 - **A gap remains.** Both papers define spacetime as four-dimensional. The usual form, “dimension greater than 2”, is stated by three later sources read here, but none of them prints a proof for the other dimensions.
-- **Procedure is weaker than uniqueness.** An explicit rule was found for topology in strongly causal spacetimes. No source read gives a rule that builds the conformal metric from the order.
-- Duration, volume and the full metric are **not** carried by an order isomorphism. That refutes the claim about the given map. A pair of spacetimes that proves underdetermination is left to R2.
+- **A procedure implies uniqueness up to the chosen equivalence (RS3).** Uniqueness alone supplies no explicit construction. An explicit rule was found for topology in strongly causal spacetimes. No source read gives a rule that builds the conformal metric from the order.
+- Duration, volume and the full metric need **not** be preserved by an order isomorphism. That refutes the claim about the given map. A pair of spacetimes that proves underdetermination is left to R2.
 
 Everything positive here is published work. No novelty is claimed.
 
@@ -318,12 +318,12 @@ All were opened on 2026-12-25. *Followed* means that the drafting assistant went
 | A4 | Braun (2026) [@braun2026reconstruction], arXiv v1, SHA-256 `5c6fbb7b50b256a761bb75d71c62e38912936d23e07771c62d4afbe8fb9d2423` | §§1, 2, 3.1 to 3.3 and Remark 3.10, in extracted text | Not needed for this phase. Theorems 1.3 and 1.4 are passed to R3 |
 | A5 | Surya (2019) [@surya2019causalset], arXiv v2, SHA-256 `6258f2820fa9f443de72cb1185acaeba03664a70203a47cdd6d404af9e382f52` | pp. 8–9 only, in extracted text | Secondary review; none given |
 | A6 | Minguzzi and Sánchez (2008) [@minguzzi2008causalhierarchy], arXiv v3, the copy pinned in R0 | §§2.2, 2.4 and 3.3 to 3.6, in extracted text | Theorem 3.9 followed |
+| A7 | Minguzzi (2019) [@minguzzi2019causality], [publisher PDF via CERN](https://s3.cern.ch/inspire-prod-files-7/7a575d682fd15aaad8463a778fac1609), SHA-256 `0fe164b293c9697d6f1dd24ae329d7e7087b5655b910b53ab3425eb96ee9588d` | Definition 4.54, Theorem 4.55 and Remark 4.56, p. 126. Dimension note, p. 127, and Theorems 4.60–4.64, p. 128, checked for RQ11 in extracted text | Statements checked by OpenAI Codex on 2026-12-25. Proofs not audited |
 
 **Versions of A4.** arXiv lists only v1. Crossref records a published form: *Classical and Quantum Gravity* 43 (2026) 045015, DOI [10.1088/1361-6382/ae456c](https://doi.org/10.1088/1361-6382/ae456c). It was not read, so differences from v1 are unknown.
 
 **Not read.**
 
-- **Minguzzi (2019)**, Theorem 4.55 and Remark 4.56. The publisher and the mirror used on 2026-12-19 could not be reached from the working environment, and a fetching tool returned only the opening sections. Nothing is said here about what those items contain. **The maintainer is asked for a copy.** This is the most useful missing source, because it may settle the dimension gap (RQ11).
 - **Levichev (1987)**: *Dokl. Akad. Nauk SSSR* 293(6), 1301–1305, in Russian. The English translation is cited by A3 as *Sov. Math. Dokl.* 35, 452. It is no longer needed, because A3 prints its own argument (Claim 16).
 - **Kronheimer and Penrose (1967)**: not needed by a core source for this phase.
 
@@ -361,6 +361,14 @@ So Malament's “causal structure” is $\ll$, not the relation $\le$ of RD4. Us
 | The same, in a review | A5, Theorem 1, p. 9 | Both past and future distinguishing; same $d>2$; a chronological bijection exists | Conformally isometric. Worded as existence | Cites |
 | A weaker relative | A6, Proposition 3.13, p. 24 | First spacetime distinguishing; the map is **already a diffeomorphism**; preserves $\le$ both ways | Second is distinguishing, and the conformal structures agree | Proves. Continuity and smoothness are assumed, so it does not start from a bare bijection |
 
+**Additional checks on A7.** Definition 4.54 requires a bijection preserving the specified relation in both directions.
+
+| Statement | Locator | Hypotheses | Conclusion | Status in the source |
+| --- | --- | --- | --- | --- |
+| Fixed manifold | A7, Theorem 4.55(a) and Remark 4.56, p. 126 | Two moderately distinguishing metrics on the same manifold, with the same chronological, causal or horismos relation | The metrics are conformally related. The remark describes determination of the other relations and the conformal class in this setting | Proves. The manifold is already supplied |
+| Given regular map | A7, Theorem 4.55(b), p. 126 | Moderately distinguishing spacetimes and a $C^{2,1}$ diffeomorphism preserving and reflecting one of those relations | That map is conformal. For equality of causal or chronological relations the theorem also allows dropping moderate distinction of the target | Proves. The text discusses $C^{1,1}$ metric regularity. This does not derive smoothness from order |
+| Given bijection | A7, Theorems 4.63 and 4.64, p. 128 | Distinguishing spacetimes, chronological or causal bijection respectively | The given map is reported to be a smooth conformal isometry | Cites Malament and Levichev respectively. The dimension warning on p. 127 introduces Theorem 4.60. The later statements do not repeat it. RA4 rules out reading the smoothness conclusion in dimension 2. These citations do not supply the proof sought in RQ11 |
+
 ### Where the sources and the citations differ
 
 These are differences in what is printed. None of them shows that a theorem is false.
@@ -380,7 +388,7 @@ These are differences in what is printed. None of them shows that a theorem is f
 
 Such an $X$ is causal, so $x\ll x$ never holds.
 
-*Source and argument.* This is A3, Claim 7 (pp. 5–6), whose extra condition is supplied by the proof of Claim 12 (p. 8). If $x\to y$, a second null geodesic from $x$ to $w$, continued to $y$, would give a broken causal curve and hence $x\ll y$. So the geodesic from $x$ to $w$ is unique, and $[x,w]$ lies on it. The same holds for $[w,y]$. Conversely, if $x\ll y$, choose $w$ with $x\ll w\ll y$. The nonempty open set $I^+(x)\cap I^-(w)$ contains two unrelated events, so $[x,w]$ is not totally ordered. The existence of that unrelated pair is where distinction is used, and it rests on a theorem of Penrose that A3 cites.
+*Source and argument.* This adapts A3, Claim 7 (pp. 5–6), by explicitly requiring comparability in the stated direction. Without that guard an empty interval would satisfy the universal test vacuously. We use Claim 7, whose extra condition is supplied by the proof of Claim 12 (p. 8). If $x\to y$, a second null geodesic from $x$ to $w$, continued to $y$, would give a broken causal curve and hence $x\ll y$. So the geodesic from $x$ to $w$ is unique, and $[x,w]$ lies on it. The same holds for $[w,y]$. Conversely, if $x\ll y$, choose $w$ with $x\ll w\ll y$. The nonempty open set $I^+(x)\cap I^-(w)$ contains two unrelated events, so $[x,w]$ is not totally ordered. The existence of that unrelated pair is where distinction is used, and it rests on a theorem of Penrose that A3 cites.
 
 The rule uses only $\le$. It is therefore a procedure in the sense of RD10. Because it works in each spacetime separately, an order isomorphism preserves $\ll$ as soon as **each** spacetime is future or past distinguishing. Claim 16 is stated for the same side in both.
 
@@ -426,7 +434,7 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 | Same | Same | Existence | **Open** | — | Passed to R2 |
 | Dimension | Both future, or both past, distinguishing; $n\ge2$; equal dimension **not** assumed | Equal numbers | **Recoverable** | Order, with a one-sided condition assumed | A3, Proposition 4 |
 | Light-cone structure | Past and future distinguishing; $n=4$ | Given map | **Recoverable up to conformal isometry (RD7)** | Order, with distinction and dimension assumed | A2, Theorem 2, with RA1 and A1, Theorem 5 |
-| Same | Same condition; $n=3$ or $n\ge5$ | Given map | **Open here.** Stated by A3, A4 and A5; no proof read | — | RQ11 |
+| Same | Same condition; $n=3$ or $n\ge5$ | Given map | **Open here.** A4 states the given-map conclusion. A3 and A5 state existence only. A7 cites the given-map result. No proof checked for these dimensions | — | RQ11 |
 | Same | Strongly causal; $n=2$ | Given map | **Given map refuted** | — | RA4 |
 | Same | Same | Existence | **Open** | — | Passed to R2 |
 | Same | One-sided distinguishing only | Given map | **Given map refuted**, in dimension 2 | — | RA5: the map is not even continuous |
@@ -460,13 +468,13 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 | RQ8 | Proposition 3.13 is placed in the table above. Theorem 3.34 needs all time separations (RL4) and is passed to R3 |
 | RQ9 | Unchanged. Nothing here uses it |
 | RQ10 | **Waiting for the maintainer**, together with the locators listed below |
-| RQ11 (new) | A printed proof of the conformal theorem for dimension 3 and for 5 or more. First candidate: Minguzzi (2019), Theorem 4.55, if a copy is supplied |
+| RQ11 (new) | A printed proof of the conformal theorem for dimension 3 and for 5 or more. A7, Theorem 4.55, assumes the manifold or a regular map. Theorems 4.63–4.64 cite results without supplying this proof |
 | RQ12 (new) | Does $\le$ alone determine $\ll$ in a spacetime that is only causal? |
 | RQ13 (new) | A source that states RA2, that the causality conditions pass along a chronological isomorphism |
 
 ### For the maintainer to confirm
 
-**Locators.** In A1: definition of space-time and the relations, p. 175; 2.7, p. 176; Propositions 5.3 to 6.1, p. 179 (two propositions are printed with the number 5.4); Theorems 5 to 7 and the dimension remark, p. 180. In A2: definitions, pp. 1399–1400; Hawking's theorem, p. 1400; Theorems 1 and 2 and Lemma 3, p. 1401; example and Fig. 1, p. 1402; note 4, p. 1404. In A3: Theorem 2, p. 2; Corollary 3 and Proposition 4, p. 3; Claim 7, p. 5; Claim 12, p. 8; Claim 16, p. 9; Corollary 18, p. 10. In A4: pp. 2, 6 and 9 as cited. In A5: p. 9. In A6: Theorem 3.27, p. 28, besides those of RQ10.
+**Locators.** In A1: definition of space-time and the relations, p. 175; 2.7, p. 176; Propositions 5.3 to 6.1, p. 179 (two propositions are printed with the number 5.4); Theorems 5 to 7 and the dimension remark, p. 180. In A2: definitions, pp. 1399–1400; Hawking's theorem, p. 1400; Theorems 1 and 2 and Lemma 3, p. 1401; example and Fig. 1, p. 1402; note 4, p. 1404. In A3: Theorem 2, p. 2; Corollary 3 and Proposition 4, p. 3; Claim 7, p. 5; Claim 12, p. 8; Claim 16, p. 9; Corollary 18, p. 10. In A4: pp. 2, 6 and 9 as cited. In A5: p. 9. In A6: Theorem 3.27, p. 28, besides those of RQ10. In A7: Definition 4.54, Theorem 4.55 and Remark 4.56 on p. 126, the dimension qualification on p. 127 and Theorems 4.60–4.64 on p. 128.
 
 **Symbol readings on the two scans.**
 
@@ -502,7 +510,7 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 
 ### State after Phase R1
 
-One named source, Minguzzi (2019), is a recorded gap. The dependency of #352 allows for that: R1 completed, or its gaps recorded. #352 to #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
+All five core sources were accessed. The proof gap in RQ11 remains. The dependency of #352 allows for that: R1 completed, or its gaps recorded. #352 to #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
 
 ## Revision and attribution
 
@@ -511,5 +519,7 @@ One named source, Minguzzi (2019), is a recorded gap. The dependency of #352 all
 2026-12-25 — OpenAI Codex reviewed R0 against #350 and clarified the map quantifiers, sampling inputs, volume assumptions and source conditions. All property verdicts remain open. This is not independent review.
 
 2026-12-25 — Phase R1 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #351, whose text Claude also drafted at the maintainer's request. Added the source audit, RA1 to RA6, the filled continuum table, the update note at the top and a pointer from the R0 table that it supersedes. No R0 definition, statement or verdict was changed. The two scans were read on page images and the arXiv papers in extracted text. No computation was run. This is not independent human review.
+
+2026-12-25 — OpenAI Codex checked the supplied scans against their hashes, added A7 after the initial access failure, clarified the comparability guard in RA1 and corrected the procedure and given-map summaries. This is not independent review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
