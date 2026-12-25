@@ -4046,16 +4046,17 @@ class Rcds004ExpansionTests(unittest.TestCase):
             self.assertIn(phrase, section)
         self.assertEqual([f"RA{n}" for n in range(1, 7)], re.findall(r"^\*\*(RA\d+)\. ", section, re.M))
         register = section.split("\n### Sources read", 1)[1].split("**Not read.**", 1)[0]
-        self.assertEqual([f"A{n}" for n in range(1, 8)], re.findall(r"^\| (A\d) \|", register, re.M))
+        self.assertEqual([f"A{n}" for n in range(1, 9)], re.findall(r"^\| (A\d) \|", register, re.M))
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
         for key in ("hawking1976topology", "malament1977topology", "parrikar2011causal", "braun2026reconstruction",
-                    "surya2019causalset", "minguzzi2008causalhierarchy", "minguzzi2019causality"):
+                    "surya2019causalset", "minguzzi2008causalhierarchy", "minguzzi2019causality",
+                    "hawking2014singularities"):
             self.assertIn(f"[@{key}]", register)
             self.assertEqual(1, bibliography.count(f"{{{key},"), key)
         self.assertNotIn("Levichev, A", bibliography)
         verdicts = section.split("\n### Property map: continuum, order alone", 1)[1].split("\n### ", 1)[0]
         rows = [line for line in verdicts.splitlines() if line.startswith("| ") and not line.startswith("| ---")][1:]
-        self.assertEqual(19, len(rows))
+        self.assertEqual(20, len(rows))
         for row in rows:
             cells = [cell.strip() for cell in row.strip("| ").split(" | ")]
             self.assertEqual(6, len(cells), row)
