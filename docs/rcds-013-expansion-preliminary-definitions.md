@@ -14,6 +14,8 @@
 
 **Phase E5 update, 2026-12-24.** At the maintainer's instruction, [planning only for #324](#phase-e5-planning-only-what-a-final-reading-can-recover-issue-324) compares what the final order, its type, a partial view and numerical summaries can recover. C0 is unchanged.
 
+**Phase E6 update, 2026-12-24.** At the maintainer's instruction, a [bounded C# specimen for #325](#phase-e6-bounded-c-specimen-and-synthesis-issue-325) compares the statements of Phases E0 to E5 with complete enumeration on small orders. No counterexample was found, which proves none of them. C0 is unchanged.
+
 **Relation to the existing packet.** This is a separate document. The [RCDS-013 packet](rcds-013-preliminary-definitions.md) covers a rule that only adds relations, and it is unchanged here because independent review [#315](https://github.com/cdcavell/RCDS/issues/315) is pinned to it. Statements quoted from it (H2, H3 and H6) are themselves local and not independently reviewed.
 
 ## Question and limits
@@ -1242,6 +1244,159 @@ IR1: a question answered at a coarse reading and not at a finer one, or a failed
 
 No target is selected, nothing is activated, and no proof obligation, recorded computation or code is created. #325 and #326 are not authorized. RCDS-013 stays Planned under Revise/defer, and review #315 stays open and pinned to the add-only packet.
 
+## Phase E6: bounded C# specimen and synthesis (issue #325)
+
+**Date:** 2026-12-24. **Planning only; not independently reviewed.** Issue #325 asks for code “only after a selected target and separate activation/code authorization”. [C0](#maintainer-decision-c0-for-the-expansion-issue-320) left no target. The project assistant told the maintainer that #325 is code rather than planning and that C0 lists it as not authorized, and asked whether to start it anyway. The maintainer then instructed work on #325. The project assistant read this as authorization for the code only, with C0 unchanged and nothing selected or activated, and told the maintainer so. That reading is the assistant's and not a quotation. The E0 to E5 text is pinned at [7fd43d8](https://github.com/cdcavell/RCDS/blob/7fd43d8/docs/rcds-013-expansion-preliminary-definitions.md) and unchanged except for the update note at the top. Its remarks that no code or recorded computation exists, and that #325 is not authorized, describe the state at that time.
+
+**Result in brief.**
+
+- The rules of Phases E0 to E4 and the ten summaries of Phase E5 are now implemented once, in C#, with exact finite data and no floating point, randomness or sampling.
+- Direct enumeration **agrees with every statement that was compared**, on the carriers listed below. No counterexample was found, and every count in the tables of Phases E2 to E5 was reproduced.
+- That is a computational finding on small carriers. **It proves none of the statements**, says nothing about larger carriers and is not independent review.
+- Several statements were compared only in part or not at all. They are [listed](#what-phase-e6-did-not-compute).
+- The computation gives no reason to revise C0.
+
+### The expansion specimen
+
+The code is in [`src/RCDS.Core/Rcds013Expansion`](../src/RCDS.Core/Rcds013Expansion/) and its tests are in [`tests/RCDS.Core.Tests/Rcds013Expansion`](../tests/RCDS.Core.Tests/Rcds013Expansion/). It has no package dependency. It is separate from the [add-only specimen](rcds-013-preliminary-definitions.md#the-specimen) of #299, as #325 asks. It uses the finite orders, pairs and pointed readings of that specimen and changes none of its files.
+
+| Type | Implements | Definitions |
+| --- | --- | --- |
+| `OrderRule` | CD, RD and its reclosure variant, SD, MD, RW and WD: admissible tokens and transition. An inadmissible token is an error, not a step without effect | TD3, TD4, [Models](#models), [Phase E4 rules](#rules-and-conventions-for-phase-e4) |
+| `AugmentedRule` | BD and LD, whose allowed tokens depend on the tokens already used, and the list of all histories from a start | TD5, [Phase E4 rules](#rules-and-conventions-for-phase-e4) |
+| `GeneratorDeletion` | GD on stored arcs. A control | [GD](#gd-deletion-from-a-stored-generating-set-control) |
+| `CoverGraph` | Connection, components and independent cycles of the cover graph | SD, SH4 |
+| `RuleCensus` | Every step from a declared list of starts, by start and by result, and what is reachable | TD7 |
+| `OrderTypes` | One order of each isomorphism type up to seven elements, isomorphisms, and event types | TD6, Phase E2 |
+| `OrderSummary` | The ten summaries. Spectra are compared through integer characteristic polynomials | [Phase E5](#conventions-for-phase-e5) |
+
+**Method.** Named orders are the complete list of the #299 specimen. Types are found by adding a maximal element in every possible way and removing isomorphic repetitions. A recovery question is answered by listing the enumerated steps or histories that agree with a reading and looking at what still varies. The criterion stated in this record is coded separately, in the tests, and compared. For AU1 the source's removal rule is coded from its description and compared with CD.
+
+**Cutoffs and expected values.** The tests assert these numbers of single steps from every named order.
+
+| Elements | Orders | CD | RD | SD | MD | RW |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 3 | 2 | 2 | 0 | 2 | 2 |
+| 3 | 19 | 30 | 30 | 0 | 24 | 102 |
+| 4 | 219 | 588 | 588 | 72 | 408 | 3,876 |
+| 5 | 4,231 | 16,780 | 16,780 | 5,040 | 10,520 | 179,380 |
+
+The CD total on five elements and all RW totals are those of the earlier drafting checks.
+
+**How to run it**, from the repository root with the .NET SDK pinned in `global.json`:
+
+```bash
+dotnet restore --locked-mode
+dotnet build --configuration Release --no-restore
+dotnet test --project tests/RCDS.Core.Tests --configuration Release --no-build --filter-namespace RCDS.Core.Tests.Rcds013Expansion
+```
+
+**Recorded run, 2026-12-24** (SDK 10.0.404, Linux x64): 259 test cases in this namespace, 259 passed, 0 failed, 0 skipped.
+
+### Claim ledger
+
+Every statement below keeps its class, *derived from local definitions*, provisional and not independently reviewed. Exceptions are the parts that [Phase E1](#what-the-sources-say-about-each-model) traces to a source: the inverse of CD (TS3, part 2), single-pair insertion (TS3, part 1) and minimal generators (TS4). A test result is a *computational finding* and does not change the class of the statement. “To 5” means every carrier up to five elements, by complete enumeration unless the cell says otherwise.
+
+| Statement | Compared | Range | Outcome |
+| --- | --- | --- | --- |
+| TD4 | Renaming symmetry of the seven order rules | 2 to 4 | Agrees |
+| TS1 | CD and RD; four classes of starts; labeled, type and one view | 2 to 4 | Agrees |
+| TS2 | The falls in cover count (CD) and pair count (RD) | To 5 | Agrees |
+| TS3, TS5, TS6, TS8 | All parts, and the TS6 counts | To 5 | Agrees |
+| TS4, TS9 | Reachable orders, and the number of histories to each | To 5 | Agrees |
+| TS7 | All marks. For RW, the sufficient condition only | To 5 | Agrees |
+| TC1 to TC7, TC9 to TC12 | The named witnesses | As stated there | Agrees |
+| Falsification matrix; restricted origin | Row 1 for CD, RD and RW, the SD, RW, GD and RD witnesses of rows 4, 5 and 7, the RW witness of row 9, and the worked example | Row 1 to 5; otherwise as stated there | Agrees |
+| AU1, AU2 | All CD steps; all results | To 5 | Agrees |
+| AU3 | The named example and the wording point | 2 and 3 | Agrees |
+| UH1 | CD and RD event types against orbits; the count table | Types to 6 | Agrees |
+| UH2 | $k=2,3,4$ | 5 to 7 | Agrees |
+| UH3 | CD, RD, SD and MD; labeled, type and one view | 2 to 4 | Agrees |
+| UH4, unnamed detection, rows 3 and 5 of the E2 comparison | The named witnesses, except the row 5 view | As stated there | Agrees |
+| UH5, UH6 | CD and RD at every mark, including the type ambiguity that the earlier check did not cover | 2 to 5 | Agrees |
+| RH1 | The five named cases; the exchange $ab\to ba$ for every cover | Exchange: 2 to 5 | Agrees |
+| RH2, RH3 | All parts, the named witnesses and the count table | 2 to 5 | Agrees |
+| RH4, RH5 | The whole graph of RW steps | RH4: 3 to 5. RH5: 2 to 5, last tokens to 6 | Agrees |
+| RH6 | The named examples | As stated there | Agrees |
+| RH7 | Two totals along histories of at most three steps from one start | 4 only | Agrees |
+| SH1 | Three separately coded tests; CD, SD, MD, LD and four budgets; several classes of starts | 2 to 4 | Agrees |
+| SH2, SH4, SH5 | All parts and the count table | To 5 | Agrees |
+| SH3 | The named example, and the number of starts from which LD fails | To 5 | Agrees |
+| SH6 | One start of the type to 6; the counts of labeled starts to 5 | 2 to 6 | Agrees |
+| SH7 | One start, at most four steps; WD is memory-free along at most three | 3 only | Agrees |
+| Classification of steps | Order rules; dead ends of BD (budget two) and LD | Order rules: 2 to 4. BD and LD: 3 and 4 | Agrees |
+| IR1 | The named witnesses | As stated there | Agrees |
+| IR2 | Part 1 for CD and SD and *every* class of starts; part 2 for all four rules | 2 to 5 | Agrees |
+| IR3 | Both parts and the count table | Types, 2 to 6 | Agrees |
+| IR4, part 2 | Every entry of the table, the one-step bounds and the bounds for several steps | Starts of every type, 2 to 5 | Agrees |
+| IR5 | Part 1 to 5, part 2 to 5, part 3, and collisions of all ten | Collisions: types to 7 | Agrees |
+| IR6 | Every entry, the views included | 3 to 7 | Agrees |
+| IR7 | Both parts, histories included | 2 to 6 | Agrees |
+| IR8 | Parts 1 to 3, and the entries marked *none found* for types and views | 3 to 5 (parts 1 and 2 also on 2) | Agrees |
+| Matrix for the final reading | RW from types and views (Q3, Q4); CD and RD from views (Q4); CD and RD from types (Q3 to Q5) | RW: 3 to 5. Views: 2 to 5. Types: 2 to 6 | Agrees |
+| Matrix of readings before and after | The named witnesses | As stated there | Agrees |
+
+**How IR2, part 1, covers every class of starts.** A class makes the last token certain exactly when each of its starts that reaches the result does so with that one token last. So it is enough to take, for each result and token, all such starts together and to check that they have a single history between them.
+
+### What #325 asked to be checked
+
+| Item | Finding within the cutoffs |
+| --- | --- |
+| Removal and reorganization semantics; valid intermediate states | Every result is a strict order. CD and RD have the same tokens and different results. For RW the intermediate $S_p$ is a valid order and not a stage |
+| Invariants | A quantity that a rule preserves detects nothing. The falling counts give a number of steps only if the starting value is supplied |
+| Detector soundness and completeness | The detector of TS1, “the reading does not occur among the starts”, is both, for the rules, classes and readings listed |
+| False positives from assumptions about the start | “Not a total order, so a deletion occurred” holds for total starts and fails for a start with two unrelated elements (TC11). Hiding names can remove a certain deletion |
+| Observational access | A partial view never places the last deletion (UH5). With a restricted start a view can recover what the type cannot, and the reverse (IR6, IR7) |
+| History collisions | Reproduced for every rule: orderings of the same deletions, rewirings that meet, and one order with two futures under LD |
+
+**Two exact values not recorded before.** They are findings on these carriers only.
+
+- *Last tokens of rewiring.* The fewest possible last tokens of a result that some rewiring reaches are 1, 5, 11, 9 and 8 on two to six elements. Phase E3 stated “at least six” on six elements, which holds and is not the exact minimum. Whether one is ever possible on more elements stays open.
+- *Full views.* On two to five elements, 0, 0, 1 and 5 full views fix the type of the last CD event, and 0, 1, 3 and 7 fix that of the last RD event.
+
+### What Phase E6 did not compute
+
+- **Larger carriers.** Nothing here was compared beyond the stated ranges.
+- **UH3 for RW and GD**, and closed classes of starts other than bounded cover counts.
+- **RH6 and RH7 in general.** Only the named examples and two totals were compared.
+- **IR4, part 1**, which is TS1 for one summary, the Q5 entries from a view, and the partial-view example after SH1.
+- **$K_{13}$ as a whole.** Its parts on removal and insertion are AU1 and TS3. That link moves connect any two orders was not coded.
+- **SH7 in general**, and the GD row of the classification table. GD was compared only for its failure of test 1 on two and three elements.
+- **The row 5 view of the Phase E2 comparison**, RW views in the matrix of readings before and after beyond the named witness, and SD and MD with views.
+- **Entries recorded as open** stay open. “None found” is not an answer.
+- **The arguments and sources.** A test compares conclusions. It cannot show that a proof is correct or that a source was read correctly.
+
+### Failures investigated in Phase E6
+
+| Finding | What was done |
+| --- | --- |
+| No enumerated case contradicted a compared statement | Recorded as agreement on the stated carriers only |
+| Several expected values in the first draft of the tests were wrong. For numbers that this record does not state (some step totals, the full-view counts, the fewest last tokens), the drafting assistant had guessed. One test also expected three types in TC6, where the second result is again a chain | The enumerated values replaced the guesses, so these numbers are regression values and not independent predictions. The TC6 test now asserts what TC6 says: the two results have different types |
+| The first count for the last tokens of rewiring counted pairs of a start and a token | It now counts distinct tokens, and two ways of listing them agree on two to five elements |
+| Would the tests notice an error? Twelve deliberate faults were introduced one at a time: ten in the rules and enumerations (SD without its cycle condition, RW tested against $S$, cover loss ignored, MD at the wrong end, LD and BD altered, event types without the token, repeated types, a wrong matrix, CD keeping implied pairs) and two in the criteria (a strict form of TS3(2), orbits under the identity only) | Eleven runs finished, each with at least five failing cases. The run with CD keeping implied pairs also failed and was stopped after two minutes. The faults are not in the repository |
+
+### Synthesis and effect on C0
+
+**C0 stands.** The question in #318 asks when a structure keeps evidence of its own transformation without a record of every event. Within these finite rules, the recorded answer is unchanged:
+
+1. **From the final order alone, never**, if every order is a possible start (TS1).
+2. **With the promise of a step, at most the last step**, for some results and rules. No final reading from an unrestricted start shows two (UH3).
+3. **With a restricted start, more**, but what the final order adds is a count, a set of positions or a comparison with the declared starts (SH6, IR7).
+4. **With a stored item, more**, because the rule kept part of the record (SH3).
+
+The answers are elementary and depend on the declared rule, starts, promise and reading. They support no statement about time, memory, observers, physical causation or spacetime, and no novelty is claimed. None of the reopening conditions suggested in Phase E1 is met by a computation.
+
+| Deliverable of #325 | Where |
+| --- | --- |
+| Smallest exact finite specimen in C#, isolated from the #299 specimen | [The expansion specimen](#the-expansion-specimen) |
+| Deterministic enumeration, cutoffs, isomorphism, commands. Sampling was not needed | [The expansion specimen](#the-expansion-specimen) |
+| Tests against controls established by hand | [Claim ledger](#claim-ledger); [items checked](#what-325-asked-to-be-checked) |
+| Outputs, coverage, limitations, claim classification | [Claim ledger](#claim-ledger); [not computed](#what-phase-e6-did-not-compute) |
+| Synthesis with the negative disposition | Above |
+
+No target is selected, nothing is activated, and no proof obligation, laboratory page or finding about the general statements is created. #326 is not authorized. RCDS-013 stays Planned under Revise/defer, and review #315 stays open and pinned to the add-only packet.
+
 ## Revision and attribution
 
 - 2026-12-24: First version. The question, model families, required examples and acceptance criteria come from #318 and #319, which OpenAI ChatGPT drafted at the maintainer's request. The definitions, statements, controls, matrix, drafting check and recommendation were prepared with AI assistance (Anthropic Claude) at the maintainer's request.
@@ -1275,5 +1430,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (OpenAI Codex, AI-assisted PR review): Supersedes the [initial E5 wording](https://github.com/cdcavell/RCDS/blob/349cecb0c17ec4d208679e124301f6e948d6402e/docs/rcds-013-expansion-preliminary-definitions.md) on summary access and original cut positions. Clarified the recovery targets, supplied missing implication witnesses and expanded the pre/post comparison by hand. C0 is unchanged.
 
 - 2026-12-24 (Phase E5, after the Codex review): Supersedes [one sentence after the IR1 table](https://github.com/cdcavell/RCDS/blob/e9b0e6d37e4b31db96406d2ee69597abc6e609e6/docs/rcds-013-expansion-preliminary-definitions.md), which said that the RD witness for Q3 has immediate predecessors of different types. Both histories pass through the same predecessor. An RW example now shows that a named token need not fix the event type. C0 is unchanged. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (Phase E6, issue #325): Added the C# specimen, its tests, the claim ledger and the synthesis. No earlier definition, statement, control or decision was changed. The scope comes from #325, which OpenAI ChatGPT drafted at the maintainer's request. Code, tests and text prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.

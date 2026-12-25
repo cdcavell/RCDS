@@ -4277,6 +4277,29 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
 
 
+    def test_expansion_phase_e6_specimen(self) -> None:
+        """Issue #325: a C# specimen under C0, whose stated counts and types match the C# sources."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        phase = source.split("\n## Phase E6: ", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**It proves none of the statements**", "**C0 stands.**",
+                       "No target is selected, nothing is activated", "#326 is not authorized", "no novelty is claimed",
+                       "### Claim ledger", "### What Phase E6 did not compute", "### Failures investigated in Phase E6"):
+            self.assertIn(phrase, phase)
+        sources = [path.read_text(encoding="utf-8") for path in (self.repo / "src/RCDS.Core/Rcds013Expansion").glob("*.cs")]
+        for name in re.findall(r"^\| `(\w+)` \|", phase, re.M):
+            self.assertTrue(any(re.search(rf"\bclass {name}\b|\brecord {name}\b", text) for text in sources), name)
+        tests = (self.repo / "tests/RCDS.Core.Tests/Rcds013Expansion/ModelTests.cs").read_text(encoding="utf-8")
+        rows = re.findall(r"^\| (\d) \| (.*) \|$", phase, re.M)
+        self.assertEqual(["1", "2", "3", "4", "5"], [n for n, _ in rows])
+        for n, rest in rows:
+            values = [cell.strip().replace(",", "") for cell in rest.split("|")]
+            self.assertIn(f"[InlineData({', '.join([n, *values])})]", tests)
+        anchor = "phase-e6-bounded-c-specimen-and-synthesis-issue-325"
+        self.assertIn(f'id="{anchor}"', (self.out / "docs/rcds-013-expansion-preliminary-definitions.html").read_text(encoding="utf-8"))
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(anchor, (self.out / path).read_text(encoding="utf-8"), path)
+
+
 
 if __name__ == "__main__":
     unittest.main()

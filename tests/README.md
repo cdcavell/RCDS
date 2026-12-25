@@ -8,6 +8,8 @@ The `Rcds007/` tests check exact quarter-turn values tied to O1, O2, O4 and O5 i
 
 The `Rcds013/` tests (issue #299) compare the local planning statements of the RCDS-013 packet with complete enumeration on small carriers. RCDS-013 has no proof obligations, so the tests are named by those statements. They can refute a statement on a small carrier and prove none of them.
 
+The `Rcds013Expansion/` tests (issue #325) do the same for the local statements of the [RCDS-013 expansion record](../docs/rcds-013-expansion-preliminary-definitions.md#phase-e6-bounded-c-specimen-and-synthesis-issue-325), under C0 and without proof obligations.
+
 The project site builder has its own tests in [`eng/site/test_build_site.py`](../eng/site/test_build_site.py).
 
 See [What is inherited and what is RCDS work](../docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work) in the software laboratory guide.
