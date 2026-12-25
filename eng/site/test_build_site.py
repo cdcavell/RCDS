@@ -4093,7 +4093,7 @@ class Rcds004ExpansionTests(unittest.TestCase):
         self.assertIn("distinct comparable pair", section)
         self.assertNotIn("The *procedure* rows and the light-cone row", section)
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
-        for key in ("kim2015causal", "kim2008noncompact", "bergman2026products"):
+        for key in ("kim2015causal", "kim2008noncompact", "kim2013classification", "bergman2026products"):
             self.assertIn(f"[@{key}]", section)
             self.assertEqual(1, bibliography.count(f"{{{key},"), key)
         for row in verdicts:
