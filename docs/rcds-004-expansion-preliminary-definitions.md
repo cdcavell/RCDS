@@ -725,7 +725,7 @@ By RS4 an underdetermined verdict survives when the class is enlarged. So the RB
 | --- | --- |
 | RQ14 (new) | A source for RB5: conformal classes of simply connected Lorentzian surfaces, and whether order alone separates them |
 | RQ15 (new) | A source for RB6: a displayed pair showing that one-sided distinction does not fix topology |
-| RQ16 (new) | A source for RB7: finite orders induced in two-dimensional spacetimes. The order-theoretic exclusion in RB8 is sourced below |
+| RQ16 (new) | A source for RB7: finite orders induced in two-dimensional spacetimes. The order-theoretic exclusion in RB8 is **answered** by Bergman, below |
 
 **Bounded source check, 2026-12-25 (OpenAI Codex).** Searches covered two-dimensional causal versus conformal isomorphisms, nonhomeomorphic future distinguishing spacetimes, finite poset embeddings in two-dimensional Lorentzian manifolds, and standard examples of order dimension. No exact source was located for RB5–RB7. This does not establish novelty.
 
@@ -735,7 +735,7 @@ By RS4 an underdetermined verdict survives when the class is enlarged. So the RB
   - Page 12 uses the cube in **both** light-line coordinates as a smooth causal automorphism of the plane that is not a conformal diffeomorphism. This is a published relative of the map in RA4. Again it is one space mapped to itself.
   - No statement was found that two such spacetimes with isomorphic orders can fail to be conformally isometric. RQ14 stays open.
   - Page 3 says that Malament showed the conformal conclusion for a causal isomorphism “on any spacetime”. A2, Theorem 2, assumes past and future distinguishing, and A2, p. 1402, shows that one side is not enough. The wording of A2 is followed here.
-- Bergman [@bergman2026products], final preprint p. 2, Definition 1.1(ii), (1.6) and the argument following (1.7), gives the obstruction in RB8. The six-event order is the standard example $S_3$ of order dimension 3, so it cannot embed in a product of two chains. The translation to light coordinates and the three-dimensional realization are local here. Order dimension and spacetime dimension are different quantities.
+- Bergman [@bergman2026products], final preprint p. 2, Definition 1.1(ii), (1.6) and the argument following (1.7), gives the obstruction in RB8. The six-event order is the standard example $S_3$ of order dimension 3, so it cannot embed in a product of two chains. The translation to light coordinates and the three-dimensional realization are local here. Order dimension and spacetime dimension are different quantities. The maintainer supplied two copies: the final preprint from eScholarship (15 PDF pages with its cover, SHA-256 `6408b494e06c1cf10882cd0781df5c1f5fb0110e5883eab9a46806bf5bdc5cdd`) and arXiv:2312.12615v4 (14 pages, SHA-256 `9a95fccd4392073e11feb27ebe37c748cb9c66f59b2f7b56efcbb48af16ddd25`). Claude read pp. 1–3 of both in extracted text on 2026-12-25. The locators are the same in each, on printed p. 2. Claude followed the proof that $\dim S_n=n$ for $n\ge3$ and noticed no gap. For $n=3$ it uses the same step as RB8: two indices cannot share one linear order.
 
 RQ5 to RQ7 still belong to #353. RQ10 and the R1 locators still wait for the maintainer. **Locators checked by OpenAI Codex, still awaiting maintainer confirmation:** in A6, Lemma 3.21 and Definition 3.22, p. 26, and Definition 3.70, p. 42; in A7, §1.11, p. 16, for the Minkowski relation. The metric on p. 1402 of A2 was read again on the page image and agrees with R1.
 
@@ -786,5 +786,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 2026-12-25 — OpenAI Codex reviewed RB5–RB7, expanded the gluing, causality and topology arguments, checked the new page references, searched for related sources and corrected the procedure verdicts. These are AI-assisted planning arguments, not independent human review.
 
 2026-12-25 — The maintainer supplied Kim (2015). Claude read it, confirmed the locator of Theorem 4.2 and added the passages on pp. 3, 8, 12 and 14 with the lead for RQ14. No verdict changed. This is not independent human review.
+
+2026-12-25 — The maintainer supplied both versions of Bergman (2026). Claude read the cited passage, confirmed the locators and marked the RB8 part of RQ16 as answered. No verdict changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
