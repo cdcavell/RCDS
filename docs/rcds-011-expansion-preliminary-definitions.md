@@ -690,7 +690,7 @@ C0 applies to the pair, classes and sources considered here. It does not show th
 
 - **#341 is inapplicable.** It needs a selected target and a separate activation. C0 supplied neither. The instruction to work on it names no target and is not read as an activation or as a reversal of C0.
 - **#342 is answered here.** The planning acceptance items of #337 are met, with the limits stated in the [table](#acceptance-items-of-337). None is recorded as unmet or bypassed.
-- **The outcome is negative.** The one nonconstant agreement found is a count that the supplied restriction already fixes.
+- **The outcome is negative.** The promise fixes the outgoing count at one. Every shared answer then depends only on the incoming count, which varies with the degree of the marked vertex.
 - **Proposed outcome:** the expansion ends at C0. The maintainer has since [accepted this closeout](#maintainer-decision-closeout-of-the-rcds-011-expansion-issue-342).
 
 ### Short answer in plain language
@@ -748,11 +748,11 @@ Phases X1 and X2 touched some of its questions as controls. That does not carry 
 
 | Question | Finding |
 | --- | --- |
-| Is it nonconstant? | On all oriented trees, no: only constants are shared (HS1). With exactly one outgoing edge promised, yes: the values 0, 1 and 2 occur (HW8, HW5, HW10). With a bound on one side only, no (HS3) |
+| Is it nonconstant? | On all oriented trees, no: only constants are shared (HS1). With exactly one outgoing edge promised, yes: the values 0, 1 and 2 occur (HW8, HW5, HW10). With either of the two weaker promises tested (at most one or at least one outgoing edge), only constants are shared (HS3) |
 | Is it only a definition or a count? | Yes. Degree is arcs in plus arcs out, and the promise sets arcs out to 1. Two plain counts in place of the full readings share the same outputs (QA3) |
 | Does it bear on comparisons outside the pilot? | It gives no evidence about any other pair of descriptions. Two general remarks carry over because they concern any two maps: shared outputs are the functions constant on the chains of QA2, and an agreement secured by keeping only the agreeing objects is empty (QA1). Both are elementary, and the first is a known kind of statement |
 
-No shared physical mechanism is inferred. The two readings agree because both were computed from one object built by the analyst.
+No shared physical mechanism is inferred. Pairing the readings on one object alone gives only constant agreement (HS1). The promise supplies the link between the counts (QA1).
 
 ### Acceptance items of #337
 
@@ -768,7 +768,7 @@ No shared physical mechanism is inferred. The two readings agree because both we
 | 3b. Preservation under transformations | **Met for planning** | [X1 controls](#renaming-ports-mark-and-a-different-observable) and the decision test. The systematic analysis was conditional in #341 |
 | 3c. Reflection of structure | **Met**, with a negative answer | Implication table: equal outputs do not force equal readings, and equal readings do not force isomorphic marked orders |
 | 3d. Identification of hidden relations | **Met**, with a negative answer | HW11 and HW12 |
-| 3e. Whether a nonconstant comparison survives | **Met** | It survives only under the exact promise, as a count |
+| 3e. Whether a nonconstant comparison survives | **Met** | Of the classes tested in HS1 to HS3, only the exact promise permits nonconstant agreement. All shared outputs there are functions of the incoming count (HS2, QA3) |
 | 4. Dated disposition with limitations; each conditional task completed or explicitly set aside | **Met** | [C0, 2026-12-25](#maintainer-decision-c0-for-the-rcds-011-expansion-issue-340); #341 is recorded above as inapplicable. No prerequisite was waived |
 | 5. Claims classified, conventions and AI assistance disclosed, no novelty or physical inference | **Met** | Claim tables of [X0](#claims-and-classification) and [X1](#claims-of-phase-x1), the crosswalk and findings of X2, and [Revision and attribution](#revision-and-attribution) |
 
@@ -845,5 +845,7 @@ Acceptance closes the planning. It is not independent review, does not make any 
 2026-12-25 — Phase X4 closeout drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #341 and #342, whose texts OpenAI Codex drafted at the maintainer's request. Added the closeout section and the update note at the top. No earlier definition, statement, witness, source entry or decision was changed. No source was opened and no computation was run. This is not independent human review.
 
 2026-12-25 — The maintainer's acceptance of the closeout was recorded with AI assistance (Anthropic Claude). The findings and the proposed outcome are unchanged.
+
+2026-12-25 — OpenAI Codex corrected the X4 summary to distinguish the fixed outgoing count from the varying incoming count and limited the comparison to the classes examined in HS1 to HS3. The decision is unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
