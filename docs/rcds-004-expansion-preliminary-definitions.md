@@ -22,7 +22,7 @@ No target is selected, nothing is activated, and #351 to #354 are not authorized
 
 **Phase R3 update, 2026-12-25.** The [volume and counting phase for #353](#phase-r3-what-volume-and-counting-add-issue-353) climbs the access ledger. For strongly causal spacetimes the order together with the volume of every diamond fixes the metric, in dimension 2 as well. A finite count, a total volume, finitely many durations, one finite sample or finitely many sample sizes do not. The finite part of the property map is filled in: a finite order alone fixes only precedence. The levels that succeed do so because they supply the missing volume in some form, and this is reported under the stop condition. The local arguments are not independently reviewed. #354 is not authorized.
 
-**Phase R4 update, 2026-12-25.** The [synthesis and target test for #354](#phase-r4-synthesis-target-test-and-closeout-issue-354) completes the property map and tests the one lead of #354. The textbook objection to that lead holds, so it is not proposed as a target. The drafting assistant recommends Revise/defer until a qualified human reader has checked RB5 and RB6. The maintainer's decision is recorded [separately](#maintainer-decision-on-354). Nothing is activated.
+**Phase R4 update, 2026-12-25.** The [synthesis and target test for #354](#phase-r4-synthesis-target-test-and-closeout-issue-354) completes the property map and tests the one lead of #354. The textbook objection to that lead holds, so it is not proposed as a target. The drafting assistant recommended Revise/defer. The maintainer instead [selected RB5](#maintainer-decision-on-354) as the sole bounded target, **without activating it**. Qualified independent human review and further literature verification are required before activation. RB6 stays provisional and unselected.
 
 ## Question and limits
 
@@ -1176,7 +1176,8 @@ The questions of #353 are answered, with the open cases marked. #354 is not auth
 - **The map is complete.** Every property has a verdict or is marked open, and every verdict says where the information came from. One row that R1 had left out is added, as open.
 - **The lead does not pass the target test.** The textbook objection holds: its central statement is printed in a review article, and the 1987 letter already names the gap. The volume that settles the difference is the missing answer itself.
 - **What is not in the sources read is a small set of local counterexamples.** RB5, in dimension 2, is the only one that appears to pass every line of the test. Its argument is already written out. What it lacks is a qualified reader, not more drafting.
-- **Recommendation: Revise/defer,** waiting for a qualified human check of RB5 and RB6. The maintainer's decision is recorded [separately](#maintainer-decision-on-354).
+- **Recommendation of the drafting assistant: Revise/defer,** waiting for a qualified human check of RB5 and RB6.
+- **Maintainer's decision: RB5 is selected as the sole bounded target and is not activated.** Qualified independent human review and further literature verification come first. RB6 stays provisional and unselected. See the [decision](#maintainer-decision-on-354).
 
 ### Short answer in plain language
 
@@ -1356,7 +1357,7 @@ The merges followed AI-assisted review. That is not independent review.
 | Every entry has a verdict, hypotheses, a locator or local argument, and an origin, or is marked open | **Met** | The two final tables, with the R1 to R3 tables behind them. Locators still wait for the maintainer's confirmation (RQ10 and the lists in R1 to R3) |
 | Continuum and finite statements are never merged | **Met** | Separate tables; [Finite versus continuum](#finite-versus-continuum) |
 | Each dropped hypothesis has a checked counterexample, a sourced one, or “not found” | **Met, with limits** | The [table above](#what-happens-when-a-hypothesis-is-dropped). “Checked” means by the drafting assistants. Three rows are marked *not examined* |
-| A dated maintainer decision, recorded apart from the recommendation | **Pending** | [Maintainer decision](#maintainer-decision-on-354) |
+| A dated maintainer decision, recorded apart from the recommendation | **Met** | One precise target, RB5, selected on 2026-12-25 and not activated: [Maintainer decision](#maintainer-decision-on-354) |
 | The RCDS-004 record, its packet and #187 are unchanged | **Met, with a note** | See below |
 
 **Unchanged items.** Between the pin c28da75 and c14be43 the RCDS-004 record and its preparation record, which hold E1 to E6 and the #185 bridge, have no change. The review packet has one: [PR #355](https://github.com/cdcavell/RCDS/pull/355), made under #187 and not under this expansion, corrected who has checked the arguments and added a public copy of the 1987 letter. The commit to review named in the packet is the same. #187 is open, with its scope and tasks as they were.
@@ -1375,7 +1376,23 @@ The merges followed AI-assisted review. That is not independent review.
 
 ### Maintainer decision on #354
 
-**Not yet made.** The maintainer is asked to choose C0, Revise/defer, or one target. Until then nothing is selected, #354 stays open, and the recommendation above has no effect.
+**Date:** 2026-12-25. After the recommendation above was drafted in [PR #360](https://github.com/cdcavell/RCDS/pull/360), the maintainer was offered C0, Revise/defer, or RB5 as the target. The maintainer did not follow the recommendation and wrote: “Select RB5 as the sole bounded target. Do not activate it. Require qualified independent human review and further literature verification before activation. Retain RB6 as a provisional, unselected counterexample. Make no novelty claim.”
+
+**Selected statement.** RB5, as recorded in [Phase R2](#c-hypotheses-dropped): the regions $\{v>-u\}$ and $\{v>-u^3\}$ of $1+1$ Minkowski space, with the flat metric, are globally hyperbolic and have isomorphic causal orders, but no conformal isometry exists between them, whether or not it keeps the direction of time. Selection changes nothing in its argument or its class: it stays a local, provisional counterexample that is not independently reviewed.
+
+| Item | State after the decision |
+| --- | --- |
+| RB5 | **Selected as the sole bounded target. Not activated** |
+| Required before activation (1) | Qualified independent human review of RB5. None has taken place. AI review, CI and maintainer self-review do not count, as in #187 |
+| Required before activation (2) | Further literature verification: a source for RB5, or a documented search that finds none (the open part of RQ14). Not started |
+| Activation | Needs its own later maintainer decision and record change, also after both requirements are met. The conditions of #349 on reproduction and code still apply |
+| RB6 | Retained as a **provisional, unselected** counterexample. RQ15 stays open, and the entries that rest on it stay provisional |
+| Novelty | None is claimed, for RB5 or anything else here |
+| #354 | Closed when PR #360 is merged |
+| #349 | Open, until the maintainer closes it |
+| RCDS-004, its packet, E1 to E6 and #187 | Unchanged. RB5 is not added to the scope of #187 |
+
+This decision opens no review issue, approaches no reviewer and starts no literature search. Each needs a separate instruction.
 
 ## Revision and attribution
 
@@ -1428,5 +1445,7 @@ The merges followed AI-assisted review. That is not independent review.
 2026-12-25 — Claude read the Codex corrections to R3, found no problem in them, and matched the RC8 summary to the narrowed statement. This is not independent human review.
 
 2026-12-25 — Phase R4 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #354, whose text Claude also drafted at the maintainer's request. Added the synthesis, the final property maps, the table of dropped hypotheses, the target test, a recommendation and the closeout tables, with a note at the top. A5, A7 and the 1987 letter were reopened in extracted text for the passages cited. No earlier statement or verdict was edited, no new argument was added and no computation was run. This is not independent human review.
+
+2026-12-25 — The maintainer's selection of RB5, without activation, was recorded with AI assistance (Anthropic Claude). The recommendation, the target test and all verdicts are unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

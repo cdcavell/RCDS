@@ -4180,6 +4180,10 @@ class Rcds004ExpansionTests(unittest.TestCase):
             self.assertTrue(any(name in row[0] for row in finite), name)
         self.assertTrue(all(len(row) == 3 for row in rows("What happens when a hypothesis is dropped")))
         self.assertLess(section.index("\n### Recommendation\n"), section.index("\n### Maintainer decision on #354\n"))
+        decision = section.split("\n### Maintainer decision on #354\n", 1)[1]
+        for phrase in ("**Selected as the sole bounded target. Not activated**", "Qualified independent human review of RB5. None has taken place",
+                       "Further literature verification", "**provisional, unselected** counterexample", "None is claimed"):
+            self.assertIn(phrase, decision)
         anchor = "phase-r4-synthesis-target-test-and-closeout-issue-354"
         html = (self.out / f"{page}.html").read_text(encoding="utf-8")
         self.assertIn(f'id="{anchor}"', html)
