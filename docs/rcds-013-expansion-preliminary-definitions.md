@@ -601,7 +601,7 @@ RW, histories, readings and the promise are those of [Phase E0](#common-definiti
 
 The first two checks refer to $S_p$, not to $S$. On $\{ab,bc\}$ the token $ab\to ac$ is admissible, because $a\prec c$ is lost with $ab$. Testing $q$ against $S$ would reject it, and would define a smaller rule. The exchange $ab\to ba$ is always admissible, so every order with a covering pair has an RW step.
 
-**RH2, an invertible rule is not a recoverable past.** Let $R=T(S,p\to q)$.
+**RH2, a reverse exchange need not recover the past.** Let $R=T(S,p\to q)$.
 
 1. The reverse token $q\to p$ is admissible at $R$. It returns $S$ exactly when the step was cover-preserving.
 2. Among cover-preserving steps, $R$ and the token fix $S$. Among all RW steps they do not.
@@ -742,7 +742,7 @@ RH2: a step that destroys a cover and is undone by the reverse token, or two sta
 | Item of #322 | Where |
 | --- | --- |
 | One small operator with acyclicity, transitivity and admissibility checks | [RW](#rw-rewiring-of-one-covering-pair), RH1 |
-| Invertible rule against recovery of an unknown event or history | RH2 |
+| Reverse exchange versus recovery of an unknown event or history | RH2 |
 | Noncommuting updates, confluence, path independence | RH3, RH4, RH7 |
 | Do distinct histories meet at the same structure? | RH4, RH5 |
 | Different intermediate states, same endpoints | Example after RH4; TC2 |
