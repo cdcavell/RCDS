@@ -4352,6 +4352,24 @@ class Rcds013Phase0ATests(unittest.TestCase):
             self.assertIn(f"rcds-013-expansion-preliminary-definitions.html#{anchor}", text, path)
             self.assertIn("#maintainer-decision-c0-for-the-expansion-issue-320", text, path)
 
+    def test_expansion_closing_review(self) -> None:
+        """Issue #318: every acceptance criterion has a result, the unmet one is stated and C0 is unchanged."""
+        source = (self.repo / "docs/rcds-013-expansion-preliminary-definitions.md").read_text(encoding="utf-8")
+        review = source.split("\n## Closing review of parent issue #318", 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in review.splitlines() if line.startswith("| ")]
+        self.assertEqual(["Met, within bounded searches", "**Not met as worded**", "Not applicable", "Met", "Met"],
+                         [row.split(" | ")[1] for row in rows[2:]])
+        for phrase in ("**Planning only; not independently reviewed.**", "They did not reverse C0",
+                       "No target was approved", "RCDS-013 stays Planned under Revise/defer",
+                       "nothing is activated", "stays open, covers the add-only packet only"):
+            self.assertIn(phrase, review)
+        page = "docs/rcds-013-expansion-preliminary-definitions.html"
+        anchor = "closing-review-of-parent-issue-318"
+        self.assertIn(f'id="{anchor}"', (self.out / page).read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, page)
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(f"{page}#{anchor}", (self.out / path).read_text(encoding="utf-8"), path)
+
 
 if __name__ == "__main__":
     unittest.main()
