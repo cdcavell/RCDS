@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- RCDS-004 expansion Phase R0 (issue #350, parent #349): added a separate [planning record](docs/rcds-004-expansion-preliminary-definitions.md) on what a causal order can and cannot fix. It separates finite orders, causal sets and continuum orders, the causal and chronological relations, the equivalences and three meanings of “recover”, and gives an access ledger, a list of hidden inputs and an empty property map. Only causal precedence is fully typed on a bare order; the other properties need a spacetime, and that promise is recorded as an input. No verdict, reconstruction theorem, code, computation, target selected for reproduction, activation or finding. The RCDS-004 record, its review packet and review #187 are unchanged. Added status navigation and a site regression. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ### Changed
 
 - RCDS-004 reviewer invitation (issue #187): revised the unsent draft as a message to one causal-set specialist, with three bounded starting points, and corrected its statement of who has checked the mathematics (AI tools only). The invitation and the review packet now link the public copy of the 1987 letter hosted by a co-author; OpenAI Codex verified the PDF against the pinned checksum and clarified the review request. Nothing was sent, and no recipient, argument, status or review scope changed. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
