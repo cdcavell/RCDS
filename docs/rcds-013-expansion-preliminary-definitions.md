@@ -1417,7 +1417,7 @@ This section adds no definition, argument, recorded computation or source check.
 | Question | When does adding a relation change a finite order, and what does the result reveal? | Can an order keep evidence of its own change without a record of every event? |
 | Rules | Relations are only added | Relations are deleted or rewired; some control rules store part of their history |
 | Record | [Phases 0A to 0H](rcds-013-preliminary-definitions.md) | This record, Phases E0 to E7 |
-| Parent issue | [#292](https://github.com/cdcavell/RCDS/issues/292), closed | [#318](https://github.com/cdcavell/RCDS/issues/318), reviewed for closing [below](#closing-review-of-parent-issue-318) |
+| Parent issue | [#292](https://github.com/cdcavell/RCDS/issues/292), closed | [#318](https://github.com/cdcavell/RCDS/issues/318), open at the [closing review](#closing-review-of-parent-issue-318) |
 | Disposition | **Revise/defer** ([#294](rcds-013-preliminary-definitions.md#maintainer-decision-revisedefer-issue-294)) | **C0**, no suitable bounded target ([#320](#maintainer-decision-c0-for-the-expansion-issue-320)) |
 | Evidence shown | [`11d2950`](https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md) | [`b4be8e4`](https://github.com/cdcavell/RCDS/blob/b4be8e4246ebbb4642a7b00e890d39ec903bd50d/docs/rcds-013-expansion-preliminary-definitions.md) |
 | C# specimen | `RCDS.Core.Rcds013` (#299) | `RCDS.Core.Rcds013Expansion` (#325) |
@@ -1493,9 +1493,9 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 
 **Answer to the question in #318.** The [Phase E6 synthesis](#synthesis-and-effect-on-c0) stands. Within these finite rules, the final order alone never shows that a step occurred if every order is a possible start. Every positive case needs a promise, a restricted class of starts, a supplied reading or a stored item. This is a provisional planning result. It does not settle the question for other structures.
 
-**Public site.** Phase E7 left the deployed site unchecked. The [deployment](https://github.com/cdcavell/RCDS/actions/runs/51721378407) of `d1ad45f`, the merge of PR #335, succeeded. All 48 HTML pages reachable by links from the live homepage were then fetched. Their SHA-256 values, compared on the first 16 hexadecimal digits, equal those of a local build of that commit with the deployment's branch and commit settings, which the builder uses for one source link on the preprint page. This shows that the deployed text is the merged text, not that the mathematics is right. The laboratory runs locally and is not part of the site.
+**Public site.** Phase E7 left the deployed site unchecked. The [deployment](https://github.com/cdcavell/RCDS/actions/runs/51721378407) of `d1ad45f`, the merge of PR #335, succeeded. All 48 HTML pages reachable by links from the live homepage were then fetched. Their SHA-256 values, compared on the first 16 hexadecimal digits, equal those of a local build of that commit with the deployment's branch and commit settings, which the builder uses for one source link on the preprint page. This comparison supports agreement for those pages at that deployment. It did not compare the full hashes or assess the mathematics. The laboratory runs locally and is not part of the site.
 
-**State after closing.** RCDS-013 stays Planned under Revise/defer, and the expansion stays at C0. No target is selected and nothing is activated. The original parent [#292](https://github.com/cdcavell/RCDS/issues/292) stays closed. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open, covers the add-only packet only and has no recorded outcome. Closing #318 establishes no mathematical result, and further work on the expansion needs the maintainer's instruction.
+**State at review.** Parent issue #318 remains open. The instruction to work on #325 did not approve a target or waive the second criterion. Any exception and closure require an explicit maintainer decision. RCDS-013 stays Planned under Revise/defer, and the expansion stays at C0. No target is selected and nothing is activated. The original parent [#292](https://github.com/cdcavell/RCDS/issues/292) stays closed. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open, covers the add-only packet only and has no recorded outcome. A future closure would establish no mathematical result, and further work on the expansion needs the maintainer's instruction.
 
 ## Revision and attribution
 
@@ -1542,5 +1542,7 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 - 2026-12-24 (Phase E7, OpenAI Codex review): Clarified the count columns and SD condition, linked the pinned evidence from the homepage, added card disclosures and reconciled revision 27 with the open RCDS-012 review. The earlier revision history and evidence pins are preserved.
 
 - 2026-12-24 (closing review, issue #318): Added the check against the acceptance criteria of #318 and the check of the deployed site. In the Phase E7 comparison, the status of #318 now points to it. No definition, statement, control, count or decision was changed. The criteria come from #318, which OpenAI ChatGPT drafted at the maintainer's request. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
+- 2026-12-24 (OpenAI Codex, AI-assisted PR review): Clarified that the parent remained open at review, distinguished the code instruction from a waiver and qualified the deployment comparison.
 
 **Review status:** AI-assisted planning draft; not independently reviewed.
