@@ -724,8 +724,8 @@ By RS4 an underdetermined verdict survives when the class is enlarged. So the RB
 | Lookup | State |
 | --- | --- |
 | RQ14 (new) | A source for RB5: conformal classes of simply connected Lorentzian surfaces, and whether order alone separates them. **Answered in part** by Kim (2013), below: the classes up to order. A displayed pair that order does not separate is still open |
-| RQ15 (new) | A source for RB6: a displayed pair showing that one-sided distinction does not fix topology |
-| RQ16 (new) | A source for RB7: finite orders induced in two-dimensional spacetimes. The order-theoretic exclusion in RB8 is **answered** by Bergman, below |
+| RQ15 (new) | A source for RB6: a displayed pair showing that one-sided distinction does not fix topology. **Open, partial literature support:** A2, p. 1402, is a direct predecessor and a weaker counterexample ([details](#rb6-what-is-sourced-and-what-is-local)) |
+| RQ16 (new) | A source for RB7: finite orders induced in two-dimensional spacetimes. **Open, source pending:** related embedding literature was located, but no universal theorem. A specialist audit of the proof now has priority over further searching ([details](#rb7-literature-and-proof-audit)). The order-theoretic exclusion in RB8 is **answered** by Bergman, below |
 
 **Bounded source check, 2026-12-25 (OpenAI Codex).** Searches covered two-dimensional causal versus conformal isomorphisms, nonhomeomorphic future distinguishing spacetimes, finite poset embeddings in two-dimensional Lorentzian manifolds, and standard examples of order dimension. No exact source was located for RB5–RB7. This does not establish novelty.
 
@@ -765,6 +765,38 @@ The maintainer raised this limit on 2026-12-25 and supplied A2 and A3 again. Bot
 
 *State of the proof.* The full argument is written out in RB6. Claude checked it again on 2026-12-25, step by step: the gluing, the order in all three cases, causality, future distinction, and the topological difference. No gap was noticed. This is a recheck by the drafting assistant, not independent review. RB6 stays a local, unreviewed argument, and RQ15 stays open until an exact published counterpart is found or the lookup is ended.
 
+#### RB7: literature and proof audit
+
+On 2026-12-25 the maintainer supplied three papers, found that none proves RB7, and asked that a specialist audit of the gluing come before more searching. Claude read the relevant parts of each in extracted text, followed Madsen's reference to Müller and searched once more. Proofs in these sources were not checked. No source for the universal statement was found, and no novelty is claimed.
+
+| Source | What it gives | Why it is not RB7 |
+| --- | --- | --- |
+| Surya [@surya2008topology], arXiv v2, p. 7 and p. 19 | Faithful embedding, which needs a match of number to volume, and a topological uniqueness **conjecture** for faithful embeddings | Background. No existence statement for an arbitrary finite order was found |
+| Johnston [@johnston2025simpler], arXiv v1, p. 3 | An embedding as a map preserving the order both ways, the condition used here, with a numerical method for Minkowski space of dimensions 2 to 4 | A method with simulations, for Minkowski hosts only |
+| Madsen [@madsen2026uniqueness], arXiv v1, Definition 2.6, pp. 3–4 | Approximate uniqueness for *well-conditioned* embeddings in **globally hyperbolic** hosts, which add density and distance conditions | RB7 meets the order condition only, and its hosts are not globally hyperbolic. The two do not conflict |
+| Müller [@muller2025hauptvermutung], arXiv v4, Theorem 3, p. 4, and Theorem 5, p. 6, cited by Madsen | Hosts far apart in one distance whose random finite orders have nearly equal probabilities | About probabilities in spatially compact Cauchy slabs, not about hosting a given order. Madsen, p. 31, describes explicit finite examples; in v4 the statements have the probabilistic form given here |
+| Brightwell and Luczak [@brightwell2016mathematics], arXiv v1, p. 8 | Report that Felsner, Fishburn and Trotter (1999, not read) found a finite order that embeds in **no** Minkowski space of any dimension | Opposite direction |
+| Meyer [@meyer2026boolean], arXiv v1, Theorem 6.1, p. 9 | The 64 subsets of a six-element set, ordered by inclusion, embed in no Minkowski space of any dimension. This names an explicit example | Opposite direction. A recent preprint |
+
+**Why the last two matter.** If they are right, RB7 is false when the hosts are limited to Minkowski spaces, even if every dimension is allowed. The specially built hosts are then needed, and RB8 has a stronger relative: one finite order can exclude *all* Minkowski hosts at once.
+
+**A limit of the construction.** $M_C$ is never globally hyperbolic. Every $M_C$ has a strip whose part outside the rectangles is longer than it is wide. Two events on its center line, further apart in time than the strip is wide, have a causal diamond that runs into the missing sides, so $J^+(p)\cap J^-(q)$ is not compact. Taking the product with a cube does not help, since the cube is open too. In dimension 2 this cannot always be avoided: by Theorem 3.6 of Kim (2013), read as a statement only, a globally hyperbolic host with noncompact Cauchy surfaces places the order inside two-dimensional Minkowski space, which $C_6$ does not fit (RB8). Whether every finite order has a globally hyperbolic host in some or every dimension is **not settled here**.
+
+**Audit by the drafting assistant.** Claude worked through the proof again on 2026-12-25. The table is meant as a checklist for a specialist.
+
+| Step | What must hold | Result of this pass |
+| --- | --- | --- |
+| Overlaps | The two overlaps of a strip are disjoint, and strips at one edge are disjoint | Holds. A strip is at least 8 high and each overlap has height 1; the widths are chosen with disjoint closures |
+| Equivalence relation | Identifications are transitive without further gluing | Holds. A strip point meets at most one rectangle and a rectangle point at most one strip |
+| Hausdorff quotient | The graph of each identification is closed in the product of the open pieces | Holds. A limit on the overlap's boundary lies at the inner end or sides seen from the rectangle, but only at the other end seen from the strip. These never correspond, so no sequence has two limits |
+| Connected, second countable, time-oriented | $U_0$ joins all pieces; $t$ and $\partial_t$ agree on overlaps | Holds |
+| Strong causality | Small flat boxes are not re-entered | Holds, because $t$ is global and strictly increasing along causal curves |
+| Order, forward | $x\prec y$ gives $x\ll y$ | Holds. Each sideways move is less than 1 in a time greater than 1 |
+| Order, backward | A causal curve between listed events yields a chain in $C$ | Holds. The boundary of $U_x$ in $M_C$ consists of strip points at $t=10\ell(x)\pm2$. A future curve can cross only the upper ones. Past that level it is in an outgoing strip $S_{xy}$ and cannot come back down, so it can leave only into $U_y$. Incomparable events therefore stay unrelated |
+| Higher dimensions | The projection to $M_C$ keeps causal curves causal | Holds for the product metric |
+
+No gap was noticed. This is a pass by the assistant that helped draft the proof, so it is **not** the specialist audit and gives no independent validation. The rows on the Hausdorff quotient and on the backward direction of the order are the ones to examine first. RQ16 stays open for RB7.
+
 #### RB5 check with two spacelike Cauchy surfaces
 
 This is a local argument about Kim (2008), arXiv v1, Theorem 5.6, p. 18, using the admissibility conditions on pp. 14–17. No claim is made about the journal version. Keep the two metrics and regions of RB5 but change the order isomorphism.
@@ -784,7 +816,7 @@ This is a local argument about Kim (2008), arXiv v1, Theorem 5.6, p. 18, using t
 | RB5 | Counterexample to “isomorphic orders imply conformally isometric” in dimension 2 | Not a counterexample to the theorems read with proofs in R1 (A2, Theorem 2; A8, Lemma 19), which exclude dimension 2. Like RA4, it rules out reading A7, Theorems 4.63 and 4.64, in dimension 2. Source pending (RQ14) |
 | RB5 spacelike check | Local counterexample to the conformal conclusion of Kim (2008), Theorem 5.6, in dimension 2 | arXiv v1 only. Not independently reviewed. No change to the causal classification in Kim (2013) |
 | RB6 | Counterexample to the same statement, and to its topological form, with one-sided distinction | The hypothesis of A2, Theorem 2, is not met. Starts from A2, p. 1402, but neither A2 nor A3 establishes it; the proof is local. Source pending (RQ15) |
-| RB7 | Unclassified: source pending (RQ16) | Local construction. The hosts are artificial and no physical meaning is claimed |
+| RB7 | Unclassified: source pending (RQ16) | Local construction, awaiting a specialist proof audit. The hosts are artificial, are not globally hyperbolic, and no physical meaning is claimed |
 | RB8 | Counterexample to “every finite order in $1+2$ Minkowski space occurs in $1+1$”. Order obstruction sourced above (RQ16) | About two named hosts, not about dimension |
 
 The arguments were worked by hand by the drafting assistant. No computation was run and nothing is independently reviewed. No originality is claimed for any item.
@@ -833,5 +865,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 2026-12-25 — OpenAI Codex checked the cited Kim passages against the supplied PDFs, clarified the hypotheses of the extension statement and added the local spacelike check. RQ14 remains partly open. No independent review or new property verdict is recorded.
 
 2026-12-25 — At the maintainer's request Claude separated the sourced parts of RB6 from the local ones, using A2 and A3, and rechecked the local proof. No verdict changed. This is not independent human review.
+
+2026-12-25 — The maintainer supplied Surya (2008), Johnston (2025) and Madsen (2026), and set the status of RQ15 and RQ16. Claude read the relevant parts, added Müller, Brightwell and Luczak, and Meyer (2026), recorded that the hosts of RB7 are not globally hyperbolic, and audited the RB7 gluing step by step. No verdict changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
