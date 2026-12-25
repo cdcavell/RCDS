@@ -4091,6 +4091,7 @@ class Rcds004ExpansionTests(unittest.TestCase):
         self.assertEqual(7, len(verdicts))
         self.assertIn("a procedure using only its stated input is impossible by RS3", section)
         self.assertIn("distinct comparable pair", section)
+        self.assertIn("**exactly one representative**", section)
         self.assertNotIn("The *procedure* rows and the light-cone row", section)
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
         for key in ("kim2015causal", "kim2008noncompact", "kim2013classification", "bergman2026products",

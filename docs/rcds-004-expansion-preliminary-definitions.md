@@ -644,7 +644,13 @@ For $n\ge3$ use $P\times\mathbb R^k$ and $W\times\mathbb R^k$ with $k=n-2$ and m
 - $X$: both legs are attached with $y\mapsto y$;
 - $X'$: the second leg is attached with $y_1\mapsto-y_1$. This also preserves the metric.
 
-*Order.* Let $h:X\to X'$ be the identity on $P\times\mathbb R^k$ and on $W\times\mathbb R^k$.
+*The map $h$.* Every event of $X$, and every event of $X'$, has **exactly one representative** in the disjoint union of $P\times\mathbb R^k$ (where $t<0$) and $W\times\mathbb R^k$ (where $t\ge0$). The collars add no events. A collar point has $t<0$, so it is a second name for a lower event, and the gluing says which one. Points of $W\times\mathbb R^k$ itself, including the edge, are never identified with lower events. So the following is a well-defined bijection, with inverse of the same form:
+
+$$h([p]_X)=[p]_{X'}\ \text{ for } p\in P\times\mathbb R^k,\qquad h([w]_X)=[w]_{X'}\ \text{ for } w\in W\times\mathbb R^k.$$
+
+No rule is given for collar names, so none can conflict. The value follows from the lower representative. Write $\rho$ for the reflection $y_1\mapsto-y_1$. On the second leg the collar name $(t,x,y)$, $t<0$, means the lower event $(t,x-1,y)$ in $X$ and $(t,x-1,\rho y)$ in $X'$. Hence in collar names $h$ is $(t,x,y)\mapsto(t,x,\rho y)$ for $t<0$, and it is $(t,x,y)\mapsto(t,x,y)$ for $t\ge0$. It would be wrong to call $h$ the identity in collar names. It is **discontinuous** at every edge event of the second leg with $y_1\ne0$. That is allowed, since an order isomorphism is only a bijection, and it is expected, since $X$ and $X'$ are not homeomorphic. The steps below use representatives only and never continuity of $h$.
+
+*Order.* The three cases for two events are both lower, both upper, and one of each.
 
 1. Since $t$ never decreases, a causal curve between two events of the lower part stays there, and one that starts in the upper part stays there. So these relations do not depend on the gluing.
 2. Let $p$ be in the lower part and $w$ in the upper part. If $p\le w$, the curve crosses the edge, so some edge event is $\le w$. Conversely, every lower event precedes **every** edge event $e=(0,x_0,y_0)$. Near $t=0$ we have $c\approx t^4/4$. Speeds up to $1/c$ are allowed, and $\int dt/c$ diverges at $t=0$, so a timelike curve can go around the cylinder and reach any $x$ before $t=0$. At speed $s=1/(2c)$ the length element is $\sqrt{c+1/(4c)}\,dt\ge dt/(2\sqrt c)$, whose integral also diverges. So the curve can first collect any length $L$, then reach $x_0-\varepsilon$ at $t=-\varepsilon$, and finish along $dx=dt$, where the value of $g_0$ is 1. For precision, fix a cutoff $-\delta$ before the edge after accumulating that length. Take $0<\varepsilon<\delta$ small enough that $\int_{-\delta}^{-\varepsilon}dt/c$ exceeds the circumference. On that interval use $s=\alpha/c$ with $0\le\alpha\le1$ chosen to hit the required residue. Lift the resulting base curve by interpolating linearly in its proper time from the initial $y$ to the collar image of the target $y_0$, reflected if required. The transverse speed in this parameter is less than one, so the lift remains timelike.
@@ -659,7 +665,7 @@ So $h$ preserves $\le$ both ways. For $\ll$, distinguish an endpoint on the edge
 
 *Not homeomorphic.* Cover each spacetime by the lower part and the upper part with its legs extended slightly below $t=0$. Both are connected and orientable, and they overlap in two connected pieces, one for each leg. In $X$ the two gluings have the same orientation sign, so $X$ is orientable. In $X'$ the signs are opposite, so $X'$ is not. A spacetime need not be orientable (Definitions 2.1 and 2.5 of A6 ask only for time orientation).
 
-*Dimension 2.* There is no $y$ to reflect. Use a cylinder $x\sim x+4$ and **two** copies of $W$. In $Y$ the first copy stands on $(0,1)$ and $(1,2)$, and the second on $(2,3)$ and $(3,4)$. In $Y'$ the first stands on $(0,1)$ and $(2,3)$, and the second on $(1,2)$ and $(3,4)$. The order and distinction arguments apply with the four arcs and no transverse coordinate.
+*Dimension 2.* There is no $y$ to reflect. Use a cylinder $x\sim x+4$ and **two** copies of $W$. In $Y$ the first copy stands on $(0,1)$ and $(1,2)$, and the second on $(2,3)$ and $(3,4)$. In $Y'$ the first stands on $(0,1)$ and $(2,3)$, and the second on $(1,2)$ and $(3,4)$. The map is again the identity on the unique representatives, in the cylinder for $t<0$ and in the two copies of $W$ for $t\ge0$. The order and distinction arguments apply with the four arcs and no transverse coordinate.
 
 *Surface check.* View the lower cylinder as an open annulus and mark the four attachment arcs on its outer circle in cyclic order. Each copy of $W$ is a band with two feet: truncate at $t=2$ by compressing $t>1$ into $(1,2)$, then include its missing sides and top temporarily. The resulting closed polygon is a disk with two marked bottom intervals. It can be mapped to a rectangle with these intervals as opposite ends by extending a boundary homeomorphism over the disk. Remove the added boundary again. The attachments preserve surface orientation, so the bands have no twist.
 
@@ -677,7 +683,7 @@ So for future distinguishing spacetimes, topology and light-cone structure are *
 | RB3 | $(H,\eta)$, $(H,t^{-2}\eta)$ | Identity | Metric, duration | Flat and not flat | Globally hyperbolic, $n\ge2$ | None | Local choice for item 4 |
 | RB4 | $(D,\eta)$, $(D,\Omega^2\eta)$ | Identity | Metric, duration | Longest duration 2 and more than 2 | Globally hyperbolic, equal total volume | Volume on regions | Local |
 | RB5 | $\{v>-u\}$, $\{v>-u^3\}$ | $M_2\to M_1:(u,v)\mapsto(u^3,v)$ | Conformal structure | A smooth map with nonzero derivative cannot straighten the edge | Globally hyperbolic | Dimension at least 3 | Local, from item 9 |
-| RB6 | $X$, $X'$; $Y$, $Y'$ | Identity on each part | Topology, conformal structure | Orientable and not; planar and not | Future distinguishing, $n\ge2$ | Past distinguishing | Changed from A2, p. 1402 |
+| RB6 | $X$, $X'$; $Y$, $Y'$ | Identity on unique representatives ($t<0$ in the lower part, $t\ge0$ in the upper); not continuous | Topology, conformal structure | Orientable and not; planar and not | Future distinguishing, $n\ge2$ | Past distinguishing | Changed from A2, p. 1402 |
 | RB7 | Hosts of one finite order | Identity on $C$ | Host properties except precedence; listed duration only for a distinct comparable pair | Table in RB7 | Strongly causal, $n\ge2$ | Completeness: only finitely many events | Local |
 
 ### Positive controls
@@ -869,5 +875,7 @@ Items 1 to 10 of #352 are answered, with the failures kept. #353 and #354 are no
 2026-12-25 — The maintainer supplied Surya (2008), Johnston (2025) and Madsen (2026), and set the status of RQ15 and RQ16. Claude read the relevant parts, added Müller, Brightwell and Luczak, and Meyer (2026), recorded that the hosts of RB7 are not globally hyperbolic, and audited the RB7 gluing step by step. No verdict changed. This is not independent human review.
 
 2026-12-25 — OpenAI Codex checked the revised RB6 and RB7 audit, clarified the convergence and embedding citations, and corrected the neighborhood and strip arguments. The specialist review remains outstanding.
+
+2026-12-25 — A review generated with Microsoft Copilot and posted by the maintainer on PR 358 questioned whether the RB6 map is well defined on the overlap collars. Claude found that it is, because each event has one representative and collar points are lower events, but that the text did not say so. The map is now written out, with its reflected form in collar names and its discontinuity. No verdict changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
