@@ -1,6 +1,6 @@
 # RCDS-004 independent mathematical review packet
 
-> **Invitation:** check one or more bounded parts of the RCDS-004 reproduction (finite sets of events in a causal spacetime, with the induced causal relation, as causal sets in the sense of Bombelli, Lee, Meyer and Sorkin (1987) satisfying their embedding condition (1)), or its bounded bridge to RCDS-005's coordinatewise order. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is an invitation for technically informed independent human review under [issue #187](https://github.com/cdcavell/RCDS/issues/187), not a claim of peer review or validation. Every argument below was drafted with AI assistance and has so far been checked only by AI assistants and the maintainer.
+> **Invitation:** check one or more bounded parts of the RCDS-004 reproduction (finite sets of events in a causal spacetime, with the induced causal relation, as causal sets in the sense of Bombelli, Lee, Meyer and Sorkin (1987) satisfying their embedding condition (1)), or its bounded bridge to RCDS-005's coordinatewise order. Supported, corrected, unresolved and refuted outcomes are equally welcome. This is an invitation for technically informed independent human review under [issue #187](https://github.com/cdcavell/RCDS/issues/187), not a claim of peer review or validation. AI assistants helped draft the arguments and are the only ones who have checked the mathematics so far. The maintainer confirmed page references for both sources and symbol readings for the Bombelli et al. paper.
 
 ## Exact snapshot
 
