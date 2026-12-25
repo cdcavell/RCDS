@@ -4041,7 +4041,7 @@ class Rcds004ExpansionTests(unittest.TestCase):
         source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
         section = source.split("\n## Phase R1: source audit", 1)[1].split("\n## ", 1)[0]
         for phrase in ("**Planning only; not independently reviewed.**", "No novelty is claimed", "**Not read.**",
-                       "Theorem 4.55(b)", "#352 to #354 are not authorized",
+                       "Theorem 4.55(b)", "A8, Lemma 19", "four null congruences", "#352 to #354 are not authorized",
                        "No target is selected, nothing is activated"):
             self.assertIn(phrase, section)
         self.assertEqual([f"RA{n}" for n in range(1, 7)], re.findall(r"^\*\*(RA\d+)\. ", section, re.M))

@@ -300,7 +300,7 @@ The definitions are proposed for the maintainer's review. #351 depends on their 
 - **The 1976 paper does not contain that theorem.** Hawking, King and McCarthy treat homeomorphisms of one spacetime to itself in a topology of their own. Malament uses their Theorem 5 as a step.
 - **The step from $\le$ to $\ll$ is settled where it is needed.** A rule stated only in terms of $\le$ gives $\ll$ in every future or past distinguishing spacetime (RA1). This answers RQ2 for that class. It stays open for spacetimes that are only causal.
 - **Dimension is an output, not an input,** when both spacetimes are future distinguishing, or both past distinguishing.
-- **Other dimensions.** The papers of 1976 and 1977 define spacetime as four-dimensional. Hawking's essay of 1966, published in 2014 and supplied by the maintainer during this phase, states and proves the key step for every dimension from 3 up, for strongly causal spacetimes (A8, Lemma 19).
+- **Other dimensions.** The papers of 1976 and 1977 define spacetime as four-dimensional. Hawking's essay of 1966, published in 2014 and supplied by the maintainer during this phase, states the key step and gives an argument for every dimension from 3 up, for strongly causal spacetimes (A8, Lemma 19).
 - **A smaller gap remains.** For spacetimes that are past and future distinguishing but **not** strongly causal, no proof was read for dimension 3 or for 5 and above (RQ11).
 - **A procedure implies uniqueness up to the chosen equivalence (RS3).** Uniqueness alone supplies no explicit construction. An explicit rule was found for topology in strongly causal spacetimes. No source read gives a rule that builds the conformal metric from the order.
 - Duration, volume and the full metric need **not** be preserved by an order isomorphism. That refutes the claim about the given map. A pair of spacetimes that proves underdetermination is left to R2.
@@ -374,7 +374,7 @@ So Malament's “causal structure” is $\ll$, not the relation $\le$ of RD4. Us
 | Given regular map | A7, Theorem 4.55(b), p. 126 | Moderately distinguishing spacetimes and a $C^{2,1}$ diffeomorphism preserving and reflecting one of those relations | That map is conformal. For equality of causal or chronological relations the theorem also allows dropping moderate distinction of the target | Proves. The text discusses $C^{1,1}$ metric regularity. This does not derive smoothness from order |
 | Given bijection | A7, Theorems 4.63 and 4.64, p. 128 | Distinguishing spacetimes, chronological or causal bijection respectively | The given map is reported to be a smooth conformal isometry | Cites Malament and Levichev respectively. The dimension warning on p. 127 introduces Theorem 4.60. The later statements do not repeat it. RA4 rules out reading the smoothness conclusion in dimension 2. These citations do not supply the proof sought in RQ11 |
 | Given bijection, dimension 3 or more | A7, Theorem 4.60, p. 128 | Dimension $n+1$ with $n\ge2$; $M$ strongly causal; $C^r$ manifolds with $C^{r-1}$ metrics, $r\ge3$; bijection preserving **both** $\ll$ and $\le$ both ways | That map is a $C^r$ diffeomorphism. By Theorem 4.55(b) it is then a conformal isometry | Cites A8, Lemma 19. No proof printed |
-| **Order determines smooth structure, dimension 3 or more** | A8, Lemma 19, p. 64; proof pp. 64–65 | Same dimension $n\ge3$; $C^r$ manifolds with $C^{r-1}$ Lorentz metrics, $r\ge3$; $M$ strongly causal; bijection such that it and its inverse preserve causal relationships | **That map** is a $C^r$ diffeomorphism. The proof also shows that it takes null geodesic curves to null geodesic curves | Proves. The last step, on local coordinates, is written with four null congruences although the lemma allows any $n\ge3$ |
+| **Order determines smooth structure, dimension 3 or more** | A8, Lemma 19, p. 64; proof pp. 64–65 | Same dimension $n\ge3$; $C^r$ manifolds with $C^{r-1}$ Lorentz metrics, $r\ge3$; $M$ strongly causal; bijection such that it and its inverse preserve causal relationships | **That map** is a $C^r$ diffeomorphism. The proof also shows that it takes null geodesic curves to null geodesic curves | Gives a proof. The last step, on local coordinates, is written with four null congruences although the lemma allows any $n\ge3$ |
 | Horismos generates causality | A7, Theorem 4.66, p. 129 | Distinguishing | $\le$ is the smallest reflexive and transitive relation containing $\to$ | Cites an earlier paper by the same author |
 
 *Moderately distinguishing* means that every event has arbitrarily small neighborhoods that are future or past distinguishing (Definition 4.50, p. 125). Future or past distinguishing spacetimes have this property (Proposition 4.51, p. 125).
@@ -387,7 +387,7 @@ These are differences in what is printed. None of them shows that a theorem is f
 2. **Theorem number.** A4, Theorem 2.13, cites Malament's Theorem 1. The statement about $\ll$ is his Theorem 2.
 3. **Time reversal.** A4 states Theorem 1.1 as “if and only if”, and its Definition 2.11, p. 9, does not ask a conformal isometry to preserve time orientation. Read literally, the direction from conformal isometry to chronological isomorphism fails: $t\mapsto -t$ on Minkowski space is an isometry that reverses $\ll$. RD7 avoids this by preserving orientation.
 4. **Given map or existence.** A2 and A4 speak about the map. A3 and A5 say only that the spacetimes are conformally isometric. By RS3 the first wording is stronger.
-5. **Dimension.** A1 and A2 fix dimension 4. A3, A4 and A5 state other dimensions and cite A1 and A2 for them. A7, Theorem 4.60, points to A8, which proves the smoothness step for every dimension from 3 up in the strongly causal case.
+5. **Dimension.** A1 and A2 fix dimension 4. A3, A4 and A5 state other dimensions and cite A1 and A2 for them. A7, Theorem 4.60, points to A8, which states the smoothness step for every dimension from 3 up in the strongly causal case.
 6. **What Remark 4.56 of A7 covers.** Its proof compares metrics on one manifold, or uses a map already known to be a diffeomorphism. A7, p. 129, uses the remark to pass from $\le$ to $\ll$ for a bare bijection. The printed proof does not cover that case. RA1 does, for future or past distinguishing spacetimes.
 
 ### Local statements
@@ -445,7 +445,7 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 | Same | Same | Existence | **Open** | — | Passed to R2 |
 | Dimension | Both future, or both past, distinguishing; $n\ge2$; equal dimension **not** assumed | Equal numbers | **Recoverable** | Order, with a one-sided condition assumed | A3, Proposition 4 |
 | Light-cone structure | Past and future distinguishing; $n=4$ | Given map | **Recoverable up to conformal isometry (RD7)** | Order, with distinction and dimension assumed | A2, Theorem 2, with RA1 and A1, Theorem 5 |
-| Same | Strongly causal; same $n\ge3$ | Given map | **Recoverable up to conformal isometry (RD7)** | Order, with strong causality and dimension assumed | A8, Lemma 19, with RA1; then A7, Theorem 4.55(b) |
+| Same | Strongly causal; same $n\ge3$ | Given map | **Recoverable up to conformal isometry (RD7)** | Order, with strong causality and dimension assumed | A8, Lemma 19, with RA1; then A7, Theorem 4.55(b). Relies on the stated lemma (RQ11) |
 | Same | Past and future distinguishing, not strongly causal; $n=3$ or $n\ge5$ | Given map | **Open here.** A4 and A7 state the given-map conclusion, A3 and A5 existence only. No proof read for these dimensions | — | RQ11 |
 | Same | Strongly causal; $n=2$ | Given map | **Given map refuted** | — | RA4 |
 | Same | Same | Existence | **Open** | — | Passed to R2 |
@@ -480,13 +480,13 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 | RQ8 | Proposition 3.13 is placed in the table above. Theorem 3.34 needs all time separations (RL4) and is passed to R3 |
 | RQ9 | **Answered.** A7, Theorem 4.66, p. 129, states the result for distinguishing spacetimes, as p. 12 of A6 announces. A7 describes it as an improvement of an earlier theorem that assumed strong causality |
 | RQ10 | **Waiting for the maintainer**, together with the locators listed below |
-| RQ11 (new) | A printed proof of the conformal theorem for dimension 3 and for 5 or more. **Answered for strongly causal spacetimes** by A8, Lemma 19. Open for spacetimes that are past and future distinguishing but not strongly causal. A7, Theorem 4.55, does not supply it, because it assumes the manifold or a regular map. One route to check is whether the proof of A2, Theorem 1, works for every $n\ge3$; the smoothness step of A8 is local |
+| RQ11 (new) | A printed proof of the conformal theorem for dimension 3 and for 5 or more. **Source located for strongly causal spacetimes.** A8, Lemma 19, states the result for all $n\ge3$. On p. 65 the final atlas argument uses $t_1,t_2,t_3,t_4$. How to justify that step for $n\ne4$ was not checked here. This qualification concerns proof coverage and does not refute the lemma. Open for spacetimes that are past and future distinguishing but not strongly causal. A7, Theorem 4.55, does not supply it, because it assumes the manifold or a regular map. One route to check is whether the proof of A2, Theorem 1, works for every $n\ge3$; the smoothness step of A8 is local |
 | RQ12 (new) | Does $\le$ alone determine $\ll$ in a spacetime that is only causal? |
 | RQ13 (new) | A source that states RA2, that the causality conditions pass along a chronological isomorphism. Candidate named by A7, p. 128: Vyas and Akolia (1984), not read. For strong causality A8, p. 64, states it inside the proof of Lemma 19 |
 
 ### For the maintainer to confirm
 
-**Locators.** In A1: definition of space-time and the relations, p. 175; 2.7, p. 176; Propositions 5.3 to 6.1, p. 179 (two propositions are printed with the number 5.4); Theorems 5 to 7 and the dimension remark, p. 180. In A2: definitions, pp. 1399–1400; Hawking's theorem, p. 1400; Theorems 1 and 2 and Lemma 3, p. 1401; example and Fig. 1, p. 1402; note 4, p. 1404. In A3: Theorem 2, p. 2; Corollary 3 and Proposition 4, p. 3; Claim 7, p. 5; Claim 12, p. 8; Claim 16, p. 9; Corollary 18, p. 10. In A4: pp. 2, 6 and 9 as cited. In A5: p. 9. In A6: Theorem 3.27, p. 28, besides those of RQ10. In A7: Definition 4.54, Theorem 4.55 and Remark 4.56 on p. 126, the dimension qualification on p. 127 and Theorems 4.60–4.64 on p. 128; also Theorem 2.26 on p. 37, Definition 4.50 and Proposition 4.51 on p. 125, and Theorem 4.66 on p. 129. In A8: Lemma 19, p. 64, its proof, pp. 64–65, and the test for charts, p. 65.
+**Locators.** In A1: definition of space-time and the relations, p. 175; 2.7, p. 176; Propositions 5.3 to 6.1, p. 179 (two propositions are printed with the number 5.4); Theorems 5 to 7 and the dimension remark, p. 180. In A2: definitions, pp. 1399–1400; Hawking's theorem, p. 1400; Theorems 1 and 2 and Lemma 3, p. 1401; example and Fig. 1, p. 1402; note 4, p. 1404. In A3: Theorem 2, p. 2; Corollary 3 and Proposition 4, p. 3; Claim 7, p. 5; Claim 12, p. 8; Claim 16, p. 9; Corollary 18, p. 10. In A4: pp. 2, 6 and 9 as cited. In A5: p. 9. In A6: Theorem 3.27, p. 28, besides those of RQ10. In A7: Definition 4.54, Theorem 4.55 and Remark 4.56 on p. 126, the dimension qualification on p. 127 and Theorems 4.60–4.64 on p. 128; also Theorem 2.26 on p. 37, Definition 4.50 and Proposition 4.51 on p. 125, and Theorem 4.66 on p. 129. In A8: §5.3, p. 57, Lemma 19, p. 64, its proof, pp. 64–65, and the test for charts, p. 65.
 
 **Symbol readings on the two scans.**
 
@@ -522,7 +522,7 @@ This table supersedes the continuum table of the [R0 property map](#property-map
 
 ### State after Phase R1
 
-All five core sources were accessed. The proof gap in RQ11 is now limited to spacetimes that are not strongly causal. The dependency of #352 allows for that: R1 completed, or its gaps recorded. #352 to #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
+All five core sources were accessed. RQ11 distinguishes a missing proof for the weaker causality hypothesis from a coordinate step still to check in the strongly causal case. The dependency of #352 allows for that: R1 completed, or its gaps recorded. #352 to #354 are not authorized and need separate instruction. Parent #349 stays open. No target is selected, nothing is activated, and there is no code or computation. The RCDS-004 record, its review packet, obligations E1–E6, the issue #185 bridge and review #187 are unchanged.
 
 ## Revision and attribution
 
@@ -537,5 +537,7 @@ All five core sources were accessed. The proof gap in RQ11 is now limited to spa
 2026-12-25 — The maintainer supplied Minguzzi (2019). Claude read the passages listed for A7, kept the Codex corrections, and added Theorems 2.26, 4.60 and 4.66, the note on Remark 4.56, the answer to RQ9 and the leads for RQ11 and RQ13. No verdict changed. This is not independent human review.
 
 2026-12-25 — The maintainer supplied Hawking (2014). Claude read the passages listed for A8 and changed one verdict before merge: the light-cone row for dimension 3 or more is split, and is positive for strongly causal spacetimes. The rest of that row stays open. This is not independent human review.
+
+2026-12-25 — OpenAI Codex checked the supplied A8 checksum and the definitions and coordinate step on pp. 57 and 64–65. The verdict relies on the stated lemma. The proof coverage qualification in RQ11 is not independent review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
