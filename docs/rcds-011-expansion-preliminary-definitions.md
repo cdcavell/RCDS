@@ -532,7 +532,7 @@ The search was limited to three routes with at most two primary texts each. All 
 | 3, common functions | Aumann [@aumann1976agreeing], [hosted copy](https://people.hec.edu/lovo/wp-content/uploads/sites/28/2019/03/Agreing-to-disagree.pdf) | pp. 1236–1237: partitions, footnote 6, common knowledge, *reachable*, the Proposition and its proof | Tool-mediated, from a scan with damaged symbols |
 | 3, common functions | Csirmaz [@csirmaz2023gacskorner], [arXiv:2306.14718v2](https://arxiv.org/abs/2306.14718v2) | §I, p. 1, and the start of §II, p. 2: definition of Gács–Körner common information, the block-structure statement | Direct. Proof not audited. For the 1973 theorem it is a secondary source |
 
-**Not opened.** Nothing is attributed to these beyond what a checked source says.
+**Leads excluded from the audit.** Only the Razenshteyn abstract was partially screened. None of these leads supplies evidence here.
 
 | Lead | State |
 | --- | --- |
@@ -579,8 +579,8 @@ QA1 to QA3 are *derived from local definitions*. QA4 also uses a source statemen
 | PS1, PS2: an oriented tree gives an order whose covers are its edges | Develin et al., p. 2: transitive closure and the unique smallest graph, the Hasse diagram. Example 1.5, p. 3: a tree has $2^{n-1}$ acyclic orientations “and induced partial orders” | Same objects. PS1 is implicit there | That the tree itself is the Hasse diagram is not stated in the passages checked | Very high: standard |
 | PS3: on trees the walk view determines the tree | Dereniowski et al., Claim 2.1, p. 3: views to a depth agree exactly when paths match, and non-backtracking paths suffice | PS3 applies this to trees, where those paths are the simple paths | The statement for trees was not found in the passages checked | Very high |
 | PS4(1): $2^{n-1}$ orientations share one undirected tree | The same count in Example 1.5; Propp, Example 19, p. 13, gives $2^n$ for a tree with $n$ edges | The same count | None | Known |
-| Finite depth against the complete view | Hendrickx, Theorem 1 and its account of Norris; Dereniowski et al., p. 1: depth $n-1$ suffices for two vertices of **one** graph with $n$ vertices | Does not conflict with the X1 example of equal cuts, which compares two graphs of different size with no size bound | None needed: by QA3 depth does not affect the output | Not applicable |
-| Effect of ports | Hendrickx, §III: with directed edges, whether views can be compared at bounded depth depends on which arcs carry ports | The present walk view has no directed edges. PC5 already excludes ports that encode direction | None needed: by QA3 ports do not affect the output | Not applicable |
+| Finite depth against the complete view | Hendrickx, end of §II (Norris bound); Dereniowski et al., p. 1: depth $n-1$ suffices for two vertices of **one** graph with $n$ vertices | Does not conflict with the X1 example of equal cuts, which compares two graphs of different size with no size bound | None needed: by QA3 depth does not affect the output | Not applicable |
+| Effect of ports | Hendrickx, §III: for strongly connected directed graphs, the stated bounds depend on how port assignments relate to the direction used to build views (Fig. 2) | The present walk view has no directed edges. PC5 already excludes ports that encode direction | None needed: by QA3 ports do not affect the output | Not applicable |
 | HS1, HS2(2), QA2: shared outputs are constant on chains | Aumann, p. 1237: the finest common coarsening of two partitions, whose members are found by chains of cells that alternate and overlap | The same partition, applied to the two readings. Only the partition is used | Aumann does not state the factorization for functions in the passages checked. It is one line | Very high |
 | HS2(1), QA1: degree is arcs in plus arcs out | None sought | The meaning of the words | None | Not a result |
 | HW1 and HW2: equal readings, different $\sigma$ | None found | Follows from what the two maps discard | None needed | High: an exercise |
@@ -612,7 +612,7 @@ QA1 to QA3 are *derived from local definitions*. QA4 also uses a source statemen
 | A constant | On $\mathcal W$ nothing more than a constant is shared. On $\mathcal W_1$ the output does vary, so it is not a constant |
 | The definition of degree | $\kappa$ is the degree of $h$ by definition, and it is visible at the root |
 | A supplied orientation count | $\rho$ is the degree minus the number of outgoing arcs. The promise supplies that number. This is the whole content |
-| A property copied into the pairing | Attaching any tag, such as $\sigma$, to both readings also gives a varying agreement by construction. By QA1 the promise plays a similar part: it admits exactly the objects on which the equality holds |
+| A property copied into the pairing | Attaching a nonconstant tag, such as $\sigma$, to both readings also gives a varying agreement by construction. By QA1 the promise plays a similar part: it admits exactly the objects on which the equality holds |
 
 **Strongest failed converse.** *Equal complete readings on both sides imply isomorphic marked orders, or at least equal $\sigma$.* This assumes the most that the two decoders could ever supply, and it still fails, already on three vertices (HW11 and HW12). Since outputs are functions of the readings, the weaker assumption of equal outputs fails with it.
 
@@ -643,7 +643,7 @@ These gaps are not material to the recommendation. It rests on QA1 to QA3, which
 | Revise/defer | Reasonable if the maintainer wants to keep the question open for another pair of descriptions. Nothing tested here suggests one, and proposing one is outside #340 |
 | Select one candidate | Not recommended, and none is offered. The only precise statements left are $\kappa-1=\rho$ on $\mathcal W_1$, which QA1 shows to be its own hypothesis, and QA2, which is a general fact about two maps and says nothing about graphs or orders |
 
-**An answer to #337 in plain words.** Yes, two descriptions can support the same varying consequence while the direction of edges elsewhere differs. In this pilot that happens only because the number of outgoing edges was fixed in advance, and what they share is a count. The agreement identifies nothing about the hidden directions.
+**An answer to #337 in plain words.** Yes, two descriptions can support the same varying consequence while the direction of edges elsewhere differs. In this pilot that happens only because the number of outgoing edges was fixed in advance, and what they share is a count. The count tells us how many edges point into the root. If the root has just one edge, the promise forces it to point out. Even both readings together can leave other directions unknown. In HW11 and HW12 the edge between $b$ and $c$ points opposite ways, so the root can reach two other vertices in one case and only one in the other.
 
 **What would justify reopening.** These are suggestions of the drafting assistant: a pair of descriptions and a class, stated without reference to the outputs, on which the classes of QA2 are finer than any supplied count; or a checked source that treats such a pair. Either would be a new question needing the maintainer's instruction.
 
@@ -695,5 +695,7 @@ C0 applies to the pair, classes and sources considered here. It does not show th
 2026-12-25 — Phase X2 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #340, whose text OpenAI Codex drafted at the maintainer's request. Added the source audit, QA1 to QA4, the decision test, a recommendation and the update note at the top. Four sources were read by the assistant in extracted text and two through a fetching tool, as marked in the register. No earlier definition, statement or witness was changed and no computation was run. This is not independent human review.
 
 2026-12-25 — The maintainer's choice of C0 was recorded with AI assistance (Anthropic Claude). The audit's findings and recommendation are unchanged.
+
+2026-12-25 — OpenAI Codex reviewed Phase X2 and corrected the explanation of what the count reveals, the tag condition and the source register. The revised Hendrickx crosswalk distinguishes the Norris bound from Theorem 1 and limits the port claim to the bounds discussed in §III. The recommendation and maintainer decision are unchanged.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

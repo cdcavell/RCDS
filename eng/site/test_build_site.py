@@ -3954,7 +3954,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
                        "No target is selected, nothing is activated", "#341 applies only after a selection"):
             self.assertIn(phrase, section)
         self.assertEqual([f"QA{n}" for n in range(1, 5)], re.findall(r"^\*\*(QA\d+),", section, re.M))
-        register = section.split("\n### Source register for Phase X2", 1)[1].split("**Not opened.**", 1)[0]
+        register = section.split("\n### Source register for Phase X2", 1)[1].split("**Leads excluded from the audit.**", 1)[0]
         routes = re.findall(r"^\| ([123]), ", register, re.M)
         self.assertEqual(["1", "1", "2", "2", "3", "3"], routes)
         bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
