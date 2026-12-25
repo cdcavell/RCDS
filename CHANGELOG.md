@@ -11,6 +11,7 @@ Release entries describe software, infrastructure and documentation changes. The
 ### Changed
 
 - RCDS-004 reviewer invitation (issue #187): revised the unsent draft as a message to one causal-set specialist, with three bounded starting points, and corrected its statement of who has checked the mathematics (AI tools only). The invitation and the review packet now link the public copy of the 1987 letter hosted by a co-author; OpenAI Codex verified the PDF against the pinned checksum and clarified the review request. Nothing was sent, and no recipient, argument, status or review scope changed. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+- RCDS-004 review packet (issue #187): corrected the opening statement of who has checked the arguments. The mathematics has been checked only by AI assistants; the maintainer confirmed page references for both sources and symbol readings for the Bombelli et al. paper. No argument, status or review scope changed. Anthropic Claude drafted the correction and OpenAI Codex clarified which symbol readings the maintainer confirmed.
 
 ## [0.0.0-alpha-14] - 2026-12-25
 
