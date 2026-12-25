@@ -501,6 +501,7 @@ class LivingPreprintTests(unittest.TestCase):
         anchor = "172-rcds-013-expansion-single-step-counts"
         specimen = record.split('id="the-expansion-specimen"', 1)[1].split("<h3", 1)[0]
         counts = section.split(f'id="{anchor}"', 1)[1].split("<h3", 1)[0]
+        self.assertIn("Each rule column totals", counts)
         tables = re.findall(r"<table>.*?</table>", counts, re.S)
         self.assertEqual(1, len(tables))
         self.assertEqual(re.findall(r"<table>.*?</table>", specimen, re.S)[-1:], tables)
@@ -513,7 +514,8 @@ class LivingPreprintTests(unittest.TestCase):
         card = homepage.split('id="rcds-013-expansion-planning"', 1)[1].split("</div>", 1)[0]
         for phrase in ("C0, no suitable bounded target for the expansion", "No target is selected and nothing is activated",
                        "which stays under Revise/defer", "not independently reviewed", "which is not a proof",
-                       "not an impossibility result", "covers the original planning only"):
+                       "not an impossibility result", "covers the original planning only",
+                       "Prepared with AI assistance", "b4be8e4246ebbb4642a7b00e890d39ec903bd50d"):
             self.assertIn(phrase, card)
 
     def test_rcds012_packet_routes_open_review(self) -> None:
@@ -536,7 +538,11 @@ class LivingPreprintTests(unittest.TestCase):
             self.assertIn("rcds-012-phase-0-review-packet.html", surface)
         self.assertIn("https://github.com/cdcavell/RCDS/issues/312", homepage)
         self.assertIn("https://github.com/cdcavell/RCDS/issues/312", review)
-        self.assertIn("no methodology-review issue", self.html)
+        self.assertIn("At revision 25 the review gate was unopened", self.html)
+        planning = self.html.split('id="15-completed-planning-rcds-012"', 1)[1].split("<h3", 1)[0]
+        self.assertIn('href="https://github.com/cdcavell/RCDS/issues/312"', planning)
+        self.assertNotIn("no methodology-review issue", planning)
+        self.assertNotIn("gate unopened", planning)
         for guide in ("docs/paper/index.html", "docs/roadmap.html", "docs/software-laboratory.html"):
             content = (self.out / guide).read_text(encoding="utf-8")
             self.assertIn('href="https://github.com/cdcavell/RCDS/issues/312"', content, guide)

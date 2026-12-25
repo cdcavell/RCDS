@@ -175,6 +175,7 @@
                 <a href="https://cdcavell.github.io/RCDS/docs/rcds-013-expansion-preliminary-definitions.html#phase-e7-presentation-on-the-site-preprint-and-laboratory-issue-326">Presentation crosswalk (#326)</a> ·
                 No review issue; <a href="https://github.com/cdcavell/RCDS/issues/315">review #315</a> covers the original planning only</p>
             <p><a href="#rcds-013-expansion-records">Read the recorded table</a></p>
+            <p class="lab-meta">Prepared with AI assistance from Anthropic Claude and OpenAI Codex.</p>
         </article>
     </div>
     <section id="rcds-011-boolean-tables" aria-labelledby="boolean-tables-title">
@@ -321,9 +322,9 @@
         <p>One table transcribed read-only from the
             <a href="https://github.com/cdcavell/RCDS/blob/b4be8e4246ebbb4642a7b00e890d39ec903bd50d/docs/rcds-013-expansion-preliminary-definitions.md#the-expansion-specimen">pinned expansion record, Phase E6</a>.
             This page does not compute it, and there is no explorer for these rules. It is a planning record, not a proof obligation or an accepted finding, and it has not been independently reviewed.</p>
-        <p>Each cell is the number of single steps from all named orders with that many elements.
+        <p>The Orders column counts named orders of each size. Each rule column totals the admissible single steps across those orders.
             CD deletes a covering pair and every relation that then no longer follows; RD deletes only the pair.
-            SD allows only deletions that do not disconnect the graph of covering pairs, MD only deletions at a minimal element, and RW replaces one covering pair by another pair.</p>
+            SD allows a CD deletion only if it preserves every connected component of the cover graph. MD allows deletions only at a minimal element. RW replaces one covering pair by another pair.</p>
         <div class="lab-table-wrap lab-table-sticky" role="region" aria-labelledby="rcds-013-expansion-counts-caption" tabindex="0">
             <table>
                 <caption id="rcds-013-expansion-counts-caption">Recorded single steps by rule and number of elements</caption>

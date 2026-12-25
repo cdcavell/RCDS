@@ -1515,4 +1515,6 @@ No target is selected, nothing is activated, and no proof obligation, recorded c
 
 - 2026-12-24 (Phase E7, after a Microsoft Copilot AI-assisted PR review): The crosswalk now separates statements in words, links and full tables. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
 
+- 2026-12-24 (Phase E7, OpenAI Codex review): Clarified the count columns and SD condition, linked the pinned evidence from the homepage, added card disclosures and reconciled revision 27 with the open RCDS-012 review. The earlier revision history and evidence pins are preserved.
+
 **Review status:** AI-assisted planning draft; not independently reviewed.
