@@ -1,6 +1,6 @@
 # Approved invitation drafts (not sent)
 
-> **Status: invitation drafts approved, nothing sent.** The maintainer approved these drafts on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151). Actual outreach requires separate maintainer authorization. See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. The evidence pins are the current dedicated packet snapshots listed in the [outreach plan](README.md), not necessarily the latest release commit. The alpha-5 packet remains an immutable historical route. The [independent review page](../independent-review.md) is the stable shareable destination; [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates seven mathematical gates and separate RCDS-008, RCDS-009 and RCDS-010 Phase 0 and RCDS-011 Phases 0–5 methodology reviews. These approved #151 drafts predate RCDS-009 review #250, RCDS-010 review #266 and RCDS-011 review #276; they do not authorize a new invitation or expansion of outreach.
+> **Status: invitation drafts approved, nothing sent.** The maintainer approved these drafts on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151). The RCDS-004 draft was revised on 2026-12-25 at the maintainer's request; the revised wording is not covered by that approval until the maintainer accepts it. Actual outreach requires separate maintainer authorization. See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. The evidence pins are the current dedicated packet snapshots listed in the [outreach plan](README.md), not necessarily the latest release commit. The alpha-5 packet remains an immutable historical route. The [independent review page](../independent-review.md) is the stable shareable destination; [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates seven mathematical gates and separate RCDS-008, RCDS-009 and RCDS-010 Phase 0 and RCDS-011 Phases 0–5 methodology reviews. These approved #151 drafts predate RCDS-009 review #250, RCDS-010 review #266 and RCDS-011 review #276; they do not authorize a new invitation or expansion of outreach.
 
 Common facts used below:
 
@@ -83,23 +83,42 @@ Not sent; use only after the maintainer authorizes a channel. Links point to com
 
 ## RCDS-004 (Lorentzian causal structure)
 
-Not sent; use only after the maintainer authorizes a channel. Links point to commit `887d3e4a0b06b5c1dedd89297f54abad530c3e09`.
+Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causality specialist; the maintainer chooses the recipient and authorizes each message separately. Fill in the two bracketed fields before sending. Links point to commit `887d3e4a0b06b5c1dedd89297f54abad530c3e09`.
 
-> **Subject:** Request for independent review of a small causal-set reproduction (induced causal order on finite sets of events)
+> **Subject:** Would you check one short causal-set argument?
 >
-> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-004, provisionally reproduces a construction from the definitions of Bombelli, Lee, Meyer and Sorkin, *Space-time as a causal set* (PRL 59, 1987): a finite set of events in a causal spacetime, with the relation induced by the causal past, is a causal set, and the inclusion satisfies their embedding condition (1). The record lists every hypothesis used, three controls (a totally vicious torus, the rational points of 1+1 Minkowski space, and order-isomorphic but non-isometric pairs) and one bounded comparison with another RCDS order. I am looking for someone independent to check one or more parts.
+> Dear [name],
 >
-> - Review packet, with every part as a pinned link, what to check and what is excluded: <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html>
-> - Suggested start: E3, noncircularity of the induced relation in a causal spacetime: <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e3-noncircularity>
-> - Review issue: <https://github.com/cdcavell/RCDS/issues/187>
+> [One sentence on why you are writing to this person, for example a paper of theirs you have read.]
 >
-> **Background expected:** causal curves, the relations ≤ and J±, causality conditions (as in Minguzzi and Sánchez, *The causal hierarchy of spacetimes*), and elementary order theory. No software is needed.
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository, and I am looking for an independent specialist to check a small piece of it. RCDS-004 starts from the definitions in Bombelli, Lee, Meyer and Sorkin, *Space-time as a causal set* (PRL 59, 1987). It argues that a finite set of events in a causal spacetime, ordered by the causal past, is a causal set, and that its inclusion in the spacetime satisfies their embedding condition (1). It claims no faithful embedding, no recovery of geometry from order and no new result.
 >
-> **Please be aware:** the draft arguments were prepared with AI assistance and so far have been checked only by AI-assisted reviews and by me, so **no finding is independently validated**. The result is expected to be standard, possibly too slight to count as a reproduction, and no originality is claimed; saying so is a welcome outcome. Corrections, refutations and inconclusive reviews are all welcome and are recorded as results.
+> Any one of these would help:
 >
-> **How to respond:** a short scoped disposition (supported as written, supported with corrections, unresolved or refuted) on the review issue, with your qualifications, independence and what you did not check; <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html#how-to-submit-a-review> has the details, including a private alternative.
+> 1. **A question of reading.** The letter assumes a metric "free of closed timelike or null curves". The record reads that as a causal spacetime in the sense of Minguzzi and Sánchez, which excludes causal loops, including loops that do not close smoothly. The sources consulted do not settle whether the two conditions agree. Do they? The open case is the "Convention C-3, narrowed" item here: <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#limitations-and-open-steps>
+> 2. **The main argument.** Are E3 (the induced relation is noncircular) and E4 (causal set and condition (1)) correct as written? <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e3-noncircularity>
+> 3. **The limit on geometry.** Control E5(iii) gives two pairs of events in 1+1 Minkowski space with the same causal order but proper-time separations 1 and 2, and argues that no isometry relates them. Is it correct, and does the record claim no more than it shows? <https://github.com/cdcavell/RCDS/blob/887d3e4a0b06b5c1dedd89297f54abad530c3e09/docs/investigations/RCDS-004.md#e5-controls>
 >
-> Thank you for considering it. *(This message was drafted with AI assistance.)*
+> The argument is close to a direct consequence of the definitions. If you think it is too slight to count as a reproduction, that is a useful answer and I will record it.
+>
+> **Please be aware:** the arguments were drafted with AI assistance and their mathematics has been checked only by AI tools. I confirmed the page references for the two main sources, not the proofs. **Nothing here is independently validated.** Corrections, refutations and "unresolved" are as welcome as support.
+>
+> **If you are willing:** say which part you checked, whether it is supported as written, supported with corrections, unresolved or refuted, and why. Please include your relevant background, your independence from the project, any AI assistance you used and what you did not check. You can post on <https://github.com/cdcavell/RCDS/issues/187>, or reply to me first if you would prefer a private arrangement. No software is needed, but the 1987 letter needs journal access.
+>
+> The review packet lists every part, the sources and what is excluded: <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html>. The submission requirements are at <https://cdcavell.github.io/RCDS/docs/rcds-004-review-packet.html#how-to-submit-a-review>.
+>
+> If this is not for you, no reply is needed, though I would be glad of a suggestion of someone better placed.
+>
+> Thank you for considering it.
+>
+> Christopher D. Cavell
+>
+> *(This message was drafted with AI assistance.)*
+
+**Notes for the maintainer (not part of the message).**
+
+- An answer to one numbered item is partial coverage. Issue #187 stays open until its own coverage requirement is met.
+- The message does not mention any possible later work on what causal order leaves undetermined about geometry. That question is outside the #187 scope, and no such target is active. If it is raised with the same person later, do it in a separate message after their review is recorded, whatever the review concludes, so that a further invitation never depends on a favorable outcome.
 
 ## RCDS-007 (quantum foundations and relational clocks)
 
@@ -159,3 +178,5 @@ Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](ht
 2026-12-21: refreshed the invitations for the alpha-9 review programme with AI assistance (OpenAI ChatGPT) at the maintainer's request. At that preparation stage all drafts remained unsent and required approval.
 
 2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): the plan and invitations are approved under #151, but each distribution action and channel still requires separate authorization. No messages were sent.
+
+2026-12-25: RCDS-004 invitation revised with AI assistance (Anthropic Claude) at the maintainer's request, after considering three AI assessments the maintainer supplied. They are not independent reviews. The earlier wording said the arguments had been checked by the maintainer; the record says no human has checked the mathematics, so the message now says that. No message was sent, no recipient was chosen and no argument, status or review scope changed. **Review status:** revised wording not yet reviewed by the maintainer.
