@@ -4068,6 +4068,50 @@ class Rcds004ExpansionTests(unittest.TestCase):
             self.assertIn(f"rcds-004-expansion-preliminary-definitions.html#{anchor}",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_phase_r2(self) -> None:
+        """Issue #352: every underdetermined verdict cites a displayed pair; failures kept, nothing activated."""
+        page = "docs/rcds-004-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        section = source.split("\n## Phase R2: counterexamples", 1)[1].split("\n## ", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "no novelty is claimed", "No computation was run",
+                       "#353 and #354 are not authorized", "No target is selected, nothing is activated"):
+            self.assertIn(phrase, section)
+        statements = re.findall(r"^\*\*(RB\d+)\. ", section, re.M)
+        self.assertEqual([f"RB{n}" for n in range(1, 9)], sorted(statements))
+
+        def rows(heading: str) -> list[list[str]]:
+            table = section.split(f"\n### {heading}\n", 1)[1].split("\n### ", 1)[0]
+            lines = [line for line in table.splitlines() if line.startswith("| ") and not line.startswith("| ---")]
+            return [[cell.strip() for cell in line.strip("| ").split(" | ")] for line in lines[1:]]
+
+        witnesses = rows("Witness table")
+        self.assertEqual(["RB2", "RB3", "RB4", "RB5", "RB6", "RB7"], [row[0] for row in witnesses])
+        self.assertTrue(all(len(row) == 8 for row in witnesses))
+        verdicts = rows("Property map after Phase R2")
+        self.assertEqual(7, len(verdicts))
+        self.assertIn("a procedure using only its stated input is impossible by RS3", section)
+        self.assertIn("distinct comparable pair", section)
+        self.assertIn("**exactly one representative**", section)
+        self.assertIn("Agreement there does not imply that the complete orders of the hosts agree", section)
+        self.assertIn("not globally hyperbolic", section.split("\n### ", 1)[0])
+        self.assertNotIn("The *procedure* rows and the light-cone row", section)
+        bibliography = (self.repo / "literature/bibliography.bib").read_text(encoding="utf-8")
+        for key in ("kim2015causal", "kim2008noncompact", "kim2013classification", "bergman2026products",
+                    "surya2008topology", "johnston2025simpler", "madsen2026uniqueness", "muller2025hauptvermutung",
+                    "brightwell2016mathematics", "meyer2026boolean"):
+            self.assertIn(f"[@{key}]", section)
+            self.assertEqual(1, bibliography.count(f"{{{key},"), key)
+        for row in verdicts:
+            self.assertEqual("**Underdetermined**", row[3], row)
+            self.assertTrue(set(row[4].split(", ")) <= {witness[0] for witness in witnesses}, row)
+        self.assertEqual(6, len(rows("Candidates that failed or fell short")))
+        anchor = "phase-r2-counterexamples-to-what-order-fixes-issue-352"
+        self.assertIn(f'id="{anchor}"', (self.out / f"{page}.html").read_text(encoding="utf-8"))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn(f"rcds-004-expansion-preliminary-definitions.html#{anchor}",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
