@@ -126,6 +126,8 @@ The explorer covers the original rule, which only adds relations. The deletion a
 
 ### RCDS-004 causal-order explorer (issue #186)
 
+The [expansion](rcds-004-expansion-preliminary-definitions.md#final-property-map-continuum) is planning only. On the RCDS-004 page, **Same order, different durations** opens Explorer B with two two-event chains, the E5(iii) control of the original record. The supplied metric gives squared intervals −1 and −4. No explorer reconstructs the continuum or tests RB5. See [preprint §18](paper/preprint.md#18-planning-summary-rcds-004-expansion).
+
 [Issue #186](https://github.com/cdcavell/RCDS/issues/186) made an RCDS-004 specimen conditional on a written proposal and on maintainer approval of its scope. On 2026-12-20 the maintainer approved both proposed routes (finite causal sets and order isomorphism); the other options were the causal-set route only or no specimen. The explorer illustrates the one authorized target of the [RCDS-004 record](investigations/RCDS-004.md) (K1: a finite set of events with the relation induced by the causal past, as a causal set satisfying condition (1)) in $1+1$ Minkowski space, and the [bounded bridge to RCDS-005](investigations/RCDS-004.md#bounded-bridge-to-rcds-005-issue-185). It is an educational interface, not a proof, an independent verification or a new comparison target; definitions, arguments, classifications, outcomes and review status are untouched, and independent review remains open ([issue #187](https://github.com/cdcavell/RCDS/issues/187)). Every RCDS-004 page is labelled *finite causal-order demonstration; independent human review pending (#187)*.
 
 | Route | Demonstration | Record |

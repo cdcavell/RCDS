@@ -178,6 +178,23 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task Rcds004_SeparatesPlanningFromTheFiniteComparison()
+    {
+        string landing = await GetBodyAsync("/Laboratory");
+        Assert.Contains("/Laboratory/Rcds004#order-and-geometry", landing, StringComparison.Ordinal);
+        string page = await GetBodyAsync("/Laboratory/Rcds004");
+        Assert.Contains("selected but not activated", page, StringComparison.Ordinal);
+        Assert.Contains("Review #187 does not cover RB5", page, StringComparison.Ordinal);
+        Assert.Contains("rcds-004-expansion-preliminary-definitions.md#maintainer-decision-on-354", page, StringComparison.Ordinal);
+        Assert.Contains("RCDS-004.md#e5-controls", page, StringComparison.Ordinal);
+        const string example = "/Laboratory/Rcds004/Isomorphism?first=0%2C0%3B1%2C0&second=0%2C0%3B2%2C0";
+        Assert.Contains(example.Replace("&", "&amp;", StringComparison.Ordinal), page, StringComparison.Ordinal);
+        string result = await GetBodyAsync(example);
+        Assert.Contains("Order isomorphic:", result, StringComparison.Ordinal);
+        Assert.Contains("The squared-interval multisets differ", result, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task LandingPage_ShowsRcds013ExpansionAsSeparateReadOnlyPlanning()
     {
         string body = await GetBodyAsync("/Laboratory");

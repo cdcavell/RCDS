@@ -93,6 +93,9 @@ public static class LaboratoryLinks
     /// <summary>The RCDS-004 investigation record on the default branch.</summary>
     public const string Rcds004Record = "https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-004.md";
 
+    /// <summary>Planning evidence for the separate RCDS-004 expansion.</summary>
+    public const string Rcds004Expansion = "https://github.com/cdcavell/RCDS/blob/f46aad3e8918f182247291464a9e46c30c03f704/docs/rcds-004-expansion-preliminary-definitions.md";
+
     /// <summary>The RCDS-004 independent human review issue.</summary>
     public const string Rcds004ReviewIssue = "https://github.com/cdcavell/RCDS/issues/187";
 
