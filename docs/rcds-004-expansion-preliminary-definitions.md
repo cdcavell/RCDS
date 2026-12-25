@@ -24,6 +24,8 @@ No target is selected, nothing is activated, and #351 to #354 are not authorized
 
 **Phase R4 update, 2026-12-25.** The [synthesis and target test for #354](#phase-r4-synthesis-target-test-and-closeout-issue-354) completes the property map and tests the one lead of #354. The textbook objection to that lead holds, so it is not proposed as a target. The drafting assistant recommended Revise/defer. The maintainer instead [selected RB5](#maintainer-decision-on-354) as the sole bounded target, **without activating it**. Qualified independent human review and further literature verification are required before activation. RB6 stays provisional and unselected.
 
+**Closing review, 2026-12-25.** The [closing review of #349](#closing-review-of-parent-issue-349) checks the parent issue against its five acceptance items. All are met, two of them with limits. RB5 stays selected and not activated, and its two requirements stay open after #349 closes.
+
 ## Question and limits
 
 **Question, from #349.** Given only the causal order of events, which geometric properties are uniquely determined, which only up to a stated equivalence, which need more information, and which stay undetermined?
@@ -1396,6 +1398,56 @@ PR #360 records the R4 [recommendation](https://github.com/cdcavell/RCDS/pull/36
 
 This decision opens no review issue, approaches no reviewer and starts no literature search. Each needs a separate instruction.
 
+## Closing review of parent issue #349
+
+**Date:** 2026-12-25. **Planning only; not independently reviewed.** After [PR #360](https://github.com/cdcavell/RCDS/pull/360) merged, the maintainer asked for work on [#349](https://github.com/cdcavell/RCDS/issues/349). This section checks the parent issue against the merged record at [10f3653](https://github.com/cdcavell/RCDS/blob/10f36538bf2b87846255e9180ef6817e5aeb32d0/docs/rcds-004-expansion-preliminary-definitions.md). It adds no definition, argument, computation or source, and it changes no verdict. Earlier sections stand as recorded.
+
+**Phases.** [#350](https://github.com/cdcavell/RCDS/issues/350) to [#354](https://github.com/cdcavell/RCDS/issues/354) are closed as completed, through PRs #356 to #360. The maintainer instructed each one separately.
+
+### Acceptance items at closing
+
+*Met* means that the record contains what was asked. It does not mean that an argument has been independently checked.
+
+| Acceptance item of #349 | Result | Evidence and limits |
+| --- | --- | --- |
+| Every entry of the property map has a verdict, exact hypotheses, a locator or local argument, and an origin, or is marked open | **Met** | The final maps for the [continuum](#final-property-map-continuum) and for [finite orders](#final-property-map-finite-orders), with the full conditions in the R1 to R3 tables behind them. The maintainer has not yet confirmed the locators |
+| Continuum and finite statements are never merged | **Met** | Two separate maps, and a [comparison](#finite-versus-continuum) that keeps them apart |
+| Each dropped hypothesis has a checked counterexample, a sourced one, or an explicit “not found” | **Met, with limits** | The [R4 table](#what-happens-when-a-hypothesis-is-dropped). “Checked” means by the drafting assistants. Some “not found” entries had no search behind them; see the note below |
+| A dated maintainer decision, recorded separately from the recommendation | **Met** | [RB5 selected, not activated](#maintainer-decision-on-354), 2026-12-25. The [recommendation](#recommendation) was Revise/defer |
+| The RCDS-004 record, its packet and #187 are unchanged | **Met, with limits** | From the pin c28da75 to 10f3653 the record and its preparation record have no change. The expansion did not edit the packet. Two separate changes under #187 are detailed below. #187 is open and was last changed on 2026-12-22, before #349 was opened |
+
+**Correction to the R4 packet history.** This supersedes the packet history in [R4](#acceptance-items-of-349). Between the pin and 10f3653, [PR #348](https://github.com/cdcavell/RCDS/commit/913887d10146d3659769edcc484a94619a7f051c) added the public copy link for the 1987 letter. [PR #355](https://github.com/cdcavell/RCDS/commit/9f319c99a14da6f2572b32b803eb70141350a85e) corrected the invitation to distinguish the maintainer's source checks from the AI assistants' mathematical checks. Neither changed the commit to review or the scope of #187.
+
+**Note on “not found”.** The R4 closeout says that three rows report “not found” without a search. The count is low. Four rows of that table say so themselves: strong causality for $n=3$ or $n\ge5$, the order kept in one direction only, the volumes without the order, and equal dimension for the durations. A fifth row, dimension among causal spacetimes, does not say so, but [Phase R2, “Not found or not attempted”](#candidates-that-failed-or-fell-short) records that no such pair was looked for. These five rows document **not examined** cases. A “not found” label alone does not establish whether a search took place. None of these entries establishes that the hypothesis can be dropped. No verdict changes.
+
+### Stop conditions of #349
+
+| Condition | Finding |
+| --- | --- |
+| The question reduces to a known theorem and no bounded reproduction is worth doing | The [published answer](#what-is-already-published) covers the main reconstruction question. R4 rejected that lead. The expansion also asks what fails when hypotheses are dropped. The selected two-dimensional RB5 example addresses that question and remains provisional pending review and further source checks |
+| A statement works only with a promise that was not declared | Not found. The levels that work because the answer is supplied are declared and [reported](#report-under-the-stop-condition-of-353) |
+| No non-tautological bounded target remains | Does not apply while RB5 stands. A published counterpart or a refutation would change that |
+| The needed primary sources cannot be read | Did not stop the work. The [unread sources](#strongest-counterexample-weakest-step-sources-not-read) are listed, and the rows left open for want of a proof are marked |
+
+### What stays open after closing
+
+No open issue tracks these items once #349 is closed. This record is where they are kept.
+
+| Item | State |
+| --- | --- |
+| RB5, requirement 1: qualified independent human review | None has taken place. No review issue exists and no reviewer has been approached |
+| RB5, requirement 2: further literature verification (rest of RQ14) | Not started |
+| RB5, activation | Needs its own later maintainer decision and record change |
+| Conditions of #349 on reproduction and code | They outlive the issue. The source audit is complete, with its open lookups recorded. A target is selected but not activated. The maintainer has not confirmed the [assessment](#target-test) that RB5 uses no RCDS-004 arguments. For any parts used, #187 must record review coverage or the maintainer must record an explicit exception |
+| RB6 (RQ15) | Provisional and unselected. The rows that rest on it stay provisional |
+| RB7 (RQ16) | Source pending. A specialist proof audit has priority over more literature search |
+| Other lookups | RQ11 to RQ13 and RQ17 to RQ21, as recorded in the phases |
+| Locators listed for the maintainer in R1 to R3 | Not confirmed |
+
+**Answer to the question in #349.** The [short answer of R4](#short-answer-in-plain-language) stands, with its hypotheses. It is an account of known results together with a few local, unreviewed counterexamples. No novelty is claimed.
+
+**Effect of closing.** Merging the pull request that adds this section closes #349. That is the maintainer's decision, and this review does not make it. Closing establishes no mathematical result, activates nothing and discharges neither RB5 requirement. RCDS-004 stays Active and open for independent review under [#187](https://github.com/cdcavell/RCDS/issues/187). No code, laboratory, site card, preprint, release or outreach follows. Further work on the expansion needs a new instruction.
+
 ## Revision and attribution
 
 2026-12-25 — Phase R0 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #350, whose text Claude also drafted at the maintainer's request. This is not independent human review.
@@ -1453,5 +1505,9 @@ This decision opens no review issue, approaches no reviewer and starts no litera
 2026-12-25 — After a review of PR 360 supplied by the maintainer, Claude made the dependence on RB6 explicit in the final property map and corrected the description of RB4, which is itself not independently reviewed. No verdict or decision changed. This is not independent human review.
 
 2026-12-25 — OpenAI Codex checked A7, p. 14 and A5, pp. 11–13, clarified the RB2 volume obstruction and the RB5 failure criteria, and distinguished unsearched cases from unsuccessful searches. The selection and activation conditions are unchanged. This is not independent human review.
+
+2026-12-25 — Closing review of #349 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The acceptance items come from #349, whose text Claude also drafted at the maintainer's request. Added the check, a note that corrects the count of unsearched “not found” rows, the list of what stays open, and a note at the top. No earlier section, statement, verdict or decision was changed. This is not independent human review.
+
+2026-12-25 — OpenAI Codex checked the closing review against the issue and Git history, corrected the packet history and the evidence link for the fifth unsearched case, and clarified the continuing conditions of #349. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
