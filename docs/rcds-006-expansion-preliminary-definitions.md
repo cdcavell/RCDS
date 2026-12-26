@@ -19,9 +19,13 @@ No witness for distinct inputs is given and no case with distinct inputs is clai
 
 **Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0. The condition on the [source locators](#locators-to-verify) was discharged the same day, when the maintainer accepted an AI reviewer's check of them. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
 
+**Phase D update, 2026-12-26.** At the maintainer's instruction, [one RCDS-013 example was compared for #376](#phase-d-one-rcds-013-example-under-the-fixed-reading-question-issue-376). The outcome is a partial analogy. On three elements the finite step makes a distinction appear and none disappear, which cannot happen in the linear class. This is the first example with distinct inputs in this record. It is finite; no linear example is recorded. C0 is unchanged.
+
+**Closing review, 2026-12-26.** The [closing review of #372](#closing-review-of-parent-issue-372) answers the parent question, records every phase and lists what stays open. It supersedes the statements in Phase E that #376 and #372 are open, and the statement that no example with distinct inputs was recorded, which now holds for linear examples only.
+
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
-**Labels.** Phases A to E are issues #373 to #377. They are not the review scopes A–D of #89. New labels are UD (definitions), UC (cases), US (local statements) and UA (access settings). D1–D5 and P1–P3 are those of the RCDS-006 record. RCDS-013 items are cited as 013-D7 and so on. IR1 and Q4 are Phase E5 labels, RH2 is a Phase E3 label quoted in Phase E5, and X6 is a Phase 0E label.
+**Labels.** Phases A to E are issues #373 to #377. They are not the review scopes A–D of #89. New labels are UD (definitions), UC (cases), US (local statements) and UA (access settings). Later phases add UR (sources), UL (audit statements), UT (the target considered) and UF (statements on the finite example). D1–D5 and P1–P3 are those of the RCDS-006 record. RCDS-013 items are cited as 013-D7 and so on. IR1 and Q4 are Phase E5 labels, RH2 is a Phase E3 label quoted in Phase E5, and X6 is a Phase 0E label.
 
 **Evidence boundary.** Repository records used for the comparisons are read at commit [1e47dd2](https://github.com/cdcavell/RCDS/tree/1e47dd2d37afa36eda94a83b841dc06c52a378e6). The issue texts of #372 to #374 supply the question, acceptance items, stop conditions and literature prompt. No external literature source was searched or opened, and no computation was run. The arguments are elementary and were worked by hand. No novelty is claimed.
 
@@ -544,6 +548,224 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 | Status references reconciled within scope; history, #89 and #315 preserved | `RESEARCH_STATUS.md` and `CHANGELOG.md` only. The site homepage, README, preprint and laboratory do not mention this expansion and were not changed |
 | Every phase has evidence or a reason; no claim outruns its classification | [Phases](#phases); the [claim table](#claim-by-claim-table) of Phase B keeps its classifications |
 
+## Phase D: one RCDS-013 example under the fixed-reading question (issue #376)
+
+**Date:** 2026-12-26. **Planning only; not independently reviewed.** After [PR #379](https://github.com/cdcavell/RCDS/pull/379) merged, the maintainer instructed work on [#376](https://github.com/cdcavell/RCDS/issues/376) and on parent [#372](https://github.com/cdcavell/RCDS/issues/372). This is the separate authorization that #376 needed. #375 was closed as inapplicable, so there is no linear result of that phase to use. This section stands after Phase E because it was written later. New labels are UF.
+
+**Result in brief.**
+
+- **Partial analogy.** One rule and one summary of RCDS-013 can be lined up with the question of #372 without a new encoding. The four cases, the words merged and masked, and the recovery criterion keep their meaning. The linear part does not carry over.
+- **The main limitation.** In the linear class, if no distinction disappears, then none appears (UL3). In the finite example on three elements, a distinction appears and none disappears. The conclusion of UL3 therefore fails there.
+- **Why this is no contradiction.** The step is defined on some orders only, and it leads out of them. Phase B had already said that its finite argument needs a further check for such a step. Here that check fails.
+- **From four elements on**, some pair gains a distinction and a different pair loses one. A lost distinction is always masked and never merged.
+- **Effect.** C0 stands for both expansions. It says that no target is selected. A partial analogy is the outcome of a comparison and not a selected target, so it gives no reason to change C0. No novelty is claimed.
+
+### Selection
+
+Phase E5 and the revision notes that correct it were read in full at commit [1e47dd2](https://github.com/cdcavell/RCDS/tree/1e47dd2d37afa36eda94a83b841dc06c52a378e6). The corrections to E5 are its two later [revision notes](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1546). The [E6 revision note](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1550) says that no earlier statement was changed, and its [table of failures](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1378) reports no contradiction. The RCDS-013 expansion record has not changed since.
+
+| Choice | Selected | Where RCDS-013 defines it |
+| --- | --- | --- |
+| Model | RD, deletion of one related pair without closure | [RD](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L80) |
+| Summary | $J$, the number of covering pairs | [Phase E5 conventions](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L996) |
+| Token | One fixed pair $p=(a,b)$, supplied | [TD3](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L43) |
+
+**How the choice was made.** It was made with knowledge of its outcome. While drafting, the assistant first worked through CD with the number of related pairs on three elements, where a distinction disappears and none appears. It then took RD with the number of covering pairs because that case tests UL3. The example is one witness. The recorded comparison uses one model and one summary. The CD calculation is mentioned only to disclose how the choice was made, and no claim rests on it. The example is not a survey of the other rules and summaries, and it does not say how common the behavior is.
+
+An order is written here as its full set of related pairs, as in TD1, with $ab$ for $a\prec b$. So $\{ab,bc,ac\}$ is the chain $a\prec b\prec c$. Phase E5 lists covering pairs only.
+
+### Which inputs are admissible
+
+Let $U$ be a finite set with $n\ge2$ elements, $\Sigma$ the set of orders on $U$, and $p=(a,b)$ a fixed pair of distinct elements. The admissible inputs are
+
+$$D_p=\{S\in\Sigma: p\text{ is a covering pair of }S\},\qquad F_p:D_p\to\Sigma,\quad F_p(S)=S\setminus\{p\}.$$
+
+A related pair is an admissible RD token exactly when it is covering. The summary $J$ is defined on every order, so $J(S)$ and $J(F_p(S))$ are both defined for each $S\in D_p$, by one unchanged rule. All starts that admit $p$ are allowed. Renaming takes any pair to any other, so the choice of $p$ does not matter.
+
+### Correspondence
+
+| Item | This record | RD with $J$ and fixed $p$ | Verdict |
+| --- | --- | --- | --- |
+| Inputs | Pairs in a vector space $V$ | Pairs in the finite set $D_p$ | **Match** as a set of inputs. There is no addition |
+| Rule | One known linear $F:V\to V$, total | One known map $F_p:D_p\to\Sigma$, the same for both inputs | **Partial.** The same rule acts on both inputs, but it is defined on $D_p$ only and its results lie outside $D_p$ (UF1) |
+| Accessible information | $O$, the same before and after | $J$, the same before and after, with $p$ supplied | **Match** |
+| What is not supplied | Input and successor | Start and result, the age of elements, event records, and any branch choice beyond $p$ | **Match.** RD stores no such record, and none is added. The elements of $U$ and the two ends of $p$ are supplied, as $V$ and $F$ are |
+| Equivalence of inputs | $O(x)=O(y)$ | $J(S)=J(T)$ | **Match.** It is equality of a number, and not isomorphism of orders |
+| Recovery target | Earlier reading, input or successor (UD8) | Earlier count, labeled start or labeled result | **Match** in form |
+| Difference of two inputs | $d=x-y$ decides everything (US5) | None | **Mismatch.** US5 and UL1 to UL4 are not used here |
+
+The decoder knows $U$ and the fixed token $p$. It receives only the count or counts specified by the access setting. Equality of starts and results means equality of labeled relations on $U$. The count ignores labels. The two readings are the functions $J|_{D_p}$ (earlier) and $J\circ F_p$ (later), both with domain $D_p$, even though the results lie outside it. US1 and US2 use only that the readings are functions on one domain, so they apply. UF2 uses US2, part 2, in this form.
+
+### The four readings by hand
+
+Take $n=3$ and $U=\{a,b,c\}$. Let $ab$ be covering, and check how $c$ is related to $a$ and to $b$.
+
+- *$c$ above $b$.* By transitivity $c$ is above $a$ too: above both.
+- *$c$ below $a$.* By transitivity $c$ is below $b$ too: below both.
+- *Neither.* Then $c$ is above $a$ or unrelated to it, and below $b$ or unrelated to it. Both $a\prec c$ and $c\prec b$ would put $c$ between $a$ and $b$, which covering excludes. This leaves $c$ above $a$ only, below $b$ only, or unrelated to both.
+
+$c$ cannot be above $b$ and below $a$ at once, because $a\prec b\prec c\prec a$ is a cycle. So $D_p$ has exactly five orders.
+
+| Start $S$ | Earlier reading $J(S)$ | Result $F_p(S)$ | Later reading $J(F_p(S))$ |
+| --- | --- | --- | --- |
+| $S_1=\{ab\}$ | 1 | $\{\}$ | 0 |
+| $S_2=\{ab,ac\}$ | 2 | $\{ac\}$ | 1 |
+| $S_3=\{ab,cb\}$ | 2 | $\{cb\}$ | 1 |
+| $S_4=\{ab,bc,ac\}$ | 2 | $\{ac,bc\}$ | 2 |
+| $S_5=\{ca,ab,cb\}$ | 2 | $\{ca,cb\}$ | 2 |
+
+In $S_4$ the pair $ac$ is not covering, because $b$ lies between. After $ab$ is deleted it is covering, so the count stays at 2. $S_5$ is the same with $cb$.
+
+**The selected pair is $S_2$ and $S_4$.** The four readings are $J(S_2)=2$, $J(S_4)=2$, $J(F_p(S_2))=1$ and $J(F_p(S_4))=2$. This is UC2: equal before, different after.
+
+The table counts each unordered pair of distinct starts once. Swapping the starts preserves the case, so these ten pairs cover all twenty ordered pairs of distinct starts in UD4. Equal starts give UC1 with equal results.
+
+| Case | Pairs of distinct starts on three elements |
+| --- | --- |
+| UC1, never distinguished | $S_2,S_3$ and $S_4,S_5$. The successors are masked |
+| UC2, a distinction appears | $S_2$ or $S_3$ with $S_4$ or $S_5$: four pairs |
+| UC3, a distinction disappears | None |
+| UC4, distinguished twice | $S_1$ with each of the others: four pairs |
+
+### Local statements
+
+These are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
+
+**UF1, the step leaves its domain and never merges distinct starts.** $F_p$ is injective, and $F_p(D_p)\cap D_p=\varnothing$.
+
+*Argument.* $S=F_p(S)\cup\{p\}$, so the result fixes the start. The result does not contain $p$, so $p$ is not one of its covering pairs. ∎
+
+So two distinct starts with equal later readings are always masked. The same token can also never be applied twice. The sequence $O,\ O\circ F,\ O\circ F\circ F,\ldots$ of linear observability has no counterpart for a fixed $p$.
+
+**UF2, gain without loss on three elements.** For $n=3$, some pair is in UC2 and no pair is in UC3.
+
+*Argument.* The table lists all of $D_p$. $S_2$ and $S_4$ are in UC2. The later reading determines the earlier one: $0$ gives $1$, and $1$ and $2$ both give $2$. By US2, part 2, no pair is in UC3. ∎
+
+**UF3, all four cases from four elements on.** For every $n\ge4$, each of the four cases occurs for some pair of distinct starts. In particular some pair is in UC2 and a different pair is in UC3. For $n=2$ there is one admissible start.
+
+*Argument.* Elements unrelated to everything change no covering pair. So $S_1$ to $S_4$, with $n-3$ such elements added, keep their readings and give UC1, UC2 and UC4. For UC3 take $\{ab,ac,ad\}$, whose reading goes from 3 to 2, and $S_4$ with $d$ unrelated, whose reading goes from 2 to 2. For $n>4$ add unrelated elements to both. For $n=2$ the only order that contains $ab$ is $\{ab\}$. ∎
+
+**UF4, where the finite counting argument stops.** Phase B noted that no loss implies no gain when the later readings are at most as many as the earlier ones, and that $O(F(D))\subseteq O(D)$ is enough for this. For $n=3$ the earlier readings are $\{1,2\}$ and the later ones $\{0,1,2\}$. Both conditions fail, and by UF2 so does the conclusion.
+
+*Argument.* Every start in $D_p$ has at least the covering pair $p$, so the reading 0 is never an earlier one. It is the later reading of $S_1$, so containment fails. The [table](#the-four-readings-by-hand) gives the exact sets for $n=3$: $\{1,2\}$ earlier and $\{0,1,2\}$ later. ∎
+
+For a step that maps its domain into itself, containment holds, and the argument of Phase B applies when the readings are finitely many. So the partial step matters here, and not only the lack of linearity. The step could be made total by letting $p$ do nothing where it is inadmissible. That is a different rule, which [TD3](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L43) excludes for RD. It was not examined, because #376 excludes an altered model.
+
+### Recovery in this example
+
+The token $p$ is supplied throughout. UA1 supplies the later reading, and UA2 both.
+
+| Target | $n=3$ | $n\ge4$ |
+| --- | --- | --- |
+| Earlier reading, from the later one (UA1) | Yes (UF2) | No: the UC3 pair in UF3 |
+| Later reading, from the earlier one | No: $S_2,S_4$ | No: the same pair with unrelated elements |
+| Start, from the later reading (UA1) or from both (UA2) | No: $S_2,S_3$ | No: the same pair |
+| Result, from the later reading (UA1) | No: $S_2,S_3$ are masked | No: the same pair |
+
+For example, the results $\{ac\}$ and $\{cb\}$ from $S_2,S_3$ are distinct labeled relations but are isomorphic. Their equal counts rule out recovery of the labeled result, without settling recovery of its isomorphism type. For $n=2$ the single admissible start fixes every target in the table.
+
+On three elements the later reading therefore tells strictly more than the earlier one: it fixes the earlier reading and also separates starts that the earlier one does not. UL3 excludes this in the linear class.
+
+### What #324 already answers
+
+| Point | In Phase E5 or its definitions | New here |
+| --- | --- | --- |
+| How $J$ can move in one RD step | [IR4 table](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1056): “Any direction” | Nothing. The table above shows falls and unchanged values only |
+| The start, from the labeled result and the last token | [TS3](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L152), used in E5: they fix the immediate predecessor | Nothing. UF1 repeats it for one fixed token |
+| A finer reading answers what a coarser one does | [IR1, part 1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1014) | Nothing |
+| Different events from one kind of start | [IR6](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1093): total orders, the event unknown | Here the event is fixed and the starts vary |
+| Two starts under one fixed token, sorted by equal or different summaries | Not found in E5 | The tables above |
+| Gain without loss | Not found in E5 | UF2 and UF4 |
+
+“Not found” reports a reading of the repository record. No literature was searched for this phase, so it says nothing about whether the example is known.
+
+**One history against two inputs.** Along the history from $S_4$ the reading stays at 2, although a step occurred. Along the history from $S_2$ it falls from 2 to 1. Each is a statement about one history, and E5 covers this kind. That the later readings tell $S_2$ and $S_4$ apart, while the earlier ones did not, is a statement about two inputs. Neither “the value changed” nor “the value did not change”, for one history, says which case a pair is in: $S_2$ changes in the UC1 pair $S_2,S_3$ and in the UC2 pair $S_2,S_4$, and $S_4$ does not change in the UC1 pair $S_4,S_5$ or in that UC2 pair.
+
+### Outcome, stop condition and falsifiers
+
+**Recommended outcome: partial analogy.** The question can be typed for this rule and summary, and the finite answer differs from the linear one. The example adds no evidence about linear observations. It changes neither UL3, which is about $\mathcal A$, nor any statement of RCDS-013.
+
+| Point that [Phase E](#what-376-would-have-to-show) left to #376 | Finding |
+| --- | --- |
+| Two starts admit the same token, with one summary before and after | Yes, on $D_p$ |
+| The result says more than Phase E5 | Yes, but little: UF2 to UF4 |
+| Does the finite counting argument apply on the admissible domain? | Not on three elements. Containment fails, there are more later readings than earlier ones, and the conclusion is false |
+
+The stop condition of #376, a new encoding or an altered model, was not met. $J$, RD and its tokens are used as recorded.
+
+The section fails if a sixth order on three elements has $ab$ as a covering pair, if a count in the table is wrong, if two starts have the same result, or if a pair in UF3 does not give the stated case. The correspondence fails if RD, $J$ or TD3 is not defined as cited. The rows marked “not found in E5” fail if E5 already sorts two starts under one fixed token or states a gain without a loss.
+
+**Drafting check, not evidence.** The assistant ran a throwaway C# program on small sets to look for errors and found none. It is not in the repository, its output is not recorded here, and no statement rests on it.
+
+### Acceptance items of #376
+
+| Item | Answer |
+| --- | --- |
+| Use the disposition of #375 | Closed as inapplicable; nothing is taken from it |
+| At most one model and one summary | RD and the number of covering pairs. The CD calculation is a [selection disclosure](#selection) only |
+| Two admissible inputs, one rule, summary defined at both stages | [Which inputs are admissible](#which-inputs-are-admissible) |
+| Correspondence table | [Correspondence](#correspondence) |
+| Four readings by hand | [The four readings by hand](#the-four-readings-by-hand) |
+| What #324 already answers | [What #324 already answers](#what-324-already-answers) |
+| Changed value along one history apart from changed distinguishability | The same section |
+| No extra records, labels or branch choices | No age, event record or branch choice beyond $p$ is used. The elements and the fixed token are supplied, as $V$ and $F$ are in Phase A |
+| Explicit match, partial analogy or documented mismatch | Partial analogy |
+| No transfer of linear results without justification; RCDS-013 not reopened | US1 and US2 are reused because they need only functions. C0 for the RCDS-013 expansion and review [#315](https://github.com/cdcavell/RCDS/issues/315) are unchanged |
+
+## Closing review of parent issue #372
+
+**Date:** 2026-12-26. **Planning only; not independently reviewed.** The maintainer asked for work on #372 together with #376. This section checks the parent issue against this record. It adds no definition, argument, source or computation. Where [Phase E](#final-disposition-by-the-maintainer) says that #376 and #372 are still open and that no decision on closing #372 was given, this section is the later state.
+
+### Answers to the question
+
+| Question of #372 | In the linear class $\mathcal A$ | In the one finite example |
+| --- | --- | --- |
+| Equal readings: can the same rule tell the successors apart? | Exactly when $d\in K\setminus L$ (UL1). No example recorded | Yes: $S_2,S_4$ (UF2) |
+| Can a visible difference disappear? | Exactly when $d\in L\setminus K$ (UL1). No example recorded | Not on three elements; yes from four on (UF2, UF3) |
+| If it does, did the successors coincide? | They coincide when $d\in\ker F$. Otherwise the reading hides a difference | Never. The difference is always hidden (UF1) |
+| Does gaining a distinction for one pair force a loss for another? | Yes (UL3) | No on three elements (UF2) |
+
+The linear answers are textbook consequences, and the finite ones are short local arguments. None is an accepted finding.
+
+### Phases and their dispositions
+
+| Phase | Final disposition | Evidence |
+| --- | --- | --- |
+| Phase A, #373 | Completed | [Definitions](#definitions), [four cases](#the-four-cases); PR #378 |
+| Phase B, #374 | Completed with C0 | [Audit](#phase-b-prior-work-audit-and-selection-gate-issue-374), [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374); PR #379 |
+| Phase C, #375 | Closed as inapplicable, never started | C0 left no target. No linear example with distinct inputs is recorded |
+| Phase D, #376 | Completed: partial analogy | [Phase D](#phase-d-one-rcds-013-example-under-the-fixed-reading-question-issue-376) |
+| Phase E, #377 | Completed | [Phase E](#phase-e-evidence-reconciliation-and-final-disposition-issue-377); PR #379 |
+
+### Conditions of #372
+
+*Met* means that the record contains what was asked. It does not mean that an argument has been independently checked.
+
+| Condition | Result | Evidence and limits |
+| --- | --- | --- |
+| Start with D1 to D5 and keep the reproduction and its review separate | **Met** | UD1 to UD6. The RCDS-006 record and its review packet have no change between 1e47dd2 and this phase. [#89](https://github.com/cdcavell/RCDS/issues/89) is open with its original scope |
+| Compare with #324, including its paired readings, before selecting a target | **Met** | [Phase A](#rcds-013-phase-e5-324) and [Phase B](#repository-records-checked-first). No target was selected |
+| C0 for the RCDS-013 expansion stands | **Met** | Not reopened. #315 is open and unchanged |
+| Work in the order #373 to #377 | **Met, with a deviation** | At the maintainer's instruction #377 was done before #376. This review adds the result of #376 to that reconciliation |
+| Definitions, source and duplication audit, conditional mathematics, comparison, decision | **Met** | The conditional mathematical work was not done, because its condition, a selected target, was not fulfilled |
+| Each phase stops for the maintainer's direction | **Met** | Each phase names its instruction |
+| No physical time, awareness or observer | **Met** | Stated in Phases A and E. “Earlier” and “later” are positions before and after one map |
+| Close with links to the evidence and dispositions for unstarted phases | **Met** | The tables above; #375 is the only unstarted phase |
+
+### What stays open after closing
+
+No open issue tracks these items once #372 is closed. This record is where they are kept.
+
+- **Independent review.** US1 to US5, UL1 to UL4 and UF1 to UF4 have had none. No separate review is recommended, since the arguments are short and #89 has priority.
+- **Sources.** The originals behind UR3, UR5, UR6 and UR7 were not opened. No source was sought for the finite example.
+- **Not examined.** Linear examples with distinct inputs, updates that are only partly defined in the linear setting, observations with a tolerance, a second observation rule, and a systematic comparison of other RCDS-013 rules or summaries. The [selection note](#selection) records an exploratory CD calculation. Only RD with the covering-pair count was selected for the correspondence.
+
+**Recommendation.** Close #372 at C0. The question is answered in outline: by textbook linear algebra in the linear class, and by one example that marks where the linear answer stops. The items above do not call for a further phase.
+
+**Maintainer decision, taken by merging.** This paragraph was written before the merge and takes effect only when the maintainer merges [PR #380](https://github.com/cdcavell/RCDS/pull/380), which adds this section. By that merge the maintainer accepts partial analogy as the outcome of Phase D and closes #376 and #372. C0 remains the target-selection disposition for both expansions. Before the merge, the text above is a recommendation only.
+
+**Effect of closing.** Closing establishes no mathematical result, selects no target and activates nothing. RCDS-006 stays Active under #89, and RCDS-013 stays Planned under Revise/defer. No research code, laboratory, preprint, site card, release or outreach follows.
+
 ## Revision and attribution
 
 2026-12-26 — Phase A drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #373, whose text OpenAI Codex drafted at the maintainer's request. The arguments were worked by hand and no computation was run. This is not independent human review.
@@ -567,5 +789,11 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 2026-12-26 — The maintainer accepted the Meta AI locator check as enough to finalize C0. The condition was removed with AI assistance (Anthropic Claude, Claude Code). The acceptance concerns locations only. It is not a review of the arguments and not independent human review.
 
 2026-12-26 — OpenAI Codex (AI) reviewed PR #379. This supersedes the earlier wording about the zero-dimensional case, cumulative readings and partial steps. Containment of the attainable readings suffices for the finite counting argument. No comparison under #376 was performed. The C0 decision is unchanged.
+
+2026-12-26 — Phase D (#376) and the closing review of #372 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. Both issue texts were drafted by OpenAI Codex at the maintainer's request. Added UF1 to UF4, two update notes at the top and this entry. The arguments were worked by hand, and a throwaway program was run as a drafting check. No earlier section, statement, classification or decision was changed. This is not independent human review.
+
+2026-12-26 — OpenAI Codex (AI) reviewed PR #380. This clarification supersedes the unqualified recovery targets, pair counts and description of unexplored alternatives in the draft. It distinguishes labeled results from isomorphism types and records the scope of the CD check. The UF statements and C0 dispositions are unchanged. This is not independent human review.
+
+2026-12-26 — A review of PR 380 posted by the maintainer, whose author is not stated, asked for changes to decision wording, the drafting check and precision. Claude checked each point and applied them. The maintainer's decision is stated as taking effect on merge. The program's counts were removed, the enumeration of $D_p$ is written out, the E6 locator and further falsifiers were added, and the top notes now cover the finite example. UF1 to UF4 and C0 are unchanged in substance. This is not independent human review.
 
 **Review status:** source locators UR1 to UR7 checked by an AI reviewer and accepted by the maintainer; arguments not yet reviewed by the maintainer; not independently reviewed.
