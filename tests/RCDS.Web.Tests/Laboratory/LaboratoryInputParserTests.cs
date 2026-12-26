@@ -104,6 +104,35 @@ public sealed class LaboratoryInputParserTests
         Assert.NotNull(error);
     }
 
+    [Theory]
+    [InlineData(" -16 ", -16)]
+    [InlineData("+16", 16)]
+    [InlineData("000000001", 1)]
+    public void TryParseInteger_AcceptsSignedClockBoundsAndNineDigits(string text, long expected)
+    {
+        Assert.True(LaboratoryInputParser.TryParseInteger(text, Rcds007Limits.MaxQuarterTurnIndex, out long value, out string? reason));
+        Assert.Equal(expected, value);
+        Assert.Null(reason);
+    }
+
+    [Fact]
+    public void TryParseInteger_RejectsTenDigitsEvenWhenTheValueWouldFit()
+    {
+        Assert.False(LaboratoryInputParser.TryParseInteger("0000000001", Rcds007Limits.MaxQuarterTurnIndex, out _, out string? reason));
+        Assert.Contains("outside the supported range", reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TryReadSingle_EmptyValueIsPresentAndFailsIntegerParsing()
+    {
+        Assert.True(LaboratoryInputParser.TryReadSingle(new StringValues(""), "reading", out string? value, out string? error));
+        Assert.NotNull(value);
+        Assert.Empty(value);
+        Assert.Null(error);
+        Assert.False(LaboratoryInputParser.TryParseInteger(value, Rcds007Limits.MaxQuarterTurnIndex, out _, out string? reason));
+        Assert.Contains("entry is empty", reason, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void TryReadSingle_RejectsRepeatedKeys()
     {
