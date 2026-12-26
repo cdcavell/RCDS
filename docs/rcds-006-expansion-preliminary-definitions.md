@@ -15,9 +15,9 @@
 
 No witness for distinct inputs is given and no case with distinct inputs is claimed to occur. UC1 and merged successors for equal inputs are forced by the definitions and are not evidence that a distinction appears or disappears. No target is selected, nothing is activated, and #374 to #377 are not authorized.
 
-**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374), subject to verification of the source locators.
+**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374). The choice was subject to [verification of the source locators](#locators-to-verify), which the maintainer completed the same day.
 
-**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0, subject to verification of the source locators. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
+**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
 
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
@@ -225,7 +225,7 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 - **“No distinction disappears” is stronger than it looks.** In the admissible class it forces $K=L$, so nothing appears either. Hence, if one pair gains a distinction, some other pair loses one. This is a dimension count (UL3). The sentence itself was not found in the passages checked.
 - **One update against sequences.** Observability compares readings accumulated over several updates, so there a distinction is never lost. The later reading alone is the special case of sampling the output once.
 - **No unverified candidate remains.** Every claim is a duplicate, an established result under a change of notation, or a direct consequence.
-- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374), subject to verification of the source locators.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) and verified the source locators.
 
 ### Repository records checked first
 
@@ -330,7 +330,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that most lumpability conditions for Markov chains carry over to linear difference and differential equations.
 
-**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR5 and UR7, and p. 2 of UR6; see [Locators to verify](#locators-to-verify).
+**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR7, which is not a review of the arguments; see [Locators to verify](#locators-to-verify).
 
 ### Selection gate
 
@@ -381,7 +381,7 @@ Later the same day the maintainer gave these dispositions, quoted in full:
 
 | Item | Disposition |
 | --- | --- |
-| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0, subject to verification of the [source locators](#locators-to-verify): no target selected, nothing activated |
+| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0. It was subject to verification of the [source locators](#locators-to-verify), completed the same day: no target selected, nothing activated |
 | UT1 | Considered and not selected |
 | US1 to US5 and UL1 to UL4 | Local planning arguments; not independently reviewed and not accepted results |
 | [#375](https://github.com/cdcavell/RCDS/issues/375) | Inapplicable, because it needs a selected target. Closed at the maintainer's instruction |
@@ -393,7 +393,7 @@ C0 applies to the question, class and sources considered here. It does not show 
 
 ### Locators to verify
 
-C0 is subject to this check. The assistant's column records a check by the AI that drafted the audit, partly repeated after the decision. It is not the verification that the maintainer asked for.
+**Complete, 2026-12-26.** C0 was subject to this check, and the maintainer has confirmed every row. The assistant's column records a check by the AI that drafted the audit, partly repeated after the decision. It is not the verification that the maintainer asked for.
 
 | Source | Locators | Assistant's check | Maintainer |
 | --- | --- | --- | --- |
@@ -402,7 +402,7 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 | UR3 | §II-B, p. 2 of arXiv v3, left column, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text and on the rendered page | Confirmed 2026-12-26, no correction |
 | UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, 5.2, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Confirmed 2026-12-26, no page or number correction |
 | UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20, printed p. 6 of the supplement | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
-| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text and on the rendered pages | Pending |
+| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
 | UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Confirmed 2026-12-26, no correction |
 
 **UR1, 2026-12-26.** The maintainer wrote in the project thread: “UR1 locator set is exact for Sontag, Mathematical Control Theory, 2nd edition. No page correction is needed.” The message lists each item with its page and content. This confirms source locations. It is not a mathematical review.
@@ -413,7 +413,7 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 
 **UR5, 2026-12-26.** The maintainer wrote: “UR5 checks out in arXiv:2004.11961v2”, and pointed out that the source is not uniform about the origin of the criterion. Page 4 and the heading of supplementary Section II name Li and Rabitz (1989). The opening sentence of that section, PDF p. 19, says that Lemma II.1 and Proposition II.1 reprove the criterion of Li and Rabitz (1991, Section 2). This record reports both and settles nothing, because neither paper was opened. This confirms locations only.
 
-**UR6, 2026-12-26, in part.** The maintainer wrote: “UR6 checks out in arXiv:1607.01237v2”, and described the remark on p. 2. The passage on observability, p. 3, was not mentioned, so the row stays pending until it is. The summary of the p. 2 remark was narrowed to what the source says, which is about conditions for Markov chains.
+**UR6, 2026-12-26.** The maintainer wrote: “UR6 checks out in arXiv:1607.01237v2”, and described the remark on p. 2. The passage on observability, p. 3, was confirmed in a second message: “UR6 - p. 3 confirmed”. The summary of the p. 2 remark was narrowed to what the source says, which is about conditions for Markov chains.
 
 **UR7, 2026-12-26.** The maintainer wrote: “UR7 checks out in Novanský”, and described both items. The message adds that the attribution is repeated at the top of p. 380. This confirms locations only.
 
@@ -423,7 +423,7 @@ If a locator turns out to be wrong, it is corrected here and the rows of the [cl
 
 **If verification fails** for a locator on which C0 depends, C0 and the closure of #375 are revisited before the expansion is treated as closed.
 
-**If verification succeeds,** the Maintainer column, the updates at the top of this record, the decision and Phase E sections, `RESEARCH_STATUS.md`, `CHANGELOG.md` and the bibliography notes are updated to remove the condition.
+**If verification succeeds,** the Maintainer column, the updates at the top of this record, the decision and Phase E sections, `RESEARCH_STATUS.md`, `CHANGELOG.md` and the bibliography notes are updated to remove the condition. This was done on 2026-12-26.
 
 ### Acceptance items of #374
 
@@ -449,7 +449,7 @@ RCDS-006 stays **Active** and open for independent review. Its record, its revie
 
 **Result in brief.**
 
-- The expansion ends at **C0, no suitable bounded target**, subject to the maintainer's verification of the [source locators](#locators-to-verify).
+- The expansion ends at **C0, no suitable bounded target**. The maintainer has verified the [source locators](#locators-to-verify), on which this depended.
 - The conditions for a distinction to appear or disappear are stated and follow from textbook linear algebra. **No example with distinct inputs was recorded**, because that belonged to #375, which is closed.
 - One phase is retained: [#376](https://github.com/cdcavell/RCDS/issues/376), a possible comparison with RCDS-013. It is not authorized or started, so parent [#372](https://github.com/cdcavell/RCDS/issues/372) stays open.
 
@@ -458,7 +458,7 @@ RCDS-006 stays **Active** and open for independent review. Its record, its revie
 | Phase | Disposition | Evidence or reason |
 | --- | --- | --- |
 | A, [#373](https://github.com/cdcavell/RCDS/issues/373) | Completed | [Definitions](#definitions), [four cases](#the-four-cases); merged in [PR #378](https://github.com/cdcavell/RCDS/pull/378) |
-| B, [#374](https://github.com/cdcavell/RCDS/issues/374) | Completed with C0, subject to locator verification | [Phase B](#phase-b-prior-work-audit-and-selection-gate-issue-374) and the [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) |
+| B, [#374](https://github.com/cdcavell/RCDS/issues/374) | Completed with C0; source locators verified | [Phase B](#phase-b-prior-work-audit-and-selection-gate-issue-374) and the [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) |
 | C, [#375](https://github.com/cdcavell/RCDS/issues/375) | Closed as inapplicable, not carried out | It needs a selected target, and C0 leaves none |
 | D, [#376](https://github.com/cdcavell/RCDS/issues/376) | Deferred and retained | Needs a separate authorization; see [What #376 would have to show](#what-376-would-have-to-show) |
 | E, [#377](https://github.com/cdcavell/RCDS/issues/377) | This section | [Acceptance items](#acceptance-items-of-377) |
@@ -511,18 +511,18 @@ The maintainer retained #376 for a bounded comparison with RCDS-013, to be autho
 
 ### Recommendation of Phase E
 
-Close the expansion at C0 once the locators are verified. No separate review is recommended: the arguments are short and textbook, and review [#89](https://github.com/cdcavell/RCDS/issues/89) has priority. Parent #372 can close when #376 is either carried out or dropped.
+Close the expansion at C0 once the locators are verified, which has since happened. No separate review is recommended: the arguments are short and textbook, and review [#89](https://github.com/cdcavell/RCDS/issues/89) has priority. Parent #372 can close when #376 is either carried out or dropped.
 
 ### Final disposition by the maintainer
 
-On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) quoted under Phase B. In short: C0 subject to verification of the source locators, #375 closed, #376 retained, and #377 to record the result. No decision on closing #372 has been given.
+On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) quoted under Phase B. In short: C0 subject to verification of the source locators, #375 closed, #376 retained, and #377 to record the result. The locators have since been verified, so C0 no longer carries a condition. No decision on closing #372 has been given.
 
 | Item | Final state |
 | --- | --- |
-| RCDS-006 expansion | **C0, subject to locator verification.** No target selected, nothing activated, no accepted finding |
+| RCDS-006 expansion | **C0.** Source locators verified by the maintainer on 2026-12-26. No target selected, nothing activated, no accepted finding |
 | RCDS-006 | Unchanged: Active. Its record, review packet and review #89 with its original scope are untouched |
 | RCDS-013 and its expansion | Unchanged: Revise/defer, and C0 for its expansion. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open and pinned to its packet |
-| Still open | Locator verification; #376; #372 |
+| Still open | #376; #372 |
 
 ### Acceptance items of #377
 
@@ -568,4 +568,6 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 
 2026-12-26 — The maintainer's confirmation of the UR7 locators was recorded. Only UR6, p. 3, stays pending.
 
-**Review status:** UR1 to UR5 and UR7 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
+2026-12-26 — The maintainer confirmed UR6, p. 3, which completed the locator check. The condition on C0 was removed with AI assistance (Anthropic Claude, Claude Code) wherever this record states it. The maintainer's quoted words and the earlier entries of this log are unchanged. Verified locators are not a review of the arguments, and nothing here is an accepted finding.
+
+**Review status:** source locators UR1 to UR7 confirmed by the maintainer; arguments not yet reviewed by the maintainer; not independently reviewed.

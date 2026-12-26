@@ -4331,7 +4331,7 @@ class Rcds006ExpansionTests(unittest.TestCase):
         self.assertEqual(["A", "B", "C", "D", "E"], re.findall(r"^\| ([A-E]), \[#37\d\]", phase, re.M))
         for phrase in ("**Planning only; not independently reviewed.**",
                        "**No example with distinct inputs was recorded**",
-                       "**C0, subject to locator verification.** No target selected, nothing activated, no accepted finding",
+                       "**C0.** Source locators verified by the maintainer on 2026-12-26. No target selected, nothing activated, no accepted finding",
                        "Deferred and retained", "No decision on closing #372 has been given"):
             self.assertIn(phrase, phase)
         # Neither claim has a recorded witness, so neither may be asserted.
@@ -4340,7 +4340,8 @@ class Rcds006ExpansionTests(unittest.TestCase):
         locators = source.split("\n### Locators to verify", 1)[1].split("\n### ", 1)[0]
         for phrase in ("**If verification fails**", "**If verification succeeds,**"):
             self.assertIn(phrase, locators)
-        self.assertEqual([f"UR{n}" for n in range(1, 8)], re.findall(r"^\| (UR\d) \|", locators, re.M))
+        self.assertEqual([f"UR{n}" for n in range(1, 8)],
+                         re.findall(r"^\| (UR\d) \|.*\| Confirmed 2026-12-26, no [a-z ]*correction \|$", locators, re.M))
         assert_internal_links_resolve(self, self.out, f"{page}.html")
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-e-",
