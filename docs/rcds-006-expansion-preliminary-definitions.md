@@ -279,7 +279,7 @@ Here $A$, $C$ stand for $F$, $O$ in matrix form and inputs to the system are zer
 | UR4, Exercise 25 of 3B | For $S,T:V\to W$ with $W$ finite-dimensional, $\ker S\subseteq\ker T$ exactly when $T=E\circ S$ for some linear $E$ on $W$ | US2, parts 1 and 2, with a linear decoder | UD2 allows an infinite-dimensional $W$. See UL2 |
 | UR4, Exercises 21 and 23 of 3B | $\dim\{v:Tv\in U\}=\dim\ker T+\dim(U\cap\operatorname{range}T)$, and $\dim\operatorname{range}ST\le\min\{\dim\operatorname{range}S,\dim\operatorname{range}T\}$ | UL4 for the first. The second is auxiliary: it also bounds $\dim O(F(V))$ by $\dim O(V)$, but UL3 does not use it | The second is stated for finite-dimensional $U$ and $V$ only |
 | UR4, Exercise 38 of 5A | For $V$ finite-dimensional and $U$ invariant under $T$, the quotient operator $T/U$ on $V/U$ is well defined, and invariance is what makes it so | No pair in UC2, with $U=K$: $F$ acts on earlier readings | None beyond notation. $V$ is finite-dimensional here too (UD1) |
-| UR5, p. 4 and Proposition II.1 | A matrix gives an exact reduction of a system exactly when its row space is invariant under the Jacobian matrix | For a linear system the Jacobian is $A$. Row space of $CA$ inside row space of $C$ is $K\subseteq L$ | Differential equation instead of one update. UR6, p. 2, says that most linear conditions of this kind carry over to difference and differential equations alike |
+| UR5, p. 4 and Proposition II.1 | A matrix gives an exact reduction of a system exactly when its row space is invariant under the Jacobian matrix | For a linear system the Jacobian is $A$. Row space of $CA$ inside row space of $C$ is $K\subseteq L$ | Differential equation instead of one update. UR6, p. 2, says that most of the lumpability conditions known for Markov chains carry over to linear difference and differential equations. It does not name this condition |
 | UR7, Definition 2 | $(\pi,\pi')$ is a partition pair when states in one block of $\pi$ always have successors in one block of $\pi'$ | With both partitions given by equal readings, and one input letter: no pair in UC2 | Finite machines, no linearity. The case $\pi=\pi'$ is the *substitution property* |
 
 ### Why the claims are direct consequences
@@ -328,7 +328,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 | One update against sequences | Reproduction | UR1, Lemma 6.2.1, p. 269, and Corollary 6.2.4(a), p. 271 | Discrete-time linear system | A disappearing distinction has no counterpart there, because readings accumulate |
 | Which of the remaining kernel relations occur | Not examined | None | None | Belongs to #375. $L\subsetneq K$ is ruled out by UL3. By UL1 the cases for distinct inputs depend only on the two kernels |
 
-UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that conditions such as that of UR5 carry over to difference equations.
+UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that most lumpability conditions for Markov chains carry over to linear difference and differential equations.
 
 **Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR5 only; see [Locators to verify](#locators-to-verify).
 
@@ -402,7 +402,7 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 | UR3 | §II-B, p. 2 of arXiv v3, left column, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text and on the rendered page | Confirmed 2026-12-26, no correction |
 | UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, 5.2, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Confirmed 2026-12-26, no page or number correction |
 | UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20, printed p. 6 of the supplement | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
-| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text | Pending |
+| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text and on the rendered pages | Pending |
 | UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Pending |
 
 **UR1, 2026-12-26.** The maintainer wrote in the project thread: “UR1 locator set is exact for Sontag, Mathematical Control Theory, 2nd edition. No page correction is needed.” The message lists each item with its page and content. This confirms source locations. It is not a mathematical review.
@@ -412,6 +412,8 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 **UR3, 2026-12-26.** The maintainer first confirmed the page and the sentence and proposed §III-A instead of §II-B. The assistant then rendered page 2 of the pinned v3 file. The sentence stands in the left column under “B. Problem Formulation”, and the heading of Section III follows near the foot of the right column. In v1 and v2 the sentence was not found in extracted text. The maintainer looked again and wrote: “So the UR3 locator should remain §II-B, p. 2, optionally with ‘left column’ added. My earlier §III-A correction was wrong.” This confirms the location only.
 
 **UR5, 2026-12-26.** The maintainer wrote: “UR5 checks out in arXiv:2004.11961v2”, and pointed out that the source is not uniform about the origin of the criterion. Page 4 and the heading of supplementary Section II name Li and Rabitz (1989). The opening sentence of that section, PDF p. 19, says that Lemma II.1 and Proposition II.1 reprove the criterion of Li and Rabitz (1991, Section 2). This record reports both and settles nothing, because neither paper was opened. This confirms locations only.
+
+**UR6, 2026-12-26, in part.** The maintainer wrote: “UR6 checks out in arXiv:1607.01237v2”, and described the remark on p. 2. The passage on observability, p. 3, was not mentioned, so the row stays pending until it is. The summary of the p. 2 remark was narrowed to what the source says, which is about conditions for Markov chains.
 
 **UR4, 2026-12-26.** The maintainer wrote: “All of the UR4 locators check out. No page or exercise-number correction is needed.” Two notes were taken over: the invariant subspace definition is item 5.2, and Exercise 38 assumes that $V$ is finite-dimensional, as this record does. This confirms locations only.
 
@@ -559,5 +561,7 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 2026-12-26 — The maintainer withdrew the proposed §III-A label and confirmed UR3 at §II-B. UR5 to UR7 stay pending.
 
 2026-12-26 — The maintainer's confirmation of the UR5 locators was recorded, with the two attributions in the source and the printed page of Proposition II.1. UR6 and UR7 stay pending.
+
+2026-12-26 — The maintainer's confirmation of UR6, p. 2, was recorded and the summary of that remark was narrowed. UR6, p. 3, and UR7 stay pending.
 
 **Review status:** UR1 to UR5 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
