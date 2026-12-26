@@ -195,6 +195,38 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task Rcds006_ShowsTheExpansionAsReadOnlyPlanning()
+    {
+        string landing = await GetBodyAsync("/Laboratory");
+        Assert.Contains("/Laboratory/Rcds006#one-known-step", landing, StringComparison.Ordinal);
+        string page = await GetBodyAsync("/Laboratory/Rcds006");
+        int start = page.IndexOf("id=\"one-known-step\"", StringComparison.Ordinal);
+        string section = page[start..page.IndexOf("</section>", start, StringComparison.Ordinal)];
+        Assert.Contains("C0, no suitable bounded target", section, StringComparison.Ordinal);
+        Assert.Contains("partial analogy", section, StringComparison.Ordinal);
+        Assert.Contains("Review #89 does not cover the expansion", section, StringComparison.Ordinal);
+        Assert.Contains("859d6b72919129de969ed8ec4a9c8dc0b9555012", section, StringComparison.Ordinal);
+        Assert.DoesNotContain("<form", section, StringComparison.Ordinal);
+
+        string record = await File.ReadAllTextAsync(
+            Path.Combine(AppContext.BaseDirectory, "Laboratory", "rcds-006-expansion-preliminary-definitions.md"),
+            TestContext.Current.CancellationToken);
+        string[][] recorded = record.ReplaceLineEndings("\n").Split('\n')
+            .Where(line => line.StartsWith("| $S_", StringComparison.Ordinal) && line.Contains('=', StringComparison.Ordinal))
+            .Select(line => line.Trim('|').Split(" | ", StringSplitOptions.None).Select(PlainCell).ToArray())
+            .ToArray();
+        Assert.Equal(5, recorded.Length);
+        Assert.Equal(recorded, PageRows(section).Skip(1).Select(row => row.Select(PlainCell).ToArray()).ToArray());
+    }
+
+    private static string PlainCell(string cell) => WithoutWhitespace(cell
+        .Replace("$", string.Empty, StringComparison.Ordinal)
+        .Replace("\\", string.Empty, StringComparison.Ordinal)
+        .Replace("_", string.Empty, StringComparison.Ordinal)
+        .Replace("<sub>", string.Empty, StringComparison.Ordinal)
+        .Replace("</sub>", string.Empty, StringComparison.Ordinal));
+
+    [Fact]
     public async Task LandingPage_ShowsRcds013ExpansionAsSeparateReadOnlyPlanning()
     {
         string body = await GetBodyAsync("/Laboratory");
