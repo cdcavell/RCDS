@@ -188,6 +188,67 @@ Tests: `tests/RCDS.Web.Tests/Laboratory/Rcds006InputParserTests.cs`, `Rcds006Lab
 
 Public hosting remains a separate decision; there is no public calculator URL.
 
+### MVC baseline and proposed shared boundary (issue #383)
+
+This inventory describes [main at 679e93a](https://github.com/cdcavell/RCDS/tree/679e93a4825d10e275ccd549ffb08783eb915add) before any extraction. [#382](https://github.com/cdcavell/RCDS/issues/382) proposes a second presentation of RCDS-007. The earlier assessment and studies #368–370 remain historical evidence. MVC remains the supported application. No browser client ships in this baseline.
+
+#### Ownership by file
+
+Paths below are relative to `src/RCDS.Web` unless otherwise marked. Shared means the proposed `RCDS.Laboratory.Shared` library. Split files by responsibility rather than linking MVC source into a browser build.
+
+| File | Keep in MVC | Candidate for Shared |
+| --- | --- | --- |
+| `Controllers/LaboratoryController.cs` | Anonymous GET routes, query adapter, PathBase, HTTP encoding, response and view selection, all other actions | RCDS-007 field order, validation, evaluation dispatch and result or error state |
+| `Models/LaboratoryPageViewModel.cs`, `Models/LaboratoryFieldModel.cs` | View binding, hints, field IDs and display attributes | Only host-independent submitted values, defaults and field errors |
+| `Laboratory/LaboratoryForm.cs` | Adapt `IQueryCollection` and keep non-pilot parsing paths | Submission detection, bounded single values, ordered errors, integer and choice validation |
+| `Laboratory/LaboratoryInputParser.cs`, `Laboratory/LaboratoryLimits.cs` | Vector, scalar and prefix behavior outside the pilot | Common field length, multiplicity and integer token checks. Adapt `StringValues` without joining repeated values |
+| `Laboratory/LaboratoryFormat.cs` | Non-pilot vectors, matrices, indices and relations | Invariant pilot formatting and the informational version of the actual Core assembly |
+| `Laboratory/LaboratoryLinks.cs` | Other specimens and host navigation | RCDS-007 record, sections, source, authorization and review references |
+| `Laboratory/Rcds007Limits.cs`, `Laboratory/Rcds007Reproducibility.cs` | Supply the encoded MVC request | Bounds and plain-text record construction |
+| `Views/Laboratory/Rcds007.cshtml` | Razor markup, controls, links and accessible rendering | Preset values, result labels, observable formatting and scope text where common |
+| `Views/Shared/_Laboratory{Layout,Status,Field,Errors,Reproducibility}.cshtml` | All five partial/layout files and their HTTP and accessibility behavior | No markup |
+| `Views/Laboratory/{_ViewImports,_ViewStart,Index,_Rcds002Complex,_Rcds006FamilyResult}.cshtml` | All five files, including planning navigation and recorded tables | None |
+| `wwwroot/css/laboratory.css` | The stylesheet, linked with a version query by `_LaboratoryLayout.cshtml` | None. A browser client needs its own copy or a separate decision on sharing styles |
+| `Pages/Index.cshtml`, `Views/Account/Login.cshtml` | The landing and sign-in page links to the laboratory | None |
+
+The engine stays in `src/RCDS.Core`, including `Rcds007/Rcds007RelationalClock.cs`, `Rcds007ClockResult.cs` and `Rcds007Fraction.cs` in that directory. Keep all mathematical behavior and its C# tests there and in `tests/RCDS.Core.Tests`. Neither host should reimplement it.
+
+#### MVC route and file inventory
+
+Under `/Laboratory`, the empty route renders `Index.cshtml`. Each prefix below has its own same-named view. Suffixes name both routes and views unless noted. All views remain under `Views/Laboratory`. The last column expands each suffix into a file under `Laboratory`, for example `Rcds001Results.cs`. All non-pilot files stay in MVC.
+
+| Prefix | GET suffixes | C# file suffixes |
+| --- | --- | --- |
+| Rcds001 | Feedback, Chains | InputParser, Laboratory, Limits, Reproducibility, Results |
+| Rcds002 | Gluing, Sectors, Digits, Coalgebras, Comparisons | InputParser, Laboratory, Limits, Reproducibility, Results |
+| Rcds003 | Functor, Morphisms, FixedPoints, Pairing | InputParser, Laboratory, Limits, Reproducibility, Results |
+| Rcds004 | CausalSet, Isomorphism | InputParser, Laboratory, Limits, Reproducibility, Results |
+| Rcds005 | Unfold, Norm, Linearity, Order, Observation | Laboratory, Reproducibility, Results |
+| Rcds006 | Pair, Family | InputParser, Laboratory, Limits, Reproducibility, Results |
+| Rcds007 | Directly on the prefix | Limits, Reproducibility |
+| Rcds013 | Realization (RealizationStep view), History (RealizationSequence view) | InputParser, Laboratory, Limits, Reproducibility, Results |
+
+Keep the RCDS-004 and RCDS-006 expansion summaries read-only. Preserve the landing page's RCDS-008–013 planning entries, including the RCDS-011, 012, 013 and 013 expansion transcriptions. The two RCDS-013 forms remain planning specimens. The explorer sections above describe their individual controls and presets.
+
+#### Behavior to preserve
+
+- Anonymous GETs render HTML with HTTP 200, including field validation failures. Keep the existing stateless, no-store behavior, security headers and protected routes outside the laboratory. A POST is not a calculation path.
+- On RCDS-007 no recognized key means no submission. Defaults in reading, zero, compare, clock order are (1, 0, 5, 1). Presets use that tuple or change just comparison to 3, zero to 1 or clock to 2. Reset returns to the bare route.
+- Any recognized key submits the form. Key names match without regard to case. Preserve missing, empty, repeated and overlong fields as distinct cases. A bare key such as `?reading` counts as empty, not missing. Keep the 100-character single-value bound, trimmed optional sign and one to nine ASCII digits for the three indices, inclusive range −16 to 16, and clock choices 1 and 2. Keep accepted single raw values for redisplay even if numeric validation fails. After a submission, missing, repeated and overlong fields redisplay as empty, not as the default. Show linked errors in field order regardless of query order. No result or record on failure. The three index fields also show their error inline with `aria-invalid`. The clock selector does not: its error appears only in the linked summary.
+- For valid inputs preserve all seven descriptions, the signed clock-2 expectation, O1–O5 links, authorization and pending review #204. The copyable record includes the declared model, inputs, exact outputs, relations, request and Core version. The request uses PathBase and path with recognized fields encoded in validation order. Unknown keys do not enter the record. `Rcds007Reproducibility` ends its lines with the platform newline (CRLF on Windows, LF elsewhere), so compare records after normalizing line endings.
+
+#### Regression checks and constraints
+
+From the repository root run `dotnet restore RCDS.slnx --locked-mode`, `dotnet build RCDS.slnx -c Release --no-restore -warnaserror` and `dotnet test --solution RCDS.slnx -c Release --no-build`. With the existing site requirements installed, run `python -m unittest discover -s eng/site -p test_build_site.py` and `python eng/site/build_site.py --out` followed by a fresh output directory outside the checkout.
+
+Keep HTTP tests in `tests/RCDS.Web.Tests/Laboratory`. `LaboratoryEndpointTests.cs` covers navigation, planning tables, RCDS-005/006 and HTTP safeguards. `Rcds001EndpointTests.cs` through `Rcds004EndpointTests.cs`, `Rcds007EndpointTests.cs` and `Rcds013EndpointTests.cs` cover the other pages. `ArchivedFiniteExamplesTests.cs` checks historical records. Keep `LaboratoryInputParserTests.cs`, the Rcds001/002/003/004/006 input parser tests and the Rcds001/003/004/005/006 laboratory tests passing. RCDS-013 input parsing has no separate parser test file; `Rcds013EndpointTests.cs` covers it through the pages. Only portable behavior tests should follow extracted code. Keep `eng/site/test_build_site.py` separate from MVC execution.
+
+The MVC project references Core and Infrastructure. Shared should reference dependency-free Core without pulling in MVC, Infrastructure or a server framework. Keep host adapters separate and verify trimming preserves Core version metadata and exact locale-independent records in published output. Use the pinned SDK, central package policy and locked dependencies. Preserve separate publish paths and test nested static URLs and missing assets before considering hosting. The spoken range failure and unverified physical-device checks in #370 remain outside this baseline.
+
+No repository-control exception is needed for these tests or for ordinary application projects using the existing build and controls. Check solution and packaging assumptions before adding projects. If a new workflow, release mechanism or other frozen infrastructure becomes necessary, stop for a separate maintainer decision. No deployment or change to the NCAT baseline is included.
+
+Prepared with OpenAI Codex assistance for [#383](https://github.com/cdcavell/RCDS/issues/383). Reviewed and corrected with AI assistance (Anthropic Claude).
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.

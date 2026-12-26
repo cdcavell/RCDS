@@ -60,6 +60,85 @@ public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication
         Assert.DoesNotContain("id=\"result-title\"", body, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task UnrelatedQuery_LeavesDefaultsAndAllRecordedControlsAvailable()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds007?other=1");
+
+        Assert.Contains("name=\"reading\" type=\"text\" value=\"1\"", body, StringComparison.Ordinal);
+        Assert.Contains("name=\"zero\" type=\"text\" value=\"0\"", body, StringComparison.Ordinal);
+        Assert.Contains("name=\"compare\" type=\"text\" value=\"5\"", body, StringComparison.Ordinal);
+        Assert.Contains("<option value=\"1\" selected", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("role=\"alert\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
+        foreach (string query in new[]
+        {
+            "reading=1&zero=0&compare=5&clock=1",
+            "reading=1&zero=0&compare=3&clock=1",
+            "reading=1&zero=1&compare=5&clock=1",
+            "reading=1&zero=0&compare=5&clock=2",
+        })
+        {
+            Assert.Contains($"href=\"/Laboratory/Rcds007?{query}\"", body, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public async Task SwappedClock_PreservesSignedResultAndCanonicalRequest()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds007?clock=2&compare=5&zero=0&READING=%2B1&other=ignored");
+
+        Assert.Contains("E(J<sub>1</sub>x | tau) = -1/2", body, StringComparison.Ordinal);
+        Assert.Contains("Conditioning probability: 1/2; conditional expectation: -1/2; clock overlap squared: 1.", body, StringComparison.Ordinal);
+        Assert.Contains("Request: /Laboratory/Rcds007?reading=%2B1&zero=0&compare=5&clock=2\nRCDS.Core version:",
+            body.ReplaceLineEndings("\n"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task InvalidSubmission_OrdersAllErrorsByFieldAndKeepsRejectedReading()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds007?clock=3&compare=5&compare=6&reading=-17");
+
+        string[] errors =
+        [
+            "#reading\">Clock reading index: -17 is outside the supported range -16 to 16.",
+            "#zero\">Zero-state shift index is missing.",
+            "#compare\">Comparison reading index was supplied more than once.",
+            "#clock\">Clock particle must be one of: 1, 2.",
+        ];
+        int position = 0;
+        foreach (string error in errors)
+        {
+            int found = body.IndexOf(error, position, StringComparison.Ordinal);
+            Assert.True(found >= 0, $"Missing or out of order: {error}");
+            position = found + error.Length;
+        }
+
+        Assert.Contains("name=\"reading\" type=\"text\" value=\"-17\"", body, StringComparison.Ordinal);
+        Assert.Contains("aria-describedby=\"reading-hint reading-error\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"result-title\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task BareRepeatedAndOverlongFields_AreDistinctAndRedisplayAsEmpty()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds007?reading&zero=" + new string('1', 101) + "&compare=5&compare=6&clock=3");
+
+        Assert.Contains("#reading\">Clock reading index: the entry is empty. Enter an integer.", body, StringComparison.Ordinal);
+        Assert.Contains("#zero\">Zero-state shift index is longer than 100 characters. Shorten it.", body, StringComparison.Ordinal);
+        Assert.Contains("#compare\">Comparison reading index was supplied more than once.", body, StringComparison.Ordinal);
+        foreach (string field in new[] { "reading", "zero", "compare" })
+        {
+            Assert.Contains($"name=\"{field}\" type=\"text\" value=\"\"", body, StringComparison.Ordinal);
+            Assert.Contains($"id=\"{field}-error\"", body, StringComparison.Ordinal);
+        }
+
+        Assert.Contains("#clock\">Clock particle must be one of: 1, 2.", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"clock-error\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
+    }
+
     private async Task<string> GetBodyAsync(string path)
     {
         using HttpResponseMessage response = await application.Client.GetAsync(path, TestContext.Current.CancellationToken);
