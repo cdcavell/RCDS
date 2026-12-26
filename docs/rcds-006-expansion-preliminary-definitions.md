@@ -15,6 +15,8 @@
 
 No witness for distinct inputs is given and no case with distinct inputs is claimed to occur. UC1 and merged successors for equal inputs are forced by the definitions and are not evidence that a distinction appears or disappears. No target is selected, nothing is activated, and #374 to #377 are not authorized.
 
+**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommends C0, no suitable bounded target, for this expansion. The maintainer's decision is pending.
+
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
 **Labels.** Phases A to E are issues #373 to #377. They are not the review scopes A–D of #89. New labels are UD (definitions), UC (cases), US (local statements) and UA (access settings). D1–D5 and P1–P3 are those of the RCDS-006 record. RCDS-013 items are cited as 013-D7 and so on. IR1 and Q4 are Phase E5 labels, RH2 is a Phase E3 label quoted in Phase E5, and X6 is a Phase 0E label.
@@ -210,6 +212,180 @@ These are reasons to expect that #374 may recommend stopping. No disposition is 
 
 The definitions are proposed for the maintainer's review. #374 depends on them, or on an explicit decision to skip this phase, and is not started. Parent #372 and #374 to #377 stay open and need separate instruction. No proof obligation, code, laboratory, preprint, release or outreach follows from this record.
 
+## Phase B: prior-work audit and selection gate (issue #374)
+
+**Date:** 2026-12-26. **Planning only; not independently reviewed.** The maintainer merged Phase A in [PR #378](https://github.com/cdcavell/RCDS/pull/378) and then instructed work on [#374](https://github.com/cdcavell/RCDS/issues/374). UD1 to UD8, UC1 to UC4, US1 to US5, UA1 and UA2 are used as written. Above this section only a dated update note was added. New labels are UR (sources), UL (local audit statements) and UT (the one target considered).
+
+**Result in brief.**
+
+- **The concern of Phase A is confirmed.** With $K=\ker O$ and $L=\ker(O\circ F)$, the four cases, the merged and masked successors and all five guarantees of US2 are statements about $K$, $L$ and $\ker F$. Each follows in a few lines from textbook linear algebra ([UL1 to UL4](#why-the-claims-are-direct-consequences)).
+- **“No distinction appears” is invariance.** It holds exactly when $F(K)\subseteq K$. That is the textbook notion of an invariant subspace, and the condition under which $F$ acts on readings.
+- **“No distinction disappears” is stronger than it looks.** In the admissible class it forces $K=L$, so nothing appears either. Hence, if one pair gains a distinction, some other pair loses one. This is a dimension count (UL3). The sentence itself was not found in the passages checked.
+- **One update against sequences.** Observability compares readings accumulated over several updates, so there a distinction is never lost. The later reading alone is the special case of sampling the output once.
+- **No unverified candidate remains.** Every claim is a duplicate, an established result under a change of notation, or a direct consequence.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The [maintainer's decision](#decision-requested-on-374) is recorded separately and is pending.
+
+### Repository records checked first
+
+Read at commit [1e47dd2](https://github.com/cdcavell/RCDS/tree/1e47dd2d37afa36eda94a83b841dc06c52a378e6). The only file under `docs/` that has changed since is this record.
+
+| Record | What it already settles | What it leaves |
+| --- | --- | --- |
+| [RCDS-006 P1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/investigations/RCDS-006.md?plain=1#L132) (#82), provisional | For one joint map, equal readings mean that the difference lies in its kernel, and the input is recoverable exactly when the kernel is zero. Applied to $O$, to $O\circ F$ and to the pair of both, this gives US5 for readings and parts 3 and 4 of US2 | It does not compare the kernels of two families |
+| [RCDS-006 preparation record](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-006-preliminary-definitions.md?plain=1#L189), *Recovery* | If a subfamily has the common kernel of the whole family, the whole joint map factors through the subfamily, and the factor is linear on the image | The same device for an arbitrary pair of maps. It was excluded from #82 as a possible corollary |
+| [RCDS-013 Phase E5](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L977) (#324) | The recovery criterion, and that a finer reading answers whatever a coarser one does. The section was read again in full for this audit | It has no kernels and no comparison of two inputs under one fixed update. The two rows marked “not a duplicate” in [Phase A](#rcds-013-phase-e5-324) stand |
+
+So neither record contains the whole question. The parts they leave are covered by the sources below.
+
+### Search log
+
+The search was bounded to the three routes named in #374. All of it was done on 2026-12-26. Search results were used to find sources, not as evidence.
+
+| Route | Queries, summarized | Outcome |
+| --- | --- | --- |
+| 1. Linear observability | Sontag's textbook with *indistinguishable*, *final state observability* and *largest invariant subspace in the kernel*; Kalman 1963 with *unobservable*; recovering a past output from a later one, with *kernel inclusion* and *one step* | UR1 to UR3 opened. Kalman (1963) and course notes seen only as tool summaries |
+| 2. Invariant subspaces and quotient maps | Exact lumping of linear systems with *kernel* and *invariant*; Hartmanis and Stearns with *partition pair* and *substitution property* (two queries) | UR4 to UR7 opened |
+| 3. Recovery by factorization | No web query. The book already used by RCDS-006 was searched for null-space inclusion and factorization | UR4, exercises of Section 3B |
+| arXiv listing | One listing for *unobservable subspace*, read for titles. Four narrower listings returned nothing | UR3 came from the first. The empty listings were not investigated and support no conclusion |
+
+*Direct* means that the drafting assistant read the page, either as a rendered page or in text extracted from the PDF. No proof in a source was audited unless stated.
+
+| ID | Source and version | Checked here | Reading and limits |
+| --- | --- | --- | --- |
+| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [hosted copy](https://faculty.cst.temple.edu/~seibold/teaching/2023_8200/Sontag_MathematicalControlTheory_1998) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), pp. 270–271 | Direct, rendered pages 262, 264 and 268–271. The proof of Lemma 6.2.1 was only partly in view |
+| UR2 | Krauss, Lopez and Müller [@krauss2025samplebased], [arXiv:2506.23744v1](https://arxiv.org/abs/2506.23744v1) | (1), Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii) and Theorem 2, p. 3 | Direct, extracted text. Not compared with the journal printing |
+| UR3 | Fernando [@fernando2026functional], [arXiv:2609.37992v3](https://arxiv.org/abs/2609.37992v3) | §II-B, p. 2: functional observability as a kernel inclusion | Direct, extracted text. Preprint; it reports the criterion from earlier work, which was not opened |
+| UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. Definition of an invariant subspace, p. 133, and 3.21 read in the PDF dated 13 December 2025 | Direct. The first four on rendered pages, the last two in extracted text. The exercises are stated without solutions |
+| UR5 | Ovchinnikov, Pérez Verona, Pogudin and Tribastone [@ovchinnikov2021clue], [arXiv:2004.11961v2](https://arxiv.org/abs/2004.11961v2) | Definition 1, p. 3; the criterion attributed to Li and Rabitz (1989), p. 4; Proposition II.1, p. 20 of the PDF | Direct, extracted text. Differential equations, not a discrete update |
+| UR6 | Horstmeyer and Atay [@horstmeyer2016lumpability], [arXiv:1607.01237v2](https://arxiv.org/abs/1607.01237v2) | §1, pp. 2–3: history, linear difference equations, link to observability | Direct, extracted text. Secondary for the works it reports |
+| UR7 | Novanský [@novansky1967partition], [publisher PDF](https://www.kybernetika.cz/content/1967/4/377/paper.pdf) | §3, pp. 379–380: Definition 2 of a partition pair, attributed there to Stearns and Hartmanis | Direct, rendered pages. Secondary for the original definition |
+
+**Leads that supply no evidence here.** Kalman, “Mathematical description of linear dynamical systems” (1963), and the MIT 6.241J notes, chapter 24, were seen only through a fetching tool. Hartmanis and Stearns, “Pair algebra and its application to automata theory” (1964), and Li and Rabitz (1989) were not opened. Wonham's geometric theory, works on reconstructibility, and Coxson's work, reported by UR6 as linking lumping with observability, were not searched for.
+
+### What the sources state
+
+Here $A$, $C$ stand for $F$, $O$ in matrix form and inputs to the system are zero.
+
+| Source | Statement, in summary | In the terms of this record | Difference |
+| --- | --- | --- | --- |
+| UR1, Definition 6.1.1 and Lemma 6.1.5 | States can be distinguished *instantaneously* or *in time at most* $T$. In a linear system, two states are indistinguishable exactly when their difference is indistinguishable from $0$ | US5 for readings. Time $0$ is the earlier reading. Indistinguishable in time $1$ is UC1 | Readings accumulate. The later reading alone has no name there |
+| UR1, Lemma 6.2.1 | $I^t$ is the set of pairs not distinguished in time $t$. If $I^S=I^{S+T}$ for some $T>0$, then $I^S$ is already the set of pairs never distinguished | With $S=0$, $T=1$: if one update makes no distinction appear, no number of updates does | None beyond notation, for the discrete-time linear case without input |
+| UR1, Corollary 6.2.4(a) | In dimension $n$, $n-1$ updates decide indistinguishability | One update is the first step of a sequence that stops | The bound $n-1$ exceeds one update when $n\ge3$ |
+| UR2, Definitions 1 and 2 | Observability from outputs at chosen times $t_1<\dots<t_k$ only, in discrete time a rank condition on the blocks $CA^{t_i}$ | Times $\{1\}$: recovery of the input under UA1. Times $\{0,1\}$: recovery of the input under UA2 | Finitely many real outputs |
+| UR2, condition (iii) | Adding the rows of a matrix $F'$ to the sampled matrix does not raise its rank | With $F'=C$ and times $\{1\}$: $L\subseteq K$, no pair in UC3 | The source shows that (iii) is necessary, not sufficient, for *its* notion, which asks for the function over a whole time interval. UD8 asks for the earlier reading only |
+| UR3, §II-B | A linear function $\mathcal Lx$ can be recovered from the output over time exactly when the unobservable subspace lies in $\ker\mathcal L$ | The same kernel criterion as US2, for a sequence instead of one reading | Continuous time; full output record |
+| UR4, Exercise 25 of 3B | For $S,T:V\to W$ with $W$ finite-dimensional, $\ker S\subseteq\ker T$ exactly when $T=E\circ S$ for some linear $E$ on $W$ | US2, parts 1 and 2, with a linear decoder | UD2 allows an infinite-dimensional $W$. See UL2 |
+| UR4, Exercises 21 and 23 of 3B | $\dim\{v:Tv\in U\}=\dim\ker T+\dim(U\cap\operatorname{range}T)$, and $\dim\operatorname{range}ST\le\min\{\dim\operatorname{range}S,\dim\operatorname{range}T\}$ | UL4 and UL3 | The second is stated for finite-dimensional $U$ and $V$ only, which suffices here |
+| UR4, Exercise 38 of 5A | For $U$ invariant under $T$, the quotient operator $T/U$ on $V/U$ is well defined, and invariance is what makes it so | No pair in UC2, with $U=K$: $F$ acts on earlier readings | None beyond notation |
+| UR5, p. 4 and Proposition II.1 | A matrix gives an exact reduction of a system exactly when its row space is invariant under the Jacobian matrix | For a linear system the Jacobian is $A$. Row space of $CA$ inside row space of $C$ is $K\subseteq L$ | Differential equation instead of one update. UR6, p. 2, says that most linear conditions of this kind carry over to difference and differential equations alike |
+| UR7, Definition 2 | $(\pi,\pi')$ is a partition pair when states in one block of $\pi$ always have successors in one block of $\pi'$ | With both partitions given by equal readings, and one input letter: no pair in UC2 | Finite machines, no linearity. The case $\pi=\pi'$ is the *substitution property* |
+
+### Why the claims are direct consequences
+
+These lines show only that nothing is left to prove by new means. They are elementary, *derived from local definitions* with the cited textbook facts, and not independently reviewed. They discharge no obligation of #375, which has not been started, and they give no witness.
+
+Write $K=\ker O$ and $L=\ker(O\circ F)$, and let $d=x-y$.
+
+**UL1, the cases in kernel form.** The pair is in UC1 when $d\in K\cap L$, in UC2 when $d\in K\setminus L$, in UC3 when $d\in L\setminus K$, and in UC4 otherwise. The successors are merged when $d\in\ker F$ and masked when $d\in L\setminus\ker F$.
+
+*Argument.* This is US5 with names for the two kernels. Always $\ker F\subseteq L$. ∎
+
+**UL2, the guarantees.** No pair is in UC2 exactly when $K\subseteq L$, and exactly when $F(K)\subseteq K$. No pair is in UC3 exactly when $L\subseteq K$. In each case the decoder can be chosen linear.
+
+*Argument.* Every vector is the difference of some pair, so UL1 gives both inclusions. $K\subseteq L$ says that $O(F(k))=0$ for all $k\in K$, which is $F(K)\subseteq K$. For the decoder, $O(F(V))\subseteq O(V)$ and $O(V)$ is finite-dimensional because $V$ is. So Exercise 25 applies with $O(V)$ in place of $W$, whatever the dimension of $W$. ∎
+
+**UL3, no loss implies no gain.** If no pair is in UC3, then $K=L$ and no pair is in UC2. Equivalently, if some pair is in UC2, some other pair is in UC3.
+
+*Argument.* $O(F(V))\subseteq O(V)$, so $\dim O(F(V))\le\dim O(V)$. By the fundamental theorem of linear maps (3.21), $\dim L\ge\dim K$. If also $L\subseteq K$, the two subspaces have equal finite dimension and are equal. ∎
+
+So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ cannot occur in $\mathcal A$. The converse of UL3 is not claimed. Under UA1 the consequence is plain: a later reading from which the earlier one is always recoverable tells no more than the earlier one did. The argument uses that $V$ is finite-dimensional.
+
+**UL4, merged and masked.** $\dim L=\dim\ker F+\dim(K\cap F(V))$. No pair is masked exactly when $K\cap F(V)=\{0\}$.
+
+*Argument.* $L=\{v:F(v)\in K\}$, so Exercise 21 applies with $T=F$ and $U=K$. No pair is masked exactly when $L=\ker F$. ∎
+
+**Linearity is not essential to UL3.** Let $O:X\to R$ and $F:X\to X$ be any functions with $O(X)$ finite. If the earlier reading is a function $g$ of the later one, then $g$ maps $O(F(X))\subseteq O(X)$ onto $O(X)$. A finite set has no proper subset that maps onto it, so $g$ is a bijection of $O(X)$, and equal earlier readings give equal later ones. This lies outside $\mathcal A$. It is recorded because #376 concerns finite objects, but it needs a total $F$, and the RCDS-013 step for a fixed token is not total.
+
+### Claim-by-claim table
+
+*Reproduction* means that a source states it, up to notation. *Direct consequence* means a few lines from a stated result. *Unverified candidate* would mean a claim with no source and no such short argument.
+
+| Claim | Classification | Source and locator | Hypotheses there | Difference or gap |
+| --- | --- | --- | --- | --- |
+| US1, what equal inputs and equal successors force | Direct consequence | None needed: both maps are functions | None | None |
+| US5 for readings, only the difference matters | Reproduction | UR1, Lemma 6.1.5, p. 264; also RCDS-006 P1 | Linear system | Source is cumulative over a time interval; the step for one reading is the same |
+| US5 for successors | Direct consequence | Linearity of $F$ | None | None |
+| US2.1, no distinction appears | Reproduction for the condition; direct consequence for the wording | UR4, Exercise 25, p. 67, and Exercise 38, p. 142; UR5, p. 4; UR7, Definition 2, p. 380 | $W$ finite-dimensional; differential equations; finite machines | UL2 closes the gap for infinite-dimensional $W$ |
+| US2.2, the earlier reading is recoverable from the later one | Direct consequence | UR4, Exercise 25, p. 67; same condition as UR2 (iii), p. 3 | $W$ finite-dimensional | As above. No checked source discusses recovering an *earlier output* from one *later output* as a question of its own |
+| US2.3 and US2.4, recovery of the input | Reproduction | RCDS-006 P1; UR2, Definition 2, p. 2, with times $\{1\}$ and $\{0,1\}$ | Finitely many real outputs in UR2 | P1 has no such limit |
+| US2.5, recovery of the successor | Direct consequence | UR4, Exercise 21, p. 67 (UL4) | $V$ finite-dimensional | None |
+| US3, order of strength | Direct consequence | Composition of functions; Phase E5, IR1 | None | None |
+| US4, both readings as one family | Duplicate | RCDS-006 D2 and D3 | None | None |
+| UL3, no loss implies no gain | Direct consequence | UR4, 3.21, and Exercise 23, p. 67 | $V$ finite-dimensional | Statement not located in the passages checked. This is no evidence of novelty |
+| Merged against masked successors | Direct consequence | UR4, Exercise 21, p. 67 (UL4) | $V$ finite-dimensional | The two words are local. The split of $L$ is the textbook one |
+| One update against sequences | Reproduction | UR1, Lemma 6.2.1, p. 269, and Corollary 6.2.4(a), p. 271 | Discrete-time linear system | A disappearing distinction has no counterpart there, because readings accumulate |
+| Which cases occur for distinct inputs | Not examined | None | None | Belongs to #375. By UL1 it asks only which pairs of kernels occur |
+
+**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. Locators have not been confirmed by the maintainer.
+
+### Selection gate
+
+One target was considered.
+
+**UT1, kernel comparison under one update.** For every instance in $\mathcal A$: state UL1 to UL4 with full proofs, and give exact witnesses for each relation between $K$ and $L$ that occurs.
+
+| Test | Finding |
+| --- | --- |
+| Is it bounded and exact? | Yes |
+| Is it already covered? | Mostly. Each part is a duplicate, a textbook fact or a few lines from one |
+| Would a proof attempt settle anything open? | No. The arguments above already show the route, and none is in doubt |
+| Would review add something? | Little. A reviewer would be checking textbook exercises, while [#89](https://github.com/cdcavell/RCDS/issues/89) still waits for its first review |
+| What value would a separate reproduction have? | Expository. UL3 corrects a natural expectation: an update cannot make some distinctions visible without hiding others. Worked witnesses would make that easy to teach |
+
+If the maintainer nevertheless selects UT1, these are its obligations and what would refute them.
+
+| Obligation | Refuted or stopped by |
+| --- | --- |
+| O1. UL1 and UL2 for every instance, including an empty or infinite family and infinite-dimensional codomains | An instance and pair whose case differs from UL1, or an invariant $K$ with a pair in UC2 |
+| O2. UL3 for every instance | One instance with $L\subsetneq K$, or with a pair in UC2 and none in UC3 |
+| O3. UL4 for every instance | One instance where the dimensions differ, or a masked pair with $K\cap F(V)=\{0\}$ |
+| O4. Exact hand witnesses for $K=L$, $K\subsetneq L$ and incomparable kernels, or a proof that one cannot occur | A witness whose four readings, computed directly, do not give the claimed case |
+| O5. Source mapping, with the originals behind UR5 and UR7 opened | A source that states the whole comparison. UT1 would then be a plain reproduction of it |
+
+### Recommendation of Phase B
+
+**C0, no suitable bounded target, for the RCDS-006 expansion.** The question of #372 is well posed, and the audit answers it in outline by standard means. Reasons:
+
+1. No unverified candidate is left. #375 would write out textbook arguments.
+2. The strongest statement, UL3, takes three sentences and depends on nothing specific to RCDS.
+3. The part shared with RCDS-006 is already under review #89, which this work should not compete with.
+
+This is a recommendation by the drafting assistant, not a decision. It does not say that the question is worthless or that the claims are false, and an unsuccessful search shows nothing about novelty.
+
+*Alternatives.* **Revise/defer** keeps the expansion open for a changed question, for example updates that are only partly defined, or observations with a tolerance, where UL3 may fail or need new hypotheses. Neither was examined. **Select UT1** would authorize the expository reproduction above as the target of #375, without activating it.
+
+### Decision requested on #374
+
+**Pending.** The maintainer has not yet chosen between C0, Revise/defer and UT1. Nothing below #374 starts before that choice is recorded here. The choice decides what #375 can be. #376 and #377 need their own instruction in every case.
+
+### Acceptance items of #374
+
+| Item | Answer |
+| --- | --- |
+| Audit against #82 and #324 | [Repository records checked first](#repository-records-checked-first) |
+| Primary literature on linear observability, invariant subspaces, quotient maps and recovery by factorization | [Search log](#search-log), UR1 to UR7. Several are textbooks or secondary for older results, as marked |
+| One update compared with observation sequences | [What the sources state](#what-the-sources-state), rows UR1 and UR2 |
+| Whether the claims follow immediately from existing results | Yes: [UL1 to UL4](#why-the-claims-are-direct-consequences) |
+| Search log and claim-by-claim table with editions, locators, hypotheses, differences and gaps | [Search log](#search-log), [Claim-by-claim table](#claim-by-claim-table) |
+| Reproduction, direct consequence and unverified candidate kept apart | Same table; no unverified candidate found |
+| Reasoned recommendation, with obligations and falsifiers for a target | [Selection gate](#selection-gate), [Recommendation](#recommendation-of-phase-b) |
+| Value of a separate reproduction, or closure | [Selection gate](#selection-gate): expository value only; closure recommended |
+| Stop before derivation pending a recorded decision | Met. No obligation is discharged, no witness is given and #375 is not started |
+
+### State after Phase B
+
+RCDS-006 stays **Active** and open for independent review. Its record, its review packet, P1 to P3 and review #89 with its original scope are unchanged, and so is C0 for the RCDS-013 expansion. No target is selected, nothing is activated, and there is no code apart from a site regression test, no computation, no publication and no outreach. #372, #375, #376 and #377 stay open.
+
 ## Revision and attribution
 
 2026-12-26 — Phase A drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #373, whose text OpenAI Codex drafted at the maintainer's request. The arguments were worked by hand and no computation was run. This is not independent human review.
@@ -217,5 +393,7 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 2026-12-26 — A review of PR 378 prepared with Meta AI and posted by the maintainer asked for corrections, which Claude checked against #373 and the pinned files and applied. Occurrence claims are limited to distinct inputs, because equal inputs force UC1. Recovery statements name their setting, UD2 states its codomains, and the provenance of the comparisons is explicit. Two points differ from the review: RH2 is labeled as a Phase E3 item, and the kernel formulation is left to #374 instead of being argued. No statement US1 to US5, scope boundary or status was changed beyond this wording. This is not independent human review.
 
 2026-12-26 — OpenAI Codex (AI) reviewed PR #378 and corrected the composite-map wording, the distinction between constant and injective updates, the inputs supplied to the analyst and the comparison with E5 Q4. This supersedes the earlier wording and withdraws the zero-update example from Phase A to keep distinct-input cases with #375. No change to US1–US5 or review scope.
+
+2026-12-26 — Phase B drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #374, whose text OpenAI Codex drafted at the maintainer's request. Sources were read as marked in the register, the arguments were worked by hand and no computation was run. No text of Phase A was changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

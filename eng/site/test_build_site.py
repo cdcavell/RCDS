@@ -4285,6 +4285,29 @@ class Rcds006ExpansionTests(unittest.TestCase):
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-006-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_phase_b(self) -> None:
+        """Issue #374: audit and recommendation only; claims classified, sources registered, no derivation started."""
+        page = "docs/rcds-006-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        phase = source.split("\n## Phase B: ", 1)[1].split("\n## Revision and attribution", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**No unverified candidate remains.**",
+                       "They discharge no obligation of #375, which has not been started, and they give no witness",
+                       "This is no evidence of novelty", "This is a recommendation by the drafting assistant, not a decision",
+                       "review #89 with its original scope are unchanged"):
+            self.assertIn(phrase, phase)
+        for label, count, pattern in (("UR", 7, r"^\| (UR\d+) \|"), ("UL", 4, r"^\*\*(UL\d+), "),
+                                      ("O", 5, r"^\| (O\d+)\. ")):
+            self.assertEqual([f"{label}{n}" for n in range(1, count + 1)], re.findall(pattern, phase, re.M))
+        bib = (self.repo / "literature" / "bibliography.bib").read_text(encoding="utf-8")
+        keys = set(re.findall(r"\[@([a-z0-9]+)\]", phase))
+        self.assertEqual(7, len(keys))
+        for key in keys:
+            self.assertIn(f"{{{key},", bib)
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-b-",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
