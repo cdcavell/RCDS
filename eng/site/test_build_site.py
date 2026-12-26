@@ -4359,6 +4359,32 @@ class Rcds006ExpansionTests(unittest.TestCase):
             self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-e-",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
+    def test_phase_d_and_closing_review(self) -> None:
+        """Issues #376 and #372: one finite example, a partial analogy, and a disposition for every phase."""
+        page = "docs/rcds-006-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        phase, review = source.split("\n## Phase D: ", 1)[1].split("\n## Closing review of parent issue #372", 1)
+        review = review.split("\n## Revision and attribution", 1)[0]
+        for phrase in ("**Planning only; not independently reviewed.**", "**Recommended outcome: partial analogy.**",
+                       "It was made with knowledge of its outcome", "C0 stands for both expansions",
+                       "**Drafting check, not evidence.**", "No novelty is claimed"):
+            self.assertIn(phrase, phase)
+        self.assertEqual([f"UF{n}" for n in range(1, 5)], re.findall(r"^\*\*(UF\d+), ", phase, re.M))
+        # The five admissible starts with their earlier and later readings. This compares text, not mathematics.
+        rows = re.findall(r"^\| \$S_(\d)=.*?\| (\d) \| .* \| (\d) \|$", phase, re.M)
+        self.assertEqual([("1", "1", "0"), ("2", "2", "1"), ("3", "2", "1"), ("4", "2", "2"), ("5", "2", "2")], rows)
+        self.assertEqual(["A, #373", "B, #374", "C, #375", "D, #376", "E, #377"],
+                         re.findall(r"^\| Phase ([A-E], #37\d) \|", review, re.M))
+        for phrase in ("**Planning only; not independently reviewed.**", "**Met, with a deviation**",
+                       "Close #372 at C0", "That is the maintainer's decision, and this review does not make it"):
+            self.assertIn(phrase, review)
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            text = (self.out / path).read_text(encoding="utf-8")
+            for anchor in ("phase-d-one-rcds-013-example-under-the-fixed-reading-question-issue-376",
+                           "closing-review-of-parent-issue-372"):
+                self.assertIn(f"rcds-006-expansion-preliminary-definitions.html#{anchor}", text, path)
+
 
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
