@@ -4289,14 +4289,15 @@ class Rcds006ExpansionTests(unittest.TestCase):
         """Issue #374: audit and recommendation only; claims classified, sources registered, no derivation started."""
         page = "docs/rcds-006-expansion-preliminary-definitions"
         source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
-        phase = source.split("\n## Phase B: ", 1)[1].split("\n## Revision and attribution", 1)[0]
+        phase = source.split("\n## Phase B: ", 1)[1].split("\n## Phase E: ", 1)[0]
         for phrase in ("**Planning only; not independently reviewed.**", "**No unverified candidate remains.**",
                        "They discharge no obligation of #375, which has not been started, and they give no witness",
                        "This is no evidence of novelty", "This is a recommendation by the drafting assistant, not a decision",
                        "the maintainer chose **“C0: no suitable target”**", "| UT1 | Considered and not selected |",
+                       "#374: Record C0, subject to verification of the source locators.",
                        "review #89 with its original scope are unchanged"):
             self.assertIn(phrase, phase)
-        for label, count, pattern in (("UR", 7, r"^\| (UR\d+) \|"), ("UL", 4, r"^\*\*(UL\d+), "),
+        for label, count, pattern in (("UR", 7, r"^\| (UR\d+) \|.*\[@"), ("UL", 4, r"^\*\*(UL\d+), "),
                                       ("O", 5, r"^\| (O\d+)\. ")):
             self.assertEqual([f"{label}{n}" for n in range(1, count + 1)], re.findall(pattern, phase, re.M))
         bib = (self.repo / "literature" / "bibliography.bib").read_text(encoding="utf-8")
@@ -4307,6 +4308,24 @@ class Rcds006ExpansionTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, f"{page}.html")
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-b-",
+                          (self.out / path).read_text(encoding="utf-8"), path)
+
+    def test_phase_e(self) -> None:
+        """Issue #377: every phase has a disposition; C0 stays conditional and the missing witness is stated."""
+        page = "docs/rcds-006-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        phase = source.split("\n## Phase E: ", 1)[1].split("\n## Revision and attribution", 1)[0]
+        self.assertEqual(["A", "B", "C", "D", "E"], re.findall(r"^\| ([A-E]), \[#37\d\]", phase, re.M))
+        for phrase in ("**Planning only; not independently reviewed.**",
+                       "**No example with distinct inputs was recorded**",
+                       "**C0, subject to locator verification.** No target selected, nothing activated, no accepted finding",
+                       "Deferred and retained", "No decision on closing #372 has been given"):
+            self.assertIn(phrase, phase)
+        locators = source.split("\n### Locators to verify", 1)[1].split("\n### ", 1)[0]
+        self.assertEqual([f"UR{n}" for n in range(1, 8)], re.findall(r"^\| (UR\d) \|", locators, re.M))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-e-",
                           (self.out / path).read_text(encoding="utf-8"), path)
 
 

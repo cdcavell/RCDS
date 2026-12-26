@@ -15,7 +15,9 @@
 
 No witness for distinct inputs is given and no case with distinct inputs is claimed to occur. UC1 and merged successors for equal inputs are forced by the definitions and are not evidence that a distinction appears or disappears. No target is selected, nothing is activated, and #374 to #377 are not authorized.
 
-**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374).
+**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374), subject to verification of the source locators.
+
+**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
 
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
@@ -223,7 +225,7 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 - **“No distinction disappears” is stronger than it looks.** In the admissible class it forces $K=L$, so nothing appears either. Hence, if one pair gains a distinction, some other pair loses one. This is a dimension count (UL3). The sentence itself was not found in the passages checked.
 - **One update against sequences.** Observability compares readings accumulated over several updates, so there a distinction is never lost. The later reading alone is the special case of sampling the output once.
 - **No unverified candidate remains.** Every claim is a duplicate, an established result under a change of notation, or a direct consequence.
-- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374).
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374), subject to verification of the source locators.
 
 ### Repository records checked first
 
@@ -252,10 +254,10 @@ The search was bounded to the three routes named in #374. All of it was done on 
 
 | ID | Source and version | Checked here | Reading and limits |
 | --- | --- | --- | --- |
-| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [hosted copy](https://faculty.cst.temple.edu/~seibold/teaching/2023_8200/Sontag_MathematicalControlTheory_1998) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), pp. 270–271 | Direct, rendered pages 262, 264 and 268–271. The proof of Lemma 6.2.1 was only partly in view |
+| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [hosted copy](https://faculty.cst.temple.edu/~seibold/teaching/2023_8200/Sontag_MathematicalControlTheory_1998) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), pp. 270–271 | Direct, rendered pages 262, 264 and 268–271. Only the proof of Lemma 6.2.1 was also read |
 | UR2 | Krauss, Lopez and Müller [@krauss2025samplebased], [arXiv:2506.23744v1](https://arxiv.org/abs/2506.23744v1) | (1), Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii) and Theorem 2, p. 3 | Direct, extracted text. Not compared with the journal printing |
 | UR3 | Fernando [@fernando2026functional], [arXiv:2609.37992v3](https://arxiv.org/abs/2609.37992v3) | §II-B, p. 2: functional observability as a kernel inclusion | Direct, extracted text. Preprint; it reports the criterion from earlier work, which was not opened |
-| UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. Definition of an invariant subspace, p. 133, and 3.21 read in the PDF dated 13 December 2025 | Direct. The first four on rendered pages, the last two in extracted text. The exercises are stated without solutions |
+| UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. 3.21, p. 62. Definition of an invariant subspace, p. 133, read in the PDF dated 13 December 2025 | Direct. All on rendered pages except p. 133, which was read in extracted text. The exercises are stated without solutions |
 | UR5 | Ovchinnikov, Pérez Verona, Pogudin and Tribastone [@ovchinnikov2021clue], [arXiv:2004.11961v2](https://arxiv.org/abs/2004.11961v2) | Definition 1, p. 3; the criterion attributed to Li and Rabitz (1989), p. 4; Proposition II.1, p. 20 of the PDF | Direct, extracted text. Differential equations, not a discrete update |
 | UR6 | Horstmeyer and Atay [@horstmeyer2016lumpability], [arXiv:1607.01237v2](https://arxiv.org/abs/1607.01237v2) | §1, pp. 2–3: history, linear difference equations, link to observability | Direct, extracted text. Secondary for the works it reports |
 | UR7 | Novanský [@novansky1967partition], [publisher PDF](https://www.kybernetika.cz/content/1967/4/377/paper.pdf) | §3, pp. 379–380: Definition 2 of a partition pair, attributed there to Stearns and Hartmanis | Direct, rendered pages. Secondary for the original definition |
@@ -368,17 +370,40 @@ This is a recommendation by the drafting assistant, not a decision. It does not 
 
 **Decision, 2026-12-26.** Asked to choose between C0, Revise/defer and UT1, the maintainer chose **“C0: no suitable target”**. The choice was made on a decision card in the project thread, whose wording the drafting assistant wrote. It is recorded here apart from the recommendation.
 
+Later the same day the maintainer gave these dispositions, quoted in full:
+
+> - #374: Record C0, subject to verification of the source locators.
+> - #375: Close as inapplicable following the C0 decision.
+> - #376: Retain for a separately authorized, bounded comparison with RCDS-013, if it can establish a meaningful correspondence or limitation.
+> - #377: Complete the evidence reconciliation and record the final disposition.
+
 | Item | Disposition |
 | --- | --- |
-| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0: no target selected, nothing activated |
+| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0, subject to verification of the [source locators](#locators-to-verify): no target selected, nothing activated |
 | UT1 | Considered and not selected |
 | US1 to US5 and UL1 to UL4 | Local planning arguments; not independently reviewed and not accepted results |
-| [#375](https://github.com/cdcavell/RCDS/issues/375) | Inapplicable, because it needs a selected target. Whether to close it is the maintainer's choice |
-| [#376](https://github.com/cdcavell/RCDS/issues/376) | Not started. It depends on #375 or on an explicit decision to skip it, and needs separate instruction |
-| [#377](https://github.com/cdcavell/RCDS/issues/377) | Not started. It needs separate instruction |
+| [#375](https://github.com/cdcavell/RCDS/issues/375) | Inapplicable, because it needs a selected target. Closed at the maintainer's instruction |
+| [#376](https://github.com/cdcavell/RCDS/issues/376) | Retained, not started. It needs separate authorization |
+| [#377](https://github.com/cdcavell/RCDS/issues/377) | Instructed; see [Phase E](#phase-e-evidence-reconciliation-and-final-disposition-issue-377) |
 | RCDS-006 | Unchanged: Active, open for independent review under [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope |
 
 C0 applies to the question, class and sources considered here. It does not show that no target exists. Reopening needs the maintainer's instruction.
+
+### Locators to verify
+
+C0 is subject to this check. The assistant's column records a check by the AI that drafted the audit, partly repeated after the decision. It is not the verification that the maintainer asked for.
+
+| Source | Locators | Assistant's check | Maintainer |
+| --- | --- | --- | --- |
+| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full | Pending |
+| UR2 | Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii), Theorem 2, p. 3 | Found in extracted text | Pending |
+| UR3 | §II-B, p. 2, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text | Pending |
+| UR4 | 3.21, p. 62; Exercises 21, 23 and 25 of 3B, p. 67; Exercise 38 of 5A, p. 142; definition of an invariant subspace, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Pending |
+| UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20 | Found in extracted text | Pending |
+| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text | Pending |
+| UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Pending |
+
+If a locator turns out to be wrong, it is corrected here and the rows of the [claim table](#claim-by-claim-table) that use it are looked at again. UL1 to UL4 rest on their own short arguments, UR4 and Phase A, so an error in UR4 matters most.
 
 ### Acceptance items of #374
 
@@ -396,7 +421,100 @@ C0 applies to the question, class and sources considered here. It does not show 
 
 ### State after Phase B
 
-RCDS-006 stays **Active** and open for independent review. Its record, its review packet, P1 to P3 and review #89 with its original scope are unchanged, and so is C0 for the RCDS-013 expansion. No target is selected, nothing is activated, and there is no code apart from a site regression test, no computation, no publication and no outreach. #372, #375, #376 and #377 stay open.
+RCDS-006 stays **Active** and open for independent review. Its record, its review packet, P1 to P3 and review #89 with its original scope are unchanged, and so is C0 for the RCDS-013 expansion. No target is selected, nothing is activated, and there is no code apart from a site regression test, no computation, no publication and no outreach. The later state of #372 and #375 to #377 is in [Phase E](#phase-e-evidence-reconciliation-and-final-disposition-issue-377).
+
+## Phase E: evidence reconciliation and final disposition (issue #377)
+
+**Date:** 2026-12-26. **Planning only; not independently reviewed.** The maintainer instructed work on [#377](https://github.com/cdcavell/RCDS/issues/377) together with the [dispositions of #374 to #376](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374). This section adds no definition, argument, witness, source or computation.
+
+**Result in brief.**
+
+- The expansion ends at **C0, no suitable bounded target**, subject to the maintainer's verification of the [source locators](#locators-to-verify).
+- The conditions for a distinction to appear or disappear are stated and follow from textbook linear algebra. **No example with distinct inputs was recorded**, because that belonged to #375, which is closed.
+- One phase is retained: [#376](https://github.com/cdcavell/RCDS/issues/376), a possible comparison with RCDS-013. It is not authorized or started, so parent [#372](https://github.com/cdcavell/RCDS/issues/372) stays open.
+
+### Phases
+
+| Phase | Disposition | Evidence or reason |
+| --- | --- | --- |
+| A, [#373](https://github.com/cdcavell/RCDS/issues/373) | Completed | [Definitions](#definitions), [four cases](#the-four-cases); merged in [PR #378](https://github.com/cdcavell/RCDS/pull/378) |
+| B, [#374](https://github.com/cdcavell/RCDS/issues/374) | Completed with C0, subject to locator verification | [Phase B](#phase-b-prior-work-audit-and-selection-gate-issue-374) and the [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) |
+| C, [#375](https://github.com/cdcavell/RCDS/issues/375) | Closed as inapplicable, not carried out | It needs a selected target, and C0 leaves none |
+| D, [#376](https://github.com/cdcavell/RCDS/issues/376) | Deferred and retained | Needs a separate authorization; see [What #376 would have to show](#what-376-would-have-to-show) |
+| E, [#377](https://github.com/cdcavell/RCDS/issues/377) | This section | [Acceptance items](#acceptance-items-of-377) |
+
+### Evidence table
+
+All rows assume UD1 to UD8: $V$ finite-dimensional, one linear $O$ used at both stages, and one known, total linear $F$. $K=\ker O$, $L=\ker(O\circ F)$ and $d=x-y$. No row has been independently reviewed, and no counterexample was found or recorded.
+
+| Question | Answer | Argument | Source | Remaining gap |
+| --- | --- | --- | --- | --- |
+| When does an update make two inputs with equal readings distinguishable? | When $d\in K\setminus L$ (UC2) | US5, UL1 | UR1, Lemma 6.1.5; RCDS-006 P1 | No example recorded |
+| When does a visible difference disappear? | When $d\in L\setminus K$ (UC3) | US5, UL1 | None checked for loss under a later reading alone | No example recorded |
+| If it disappears, did the successors coincide or did the reading hide a difference? | They coincide when $d\in\ker F$. Otherwise the reading hides a difference | UD7, UL1, UL4 | UR4, Exercise 21 of 3B | No example recorded |
+| When does no distinction ever appear? | Exactly when $F(K)\subseteq K$ | US2.1, UL2 | UR4, Exercises 25 of 3B and 38 of 5A; UR5; UR7 | None beyond review |
+| When does no distinction ever disappear? | Exactly when $L\subseteq K$. Then $K=L$ | US2.2, UL2, UL3 | UR4, 3.21 and Exercises 23 and 25 of 3B; condition (iii) of UR2 | The statement of UL3 was not located in the passages checked |
+| Do more updates add something? | Not if the first one added nothing for any pair | None made here | UR1, Lemma 6.2.1 | Quoted for the linear case without input |
+| Is this already in Phase E5 (#324)? | In part: the recovery criterion and the comparison of finer with coarser readings | [Phase A comparison](#rcds-013-phase-e5-324) | Repository records | A worked correspondence would belong to #376 |
+
+### One pair against uniform recovery
+
+| What is known | What it shows about the pair | What it shows for every input |
+| --- | --- | --- |
+| Equal earlier and different later readings (UC2) | The inputs differ, and their difference was there from the start | The later reading is not a function of the earlier one. The input is not recoverable from the earlier reading |
+| Different earlier and equal later readings (UC3) | The inputs differ. Whether the successors do is not shown by the readings | Neither the earlier reading nor the input is recoverable from the later one alone |
+| Different later readings for one pair | The inputs and the successors differ | Nothing about recovery. One good pair establishes no guarantee |
+| $K\cap L=\{0\}$ | Every pair of distinct inputs is told apart at some stage | The input is recoverable from both readings together (UA2). It need not be from the later one alone |
+| $L=\{0\}$ | Every pair of distinct inputs is told apart by the later reading | The input is recoverable from the later reading alone (UA1) |
+
+### What depended on the conventions
+
+| Convention | What depends on it |
+| --- | --- |
+| The same $O$ before and after, and $F$ from $V$ to $V$ | The question itself, and UL3, which uses $O(F(V))\subseteq O(V)$. With a second observation rule UL3 does not follow |
+| $O$ is the whole family | Which differences count as visible |
+| Exact equality of readings | All four cases. Nothing is said about readings that are close |
+| $O$ and $F$ linear | The kernel form. US1 to US3 need only functions |
+| $V$ finite-dimensional | UL3, UL4 and the linear decoder in UL2, as argued here |
+| $F$ total and known | The four cases. A partial or unknown update would need new definitions |
+| Later reading only, or both readings (UA1, UA2) | Every recovery statement about the input |
+
+“Earlier” and “later” name positions before and after $F$. No physical time, observer or awareness follows.
+
+### What #376 would have to show
+
+The maintainer retained #376 for a bounded comparison with RCDS-013, to be authorized separately, *if it can establish a meaningful correspondence or limitation*. From the evidence so far, these points would decide that. None was examined here.
+
+- Two starting orders must admit the **same** token under one existing rule, with one existing summary defined before and after. The step for a fixed token is not total, so the admissible pairs would have to be stated first.
+- The result must say more than Phase E5 already does, for example by showing where UL3 or its [finite counterpart](#why-the-claims-are-direct-consequences) fails because the step is partial.
+- If neither holds, the outcome is a documented mismatch, which #376 accepts. No linear result may be carried over without its own argument.
+
+### Recommendation of Phase E
+
+Close the expansion at C0 once the locators are verified. No separate review is recommended: the arguments are short and textbook, and review [#89](https://github.com/cdcavell/RCDS/issues/89) has priority. Parent #372 can close when #376 is either carried out or dropped.
+
+### Final disposition by the maintainer
+
+On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) quoted under Phase B. In short: C0 subject to verification of the source locators, #375 closed, #376 retained, and #377 to record the result. No decision on closing #372 has been given.
+
+| Item | Final state |
+| --- | --- |
+| RCDS-006 expansion | **C0, subject to locator verification.** No target selected, nothing activated, no accepted finding |
+| RCDS-006 | Unchanged: Active. Its record, review packet and review #89 with its original scope are untouched |
+| RCDS-013 and its expansion | Unchanged: Revise/defer, and C0 for its expansion. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open and pinned to its packet |
+| Still open | Locator verification; #376; #372 |
+
+### Acceptance items of #377
+
+| Item | Answer |
+| --- | --- |
+| Dispositions of A to D, including skipped phases | [Phases](#phases) |
+| Table linking questions to assumptions, sources, arguments, counterexamples, gaps and review status | [Evidence table](#evidence-table) |
+| What a later reading reveals about a pair apart from uniform recovery | [One pair against uniform recovery](#one-pair-against-uniform-recovery) |
+| What depended on the observation convention | [What depended on the conventions](#what-depended-on-the-conventions) |
+| Recommendation apart from the maintainer's decision | [Recommendation](#recommendation-of-phase-e), [Final disposition](#final-disposition-by-the-maintainer) |
+| Status references reconciled within scope; history, #89 and #315 preserved | `RESEARCH_STATUS.md` and `CHANGELOG.md` only. The site homepage, README, preprint and laboratory do not mention this expansion and were not changed |
+| Every phase has evidence or a reason; no claim outruns its classification | [Phases](#phases); the [claim table](#claim-by-claim-table) of Phase B is unchanged |
 
 ## Revision and attribution
 
@@ -409,5 +527,7 @@ RCDS-006 stays **Active** and open for independent review. Its record, its revie
 2026-12-26 — Phase B drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #374, whose text OpenAI Codex drafted at the maintainer's request. Sources were read as marked in the register, the arguments were worked by hand and no computation was run. No text of Phase A was changed. This is not independent human review.
 
 2026-12-26 — The maintainer's choice of C0 was recorded with AI assistance (Anthropic Claude, Claude Code). The audit and the recommendation were not changed. This is not independent human review.
+
+2026-12-26 — The maintainer's dispositions of #374 to #377 were recorded and Phase E was drafted with AI assistance (Anthropic Claude, Claude Code). Part of the source locators were read a second time, and the register entries for UR1 and UR4 were updated to match. This is neither the maintainer's verification nor independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
