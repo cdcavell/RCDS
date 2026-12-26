@@ -1,5 +1,5 @@
 # RCDS .NET formatting and analyzer baseline.
-# Inherited from the NetCoreApplicationTemplate (NCAT) v2.11.17 scaffold; only
+# Inherited from the NetCoreApplicationTemplate (NCAT) v2.11.19 scaffold; only
 # this header differs from the pristine copy on the ncat-baseline branch.
 #
 # When ncat-baseline is refreshed, adopt NCAT's rule changes and keep this

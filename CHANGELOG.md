@@ -8,6 +8,14 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Changed
+
+- Refreshed the inherited scaffold from NCAT v2.11.17 to [v2.11.19](https://github.com/cdcavell/RCDS/tree/ncat/v2.11.19) (baseline PR #366). Integrated with OpenAI Codex assistance.
+
+### Dependencies
+
+- Pinned ICU (`72.1.0.3-3.azl3`) and Kerberos (`1.21.3-9.azl3`) in the Azure Linux runtime image.
+
 ## [0.0.0-alpha-15] - 2026-12-25
 
 This release records the RCDS-004 expansion on what causal order determines about spacetime geometry. It includes living preprint revision 28, updated site summaries and a laboratory comparison of two chains with different durations. RB5 is selected but inactive. The expansion adds no independently reviewed finding.
