@@ -6,20 +6,20 @@
 
 **Outcome in brief.**
 
-- The question can be typed with RCDS-006 D1–D5 and one added object, a known linear map $F:V\to V$. It needs no hidden label, no change of observation rule and no choice of successor, so the stop condition of #373 is not met.
+- The question can be typed with RCDS-006 D1–D5, one added mathematical object, a known linear map $F:V\to V$, and the local conventions defined below. It needs no hidden label, no change of observation rule and no choice of successor, so the stop condition of #373 is not met.
 - Every pair of inputs falls in exactly one of [four cases](#the-four-cases). When the later readings agree, the definitions keep apart *merged* successors and *masked* ones, which still differ.
-- Statements about one pair and guarantees for every pair are kept apart. Each guarantee considered here says that certain kinds of pair do not occur.
-- **Overlap with #82.** Keeping both readings is itself a joint observation of the kind RCDS-006 already covers.
-- **Overlap with #324.** The recovery criterion and the comparison of finer with coarser readings are the same. Sorting pairs of inputs under one fixed update was not found there.
+- Statements about one pair and guarantees for every pair are kept apart. Each guarantee in US2 says that certain kinds of pair do not occur.
+- **Overlap with the RCDS-006 record, reproduced under #82.** Keeping both readings is itself a joint observation of the kind RCDS-006 already covers.
+- **Overlap with Phase E5, #324.** The recovery criterion and the comparison of finer with coarser readings are the same in form. Sorting pairs of inputs under one fixed update was not found in the Phase E5 record read at the pinned commit.
 - **Concern for #374.** By linearity the whole classification depends only on the difference of the two inputs. The question may therefore reduce to standard linear algebra.
 
-No witness is given and no case is claimed to occur. No target is selected, nothing is activated, and #374 to #377 are not authorized.
+No witness for distinct inputs is given and no case with distinct inputs is claimed to occur. UC1 and merged successors for equal inputs are forced by the definitions and are not evidence that a distinction appears or disappears. No target is selected, nothing is activated, and #374 to #377 are not authorized.
 
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
-**Labels.** Phases A to E are issues #373 to #377. They are not the review scopes A–D of #89. New labels are UD (definitions), UC (cases), US (local statements) and UA (access settings). D1–D5 and P1–P3 are those of the RCDS-006 record. RCDS-013 items are cited as 013-D7 and so on.
+**Labels.** Phases A to E are issues #373 to #377. They are not the review scopes A–D of #89. New labels are UD (definitions), UC (cases), US (local statements) and UA (access settings). D1–D5 and P1–P3 are those of the RCDS-006 record. RCDS-013 items are cited as 013-D7 and so on. IR1 and Q4 are Phase E5 labels, RH2 is a Phase E3 label quoted in Phase E5, and X6 is a Phase 0E label.
 
-**Evidence boundary.** Repository records are read at commit [1e47dd2](https://github.com/cdcavell/RCDS/tree/1e47dd2d37afa36eda94a83b841dc06c52a378e6). No external source was searched or opened, and no computation was run. The arguments are elementary and were worked by hand. No novelty is claimed.
+**Evidence boundary.** Repository records used for the comparisons are read at commit [1e47dd2](https://github.com/cdcavell/RCDS/tree/1e47dd2d37afa36eda94a83b841dc06c52a378e6). The issue texts of #372 to #374 supply the question, acceptance items, stop conditions and literature prompt. No external literature source was searched or opened, and no computation was run. The arguments are elementary and were worked by hand. No novelty is claimed.
 
 ## Definitions
 
@@ -28,7 +28,7 @@ Each definition is a choice made for this record. The admissible class is fixed 
 | ID | Object | Definition | Origin |
 | --- | --- | --- | --- |
 | UD1 | Input space | $V$, a finite-dimensional real vector space, with $V=\{0\}$ allowed | [D1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/investigations/RCDS-006.md?plain=1#L22) |
-| UD2 | Observation | $O=T_I:V\to W$ with $W=\prod_{i\in I}W_i$, the joint map of the **whole** given family $(T_i)_{i\in I}$ of total linear maps. $I$ may be empty or infinite | [D2, D3](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/investigations/RCDS-006.md?plain=1#L23-L24) |
+| UD2 | Observation | $O=T_I:V\to W$ with $W=\prod_{i\in I}W_i$, the joint map of the **whole** given family $(T_i)_{i\in I}$. $I$ is an index set, possibly empty or infinite, and each $T_i:V\to W_i$ is a total linear map into a real vector space $W_i$ | [D2, D3](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/investigations/RCDS-006.md?plain=1#L23-L24) |
 | UD3 | Update | $F:V\to V$, one total linear map. It need not be invertible, and no relation between $F$ and $O$ is assumed | New |
 | UD4 | Instance and admissible class | An instance is $M=(V,(T_i)_{i\in I},F)$. The class $\mathcal A$ contains **every** instance allowed by UD1 to UD3. A pair is any $(x,y)\in V\times V$, with $x=y$ allowed | New |
 | UD5 | Readings and successor | The *successor* of $x$ is $F(x)$. The *earlier reading* is $O(x)$. The *later reading* is $O(F(x))$ | New |
@@ -60,7 +60,7 @@ For one instance and one pair $(x,y)$, exactly one row applies.
 | **UC3** | $O(x)\ne O(y)$ | $O(F(x))=O(F(y))$ | A distinction **disappears** | $x\ne y$. The successors may be merged or masked |
 | **UC4** | $O(x)\ne O(y)$ | $O(F(x))\ne O(F(y))$ | Distinguished at both stages | $x\ne y$ and $F(x)\ne F(y)$ |
 
-“May be” means only that the definitions do not exclude it. Which cases occur, and for which instances, is left to #375.
+“May be” means only that the definitions do not exclude it. Equal inputs always give UC1 with merged successors. Which cases occur for distinct inputs, and for which instances, is left to #375.
 
 **US1, what the definitions force.** Equal inputs are always in UC1. Equal successors always give equal later readings. So the entries in the last column hold.
 
@@ -73,23 +73,23 @@ In UC2 the difference between the inputs was there from the start. $F$ carries i
 | Notion | For one pair | As a guarantee for every pair in one instance |
 | --- | --- | --- |
 | Equality of successors | $F(x)=F(y)$ | $F$ is constant, hence $F=0$. The useful guarantee is the converse one: $F$ is injective, so that only equal inputs merge |
-| Equality of readings | $O(x)=O(y)$, or $O(F(x))=O(F(y))$ | The reading is constant, hence zero |
-| Recovery of the earlier reading | Not defined for one pair. A pair in UC3 refutes it | $O$ is recoverable from $O\circ F$ |
-| Recovery of the input | Not defined for one pair. Two distinct inputs with equal supplied readings refute it | The identity on $V$ is recoverable from the supplied reading |
+| Equality of readings | $O(x)=O(y)$, or $O(F(x))=O(F(y))$ | $O$ is constant, hence $O=0$; or $O\circ F$ is constant, hence $O\circ F=0$. The latter does not imply the former: take $F=0$ and $O\ne0$ |
+| Recovery of the earlier reading from the later reading (UA1) | Not defined for one pair. A pair in UC3 refutes it | $O$ is recoverable from $O\circ F$ |
+| Recovery of the input from a named supplied reading (UA1 or UA2) | Not defined for one pair. Two distinct inputs with equal supplied readings refute it | The identity on $V$ is recoverable from the named reading |
 
-A single pair can refute a recovery claim. It cannot establish one.
+A single pair can refute a recovery claim. By itself, without exhaustiveness or other information about the instance, it cannot establish one. UA1 and UA2 are the access settings defined under [What is retained](#what-is-retained).
 
 **US2, guarantees as missing cases.** Fix an instance.
 
-1. The later reading is recoverable from the earlier one exactly when no pair is in UC2.
-2. The earlier reading is recoverable from the later one exactly when no pair is in UC3.
-3. The input is recoverable from the later reading alone exactly when every pair with $x\ne y$ is in UC2 or UC4.
-4. The input is recoverable from both readings together exactly when every pair with $x\ne y$ is outside UC1.
-5. The successor is recoverable from the later reading alone exactly when no pair is masked.
+1. The later reading is recoverable from the earlier one exactly when no pair is in UC2 (earlier-only converse guarantee; not a decoder setting in this phase).
+2. The earlier reading is recoverable from the later one exactly when no pair is in UC3 (UA1).
+3. The input is recoverable from the later reading alone exactly when every pair with $x\ne y$ is in UC2 or UC4 (UA1).
+4. The input is recoverable from both readings together exactly when every pair with $x\ne y$ is outside UC1 (UA2).
+5. The successor is recoverable from the later reading alone exactly when no pair is masked (UA1).
 
 *Argument.* Each line is UD8 with the target and the reading written out. For line 3, equal later readings must force $x=y$, and pairs with equal later readings are those in UC1 and UC3. For line 4, both readings agree exactly in UC1. For line 5, a pair with equal later readings and different successors is a masked pair by UD7. ∎
 
-**US3, order of strength.** If the input is recoverable from a reading, so is every function of the input, including its successor and its earlier reading. If the input is recoverable from the later reading alone, $F$ is injective, because merged successors have equal later readings. The converses are not claimed here.
+**US3, order of strength.** If the input is recoverable from a named reading, so is every function of the input, including its successor and its earlier reading. If the input is recoverable from the later reading alone (UA1), $F$ is injective, because merged successors have equal later readings. The converses are not claimed here.
 
 ### Quantifiers
 
@@ -109,7 +109,7 @@ Two access settings are declared. They are never mixed within one claim.
 - **UA1, later only.** The decoder receives $O(F(x))$ for one unknown input $x$.
 - **UA2, both retained.** The decoder receives the ordered pair $(O(x),O(F(x)))$ for one unknown input $x$.
 
-Every recovery claim must name its setting. The four cases are sorted by the analyst, who compares two inputs and sees all four readings.
+Every decoder claim must name its setting. US2, part 1, is the one recovery statement here that is not a decoder claim: its source is the earlier reading. The four cases are sorted by the analyst, who compares two inputs and sees all four readings.
 
 | Item | Analyst | UA1, later only | UA2, both retained |
 | --- | --- | --- | --- |
@@ -130,28 +130,28 @@ Index labels $i\in I$ are part of $O$ and are the same at both stages. They name
 
 ## Comparison with earlier work
 
-### RCDS-006 itself, #82
+### RCDS-006 record and reproduction #82
 
-**US4, keeping both readings is already an RCDS-006 family.** Take the maps $T_i$ and $T_i\circ F$ for all $i\in I$, indexed by two disjoint copies of $I$. All are total linear maps on $V$, so D2 holds. Their joint map sends $x$ to the two readings of UA2. Two inputs agree under it exactly when they are in UC1. The maps $T_i\circ F$ alone form a second such family, whose joint map is the reading of UA1.
+**US4, keeping both readings is already an RCDS-006 family.** Take the maps $T_i$ and $T_i\circ F$ for all $i\in I$, indexed by two disjoint copies of $I$. All are total linear maps on $V$, so D2 holds. Their joint map sends $x$ to the two readings of UA2, up to the canonical identification of the product over two disjoint copies of $I$ with $W\times W$. Two inputs agree under it exactly when they are in UC1. The maps $T_i\circ F$ alone form a second such family, whose joint map is the reading of UA1.
 
 *Argument.* A composite of linear maps is linear. Equality in a product is componentwise. ∎
 
-So [P1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/investigations/RCDS-006.md?plain=1#L132), which is provisional and under review #89, already gives the criterion for recovering the input in both settings. That part of the question is a duplicate. What #82 does not contain is a comparison of two such families, one before and one after $F$, or the distinction between merged and masked successors.
+So [P1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/investigations/RCDS-006.md?plain=1#L132), which is provisional and under review #89, already gives the criterion for recovering the input in both settings, because input recovery from a reading is equivalent to that reading being injective, by UD8. That part of the question is a duplicate. What that record and reproduction do not contain is a comparison of two such families, one before and one after $F$, or the distinction between merged and masked successors.
 
 ### RCDS-013 Phase E5, #324
 
 | Item in this record | What [Phase E5](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L977) or its definitions already have | Verdict |
 | --- | --- | --- |
 | Recovery means that equal readings force equal targets (UD8) | [013-D7](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-preliminary-definitions.md?plain=1#L51), used throughout E5 | **Duplicate** in form |
-| UA2 answers whatever UA1 answers | [IR1, part 1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1014): a finer reading answers what a coarser one does | **Duplicate** in form |
+| UA2 answers whatever UA1 answers, by composing a UA1 decoder with projection to the later reading | [IR1, part 1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1014): a finer reading answers what a coarser one does | **Duplicate** in form |
 | Declared readings before and after (UA2) | [Matrix of readings before and after](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1151) | Same kind of access, **different target**. E5 asks whether a step occurred, how many, which and in what order. Here $F$ and its single use are supplied, so those questions do not arise |
 | Recovering the input | E5 question Q4, recovering the start | Same target. In E5 the event or history is generally unknown; here the update is known |
-| Equal later readings from merged successors | [RH2, quoted in IR1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1026): one rewiring token takes two different orders to one result | **Overlap.** Merging under one fixed token is already displayed there for finite orders |
+| Equal later readings from merged successors | [RH2 of Phase E3, quoted in Phase E5](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1026): one rewiring token takes two different orders to one result | **Overlap.** Merging under one fixed token is already displayed there for finite orders |
 | Equal readings from different states | The same matrix: for a view from one marked element, different orders can look alike | **Overlap** in form |
 | Four cases for two inputs under one fixed update | Not found in E5. Its before-and-after matrix follows one history at a time | **Not a duplicate**, as far as this reading shows |
 | Guarantees that no pair is in UC2 or in UC3 | Not found in E5 | **Not a duplicate**, as far as this reading shows |
 
-**One history against two inputs.** “The reading changed” compares $O(x)$ with $O(F(x))$ for one input. “The distinction changed” compares whether two inputs are told apart, before and after. The before-and-after matrix of E5 is about the first. This record is about the second. Neither implies the other by definition.
+**One history against two inputs.** “The reading changed” compares $O(x)$ with $O(F(x))$ for one input. “The distinction changed” compares whether two inputs are told apart, before and after. The before-and-after matrix of E5 is about the first. This record is about the second. No implication between these comparisons is claimed here.
 
 **Nearby, outside #324.** [Phase 0E](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-preliminary-definitions.md?plain=1#L896) (#297) contains, in its witness X6, two orders with the same token, equal views before and after, and one common result. In the terms used here that has the pattern of UC1 with merged successors. It was presented there for another purpose.
 
@@ -171,15 +171,15 @@ So [P1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52
 
 *Argument.* $O$, $F$ and $O\circ F$ are linear, so each difference of values is the value at $d$. ∎
 
-1. **The question may be standard.** By US5 the four cases depend only on whether $d$ lies in $\ker O$ and in $\ker(O\circ F)$. The two guarantees in US2, parts 1 and 2, then become statements about one kernel being contained in the other. That may be an immediate consequence of textbook linear algebra. No source was opened here to confirm it.
+1. **The question may be standard.** By US5 the four cases depend only on whether $d$ lies in $\ker O$ and in $\ker(O\circ F)$. The two guarantees in US2, parts 1 and 2, may then become statements about one kernel being contained in the other. That formulation is not argued here. Whether it is right, and whether it is already textbook linear algebra, is for #374 to check. No source was opened here.
 2. **One update may be a fragment of a known theory.** $O$ and $O\circ F$ are the first two terms of the sequence $O,\ O\circ F,\ O\circ F\circ F,\ldots$. #374 already names linear observability as literature to check.
-3. **Part of the question is already covered by #82** (US4).
+3. **Part of the question is already covered by the RCDS-006 record** (US4).
 
 These are reasons to expect that #374 may recommend stopping. No disposition is drawn from them here.
 
 ## Falsifiers
 
-- The typing fails if evaluating any reading in UD5 needs something the retention table does not list as supplied.
+- The typing fails if defining the readings for the analyst needs an item beyond the instance and pair, or if a decoder claim uses an item marked not retained or not supplied.
 - US1 to US5 fail if one instance in $\mathcal A$ contradicts them.
 - The comparison with #324 fails if E5 is shown to sort pairs of inputs under one fixed update. The two rows marked “not a duplicate” would then be corrected.
 
@@ -189,15 +189,15 @@ These are reasons to expect that #374 may recommend stopping. No disposition is 
 | --- | --- | --- |
 | US1 to US5 | Derived from local definitions | Elementary; not independently reviewed; no source searched |
 | The four cases cover every pair, without overlap | Derived from local definitions | Two yes-or-no questions; says nothing about which cases occur |
-| The comparison with #82 and #324 | Reading of repository records at the pinned commit | Not a literature search, and no evidence of novelty |
-| Any case occurs, or any guarantee holds | **Not claimed** | Belongs to #375 |
+| The comparison with the RCDS-006 record (#82) and Phase E5 (#324) | Reading of repository records at the pinned commit | Not a literature search, and no evidence of novelty |
+| Any case with distinct inputs occurs, or a guarantee holds for a named instance or the class | **Not claimed** | Belongs to #375, apart from forced equal-input UC1 |
 
 ## Acceptance items of #373
 
 | Item | Answer |
 | --- | --- |
 | Bounded model with $V$, $O$ and one known, total linear $F$; $O$ and $F$ identical across the pair | UD1 to UD5, [Quantifiers](#quantifiers) |
-| Admissible class specified before witnesses | UD4. No witness is selected in this phase |
+| Admissible class specified before witnesses | UD4. No witness for distinct inputs is selected in this phase |
 | Definitions table | [Definitions](#definitions) |
 | Four-case table | [The four cases](#the-four-cases) |
 | Pairwise outcomes apart from guarantees for every pair | US2, [Quantifiers](#quantifiers) |
@@ -213,5 +213,7 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 ## Revision and attribution
 
 2026-12-26 — Phase A drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #373, whose text OpenAI Codex drafted at the maintainer's request. The arguments were worked by hand and no computation was run. This is not independent human review.
+
+2026-12-26 — A review of PR 378 prepared with Meta AI and posted by the maintainer asked for corrections, which Claude checked against #373 and the pinned files and applied. Occurrence claims are limited to distinct inputs, because equal inputs force UC1. Recovery statements name their setting, UD2 states its codomains, and the provenance of the comparisons is explicit. Two points differ from the review: RH2 is labeled as a Phase E3 item, and the kernel formulation is left to #374 instead of being argued. No statement US1 to US5, scope boundary or status was changed beyond this wording. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

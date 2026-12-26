@@ -4269,7 +4269,7 @@ class Rcds006ExpansionTests(unittest.TestCase):
         page = "docs/rcds-006-expansion-preliminary-definitions"
         source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
         for phrase in ("**Not independently reviewed.**", "No novelty is claimed", "no computation was run",
-                       "No witness is given and no case is claimed to occur",
+                       "No witness for distinct inputs is given and no case with distinct inputs is claimed to occur",
                        "No target is selected, nothing is activated, and #374 to #377 are not authorized",
                        "review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope",
                        "**Not retained**", "### RCDS-013 Phase E5, #324", "## Concerns passed on to #374"):
