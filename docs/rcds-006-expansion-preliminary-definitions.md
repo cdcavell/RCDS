@@ -36,7 +36,7 @@ Each definition is a choice made for this record. The admissible class is fixed 
 | UD7 | Merged and masked | Let $O(F(x))=O(F(y))$. The successors are *merged* when $F(x)=F(y)$ and *masked* when $F(x)\ne F(y)$ | New |
 | UD8 | Recovery | A target $q:V\to Q$ is *recoverable* from a reading $\rho:V\to R$ when, for all $x,y\in V$, $\rho(x)=\rho(y)$ implies $q(x)=q(y)$. Equivalently, $q=g\circ\rho$ for some function $g:\rho(V)\to Q$ | The [refinement convention](rcds-006-preliminary-definitions.md#proposed-glossary-and-dependencies) of the preparation record; same form as 013-D7 |
 
-**Both stages use one rule.** $F$ maps $V$ to itself, so $O$ applies to $x$ and to $F(x)$ without change, and both readings lie in the same set $W$. As a function of the input, the later reading is the composite $O\circ F$. That is a different function on $V$, but not a different observation rule.
+**Both stages use one rule.** $F$ maps $V$ to itself, so $O$ applies to $x$ and to $F(x)$ without change, and both readings lie in the same set $W$. As a function of the input, the later reading is the composite $O\circ F$. This function on $V$ can coincide with $O$. In either case the observation rule remains $O$.
 
 **The class includes the boundary cases.** Identity, zero and invertible updates, an empty family, a jointly separating family and $V=\{0\}$ all belong to $\mathcal A$. Their behavior is a task of #375 and is not worked out here.
 
@@ -72,8 +72,8 @@ In UC2 the difference between the inputs was there from the start. $F$ carries i
 
 | Notion | For one pair | As a guarantee for every pair in one instance |
 | --- | --- | --- |
-| Equality of successors | $F(x)=F(y)$ | $F$ is constant, hence $F=0$. The useful guarantee is the converse one: $F$ is injective, so that only equal inputs merge |
-| Equality of readings | $O(x)=O(y)$, or $O(F(x))=O(F(y))$ | $O$ is constant, hence $O=0$; or $O\circ F$ is constant, hence $O\circ F=0$. The latter does not imply the former: take $F=0$ and $O\ne0$ |
+| Equality of successors | $F(x)=F(y)$ | $F$ is constant, hence $F=0$. A separate guarantee is injectivity of $F$, meaning that only equal inputs merge |
+| Equality of readings | $O(x)=O(y)$, or $O(F(x))=O(F(y))$ | $O$ is constant, hence $O=0$; or $O\circ F$ is constant, hence $O\circ F=0$ |
 | Recovery of the earlier reading from the later reading (UA1) | Not defined for one pair. A pair in UC3 refutes it | $O$ is recoverable from $O\circ F$ |
 | Recovery of the input from a named supplied reading (UA1 or UA2) | Not defined for one pair. Two distinct inputs with equal supplied readings refute it | The identity on $V$ is recoverable from the named reading |
 
@@ -121,7 +121,7 @@ Every decoder claim must name its setting. US2, part 1, is the one recovery stat
 | Which stage a reading belongs to | Known | Supplied | Supplied |
 | That both readings come from one input | Known | Not applicable | Supplied |
 | That $F$ was applied exactly once | Known | Supplied | Supplied |
-| Readings of any other input | Supplied | **Not supplied** | **Not supplied** |
+| Readings for inputs outside the pair | Not supplied | **Not supplied** | **Not supplied** |
 | A name, event record or choice of branch | None exists in the model | None | None |
 
 *Recovery of the earlier reading* is a question only under UA1. Under UA2 the answer is supplied. *Not retained* says what is handed over. It does not say that the item cannot be inferred.
@@ -148,10 +148,10 @@ So [P1](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52
 | Recovering the input | E5 question Q4, recovering the start | Same target. In E5 the event or history is generally unknown; here the update is known |
 | Equal later readings from merged successors | [RH2 of Phase E3, quoted in Phase E5](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L1026): one rewiring token takes two different orders to one result | **Overlap.** Merging under one fixed token is already displayed there for finite orders |
 | Equal readings from different states | The same matrix: for a view from one marked element, different orders can look alike | **Overlap** in form |
-| Four cases for two inputs under one fixed update | Not found in E5. Its before-and-after matrix follows one history at a time | **Not a duplicate**, as far as this reading shows |
+| Four cases for two inputs under one fixed update | Not found in E5. Its matrix compares histories using paired readings, without requiring one common update across the histories | **Not a duplicate**, as far as this reading shows |
 | Guarantees that no pair is in UC2 or in UC3 | Not found in E5 | **Not a duplicate**, as far as this reading shows |
 
-**One history against two inputs.** “The reading changed” compares $O(x)$ with $O(F(x))$ for one input. “The distinction changed” compares whether two inputs are told apart, before and after. The before-and-after matrix of E5 is about the first. This record is about the second. No implication between these comparisons is claimed here.
+**One history against two inputs.** “The reading changed” compares $O(x)$ with $O(F(x))$ for one input. “The distinction changed” compares whether two inputs are told apart, before and after. E5 uses the first comparison to detect steps, among other questions. Its Q4 also compares possible starts with identical paired readings, including two histories with no steps. This record is about the second. No implication between these comparisons is claimed here.
 
 **Nearby, outside #324.** [Phase 0E](https://github.com/cdcavell/RCDS/blob/1e47dd2d37afa36eda94a83b841dc06c52a378e6/docs/rcds-013-preliminary-definitions.md?plain=1#L896) (#297) contains, in its witness X6, two orders with the same token, equal views before and after, and one common result. In the terms used here that has the pattern of UC1 with merged successors. It was presented there for another purpose.
 
@@ -215,5 +215,7 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 2026-12-26 — Phase A drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #373, whose text OpenAI Codex drafted at the maintainer's request. The arguments were worked by hand and no computation was run. This is not independent human review.
 
 2026-12-26 — A review of PR 378 prepared with Meta AI and posted by the maintainer asked for corrections, which Claude checked against #373 and the pinned files and applied. Occurrence claims are limited to distinct inputs, because equal inputs force UC1. Recovery statements name their setting, UD2 states its codomains, and the provenance of the comparisons is explicit. Two points differ from the review: RH2 is labeled as a Phase E3 item, and the kernel formulation is left to #374 instead of being argued. No statement US1 to US5, scope boundary or status was changed beyond this wording. This is not independent human review.
+
+2026-12-26 — OpenAI Codex (AI) reviewed PR #378 and corrected the composite-map wording, the distinction between constant and injective updates, the inputs supplied to the analyst and the comparison with E5 Q4. This supersedes the earlier wording and withdraws the zero-update example from Phase A to keep distinct-input cases with #375. No change to US1–US5 or review scope.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.
