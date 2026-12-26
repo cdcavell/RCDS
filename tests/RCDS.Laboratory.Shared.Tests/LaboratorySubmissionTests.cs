@@ -66,6 +66,27 @@ public sealed class LaboratorySubmissionTests
     }
 
     [Fact]
+    public void RedisplayAndRetention_UseTheSameCaseInsensitiveFieldIdentity()
+    {
+        LaboratorySubmission form = Form(("Reading", ["7"]));
+
+        Assert.True(form.TryInteger("reading", "Reading", 16, out _));
+        Assert.Equal("7", form.ValueOf("READING"));
+        form.Retain("READING", "Reading");
+        Assert.Equal("reading", Assert.Single(form.Values).Key);
+    }
+
+    [Fact]
+    public void EmptyListAlone_DoesNotSubmitTheForm()
+    {
+        LaboratorySubmission form = Form(("reading", []));
+
+        Assert.False(form.Submitted);
+        Assert.False(form.TryInteger("reading", "Reading", 16, out _));
+        Assert.Equal("Reading is missing. Enter a value.", Assert.Single(form.Errors).Message);
+    }
+
+    [Fact]
     public void NullValue_CountsAsEmptyAndAnEmptyListAsMissing()
     {
         LaboratorySubmission form = Form(("reading", [null]), ("zero", []));

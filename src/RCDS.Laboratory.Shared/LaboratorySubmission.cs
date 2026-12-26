@@ -5,17 +5,21 @@ namespace RCDS.Laboratory.Shared;
 /// the raw values of each field; this class keeps missing, empty, repeated and over-long fields distinct, bounds the
 /// length before any parsing and collects the errors in the order in which the fields are read.
 /// </summary>
-/// <remarks>Only the declared fields are kept. Their names match without regard to case.</remarks>
+/// <remarks>
+/// Field names match without regard to case. Unknown input keys are ignored. Attempting to parse or retain
+/// an undeclared field throws <see cref="ArgumentException"/> because the caller controls the field list.
+/// A declared field missing from the input follows the normal required or optional validation path.
+/// </remarks>
 public class LaboratorySubmission
 {
     private readonly Dictionary<string, List<string?>?> _submitted;
-    private readonly Dictionary<string, string> _values = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> _values = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<LaboratoryFieldError> _errors = [];
 
     /// <summary>Initializes a new instance of the <see cref="LaboratorySubmission"/> class.</summary>
     /// <param name="submitted">
     /// The raw values by field name. Every occurrence of a repeated field must be passed on, either in one list or in
-    /// several entries; a field supplied without a value is the empty string.
+    /// several entries; an empty list means no occurrence. A bare key supplies one empty string.
     /// </param>
     /// <param name="fields">The field names this form accepts.</param>
     public LaboratorySubmission(IEnumerable<KeyValuePair<string, IReadOnlyList<string?>>> submitted, IReadOnlyList<string> fields)
@@ -32,7 +36,7 @@ public class LaboratorySubmission
 
         foreach ((string name, IReadOnlyList<string?> values) in submitted)
         {
-            if (!_submitted.TryGetValue(name, out List<string?>? known))
+            if (!_submitted.TryGetValue(name, out List<string?>? known) || values.Count == 0)
             {
                 continue;
             }
