@@ -118,6 +118,10 @@ PAGE_DESCRIPTIONS = {
         "RCDS-004 expansion: what finite and complete causal orders determine about geometry. "
         "Planning only. RB5 is selected but not activated and awaits independent review and literature verification."
     ),
+    "docs/rcds-006-expansion-preliminary-definitions.md": (
+        "RCDS-006 expansion: what one known update does to the distinctions a fixed observation makes. "
+        "Planning only. C0, no suitable bounded target; one finite comparison is a partial analogy. Not independently reviewed."
+    ),
     "docs/paper/preprint.md": (
         "Living preprint synthesizing the active RCDS (Recursive Causal Differentiable Structure) investigations. "
         "Provisional; not peer reviewed and not independently reviewed."

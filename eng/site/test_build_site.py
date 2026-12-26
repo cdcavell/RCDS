@@ -410,7 +410,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 28, 2026-12-25", self.html)
+        self.assertIn("Revision 29, 2026-12-26", self.html)
 
     def test_rcds004_expansion_is_separate_from_the_finite_reproduction(self) -> None:
         anchor = "18-planning-summary-rcds-004-expansion"
@@ -419,7 +419,7 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn(f'docs/paper/preprint.html#{anchor}', home)
         for target in ("final-property-map-finite-orders", "final-property-map-continuum", "maintainer-decision-on-354"):
             self.assertIn(f"docs/rcds-004-expansion-preliminary-definitions.html#{target}", home)
-        planning = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        planning = self.html.split(f'id="{anchor}"', 1)[1].split('id="19-planning-summary-rcds-006-expansion"', 1)[0]
         self.assertIn("f46aad3e8918f182247291464a9e46c30c03f704", planning)
         for phrase in ("RB5", "not activated", "Qualified independent human review", "further literature verification"):
             self.assertIn(phrase, home.split('id="rcds-004-expansion"', 1)[1].split("</div>", 1)[0])
@@ -427,6 +427,35 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("provisional and unselected", planning)
         self.assertIn("E5(iii)", planning)
         self.assertIn('href="#93-negative-findings-and-controls"', planning)
+
+    def test_rcds006_expansion_is_planning_only_on_the_public_pages(self) -> None:
+        """Issue #372: C0 and the partial analogy appear as recorded, apart from the RCDS-006 reproduction."""
+        repo = Path(__file__).resolve().parents[2]
+        anchor = "19-planning-summary-rcds-006-expansion"
+        record = "rcds-006-expansion-preliminary-definitions"
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="#rcds-006-expansion"', home)
+        card = home.split('id="rcds-006-expansion"', 1)[1].split("</div>", 1)[0]
+        self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
+        for target in ("why-the-claims-are-direct-consequences", "closing-review-of-parent-issue-372",
+                       "phase-d-one-rcds-013-example-under-the-fixed-reading-question-issue-376",
+                       "maintainer-decision-c0-for-the-rcds-006-expansion-issue-374"):
+            self.assertIn(f"docs/{record}.html#{target}", card)
+        planning = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        self.assertIn("859d6b72919129de969ed8ec4a9c8dc0b9555012", planning)
+        self.assertIn("The record gives no linear example with distinct inputs", planning)
+        readme = (repo / "README.md").read_text(encoding="utf-8")
+        readme = readme.split("### RCDS-006: joint linear observation", 1)[1].split("\n### ", 1)[0]
+        for text in (card, planning, readme):
+            for phrase in ("C0", "no suitable bounded target", "partial analogy", "planning only", "not independently reviewed"):
+                self.assertIn(phrase.casefold(), text.casefold())
+        # The transcribed table must match the record. This compares text, not mathematics.
+        pattern = r"^\| \$S_\d=.*\|$"
+        source = (repo / "docs" / f"{record}.md").read_text(encoding="utf-8")
+        preprint = (repo / "docs" / "paper" / "preprint.md").read_text(encoding="utf-8")
+        rows = re.findall(pattern, source, re.M)
+        self.assertEqual(5, len(rows))
+        self.assertEqual(rows, re.findall(pattern, preprint, re.M))
 
     def test_completed_planning_is_separate_from_mathematical_findings(self) -> None:
         homepage = (self.out / "index.html").read_text(encoding="utf-8")

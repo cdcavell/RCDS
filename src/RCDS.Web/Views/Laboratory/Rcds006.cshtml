@@ -52,6 +52,46 @@
     </div>
 </section>
 
+<section id="one-known-step" aria-labelledby="known-step-title">
+    <h2 id="known-step-title">One known step, two inputs</h2>
+    <p>
+        <strong>Expansion · planning only · C0, no suitable bounded target.</strong>
+        Two inputs can give the same reading. Apply the same known update to both. Does the same observation now tell them apart?
+        For linear maps on a finite-dimensional space, if no pair loses a distinction, no pair gains one
+        (<a href="@(LaboratoryLinks.Rcds006Expansion + "#why-the-claims-are-direct-consequences")">UL3</a>, a consequence of textbook linear algebra).
+        The record gives no linear example with distinct inputs, and the explorers above do not apply an update.
+    </p>
+    <p>
+        The record compares this with one finite rule from RCDS-013. Each start is a strict order on the labeled elements a, b, c in which ab, meaning a before b, has nothing in between.
+        The step deletes only ab and keeps every other related pair. The reading counts the covering pairs, the related pairs with nothing in between.
+    </p>
+    <div class="lab-table-wrap">
+        <table>
+            <caption>The five starts on three elements, each written as its full set of related pairs</caption>
+            <thead><tr><th scope="col">Start</th><th scope="col">Earlier reading</th><th scope="col">Result</th><th scope="col">Later reading</th></tr></thead>
+            <tbody>
+                <tr><td>S<sub>1</sub> = {ab}</td><td>1</td><td>{}</td><td>0</td></tr>
+                <tr><td>S<sub>2</sub> = {ab,ac}</td><td>2</td><td>{ac}</td><td>1</td></tr>
+                <tr><td>S<sub>3</sub> = {ab,cb}</td><td>2</td><td>{cb}</td><td>1</td></tr>
+                <tr><td>S<sub>4</sub> = {ab,bc,ac}</td><td>2</td><td>{ac,bc}</td><td>2</td></tr>
+                <tr><td>S<sub>5</sub> = {ca,ab,cb}</td><td>2</td><td>{ca,cb}</td><td>2</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>
+        S<sub>2</sub> and S<sub>4</sub> read the same before the step and differently after it. No pair of these starts goes the other way, so the
+        linear statement does not carry over. Each result lacks ab and therefore falls outside the five admissible starts. The recorded outcome is a
+        <a href="@(LaboratoryLinks.Rcds006Expansion + "#phase-d-one-rcds-013-example-under-the-fixed-reading-question-issue-376")">partial analogy</a>.
+        From four elements on, some pair gains a distinction and a different pair loses one.
+    </p>
+    <p>
+        This table is transcribed from the <a href="@(LaboratoryLinks.Rcds006Expansion + "#the-four-readings-by-hand")">planning record</a>, where it was worked by hand.
+        It is not computed here. No target is selected and nothing is activated
+        (<a href="@(LaboratoryLinks.Rcds006Expansion + "#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374")">C0 decision</a>). The statements are elementary, not independently reviewed and
+        not claimed to be new. Review #89 does not cover the expansion.
+    </p>
+</section>
+
 <section aria-labelledby="case5-title">
     <h2 id="case5-title">Validation case 5 is not executable here</h2>
     <p>

@@ -167,6 +167,8 @@ Tests: `tests/RCDS.Core.Tests/Rcds005/FiniteLinearCombinationTests.cs` and `test
 
 ### RCDS-006 joint observation explorer (issue #94)
 
+The [expansion](rcds-006-expansion-preliminary-definitions.md#closing-review-of-parent-issue-372) is planning only and ended at C0. On the RCDS-006 page, **One known step, two inputs** shows a read-only transcription of its one finite example, a partial analogy. No explorer applies an update or computes that table. See [preprint §19](paper/preprint.md#19-planning-summary-rcds-006-expansion).
+
 Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) adds an RCDS-006 explorer to the same laboratory. It is an educational interface to the finite C# artifact of [issue #91](https://github.com/cdcavell/RCDS/issues/91) (`src/RCDS.Core/Rcds006/`, through its `ObservationFamily.Analyze` contract), not an independent verification or a mathematical finding, and it changes nothing in the [RCDS-006 record](investigations/RCDS-006.md): its arguments, conclusions, classifications and review status are untouched, and independent review remains open ([issue #89](https://github.com/cdcavell/RCDS/issues/89)). Every RCDS-006 page is labelled *finite-dimensional exact linear demonstration; independent human review pending (#89)*; the RCDS-005 pages keep their own label.
 
 | Route | Demonstration | Record |

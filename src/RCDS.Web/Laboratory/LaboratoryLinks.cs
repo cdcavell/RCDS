@@ -90,6 +90,9 @@ public static class LaboratoryLinks
     /// <summary>The shared RCDS-002 C# component on the default branch.</summary>
     public const string Rcds002Source = "https://github.com/cdcavell/RCDS/tree/main/src/RCDS.Core/Rcds002";
 
+    /// <summary>Planning evidence for the separate RCDS-006 expansion.</summary>
+    public const string Rcds006Expansion = "https://github.com/cdcavell/RCDS/blob/859d6b72919129de969ed8ec4a9c8dc0b9555012/docs/rcds-006-expansion-preliminary-definitions.md";
+
     /// <summary>The RCDS-004 investigation record on the default branch.</summary>
     public const string Rcds004Record = "https://github.com/cdcavell/RCDS/blob/main/docs/investigations/RCDS-004.md";
 
