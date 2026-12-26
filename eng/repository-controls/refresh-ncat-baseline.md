@@ -13,7 +13,7 @@ Keeping them apart lets a reviewer tell the upstream NCAT change from the choice
 
 | Item | Value |
 | --- | --- |
-| Current baseline | `ncat/v2.11.17` (annotated tag) on `ncat-baseline` commit `0032914` |
+| Current baseline | `ncat/v2.11.19` (annotated tag) on `ncat-baseline` commit `ab8f458` |
 | Template package | `NetCoreApplicationTemplate`, short name `netcoreapp-template` |
 | Generation inputs | `--name RCDS --authProvider cookie --dbProvider sqlite --skipRestore true` (the template defaults for both options) |
 | `ncat-baseline` ruleset | Pull request only, squash merge only, linear history, Copilot review, **no required checks** |
@@ -21,7 +21,7 @@ Keeping them apart lets a reviewer tell the upstream NCAT change from the choice
 | `main` ruleset | Squash merge only, linear history, branch up to date, the required checks listed in the [README](README.md#main-branch-security-baseline-main-branch-rulesetjson), Copilot review |
 | Dependabot | Targets `main` only, so `main` usually carries newer package versions and image digests than the baseline |
 
-The generation inputs were checked on 2026-12-19: generating NCAT 2.11.17 with the inputs above, twice, gave byte-identical output, and mirroring it onto `ncat/v2.11.17` staged no changes. On that date 2.11.17 was also the newest NCAT release on NuGet.org.
+The generation inputs were checked on 2026-12-26: generating NCAT 2.11.19 with the inputs above, twice, gave byte-identical output, and mirroring it onto `ncat/v2.11.19` staged no changes. On that date 2.11.19 was also the newest NCAT release on NuGet.org.
 
 Never pass `--force` to `dotnet new` over a checkout of `main`. It would overwrite RCDS files and leave no record of what the release changed.
 
@@ -39,7 +39,7 @@ The commands run in one PowerShell session, because later steps use the variable
 Run from a folder **outside** the repository, for example `D:\GitHub`:
 
 ```powershell
-$Old = '2.11.17'
+$Old = '2.11.19'
 $New = '<new NCAT version>'
 $Repo = 'D:\GitHub\RCDS'
 $BaselineBranch = "ncat/refresh-$New"          # PR into ncat-baseline
@@ -227,7 +227,7 @@ After regenerating, check that the `RCDS.Core` project reference remains present
 
 ### Update what records the NCAT version
 
-Replace `2.11.17` (or the previous version) with the new one in:
+Replace `2.11.19` (or the previous version) with the new one in:
 
 - `README.md` (the "Why the repository contains an ASP.NET Core application" section and the provenance table)
 - `src/README.md` and `tests/README.md` (provenance notes)
@@ -237,7 +237,7 @@ Replace `2.11.17` (or the previous version) with the new one in:
 
 Search for leftovers with `git grep -n "$Old" -- ':!*packages.lock.json' ':!CHANGELOG.md'`. Earlier CHANGELOG entries stay as they are.
 
-Add a CHANGELOG entry under `## [Unreleased]`, in `### Changed`, for example: "Inherited scaffold refreshed from NCAT v2.11.17 to v<new> (baseline tag `ncat/v<new>`)", with any package changes under `### Dependencies`.
+Add a CHANGELOG entry under `## [Unreleased]`, in `### Changed`, for example: "Inherited scaffold refreshed from NCAT v2.11.19 to v<new> (baseline tag `ncat/v<new>`)", with any package changes under `### Dependencies`.
 
 ### Validate and open the integration PR
 
