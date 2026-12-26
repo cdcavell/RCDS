@@ -254,7 +254,7 @@ The search was bounded to the three routes named in #374. All of it was done on 
 
 | ID | Source and version | Checked here | Reading and limits |
 | --- | --- | --- | --- |
-| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [author-distributed copy](https://sontaglab.org/FTPDIR/sontag_mathematical_control_theory_springer98.pdf) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), pp. 270–271 | Direct, rendered pages 262, 264 and 268–271, first in a course-hosted copy; the cited statements on pp. 262, 264, 269 and 271 found again in the author-distributed copy. Only the proof of Lemma 6.2.1 was also read |
+| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [author-distributed copy](https://sontaglab.org/FTPDIR/sontag_mathematical_control_theory_springer98.pdf) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Direct, rendered pages 262, 264 and 268–271, first in a course-hosted copy; the cited statements on pp. 262, 264, 269 and 271 found again in the author-distributed copy. Only the proof of Lemma 6.2.1 was also read |
 | UR2 | Krauss, Lopez and Müller [@krauss2025samplebased], [arXiv:2506.23744v1](https://arxiv.org/abs/2506.23744v1) | (1), Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii) and Theorem 2, p. 3 | Direct, extracted text. Not compared with the journal printing |
 | UR3 | Fernando [@fernando2026functional], [arXiv:2609.37992v3](https://arxiv.org/abs/2609.37992v3) | §II-B, p. 2: functional observability as a kernel inclusion | Direct, extracted text. Preprint; it reports the criterion from earlier work, which was not opened |
 | UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. 3.21, p. 62. Definition of an invariant subspace, p. 133, read in the PDF dated 13 December 2025 | Direct. All on rendered pages except p. 133, which was read in extracted text. The exercises are stated without solutions |
@@ -330,7 +330,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that conditions such as that of UR5 carry over to difference equations.
 
-**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. Locators have not been confirmed by the maintainer.
+**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 only; see [Locators to verify](#locators-to-verify).
 
 ### Selection gate
 
@@ -397,13 +397,15 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 
 | Source | Locators | Assistant's check | Maintainer |
 | --- | --- | --- | --- |
-| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full. The cited statements were found again in the author-distributed copy | Pending |
+| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full. The cited statements were found again in the author-distributed copy | Confirmed 2026-12-26, no correction |
 | UR2 | Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii), Theorem 2, p. 3 | Found in extracted text | Pending |
 | UR3 | §II-B, p. 2, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text | Pending |
 | UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Pending |
 | UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20 | Found in extracted text | Pending |
 | UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text | Pending |
 | UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Pending |
+
+**UR1, 2026-12-26.** The maintainer wrote in the project thread: “UR1 locator set is exact for Sontag, Mathematical Control Theory, 2nd edition. No page correction is needed.” The message lists each item with its page and content. This confirms source locations. It is not a mathematical review.
 
 If a locator turns out to be wrong, it is corrected here and the rows of the [claim table](#claim-by-claim-table) that use it are looked at again. UL1 to UL4 rest on their own short arguments, UR4 and Phase A, so an error in UR4 matters most.
 
@@ -538,4 +540,6 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 
 2026-12-26 — An AI review of PR 379 posted by the maintainer asked for precision and provenance corrections. Claude checked them against the sources and applied them. UL2 names the maps, UL4 gives its last step, and UL3 no longer cites Exercise 23. Two Phase E statements without a recorded witness were narrowed. The audit's coverage, the roles of UR3 and UR6, and what follows from the locator check are stated. UR1 now links the author-distributed copy, and the journal data of UR5, which had pointed to the erratum, are those of the article. No statement UL1 to UL4, classification, recommendation or decision changed. This is neither the maintainer's locator verification nor independent human review.
 
-**Review status:** not yet reviewed by the maintainer; not independently reviewed.
+2026-12-26 — The maintainer's confirmation of the UR1 locators was recorded with AI assistance (Anthropic Claude, Claude Code). UR2 to UR7 stay pending, so C0 stays conditional.
+
+**Review status:** UR1 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
