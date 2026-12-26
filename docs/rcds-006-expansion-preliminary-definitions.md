@@ -17,7 +17,7 @@ No witness for distinct inputs is given and no case with distinct inputs is clai
 
 **Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374), subject to verification of the source locators.
 
-**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
+**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0, subject to verification of the source locators. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
 
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
@@ -254,7 +254,7 @@ The search was bounded to the three routes named in #374. All of it was done on 
 
 | ID | Source and version | Checked here | Reading and limits |
 | --- | --- | --- | --- |
-| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [hosted copy](https://faculty.cst.temple.edu/~seibold/teaching/2023_8200/Sontag_MathematicalControlTheory_1998) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), pp. 270–271 | Direct, rendered pages 262, 264 and 268–271. Only the proof of Lemma 6.2.1 was also read |
+| UR1 | Sontag, *Mathematical Control Theory*, 2nd ed. [@sontag1998control], [author-distributed copy](https://sontaglab.org/FTPDIR/sontag_mathematical_control_theory_springer98.pdf) | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; $I^t$ and Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), pp. 270–271 | Direct, rendered pages 262, 264 and 268–271, first in a course-hosted copy; the cited statements on pp. 262, 264, 269 and 271 found again in the author-distributed copy. Only the proof of Lemma 6.2.1 was also read |
 | UR2 | Krauss, Lopez and Müller [@krauss2025samplebased], [arXiv:2506.23744v1](https://arxiv.org/abs/2506.23744v1) | (1), Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii) and Theorem 2, p. 3 | Direct, extracted text. Not compared with the journal printing |
 | UR3 | Fernando [@fernando2026functional], [arXiv:2609.37992v3](https://arxiv.org/abs/2609.37992v3) | §II-B, p. 2: functional observability as a kernel inclusion | Direct, extracted text. Preprint; it reports the criterion from earlier work, which was not opened |
 | UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. 3.21, p. 62. Definition of an invariant subspace, p. 133, read in the PDF dated 13 December 2025 | Direct. All on rendered pages except p. 133, which was read in extracted text. The exercises are stated without solutions |
@@ -277,7 +277,7 @@ Here $A$, $C$ stand for $F$, $O$ in matrix form and inputs to the system are zer
 | UR2, condition (iii) | Adding the rows of a matrix $F'$ to the sampled matrix does not raise its rank | With $F'=C$ and times $\{1\}$: $L\subseteq K$, no pair in UC3 | The source shows that (iii) is necessary, not sufficient, for *its* notion, which asks for the function over a whole time interval. UD8 asks for the earlier reading only |
 | UR3, §II-B | A linear function $\mathcal Lx$ can be recovered from the output over time exactly when the unobservable subspace lies in $\ker\mathcal L$ | The same kernel criterion as US2, for a sequence instead of one reading | Continuous time; full output record |
 | UR4, Exercise 25 of 3B | For $S,T:V\to W$ with $W$ finite-dimensional, $\ker S\subseteq\ker T$ exactly when $T=E\circ S$ for some linear $E$ on $W$ | US2, parts 1 and 2, with a linear decoder | UD2 allows an infinite-dimensional $W$. See UL2 |
-| UR4, Exercises 21 and 23 of 3B | $\dim\{v:Tv\in U\}=\dim\ker T+\dim(U\cap\operatorname{range}T)$, and $\dim\operatorname{range}ST\le\min\{\dim\operatorname{range}S,\dim\operatorname{range}T\}$ | UL4 and UL3 | The second is stated for finite-dimensional $U$ and $V$ only, which suffices here |
+| UR4, Exercises 21 and 23 of 3B | $\dim\{v:Tv\in U\}=\dim\ker T+\dim(U\cap\operatorname{range}T)$, and $\dim\operatorname{range}ST\le\min\{\dim\operatorname{range}S,\dim\operatorname{range}T\}$ | UL4 for the first. The second is auxiliary: it also bounds $\dim O(F(V))$ by $\dim O(V)$, but UL3 does not use it | The second is stated for finite-dimensional $U$ and $V$ only |
 | UR4, Exercise 38 of 5A | For $U$ invariant under $T$, the quotient operator $T/U$ on $V/U$ is well defined, and invariance is what makes it so | No pair in UC2, with $U=K$: $F$ acts on earlier readings | None beyond notation |
 | UR5, p. 4 and Proposition II.1 | A matrix gives an exact reduction of a system exactly when its row space is invariant under the Jacobian matrix | For a linear system the Jacobian is $A$. Row space of $CA$ inside row space of $C$ is $K\subseteq L$ | Differential equation instead of one update. UR6, p. 2, says that most linear conditions of this kind carry over to difference and differential equations alike |
 | UR7, Definition 2 | $(\pi,\pi')$ is a partition pair when states in one block of $\pi$ always have successors in one block of $\pi'$ | With both partitions given by equal readings, and one input letter: no pair in UC2 | Finite machines, no linearity. The case $\pi=\pi'$ is the *substitution property* |
@@ -294,7 +294,7 @@ Write $K=\ker O$ and $L=\ker(O\circ F)$, and let $d=x-y$.
 
 **UL2, the guarantees.** No pair is in UC2 exactly when $K\subseteq L$, and exactly when $F(K)\subseteq K$. No pair is in UC3 exactly when $L\subseteq K$. In each case the decoder can be chosen linear.
 
-*Argument.* Every vector is the difference of some pair, so UL1 gives both inclusions. $K\subseteq L$ says that $O(F(k))=0$ for all $k\in K$, which is $F(K)\subseteq K$. For the decoder, $O(F(V))\subseteq O(V)$ and $O(V)$ is finite-dimensional because $V$ is. So Exercise 25 applies with $O(V)$ in place of $W$, whatever the dimension of $W$. ∎
+*Argument.* Every vector is the difference of some pair, so UL1 gives both inclusions. $K\subseteq L$ says that $O(F(k))=0$ for all $k\in K$, which is $F(K)\subseteq K$. For the decoder, $O(F(V))\subseteq O(V)$ and $O(V)$ is finite-dimensional because $V$ is. So Exercise 25 applies with $O(V)$ in place of $W$, whatever the dimension of $W$, and both maps are viewed as maps into $O(V)$. If no pair is in UC2, take $S=O$ and $T=O\circ F$. If no pair is in UC3, take $S=O\circ F$ and $T=O$. In each case the resulting linear $E:O(V)\to O(V)$ with $T=E\circ S$ is the required decoder on the readings that occur. ∎
 
 **UL3, no loss implies no gain.** If no pair is in UC3, then $K=L$ and no pair is in UC2. Equivalently, if some pair is in UC2, some other pair is in UC3.
 
@@ -304,7 +304,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 **UL4, merged and masked.** $\dim L=\dim\ker F+\dim(K\cap F(V))$. No pair is masked exactly when $K\cap F(V)=\{0\}$.
 
-*Argument.* $L=\{v:F(v)\in K\}$, so Exercise 21 applies with $T=F$ and $U=K$. No pair is masked exactly when $L=\ker F$. ∎
+*Argument.* $L=\{v:F(v)\in K\}$, so Exercise 21 applies with $T=F$ and $U=K$. By UL1, and because $\ker F\subseteq L$, no pair is masked exactly when $L=\ker F$. By the formula, this holds exactly when $\dim(K\cap F(V))=0$, that is, when $K\cap F(V)=\{0\}$. ∎
 
 **Linearity is not essential to UL3.** Let $O:X\to R$ and $F:X\to X$ be any functions with $O(X)$ finite. If the earlier reading is a function $g$ of the later one, then $g$ maps $O(F(X))\subseteq O(X)$ onto $O(X)$. A finite set has no proper subset that maps onto it, so $g$ is a bijection of $O(X)$, and equal earlier readings give equal later ones. This lies outside $\mathcal A$. It is recorded because #376 concerns finite objects, but it needs a total $F$, and the RCDS-013 step for a fixed token is not total.
 
@@ -323,10 +323,12 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 | US2.5, recovery of the successor | Direct consequence | UR4, Exercise 21, p. 67 (UL4) | $V$ finite-dimensional | None |
 | US3, order of strength | Direct consequence | Composition of functions; Phase E5, IR1 | None | None |
 | US4, both readings as one family | Duplicate | RCDS-006 D2 and D3 | None | None |
-| UL3, no loss implies no gain | Direct consequence | UR4, 3.21, and Exercise 23, p. 67 | $V$ finite-dimensional | Statement not located in the passages checked. This is no evidence of novelty |
+| UL3, no loss implies no gain | Direct consequence | UR4, 3.21, p. 62 | $V$ finite-dimensional | Statement not located in the passages checked. This is no evidence of novelty |
 | Merged against masked successors | Direct consequence | UR4, Exercise 21, p. 67 (UL4) | $V$ finite-dimensional | The two words are local. The split of $L$ is the textbook one |
 | One update against sequences | Reproduction | UR1, Lemma 6.2.1, p. 269, and Corollary 6.2.4(a), p. 271 | Discrete-time linear system | A disappearing distinction has no counterpart there, because readings accumulate |
-| Which cases occur for distinct inputs | Not examined | None | None | Belongs to #375. By UL1 it asks only which pairs of kernels occur |
+| Which of the remaining kernel relations occur | Not examined | None | None | Belongs to #375. $L\subsetneq K$ is ruled out by UL3. By UL1 the cases for distinct inputs depend only on the two kernels |
+
+UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that conditions such as that of UR5 carry over to difference equations.
 
 **Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. Locators have not been confirmed by the maintainer.
 
@@ -395,22 +397,26 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 
 | Source | Locators | Assistant's check | Maintainer |
 | --- | --- | --- | --- |
-| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full | Pending |
+| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full. The cited statements were found again in the author-distributed copy | Pending |
 | UR2 | Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii), Theorem 2, p. 3 | Found in extracted text | Pending |
 | UR3 | §II-B, p. 2, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text | Pending |
-| UR4 | 3.21, p. 62; Exercises 21, 23 and 25 of 3B, p. 67; Exercise 38 of 5A, p. 142; definition of an invariant subspace, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Pending |
+| UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Pending |
 | UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20 | Found in extracted text | Pending |
 | UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text | Pending |
 | UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Pending |
 
 If a locator turns out to be wrong, it is corrected here and the rows of the [claim table](#claim-by-claim-table) that use it are looked at again. UL1 to UL4 rest on their own short arguments, UR4 and Phase A, so an error in UR4 matters most.
 
+**If verification fails** for a locator on which C0 depends, C0 and the closure of #375 are revisited before the expansion is treated as closed.
+
+**If verification succeeds,** the Maintainer column, the updates at the top of this record, the decision and Phase E sections, `RESEARCH_STATUS.md`, `CHANGELOG.md` and the bibliography notes are updated to remove the condition.
+
 ### Acceptance items of #374
 
 | Item | Answer |
 | --- | --- |
 | Audit against #82 and #324 | [Repository records checked first](#repository-records-checked-first) |
-| Primary literature on linear observability, invariant subspaces, quotient maps and recovery by factorization | [Search log](#search-log), UR1 to UR7. Several are textbooks or secondary for older results, as marked |
+| Primary literature on linear observability, invariant subspaces, quotient maps and recovery by factorization | Bounded literature audit through the three named routes: [search log](#search-log), UR1 to UR7. UR1 and UR4 are textbooks and UR2 is a research paper. UR3 is a preprint reporting an earlier criterion. UR5, UR6 and UR7 are secondary for some older results. The originals behind UR3, UR5, UR6 and UR7 were not opened |
 | One update compared with observation sequences | [What the sources state](#what-the-sources-state), rows UR1 and UR2 |
 | Whether the claims follow immediately from existing results | Yes: [UL1 to UL4](#why-the-claims-are-direct-consequences) |
 | Search log and claim-by-claim table with editions, locators, hypotheses, differences and gaps | [Search log](#search-log), [Claim-by-claim table](#claim-by-claim-table) |
@@ -453,7 +459,7 @@ All rows assume UD1 to UD8: $V$ finite-dimensional, one linear $O$ used at both 
 | When does a visible difference disappear? | When $d\in L\setminus K$ (UC3) | US5, UL1 | None checked for loss under a later reading alone | No example recorded |
 | If it disappears, did the successors coincide or did the reading hide a difference? | They coincide when $d\in\ker F$. Otherwise the reading hides a difference | UD7, UL1, UL4 | UR4, Exercise 21 of 3B | No example recorded |
 | When does no distinction ever appear? | Exactly when $F(K)\subseteq K$ | US2.1, UL2 | UR4, Exercises 25 of 3B and 38 of 5A; UR5; UR7 | None beyond review |
-| When does no distinction ever disappear? | Exactly when $L\subseteq K$. Then $K=L$ | US2.2, UL2, UL3 | UR4, 3.21 and Exercises 23 and 25 of 3B; condition (iii) of UR2 | The statement of UL3 was not located in the passages checked |
+| When does no distinction ever disappear? | Exactly when $L\subseteq K$. Then $K=L$ | US2.2, UL2, UL3 | UR4, 3.21 and Exercise 25 of 3B; condition (iii) of UR2 | The statement of UL3 was not located in the passages checked |
 | Do more updates add something? | Not if the first one added nothing for any pair | None made here | UR1, Lemma 6.2.1 | Quoted for the linear case without input |
 | Is this already in Phase E5 (#324)? | In part: the recovery criterion and the comparison of finer with coarser readings | [Phase A comparison](#rcds-013-phase-e5-324) | Repository records | A worked correspondence would belong to #376 |
 
@@ -464,14 +470,14 @@ All rows assume UD1 to UD8: $V$ finite-dimensional, one linear $O$ used at both 
 | Equal earlier and different later readings (UC2) | The inputs differ, and their difference was there from the start | The later reading is not a function of the earlier one. The input is not recoverable from the earlier reading |
 | Different earlier and equal later readings (UC3) | The inputs differ. Whether the successors do is not shown by the readings | Neither the earlier reading nor the input is recoverable from the later one alone |
 | Different later readings for one pair | The inputs and the successors differ | Nothing about recovery. One good pair establishes no guarantee |
-| $K\cap L=\{0\}$ | Every pair of distinct inputs is told apart at some stage | The input is recoverable from both readings together (UA2). It need not be from the later one alone |
+| $K\cap L=\{0\}$ | Every pair of distinct inputs is told apart at some stage | The input is recoverable from both readings together (UA2). This row alone does not settle recovery from the later reading alone; no witness is recorded |
 | $L=\{0\}$ | Every pair of distinct inputs is told apart by the later reading | The input is recoverable from the later reading alone (UA1) |
 
 ### What depended on the conventions
 
 | Convention | What depends on it |
 | --- | --- |
-| The same $O$ before and after, and $F$ from $V$ to $V$ | The question itself, and UL3, which uses $O(F(V))\subseteq O(V)$. With a second observation rule UL3 does not follow |
+| The same $O$ before and after, and $F$ from $V$ to $V$ | The question itself, and UL3, which uses $O(F(V))\subseteq O(V)$. The argument for UL3 does not carry over to a second observation rule; no counterexample is recorded here |
 | $O$ is the whole family | Which differences count as visible |
 | Exact equality of readings | All four cases. Nothing is said about readings that are close |
 | $O$ and $F$ linear | The kernel form. US1 to US3 need only functions |
@@ -514,7 +520,7 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 | What depended on the observation convention | [What depended on the conventions](#what-depended-on-the-conventions) |
 | Recommendation apart from the maintainer's decision | [Recommendation](#recommendation-of-phase-e), [Final disposition](#final-disposition-by-the-maintainer) |
 | Status references reconciled within scope; history, #89 and #315 preserved | `RESEARCH_STATUS.md` and `CHANGELOG.md` only. The site homepage, README, preprint and laboratory do not mention this expansion and were not changed |
-| Every phase has evidence or a reason; no claim outruns its classification | [Phases](#phases); the [claim table](#claim-by-claim-table) of Phase B is unchanged |
+| Every phase has evidence or a reason; no claim outruns its classification | [Phases](#phases); the [claim table](#claim-by-claim-table) of Phase B keeps its classifications |
 
 ## Revision and attribution
 
@@ -529,5 +535,7 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 2026-12-26 — The maintainer's choice of C0 was recorded with AI assistance (Anthropic Claude, Claude Code). The audit and the recommendation were not changed. This is not independent human review.
 
 2026-12-26 — The maintainer's dispositions of #374 to #377 were recorded and Phase E was drafted with AI assistance (Anthropic Claude, Claude Code). Part of the source locators were read a second time, and the register entries for UR1 and UR4 were updated to match. This is neither the maintainer's verification nor independent human review.
+
+2026-12-26 — An AI review of PR 379 posted by the maintainer asked for precision and provenance corrections. Claude checked them against the sources and applied them. UL2 names the maps, UL4 gives its last step, and UL3 no longer cites Exercise 23. Two Phase E statements without a recorded witness were narrowed. The audit's coverage, the roles of UR3 and UR6, and what follows from the locator check are stated. UR1 now links the author-distributed copy, and the journal data of UR5, which had pointed to the erratum, are those of the article. No statement UL1 to UL4, classification, recommendation or decision changed. This is neither the maintainer's locator verification nor independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

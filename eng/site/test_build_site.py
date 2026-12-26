@@ -4303,8 +4303,21 @@ class Rcds006ExpansionTests(unittest.TestCase):
         bib = (self.repo / "literature" / "bibliography.bib").read_text(encoding="utf-8")
         keys = set(re.findall(r"\[@([a-z0-9]+)\]", phase))
         self.assertEqual(7, len(keys))
+        entries = {}
         for key in keys:
             self.assertIn(f"{{{key},", bib)
+            entries[key] = bib.split(f"{{{key},", 1)[1].split("\n}", 1)[0]
+        pending = [key for key in keys
+                   if re.search(r"[Ll]ocators not yet confirmed by the maintainer", entries[key])]
+        # The checklist and the bibliography must drop the condition together.
+        self.assertEqual(phase.count("| Pending |"), len(pending))
+        clue = entries["ovchinnikov2021clue"]
+        self.assertIn("doi = {10.1093/bioinformatics/btab010}", clue)
+        self.assertIn("pages = {1732--1738}", clue)
+        self.assertNotIn("pages = {3385}", clue)
+        for text in (phase, entries["sontag1998control"]):
+            self.assertIn("https://sontaglab.org/FTPDIR/sontag_mathematical_control_theory_springer98.pdf", text)
+            self.assertNotIn("temple.edu", text)
         assert_internal_links_resolve(self, self.out, f"{page}.html")
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-b-",
@@ -4321,7 +4334,12 @@ class Rcds006ExpansionTests(unittest.TestCase):
                        "**C0, subject to locator verification.** No target selected, nothing activated, no accepted finding",
                        "Deferred and retained", "No decision on closing #372 has been given"):
             self.assertIn(phrase, phase)
+        # Neither claim has a recorded witness, so neither may be asserted.
+        for phrase in ("It need not be from the later one alone", "UL3 does not follow"):
+            self.assertNotIn(phrase, source)
         locators = source.split("\n### Locators to verify", 1)[1].split("\n### ", 1)[0]
+        for phrase in ("**If verification fails**", "**If verification succeeds,**"):
+            self.assertIn(phrase, locators)
         self.assertEqual([f"UR{n}" for n in range(1, 8)], re.findall(r"^\| (UR\d) \|", locators, re.M))
         assert_internal_links_resolve(self, self.out, f"{page}.html")
         for path in ("research-status.html", "changelog.html"):
