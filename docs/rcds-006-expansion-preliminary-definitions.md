@@ -591,10 +591,10 @@ A related pair is an admissible RD token exactly when it is covering. The summar
 | Accessible information | $O$, the same before and after | $J$, the same before and after, with $p$ supplied | **Match** |
 | What is not supplied | Input and successor | Start and result, event records, element labels as age, and branch choices | **Match.** RD stores none of these, and none is added |
 | Equivalence of inputs | $O(x)=O(y)$ | $J(S)=J(T)$ | **Match.** It is equality of a number, and not isomorphism of orders |
-| Recovery target | Earlier reading, input or successor (UD8) | The same three | **Match** in form |
+| Recovery target | Earlier reading, input or successor (UD8) | Earlier count, labeled start or labeled result | **Match** in form |
 | Difference of two inputs | $d=x-y$ decides everything (US5) | None | **Mismatch.** US5 and UL1 to UL4 are not used here |
 
-US1 to US3 use only that the two maps are functions, so their arguments hold with $D_p$ in place of $V$. US3 is not needed below. They are the only statements of Phase A that are reused, together with its definitions.
+The decoder knows $U$ and the fixed token $p$. It receives only the count or counts specified by the access setting. Equality of starts and results means equality of labeled relations on $U$. The count ignores labels. US1 and US2 apply because $J$ restricted to $D_p$ and the composite $J\circ F_p$ are both functions on $D_p$, even though the results lie outside it.
 
 ### The four readings by hand
 
@@ -612,6 +612,8 @@ In $S_4$ the pair $ac$ is not covering, because $b$ lies between. After $ab$ is 
 
 **The selected pair is $S_2$ and $S_4$.** The four readings are $J(S_2)=2$, $J(S_4)=2$, $J(F_p(S_2))=1$ and $J(F_p(S_4))=2$. This is UC2: equal before, different after.
 
+The table counts each unordered pair of distinct starts once. Swapping the starts preserves the case, so these ten pairs cover all twenty ordered pairs of distinct starts in UD4. Equal starts give UC1 with equal results.
+
 | Case | Pairs of distinct starts on three elements |
 | --- | --- |
 | UC1, never distinguished | $S_2,S_3$ and $S_4,S_5$. The successors are masked |
@@ -623,7 +625,7 @@ In $S_4$ the pair $ac$ is not covering, because $b$ lies between. After $ab$ is 
 
 These are *derived from local definitions*, elementary and not independently reviewed. No novelty is claimed.
 
-**UF1, the step leaves its domain and never merges.** $F_p$ is injective, and $F_p(D_p)\cap D_p=\varnothing$.
+**UF1, the step leaves its domain and never merges distinct starts.** $F_p$ is injective, and $F_p(D_p)\cap D_p=\varnothing$.
 
 *Argument.* $S=F_p(S)\cup\{p\}$, so the result fixes the start. The result does not contain $p$, so $p$ is not one of its covering pairs. ∎
 
@@ -653,6 +655,8 @@ The token $p$ is supplied throughout. UA1 supplies the later reading, and UA2 bo
 | Later reading, from the earlier one | No: $S_2,S_4$ | No: the same pair with unrelated elements |
 | Start, from the later reading (UA1) or from both (UA2) | No: $S_2,S_3$ | No: the same pair |
 | Result, from the later reading (UA1) | No: $S_2,S_3$ are masked | No: the same pair |
+
+For example, the results $\{ac\}$ and $\{cb\}$ from $S_2,S_3$ are distinct labeled relations but are isomorphic. Their equal counts rule out recovery of the labeled result, without settling recovery of its isomorphism type. For $n=2$ the single admissible start fixes every target in the table.
 
 On three elements the later reading therefore tells strictly more than the earlier one: it fixes the earlier reading and also separates starts that the earlier one does not. UL3 excludes this in the linear class.
 
@@ -748,7 +752,7 @@ No open issue tracks these items once #372 is closed. This record is where they 
 
 - **Independent review.** US1 to US5, UL1 to UL4 and UF1 to UF4 have had none. No separate review is recommended, since the arguments are short and #89 has priority.
 - **Sources.** The originals behind UR3, UR5, UR6 and UR7 were not opened. No source was sought for the finite example.
-- **Not examined.** Linear examples with distinct inputs, updates that are only partly defined in the linear setting, observations with a tolerance, a second observation rule, and every RCDS-013 rule and summary other than the selected one.
+- **Not examined.** Linear examples with distinct inputs, updates that are only partly defined in the linear setting, observations with a tolerance, a second observation rule, and a systematic comparison of other RCDS-013 rules or summaries. The [selection note](#selection) records an exploratory CD calculation. Only RD with the covering-pair count was selected for the correspondence.
 
 **Recommendation.** Close #372 at C0. The question is answered in outline: by textbook linear algebra in the linear class, and by one example that marks where the linear answer stops. The items above do not call for a further phase.
 
@@ -779,5 +783,7 @@ No open issue tracks these items once #372 is closed. This record is where they 
 2026-12-26 — OpenAI Codex (AI) reviewed PR #379. This supersedes the earlier wording about the zero-dimensional case, cumulative readings and partial steps. Containment of the attainable readings suffices for the finite counting argument. No comparison under #376 was performed. The C0 decision is unchanged.
 
 2026-12-26 — Phase D (#376) and the closing review of #372 drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. Both issue texts were drafted by OpenAI Codex at the maintainer's request. Added UF1 to UF4, two update notes at the top and this entry. The arguments were worked by hand, and a throwaway program was run as a drafting check. No earlier section, statement, classification or decision was changed. This is not independent human review.
+
+2026-12-26 — OpenAI Codex (AI) reviewed PR #380. This clarification supersedes the unqualified recovery targets, pair counts and description of unexplored alternatives in the draft. It distinguishes labeled results from isomorphism types and records the scope of the CD check. The UF statements and C0 dispositions are unchanged. This is not independent human review.
 
 **Review status:** source locators UR1 to UR7 checked by an AI reviewer and accepted by the maintainer; arguments not yet reviewed by the maintainer; not independently reviewed.
