@@ -4323,7 +4323,7 @@ class Rcds006ExpansionTests(unittest.TestCase):
                           (self.out / path).read_text(encoding="utf-8"), path)
 
     def test_phase_e(self) -> None:
-        """Issue #377: every phase has a disposition; C0 stays conditional and the missing witness is stated."""
+        """Issue #377: every phase has a disposition; the accepted locator checks and final C0 are explicit."""
         page = "docs/rcds-006-expansion-preliminary-definitions"
         source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
         phase = source.split("\n## Phase E: ", 1)[1].split("\n## Revision and attribution", 1)[0]
@@ -4341,18 +4341,19 @@ class Rcds006ExpansionTests(unittest.TestCase):
             self.assertIn(phrase, locators)
         rows = re.findall(r"^\| (UR\d) \|.*\| (Pending|Confirmed[^|]*) \| (Pending|Accepted[^|]*) \|$", locators, re.M)
         self.assertEqual([f"UR{n}" for n in range(1, 8)], [row[0] for row in rows])
-        # C0 is conditional exactly while the maintainer has not accepted every row, and every page says so together.
-        conditional = any(row[2] == "Pending" for row in rows)
-        self.assertEqual(conditional, "| RCDS-006 expansion | **C0, subject to locator verification.**" in phase)
-        self.assertEqual(conditional, "| Completed with C0, subject to locator verification |" in phase)
+        self.assertTrue(all(check.startswith("Confirmed ") and acceptance.startswith("Accepted ")
+                            for _, check, acceptance in rows))
+        self.assertIn("| RCDS-006 expansion | **C0.**", phase)
+        self.assertIn("| Completed with C0 |", phase)
+        self.assertNotIn("subject to locator verification", phase)
         summary = source.split("**Phase E update, 2026-12-26.**", 1)[1].split("\n\n", 1)[0]
-        self.assertEqual(conditional, "subject to verification of the [source locators]" in summary)
+        self.assertIn("The expansion ends at C0.", summary)
         status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
         status = status.split("**RCDS-006 expansion Phase E, 2026-12-26 (issue #377).**", 1)[1].split("\n\n", 1)[0]
-        self.assertEqual(conditional, "subject to verification of the [source locators]" in status)
+        self.assertIn("C0 for the expansion.", status)
         changelog = (self.repo / "CHANGELOG.md").read_text(encoding="utf-8")
         changelog = changelog.split("- RCDS-006 expansion Phase E (issue #377", 1)[1].split("\n- ", 1)[0]
-        self.assertEqual(conditional, "subject to verification of the source locators" in changelog)
+        self.assertIn("The expansion ends at C0,", changelog)
         assert_internal_links_resolve(self, self.out, f"{page}.html")
         for path in ("research-status.html", "changelog.html"):
             self.assertIn("rcds-006-expansion-preliminary-definitions.html#phase-e-",

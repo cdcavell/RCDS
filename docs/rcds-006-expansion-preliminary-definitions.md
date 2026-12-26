@@ -272,7 +272,7 @@ Here $A$, $C$ stand for $F$, $O$ in matrix form and inputs to the system are zer
 | --- | --- | --- | --- |
 | UR1, Definition 6.1.1 and Lemma 6.1.5 | States can be distinguished *instantaneously* or *in time at most* $T$. In a linear system, two states are indistinguishable exactly when their difference is indistinguishable from $0$ | US5 for readings. Time $0$ is the earlier reading. Indistinguishable in time $1$ is UC1 | Readings accumulate. The later reading alone has no name there |
 | UR1, Lemma 6.2.1 | $I^t$ is the set of pairs not distinguished in time $t$. If $I^S=I^{S+T}$ for some $T>0$, then $I^S$ is already the set of pairs never distinguished | With $S=0$, $T=1$: if one update makes no distinction appear, no number of updates does | None beyond notation, for the discrete-time linear case without input |
-| UR1, Corollary 6.2.4(a) | In dimension $n$, $n-1$ updates decide indistinguishability | One update is the first step of a sequence that stops | The bound $n-1$ exceeds one update when $n\ge3$ |
+| UR1, Corollary 6.2.4(a) | In discrete time with $n\ge 1$, readings through update $n-1$ decide indistinguishability | The cumulative indistinguishability relation stabilizes. For $n=0$ (UD1), there is only one state and no update is needed | The bound $n-1$ exceeds one update when $n\ge3$ |
 | UR2, Definitions 1 and 2 | Observability from outputs at chosen times $t_1<\dots<t_k$ only, in discrete time a rank condition on the blocks $CA^{t_i}$ | Times $\{1\}$: recovery of the input under UA1. Times $\{0,1\}$: recovery of the input under UA2 | Finitely many real outputs |
 | UR2, condition (iii) | Adding the rows of a matrix $F'$ to the sampled matrix does not raise its rank. The source calls this target matrix $F$. It is renamed here because $F$ is the update in this record | With $F'=C$ and times $\{1\}$: $L\subseteq K$, no pair in UC3 | The source shows that (iii) is necessary, not sufficient, for *its* notion, which asks for the function over a whole time interval. UD8 asks for the earlier reading only |
 | UR3, §II-B | A linear function $Gx$ can be recovered from the output over time exactly when the unobservable subspace lies in $\ker G$. The source writes $L$ for this matrix. It is renamed here because $L$ is a kernel in this record | The same kernel criterion as US2, for a sequence instead of one reading | Continuous time; full output record |
@@ -306,7 +306,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 *Argument.* $L=\{v:F(v)\in K\}$, so Exercise 21 applies with $T=F$ and $U=K$. By UL1, and because $\ker F\subseteq L$, no pair is masked exactly when $L=\ker F$. By the formula, this holds exactly when $\dim(K\cap F(V))=0$, that is, when $K\cap F(V)=\{0\}$. ∎
 
-**Linearity is not essential to UL3.** Let $O:X\to R$ and $F:X\to X$ be any functions with $O(X)$ finite. If the earlier reading is a function $g$ of the later one, then $g$ maps $O(F(X))\subseteq O(X)$ onto $O(X)$. A finite set has no proper subset that maps onto it, so $g$ is a bijection of $O(X)$, and equal earlier readings give equal later ones. This lies outside $\mathcal A$. It is recorded because #376 concerns finite objects, but it needs a total $F$, and the RCDS-013 step for a fixed token is not total.
+**Linearity is not essential to UL3.** Let $O:X\to R$ and $F:X\to X$ be any functions with $O(X)$ finite. If the earlier reading is a function $g$ of the later one, then $g$ maps $O(F(X))\subseteq O(X)$ onto $O(X)$. A finite set has no proper subset that maps onto it, so $g$ is a bijection of $O(X)$, and equal earlier readings give equal later ones. This lies outside $\mathcal A$. It is recorded because #376 concerns finite objects, and the argument uses $O(F(X))\subseteq O(X)$. For a partial step with admissible domain $D\subseteq X$, the corresponding inclusion to check is $O(F(D))\subseteq O(D)$. More generally, the surjection onto $O(D)$ is bijective whenever the number of later readings is at most the number of earlier readings. Containment suffices for this bound.
 
 ### Claim-by-claim table
 
@@ -480,7 +480,7 @@ All rows assume UD1 to UD8: $V$ finite-dimensional, one linear $O$ used at both 
 | If it disappears, did the successors coincide or did the reading hide a difference? | They coincide when $d\in\ker F$. Otherwise the reading hides a difference | UD7, UL1, UL4 | UR4, Exercise 21 of 3B | No example recorded |
 | When does no distinction appear, for any pair, after one update? | Exactly when $F(K)\subseteq K$ | US2.1, UL2 | UR4, Exercises 25 of 3B and 38 of 5A; UR5; UR7 | None beyond review |
 | When does no distinction disappear, for any pair, after one update? | Exactly when $L\subseteq K$. Then $K=L$ | US2.2, UL2, UL3 | UR4, 3.21 and Exercise 25 of 3B; condition (iii) of UR2 | The statement of UL3 was not located in the passages checked |
-| Do more updates add something? | Not if the first one added nothing for any pair | None made here | UR1, Lemma 6.2.1 | Quoted for the linear case without input |
+| Can later updates distinguish a pair that agreed initially? | No, if the first update preserves every initial equality. This concerns cumulative readings, not recovery from the last reading alone | None made here | UR1, Lemma 6.2.1 | Quoted for the linear case without input |
 | Is this already in Phase E5 (#324)? | In part: the recovery criterion and the comparison of finer with coarser readings | [Phase A comparison](#rcds-013-phase-e5-324) | Repository records | A worked correspondence would belong to #376 |
 
 ### One pair against uniform recovery
@@ -512,8 +512,8 @@ All rows assume UD1 to UD8: $V$ finite-dimensional, one linear $O$ used at both 
 The maintainer retained #376 for a bounded comparison with RCDS-013, to be authorized separately, *if it can establish a meaningful correspondence or limitation*. From the evidence so far, these points would decide that. None was examined here.
 
 - Two starting orders must admit the **same** token under one existing rule, with one existing summary defined before and after. The step for a fixed token is not total, so the admissible pairs would have to be stated first.
-- The result must say more than Phase E5 already does, for example by showing where UL3 or its [finite counterpart](#why-the-claims-are-direct-consequences) fails because the step is partial.
-- If neither holds, the outcome is a documented mismatch, which #376 accepts. No linear result may be carried over without its own argument.
+- The result must say more than Phase E5 already does, for example by checking whether the [finite counting argument](#why-the-claims-are-direct-consequences) applies on the admissible domain. Failure of containment alone would not refute the implication.
+- If either requirement fails, the outcome is a documented mismatch, which #376 accepts. No linear result may be carried over without its own argument.
 
 ### Recommendation of Phase E
 
@@ -565,5 +565,7 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 2026-12-26 — A second Meta AI review of PR 379, posted by the maintainer, asked for that correction and for precision fixes. Applied: the domain of the decoder in UL2, the hypotheses of UR5, the scope of “no unverified candidate”, “after one update” in Phase E, the persistent record for UR7 and the closing state of each issue. Its points on the UR5 journal data, UL3 and the UR1 link had been met already. No classification, recommendation or decision changed. This is not independent human review.
 
 2026-12-26 — The maintainer accepted the Meta AI locator check as enough to finalize C0. The condition was removed with AI assistance (Anthropic Claude, Claude Code). The acceptance concerns locations only. It is not a review of the arguments and not independent human review.
+
+2026-12-26 — OpenAI Codex (AI) reviewed PR #379. This supersedes the earlier wording about the zero-dimensional case, cumulative readings and partial steps. Containment of the attainable readings suffices for the finite counting argument. No comparison under #376 was performed. The C0 decision is unchanged.
 
 **Review status:** source locators UR1 to UR7 checked by an AI reviewer and accepted by the maintainer; arguments not yet reviewed by the maintainer; not independently reviewed.
