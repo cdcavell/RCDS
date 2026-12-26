@@ -8,6 +8,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-16] - 2026-12-26
+
 ### Changed
 
 - Refreshed the inherited scaffold from NCAT v2.11.17 to [v2.11.19](https://github.com/cdcavell/RCDS/tree/ncat/v2.11.19) (baseline PR #366). Integrated with OpenAI Codex assistance.
