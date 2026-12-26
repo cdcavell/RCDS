@@ -15,9 +15,9 @@
 
 No witness for distinct inputs is given and no case with distinct inputs is claimed to occur. UC1 and merged successors for equal inputs are forced by the definitions and are not evidence that a distinction appears or disappears. No target is selected, nothing is activated, and #374 to #377 are not authorized.
 
-**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374). The choice was subject to [verification of the source locators](#locators-to-verify), which the maintainer completed the same day.
+**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374). The choice is subject to verification of the [source locators](#locators-to-verify). An AI reviewer has confirmed the locators; whether that discharges the condition is the maintainer's decision, not yet given.
 
-**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0. #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
+**Phase E update, 2026-12-26.** At the maintainer's instruction, the [evidence is reconciled for #377](#phase-e-evidence-reconciliation-and-final-disposition-issue-377). The expansion ends at C0, subject to verification of the [source locators](#locators-to-verify). #375 is closed as inapplicable, and #376 is retained but not authorized. No example with distinct inputs was recorded.
 
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
@@ -224,8 +224,8 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 - **“No distinction appears” is invariance.** It holds exactly when $F(K)\subseteq K$. That is the textbook notion of an invariant subspace, and the condition under which $F$ acts on readings.
 - **“No distinction disappears” is stronger than it looks.** In the admissible class it forces $K=L$, so nothing appears either. Hence, if one pair gains a distinction, some other pair loses one. This is a dimension count (UL3). The sentence itself was not found in the passages checked.
 - **One update against sequences.** Observability compares readings accumulated over several updates, so there a distinction is never lost. The later reading alone is the special case of sampling the output once.
-- **No unverified candidate remains.** Every claim is a duplicate, an established result under a change of notation, or a direct consequence.
-- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) and verified the source locators.
+- **No unverified candidate remains among US1 to US5 as classified here.** Each is a duplicate, an established result under a change of notation, or a direct consequence. UL1 to UL4 are direct consequences too. Which kernel relations occur was not examined, the statement of UL3 was not located, and several original papers were not opened.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374), subject to verification of the [source locators](#locators-to-verify).
 
 ### Repository records checked first
 
@@ -260,7 +260,7 @@ The search was bounded to the three routes named in #374. All of it was done on 
 | UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. 3.21, p. 62. Definition of an invariant subspace, 5.2, p. 133, read in the PDF dated 13 December 2025 | Direct. All on rendered pages except p. 133, which was read in extracted text. The exercises are stated without solutions |
 | UR5 | Ovchinnikov, Pérez Verona, Pogudin and Tribastone [@ovchinnikov2021clue], [arXiv:2004.11961v2](https://arxiv.org/abs/2004.11961v2) | Definition 1, p. 3; the criterion attributed to Li and Rabitz (1989), p. 4; Proposition II.1, p. 20 of the PDF, printed as p. 6 of the supplement | Direct, extracted text and rendered pages. Differential equations, not a discrete update |
 | UR6 | Horstmeyer and Atay [@horstmeyer2016lumpability], [arXiv:1607.01237v2](https://arxiv.org/abs/1607.01237v2) | §1, pp. 2–3: history, linear difference equations, link to observability | Direct, extracted text. Secondary for the works it reports |
-| UR7 | Novanský [@novansky1967partition], [publisher PDF](https://www.kybernetika.cz/content/1967/4/377/paper.pdf) | §3, pp. 379–380: Definition 2 of a partition pair, attributed there to Stearns and Hartmanis | Direct, rendered pages. Secondary for the original definition |
+| UR7 | Novanský [@novansky1967partition], [DML-CZ record](http://hdl.handle.net/10338.dmlcz/124624), [publisher PDF](https://www.kybernetika.cz/content/1967/4/377/paper.pdf) | §3, pp. 379–380: Definition 2 of a partition pair, attributed there to Stearns and Hartmanis | Direct, rendered pages. Secondary for the original definition |
 
 **Leads that supply no evidence here.** Kalman, “Mathematical description of linear dynamical systems” (1963), and the MIT 6.241J notes, chapter 24, were seen only through a fetching tool. Hartmanis and Stearns, “Pair algebra and its application to automata theory” (1964), and Li and Rabitz (1989 and 1991) were not opened. Wonham's geometric theory, works on reconstructibility, and Coxson's work, reported by UR6 as linking lumping with observability, were not searched for.
 
@@ -279,7 +279,7 @@ Here $A$, $C$ stand for $F$, $O$ in matrix form and inputs to the system are zer
 | UR4, Exercise 25 of 3B | For $S,T:V\to W$ with $W$ finite-dimensional, $\ker S\subseteq\ker T$ exactly when $T=E\circ S$ for some linear $E$ on $W$ | US2, parts 1 and 2, with a linear decoder | UD2 allows an infinite-dimensional $W$. See UL2 |
 | UR4, Exercises 21 and 23 of 3B | $\dim\{v:Tv\in U\}=\dim\ker T+\dim(U\cap\operatorname{range}T)$, and $\dim\operatorname{range}ST\le\min\{\dim\operatorname{range}S,\dim\operatorname{range}T\}$ | UL4 for the first. The second is auxiliary: it also bounds $\dim O(F(V))$ by $\dim O(V)$, but UL3 does not use it | The second is stated for finite-dimensional $U$ and $V$ only |
 | UR4, Exercise 38 of 5A | For $V$ finite-dimensional and $U$ invariant under $T$, the quotient operator $T/U$ on $V/U$ is well defined, and invariance is what makes it so | No pair in UC2, with $U=K$: $F$ acts on earlier readings | None beyond notation. $V$ is finite-dimensional here too (UD1) |
-| UR5, p. 4 and Proposition II.1 | A matrix gives an exact reduction of a system exactly when its row space is invariant under the Jacobian matrix | For a linear system the Jacobian is $A$. Row space of $CA$ inside row space of $C$ is $K\subseteq L$ | Differential equation instead of one update. UR6, p. 2, says that most of the lumpability conditions known for Markov chains carry over to linear difference and differential equations. It does not name this condition |
+| UR5, p. 4 and Proposition II.1 | For $\dot x=f(x)$ with polynomial $f$ and Jacobian matrix $J(x)$, a matrix $M$ of full row rank (Definition 1) gives an exact reduction exactly when the row space of $MJ(x)$ lies in the row space of $M$ for all $x$. The source writes $L$ for $M$ | For $J=A$ and $M=C$: the row space of $CA$ lies in the row space of $C$, equivalently $K\subseteq L$. That equivalence does not need full row rank | Differential equation instead of one update. UR6, p. 2, says that most of the lumpability conditions known for Markov chains carry over to linear difference and differential equations. It does not name this condition |
 | UR7, Definition 2 | $(\pi,\pi')$ is a partition pair when states in one block of $\pi$ always have successors in one block of $\pi'$ | With both partitions given by equal readings, and one input letter: no pair in UC2 | Finite machines, no linearity. The case $\pi=\pi'$ is the *substitution property* |
 
 ### Why the claims are direct consequences
@@ -294,7 +294,7 @@ Write $K=\ker O$ and $L=\ker(O\circ F)$, and let $d=x-y$.
 
 **UL2, the guarantees.** No pair is in UC2 exactly when $K\subseteq L$, and exactly when $F(K)\subseteq K$. No pair is in UC3 exactly when $L\subseteq K$. In each case the decoder can be chosen linear.
 
-*Argument.* Every vector is the difference of some pair, so UL1 gives both inclusions. $K\subseteq L$ says that $O(F(k))=0$ for all $k\in K$, which is $F(K)\subseteq K$. For the decoder, $O(F(V))\subseteq O(V)$ and $O(V)$ is finite-dimensional because $V$ is. So Exercise 25 applies with $O(V)$ in place of $W$, whatever the dimension of $W$, and both maps are viewed as maps into $O(V)$. If no pair is in UC2, take $S=O$ and $T=O\circ F$. If no pair is in UC3, take $S=O\circ F$ and $T=O$. In each case the resulting linear $E:O(V)\to O(V)$ with $T=E\circ S$ is the required decoder on the readings that occur. ∎
+*Argument.* Every vector is the difference of some pair, so UL1 gives both inclusions. $K\subseteq L$ says that $O(F(k))=0$ for all $k\in K$, which is $F(K)\subseteq K$. For the decoder, $O(F(V))\subseteq O(V)$ and $O(V)$ is finite-dimensional because $V$ is. So Exercise 25 applies with $O(V)$ in place of $W$, whatever the dimension of $W$, and both maps are viewed as maps into $O(V)$. If no pair is in UC2, take $S=O$ and $T=O\circ F$. This gives a linear $E:O(V)\to O(V)$ with $O\circ F=E\circ O$. If no pair is in UC3, take $S=O\circ F$ and $T=O$. This gives a linear $E:O(V)\to O(V)$ with $O=E\circ(O\circ F)$. If a decoder must be defined on all of $W$, choose a complement of $O(V)$ in $W$ and extend $E$ by zero on it. ∎
 
 **UL3, no loss implies no gain.** If no pair is in UC3, then $K=L$ and no pair is in UC2. Equivalently, if some pair is in UC2, some other pair is in UC3.
 
@@ -330,7 +330,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that most lumpability conditions for Markov chains carry over to linear difference and differential equations.
 
-**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR7, which is not a review of the arguments; see [Locators to verify](#locators-to-verify).
+**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. An AI reviewer has confirmed the locators, and the maintainer's acceptance is pending; see [Locators to verify](#locators-to-verify).
 
 ### Selection gate
 
@@ -360,7 +360,7 @@ If the maintainer nevertheless selects UT1, these are its obligations and what w
 
 **C0, no suitable bounded target, for the RCDS-006 expansion.** The question of #372 is well posed, and the audit answers it in outline by standard means. Reasons:
 
-1. No unverified candidate is left. #375 would write out textbook arguments.
+1. No unverified candidate is left among US1 to US5 as classified here. #375 would write out textbook arguments.
 2. The strongest statement, UL3, takes three sentences and depends on nothing specific to RCDS.
 3. The part shared with RCDS-006 is already under review #89, which this work should not compete with.
 
@@ -381,7 +381,7 @@ Later the same day the maintainer gave these dispositions, quoted in full:
 
 | Item | Disposition |
 | --- | --- |
-| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0. It was subject to verification of the [source locators](#locators-to-verify), completed the same day: no target selected, nothing activated |
+| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0, subject to verification of the [source locators](#locators-to-verify): no target selected, nothing activated |
 | UT1 | Considered and not selected |
 | US1 to US5 and UL1 to UL4 | Local planning arguments; not independently reviewed and not accepted results |
 | [#375](https://github.com/cdcavell/RCDS/issues/375) | Inapplicable, because it needs a selected target. Closed at the maintainer's instruction |
@@ -393,37 +393,43 @@ C0 applies to the question, class and sources considered here. It does not show 
 
 ### Locators to verify
 
-**Complete, 2026-12-26.** C0 was subject to this check, and the maintainer has confirmed every row. The assistant's column records a check by the AI that drafted the audit, partly repeated after the decision. It is not the verification that the maintainer asked for.
+C0 is subject to this check. **State on 2026-12-26: every row is confirmed by an AI reviewer, and the maintainer's acceptance is pending.** This table is the only place that records the status.
 
-| Source | Locators | Assistant's check | Maintainer |
-| --- | --- | --- | --- |
-| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full. The cited statements were found again in the author-distributed copy | Confirmed 2026-12-26, no correction |
-| UR2 | arXiv PDF pages: Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii), Theorem 2, p. 3 | Found in extracted text | Confirmed 2026-12-26, no correction |
-| UR3 | §II-B, p. 2 of arXiv v3, left column, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text and on the rendered page | Confirmed 2026-12-26, no correction |
-| UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, 5.2, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Confirmed 2026-12-26, no page or number correction |
-| UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20, printed p. 6 of the supplement | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
-| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
-| UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Confirmed 2026-12-26, no correction |
+- *Drafting assistant's check* is by Anthropic Claude, which wrote the audit, and was partly repeated after the decision.
+- *Reviewer check* is by Meta AI at the maintainer's request, posted by the maintainer in the project thread.
+- *Maintainer acceptance* says whether the maintainer takes the checks as discharging the condition on C0, or has inspected the sources in person.
 
-**UR1, 2026-12-26.** The maintainer wrote in the project thread: “UR1 locator set is exact for Sontag, Mathematical Control Theory, 2nd edition. No page correction is needed.” The message lists each item with its page and content. This confirms source locations. It is not a mathematical review.
+Neither of the first two is a personal inspection by the maintainer or an independent human review. Both concern where statements stand, not whether the arguments here are right.
 
-**UR2, 2026-12-26.** The maintainer wrote: “UR2 locator set is exact for arXiv:2506.23744v1. These are arXiv PDF pages 2 and 3, not journal pages”. Two notes came with it. Lemma 1, also on p. 3, is not in the locator list; it stays out because no claim here uses it. The source's $F$ is the target and not the update, and [What the sources state](#what-the-sources-state) now says so. This too confirms locations only.
+| Source | Locators | Drafting assistant's check | Reviewer check | Maintainer acceptance |
+| --- | --- | --- | --- | --- |
+| UR1 | Definition 6.1.1, p. 262; Lemma 6.1.5 and Corollary 6.1.6, p. 264; Lemma 6.2.1, p. 269; Corollary 6.2.4 and (6.6), p. 271 | Found on the rendered pages. The proof of Lemma 6.2.1, pp. 269–270, was also read in full. The cited statements were found again in the author-distributed copy | Confirmed 2026-12-26 | Pending |
+| UR2 | arXiv PDF pages: Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii), Theorem 2, p. 3 | Found in extracted text | Confirmed 2026-12-26 | Pending |
+| UR3 | §II-B, p. 2 of arXiv v3, left column, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text and on the rendered page | Confirmed 2026-12-26 | Pending |
+| UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, 5.2, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Confirmed 2026-12-26 | Pending |
+| UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20, printed p. 6 of the supplement | Found in extracted text and on the rendered pages | Confirmed 2026-12-26 | Pending |
+| UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text and on the rendered pages | Confirmed 2026-12-26 | Pending |
+| UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Confirmed 2026-12-26 | Pending |
 
-**UR3, 2026-12-26.** The maintainer first confirmed the page and the sentence and proposed §III-A instead of §II-B. The assistant then rendered page 2 of the pinned v3 file. The sentence stands in the left column under “B. Problem Formulation”, and the heading of Section III follows near the foot of the right column. In v1 and v2 the sentence was not found in extracted text. The maintainer looked again and wrote: “So the UR3 locator should remain §II-B, p. 2, optionally with ‘left column’ added. My earlier §III-A correction was wrong.” This confirms the location only.
+**UR1.** The reviewer wrote: “UR1 locator set is exact for Sontag, Mathematical Control Theory, 2nd edition. No page correction is needed.” The message lists each item with its page and content.
 
-**UR5, 2026-12-26.** The maintainer wrote: “UR5 checks out in arXiv:2004.11961v2”, and pointed out that the source is not uniform about the origin of the criterion. Page 4 and the heading of supplementary Section II name Li and Rabitz (1989). The opening sentence of that section, PDF p. 19, says that Lemma II.1 and Proposition II.1 reprove the criterion of Li and Rabitz (1991, Section 2). This record reports both and settles nothing, because neither paper was opened. This confirms locations only.
+**UR2.** The reviewer wrote: “UR2 locator set is exact for arXiv:2506.23744v1. These are arXiv PDF pages 2 and 3, not journal pages”. Two notes came with it. Lemma 1, also on p. 3, is not in the locator list; it stays out because no claim here uses it. The source's $F$ is the target and not the update, and [What the sources state](#what-the-sources-state) now says so.
 
-**UR6, 2026-12-26.** The maintainer wrote: “UR6 checks out in arXiv:1607.01237v2”, and described the remark on p. 2. The passage on observability, p. 3, was confirmed in a second message: “UR6 - p. 3 confirmed”. The summary of the p. 2 remark was narrowed to what the source says, which is about conditions for Markov chains.
+**UR3.** The reviewer first confirmed the page and the sentence and proposed §III-A instead of §II-B. The assistant then rendered page 2 of the pinned v3 file. The sentence stands in the left column under “B. Problem Formulation”, and the heading of Section III follows near the foot of the right column. In v1 and v2 the sentence was not found in extracted text. The reviewer looked again and wrote: “So the UR3 locator should remain §II-B, p. 2, optionally with ‘left column’ added. My earlier §III-A correction was wrong.”
 
-**UR7, 2026-12-26.** The maintainer wrote: “UR7 checks out in Novanský”, and described both items. The message adds that the attribution is repeated at the top of p. 380. This confirms locations only.
+**UR4.** The reviewer wrote: “All of the UR4 locators check out. No page or exercise-number correction is needed.” Two notes were taken over: the invariant subspace definition is item 5.2, and Exercise 38 assumes that $V$ is finite-dimensional, as this record does.
 
-**UR4, 2026-12-26.** The maintainer wrote: “All of the UR4 locators check out. No page or exercise-number correction is needed.” Two notes were taken over: the invariant subspace definition is item 5.2, and Exercise 38 assumes that $V$ is finite-dimensional, as this record does. This confirms locations only.
+**UR5.** The reviewer wrote: “UR5 checks out in arXiv:2004.11961v2”, and pointed out that the source is not uniform about the origin of the criterion. Page 4 and the heading of supplementary Section II name Li and Rabitz (1989). The opening sentence of that section, PDF p. 19, says that Lemma II.1 and Proposition II.1 reprove the criterion of Li and Rabitz (1991, Section 2). This record reports both and settles nothing, because neither paper was opened.
+
+**UR6.** The reviewer wrote: “UR6 checks out in arXiv:1607.01237v2”, and described the remark on p. 2. The passage on observability, p. 3, was confirmed in a second message: “UR6 - p. 3 confirmed”. The summary of the p. 2 remark was narrowed to what the source says, which is about conditions for Markov chains.
+
+**UR7.** The reviewer wrote: “UR7 checks out in Novanský”, and described both items. The message adds that the attribution is repeated at the top of p. 380.
 
 If a locator turns out to be wrong, it is corrected here and the rows of the [claim table](#claim-by-claim-table) that use it are looked at again. UL1 to UL4 rest on their own short arguments, UR4 and Phase A, so an error in UR4 matters most.
 
 **If verification fails** for a locator on which C0 depends, C0 and the closure of #375 are revisited before the expansion is treated as closed.
 
-**If verification succeeds,** the Maintainer column, the updates at the top of this record, the decision and Phase E sections, `RESEARCH_STATUS.md`, `CHANGELOG.md` and the bibliography notes are updated to remove the condition. This was done on 2026-12-26.
+**If verification succeeds,** that is, once the maintainer accepts the checks or confirms the sources in person, the last column, the updates at the top of this record, the decision and Phase E sections, `RESEARCH_STATUS.md` and `CHANGELOG.md` are updated together to remove the condition.
 
 ### Acceptance items of #374
 
@@ -434,7 +440,7 @@ If a locator turns out to be wrong, it is corrected here and the rows of the [cl
 | One update compared with observation sequences | [What the sources state](#what-the-sources-state), rows UR1 and UR2 |
 | Whether the claims follow immediately from existing results | Yes: [UL1 to UL4](#why-the-claims-are-direct-consequences) |
 | Search log and claim-by-claim table with editions, locators, hypotheses, differences and gaps | [Search log](#search-log), [Claim-by-claim table](#claim-by-claim-table) |
-| Reproduction, direct consequence and unverified candidate kept apart | Same table; no unverified candidate found |
+| Reproduction, direct consequence and unverified candidate kept apart | Same table; no unverified candidate among US1 to US5 as classified there |
 | Reasoned recommendation, with obligations and falsifiers for a target | [Selection gate](#selection-gate), [Recommendation](#recommendation-of-phase-b) |
 | Value of a separate reproduction, or closure | [Selection gate](#selection-gate): expository value only; closure recommended |
 | Stop before derivation pending a recorded decision | Met. No obligation is discharged, no witness is given and #375 is not started. The [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) is recorded |
@@ -449,7 +455,7 @@ RCDS-006 stays **Active** and open for independent review. Its record, its revie
 
 **Result in brief.**
 
-- The expansion ends at **C0, no suitable bounded target**. The maintainer has verified the [source locators](#locators-to-verify), on which this depended.
+- The expansion ends at **C0, no suitable bounded target**, subject to verification of the [source locators](#locators-to-verify). An AI reviewer has confirmed the locators; whether that discharges the condition is the maintainer's decision, not yet given.
 - The conditions for a distinction to appear or disappear are stated and follow from textbook linear algebra. **No example with distinct inputs was recorded**, because that belonged to #375, which is closed.
 - One phase is retained: [#376](https://github.com/cdcavell/RCDS/issues/376), a possible comparison with RCDS-013. It is not authorized or started, so parent [#372](https://github.com/cdcavell/RCDS/issues/372) stays open.
 
@@ -458,7 +464,7 @@ RCDS-006 stays **Active** and open for independent review. Its record, its revie
 | Phase | Disposition | Evidence or reason |
 | --- | --- | --- |
 | A, [#373](https://github.com/cdcavell/RCDS/issues/373) | Completed | [Definitions](#definitions), [four cases](#the-four-cases); merged in [PR #378](https://github.com/cdcavell/RCDS/pull/378) |
-| B, [#374](https://github.com/cdcavell/RCDS/issues/374) | Completed with C0; source locators verified | [Phase B](#phase-b-prior-work-audit-and-selection-gate-issue-374) and the [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) |
+| B, [#374](https://github.com/cdcavell/RCDS/issues/374) | Completed with C0, subject to locator verification | [Phase B](#phase-b-prior-work-audit-and-selection-gate-issue-374) and the [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) |
 | C, [#375](https://github.com/cdcavell/RCDS/issues/375) | Closed as inapplicable, not carried out | It needs a selected target, and C0 leaves none |
 | D, [#376](https://github.com/cdcavell/RCDS/issues/376) | Deferred and retained | Needs a separate authorization; see [What #376 would have to show](#what-376-would-have-to-show) |
 | E, [#377](https://github.com/cdcavell/RCDS/issues/377) | This section | [Acceptance items](#acceptance-items-of-377) |
@@ -472,8 +478,8 @@ All rows assume UD1 to UD8: $V$ finite-dimensional, one linear $O$ used at both 
 | When does an update make two inputs with equal readings distinguishable? | When $d\in K\setminus L$ (UC2) | US5, UL1 | UR1, Lemma 6.1.5; RCDS-006 P1 | No example recorded |
 | When does a visible difference disappear? | When $d\in L\setminus K$ (UC3) | US5, UL1 | None checked for loss under a later reading alone | No example recorded |
 | If it disappears, did the successors coincide or did the reading hide a difference? | They coincide when $d\in\ker F$. Otherwise the reading hides a difference | UD7, UL1, UL4 | UR4, Exercise 21 of 3B | No example recorded |
-| When does no distinction ever appear? | Exactly when $F(K)\subseteq K$ | US2.1, UL2 | UR4, Exercises 25 of 3B and 38 of 5A; UR5; UR7 | None beyond review |
-| When does no distinction ever disappear? | Exactly when $L\subseteq K$. Then $K=L$ | US2.2, UL2, UL3 | UR4, 3.21 and Exercise 25 of 3B; condition (iii) of UR2 | The statement of UL3 was not located in the passages checked |
+| When does no distinction appear, for any pair, after one update? | Exactly when $F(K)\subseteq K$ | US2.1, UL2 | UR4, Exercises 25 of 3B and 38 of 5A; UR5; UR7 | None beyond review |
+| When does no distinction disappear, for any pair, after one update? | Exactly when $L\subseteq K$. Then $K=L$ | US2.2, UL2, UL3 | UR4, 3.21 and Exercise 25 of 3B; condition (iii) of UR2 | The statement of UL3 was not located in the passages checked |
 | Do more updates add something? | Not if the first one added nothing for any pair | None made here | UR1, Lemma 6.2.1 | Quoted for the linear case without input |
 | Is this already in Phase E5 (#324)? | In part: the recovery criterion and the comparison of finer with coarser readings | [Phase A comparison](#rcds-013-phase-e5-324) | Repository records | A worked correspondence would belong to #376 |
 
@@ -511,18 +517,20 @@ The maintainer retained #376 for a bounded comparison with RCDS-013, to be autho
 
 ### Recommendation of Phase E
 
-Close the expansion at C0 once the locators are verified, which has since happened. No separate review is recommended: the arguments are short and textbook, and review [#89](https://github.com/cdcavell/RCDS/issues/89) has priority. Parent #372 can close when #376 is either carried out or dropped.
+Close the expansion at C0 once the condition on the locators is discharged. No separate review is recommended: the arguments are short and textbook, and review [#89](https://github.com/cdcavell/RCDS/issues/89) has priority. Parent #372 can close when #376 is either carried out or dropped.
 
 ### Final disposition by the maintainer
 
-On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) quoted under Phase B. In short: C0 subject to verification of the source locators, #375 closed, #376 retained, and #377 to record the result. The locators have since been verified, so C0 no longer carries a condition. No decision on closing #372 has been given.
+On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) quoted under Phase B. In short: C0 subject to verification of the source locators, #375 closed, #376 retained, and #377 to record the result. Whether the AI reviewer's check discharges the condition is not yet decided. No decision on closing #372 has been given.
 
 | Item | Final state |
 | --- | --- |
-| RCDS-006 expansion | **C0.** Source locators verified by the maintainer on 2026-12-26. No target selected, nothing activated, no accepted finding |
+| RCDS-006 expansion | **C0, subject to locator verification.** No target selected, nothing activated, no accepted finding |
 | RCDS-006 | Unchanged: Active. Its record, review packet and review #89 with its original scope are untouched |
 | RCDS-013 and its expansion | Unchanged: Revise/defer, and C0 for its expansion. Review [#315](https://github.com/cdcavell/RCDS/issues/315) stays open and pinned to its packet |
-| Still open | #376; #372 |
+| [#374](https://github.com/cdcavell/RCDS/issues/374) and [#377](https://github.com/cdcavell/RCDS/issues/377) | Close when [PR #379](https://github.com/cdcavell/RCDS/pull/379) merges |
+| [#375](https://github.com/cdcavell/RCDS/issues/375) | Closed on 2026-12-26 as not planned |
+| Still open | Maintainer acceptance of the locator check; #376; #372 |
 
 ### Acceptance items of #377
 
@@ -552,22 +560,8 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 
 2026-12-26 — An AI review of PR 379 posted by the maintainer asked for precision and provenance corrections. Claude checked them against the sources and applied them. UL2 names the maps, UL4 gives its last step, and UL3 no longer cites Exercise 23. Two Phase E statements without a recorded witness were narrowed. The audit's coverage, the roles of UR3 and UR6, and what follows from the locator check are stated. UR1 now links the author-distributed copy, and the journal data of UR5, which had pointed to the erratum, are those of the article. No statement UL1 to UL4, classification, recommendation or decision changed. This is neither the maintainer's locator verification nor independent human review.
 
-2026-12-26 — The maintainer's confirmation of the UR1 locators was recorded with AI assistance (Anthropic Claude, Claude Code). UR2 to UR7 stay pending, so C0 stays conditional.
+2026-12-26 — Meta AI, at the maintainer's request, checked the locators of UR1 to UR7, and the maintainer posted the results. Claude recorded them and checked each remark against the source. UR3 kept its section label after a proposed change was withdrawn, the matrices that UR2 and UR3 call $F$ and $L$ were renamed in the summaries, the UR6 remark was narrowed, and item numbers, hypotheses and printed pages were added. **Correction:** earlier commits of PR 379 called these checks the maintainer's own confirmation and removed the condition on C0. That was wrong. The provenance is corrected and the condition is restored.
 
-2026-12-26 — The maintainer's confirmation of the UR2 locators was recorded in the same way, with two notes on Lemma 1 and on the symbol $F$. UR3 to UR7 stay pending.
+2026-12-26 — A second Meta AI review of PR 379, posted by the maintainer, asked for that correction and for precision fixes. Applied: the domain of the decoder in UL2, the hypotheses of UR5, the scope of “no unverified candidate”, “after one update” in Phase E, the persistent record for UR7 and the closing state of each issue. Its points on the UR5 journal data, UL3 and the UR1 link had been met already. No classification, recommendation or decision changed. This is not independent human review.
 
-2026-12-26 — The section label of UR3 was rechecked on the rendered page after the maintainer questioned it, and was kept. The matrix that UR3 calls $L$ was renamed in the summary. AI assistance as above.
-
-2026-12-26 — The maintainer's confirmation of the UR4 locators was recorded in the same way, with the item number 5.2 and the hypothesis of Exercise 38. UR3 and UR5 to UR7 stay pending.
-
-2026-12-26 — The maintainer withdrew the proposed §III-A label and confirmed UR3 at §II-B. UR5 to UR7 stay pending.
-
-2026-12-26 — The maintainer's confirmation of the UR5 locators was recorded, with the two attributions in the source and the printed page of Proposition II.1. UR6 and UR7 stay pending.
-
-2026-12-26 — The maintainer's confirmation of UR6, p. 2, was recorded and the summary of that remark was narrowed. UR6, p. 3, and UR7 stay pending.
-
-2026-12-26 — The maintainer's confirmation of the UR7 locators was recorded. Only UR6, p. 3, stays pending.
-
-2026-12-26 — The maintainer confirmed UR6, p. 3, which completed the locator check. The condition on C0 was removed with AI assistance (Anthropic Claude, Claude Code) wherever this record states it. The maintainer's quoted words and the earlier entries of this log are unchanged. Verified locators are not a review of the arguments, and nothing here is an accepted finding.
-
-**Review status:** source locators UR1 to UR7 confirmed by the maintainer; arguments not yet reviewed by the maintainer; not independently reviewed.
+**Review status:** source locators UR1 to UR7 checked by an AI reviewer, with the maintainer's acceptance pending; not yet reviewed by the maintainer; not independently reviewed.
