@@ -447,8 +447,8 @@ class LivingPreprintTests(unittest.TestCase):
         readme = (repo / "README.md").read_text(encoding="utf-8")
         readme = readme.split("### RCDS-006: joint linear observation", 1)[1].split("\n### ", 1)[0]
         for text in (card, planning, readme):
-            for phrase in ("C0", "no suitable bounded target", "artial analogy", "lanning only", "ndependently reviewed"):
-                self.assertIn(phrase, text)
+            for phrase in ("C0", "no suitable bounded target", "partial analogy", "planning only", "not independently reviewed"):
+                self.assertIn(phrase.casefold(), text.casefold())
         # The transcribed table must match the record. This compares text, not mathematics.
         pattern = r"^\| \$S_\d=.*\|$"
         source = (repo / "docs" / f"{record}.md").read_text(encoding="utf-8")
