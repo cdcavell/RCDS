@@ -704,6 +704,12 @@
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )"
         }
       },
+      "rcds.laboratory.shared": {
+        "type": "Project",
+        "dependencies": {
+          "RCDS.Core": "[0.0.0-alpha-16, )"
+        }
+      },
       "Microsoft.Bcl.Cryptography": {
         "type": "CentralTransitive",
         "requested": "[10.0.16, )",

@@ -1,4 +1,5 @@
 using System.Globalization;
+using RCDS.Laboratory.Shared;
 
 namespace RCDS.Web.Laboratory;
 
@@ -30,7 +31,7 @@ public static class Rcds006InputParser
 
         dimension = 0;
         error = null;
-        if (!LaboratoryInputParser.TryReadIntegerToken(text, out string token, out _, out string? reason))
+        if (!LaboratoryFieldParser.TryReadIntegerToken(text, out string token, out _, out string? reason))
         {
             error = $"{label}: {reason}";
             return false;
@@ -86,7 +87,7 @@ public static class Rcds006InputParser
         var parsed = new long[entries.Length];
         for (int index = 0; index < entries.Length; index++)
         {
-            if (!LaboratoryInputParser.TryParseInteger(entries[index], Rcds006Limits.MaxStateMagnitude, out long value, out string? reason))
+            if (!LaboratoryFieldParser.TryParseInteger(entries[index], Rcds006Limits.MaxStateMagnitude, out long value, out string? reason))
             {
                 error = $"{label}, coordinate {index + 1} (index {index}): {reason}";
                 return false;
@@ -239,7 +240,7 @@ public static class Rcds006InputParser
         var parsed = new int[entries.Length];
         for (int column = 0; column < entries.Length; column++)
         {
-            if (!LaboratoryInputParser.TryParseInteger(entries[column], Rcds006Limits.MaxCoefficientMagnitude, out long value, out string? reason))
+            if (!LaboratoryFieldParser.TryParseInteger(entries[column], Rcds006Limits.MaxCoefficientMagnitude, out long value, out string? reason))
             {
                 error = $"{where}, entry {column + 1}: {reason}";
                 return false;

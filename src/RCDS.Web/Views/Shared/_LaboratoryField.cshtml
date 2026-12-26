@@ -13,6 +13,6 @@
     }
     <input id="@Model.Name" name="@Model.Name" type="text" value="@Model.Value"
            inputmode="@Model.InputMode" autocomplete="off" spellcheck="false"
-           maxlength="@RCDS.Web.Laboratory.LaboratoryLimits.MaxFieldCharacters"
+           maxlength="@RCDS.Laboratory.Shared.LaboratoryFieldLimits.MaxCharacters"
            aria-describedby="@describedBy" aria-invalid="@(Model.Error is null ? "false" : "true")" />
 </div>

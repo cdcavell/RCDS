@@ -1,55 +1,18 @@
 using RCDS.Core.Rcds003;
+using RCDS.Laboratory.Shared;
 
 namespace RCDS.Web.Laboratory;
 
-/// <summary>A validation error tied to one laboratory input field.</summary>
-/// <param name="Field">The field name, which is also the id of its input element.</param>
-/// <param name="Message">The actionable error message.</param>
-public sealed record LaboratoryFieldError(string Field, string Message);
-
-/// <summary>Parses one bounded field value, returning an actionable error message on rejection.</summary>
-/// <typeparam name="T">The parsed type.</typeparam>
-/// <param name="text">The raw field value, already bounded in length.</param>
-/// <param name="label">The field label used in error messages.</param>
-/// <param name="value">The parsed value, when accepted.</param>
-/// <param name="error">The error message, when rejected.</param>
-/// <returns><see langword="true"/> when the value is accepted.</returns>
-public delegate bool LaboratoryParser<T>(string text, string label, out T? value, out string? error);
-
 /// <summary>
-/// Reads one laboratory form submission from the query string. The form is stateless: every value comes from the
+/// Adapts the query string of one MVC request to the shared <see cref="LaboratorySubmission"/> and adds the field
+/// types of the explorers that exist only in this application. The form is stateless: every value comes from the
 /// current request, and nothing is stored.
 /// </summary>
-public sealed class LaboratoryForm
+/// <param name="query">The request query string.</param>
+/// <param name="fields">The field names this form accepts.</param>
+public sealed class LaboratoryForm(IQueryCollection query, IReadOnlyList<string> fields)
+    : LaboratorySubmission(ValuesOf(query), fields)
 {
-    private readonly IQueryCollection _query;
-    private readonly Dictionary<string, string> _values = new(StringComparer.Ordinal);
-    private readonly List<LaboratoryFieldError> _errors = [];
-
-    /// <summary>Initializes a new instance of the <see cref="LaboratoryForm"/> class.</summary>
-    /// <param name="query">The request query string.</param>
-    /// <param name="fields">The field names this form accepts.</param>
-    public LaboratoryForm(IQueryCollection query, IReadOnlyList<string> fields)
-    {
-        ArgumentNullException.ThrowIfNull(query);
-        ArgumentNullException.ThrowIfNull(fields);
-
-        _query = query;
-        Submitted = fields.Any(query.ContainsKey);
-    }
-
-    /// <summary>Gets a value indicating whether any of the form's fields was supplied.</summary>
-    public bool Submitted { get; }
-
-    /// <summary>Gets the submitted values, by field name, for redisplay in the form.</summary>
-    public IReadOnlyDictionary<string, string> Values => _values;
-
-    /// <summary>Gets the validation errors collected so far.</summary>
-    public IReadOnlyList<LaboratoryFieldError> Errors => _errors;
-
-    /// <summary>Gets a value indicating whether no validation error has been collected.</summary>
-    public bool IsValid => _errors.Count == 0;
-
     /// <summary>Reads and parses a vector field.</summary>
     /// <param name="field">The field name.</param>
     /// <param name="label">The label used in error messages.</param>
@@ -90,24 +53,6 @@ public sealed class LaboratoryForm
                 error);
     }
 
-    /// <summary>Reads and parses an integer field within <paramref name="maxMagnitude"/> in absolute value.</summary>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    /// <param name="maxMagnitude">The largest accepted absolute value.</param>
-    /// <param name="value">The parsed integer, when accepted.</param>
-    /// <returns><see langword="true"/> when the field holds an accepted integer.</returns>
-    public bool TryInteger(string field, string label, int maxMagnitude, out long value)
-    {
-        value = 0;
-        if (!TryRead(field, label, out string? text))
-        {
-            return false;
-        }
-
-        bool accepted = LaboratoryInputParser.TryParseInteger(text!, maxMagnitude, out value, out string? reason);
-        return Record(field, accepted, $"{label}: {reason}");
-    }
-
     /// <summary>Reads and parses an RCDS-006 domain dimension field.</summary>
     /// <param name="field">The field name.</param>
     /// <param name="label">The label used in error messages.</param>
@@ -145,17 +90,18 @@ public sealed class LaboratoryForm
     public bool TryOptionalState(string field, string label, int dimension, out long[]? vector)
     {
         vector = null;
-        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out string? text, out string? readError))
+        if (!TryPeek(field, label, LaboratoryFieldLimits.MaxCharacters, out string? text))
         {
-            return Record(field, false, readError);
+            return false;
         }
 
+        // A blank optional state is not kept, so it does not enter the reproducibility request.
         if (text is null || text.Trim().Length == 0)
         {
             return true;
         }
 
-        _values[field] = text;
+        Keep(field, text);
         bool accepted = Rcds006InputParser.TryParseState(text, label, dimension, out long[] parsed, out string? error);
         vector = accepted ? parsed : null;
         return Record(field, accepted, error);
@@ -398,97 +344,6 @@ public sealed class LaboratoryForm
         return Record(field, accepted, error);
     }
 
-    /// <summary>Reads a field that must hold one of <paramref name="choices"/> exactly.</summary>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    /// <param name="choices">The accepted values.</param>
-    /// <param name="choice">The accepted value.</param>
-    /// <returns><see langword="true"/> when the field holds an accepted value.</returns>
-    public bool TryChoice(string field, string label, IReadOnlyList<string> choices, out string choice)
-    {
-        ArgumentNullException.ThrowIfNull(choices);
-
-        choice = string.Empty;
-        if (!TryRead(field, label, out string? text))
-        {
-            return false;
-        }
-
-        string trimmed = text!.Trim();
-        bool accepted = choices.Contains(trimmed, StringComparer.Ordinal);
-        choice = accepted ? trimmed : string.Empty;
-        return Record(field, accepted, $"{label} must be one of: {string.Join(", ", choices)}.");
-    }
-
-    /// <summary>Reads a required field and parses it with a specimen parser (used by the RCDS-002 explorer).</summary>
-    /// <typeparam name="T">The parsed type.</typeparam>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    /// <param name="parser">The parser, which returns an actionable error on rejection.</param>
-    /// <param name="value">The parsed value, when accepted.</param>
-    /// <returns><see langword="true"/> when the field holds an accepted value.</returns>
-    public bool TryParse<T>(string field, string label, LaboratoryParser<T> parser, out T? value)
-    {
-        ArgumentNullException.ThrowIfNull(parser);
-
-        value = default;
-        return TryRead(field, label, out string? text)
-            && Record(field, parser(text!, label, out value, out string? error), error);
-    }
-
-    /// <summary>Reads a required field with an explicit character bound and parses it with a specimen parser (used by the RCDS-004 explorer).</summary>
-    /// <typeparam name="T">The parsed type.</typeparam>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    /// <param name="maxCharacters">The largest accepted field length.</param>
-    /// <param name="parser">The parser, which returns an actionable error on rejection.</param>
-    /// <param name="value">The parsed value, when accepted.</param>
-    /// <returns><see langword="true"/> when the field holds an accepted value.</returns>
-    public bool TryParse<T>(string field, string label, int maxCharacters, LaboratoryParser<T> parser, out T? value)
-    {
-        ArgumentNullException.ThrowIfNull(parser);
-
-        value = default;
-        return TryRead(field, label, maxCharacters, out string? text)
-            && Record(field, parser(text!, label, out value, out string? error), error);
-    }
-
-    /// <summary>
-    /// Reads an optional field and parses it with a specimen parser. An absent or blank field means that no value was
-    /// supplied, and is accepted with <paramref name="supplied"/> set to <see langword="false"/>.
-    /// </summary>
-    /// <typeparam name="T">The parsed type.</typeparam>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    /// <param name="parser">The parser, which returns an actionable error on rejection.</param>
-    /// <param name="value">The parsed value, when supplied and accepted.</param>
-    /// <param name="supplied">Whether a nonblank value was supplied.</param>
-    /// <returns><see langword="true"/> when the field is blank, absent or holds an accepted value.</returns>
-    public bool TryParseOptional<T>(string field, string label, LaboratoryParser<T> parser, out T? value, out bool supplied)
-    {
-        ArgumentNullException.ThrowIfNull(parser);
-
-        value = default;
-        supplied = false;
-        if (!TryReadOptional(field, label, out string? text))
-        {
-            return false;
-        }
-
-        if (text is null || text.Trim().Length == 0)
-        {
-            return true;
-        }
-
-        supplied = true;
-        return Record(field, parser(text, label, out value, out string? error), error);
-    }
-
-    /// <summary>Records an error that involves more than one field, attached to <paramref name="field"/>.</summary>
-    /// <param name="field">The field the error is attached to.</param>
-    /// <param name="message">The actionable error message.</param>
-    public void AddError(string field, string message) => _ = Record(field, false, message);
-
     /// <summary>Records an error when two accepted vectors have different lengths.</summary>
     /// <param name="field">The field the error is attached to.</param>
     /// <param name="first">The first vector.</param>
@@ -508,79 +363,11 @@ public sealed class LaboratoryForm
                 + "Enter two vectors of the same length.");
     }
 
-    /// <summary>
-    /// Keeps a field's submitted value for redisplay without validating it, for a field whose bound depends on other
-    /// fields that were not accepted. A repeated or over-long value is still rejected.
-    /// </summary>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    public void Retain(string field, string label) => Retain(field, label, LaboratoryLimits.MaxFieldCharacters);
-
-    /// <summary>
-    /// Keeps a field's submitted value for redisplay without validating it, with an explicit character bound. A
-    /// repeated or over-long value is still rejected.
-    /// </summary>
-    /// <param name="field">The field name.</param>
-    /// <param name="label">The label used in error messages.</param>
-    /// <param name="maxCharacters">The largest accepted number of characters.</param>
-    public void Retain(string field, string label, int maxCharacters)
+    // StringValues is itself a list of the submitted values, so repeated keys stay separate and are never joined.
+    private static IEnumerable<KeyValuePair<string, IReadOnlyList<string?>>> ValuesOf(IQueryCollection query)
     {
-        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, maxCharacters, out string? text, out string? error))
-        {
-            _ = Record(field, false, error);
-        }
-        else if (text is not null)
-        {
-            _values[field] = text;
-        }
-    }
+        ArgumentNullException.ThrowIfNull(query);
 
-    /// <summary>Gets the submitted value of a field for redisplay, or the empty string.</summary>
-    /// <param name="field">The field name.</param>
-    /// <returns>The submitted value.</returns>
-    public string ValueOf(string field) => _values.TryGetValue(field, out string? value) ? value : string.Empty;
-
-    private bool TryRead(string field, string label, out string? text) =>
-        TryRead(field, label, LaboratoryLimits.MaxFieldCharacters, out text);
-
-    private bool TryRead(string field, string label, int maxCharacters, out string? text)
-    {
-        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, maxCharacters, out text, out string? error))
-        {
-            return Record(field, false, error);
-        }
-
-        if (text is null)
-        {
-            return Record(field, false, $"{label} is missing. Enter a value.");
-        }
-
-        _values[field] = text;
-        return true;
-    }
-
-    private bool TryReadOptional(string field, string label, out string? text)
-    {
-        if (!LaboratoryInputParser.TryReadSingle(_query[field], label, out text, out string? readError))
-        {
-            return Record(field, false, readError);
-        }
-
-        if (text is not null)
-        {
-            _values[field] = text;
-        }
-
-        return true;
-    }
-
-    private bool Record(string field, bool accepted, string? error)
-    {
-        if (!accepted)
-        {
-            _errors.Add(new LaboratoryFieldError(field, error ?? $"{field} is not valid."));
-        }
-
-        return accepted;
+        return query.Select(pair => KeyValuePair.Create<string, IReadOnlyList<string?>>(pair.Key, pair.Value));
     }
 }

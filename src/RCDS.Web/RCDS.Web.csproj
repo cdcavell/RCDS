@@ -40,6 +40,7 @@
   <ItemGroup>
     <ProjectReference Include="..\RCDS.Core\RCDS.Core.csproj" />
     <ProjectReference Include="..\RCDS.Infrastructure\RCDS.Infrastructure.csproj" />
+    <ProjectReference Include="..\RCDS.Laboratory.Shared\RCDS.Laboratory.Shared.csproj" />
   </ItemGroup>
 
 </Project>
