@@ -19,7 +19,4 @@ public static class LaboratoryLimits
 
     /// <summary>The largest accepted absolute value of a scalar coefficient.</summary>
     public const int MaxScalarMagnitude = 100;
-
-    /// <summary>The largest accepted number of characters in one input field, checked before parsing.</summary>
-    public const int MaxFieldCharacters = 100;
 }

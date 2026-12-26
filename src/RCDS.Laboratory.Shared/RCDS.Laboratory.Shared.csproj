@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Host-independent laboratory input handling (issue #384), shared by RCDS.Web and a possible browser client.
+    References RCDS.Core only: no package, ASP.NET Core, Blazor or JavaScript dependency. See src/README.md.
+  -->
+  <PropertyGroup>
+    <RootNamespace>RCDS.Laboratory.Shared</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Makes the platform analyzer (CA1416) report APIs that are unavailable in a browser. -->
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RCDS.Core\RCDS.Core.csproj" />
+  </ItemGroup>
+
+</Project>

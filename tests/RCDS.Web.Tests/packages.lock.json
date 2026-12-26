@@ -910,6 +910,12 @@
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )"
         }
       },
+      "rcds.laboratory.shared": {
+        "type": "Project",
+        "dependencies": {
+          "RCDS.Core": "[0.0.0-alpha-16, )"
+        }
+      },
       "rcds.web": {
         "type": "Project",
         "dependencies": {
@@ -924,6 +930,7 @@
           "OpenTelemetry.Instrumentation.Http": "[1.21.0, )",
           "RCDS.Core": "[0.0.0-alpha-16, )",
           "RCDS.Infrastructure": "[0.0.0-alpha-16, )",
+          "RCDS.Laboratory.Shared": "[0.0.0-alpha-16, )",
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )",
           "Serilog.AspNetCore": "[10.0.0, )",
           "Serilog.Enrichers.Environment": "[3.0.1, )",

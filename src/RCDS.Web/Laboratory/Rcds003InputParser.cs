@@ -1,5 +1,6 @@
 using System.Globalization;
 using RCDS.Core.Rcds003;
+using RCDS.Laboratory.Shared;
 
 namespace RCDS.Web.Laboratory;
 
@@ -48,7 +49,7 @@ public static class Rcds003InputParser
 
         value = 0;
         error = null;
-        if (!LaboratoryInputParser.TryReadIntegerToken(text, out string token, out int digitCount, out string? reason))
+        if (!LaboratoryFieldParser.TryReadIntegerToken(text, out string token, out int digitCount, out string? reason))
         {
             error = $"{label}: {reason}";
             return false;
@@ -244,7 +245,7 @@ public static class Rcds003InputParser
     private static bool TryParseElement(string text, int size, out int element, out string? reason)
     {
         element = 0;
-        if (!LaboratoryInputParser.TryReadIntegerToken(text, out string token, out int digitCount, out reason))
+        if (!LaboratoryFieldParser.TryReadIntegerToken(text, out string token, out int digitCount, out reason))
         {
             return false;
         }

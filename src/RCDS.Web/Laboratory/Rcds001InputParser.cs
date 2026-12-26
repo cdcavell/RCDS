@@ -1,4 +1,5 @@
 using RCDS.Core.Rcds001;
+using RCDS.Laboratory.Shared;
 
 namespace RCDS.Web.Laboratory;
 
@@ -58,7 +59,7 @@ public static class Rcds001InputParser
         var parsed = new long[entries.Length];
         for (int index = 0; index < entries.Length; index++)
         {
-            if (!LaboratoryInputParser.TryParseInteger(entries[index], Rcds001Limits.MaxLetterMagnitude, out long letter, out string? reason))
+            if (!LaboratoryFieldParser.TryParseInteger(entries[index], Rcds001Limits.MaxLetterMagnitude, out long letter, out string? reason))
             {
                 error = $"{label}, entry {index + 1} (position {index}): {reason}";
                 return false;

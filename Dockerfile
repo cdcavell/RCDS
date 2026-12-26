@@ -11,6 +11,8 @@ COPY ["src/RCDS.Core/RCDS.Core.csproj", "src/RCDS.Core/"]
 COPY ["src/RCDS.Core/packages.lock.json", "src/RCDS.Core/"]
 COPY ["src/RCDS.Infrastructure/RCDS.Infrastructure.csproj", "src/RCDS.Infrastructure/"]
 COPY ["src/RCDS.Infrastructure/packages.lock.json", "src/RCDS.Infrastructure/"]
+COPY ["src/RCDS.Laboratory.Shared/RCDS.Laboratory.Shared.csproj", "src/RCDS.Laboratory.Shared/"]
+COPY ["src/RCDS.Laboratory.Shared/packages.lock.json", "src/RCDS.Laboratory.Shared/"]
 COPY ["src/RCDS.Web/RCDS.Web.csproj", "src/RCDS.Web/"]
 COPY ["src/RCDS.Web/packages.lock.json", "src/RCDS.Web/"]
 
