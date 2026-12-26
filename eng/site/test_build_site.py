@@ -4254,6 +4254,38 @@ class Rcds004ExpansionTests(unittest.TestCase):
                           (self.out / path).read_text(encoding="utf-8"), path)
 
 
+class Rcds006ExpansionTests(unittest.TestCase):
+    """Issues #372 to #377: planning on one fixed observation and one update, apart from the RCDS-006 record."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = Path(__file__).resolve().parents[2]
+        cls.out = Path(tempfile.mkdtemp()).resolve() / "_site"
+        cls.addClassCleanup(shutil.rmtree, cls.out.parent)
+        b.build(cls.repo, cls.out)
+
+    def test_phase_a(self) -> None:
+        """Issue #373: definitions and four cases only; no witness, overlaps named, nothing activated."""
+        page = "docs/rcds-006-expansion-preliminary-definitions"
+        source = (self.repo / f"{page}.md").read_text(encoding="utf-8")
+        for phrase in ("**Not independently reviewed.**", "No novelty is claimed", "no computation was run",
+                       "No witness is given and no case is claimed to occur",
+                       "No target is selected, nothing is activated, and #374 to #377 are not authorized",
+                       "review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope",
+                       "**Not retained**", "### RCDS-013 Phase E5, #324", "## Concerns passed on to #374"):
+            self.assertIn(phrase, source)
+        for label, count, pattern in (("UD", 8, r"^\| (UD\d+) \|"), ("UC", 4, r"^\| \*\*(UC\d+)\*\* \|"),
+                                      ("US", 5, r"^\*\*(US\d+), "), ("UA", 2, r"^- \*\*(UA\d+), ")):
+            self.assertEqual([f"{label}{n}" for n in range(1, count + 1)], re.findall(pattern, source, re.M))
+        stops = source.split("\n## Stop conditions of #373", 1)[1].split("\n## ", 1)[0]
+        self.assertEqual(3, stops.count("| **Not met.** "))
+        self.assertEqual({"1e47dd2d37afa36eda94a83b841dc06c52a378e6"},
+                         set(re.findall(r"RCDS/(?:blob|tree)/([0-9a-f]+)", source)))
+        assert_internal_links_resolve(self, self.out, f"{page}.html")
+        for path in ("research-status.html", "changelog.html"):
+            self.assertIn("rcds-006-expansion-preliminary-definitions.html", (self.out / path).read_text(encoding="utf-8"), path)
+
+
 class Rcds012Phase0ATests(unittest.TestCase):
     """Issue #281: definitions and one provisional target, not activation."""
 

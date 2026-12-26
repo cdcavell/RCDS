@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- RCDS-006 expansion Phase A (issue #373, parent #372): added a separate [planning record](docs/rcds-006-expansion-preliminary-definitions.md) that types the comparison of two inputs under one fixed linear observation, before and after one known linear update. It gives the admissible class, a definitions table, the four cases of equal or different readings, the difference between merged and masked successors, guarantees for every pair, two access settings, local statements US1 to US5 and a comparison with #82 and #324 that names the overlaps. No stop condition of #373 was met. A concern that the question may reduce to standard linear algebra is passed on to #374. The arguments are elementary and not independently reviewed, and no novelty is claimed. No witness, code, computation, source search, target selected for reproduction, activation or finding. The RCDS-006 record, its review packet and review #89 are unchanged. Added status navigation and a site regression. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.
+
 ## [0.0.0-alpha-16] - 2026-12-26
 
 ### Changed
