@@ -330,7 +330,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that most lumpability conditions for Markov chains carry over to linear difference and differential equations.
 
-**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR5 only; see [Locators to verify](#locators-to-verify).
+**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR5 and UR7, and p. 2 of UR6; see [Locators to verify](#locators-to-verify).
 
 ### Selection gate
 
@@ -403,7 +403,7 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 | UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, 5.2, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Confirmed 2026-12-26, no page or number correction |
 | UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20, printed p. 6 of the supplement | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
 | UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text and on the rendered pages | Pending |
-| UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Pending |
+| UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Confirmed 2026-12-26, no correction |
 
 **UR1, 2026-12-26.** The maintainer wrote in the project thread: “UR1 locator set is exact for Sontag, Mathematical Control Theory, 2nd edition. No page correction is needed.” The message lists each item with its page and content. This confirms source locations. It is not a mathematical review.
 
@@ -414,6 +414,8 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 **UR5, 2026-12-26.** The maintainer wrote: “UR5 checks out in arXiv:2004.11961v2”, and pointed out that the source is not uniform about the origin of the criterion. Page 4 and the heading of supplementary Section II name Li and Rabitz (1989). The opening sentence of that section, PDF p. 19, says that Lemma II.1 and Proposition II.1 reprove the criterion of Li and Rabitz (1991, Section 2). This record reports both and settles nothing, because neither paper was opened. This confirms locations only.
 
 **UR6, 2026-12-26, in part.** The maintainer wrote: “UR6 checks out in arXiv:1607.01237v2”, and described the remark on p. 2. The passage on observability, p. 3, was not mentioned, so the row stays pending until it is. The summary of the p. 2 remark was narrowed to what the source says, which is about conditions for Markov chains.
+
+**UR7, 2026-12-26.** The maintainer wrote: “UR7 checks out in Novanský”, and described both items. The message adds that the attribution is repeated at the top of p. 380. This confirms locations only.
 
 **UR4, 2026-12-26.** The maintainer wrote: “All of the UR4 locators check out. No page or exercise-number correction is needed.” Two notes were taken over: the invariant subspace definition is item 5.2, and Exercise 38 assumes that $V$ is finite-dimensional, as this record does. This confirms locations only.
 
@@ -564,4 +566,6 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 
 2026-12-26 — The maintainer's confirmation of UR6, p. 2, was recorded and the summary of that remark was narrowed. UR6, p. 3, and UR7 stay pending.
 
-**Review status:** UR1 to UR5 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
+2026-12-26 — The maintainer's confirmation of the UR7 locators was recorded. Only UR6, p. 3, stays pending.
+
+**Review status:** UR1 to UR5 and UR7 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
