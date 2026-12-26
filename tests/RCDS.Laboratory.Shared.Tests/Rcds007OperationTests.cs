@@ -61,16 +61,18 @@ public sealed class Rcds007OperationTests
         int limit = Rcds007Limits.MaxQuarterTurnIndex;
         for (int reading = -limit; reading <= limit; reading++)
         {
-            for (int other = -limit; other <= limit; other++)
+            for (int zero = -limit; zero <= limit; zero++)
             {
-                for (int clock = 1; clock <= 2; clock++)
+                for (int compare = -limit; compare <= limit; compare++)
                 {
-                    int zero = -other;
-                    Rcds007Evaluation evaluation = Evaluate(Number(reading), Number(zero), Number(other), Number(clock));
+                    for (int clock = 1; clock <= 2; clock++)
+                    {
+                        Rcds007Evaluation evaluation = Evaluate(Number(reading), Number(zero), Number(compare), Number(clock));
 
-                    Assert.Equal(Rcds007RelationalClock.Evaluate(reading, zero, other, clock), evaluation.Result);
-                    Assert.Equal(7, evaluation.Descriptions.Count);
-                    Assert.Equal(Rcds007Reproducibility.For(_request, evaluation.Result), evaluation.Record);
+                        Assert.Equal(Rcds007RelationalClock.Evaluate(reading, zero, compare, clock), evaluation.Result);
+                        Assert.Equal(7, evaluation.Descriptions.Count);
+                        Assert.Equal(Rcds007Reproducibility.For(_request, evaluation.Result), evaluation.Record);
+                    }
                 }
             }
         }

@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "RCDS-007 relational clock";
     ViewData["Specimen"] = "RCDS-007";
-    string clock = Model.ValueOf(Rcds007Fields.Clock.Name, Rcds007Fields.Clock.DefaultValue);
+    string clock = Model.ValueOf(Rcds007Fields.Clock.Name, Rcds007Fields.Clock.DefaultValue).Trim();
 
     LaboratoryFieldModel IndexField(Rcds007Field field) => new(
         field.Name, field.Label, Model.ValueOf(field.Name, field.DefaultValue), Rcds007Fields.IndexHint, Model.ErrorFor(field.Name), "numeric");
