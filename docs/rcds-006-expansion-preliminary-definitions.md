@@ -258,11 +258,11 @@ The search was bounded to the three routes named in #374. All of it was done on 
 | UR2 | Krauss, Lopez and Müller [@krauss2025samplebased], [arXiv:2506.23744v1](https://arxiv.org/abs/2506.23744v1) | (1), Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii) and Theorem 2, p. 3 | Direct, extracted text. Pages are those of the arXiv PDF, not of the journal, whose printing was not compared |
 | UR3 | Fernando [@fernando2026functional], [arXiv:2609.37992v3](https://arxiv.org/abs/2609.37992v3) | §II-B, p. 2: functional observability as a kernel inclusion | Direct, extracted text and rendered page 2. Preprint; it reports the criterion from earlier work, which was not opened |
 | UR4 | Axler, *Linear Algebra Done Right*, 4th ed. [@axler2024linear], author's PDF dated 21 December 2026 | Exercises 21, 23 and 25 of Section 3B, p. 67; quotient operator in Exercise 38 of Section 5A, p. 142. 3.21, p. 62. Definition of an invariant subspace, 5.2, p. 133, read in the PDF dated 13 December 2025 | Direct. All on rendered pages except p. 133, which was read in extracted text. The exercises are stated without solutions |
-| UR5 | Ovchinnikov, Pérez Verona, Pogudin and Tribastone [@ovchinnikov2021clue], [arXiv:2004.11961v2](https://arxiv.org/abs/2004.11961v2) | Definition 1, p. 3; the criterion attributed to Li and Rabitz (1989), p. 4; Proposition II.1, p. 20 of the PDF | Direct, extracted text. Differential equations, not a discrete update |
+| UR5 | Ovchinnikov, Pérez Verona, Pogudin and Tribastone [@ovchinnikov2021clue], [arXiv:2004.11961v2](https://arxiv.org/abs/2004.11961v2) | Definition 1, p. 3; the criterion attributed to Li and Rabitz (1989), p. 4; Proposition II.1, p. 20 of the PDF, printed as p. 6 of the supplement | Direct, extracted text and rendered pages. Differential equations, not a discrete update |
 | UR6 | Horstmeyer and Atay [@horstmeyer2016lumpability], [arXiv:1607.01237v2](https://arxiv.org/abs/1607.01237v2) | §1, pp. 2–3: history, linear difference equations, link to observability | Direct, extracted text. Secondary for the works it reports |
 | UR7 | Novanský [@novansky1967partition], [publisher PDF](https://www.kybernetika.cz/content/1967/4/377/paper.pdf) | §3, pp. 379–380: Definition 2 of a partition pair, attributed there to Stearns and Hartmanis | Direct, rendered pages. Secondary for the original definition |
 
-**Leads that supply no evidence here.** Kalman, “Mathematical description of linear dynamical systems” (1963), and the MIT 6.241J notes, chapter 24, were seen only through a fetching tool. Hartmanis and Stearns, “Pair algebra and its application to automata theory” (1964), and Li and Rabitz (1989) were not opened. Wonham's geometric theory, works on reconstructibility, and Coxson's work, reported by UR6 as linking lumping with observability, were not searched for.
+**Leads that supply no evidence here.** Kalman, “Mathematical description of linear dynamical systems” (1963), and the MIT 6.241J notes, chapter 24, were seen only through a fetching tool. Hartmanis and Stearns, “Pair algebra and its application to automata theory” (1964), and Li and Rabitz (1989 and 1991) were not opened. Wonham's geometric theory, works on reconstructibility, and Coxson's work, reported by UR6 as linking lumping with observability, were not searched for.
 
 ### What the sources state
 
@@ -330,7 +330,7 @@ So of the four relations between $K$ and $L$ that #375 lists, $L\subsetneq K$ ca
 
 UR3 and UR6 are supporting context and are not used for any classification. UR3 shows the same kernel criterion for a sequence of readings. UR6 supports only the remark that conditions such as that of UR5 carry over to difference equations.
 
-**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR4 only; see [Locators to verify](#locators-to-verify).
+**Unresolved gaps.** The original papers behind UR3, UR5, UR6 and UR7 were not opened. No source was found that treats the four cases together or asks about loss under a later reading alone. The passages checked are few, so this says nothing about whether such a source exists. No priority is assigned to anyone for UL3. The maintainer has confirmed the locators of UR1 to UR5 only; see [Locators to verify](#locators-to-verify).
 
 ### Selection gate
 
@@ -401,7 +401,7 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 | UR2 | arXiv PDF pages: Definitions 1 and 2, p. 2; Definitions 3 and 4, conditions (i) to (iii), Theorem 2, p. 3 | Found in extracted text | Confirmed 2026-12-26, no correction |
 | UR3 | §II-B, p. 2 of arXiv v3, left column, the sentence with $N_\infty\subseteq\ker L$ in the source's notation | Found in extracted text and on the rendered page | Confirmed 2026-12-26, no correction |
 | UR4 | 3.21, p. 62; Exercises 21 and 25 of 3B, p. 67, and the auxiliary Exercise 23 there; Exercise 38 of 5A, p. 142; definition of an invariant subspace, 5.2, p. 133 | Found on rendered pages dated 21 December 2026, except p. 133, found in extracted text dated 13 December 2025 | Confirmed 2026-12-26, no page or number correction |
-| UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20 | Found in extracted text | Pending |
+| UR5 | Definition 1, p. 3; criterion attributed to Li and Rabitz, p. 4; Proposition II.1, PDF p. 20, printed p. 6 of the supplement | Found in extracted text and on the rendered pages | Confirmed 2026-12-26, no correction |
 | UR6 | §1, p. 2 on linear difference and differential equations; p. 3 on observability | Found in extracted text | Pending |
 | UR7 | §3, p. 379 for the attribution; Definition 2, p. 380 | Found on the rendered pages | Pending |
 
@@ -410,6 +410,8 @@ C0 is subject to this check. The assistant's column records a check by the AI th
 **UR2, 2026-12-26.** The maintainer wrote: “UR2 locator set is exact for arXiv:2506.23744v1. These are arXiv PDF pages 2 and 3, not journal pages”. Two notes came with it. Lemma 1, also on p. 3, is not in the locator list; it stays out because no claim here uses it. The source's $F$ is the target and not the update, and [What the sources state](#what-the-sources-state) now says so. This too confirms locations only.
 
 **UR3, 2026-12-26.** The maintainer first confirmed the page and the sentence and proposed §III-A instead of §II-B. The assistant then rendered page 2 of the pinned v3 file. The sentence stands in the left column under “B. Problem Formulation”, and the heading of Section III follows near the foot of the right column. In v1 and v2 the sentence was not found in extracted text. The maintainer looked again and wrote: “So the UR3 locator should remain §II-B, p. 2, optionally with ‘left column’ added. My earlier §III-A correction was wrong.” This confirms the location only.
+
+**UR5, 2026-12-26.** The maintainer wrote: “UR5 checks out in arXiv:2004.11961v2”, and pointed out that the source is not uniform about the origin of the criterion. Page 4 and the heading of supplementary Section II name Li and Rabitz (1989). The opening sentence of that section, PDF p. 19, says that Lemma II.1 and Proposition II.1 reprove the criterion of Li and Rabitz (1991, Section 2). This record reports both and settles nothing, because neither paper was opened. This confirms locations only.
 
 **UR4, 2026-12-26.** The maintainer wrote: “All of the UR4 locators check out. No page or exercise-number correction is needed.” Two notes were taken over: the invariant subspace definition is item 5.2, and Exercise 38 assumes that $V$ is finite-dimensional, as this record does. This confirms locations only.
 
@@ -556,4 +558,6 @@ On 2026-12-26 the maintainer [gave the dispositions](#maintainer-decision-c0-for
 
 2026-12-26 — The maintainer withdrew the proposed §III-A label and confirmed UR3 at §II-B. UR5 to UR7 stay pending.
 
-**Review status:** UR1 to UR4 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
+2026-12-26 — The maintainer's confirmation of the UR5 locators was recorded, with the two attributions in the source and the printed page of Proposition II.1. UR6 and UR7 stay pending.
+
+**Review status:** UR1 to UR5 locators confirmed by the maintainer; otherwise not yet reviewed by the maintainer; not independently reviewed.
