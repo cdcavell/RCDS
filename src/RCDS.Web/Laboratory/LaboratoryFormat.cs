@@ -1,8 +1,7 @@
 using System.Globalization;
 using System.Numerics;
-using System.Reflection;
 using RCDS.Core.Rcds006;
-using RCDS.Core.Unfolding;
+using RCDS.Laboratory.Shared;
 
 namespace RCDS.Web.Laboratory;
 
@@ -10,9 +9,7 @@ namespace RCDS.Web.Laboratory;
 public static class LaboratoryFormat
 {
     /// <summary>Gets the informational version of the RCDS.Core assembly that performed the calculations.</summary>
-    public static string CoreVersion { get; } =
-        typeof(EvenOddUnfolding).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
-        ?? "unknown";
+    public static string CoreVersion => LaboratoryCoreVersion.Value;
 
     /// <summary>Formats a vector as <c>(v0, v1, ...)</c>; the empty vector is <c>()</c>.</summary>
     /// <param name="vector">The vector.</param>

@@ -1,4 +1,4 @@
-namespace RCDS.Web.Laboratory;
+namespace RCDS.Laboratory.Shared;
 
 /// <summary>Input bounds for the RCDS-007 quarter-turn specimen.</summary>
 public static class Rcds007Limits

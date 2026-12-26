@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using RCDS.Core.Rcds002;
 using RCDS.Core.Rcds003;
 using RCDS.Core.Rcds004;
-using RCDS.Core.Rcds007;
 using RCDS.Core.Rcds013;
+using RCDS.Laboratory.Shared;
 using RCDS.Web.Laboratory;
 using RCDS.Web.Models;
 
@@ -20,7 +20,7 @@ namespace RCDS.Web.Controllers;
 /// Every action is a stateless, side-effect-free GET. Inputs are read from the query string, bounded and validated
 /// before any calculation, and the laboratory does not persist calculations, so the pages are anonymous; the rest of the application keeps its
 /// authorization fallback policy. All calculations run in C# through <see cref="Rcds001Laboratory"/>, <see cref="Rcds002Laboratory"/>, <see cref="Rcds004Laboratory"/>,
-/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/>, <see cref="Rcds003Laboratory"/>, <see cref="Rcds013Laboratory"/> and <see cref="Rcds007RelationalClock"/>, which call RCDS.Core. The views only present
+/// <see cref="Rcds005Laboratory"/>, <see cref="Rcds006Laboratory"/>, <see cref="Rcds003Laboratory"/>, <see cref="Rcds013Laboratory"/> and <see cref="Rcds007Operation"/>, which call RCDS.Core. The views only present
 /// results.
 /// </remarks>
 [AllowAnonymous]
@@ -37,27 +37,13 @@ public sealed class LaboratoryController : Controller
     [HttpGet("Rcds007")]
     public IActionResult Rcds007()
     {
-        var form = new LaboratoryForm(Request.Query, ["reading", "zero", "compare", "clock"]);
-        if (!form.Submitted)
-        {
-            return View(new LaboratoryPageViewModel<Rcds007ClockResult> { Form = form });
-        }
-
-        bool valid = form.TryInteger("reading", "Clock reading index", Rcds007Limits.MaxQuarterTurnIndex, out long reading);
-        valid &= form.TryInteger("zero", "Zero-state shift index", Rcds007Limits.MaxQuarterTurnIndex, out long zero);
-        valid &= form.TryInteger("compare", "Comparison reading index", Rcds007Limits.MaxQuarterTurnIndex, out long compare);
-        valid &= form.TryChoice("clock", "Clock particle", ["1", "2"], out string clock);
-        if (!valid)
-        {
-            return View(new LaboratoryPageViewModel<Rcds007ClockResult> { Form = form });
-        }
-
-        Rcds007ClockResult result = Rcds007RelationalClock.Evaluate((int)reading, (int)zero, (int)compare, int.Parse(clock, System.Globalization.CultureInfo.InvariantCulture));
-        return View(new LaboratoryPageViewModel<Rcds007ClockResult>
+        var form = new LaboratoryForm(Request.Query, Rcds007Fields.Names);
+        Rcds007Outcome outcome = Rcds007Operation.Run(form, () => RequestFor(form));
+        return View(new LaboratoryPageViewModel<Rcds007Evaluation>
         {
             Form = form,
-            Result = result,
-            Reproducibility = Rcds007Reproducibility.For(RequestFor(form), result),
+            Result = outcome.Evaluation,
+            Reproducibility = outcome.Evaluation?.Record,
         });
     }
 

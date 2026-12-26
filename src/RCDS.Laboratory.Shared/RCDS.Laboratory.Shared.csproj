@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Host-independent laboratory input handling (issue #384), shared by RCDS.Web and a possible browser client.
+    Host-independent laboratory input handling (issue #384) and RCDS-007 use case (issue #385), shared by RCDS.Web and a possible browser client.
     References RCDS.Core only: no package, ASP.NET Core, Blazor or JavaScript dependency. See src/README.md.
   -->
   <PropertyGroup>
