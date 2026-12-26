@@ -15,7 +15,7 @@
 
 No witness for distinct inputs is given and no case with distinct inputs is claimed to occur. UC1 and merged successors for equal inputs are forced by the definitions and are not evidence that a distinction appears or disappears. No target is selected, nothing is activated, and #374 to #377 are not authorized.
 
-**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommends C0, no suitable bounded target, for this expansion. The maintainer's decision is pending.
+**Phase B update, 2026-12-26.** At the maintainer's instruction, the [prior-work audit for #374](#phase-b-prior-work-audit-and-selection-gate-issue-374) finds that every claim below is a duplicate, an established result or a direct consequence of textbook linear algebra. It recommended C0, no suitable bounded target, for this expansion, and the maintainer [chose C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374).
 
 **What stays unchanged.** The RCDS-006 record, its [review packet](rcds-006-review-packet.md), P1–P3 and review [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope. RCDS-006 stays Active and open for independent review. C0 for the RCDS-013 expansion stands.
 
@@ -223,7 +223,7 @@ The definitions are proposed for the maintainer's review. #374 depends on them, 
 - **“No distinction disappears” is stronger than it looks.** In the admissible class it forces $K=L$, so nothing appears either. Hence, if one pair gains a distinction, some other pair loses one. This is a dimension count (UL3). The sentence itself was not found in the passages checked.
 - **One update against sequences.** Observability compares readings accumulated over several updates, so there a distinction is never lost. The later reading alone is the special case of sampling the output once.
 - **No unverified candidate remains.** Every claim is a duplicate, an established result under a change of notation, or a direct consequence.
-- **Recommendation: C0, no suitable bounded target, for this expansion.** The [maintainer's decision](#decision-requested-on-374) is recorded separately and is pending.
+- **Recommendation: C0, no suitable bounded target, for this expansion.** The maintainer has since [chosen C0](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374).
 
 ### Repository records checked first
 
@@ -364,9 +364,21 @@ This is a recommendation by the drafting assistant, not a decision. It does not 
 
 *Alternatives.* **Revise/defer** keeps the expansion open for a changed question, for example updates that are only partly defined, or observations with a tolerance, where UL3 may fail or need new hypotheses. Neither was examined. **Select UT1** would authorize the expository reproduction above as the target of #375, without activating it.
 
-### Decision requested on #374
+### Maintainer decision: C0 for the RCDS-006 expansion (issue #374)
 
-**Pending.** The maintainer has not yet chosen between C0, Revise/defer and UT1. Nothing below #374 starts before that choice is recorded here. The choice decides what #375 can be. #376 and #377 need their own instruction in every case.
+**Decision, 2026-12-26.** Asked to choose between C0, Revise/defer and UT1, the maintainer chose **“C0: no suitable target”**. The choice was made on a decision card in the project thread, whose wording the drafting assistant wrote. It is recorded here apart from the recommendation.
+
+| Item | Disposition |
+| --- | --- |
+| The expansion proposed in [#372](https://github.com/cdcavell/RCDS/issues/372) | C0: no target selected, nothing activated |
+| UT1 | Considered and not selected |
+| US1 to US5 and UL1 to UL4 | Local planning arguments; not independently reviewed and not accepted results |
+| [#375](https://github.com/cdcavell/RCDS/issues/375) | Inapplicable, because it needs a selected target. Whether to close it is the maintainer's choice |
+| [#376](https://github.com/cdcavell/RCDS/issues/376) | Not started. It depends on #375 or on an explicit decision to skip it, and needs separate instruction |
+| [#377](https://github.com/cdcavell/RCDS/issues/377) | Not started. It needs separate instruction |
+| RCDS-006 | Unchanged: Active, open for independent review under [#89](https://github.com/cdcavell/RCDS/issues/89) with its original scope |
+
+C0 applies to the question, class and sources considered here. It does not show that no target exists. Reopening needs the maintainer's instruction.
 
 ### Acceptance items of #374
 
@@ -380,7 +392,7 @@ This is a recommendation by the drafting assistant, not a decision. It does not 
 | Reproduction, direct consequence and unverified candidate kept apart | Same table; no unverified candidate found |
 | Reasoned recommendation, with obligations and falsifiers for a target | [Selection gate](#selection-gate), [Recommendation](#recommendation-of-phase-b) |
 | Value of a separate reproduction, or closure | [Selection gate](#selection-gate): expository value only; closure recommended |
-| Stop before derivation pending a recorded decision | Met. No obligation is discharged, no witness is given and #375 is not started |
+| Stop before derivation pending a recorded decision | Met. No obligation is discharged, no witness is given and #375 is not started. The [decision](#maintainer-decision-c0-for-the-rcds-006-expansion-issue-374) is recorded |
 
 ### State after Phase B
 
@@ -395,5 +407,7 @@ RCDS-006 stays **Active** and open for independent review. Its record, its revie
 2026-12-26 — OpenAI Codex (AI) reviewed PR #378 and corrected the composite-map wording, the distinction between constant and injective updates, the inputs supplied to the analyst and the comparison with E5 Q4. This supersedes the earlier wording and withdraws the zero-update example from Phase A to keep distinct-input cases with #375. No change to US1–US5 or review scope.
 
 2026-12-26 — Phase B drafted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request under #374, whose text OpenAI Codex drafted at the maintainer's request. Sources were read as marked in the register, the arguments were worked by hand and no computation was run. No text of Phase A was changed. This is not independent human review.
+
+2026-12-26 — The maintainer's choice of C0 was recorded with AI assistance (Anthropic Claude, Claude Code). The audit and the recommendation were not changed. This is not independent human review.
 
 **Review status:** not yet reviewed by the maintainer; not independently reviewed.

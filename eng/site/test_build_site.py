@@ -4293,6 +4293,7 @@ class Rcds006ExpansionTests(unittest.TestCase):
         for phrase in ("**Planning only; not independently reviewed.**", "**No unverified candidate remains.**",
                        "They discharge no obligation of #375, which has not been started, and they give no witness",
                        "This is no evidence of novelty", "This is a recommendation by the drafting assistant, not a decision",
+                       "the maintainer chose **“C0: no suitable target”**", "| UT1 | Considered and not selected |",
                        "review #89 with its original scope are unchanged"):
             self.assertIn(phrase, phase)
         for label, count, pattern in (("UR", 7, r"^\| (UR\d+) \|"), ("UL", 4, r"^\*\*(UL\d+), "),
