@@ -19,7 +19,8 @@ The milestones after the current release are proposals, not commitments. The res
 | 0.0.0-alpha-12 | RCDS-012 bounded planning and presentation synchronization | Released; C0, no suitable bounded target; Planned, not independently reviewed; review subsequently opened under #312 |
 | 0.0.0-alpha-13 | RCDS-013 bounded planning, local explorer and methodology review routing | Released; RCDS-013 Planned under Revise/defer, no target selected; RCDS-012 retains C0; reviews #315 and #312 open |
 | 0.0.0-alpha-14 | RCDS-013 and RCDS-011 expansion closeouts and bounded RCDS-013 specimen | Released. Both expansions ended at C0. Both investigations remain Planned under Revise/defer |
-| 0.0.0-alpha-15 | RCDS-004 expansion closeout, living preprint revision 28 and laboratory example | Release preparation. RB5 selected but not activated. Review #187 remains open |
+| 0.0.0-alpha-15 | RCDS-004 expansion closeout, living preprint revision 28 and laboratory example | Released. RB5 selected but not activated. Review #187 remains open |
+| 0.0.0-alpha-16 | NCAT v2.11.19 refresh and Azure Linux runtime dependency pins | Release preparation. Research scope unchanged |
 | 0.1.0-alpha | First integrated experimental research framework | Proposed |
 
 The [working paper](paper/README.md) grows alongside these milestones. Since 2026-12-17 it is a [living preprint](paper/preprint.md) that summarizes the active investigation records, labelled as provisional, and is revised as the records change. Its sections follow the research rather than the version numbers; a revision of the living preprint is not a release, and a finalized PDF ([#134](https://github.com/cdcavell/RCDS/issues/134)) is a separate, deferred deliverable.
@@ -47,6 +48,8 @@ Alpha-12 was [published](https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-al
 Alpha-13 was [published](https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-alpha-13) on 2026-12-24 UTC. Alpha-14 includes the [RCDS-013 expansion](rcds-013-expansion-preliminary-definitions.md) (#318), its bounded C# specimen and summaries in the laboratory, on the site and in [living preprint revision 27](paper/preprint.md). It also records the [RCDS-011 expansion closeout](rcds-011-expansion-preliminary-definitions.md#phase-x4-closeout-of-the-expansion-issues-341-and-342) (#337). Neither expansion selected a target. The conditional analysis under #341 was inapplicable. The original review scopes under [#315](https://github.com/cdcavell/RCDS/issues/315) and [#276](https://github.com/cdcavell/RCDS/issues/276) remain unchanged.
 
 Alpha-14 was [published](https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-alpha-14) on 2026-12-25 UTC. Alpha-15 includes the [RCDS-004 planning closeout](rcds-004-expansion-preliminary-definitions.md#closing-review-of-parent-issue-349) and its [preprint summary](paper/preprint.md#18-planning-summary-rcds-004-expansion). The expansion selected RB5 as its sole target. Qualified independent human review and further literature verification must precede a separate activation decision. RB6 remains provisional and unselected. The original reproduction and bridge remain under [review #187](https://github.com/cdcavell/RCDS/issues/187).
+
+Alpha-15 was [published](https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-alpha-15) on 2026-12-25 UTC. Alpha-16 integrates [NCAT v2.11.19](https://github.com/cdcavell/RCDS/pull/367) and pins ICU and Kerberos in the Azure Linux runtime image. Living preprint revision 28, the research engine and independent review scopes remain unchanged.
 
 ## Release procedure
 
