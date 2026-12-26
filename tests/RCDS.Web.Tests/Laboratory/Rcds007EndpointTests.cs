@@ -120,6 +120,25 @@ public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication
         Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task BareRepeatedAndOverlongFields_AreDistinctAndRedisplayAsEmpty()
+    {
+        string body = await GetBodyAsync("/Laboratory/Rcds007?reading&zero=" + new string('1', 101) + "&compare=5&compare=6&clock=3");
+
+        Assert.Contains("#reading\">Clock reading index: the entry is empty. Enter an integer.", body, StringComparison.Ordinal);
+        Assert.Contains("#zero\">Zero-state shift index is longer than 100 characters. Shorten it.", body, StringComparison.Ordinal);
+        Assert.Contains("#compare\">Comparison reading index was supplied more than once.", body, StringComparison.Ordinal);
+        foreach (string field in new[] { "reading", "zero", "compare" })
+        {
+            Assert.Contains($"name=\"{field}\" type=\"text\" value=\"\"", body, StringComparison.Ordinal);
+            Assert.Contains($"id=\"{field}-error\"", body, StringComparison.Ordinal);
+        }
+
+        Assert.Contains("#clock\">Clock particle must be one of: 1, 2.", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"clock-error\"", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
+    }
+
     private async Task<string> GetBodyAsync(string path)
     {
         using HttpResponseMessage response = await application.Client.GetAsync(path, TestContext.Current.CancellationToken);
