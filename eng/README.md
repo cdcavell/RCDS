@@ -17,6 +17,7 @@ The [RCDS-007 Pages trial baseline](laboratory/pages-trial.md) records the exist
 The [browser servicing review](laboratory/browser-servicing.md) records the #404 runtime and package checks, output boundaries and reproduction steps.
 The [offline staging rehearsal](laboratory/staging-405.md) records the #405 combined artifact, local checks and withdrawal procedure.
 The [staged client retest](laboratory/staged-checks-406.md) covers #406, including the separate trial notice, privacy checks and human verification.
+The [staged performance record](laboratory/performance-407.md) covers #407, including separate desktop and USB phone samples, limits and delivery decisions.
 
 New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).
 

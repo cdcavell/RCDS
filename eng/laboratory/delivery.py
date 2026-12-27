@@ -484,9 +484,9 @@ def one_context(browser, server: StaticServer, cases: Cases, limited: bool) -> d
         context.close()
 
 
-def measure_context(context, server: StaticServer, cases: Cases, limited: bool) -> dict:
-    context.set_default_timeout(90_000)
-    page = context.new_page()
+def measure_context(context, server: StaticServer, cases: Cases, limited: bool, *, direct="upper-bounds", tab=None, sample=None) -> dict:
+    page = tab or context.new_page()
+    page.set_default_timeout(90_000)
     page.add_init_script(f"({WATCH_STARTUP})()")
     if limited:
         session = context.new_cdp_session(page)
@@ -496,17 +496,22 @@ def measure_context(context, server: StaticServer, cases: Cases, limited: bool) 
     requested: list[str] = []
     page.on("request", lambda request: requested.append(request.url))
     server.take_log()
-    sample: dict = {}
+    if sample is None:
+        sample = {}
 
     def loaded(phase: str, sign: str) -> None:
         ready(page)
         sample[phase] = page.evaluate(READ_STARTUP, sign)
-        if found := cases.differences(page, "initial" if phase == "cold" else "upper-bounds"):
+        if found := cases.differences(page, "initial" if phase == "cold" else direct):
             raise RuntimeError("; ".join(found))
         entries = server.take_log()
         sample[phase + "Requests"] = len(entries)
         sample[phase + "Bytes"] = sum(entry["bytes"] for entry in entries)
-        sample.setdefault("encodings", sorted({entry["encoding"] for entry in entries if entry["bytes"]}))
+        sample[phase + "304"] = sum(entry["status"] == 304 for entry in entries)
+        sample["encodings"] = sorted(set(sample.get("encodings", [])) |
+                                     {entry["encoding"] for entry in entries if entry["bytes"]})
+        if phase == "cold" and (not entries or any(entry["status"] != 200 for entry in entries)):
+            raise RuntimeError("Cold load did not receive fresh responses")
 
     def submit(case_id: str) -> float:
         for field, value in zip(parity.FIELDS[:3], cases.by_id[case_id]["inputs"]):
@@ -520,7 +525,7 @@ def measure_context(context, server: StaticServer, cases: Cases, limited: bool) 
 
     page.goto(server.address, wait_until="commit")
     loaded("cold", "usable")
-    page.goto(server.address + cases.queries["upper-bounds"], wait_until="commit")
+    page.goto(server.address + cases.queries[direct], wait_until="commit")
     loaded("query", "result")
     page.reload(wait_until="commit")
     loaded("reload", "usable")
@@ -562,6 +567,11 @@ def run_measurements(playwright, server: StaticServer, profiles: list[str], repo
                 print(profile, encoding, run, *(f"{phase}={'/'.join(f'{value:.0f}' for value in values([sample], phase))}" for phase in PHASES), flush=True)
         browser.close()
 
+    return measurement_report(results, profiles, problems, report)
+
+
+def measurement_report(results, profiles, problems, report):
+    order = list(ENCODINGS)
     table = sorted(results.items(), key=lambda item: (profiles.index(item[0][0]), order.index(item[0][1])))
     report += ["", "Median [range] in milliseconds.", "", "| Profile | Delivery | Cold start | Direct query | Reload | First edit | Later edits | Invalid edit | Recovery |", "| --- " * 9 + "|"]
     for (profile, encoding), samples in table:
@@ -579,6 +589,13 @@ def run_measurements(playwright, server: StaticServer, profiles: list[str], repo
     for (profile, encoding), samples in results.items():
         for run, sample in enumerate(samples):
             report.append(f"{profile} {encoding} {run} " + " ".join("/".join(f"{value:.0f}" for value in values([sample], phase)) or "-" for phase in PHASES))
+    report += ["", "profile delivery run observed cold/bytes,requests,304 query/bytes,requests,304 reload/bytes,requests,304 editRequests"]
+    for (profile, encoding), samples in results.items():
+        for run, sample in enumerate(samples):
+            transfers = [" ".join(str(sample.get(phase + key, "-")) for key in ("Bytes", "Requests", "304"))
+                         for phase in ("cold", "query", "reload")]
+            observed = "/".join(sample.get("encodings", [])) or "-"
+            report.append(f"{profile} {encoding} {run} {observed} {' | '.join(transfers)} {sample.get('editRequests', '-')}")
     report += [*problems, "```"]
     print(*problems, f"{len(problems)} problems", sep="\n")
     return len(problems)
@@ -594,7 +611,10 @@ def main() -> None:
     parser.add_argument("--directory", type=Path, default=preview.ROOT / "artifacts" / "RCDS.WebAssembly" / "wwwroot")
     parser.add_argument("--site", type=Path, default=preview.ROOT / "artifacts" / "site", help="output of eng/site/build_site.py")
     parser.add_argument("--report", type=Path, help="write the outcome and every sample to this Markdown file")
+    parser.add_argument("--candidate", type=Path, help="source checkout matching the staged files")
     arguments = parser.parse_args()
+    if arguments.candidate:
+        parity.use_candidate(arguments.candidate)
     if not (arguments.directory / preview.CLIENT_PATH / "index.html").is_file():
         parser.error(f"{arguments.directory} has no {preview.CLIENT_PATH}index.html; publish src/RCDS.WebAssembly first")
     if not (arguments.site / "404.html").is_file():

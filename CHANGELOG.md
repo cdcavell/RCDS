@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Measured the staged RCDS-007 browser client on constrained and unthrottled desktops and a physical Android phone over USB (#407 under #402). Retained the failed phone sample separately from a diagnostic repeat. Local support remains unchanged. Prepared with OpenAI Codex.
+
 - Added a local trial notice and staged browser checks for RCDS-007 (#406 under #402). The parity and accessibility tools can now verify selected records without using the system clipboard. No public trial or change to supported hosting. Prepared with OpenAI Codex.
 
 - Rehearsed local staging and removal of the RCDS-007 browser client alongside the project site (#405 under #402). The Pages workflow and local-only support decision remain unchanged. Prepared with OpenAI Codex.
