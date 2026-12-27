@@ -386,10 +386,13 @@ def check_faults(browser, server: StaticServer, name: str, cases: Cases, checks:
             server.faults = faults
             page.goto(server.address + query)
             found += failed_view(page, message) if message else (ready(page) or cases.differences(page, "clock-2"))
-            if faults.get("_framework/dotnet.js") in ("blocked", "missing"):
+            keyboard_retry = faults.get("_framework/dotnet.js") in ("blocked", "missing")
+            if keyboard_retry:
                 # Keep the fault for one retry. The same document must offer another attempt.
                 page.evaluate("window.retryMark = true")
-                page.locator(retry).focus()
+                # Try again is the first tab stop on the failed startup page.
+                page.keyboard.press("Tab")
+                page.locator(f"{retry}:focus").wait_for()
                 page.keyboard.press("Enter")
                 page.locator("#blazor-error-ui [role=status]", has_text="Refresh failed").wait_for()
                 found += parity.differences("same document", page.evaluate("window.retryMark === true"), True)
@@ -398,7 +401,13 @@ def check_faults(browser, server: StaticServer, name: str, cases: Cases, checks:
                 found += failed_view(page, message)
             server.faults = {}
             if message:
-                page.locator(retry).click() if retry else page.reload()
+                if keyboard_retry:
+                    # A locator click would move focus back and hide a regression.
+                    page.keyboard.press("Space")
+                elif retry:
+                    page.locator(retry).click()
+                else:
+                    page.reload()
                 ready(page)
                 found += cases.differences(page, "clock-2")
         except Exception as error:  # noqa: BLE001
