@@ -230,7 +230,7 @@ For the MVC laboratory, the restore and the start command in the table are enoug
 
 #### Evidence
 
-Checked on 2026-12-27 from a new clone of [704139c](https://github.com/cdcavell/RCDS/commit/704139c744c9e05970b4e08396bf20ab9a7c9090) with an empty package cache. Linux x64 container, SDK 10.0.404, Python 3.13.18, Playwright 1.66.1, Chromium 161.0.8219.4 and Firefox 162.0.1.
+Checked on 2026-12-27 from a new clone of [704139c](https://github.com/cdcavell/RCDS/commit/704139c744c9e05970b4e08396bf20ab9a7c9090) with an empty package cache. After the correction of [#400](https://github.com/cdcavell/RCDS/pull/400), the restore, build, .NET tests, publish and three browser scripts were repeated at [8567f0b](https://github.com/cdcavell/RCDS/commit/8567f0b), with the same results. Linux x64 container, SDK 10.0.404, Python 3.13.18, Playwright 1.66.1, Chromium 161.0.8219.4 and Firefox 162.0.1.
 
 | Check | Result |
 | --- | --- |
@@ -256,14 +256,13 @@ The speed measurement was not repeated. The figures below are those of #390.
 | Speed with gzip or Brotli | Passed on one computer: constrained median cold start 7.6 s and 6.4 s, target 10 s | [#390](#startup-edits-and-static-delivery-issue-390) |
 | Speed without compression | **Failed**: 14.9 s. The local preview does not compress, but it has no network delay | [#390](#startup-edits-and-static-delivery-issue-390) |
 | Delivery by a public host | **Unverified** | No host was tested |
-| Fallback | Passed, with one known limit below | [#390](#startup-edits-and-static-delivery-issue-390) |
+| Fallback | Passed | [#390](#startup-edits-and-static-delivery-issue-390) |
 | Privacy | Passed locally: own origin only, no referrer, no request after an edit. The query stays in the address and the browser history | [#388](#automated-parity-with-mvc-issue-388), [#390](#startup-edits-and-static-delivery-issue-390) |
 | Dependency audit | No known vulnerable package reported by NuGet in any project. **The .NET runtime for the browser is outside this audit** | `dotnet list RCDS.slnx package --vulnerable --include-transitive` |
 
 **Open risks and known limits.**
 
 - The client contains the .NET browser runtime 10.0.15, the version of the pinned SDK. .NET 10.0.16 of 2026-12-08 is a [security release](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md). Whether its fixes affect this client was not assessed. Updating means raising `global.json`, `BrowserPackVersion` and the lock file together.
-- After a failed *Try again*, the button loses the keyboard focus. [#400](https://github.com/cdcavell/RCDS/pull/400) corrects this and was still open when this record was written.
 - Safari, iOS and the speed of the current client on Windows were not checked. The parity, accessibility and delivery scripts are run by hand and not in CI, so a later change can break what they check without a failing build.
 
 | Step | Pull request |
@@ -587,7 +586,7 @@ Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#389](https
 | Firefox | gzip | 0.62 (0.57–0.68) | 0 of 5 | 0.69 (0.68–0.73) | 0.70 (0.67–0.81) | 95 (89–120) | 18 (14–21) |
 | Firefox | Brotli | 0.62 (0.60–0.65) | 0 of 5 | 0.71 (0.68–0.75) | 0.67 (0.63–0.75) | 102 (85–104) | 17 (14–26) |
 
-No run failed and no edit took longer than 500 ms. In the limited profile an invalid edit took 40 to 86 ms and the recovery from it 44 to 64 ms. The pull request for #390 lists every sample.
+No run failed and no edit took longer than 500 ms. In the limited profile an invalid edit took 40 to 86 ms and the recovery from it 44 to 64 ms. The pull request for #390 lists every sample. Later commits changed only what *Try again* does and how the script checks and times out; the other checks were repeated after them.
 
 - **Cold start and reload** end when the calculator can be used. **Direct query** ends when the result is drawn, in a context that has already loaded the client. **Edits** run from the click on *Calculate* to the first frame with the new result and the focus on it, without typing. The target is applied to the first edit after loading, which is the slowest.
 - **Transfer.** A cold start sends 7,554,782 bytes plain, 3,042,663 with gzip and 2,466,380 with Brotli, in 45 requests and without counting headers. A reload that revalidates sends 45 requests and no file content.
@@ -603,7 +602,7 @@ No run failed and no edit took longer than 500 ms. In the limited profile an inv
 - The client contacts only its own host and sends no referrer, and only the page request carries the query, also when a start fails.
 - Startup files that are blocked, missing or cut off, and WebAssembly and locale files with one changed bit, lead to the failure message and the MVC instructions, without a form or a result. *Try again* then works. If `startup.js` fails, the loading message stays and a reload works. If only the style sheet fails, the result is still correct.
 
-**Defect found and fixed.** File names carry no fingerprint, so after an update a browser that may reuse files without asking can combine an old loader script with new files. Blazor compares the WebAssembly and locale files with the hashes in that script and refuses to start. That is safe, but *Try again* loaded the same old script again and kept failing until the cached copy expired. *Try again* now first fetches the scripts and the style sheet again. The first start after such an update can still fail once. If the refresh itself fails or times out, the page reports the failure and enables *Try again* without reloading. The delivery check keeps the loader missing for one retry, then restores it and checks that the next attempt recovers the original query.
+**Defect found and fixed.** File names carry no fingerprint, so after an update a browser that may reuse files without asking can combine an old loader script with new files. Blazor compares the WebAssembly and locale files with the hashes in that script and refuses to start. That is safe, but *Try again* loaded the same old script again and kept failing until the cached copy expired. *Try again* now first fetches the scripts and the style sheet again. The first start after such an update can still fail once. If the refresh itself fails or times out, the page reports the failure without reloading, and the focus stays on *Try again* for another attempt. Firefox does not report a file that is cut off, so there the page reloads and shows the first failure message again. With the loader blocked or missing, the delivery check uses Tab to reach *Try again* and Enter to retry. It verifies that focus stays on the button after failure, restores the loader and presses Space without moving focus to recover the original query.
 
 **What a host must do.** Compress `.wasm` files with gzip or Brotli. Preferably send `Cache-Control: no-cache`, so that browsers ask before they reuse a file; with that setting the update worked without a failure. Blazor does not compare its scripts with a hash, so an altered script would not be noticed.
 
@@ -619,7 +618,7 @@ The measurement takes about six minutes. Leave the computer idle, because other 
 
 **Phone, by a person.** Start `python eng/laboratory/delivery.py serve --encoding br` and connect the phone as in step 6 of [#389](#accessibility-and-device-checks-issue-389), which uses the same port. In the desktop window that inspects the phone, open the *Performance* panel, record while reloading with the cache disabled, and read from the screenshots when the form appears. Record three to five runs, the phone model and the browser version. Files arrive over USB, so this measures the phone and not a mobile network.
 
-Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#390](https://github.com/cdcavell/RCDS/issues/390).
+Prepared with AI assistance (Anthropic Claude, Microsoft Copilot and OpenAI Codex) for [#390](https://github.com/cdcavell/RCDS/issues/390).
 
 ## Inherited scaffold and RCDS work
 
