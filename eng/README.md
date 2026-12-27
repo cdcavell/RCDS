@@ -12,6 +12,8 @@
 | `laboratory/delivery.py` | Checks static delivery of the published browser client next to the project site, and measures startup and edits ([issue #390](../docs/software-laboratory.md#startup-edits-and-static-delivery-issue-390)). Run by hand on the loopback address; not a deployment. |
 | `Validate-DependencyCheckSuppressions.ps1` | Validates OWASP Dependency-Check suppressions. |
 
+The [RCDS-007 Pages trial baseline](laboratory/pages-trial.md) records the existing artifact, proposed evidence and decision gates for #403. Support remains local only.
+
 New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).
 
 See [What is inherited and what is RCDS work](../docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work) in the software laboratory guide.
