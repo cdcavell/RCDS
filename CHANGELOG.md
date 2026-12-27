@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the maintainer’s [F1 readiness decision](docs/software-laboratory.md#f1-readiness-decision-429) to request corrective work before reconsideration. Local MVC remains supported and deployment remains blocked (#429). Prepared with OpenAI Codex.
+
 - Documented [manual F1 trial controls and withdrawal](docs/software-laboratory.md#manual-f1-trial-and-withdrawal-428) and rehearsed package rollback offline. Azure execution remains blocked (#428). Prepared with OpenAI Codex.
 
 - Recorded the [offline MVC publication rehearsal](docs/software-laboratory.md#offline-publication-rehearsal-427) with Windows parity and resource measurements. Linux execution remains outstanding and F1 deployment stays deferred (#427). Prepared with OpenAI Codex.
