@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the local MVC baseline, Production proxy startup failure and missing SQLite readiness dependency for #422 under #421. No runtime or hosting changes. Prepared with OpenAI Codex.
+
 - Measured the staged RCDS-007 browser client on constrained and unthrottled desktops and a physical Android phone over USB (#407 under #402). Retained the failed phone sample separately from a diagnostic repeat. This measurement did not change support at the time. Prepared with OpenAI Codex.
 
 - Added a local trial notice and staged browser checks for RCDS-007 (#406 under #402). The parity and accessibility tools can now verify selected records without using the system clipboard. No public trial or change to supported hosting. Prepared with OpenAI Codex.
