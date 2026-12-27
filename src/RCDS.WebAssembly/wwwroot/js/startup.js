@@ -13,7 +13,41 @@
         document.getElementById('blazor-error-ui').style.display = 'block';
     };
 
-    document.getElementById('startup-retry').addEventListener('click', () => window.location.reload());
+    // After an update, the browser may still have a script of the previous version, which rejects the new files.
+    // Refresh unhashed assets before reloading; keep the failure view available if refreshing fails.
+    const unchecked = [
+        '_framework/blazor.webassembly.js', '_framework/dotnet.js', '_framework/dotnet.native.js', '_framework/dotnet.runtime.js',
+        'css/app.css', 'js/startup.js',
+    ];
+
+    const retryButton = document.getElementById('startup-retry');
+    const retryStatus = document.createElement('span');
+    retryStatus.setAttribute('role', 'status');
+    retryButton.after(retryStatus);
+    const retry = async () => {
+        retryButton.disabled = true;
+        retryStatus.textContent = ' Refreshing the browser client…';
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        try {
+            const options = { cache: 'reload', signal: controller.signal };
+            await Promise.all(unchecked.map(async file => {
+                const response = await fetch(file, options);
+                if (!response.ok) throw new Error(`Could not refresh ${file}: HTTP ${response.status}`);
+                await response.arrayBuffer();
+            }));
+            window.location.reload();
+        } catch (error) {
+            controller.abort();
+            console.error('Could not refresh the RCDS browser client. Try again when the connection is available.', error);
+            retryStatus.textContent = ' Refresh failed. Check your connection and try again, or use the local application below.';
+            retryButton.disabled = false;
+        } finally {
+            clearTimeout(timeout);
+        }
+    };
+
+    retryButton.addEventListener('click', retry);
 
     if (typeof WebAssembly === 'undefined') {
         showFailure('WebAssembly is not available in this browser.');

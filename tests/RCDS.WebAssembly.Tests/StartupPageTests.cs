@@ -58,6 +58,19 @@ public sealed partial class StartupPageTests
         Assert.InRange(position, 0, _page.IndexOf("<script", StringComparison.Ordinal));
     }
 
+    /// <summary>
+    /// A browser may keep these files after an update (issue #390). eng/laboratory/delivery.py checks the recovery in browsers.
+    /// </summary>
+    [Fact]
+    public void Retry_FetchesEveryFileWithoutAHash()
+    {
+        string script = SourceFiles.Read("startup.js");
+        string[] loader = ["_framework/dotnet.js", "_framework/dotnet.native.js", "_framework/dotnet.runtime.js"];
+        string[] assets = [.. AssetPattern().Matches(_page).Select(match => match.Groups["url"].Value).Where(url => url != "data:,")];
+
+        Assert.All([.. assets, .. loader], file => Assert.Contains($"'{file}'", script, StringComparison.Ordinal));
+    }
+
     [GeneratedRegex("<(?:link|script|img)\\b[^>]*?\\b(?:href|src)=\"(?<url>[^\"]*)\"")]
     private static partial Regex AssetPattern();
 
