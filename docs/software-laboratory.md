@@ -926,6 +926,65 @@ Against #423 using decimal MB, the 91 responses totaled 1,198,679 bytes (about 0
 
 Prepared with OpenAI Codex.
 
+## Manual F1 trial and withdrawal (#428)
+
+**Blocked. No Azure action is authorized by this runbook or its merge.** Use local MVC with `dotnet run --project src/RCDS.Web --launch-profile http` and open `http://localhost:5195/Laboratory`. Keep that path available throughout. Do not change Pages, DNS, repository settings or workflows.
+
+### Before creation
+
+1. Record a named maintainer as operator, a backup contact, an attended UTC window and a private evidence location. The operator owns containment, removal and invoice follow-up. Obtain written approval for the exact subscription, group, artifact, operator-only audience, time limit, USD 0 target and emergency withdrawal authority. Require separate approval for provider registration. No public release is included.
+2. Resolve #423–#427 first. Require Linux x64 parity and rollback with the selected build, verified proxy identity, durable SQLite locks and audit recovery, protected key storage and rotation, restricted ingress and logging. Identify how to check each meter, including delayed charges, and verify access to the next invoice. If rollback, deletion rights or charge verification is incomplete, stop before creation.
+3. In the portal confirm the intended directory, active **RCDS** subscription and existing **rg-rcds-laboratory**. Compare private identifiers, roles, locks, inherited policy and provider status. Repeat the read-only quota and runtime checks in #423. Capture a timestamped inventory of existing resources, dependencies, costs, meters and budget delivery status across the subscription. Preserve this baseline. Never treat an empty cost view as zero.
+4. Prepare a private change list with exact resource IDs when available, owner, creation time, purpose, expiry, dependencies and removal authority. Allow only a dedicated single-worker **Linux Free F1** plan and one **Web App**, Code, South Central US, supported built-in .NET 10 x64, platform hostname and HTTPS Only. Require the verified runtime and region together. Reject an existing shared plan, paid upgrade, alternate region, container, extra instance, slots, Always On, storage or database add-ons, backups, private endpoints, domains, certificate purchases, Application Insights, Log Analytics, paid Defender, diagnostic exports, continuous deployment and policy-added services. Apply all #423 exclusions.
+5. **Final cost gate.** On Review + create compare every proposed resource and meter against the list. Require an explicit zero price, available quota, sufficient storage for deployment and recovery, and a documented way to keep both app and deployment access closed by default. A budget alert cannot cap charges. If any price or dependency is unclear, cancel. Record a fresh maintainer go/no-go before selecting Create. Reconcile actual resources and SKU immediately, including partial failures. Withdraw on drift.
+
+### Restricted delivery after approval
+
+Keep the app isolated from general traffic from creation onward. Verify explicit unmatched **Deny** separately for [main and SCM site access](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions), including alternate hostnames. Permit only the approved operator source for probes and open SCM only to the deployment operator during transfer. If unavailable on this tier, defer. Disable FTP and basic publishing credentials. Require HTTPS on the platform hostname, valid TLS and a verified single forwarding hop. Do not bypass trust checks.
+
+Apply settings only to this app before launch. Use the complete #424 block with verified host and peer, the #425 offline initialization and compatible backup, and #426 log limits and key controls. The following placeholders must be replaced privately. Keep the database check, audit and rate limits enabled.
+
+```text
+DOTNET_ENVIRONMENT=Production
+ASPNETCORE_ENVIRONMENT=Production
+RCDS__LaboratoryTrial=true
+RCDS__OpenTelemetry__Enabled=false
+RCDS__OpenTelemetry__Otlp__Enabled=false
+ConnectionStrings__ApplicationDatabase=Data Source=<approved-absolute-local-file>;Mode=ReadWrite;Pooling=False
+RCDS__DataProtection__ApplicationName=<isolated-trial-name>
+RCDS__DataProtection__KeyRingPath=<private-absolute-directory>
+RCDS__DataProtection__KeyEncryptionCertificatePath=<private-absolute-pfx>
+Serilog__WriteTo__1__Args__path=<private-absolute-log-directory>/trial-.log
+SCM_DO_BUILD_DURING_DEPLOYMENT=false
+```
+
+Supply the certificate password only through the approved protected channel in #426. Keep secrets out of ZIPs, command history, screenshots and evidence. Never reuse workstation data or keys. Reject writable state inside published content. Verify effective settings after restart without dumping values.
+
+Build from the reviewed SHA as in #427. Check the inventory and exclude runtime files, development secrets and source. Archive the **contents** of the publish directory with the DLL at ZIP root. Retain SHA-256, manifest, matching configuration revision and known-good package privately. Obtain delivery approval for those hashes. Use a temporary Microsoft Entra identity grant limited to required publish operations on this app. Keep creation and removal privileges separate. With basic authentication disabled use a supported [Azure CLI with Entra authentication](https://learn.microsoft.com/en-us/azure/app-service/deploy-authentication-types) and [manual ZIP deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip). Confirm the subscription and destination again. The following is a future operator example only.
+
+```text
+az webapp deploy --subscription <verified-id> --resource-group rg-rcds-laboratory --name <trial-app> --src-path <verified-local-zip> --type zip
+```
+
+Reject demands for broad roles, publish profiles, public staging URLs or alternate paid delivery. Verify deployment status, runtime patch, entry point `dotnet RCDS.Web.dll` and deployed manifest. Close SCM and revoke temporary grants. Require a separate operator-access decision before probes.
+
+### Attended trial and immediate stop
+
+Limit the reservation to **30 minutes from first creation**, including setup. Begin withdrawal by minute 20 or earlier on failure. No unattended extension. Record UTC times and sanitized results. At startup and after one controlled restart, check HTTPS and security headers, anonymous `/health/live` and `/health/ready` (200 Healthy), `/Account/Login` and `/health/audit-integrity` (empty 404), then the three #422 RCDS-007 queries. Require probability 1/2, expectations +1/2 and −1/2 respectively, exact replay and linked validation for −17. Verify no cookie issuance or sensitive error details. Use synthetic inputs only. No public traffic tests or keep-alive loop.
+
+Check plan, inventory, costs, CPU, memory, outbound bytes, disk and errors before delivery, after probes, every five minutes and at shutdown. Stop on any charge or unexpected meter, stale or unavailable monitoring, scope drift, half of any #423 quota consumed or forecast, failed probe, throttling, incorrect result, lost audit, privacy concern or operator absence. Delayed cost data cannot clear a spending check. If the required visibility is unavailable, remain closed.
+
+### Containment, rollback and removal
+
+1. Immediately deny traffic, halt probes and stop the app. Record the incident and preserve restricted evidence. Revoke deployment access and rotate any exposed credentials. Do not reopen automatically.
+2. **Code recovery** applies only within an approved window. Check schema, audit and key compatibility before restoring a verified known-good ZIP and matching settings through the same restricted path. Verify the manifest and repeat probes behind restrictions. Never downgrade the database or replace the ring to force success. With no compatible predecessor, failed recovery or expired approval, keep the app offline and withdraw.
+3. **Resource withdrawal** is mandatory even after successful recovery. Compare current inventory with the baseline and approved change list. Secure required audit and recovery records first. Verify exact ownership and deletion authority, then remove the trial app. Recheck dependencies and [remove the dedicated plan](https://learn.microsoft.com/en-us/azure/app-service/app-service-plan-manage) only if it remains and is empty. Reconcile trial-only grants, credentials, temporary artifacts and policy-created resources individually. Escalate ambiguous or shared items immediately. Never delete the group, subscription, shared data or unrelated resources. Verify resource absence, closed access and restored baseline. Stopping alone is insufficient.
+4. **Billing closure** stays open after deletion. Compare subscription-wide and per-resource costs by meter and usage date with baseline at removal, after 24 and 48 hours, daily until usage settles and against the next invoice. Include deleted IDs and charges outside the group. Preserve timestamps and reporting freshness. Escalate any discrepancy to the maintainer and billing support, identify the source and verify remediation. Report USD 0 only after invoice reconciliation. Block another trial while any charge or resource remains unexplained.
+
+### Offline rollback evidence
+
+Windows x64, source `a3553763cbf86c136c0daa26bbc59a271efc59dc`, framework-dependent Release, isolated migrated database, encrypted ring and #427 loopback proxy. The 138-file ZIP was 55,993,257 bytes with SHA-256 `3ac801ca06af82cb35e5e09e32b422cb0e2fa43a87f647302fee7fe838a5c00d`. Each extraction was compared file by file with the publish output. After stopping the healthy process, deliberately malformed runtime JSON in a separate disposable extraction prevented startup. A fresh extraction from the verified original ZIP restored both health responses and both clock fixture records with HTTP 200. Login remained an empty 404. Database and ring file hashes matched before and after. This tested local package recovery only. Linux rollback, platform withdrawal and charge reconciliation remain unverified. Prepared with OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
