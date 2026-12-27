@@ -3,6 +3,11 @@ namespace RCDS.Laboratory.Shared;
 /// <summary>What an RCDS-007 result does and does not show.</summary>
 public static class Rcds007Scope
 {
+    /// <summary>The introduction shown before the form, which says what is supplied and what is not derived.</summary>
+    public const string Introduction =
+        "Evaluate the one declared Page–Wootters spin-1/2 instance at exact quarter turns. The clock parameter, its orientation, "
+        + "the clock/rest split and the zero state are supplied inputs. The page does not derive a before/after relation or global time.";
+
     /// <summary>The interpretation boundary shown with every result.</summary>
     public const string InterpretationBoundary =
         "the calculation uses the supplied integer ordering of k and the supplied sign of tau. Cyclic projectors do not define a single global linear order (O3/O4).";

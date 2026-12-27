@@ -28,10 +28,7 @@
 }
 <p class="eyebrow">RCDS-007 · bounded two-spin specimen</p>
 <h1>Relational clock at exact quarter turns</h1>
-<p class="lead">
-    Evaluate the one declared Page–Wootters spin-1/2 instance at exact quarter turns. The clock parameter, its orientation,
-    the clock/rest split and the zero state are supplied inputs. The page does not derive a before/after relation or global time.
-</p>
+<p class="lead">@Rcds007Scope.Introduction</p>
 <p class="lab-sources">
     Record: <a href="@Rcds007Links.O1">O1</a>,
     <a href="@Rcds007Links.O2">O2</a>,
@@ -57,7 +54,7 @@
                     <option value="@choice.Value" selected="@(clock == choice.Value)">@choice.Label</option>
                 }
             </select>
-            <span id="clock-hint" class="lab-hint">Swapping the clock also swaps the rest observable; the sign change depends on the declared state's relative phase i.</span>
+            <span id="clock-hint" class="lab-hint">@Rcds007Fields.ClockHint</span>
         </div>
     </fieldset>
     <div class="lab-actions">
