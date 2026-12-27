@@ -155,7 +155,7 @@ def check_tree(context, address: str, checks: Checks) -> None:
         opened.close()
 
 
-def check_keyboard(context, address: str, checks: Checks, label: str) -> None:
+def check_keyboard(context, address: str, checks: Checks, label: str, selection_only=False) -> None:
     """The whole task by keyboard alone: no click or focus call by the script. Only Back is a browser command."""
     group = f"keyboard, {label}"
     page = open_page(context, address, EMPTY)
@@ -212,26 +212,31 @@ def check_keyboard(context, address: str, checks: Checks, label: str) -> None:
     record = page.locator("#repro").input_value()
     # A stale copy from the previous run must not satisfy this check.
     target = context.new_page()
-    target.set_content("<textarea>copy pending</textarea>")
-    target.focus("textarea")
-    target.keyboard.press("ControlOrMeta+a")
-    target.keyboard.press("ControlOrMeta+c")
-    page.bring_to_front()
-    press("ControlOrMeta+a")
-    press("ControlOrMeta+c")
-    # Pasting into a field of the same page would lose the line breaks, so an empty page takes the copy.
-    target.bring_to_front()
-    target.fill("textarea", "")
-    target.keyboard.press("ControlOrMeta+v")
-    copied = target.locator("textarea").input_value()
-    checks.add(group, "exact copy of the record", [] if record and copied == record else ["Clipboard did not match the record"])
-    prefix = "Request: /Laboratory/Rcds007"
-    query = next((line.removeprefix(prefix) for line in copied.splitlines() if line.startswith(prefix)), "")
+    if selection_only:
+        page.bring_to_front()
+        press("ControlOrMeta+a")
+        copied = page.locator("#repro").evaluate(parity.SELECTION)
+        checks.add(group, "select full record", [] if record and copied == record else ["Incomplete selection"])
+    else:
+        target.set_content("<textarea>copy pending</textarea>")
+        target.focus("textarea")
+        target.keyboard.press("ControlOrMeta+a")
+        target.keyboard.press("ControlOrMeta+c")
+        page.bring_to_front()
+        press("ControlOrMeta+a")
+        press("ControlOrMeta+c")
+        target.bring_to_front()
+        target.fill("textarea", "")
+        target.keyboard.press("ControlOrMeta+v")
+        copied = target.locator("textarea").input_value()
+        checks.add(group, "exact copy of the record", [] if record and copied == record else ["Clipboard did not match the record"])
+    query = parity.record_query(copied)
+    replay = "reuse selected request" if selection_only else "reuse copied request"
     if copied == record and query == CLOCK_2:
         target.goto(address + query)
-        checks.add(group, "reuse copied request", parity.differences("record", target.locator("#repro").input_value(), record))
+        checks.add(group, replay, parity.differences("record", target.locator("#repro").input_value(), record))
     else:
-        checks.add(group, "reuse copied request", ["Missing or incorrect clock 2 request"])
+        checks.add(group, replay, ["Missing or incorrect clock 2 request"])
     target.close()
     page.bring_to_front()
 
@@ -349,7 +354,10 @@ def main() -> None:
     parser.add_argument("--directory", type=Path, default=preview.ROOT / "artifacts" / "RCDS.WebAssembly" / "wwwroot")
     parser.add_argument("--report", type=Path, help="write the outcome of every check to this Markdown file")
     parser.add_argument("--images", type=Path, help="save a picture of every layout in this directory")
+    parser.add_argument("--candidate", type=Path, default=parity.ROOT, help="checkout matching the client")
+    parser.add_argument("--selection-only", action="store_true", help="select and replay without the system clipboard")
     arguments = parser.parse_args()
+    parity.use_candidate(arguments.candidate)
     if not (arguments.directory / preview.CLIENT_PATH / "index.html").is_file():
         parser.error(f"{arguments.directory} has no {preview.CLIENT_PATH}index.html; publish src/RCDS.WebAssembly first")
     if arguments.images:
@@ -367,10 +375,10 @@ def main() -> None:
         if not version.endswith("+" + parity.git("rev-parse", "HEAD")):
             raise RuntimeError("Client version differs from the checkout. Republish the Release client.")
         page.close()
-        check_keyboard(context, address, checks, "normal colors")
+        check_keyboard(context, address, checks, "normal colors", arguments.selection_only)
         context.close()
         context = browser.new_context(viewport={"width": 320, "height": 640}, forced_colors="active")
-        check_keyboard(context, address, checks, "forced colors at 320 px")
+        check_keyboard(context, address, checks, "forced colors at 320 px", arguments.selection_only)
         context.close()
         check_layouts(browser, address, checks, arguments.images)
         check_touch(browser, address, checks)

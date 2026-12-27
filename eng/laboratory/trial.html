@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>RCDS-007 local trial rehearsal</title>
+<main>
+  <h1>RCDS-007 local trial rehearsal</h1>
+  <p>This temporary preview runs on your computer. Public access has not been approved.</p>
+  <p>Use only public example values. Opening or refreshing a calculation sends its address,
+    including the query, to the host. It can appear in logs and browser history.
+    The calculator runs in the browser. Keep private information out of links and records.</p>
+  <p><a href="/RCDS/Laboratory/Rcds007/?reading=1&amp;zero=0&amp;compare=5&amp;clock=1">Open the Clock 1 example</a></p>
+  <p><a href="/RCDS/Laboratory/Rcds007/?reading=1&amp;zero=0&amp;compare=5&amp;clock=2">Open the Clock 2 example</a></p>
+  <p><a href="/RCDS/#laboratory">Return to the Laboratory documentation</a></p>
+  <h2>Run the local MVC Laboratory</h2>
+  <p>With the repository and .NET SDK installed, run these commands from the repository root.</p>
+  <p><code>dotnet restore RCDS.slnx --locked-mode</code></p>
+  <p><code>dotnet run --project src/RCDS.Web --launch-profile http</code></p>
+  <p>On the same computer open <code>http://localhost:5195/Laboratory/<wbr>Rcds007</code>.</p>
+</main>
+</html>
