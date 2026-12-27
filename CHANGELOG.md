@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added a local trial notice and staged browser checks for RCDS-007 (#406 under #402). The parity and accessibility tools can now verify selected records without using the system clipboard. No public trial or change to supported hosting. Prepared with OpenAI Codex.
+
 - Rehearsed local staging and removal of the RCDS-007 browser client alongside the project site (#405 under #402). The Pages workflow and local-only support decision remain unchanged. Prepared with OpenAI Codex.
 
 - Documented [both supported ways to run RCDS-007](docs/software-laboratory.md#two-supported-ways-to-run-rcds-007-and-closeout-record-issue-391) and the closeout evidence of the browser client for #391 (parent #382): requirements, clean build, troubleshooting, a gate matrix, open risks and reasons to withdraw the client. The maintainer chose to support the client for local use only. Delivery by a public host and speed on a physical phone remain unverified. No application change, deployment, workflow change or change to research or review status. Prepared with AI assistance (Anthropic Claude) at the maintainer's request.

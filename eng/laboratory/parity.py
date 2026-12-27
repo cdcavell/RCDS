@@ -213,7 +213,8 @@ def alternate(cases: list[dict]) -> list[dict]:
 
 
 class Run:
-    def __init__(self, servers, fixtures: dict, report: Report) -> None:
+    def __init__(self, servers, fixtures: dict, report: Report, *, selection_only=False) -> None:
+        self.selection_only = selection_only
         self.mvc_address, self.client_address = servers
         self.cases = fixtures["cases"]
         self.header = fixtures["recordHeader"]
@@ -387,7 +388,24 @@ class Run:
         await same_step("refresh of a result", "clock-2", "reload", loads=True)
         await page.evaluate("() => { window.parityMark = true; }")
 
-        self.report.add(name, "en-US", "journey", "copy the complete record", await self.copy_record(context, mvc, page, by_id["clock-2"]))
+        if self.selection_only:
+            for clock in ("target", "clock-2"):
+                case = by_id[clock]
+                for host, tab, address in (("mvc", mvc, self.mvc_address), ("client", page, self.client_address)):
+                    await tab.goto(address + case["query"])
+                    await tab.focus("#repro")
+                    await tab.keyboard.press("ControlOrMeta+a")
+                    selected = await tab.locator("#repro").evaluate(SELECTION)
+                    found = differences("selection", [selected], self.expected(case)["records"])
+                    if not found:
+                        query = record_query(selected)
+                        found += differences("request", query, case["query"])
+                        if not found:
+                            await tab.goto(address + query)
+                            found += differences("replay", await tab.locator("#repro").input_value(), selected)
+                    self.report.add(name, "en-US", "journey", f"select and replay {host} {clock}", found)
+        else:
+            self.report.add(name, "en-US", "journey", "copy the complete record", await self.copy_record(context, mvc, page, by_id["clock-2"]))
         self.report.add(name, "en-US", "journey", "error links lead to their fields", await self.error_links(mvc, client, by_id["four-errors-reordered"]))
         self.report.add(name, "en-US", "journey", "three quick changes keep the last", await self.quick_changes(client, by_id))
         await context.close()
@@ -531,13 +549,33 @@ async def run_all(run: Run, names: list[str]) -> None:
             await run.browser(getattr(playwright, name))
 
 
+SELECTION = "field => field.value.slice(field.selectionStart, field.selectionEnd)"
+
+
+def record_query(record: str) -> str:
+    prefix = "Request: /Laboratory/Rcds007"
+    return next((line.removeprefix(prefix) for line in record.splitlines() if line.startswith(prefix)), "")
+
+
+def use_candidate(source: Path) -> None:
+    """Use the candidate checkout for Git identity, fixtures and the MVC working directory."""
+    global ROOT, CASES
+    ROOT = source.resolve()
+    CASES = ROOT / "tests" / "Fixtures" / "Rcds007" / "cases.json"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compare the MVC page and the published browser client for RCDS-007.")
     parser.add_argument("--browser", action="append", choices=["chromium", "firefox"], help="default: both")
+    parser.add_argument("--selection-only", action="store_true", help="check selection and replay without the system clipboard")
+    parser.add_argument("--candidate", type=Path, default=ROOT, help="source checkout matching both hosts")
     parser.add_argument("--directory", type=Path, default=ROOT / "artifacts" / "RCDS.WebAssembly" / "wwwroot")
-    parser.add_argument("--mvc", type=Path, default=ROOT / "src" / "RCDS.Web" / "bin" / "Release" / "net10.0" / "RCDS.Web.dll")
+    parser.add_argument("--mvc", type=Path)
     parser.add_argument("--report", type=Path, help="write the outcome of every check to this Markdown file")
     arguments = parser.parse_args()
+    use_candidate(arguments.candidate)
+    if not arguments.mvc:
+        arguments.mvc = ROOT / "src" / "RCDS.Web" / "bin" / "Release" / "net10.0" / "RCDS.Web.dll"
     if not (arguments.directory / preview.CLIENT_PATH / "index.html").is_file():
         parser.error(f"{arguments.directory} has no {preview.CLIENT_PATH}index.html; publish src/RCDS.WebAssembly first")
     if not arguments.mvc.is_file():
@@ -546,7 +584,7 @@ def main() -> None:
     report = Report()
     start = time.monotonic()
     with serve_mvc(arguments.mvc.resolve()) as mvc, serve_client(arguments.directory) as client:
-        run = Run((mvc, client), json.loads(CASES.read_text(encoding="utf-8")), report)
+        run = Run((mvc, client), json.loads(CASES.read_text(encoding="utf-8")), report, selection_only=arguments.selection_only)
         asyncio.run(run_all(run, arguments.browser or ["chromium", "firefox"]))
     seconds = time.monotonic() - start
     if arguments.report:
