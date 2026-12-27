@@ -386,12 +386,14 @@ def check_faults(browser, server: StaticServer, name: str, cases: Cases, checks:
             server.faults = faults
             page.goto(server.address + query)
             found += failed_view(page, message) if message else (ready(page) or cases.differences(page, "clock-2"))
-            if faults.get("_framework/dotnet.js") == "missing":
+            if faults.get("_framework/dotnet.js") in ("blocked", "missing"):
                 # Keep the fault for one retry. The same document must offer another attempt.
                 page.evaluate("window.retryMark = true")
-                page.locator(retry).click()
+                page.locator(retry).focus()
+                page.keyboard.press("Enter")
                 page.locator("#blazor-error-ui [role=status]", has_text="Refresh failed").wait_for()
                 found += parity.differences("same document", page.evaluate("window.retryMark === true"), True)
+                found += parity.differences("focus on the button", page.locator(f"{retry}:focus").count(), 1)
                 found += parity.differences("retry enabled", page.locator(retry).is_enabled(), True)
                 found += failed_view(page, message)
             server.faults = {}
