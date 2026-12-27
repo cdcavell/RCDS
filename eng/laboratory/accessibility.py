@@ -124,19 +124,23 @@ def check_tree(context, address: str, checks: Checks) -> None:
     """The words given to assistive technology. Whether it speaks them is for a listener to say."""
     group = "accessibility tree"
 
-    def described(nodes: list[dict]) -> list[str]:
-        return [node["description"] for node in nodes if node["role"] == "textbox"][:3]
+    def ranges(nodes: list[dict]) -> list[str]:
+        fields = [node["description"] for node in nodes if node["role"] == "textbox"]
+        found = parity.differences("index textboxes", len(fields), 3)
+        for text in fields:
+            found += missing(text, RANGE)
+        return found
 
     page = open_page(context, address, EMPTY)
-    found = [finding for text in described(tree(page)) for finding in missing(text, RANGE)]
-    checks.add(group, "range in words on first entry", found)
+    checks.add(group, "range in words on first entry", ranges(tree(page)))
 
     page = open_page(context, address, REJECTED)
     nodes = tree(page)
     message = f"minus 17 is outside the supported range {RANGE}."
     links = [name for name in names(nodes, "link") if "outside" in name]
-    checks.add(group, "range in words after -17", [finding for text in described(nodes) for finding in missing(text, RANGE)])
-    checks.add(group, "error with its field", missing(described(nodes)[0], message))
+    checks.add(group, "range in words after -17", ranges(nodes))
+    reading = next((node for node in nodes if node["role"] == "textbox" and node["name"].startswith("Reading k")), None)
+    checks.add(group, "error with its field", missing(reading["description"] if reading else "", message))
     checks.add(group, "error link", missing(" ".join(links), message) + parity.differences("error links", len(links), 1))
 
     page = open_page(context, address, CLOCK_2)
@@ -187,6 +191,8 @@ def check_keyboard(context, address: str, checks: Checks, label: str) -> None:
     link = page.evaluate(FOCUSED)["name"]
     press("Enter")
     page.locator("#reading:focus").wait_for()
+    fields = [node["description"] for node in tree(page) if node["role"] == "textbox" and node["name"].startswith("Reading k")]
+    checks.add(group, "range and error after following the link", missing(" ".join(fields), RANGE, "minus 17 is outside"))
     checks.add(group, "error link leads to its field", missing(link, "Clock reading index") + parity.differences("value", page.locator("#reading").input_value(), "-17"))
 
     replace("1")
@@ -204,14 +210,28 @@ def check_keyboard(context, address: str, checks: Checks, label: str) -> None:
 
     tab_to("repro")
     record = page.locator("#repro").input_value()
+    # A stale copy from the previous run must not satisfy this check.
+    target = context.new_page()
+    target.set_content("<textarea>copy pending</textarea>")
+    target.focus("textarea")
+    target.keyboard.press("ControlOrMeta+a")
+    target.keyboard.press("ControlOrMeta+c")
+    page.bring_to_front()
     press("ControlOrMeta+a")
     press("ControlOrMeta+c")
     # Pasting into a field of the same page would lose the line breaks, so an empty page takes the copy.
-    target = context.new_page()
-    target.set_content("<textarea autofocus></textarea>")
-    target.focus("textarea")
+    target.bring_to_front()
+    target.fill("textarea", "")
     target.keyboard.press("ControlOrMeta+v")
-    checks.add(group, "exact copy of the record", parity.differences("copy", target.locator("textarea").input_value(), record))
+    copied = target.locator("textarea").input_value()
+    checks.add(group, "exact copy of the record", [] if record and copied == record else ["Clipboard did not match the record"])
+    prefix = "Request: /Laboratory/Rcds007"
+    query = next((line.removeprefix(prefix) for line in copied.splitlines() if line.startswith(prefix)), "")
+    if copied == record and query == CLOCK_2:
+        target.goto(address + query)
+        checks.add(group, "reuse copied request", parity.differences("record", target.locator("#repro").input_value(), record))
+    else:
+        checks.add(group, "reuse copied request", ["Missing or incorrect clock 2 request"])
     target.close()
     page.bring_to_front()
 
@@ -229,12 +249,23 @@ def check_keyboard(context, address: str, checks: Checks, label: str) -> None:
     checks.add(group, "Back by browser command", parity.differences("address", page.url, address) + descriptions())
 
     # Through the rest of the page and out of it: a trap would never give the focus back to the browser.
+    commands = page.get_by_role("region", name="Commands", exact=True)
+    reached = False
     for _ in range(60):
         press("Tab")
         stop = page.evaluate(FOCUSED)
         if stop["body"]:
             break
         stops.append(stop)
+        if commands.count() == 1 and commands.evaluate("node => node === document.activeElement"):
+            reached = True
+            if commands.evaluate("node => node.scrollWidth > node.clientWidth"):
+                press("ArrowRight")
+                deadline = time.monotonic() + 2
+                while not commands.evaluate("node => node.scrollLeft > 0") and time.monotonic() < deadline:
+                    page.wait_for_timeout(50)
+                reached = commands.evaluate("node => node.scrollLeft > 0")
+    checks.add(group, "keyboard reaches and can scroll commands when needed", [] if reached else ["Commands unreachable or did not scroll"])
     checks.add(group, "no focus trap", [] if stop["body"] else [f"focus stays at {stop['name']}"])
     hidden = sorted({stop["name"] for stop in stops if not stop["outline"] or not stop["visible"]})
     checks.add(group, f"visible focus at all {len(stops)} stops", hidden)
@@ -333,6 +364,8 @@ def main() -> None:
         check_tree(context, address, checks)
         page = open_page(context, address, CLOCK_1)
         version = page.locator("#repro").input_value().rsplit(" ", 1)[1]
+        if not version.endswith("+" + parity.git("rev-parse", "HEAD")):
+            raise RuntimeError("Client version differs from the checkout. Republish the Release client.")
         page.close()
         check_keyboard(context, address, checks, "normal colors")
         context.close()
