@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added an opt-in read-only [MVC trial surface](docs/software-laboratory.md#mvc-trial-exposure-review-426) with certificate requirements, reduced logging and runtime file exclusions. Public exposure remains blocked (#426). Prepared with OpenAI Codex.
+
 - Added [MVC database initialization and recovery guidance](docs/software-laboratory.md#mvc-database-readiness-and-recovery-425) and SQLite readiness checks for writable access, migrations and required tables. F1 hosting remains deferred pending safe persistence (#425).
 
 - Added an opt-in single-proxy profile and MVC integration tests for #424 under #421. Local defaults remain unchanged. Azure activation remains deferred pending evidence of a trusted peer and header handling. Prepared with OpenAI Codex.

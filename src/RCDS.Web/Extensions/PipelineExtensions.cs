@@ -26,7 +26,11 @@ public static class PipelineExtensions
         app.UseApplicationForwardedHeaders();
 
         // 2. Structured request logging should see corrected scheme, host, and client IP.
-        app.UseApplicationRequestLogging();
+        bool trial = app.Configuration.GetValue<bool>("RCDS:LaboratoryTrial");
+        if (!trial)
+        {
+            app.UseApplicationRequestLogging();
+        }
 
         // 3. Centralized exception and status-code handling. This is the single registration: it adds the
         //    developer exception page or the production exception handler and HSTS (UseApplicationHsts, outside
@@ -36,6 +40,11 @@ public static class PipelineExtensions
 
         // 4. Optional security response headers.
         app.UseApplicationSecurityHeaders();
+
+        if (trial)
+        {
+            app.Use(LaboratoryTrialAsync);
+        }
 
         // 5. HTTPS enforcement.
         app.UseHttpsRedirection();
@@ -61,5 +70,32 @@ public static class PipelineExtensions
         app.MapRazorPages();
 
         return app;
+    }
+
+    private static Task LaboratoryTrialAsync(HttpContext context, RequestDelegate next)
+    {
+        HttpRequest request = context.Request;
+        context.Response.Headers.CacheControl = "no-store";
+        if (!HttpMethods.IsGet(request.Method) ||
+            request.Path.Value is not ("/Laboratory/Rcds007" or "/css/laboratory.css" or "/health/live" or "/health/ready"))
+        {
+            context.Response.StatusCode = StatusCodes.Status404NotFound;
+        }
+        else if (request.QueryString.Value?.Length > 256)
+        {
+            context.Response.StatusCode = StatusCodes.Status414UriTooLong;
+        }
+        else if (context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpRequestBodyDetectionFeature>()?.CanHaveBody == true ||
+            request.ContentLength > 0 || request.Headers.ContainsKey("Transfer-Encoding"))
+        {
+            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+        }
+        else
+        {
+            return next(context);
+        }
+
+        context.Response.ContentLength = 0;
+        return Task.CompletedTask;
     }
 }

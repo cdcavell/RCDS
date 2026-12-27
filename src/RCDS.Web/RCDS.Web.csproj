@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <UserSecretsId>rcds-web-development</UserSecretsId>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/DataProtection-Keys/**;**/Logs/**;**/*.db*;**/*.sqlite*;**/*.log;**/*.pfx;**/*.p12;**/*.pem;**/key-*.xml</DefaultItemExcludes>
   </PropertyGroup>
   
   <ItemGroup>

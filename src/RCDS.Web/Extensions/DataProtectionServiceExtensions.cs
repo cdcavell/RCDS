@@ -67,6 +67,13 @@ public static class DataProtectionServiceExtensions
         string? configuredCertificatePath = section[nameof(ApplicationDataProtectionOptions.KeyEncryptionCertificatePath)];
         string? configuredCertificatePassword = section[nameof(ApplicationDataProtectionOptions.KeyEncryptionCertificatePassword)];
 
+        if (configuration.GetValue<bool>("RCDS:LaboratoryTrial") &&
+            (string.IsNullOrWhiteSpace(configuredCertificatePath) || !Path.IsPathFullyQualified(configuredCertificatePath) ||
+             !Path.IsPathFullyQualified(configuredKeyRingPath)))
+        {
+            throw new InvalidOperationException("The Laboratory trial requires absolute key ring and encryption certificate paths.");
+        }
+
         if (!string.IsNullOrWhiteSpace(configuredCertificatePath))
         {
             X509Certificate2 keyEncryptionCertificate = LoadKeyEncryptionCertificate(

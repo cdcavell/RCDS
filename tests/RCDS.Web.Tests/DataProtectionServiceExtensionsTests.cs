@@ -188,6 +188,18 @@ public sealed class DataProtectionServiceExtensionsTests
         }
     }
 
+    [Fact]
+    public void Trial_RejectsUnprotectedKeyRing()
+    {
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(() =>
+            CreateServiceProvider(Path.GetTempPath(), "Trial", new Dictionary<string, string?>
+            {
+                ["RCDS:LaboratoryTrial"] = "true",
+                ["RCDS:DataProtection:KeyRingPath"] = Path.GetTempPath()
+            }));
+        Assert.Contains("encryption certificate", error.Message, StringComparison.Ordinal);
+    }
+
     private static ServiceProvider CreateServiceProvider(
         string contentRootPath,
         string applicationName,

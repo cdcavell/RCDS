@@ -38,7 +38,7 @@ public static class OpenTelemetryServiceExtensions
             .GetSection(ApplicationOpenTelemetryOptions.SectionName)
             .Get<ApplicationOpenTelemetryOptions>() ?? new ApplicationOpenTelemetryOptions();
 
-        if (!options.Enabled)
+        if (!options.Enabled || configuration.GetValue<bool>("RCDS:LaboratoryTrial"))
         {
             return services;
         }

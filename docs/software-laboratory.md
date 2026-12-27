@@ -853,6 +853,36 @@ Local Windows Release rehearsal with isolated files and synthetic forwarded HTTP
 
 Illustrative planning within the 1 GB allowance above, in decimal MB: 200 publish, 150 rolled logs (14 × 10 MiB plus margin), 100 database including 80 for audit, outbox and reconciliation, 100 WAL/SHM or journal, 200 migration and recovery staging, 50 keys and other files, 200 reserve. These are estimates, not enforced limits. Measure actual bytes including sidecars before upgrades and during load. Long readers can delay checkpoints and audit retention can exhaust space. Stop intake before any allocation is exhausted and defer if verified recovery copies or growth cannot fit. Never prune audit history to fit. Prepared with OpenAI Codex.
 
+## MVC trial exposure review (#426)
+
+**Keep public exposure blocked.** The proposed exercise is the bounded RCDS-007 relational clock with synthetic inputs. Set `RCDS__LaboratoryTrial=true` only for an isolated rehearsal with the settings below. The switch restricts the app at startup. It does not provision a host or certify deployment. Verify the switch and negative routes after every restart before opening ingress. An absent switch preserves the full local application.
+
+| Surface | Trial decision |
+| --- | --- |
+| LaboratoryController | Anonymous GET `/Laboratory/Rcds007` only. Local index, other specimens and alternate spellings remain outside the trial. Shared navigation still links to excluded pages, which return 404. |
+| Static files | GET `/css/laboratory.css` only, including its version query. Deny favicon, landing stylesheet and any new asset by default. |
+| Health | GET `/health/live` and `/health/ready` return aggregate status only. Deny combined health and audit integrity. Restrict probes to operators upstream if possible. |
+| AccountController and ExternalController | Deny login, logout, access denied, external challenge and provider callbacks. No admin controller was found. Deny admin, metrics and unknown paths. |
+| Index Razor Page, HomeController and ApplicationInformationController | Deny root, error diagnostics and both versioned and unversioned information APIs. |
+
+The gate compares the parsed path before static files, redirects and authentication. Denied requests receive empty 404 responses. Declared bodies on allowed GETs receive 400. Queries over 256 characters including the question mark receive 414. This is an application bound, not an upstream byte limit. Require HTTPS, host validation, bounded headers and request lines, trusted forwarding and traffic limits at ingress. Recheck #424 before trusting client identity. Do not use Development or expose detailed exceptions. Existing routing and MVC rate limits remain downstream. Static and rejected traffic still consume resources.
+
+The clock validates fields and rejects duplicate or out-of-range readings before evaluation. Validation can echo encoded input. Never enter secrets or personal data in URLs, browser history or reproduction records. No unsafe verbs are admitted. Global MVC antiforgery validation remains in place for local unsafe actions. Existing authentication and fallback authorization stay registered. Production auth cookies use Secure, HttpOnly and SameSite Lax. Use a dedicated origin and fresh client without credentials. The trial needs no sign-in or cookie issuance.
+
+### Key custody and rotation
+
+The warning about missing XML encryption means file persistence alone can leave key material readable. The trial requires absolute `RCDS__DataProtection__KeyRingPath` and `RCDS__DataProtection__KeyEncryptionCertificatePath` settings. Use a fresh application name and ring outside content and web roots on durable private storage. Provision a private-key PFX separately with `RCDS__DataProtection__KeyEncryptionCertificatePassword` supplied through protected configuration. Never commit, print or publish credentials. Permit the worker to read the certificate and read/write only its ring, with no public or other tenant access. Verify permissions, certificate validity, encrypted XML, backup protection and decryption after restart. Reject plaintext rings. Enabling protection does not rewrite old keys.
+
+Preserve old keys for outstanding payloads. The current loader supplies one certificate. Before expiry, rehearse an offline cutover with protected backups. For the isolated trial drain traffic, invalidate outstanding cookies and tokens, start with a fresh certificate and ring, verify a restart and retain protected rollback material only through the approved recovery window. If continuity is required, block rotation until overlapping decryptors have been implemented and tested. See [ASP.NET Core Data Protection configuration, ProtectKeysWithCertificate and UnprotectKeysWithAnyCertificate](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/configuration/overview?view=aspnetcore-10.0). No approved free durable secret store or rollover procedure on F1 has been verified.
+
+### Logs and evidence
+
+Trial mode skips the Serilog request middleware, including caller correlation IDs, and application OpenTelemetry registration including OTLP. Console and rotating file diagnostics remain. Keep Microsoft logging at Warning or higher. Do not enable sensitive EF logging, platform request capture, agents or external sinks. Use a private log path outside the publish tree. For a rehearsal set `Serilog__WriteTo__1__Args__retainedFileCountLimit=2` and `Serilog__WriteTo__1__Args__fileSizeLimitBytes=1048576` with size and daily rolling enabled. Allow 2 MiB plus rollover margin within #425. Stop on unexpected growth. Purge diagnostic files and console captures after verification within 24 hours. File count alone cannot enforce age. Verify host retention separately.
+
+Local request logging omits query, user and remote IP by default but can include paths and correlation IDs. Mutation auditing is separate. The audit context can identify an authenticated subject or use a remote IP for an anonymous actor, alongside trace identifiers. Treat account, audit, completion, reconciliation and backup data as restricted. Keep audit requirements intact. Admit only synthetic reads and stop on unexpected writes. Require an approved retention and disposal decision before collecting real records.
+
+Windows Release rehearsal on loopback with Production configuration, simulated forwarding and a disposable certificate found no runtime keys, database or logs in the publish output. Two launches used one encrypted ring without the XML warning. Live returned 200 Healthy and missing storage returned 503 Unhealthy. A denied path returned an empty 404. Console and file captures omitted synthetic path, query, cookie, correlation and forwarded IP markers. This sample and exporter review cannot rule out platform logs, injected agents or every exception path. Verify those controls and the unresolved storage and proxy requirements before exposure. No Azure changes. Prepared with OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
