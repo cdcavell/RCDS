@@ -41,7 +41,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Issue #388: the expected RCDS-007 cases that both hosts and eng/laboratory/parity.py share. -->
+    <None Include="..\..\src\RCDS.Web\packages.lock.json" Link="Laboratory\RCDS.Web.lock.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Issue #388: expected RCDS-007 cases for the MVC endpoint. -->
     <Compile Include="..\Fixtures\Rcds007\Rcds007Cases.cs" Link="Fixtures\Rcds007Cases.cs" />
     <None Include="..\Fixtures\Rcds007\cases.json" Link="Fixtures\rcds007-cases.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -6,9 +6,7 @@
 
 `RCDS.Laboratory.Shared.Tests` is RCDS work: it tests the host-independent input validation (issue #384) and RCDS-007 operation (issue #385) in `src/RCDS.Laboratory.Shared` without a web host, and checks that the library and `RCDS.Core` gain no host dependency. It tests no RCDS mathematics.
 
-`RCDS.WebAssembly.Tests` is RCDS work: it tests the static start page of the browser client (issue #386), its RCDS-007 page, address mapping and spoken words (issue #387) and the dependency boundary with `RCDS.Web`, without a browser. It tests no RCDS mathematics.
-
-`Fixtures/Rcds007` holds the expected RCDS-007 pages of issue #388. `RCDS.Web.Tests` and `RCDS.WebAssembly.Tests` check them for their host, and [`eng/laboratory/parity.py`](../eng/laboratory/parity.py) checks both in real browsers; see [Automated parity with MVC](../docs/software-laboratory.md#automated-parity-with-mvc-issue-388).
+The MVC endpoint tests retain the 71 fixed cases in `Fixtures/Rcds007` from issue #388. The MVC dependency test checks that the application keeps its shared library without browser packages. See the [standalone client retirement](../docs/software-laboratory.md#standalone-client-retirement).
 
 The `Rcds007/` tests check exact quarter-turn values tied to O1, O2, O4 and O5 in the single declared finite instance; they do not prove the continuous identity or derive temporal order.
 

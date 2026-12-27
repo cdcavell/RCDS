@@ -172,7 +172,7 @@ public sealed partial class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApp
         Assert.Contains("<select id=\"clock\" name=\"clock\" autocomplete=\"off\"", body, StringComparison.Ordinal);
     }
 
-    /// <summary>The cases of issue #388. eng/laboratory/parity.py opens the same ones in real browsers.</summary>
+    /// <summary>Keep the original issue #388 cases as MVC regression checks.</summary>
     [Theory]
     [MemberData(nameof(Rcds007Cases.Ids), MemberType = typeof(Rcds007Cases))]
     public async Task ExpectedCase_IsShownCompletely(string id)
@@ -222,7 +222,11 @@ public sealed partial class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApp
     public sealed class ShippedApplication : IDisposable
     {
         private readonly ApplicationWebApplicationFactory _factory = new(new Dictionary<string, string?>());
-        public ShippedApplication() => Client = _factory.CreateHttpsClient();
+        public ShippedApplication()
+        {
+            Client = _factory.CreateHttpsClient();
+        }
+
         public HttpClient Client { get; }
         public void Dispose()
         {

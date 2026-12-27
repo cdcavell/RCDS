@@ -52,7 +52,7 @@ The [tab-separated inventory](staging-405.tsv) lists SHA-256, byte length and ar
 | Combined | 202 | 24200277 | `061bea2d59ad06e567b438c61108433d09c0345290145dae31e2f83073d99e71` |
 | Withdrawal with edit | 61 | 8113070 | `e7874ba2ee7e31b89de801f2b5dd01b34843dc033f30c93315490ac29e09f507` |
 
-The artifact root is the **contents** of each local `RCDS` folder. Mount it at `/RCDS/`. Exclude the builder marker and all publish-root files outside `wwwroot`. Strip exactly one `RCDS/` from the published path. Only `Laboratory/Rcds007/` is added. The existing [delivery server](delivery.py) maps both prefixes into this same physical tree. No client link or fallback was introduced.
+The artifact root is the **contents** of each local `RCDS` folder. Mount it at `/RCDS/`. Exclude the builder marker and all publish-root files outside `wwwroot`. Strip exactly one `RCDS/` from the published path. Only `Laboratory/Rcds007/` is added. The existing [delivery server](https://github.com/cdcavell/RCDS/blob/a5a8d23bccca7356ea0a46bb47ef2f628e0cfd75/eng/laboratory/delivery.py) maps both prefixes into this same physical tree. No client link or fallback was introduced.
 
 The 47 originals total 9,547,366 bytes, their 47 gzip files 3,675,643 and 47 Brotli files 2,864,239. The expected original types are `text/html`, `text/css`, `text/javascript`, `application/wasm` and `application/octet-stream` for ICU data. Sidecars are stored alongside each original. Encoded delivery would require the original MIME type and matching Content-Encoding. The rehearsal uses plain delivery and verifies sidecar bytes separately. It makes no assumption about Pages negotiation, caches, propagation or speed.
 
