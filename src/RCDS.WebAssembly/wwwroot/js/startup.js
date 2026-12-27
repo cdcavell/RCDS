@@ -13,7 +13,23 @@
         document.getElementById('blazor-error-ui').style.display = 'block';
     };
 
-    document.getElementById('startup-retry').addEventListener('click', () => window.location.reload());
+    // After an update, the browser may still have a script of the previous version, which rejects the new files. Loading the page
+    // again would use that script again, so first fetch every file that Blazor does not compare with a hash.
+    const unchecked = [
+        '_framework/blazor.webassembly.js', '_framework/dotnet.js', '_framework/dotnet.native.js', '_framework/dotnet.runtime.js',
+        'css/app.css', 'js/startup.js',
+    ];
+
+    const retry = async () => {
+        try {
+            const options = { cache: 'reload', signal: AbortSignal.timeout(10000) };
+            await Promise.allSettled(unchecked.map(async file => (await fetch(file, options)).arrayBuffer()));
+        } finally {
+            window.location.reload();
+        }
+    };
+
+    document.getElementById('startup-retry').addEventListener('click', retry);
 
     if (typeof WebAssembly === 'undefined') {
         showFailure('WebAssembly is not available in this browser.');
