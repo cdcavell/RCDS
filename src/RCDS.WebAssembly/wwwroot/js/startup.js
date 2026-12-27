@@ -13,23 +13,31 @@
         document.getElementById('blazor-error-ui').style.display = 'block';
     };
 
-    // After an update, the browser may still have a script of the previous version, which rejects the new files. Loading the page
-    // again would use that script again, so first fetch every file that Blazor does not compare with a hash.
+    // After an update, the browser may still have a script of the previous version, which rejects the new files.
+    // Refresh unhashed assets before reloading; keep the failure view available if refreshing fails.
     const unchecked = [
         '_framework/blazor.webassembly.js', '_framework/dotnet.js', '_framework/dotnet.native.js', '_framework/dotnet.runtime.js',
         'css/app.css', 'js/startup.js',
     ];
 
+    const retryButton = document.getElementById('startup-retry');
     const retry = async () => {
+        retryButton.disabled = true;
         try {
             const options = { cache: 'reload', signal: AbortSignal.timeout(10000) };
-            await Promise.allSettled(unchecked.map(async file => (await fetch(file, options)).arrayBuffer()));
-        } finally {
+            await Promise.all(unchecked.map(async file => {
+                const response = await fetch(file, options);
+                if (!response.ok) throw new Error(`Could not refresh ${file}: HTTP ${response.status}`);
+                await response.arrayBuffer();
+            }));
             window.location.reload();
+        } catch (error) {
+            console.error('Could not refresh the RCDS browser client. Try again when the connection is available.', error);
+            retryButton.disabled = false;
         }
     };
 
-    document.getElementById('startup-retry').addEventListener('click', retry);
+    retryButton.addEventListener('click', retry);
 
     if (typeof WebAssembly === 'undefined') {
         showFailure('WebAssembly is not available in this browser.');
