@@ -341,7 +341,7 @@ The query is the same on both. `Rcds007Address` reads it as ASP.NET Core does: r
 
 **Focus and speech.** After a submission, a link or Back and Forward, the focus moves to the result heading, the error summary or, with nothing submitted, the form heading. While the page loads the focus stays where it is, and one status message says what is shown. Nothing is announced in both ways. Links in the error summary move the focus to the field.
 
-[#370](https://github.com/cdcavell/RCDS/issues/370) found that Narrator dropped the minus sign of the index range. The help text of the index fields now says "minus sixteen to plus sixteen", before and after an error. Signed values and halves in results and errors keep their displayed text, and screen readers get words instead, such as "minus one half". The words are not displayed and not selectable, so copied results are unchanged. The record itself has no such words. Whether a screen reader speaks all this correctly has not been checked; that is the work of [#389](https://github.com/cdcavell/RCDS/issues/389).
+[#370](https://github.com/cdcavell/RCDS/issues/370) found that Narrator dropped the minus sign of the index range. The help text of the index fields now says "minus sixteen to plus sixteen", before and after an error. Signed values and halves in results and errors keep their displayed text, and screen readers get words instead, such as "minus one half". The words are not displayed and not selectable, so copied results are unchanged. The record itself has no such words. Whether a screen reader speaks all this correctly is a check for a listener; see [#389](#accessibility-and-device-checks-issue-389).
 
 **Differences from the MVC page.** Presentation only:
 
@@ -393,9 +393,55 @@ Text is compared exactly, including signs, invisible characters and field labels
 
 **Defect found.** After Back or Forward on the MVC page, Chromium put an earlier choice back into the clock selector, so the selector could disagree with the result shown. The text fields already had `autocomplete="off"`, and the selector now has it too. Selectors in the other explorers were not changed or checked.
 
-**Not covered.** Safari and Edge, physical devices and actual speech, which belong to [#389](https://github.com/cdcavell/RCDS/issues/389), and startup time and delivery, which belong to [#390](https://github.com/cdcavell/RCDS/issues/390). The locales apply to the browser. MVC ran under the culture of its computer; `Rcds007OperationTests.cs` checks that the shared text does not depend on it.
+**Not covered.** Safari and Edge, physical devices and actual speech, which belong to [#389](#accessibility-and-device-checks-issue-389), and startup time and delivery, which belong to [#390](https://github.com/cdcavell/RCDS/issues/390). The locales apply to the browser. MVC ran under the culture of its computer; `Rcds007OperationTests.cs` checks that the shared text does not depend on it.
 
 Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#388](https://github.com/cdcavell/RCDS/issues/388).
+
+### Accessibility and device checks (issue #389)
+
+[#389](https://github.com/cdcavell/RCDS/issues/389) retests the browser client against the failure in [#370](https://github.com/cdcavell/RCDS/issues/370), where Narrator dropped the minus sign of the index range. Automated checks and human observations are kept apart. The accessibility tree shows which words a screen reader receives, not what it says, and emulation says nothing about a real phone. This section claims no WCAG conformance.
+
+**Gates.** *Unverified* means that nobody has done the check yet, not that a fault is expected.
+
+| Gate | Automated | Listener or device |
+| --- | --- | --- |
+| 1. Index range on first entry, and after −17 and its error link | Passed: the words and the focus | Unverified: Narrator with Edge |
+| 2. Reading 1, zero 0, comparison 5 with both clocks: one half and minus one half, probability, copy and reuse | Passed: the words, values and copied record | Unverified: Narrator with Edge |
+| 3. Preset, Reset, Back and recovery by keyboard alone | Passed; Back was a browser command, not its shortcut | Unverified: a person at a keyboard |
+| 4. 320 and 360 CSS pixels, zoom, enlarged text, text spacing, forced colors, long values | Passed after two fixes, with the limit below | Unverified: a Windows contrast theme |
+| 5. Touch, turning the phone, TalkBack with Chrome | Emulated touch and turning passed | Unverified: a physical phone |
+
+**Run the automated checks.** Publish the client as for the [parity comparison](#automated-parity-with-mvc-issue-388), and install Playwright the same way. Then:
+
+```powershell
+npm pack axe-core@4.14.1
+tar -xf axe-core-4.14.1.tgz package/axe.min.js
+python eng/laboratory/accessibility.py --channel msedge --axe package/axe.min.js --report artifacts/accessibility.md
+```
+
+`--channel msedge` uses the installed Edge; without it, the script uses Playwright's Chromium. Without `--axe`, it skips the axe-core rules. Delete the two downloads afterward. The script replaces the clipboard contents. It does not run in CI.
+
+**Defects found and fixed.**
+
+- The full stop after the spoken range was a separate piece of text, "plus sixteen .", which a screen reader may read out. It is now part of the spoken words. The displayed text is unchanged.
+- With text at 200% on a 360-pixel screen, the heading *Reproducibility details* was wider than the page. Long words now wrap.
+- The command block at the end scrolls sideways on a narrow screen, and not every browser lets the keyboard scroll it. It can now have the focus and has a name.
+
+**Known limits.**
+
+- The closed clock selector cuts off the end of its text at 320 pixels, and earlier with enlarged text. "particle 1" or "particle 2" stays visible, the open list shows the whole text, and the result names the rest observable.
+- The record and the input fields hold exact text, so a screen reader gets their minus signs as characters, not as words. How it reads them is part of gates 1 and 2.
+
+**Checks by a person.** Use public specimen values only. Publish the client and start `python eng/laboratory/preview.py`. Note the versions of Windows and Edge, and the language, voice, punctuation level and scan mode of Narrator, or the same facts for the phone. Write down the words heard. Post no recording and no device identifier.
+
+1. **Narrator, range.** Press Ctrl+Windows+Enter to start Narrator; the same keys stop it. Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/` in Edge and press Tab until *Reading*. Expect "minus sixteen to plus sixteen". Narrator key+X repeats the last phrase and Narrator key+Ctrl+X copies it as text; the Narrator key is Caps Lock or Insert.
+2. **Narrator, error.** Type −17 and press Enter. Expect the error summary. Tab to the link and listen, then press Enter. Expect the focus in *Reading*, the range, and the reason, with every minus sign spoken and nothing doubled.
+3. **Narrator, both clocks.** Type 1 and press Enter. Read the result with the Down arrow in scan mode. Expect "one half" for both probability and expectation. Set *Clock particle* to 2 and calculate. Expect "one half" for probability and "minus one half" for expectation. Tab to the record, copy it with Ctrl+A and Ctrl+C, and paste it into Notepad.
+4. **Keyboard alone.** Without the mouse, use a recorded control, *Reset* and Alt+Left arrow. Reuse the copied request by adding its query to the page address. Turn Narrator off.
+5. **Contrast theme.** Turn on a Windows contrast theme, check borders, focus and errors, and restore the earlier theme.
+6. **Phone.** Connect it by USB with USB debugging on. In desktop Chrome, open `chrome://inspect/#devices`, choose *Port forwarding*, enter port 5196 and address `127.0.0.1:5196`, and enable it ([Chrome's instructions](https://developer.chrome.com/docs/devtools/remote-debugging/local-server)). This needs no tunnel service, firewall change or shared network. On the phone, open `http://localhost:5196/RCDS/Laboratory/Rcds007/` in Chrome. Repeat steps 1 to 3 by touch, first without and then with TalkBack. Check that the phone keyboard can type a minus sign, turn the phone with a result shown, and enlarge the text. Then turn off TalkBack, port forwarding and USB debugging.
+
+Prepared with AI assistance (Anthropic Claude) for [#389](https://github.com/cdcavell/RCDS/issues/389).
 
 ## Inherited scaffold and RCDS work
 

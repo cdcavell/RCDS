@@ -50,12 +50,14 @@ public static partial class SpokenWords
     private static string WordsFor(string value) => value switch
     {
         "-16 to 16" => IndexRange,
+        "-16 to 16." => IndexRange + ".",
         "1/2" => "one half",
         "-1/2" => "minus one half",
         _ => string.Concat("minus ", value.AsSpan(1)),
     };
 
+    // The full stop after the range belongs to it: browsers put a space after the words, and a full stop on its own may be read out.
     // The range, a half, or a hyphen that starts a number or symbol. A hyphen inside a word is not a sign.
-    [GeneratedRegex(@"(?<![\w-])(?:-16 to 16\b|1/2\b|-\w+(?:[./]\w+)*)")]
+    [GeneratedRegex(@"(?<![\w-])(?:-16 to 16\b\.?|1/2\b|-\w+(?:[./]\w+)*)")]
     private static partial Regex SignedPattern();
 }
