@@ -200,7 +200,7 @@ RCDS-007 can be used in two ways on your own computer. Both use the same C# vali
 | To use the running page | A browser. JavaScript is not needed | A current browser with JavaScript and WebAssembly. No .NET and no calculation server |
 | Checked in | Chromium and Firefox (RCDS-007) | Chromium, Firefox, Edge on Windows 11 and Chrome on one Android phone |
 | Start | `dotnet run --project src/RCDS.Web --launch-profile http` | Publish, then `python eng/laboratory/preview.py` |
-| Address | `http://localhost:5195/Laboratory` | `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/` |
+| RCDS-007 address | `http://localhost:5195/Laboratory/Rcds007` | `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/` |
 
 There is no public copy of the client, so someone has to build it or hand over the published files. The files need a web server, because the page does not work when opened as a file.
 
@@ -214,7 +214,7 @@ dotnet publish src/RCDS.WebAssembly --configuration Release --no-restore --outpu
 python eng/laboratory/preview.py
 ```
 
-For the MVC laboratory, the restore and the start command in the table are enough. Each application starts without the other. To reproduce a result, reuse the query of the record's request line on either page, with the build of the same commit. The browser checks are described under [#388](#automated-parity-with-mvc-issue-388), [#389](#accessibility-and-device-checks-issue-389) and [#390](#startup-edits-and-static-delivery-issue-390).
+For the MVC laboratory, the restore and the start command in the table are enough. Each application starts without the other. To reproduce a result, copy the query starting at `?` from the record and append it to either RCDS-007 address above using the same revision. Keep the trailing slash on the browser client address. For example, `?reading=1&zero=0&compare=5&clock=2` gives a conditional expectation of −1/2. The browser checks are described under [#388](#automated-parity-with-mvc-issue-388), [#389](#accessibility-and-device-checks-issue-389) and [#390](#startup-edits-and-static-delivery-issue-390).
 
 **Troubleshooting.**
 
@@ -246,6 +246,8 @@ Checked on 2026-12-27 from a new clone of [704139c](https://github.com/cdcavell/
 
 The speed measurement was not repeated. The figures below are those of #390.
 
+**Subsequent verification.** The clean checkout above predates [#400](https://github.com/cdcavell/RCDS/pull/400). That merged change keeps keyboard focus on *Try again* after a failed refresh. In Test 21 on the Release publish of `922018f`, the maintainer heard Windows Narrator announce both failures in Edge, then pressed Space without moving focus and recovered the clock 2 result. This check covered a missing loader. The speech settings were not recorded.
+
 | Gate | State | Evidence |
 | --- | --- | --- |
 | MVC regression | Passed | The tests and page requests above; the baseline of [#383](#mvc-baseline-and-proposed-shared-boundary-issue-383) |
@@ -254,15 +256,16 @@ The speed measurement was not repeated. The figures below are those of #390.
 | Physical device, use | Passed by the maintainer on one Android phone | [#389](#accessibility-and-device-checks-issue-389) |
 | Physical device, speed | **Unverified** | Steps in [#390](#startup-edits-and-static-delivery-issue-390) |
 | Speed with gzip or Brotli | Passed on one computer: constrained median cold start 7.6 s and 6.4 s, target 10 s | [#390](#startup-edits-and-static-delivery-issue-390) |
-| Speed without compression | **Failed**: 14.9 s. The local preview does not compress, but it has no network delay | [#390](#startup-edits-and-static-delivery-issue-390) |
+| Speed without compression | **Failed**: 14.9 s. The local preview serves uncompressed files over loopback without the simulated network limits | [#390](#startup-edits-and-static-delivery-issue-390) |
 | Delivery by a public host | **Unverified** | No host was tested |
-| Fallback | Passed | [#390](#startup-edits-and-static-delivery-issue-390) |
+| Fallback | Passed for the tested faults. Firefox can reload and repeat the initial error after a truncated response | [#390](#startup-edits-and-static-delivery-issue-390) |
 | Privacy | Passed locally: own origin only, no referrer, no request after an edit. The query stays in the address and the browser history | [#388](#automated-parity-with-mvc-issue-388), [#390](#startup-edits-and-static-delivery-issue-390) |
 | Dependency audit | No known vulnerable package reported by NuGet in any project. **The .NET runtime for the browser is outside this audit** | `dotnet list RCDS.slnx package --vulnerable --include-transitive` |
 
 **Open risks and known limits.**
 
-- The client contains the .NET browser runtime 10.0.15, the version of the pinned SDK. .NET 10.0.16 of 2026-12-08 is a [security release](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md). Whether its fixes affect this client was not assessed. Updating means raising `global.json`, `BrowserPackVersion` and the lock file together.
+- The client pins the .NET browser runtime to 10.0.15 with SDK 10.0.404. .NET 10.0.16 of 2026-12-08 is a [security release](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md). Whether its fixes affect this client was not assessed. Updating means raising `global.json`, `BrowserPackVersion` and the lock file together.
+- At maximum phone font size the closed clock selector clipped part of its description. The particle number stayed visible. See the [device results](#accessibility-and-device-checks-issue-389).
 - Safari, iOS and the speed of the current client on Windows were not checked. The parity, accessibility and delivery scripts are run by hand and not in CI, so a later change can break what they check without a failing build.
 
 | Step | Pull request |
@@ -275,6 +278,7 @@ The speed measurement was not repeated. The figures below are those of #390.
 | [#388](https://github.com/cdcavell/RCDS/issues/388) Parity | [#397](https://github.com/cdcavell/RCDS/pull/397) |
 | [#389](https://github.com/cdcavell/RCDS/issues/389) Accessibility and devices | [#398](https://github.com/cdcavell/RCDS/pull/398) |
 | [#390](https://github.com/cdcavell/RCDS/issues/390) Speed and delivery | [#399](https://github.com/cdcavell/RCDS/pull/399), follow-up [#400](https://github.com/cdcavell/RCDS/pull/400) |
+| [#391](https://github.com/cdcavell/RCDS/issues/391) Local support decision | [#401](https://github.com/cdcavell/RCDS/pull/401) |
 
 #### Recommendation
 
@@ -296,7 +300,7 @@ This decision authorizes no deployment, other explorer, workflow or release. Eac
 
 To withdraw it, mark it as unsupported here and in the README, or revert its projects. The MVC laboratory does not reference the client and stays available at the same addresses, as the check with the client removed shows.
 
-Prepared with AI assistance (Anthropic Claude) for [#391](https://github.com/cdcavell/RCDS/issues/391).
+Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#391](https://github.com/cdcavell/RCDS/issues/391).
 
 ### MVC baseline and proposed shared boundary (issue #383)
 
