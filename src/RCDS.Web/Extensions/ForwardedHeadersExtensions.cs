@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.Extensions.Options;
 using RCDS.Web.Diagnostics;
 using RCDS.Web.Options;
@@ -26,6 +27,18 @@ public static class ForwardedHeadersExtensions
         services
             .AddOptions<ApplicationForwardedHeadersOptions>()
             .Bind(configuration.GetSection(ApplicationForwardedHeadersOptions.SectionName))
+            .Validate(settings => settings.SingleProxyHost is null ||
+                (Uri.CheckHostName(settings.SingleProxyHost) == UriHostNameType.Dns &&
+                 settings.Enabled && settings.RequireExplicitProxyTrust &&
+                 settings.ClearKnownNetworksAndProxies && settings.KnownNetworks.Length == 0 &&
+                 settings.KnownProxies.Length == 1 && settings.ForwardLimit == 1 &&
+                 settings.RequireHeaderSymmetry &&
+                 BuildForwardedHeaders(settings.Headers) ==
+                    (ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto) &&
+                 !configuration.GetValue<bool>("FORWARDEDHEADERS_ENABLED") &&
+                 !configuration.GetValue<bool>("ASPNETCORE_FORWARDEDHEADERS_ENABLED")),
+                "SingleProxyHost requires one explicit proxy, symmetric For and Proto only, strict trust, " +
+                "cleared defaults, no networks, one hop and no automatic forwarding.")
             .Validate(
                 options => options.ForwardLimit is null or > 0,
                 "RCDS:ForwardedHeaders:ForwardLimit must be null or greater than zero.")
@@ -87,6 +100,15 @@ public static class ForwardedHeadersExtensions
             }
         });
 
+        services.AddOptions<HttpsRedirectionOptions>()
+            .Configure<IOptions<ApplicationForwardedHeadersOptions>>((redirect, forwarding) =>
+            {
+                if (forwarding.Value.SingleProxyHost is not null)
+                {
+                    redirect.HttpsPort = 443;
+                }
+            });
+
         services.AddHostedService<ForwardedHeadersTrustDiagnosticsHostedService>();
 
         return services;
@@ -104,7 +126,45 @@ public static class ForwardedHeadersExtensions
                 .GetRequiredService<IOptions<ApplicationForwardedHeadersOptions>>()
                 .Value;
 
-        return settings.Enabled ? app.UseForwardedHeaders() : app;
+        if (settings.SingleProxyHost is not string host)
+        {
+            return settings.Enabled ? app.UseForwardedHeaders() : app;
+        }
+
+        IPAddress peer = IPAddress.Parse(settings.KnownProxies.Single());
+        app.Use(async (context, next) =>
+        {
+            // Check the transport peer before middleware replaces RemoteIpAddress.
+            if (!peer.Equals(context.Connection.RemoteIpAddress))
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return;
+            }
+
+            IHeaderDictionary headers = context.Request.Headers;
+            string scheme = headers["X-Forwarded-Proto"].ToString();
+            string client = headers["X-Forwarded-For"].ToString();
+            if (!string.Equals(context.Request.Host.Value, host, StringComparison.OrdinalIgnoreCase) ||
+                headers.ContainsKey("X-Forwarded-Host") || headers.ContainsKey("X-Forwarded-Prefix") ||
+                scheme is not ("http" or "https") || !IsSingleClient(client))
+            {
+                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                return;
+            }
+
+            await next(context);
+        });
+
+        return app.UseForwardedHeaders();
+    }
+
+    private static bool IsSingleClient(string value)
+    {
+        // TryParse alone accepts IPv4 shorthands and alternate numeric bases.
+        // Require one canonical IP literal, optionally with a source port.
+        return !value.Contains('%') && IPEndPoint.TryParse(value, out IPEndPoint? client) &&
+               (value.Equals(client.Address.ToString(), StringComparison.OrdinalIgnoreCase) ||
+                value.Equals(client.ToString(), StringComparison.OrdinalIgnoreCase));
     }
 
     private static ForwardedHeaders BuildForwardedHeaders(IEnumerable<string> headers)

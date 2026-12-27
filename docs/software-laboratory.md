@@ -778,6 +778,42 @@ The saved subscription budget named `RCDS-Monthly-Budget` is **USD 1 annually**,
 
 Prepared with OpenAI Codex. This assessment supplies evidence for #421 and leaves the trial decision to #429.
 
+## Single-proxy rehearsal (#424)
+
+**Keep the profile off in Azure.** The #423 quota blocker remains. Microsoft's [Detect HTTPS session](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore) describes TLS termination before the Linux app and the use of X-Forwarded-For and X-Forwarded-Proto. The ASP.NET Core 10 guidance on [forwarding the scheme for Linux](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-10.0) confirms there is no universal App Service proxy address or CIDR. Neither source establishes an exclusive, stable peer or the exact forwarding chain for this subscription. Do not infer trust from an inbound site address, an outbound IP list, one observed connection or a private network range.
+
+### Candidate configuration for one verified hop
+
+Leave `SingleProxyHost` absent for local MVC. The following environment settings describe a conditional profile for a separate host. The angle-bracket values are deliberately invalid placeholders. Never copy the loopback control from #422 or the test addresses to a live host.
+
+```text
+ASPNETCORE_ENVIRONMENT=Production
+AllowedHosts=<verified-public-dns-name>
+RCDS__ForwardedHeaders__SingleProxyHost=<same-verified-public-dns-name>
+RCDS__ForwardedHeaders__Enabled=true
+RCDS__ForwardedHeaders__RequireExplicitProxyTrust=true
+RCDS__ForwardedHeaders__ClearKnownNetworksAndProxies=true
+RCDS__ForwardedHeaders__KnownProxies__0=<verified-immediate-peer-ip>
+RCDS__ForwardedHeaders__ForwardLimit=1
+RCDS__ForwardedHeaders__RequireHeaderSymmetry=true
+RCDS__ForwardedHeaders__Headers__0=XForwardedFor
+RCDS__ForwardedHeaders__Headers__1=XForwardedProto
+RCDS__RateLimiting__Enabled=true
+RCDS__RateLimiting__UseGlobalLimiter=true
+```
+
+Use the bare DNS name without a port. Leave KnownNetworks empty and remove any extra array entries from all configuration sources. Keep automatic forwarding (`ASPNETCORE_FORWARDEDHEADERS_ENABLED`) unset. An earlier forwarding pass could replace the socket peer before validation. Require HTTPS Only at the platform and preserve the original Host. Do not enable forwarded host or prefix processing.
+
+At startup, `ForwardedHeadersTrustDiagnosticsHostedService` rejects missing explicit trust outside Development with the shipped forwarding and rate limits. The candidate adds options validation and fixes the external redirect port at 443. In `PipelineExtensions`, the profile checks the transport peer first (403 on mismatch), then the authority and header shape (400 on mismatch). Accept one canonical IP literal with optional port and one lowercase http or https scheme. Reject lists, missing values and forwarded host or prefix overrides. ASP.NET Core then applies the forwarded client and scheme before request logging, error handling, HSTS, security headers and HTTPS redirection. Static files precede routing. Routed requests reach the limiter before authentication and authorization. Early rejections and static files therefore need separate traffic accounting.
+
+### Evidence and remaining checks
+
+`SingleProxyTests` uses TestServer with synthetic peers and an HTTP connection to MVC. Production defaults failed startup as expected. An initial redirect test returned 200 when the port decision preceded final configuration binding. Resolving it from bound options produced one 307 preserving the query, followed by 200 with HSTS, a relative reset link and the Clock 2 replay path. A test-only sign-in issued a Secure, HttpOnly host cookie. With one permit, changing the same client's source port yielded 429 with Retry-After while another client behind the same peer received 200. These tests isolate forwarding and do not establish database readiness, live TLS or Azure behavior.
+
+Before any exposure, require separate authorization and evidence that only the intended front end can reach the app, the peer identity remains valid across restarts and the edge discards caller-supplied forwarding values before writing exactly one client and scheme. A syntactically valid forged value relayed by a trusted peer cannot be detected by this profile. Verify the actual Host, address family, header counts and formatting, HTTPS enforcement, redirects, secure links and client separation using controlled clients. Retain only sanitized outcomes. If identities rotate, headers differ, the platform inserts another forwarding pass or evidence is missing, defer and review the topology. Never relax trust to make the test pass.
+
+Prepared with OpenAI Codex. No hosting or database changes were made in this rehearsal.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.

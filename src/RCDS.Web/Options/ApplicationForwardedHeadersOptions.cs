@@ -11,6 +11,12 @@ public sealed class ApplicationForwardedHeadersOptions
     public const string SectionName = "RCDS:ForwardedHeaders";
 
     /// <summary>
+    /// A DNS name without a port opts into the strict single-hop proxy profile.
+    /// Leave unset for ordinary local hosting.
+    /// </summary>
+    public string? SingleProxyHost { get; set; }
+
+    /// <summary>
     /// Enables or disables forwarded headers middleware.
     /// </summary>
     public bool Enabled { get; set; } = true;
