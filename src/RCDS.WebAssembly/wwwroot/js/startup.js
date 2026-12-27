@@ -25,7 +25,9 @@
     retryStatus.setAttribute('role', 'status');
     retryButton.after(retryStatus);
     const retry = async () => {
-        retryButton.disabled = true;
+        // Not the disabled attribute, which would take the keyboard focus away from the button.
+        if (retryButton.ariaDisabled === 'true') return;
+        retryButton.ariaDisabled = 'true';
         retryStatus.textContent = ' Refreshing the browser client…';
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 10000);
@@ -41,7 +43,7 @@
             controller.abort();
             console.error('Could not refresh the RCDS browser client. Try again when the connection is available.', error);
             retryStatus.textContent = ' Refresh failed. Check your connection and try again, or use the local application below.';
-            retryButton.disabled = false;
+            retryButton.ariaDisabled = null;
         } finally {
             clearTimeout(timeout);
         }
