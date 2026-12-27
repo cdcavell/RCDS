@@ -18,6 +18,24 @@ public sealed class OpenTelemetryTests
 {
     private const string _releaseVersion = "0.4.0";
 
+    [Fact]
+    public void Trial_OmitsTelemetryProvidersEvenWhenExportIsRequested()
+    {
+        IConfiguration configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["RCDS:LaboratoryTrial"] = "true",
+            ["RCDS:OpenTelemetry:Enabled"] = "true",
+            ["RCDS:OpenTelemetry:EnableTracing"] = "true",
+            ["RCDS:OpenTelemetry:EnableMetrics"] = "true",
+            ["RCDS:OpenTelemetry:Otlp:Enabled"] = "true",
+            ["RCDS:OpenTelemetry:Otlp:Endpoint"] = "https://example.invalid"
+        }).Build();
+        ServiceCollection services = new();
+        services.AddApplicationOpenTelemetry(configuration, new TestHostEnvironment());
+        Assert.DoesNotContain(services, service => service.ServiceType == typeof(OpenTelemetry.Trace.TracerProvider));
+        Assert.DoesNotContain(services, service => service.ServiceType == typeof(OpenTelemetry.Metrics.MeterProvider));
+    }
+
     /// <summary>
     /// Verifies that application OpenTelemetry options are bound from configuration.
     /// </summary>
