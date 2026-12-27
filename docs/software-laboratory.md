@@ -302,6 +302,16 @@ To withdraw it, mark it as unsupported here and in the README, or revert its pro
 
 Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#391](https://github.com/cdcavell/RCDS/issues/391).
 
+#### Pages trial closeout (issue #411)
+
+On 2026-12-27 the maintainer [deferred the proposed public trial](https://github.com/cdcavell/RCDS/issues/409) under [#402](https://github.com/cdcavell/RCDS/issues/402). Both local launch procedures above remain supported. No public probe or calculator was deployed, and the live trial step (#410) was skipped. GitHub Pages continues to host documentation and [archived examples](archived-finite-examples.md).
+
+The later [staged measurements](https://github.com/cdcavell/RCDS/blob/main/eng/laboratory/performance-407.md) supplement the historical #390 and #391 records. All 15 first edits on constrained Chromium exceeded 500 ms. The physical phone used USB loopback. One Brotli run failed for an unresolved reason. [Read-only Pages checks](https://github.com/cdcavell/RCDS/blob/main/eng/laboratory/pages-408.md) could not establish delivery of the browser runtime. No tested mode qualified.
+
+Keep local publishes private. The default build can embed local checkout paths in debug data. The [closeout record](https://github.com/cdcavell/RCDS/blob/main/eng/laboratory/closeout-411.md) links the candidate, limitations and verification. Any future public proposal requires a separate decision.
+
+Prepared with OpenAI Codex (AI) assistance for [#411](https://github.com/cdcavell/RCDS/issues/411).
+
 ### MVC baseline and proposed shared boundary (issue #383)
 
 This inventory describes [main at 679e93a](https://github.com/cdcavell/RCDS/tree/679e93a4825d10e275ccd549ffb08783eb915add) before any extraction. [#382](https://github.com/cdcavell/RCDS/issues/382) proposes a second presentation of RCDS-007. The earlier assessment and studies #368–370 remain historical evidence. MVC remains the supported application. No browser client ships in this baseline.
