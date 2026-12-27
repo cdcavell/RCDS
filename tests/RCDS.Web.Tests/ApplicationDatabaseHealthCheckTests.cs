@@ -1,6 +1,9 @@
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using RCDS.Infrastructure.Data;
+using RCDS.Infrastructure.Data.Entities;
 using RCDS.Web.Extensions;
 using RCDS.Web.HealthChecks;
 
@@ -34,11 +37,11 @@ public sealed class ApplicationDatabaseHealthCheckTests
     }
 
     /// <summary>
-    /// Verifies that readiness is healthy when the SQLite database file exists.
+    /// Verifies that readiness is unhealthy for an empty SQLite file.
     /// </summary>
     /// <returns>A task that represents the asynchronous test operation.</returns>
     [Fact]
-    public async Task Readiness_DatabaseAvailable_ReportsHealthy()
+    public async Task Readiness_EmptyFile_ReportsUnhealthy()
     {
         string databasePath = Path.Combine(Path.GetTempPath(), $"ncat-readiness-{Guid.NewGuid():N}.db");
         await File.WriteAllTextAsync(databasePath, string.Empty, TestContext.Current.CancellationToken);
@@ -47,13 +50,55 @@ public sealed class ApplicationDatabaseHealthCheckTests
         {
             HealthReport report = await CheckReadinessAsync(CreateSqliteConfiguration(databasePath));
 
-            Assert.Equal(HealthStatus.Healthy, report.Status);
+            Assert.Equal(HealthStatus.Unhealthy, report.Status);
             HealthReportEntry entry = Assert.Single(report.Entries).Value;
-            Assert.Equal(ApplicationDatabaseHealthCheck.AvailableDescription, entry.Description);
+            Assert.Equal(ApplicationDatabaseHealthCheck.UnavailableDescription, entry.Description);
         }
         finally
         {
             File.Delete(databasePath);
+        }
+    }
+
+    /// <summary>Checks migration, persistence across scopes and loss of required audit storage.</summary>
+    [Fact]
+    public async Task Readiness_RequiresMigratedWritableAccountAndAuditStorage()
+    {
+        DirectoryInfo directory = Directory.CreateTempSubdirectory("rcds-storage-");
+        try
+        {
+            CancellationToken token = TestContext.Current.CancellationToken;
+            string path = Path.Combine(directory.FullName, "app.db");
+            IConfiguration configuration = CreateSqliteConfiguration(path);
+            await using ServiceProvider provider = BuildProvider(configuration);
+            await using (AsyncServiceScope scope = provider.CreateAsyncScope())
+            {
+                ApplicationDbContext db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await db.Database.MigrateAsync("20260719110000_AddApplicationAuditCompletionOutbox", token);
+                Assert.Equal(HealthStatus.Unhealthy, (await CheckReadinessAsync(configuration)).Status);
+                db.ExternalLoginAccounts.Add(new ExternalLoginAccount
+                {
+                    LocalUserId = Guid.NewGuid(),
+                    ProviderName = "test",
+                    ProviderUserId = "fixture"
+                });
+                await db.SaveChangesAsync(token);
+                await db.Database.MigrateAsync(token);
+                await db.Database.MigrateAsync(token);
+            }
+
+            Assert.Equal(HealthStatus.Healthy, (await CheckReadinessAsync(configuration)).Status);
+            Assert.Equal(HealthStatus.Unhealthy, (await CheckReadinessAsync(CreateSqliteConfiguration(path, readOnly: true))).Status);
+            await using AsyncServiceScope restart = provider.CreateAsyncScope();
+            ApplicationDbContext reopened = restart.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            Assert.Equal("fixture", (await reopened.ExternalLoginAccounts.SingleAsync(token)).ProviderUserId);
+            Assert.True(await reopened.AuditRecords.AnyAsync(token));
+            await reopened.Database.ExecuteSqlRawAsync("DROP TABLE AuditRecords", token);
+            Assert.Equal(HealthStatus.Unhealthy, (await CheckReadinessAsync(configuration)).Status);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
         }
     }
 
@@ -94,7 +139,7 @@ public sealed class ApplicationDatabaseHealthCheckTests
         Assert.Equal(HealthStatus.Healthy, report.Status);
     }
 
-    private static async Task<HealthReport> CheckReadinessAsync(IConfiguration configuration)
+    private static ServiceProvider BuildProvider(IConfiguration configuration)
     {
         ServiceCollection services = new();
         _ = services.AddLogging();
@@ -104,7 +149,12 @@ public sealed class ApplicationDatabaseHealthCheckTests
         _ = services.AddApplicationHealthChecks();
         _ = services.AddApplicationDataAccess(configuration);
 
-        await using ServiceProvider provider = services.BuildServiceProvider();
+        return services.BuildServiceProvider();
+    }
+
+    private static async Task<HealthReport> CheckReadinessAsync(IConfiguration configuration)
+    {
+        await using ServiceProvider provider = BuildProvider(configuration);
 
         return await provider
             .GetRequiredService<HealthCheckService>()
@@ -113,14 +163,19 @@ public sealed class ApplicationDatabaseHealthCheckTests
                 TestContext.Current.CancellationToken);
     }
 
-    private static IConfiguration CreateSqliteConfiguration(string databasePath, bool readinessCheckEnabled = true)
+    private static IConfiguration CreateSqliteConfiguration(string databasePath, bool readinessCheckEnabled = true, bool readOnly = false)
     {
         return new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["RCDS:DataAccess:Provider"] = "Sqlite",
                 ["RCDS:DataAccess:ConnectionStringName"] = "ApplicationDatabase",
-                ["ConnectionStrings:ApplicationDatabase"] = $"Data Source={databasePath};Pooling=False",
+                ["ConnectionStrings:ApplicationDatabase"] = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
+                {
+                    DataSource = databasePath,
+                    Pooling = false,
+                    Mode = readOnly ? Microsoft.Data.Sqlite.SqliteOpenMode.ReadOnly : Microsoft.Data.Sqlite.SqliteOpenMode.ReadWriteCreate
+                }.ToString(),
                 ["RCDS:HealthChecks:DatabaseReadinessCheckEnabled"] =
                     readinessCheckEnabled ? "true" : "false"
             })
