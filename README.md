@@ -181,6 +181,8 @@ python eng/laboratory/preview.py
 
 Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/`. See [the two supported ways, their limits and troubleshooting](docs/software-laboratory.md#two-supported-ways-to-run-rcds-007-and-closeout-record-issue-391).
 
+The maintainer [deferred the public trial](docs/software-laboratory.md#pages-trial-closeout-issue-411). The calculator never went live. Use either local option above or read the [archived examples](docs/archived-finite-examples.md) without installing software.
+
 **Scope and availability.** These are bounded, exact finite-dimensional mathematical demonstrations, not proofs of infinite-dimensional statements, independent mathematical review, empirical validation or physical models. The NCAT-derived ASP.NET Core application on `main` hosts the calculators locally; GitHub Pages provides documentation only. No public calculator is deployed.
 
 ## Further reading

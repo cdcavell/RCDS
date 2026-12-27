@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Decision
+
+- Closed out the [RCDS-007 Pages proposal](docs/software-laboratory.md#pages-trial-closeout-issue-411) after the maintainer deferred the trial (#409, #411). No public calculator or probe was deployed. Local MVC and standalone browser support continue. Prepared with OpenAI Codex.
+
 ### Added
 
 - Measured the staged RCDS-007 browser client on constrained and unthrottled desktops and a physical Android phone over USB (#407 under #402). Retained the failed phone sample separately from a diagnostic repeat. Local support remains unchanged. Prepared with OpenAI Codex.

@@ -20,6 +20,7 @@ The [staged client retest](laboratory/staged-checks-406.md) covers #406, includi
 The [staged performance record](laboratory/performance-407.md) covers #407, including separate desktop and USB phone samples, limits and delivery decisions.
 The [read-only Pages observations](laboratory/pages-408.md) cover #408, including the documentation update, cache behavior and unresolved browser-client hosting questions.
 The [maintainer decision](laboratory/decision-409.md) defers the public trial under #409 and retains both local paths.
+The [closeout record](laboratory/closeout-411.md) links the evidence and confirms the documentation-only site and local paths under #411.
 
 New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).
 
