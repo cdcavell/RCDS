@@ -29,6 +29,8 @@ pre {
     border: 1px solid;
 }
 
+.errors,
+.field-error,
 code {
     overflow-wrap: anywhere;
 }

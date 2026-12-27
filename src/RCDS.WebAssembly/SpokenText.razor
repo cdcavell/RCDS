@@ -1,5 +1,5 @@
 @* Text with its signed values in words for screen readers. The words are not displayed and not copied. *@
-@foreach (SpokenPart part in SpokenWords.Split(Text))
+@foreach (SpokenPart part in SpokenWords.Split(Text.Replace('\0', '\uFFFD')))
 {
     if (part.Words is null)
     {

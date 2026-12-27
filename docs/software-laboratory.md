@@ -348,11 +348,12 @@ The query is the same on both. `Rcds007Address` reads it as ASP.NET Core does: r
 - The index range is in words, and the inputs do not ask for a numeric keyboard, because some phone keyboards of that kind have no minus key.
 - The clock selector shows its error next to the field as well as in the summary.
 - The status notice describes the browser client. The layout is simpler and follows the light or dark setting of the system.
-- A NUL character (`%00`) in a rejected value is shown as it is. On the MVC page the HTML parser replaces it with U+FFFD.
+
+Both pages validate the original query. Single-line fields omit carriage returns and line feeds and display a replacement character (U+FFFD) for NUL. Calculate submits the visible values. Until then, the record of an accepted link retains the submitted field values in the canonical MVC request.
 
 Tests: `tests/RCDS.WebAssembly.Tests` renders the page for valid, rejected and changed addresses without a browser, and covers the address mapping and the spoken words. Typing, focus, history and copying need a browser, and their automated checks are the work of [#388](https://github.com/cdcavell/RCDS/issues/388).
 
-Prepared with AI assistance (Anthropic Claude) for [#387](https://github.com/cdcavell/RCDS/issues/387).
+Prepared with AI assistance (Anthropic Claude) and reviewed with OpenAI Codex assistance for [#387](https://github.com/cdcavell/RCDS/issues/387).
 
 ## Inherited scaffold and RCDS work
 

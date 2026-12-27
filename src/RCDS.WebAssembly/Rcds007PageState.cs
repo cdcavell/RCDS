@@ -45,7 +45,13 @@ public sealed class Rcds007PageState
     {
         ArgumentNullException.ThrowIfNull(field);
 
-        return _submission.Submitted ? _submission.ValueOf(field.Name) : field.DefaultValue;
+        string value = _submission.Submitted ? _submission.ValueOf(field.Name) : field.DefaultValue;
+        // Validate the original query first. Only the editable text must match a single-line MVC input.
+        return field == Rcds007Fields.Clock
+            ? value
+            : value.Replace("\r", string.Empty, StringComparison.Ordinal)
+                .Replace("\n", string.Empty, StringComparison.Ordinal)
+                .Replace('\0', '\uFFFD');
     }
 
     /// <summary>

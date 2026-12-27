@@ -159,6 +159,31 @@ public sealed partial class AppTests : IAsyncDisposable
             });
     }
 
+    [Theory]
+    [InlineData("1%0A2", "12")]
+    [InlineData("1%0D2", "12")]
+    [InlineData("1%0D%0A2", "12")]
+    [InlineData("1%002", "1\uFFFD2")]
+    public async Task InvalidDeepLink_ValidatesOriginalAndRedisplaysSingleLineText(string encoded, string displayed)
+    {
+        string html = await RenderAsync($"?reading={encoded}&zero=0&compare=5&clock=1");
+
+        AssertNoResult(html);
+        Assert.Contains("The input was not accepted", html, StringComparison.Ordinal);
+        AssertInputs(html, displayed, "0", "5", "1");
+        Assert.DoesNotContain('\0', html);
+    }
+
+    [Fact]
+    public async Task AcceptedDeepLink_KeepsOriginalRequestDespiteSingleLineRedisplay()
+    {
+        string html = await RenderAsync("?reading=1&zero=%0D0&compare=5%0A&clock=%202%20");
+
+        AssertInputs(html, "1", "0", "5", "2");
+        Assert.Contains("Request: /Laboratory/Rcds007?reading=1&zero=%0D0&compare=5%0A&clock=%202%20\n",
+            RecordOf(html), StringComparison.Ordinal);
+    }
+
     public async ValueTask DisposeAsync()
     {
         await _renderer.DisposeAsync();
