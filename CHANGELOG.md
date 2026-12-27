@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Documented [manual F1 trial controls and withdrawal](docs/software-laboratory.md#manual-f1-trial-and-withdrawal-428) and rehearsed package rollback offline. Azure execution remains blocked (#428). Prepared with OpenAI Codex.
+
 - Recorded the [offline MVC publication rehearsal](docs/software-laboratory.md#offline-publication-rehearsal-427) with Windows parity and resource measurements. Linux execution remains outstanding and F1 deployment stays deferred (#427). Prepared with OpenAI Codex.
 
 - Added an opt-in read-only [MVC trial surface](docs/software-laboratory.md#mvc-trial-exposure-review-426) with certificate requirements, reduced logging and runtime file exclusions. Public exposure remains blocked (#426). Prepared with OpenAI Codex.
