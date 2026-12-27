@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'self'; form-action 'self'" />
+    <title>RCDS-007 relational clock - RCDS browser laboratory</title>
+    <!-- Must match StaticWebAssetBasePath in RCDS.WebAssembly.csproj. -->
+    <base href="/RCDS/Laboratory/Rcds007/" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+    <main>
+        <p class="eyebrow">RCDS browser laboratory</p>
+        <h1>RCDS-007 relational clock</h1>
+
+        <div id="app">
+            <p id="startup-status" role="status">Loading the browser client. If this message stays, reload the page or use the local application described below.</p>
+        </div>
+
+        <!-- Blazor shows the element with this id after an unhandled error; js/startup.js shows it when startup fails. Both set style.display, which overrides hidden. -->
+        <div id="blazor-error-ui" role="alert" hidden>
+            <p><strong>The browser client did not start, or it stopped after an error.</strong> Try again, or use the local application described below.</p>
+            <button type="button" id="startup-retry">Try again</button>
+        </div>
+
+        <noscript>
+            <p><strong>JavaScript is turned off.</strong> The browser client needs JavaScript and WebAssembly. The local application described below needs neither in the browser.</p>
+        </noscript>
+
+        <section aria-labelledby="local-title">
+            <h2 id="local-title">Use the local application instead</h2>
+            <p>The RCDS-007 calculator is available in the ASP.NET Core laboratory. It needs a copy of the <a href="https://github.com/cdcavell/RCDS">RCDS repository</a> and the .NET SDK. From the repository root, run:</p>
+            <pre><code>dotnet restore RCDS.slnx --locked-mode
+dotnet run --project src/RCDS.Web --launch-profile http</code></pre>
+            <p>Then open <code>http://localhost:5195/Laboratory/Rcds007</code> on the same computer.</p>
+        </section>
+    </main>
+
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script src="js/startup.js"></script>
+</body>
+</html>

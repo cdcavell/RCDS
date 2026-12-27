@@ -88,6 +88,12 @@ SOFTWARE.
 
 _Coverlet provides cross-platform code coverage collection for the generated test project._
 
+## [Microsoft.AspNetCore.Components.WebAssembly](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly)
+
+_This package runs the RCDS browser laboratory client. The published client also contains the .NET runtime for WebAssembly, which has its own third-party notices._
+
+- [Microsoft.AspNetCore.Components.WebAssembly.DevServer](https://www.nuget.org/packages/Microsoft.AspNetCore.Components.WebAssembly.DevServer) (local development only)
+
 ## [Microsoft.AspNetCore.Mvc.Testing](https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Testing/10.0.12)
 
 _Microsoft.AspNetCore.Mvc.Testing supports integration testing of ASP.NET Core applications._
