@@ -316,7 +316,7 @@ Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/`. The script serves the pub
 
 **Startup and failure.** `wwwroot/index.html` shows a loading message and the MVC instructions before any script runs. `wwwroot/js/startup.js` starts Blazor and shows a message with a *Try again* button when WebAssembly is missing or a runtime file does not load. Blazor shows the same message after an unhandled error. If `startup.js` itself does not load, or JavaScript is off, the loading message and the MVC instructions remain.
 
-**Network.** Use public specimen data only. The address can appear in browser history and is sent to the server on navigation. The loopback preview omits the query from its access log. The page requests no referrer so that asset requests do not repeat the query in their headers. The page loads files from its own origin only. Its Content Security Policy blocks every other origin and all inline script and style, and links to GitHub load nothing until they are followed. File names carry no fingerprint, because fingerprinted names need an inline import map. A real host therefore needs a caching decision, which belongs to [#390](https://github.com/cdcavell/RCDS/issues/390).
+**Network.** Use public specimen data only. The address can appear in browser history and is sent to the server on navigation. The loopback preview omits the query from its access log. The page requests no referrer so that asset requests do not repeat the query in their headers. The page loads files from its own origin only. Its Content Security Policy blocks every other origin and all inline script and style, and links to GitHub load nothing until they are followed. File names carry no fingerprint, because fingerprinted names need an inline import map. A real host should therefore make browsers ask before they reuse a file; see [#390](#startup-edits-and-static-delivery-issue-390).
 
 **Dependencies.** The client references `RCDS.Laboratory.Shared`, and through it `RCDS.Core`. `RCDS.Web` and the client do not reference each other. The new packages are `Microsoft.AspNetCore.Components.WebAssembly` and, for `dotnet run` only, its development server. The project file also pins the .NET runtime and build packs for the browser to the patch version of the pinned SDK. Without that pin, a later SDK patch would fail the locked restore. When `global.json` changes, update `BrowserPackVersion` and regenerate the lock file with `dotnet restore RCDS.slnx --force-evaluate`. NuGet's vulnerability audit does not cover the browser runtime pack, which is downloaded outside the package graph.
 
@@ -393,7 +393,7 @@ Text is compared exactly, including signs, invisible characters and field labels
 
 **Defect found.** After Back or Forward on the MVC page, Chromium put an earlier choice back into the clock selector, so the selector could disagree with the result shown. The text fields already had `autocomplete="off"`, and the selector now has it too. Selectors in the other explorers were not changed or checked.
 
-**Not covered.** Safari and Edge, physical devices and actual speech, which belong to [#389](#accessibility-and-device-checks-issue-389), and startup time and delivery, which belong to [#390](https://github.com/cdcavell/RCDS/issues/390). The locales apply to the browser. MVC ran under the culture of its computer; `Rcds007OperationTests.cs` checks that the shared text does not depend on it.
+**Not covered.** Safari and Edge, physical devices and actual speech, which belong to [#389](#accessibility-and-device-checks-issue-389), and startup time and delivery, which belong to [#390](#startup-edits-and-static-delivery-issue-390). The locales apply to the browser. MVC ran under the culture of its computer; `Rcds007OperationTests.cs` checks that the shared text does not depend on it.
 
 Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#388](https://github.com/cdcavell/RCDS/issues/388).
 
@@ -444,6 +444,71 @@ python eng/laboratory/accessibility.py --channel msedge --axe package/axe.min.js
 6. **Phone.** Connect it by USB with USB debugging on. In desktop Chrome, open `chrome://inspect/#devices`, choose *Port forwarding*, enter port 5196 and address `127.0.0.1:5196`, and enable it ([Chrome's instructions](https://developer.chrome.com/docs/devtools/remote-debugging/local-server)). This needs no tunnel service, firewall change or shared network. On the phone, open `http://localhost:5196/RCDS/Laboratory/Rcds007/` in Chrome. Repeat steps 1 to 3 by touch, first without and then with TalkBack. Check that the phone keyboard can type a minus sign, turn the phone with a result shown, and enlarge the text. Restore the original TalkBack, port forwarding, text size and USB debugging settings.
 
 Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#389](https://github.com/cdcavell/RCDS/issues/389).
+
+### Startup, edits and static delivery (issue #390)
+
+[#390](https://github.com/cdcavell/RCDS/issues/390) measures the published browser client and checks how it behaves when it is served as static files next to the project site. Everything ran on the loopback address of one computer. **No public host was tested**, so the compression, caching and headers of GitHub Pages remain unverified for this client. Nothing is deployed.
+
+**Result.** With gzip or Brotli, both targets of [#369](https://github.com/cdcavell/RCDS/issues/369) and [#370](https://github.com/cdcavell/RCDS/issues/370) were met on the computer used. Without compression, all five constrained cold starts took longer than 10 seconds. Uncompressed delivery is therefore a blocker for a host that does not compress the `.wasm` files.
+
+| Gate | Outcome |
+| --- | --- |
+| Constrained median cold start, at most 10 s | Passed with gzip and Brotli. **Failed without compression** |
+| Constrained median valid edit, at most 500 ms | Passed with all three |
+| No request after an edit | Passed: none after five edits in each of 45 contexts |
+| Delivery, paths, caching and privacy | Passed locally in Chromium and Firefox |
+| Failure and retry | Passed after one fix, described below |
+| Parity after the fix | Passed: 600 checks in Chromium and Firefox |
+| Physical phone, speed | **Unverified.** The phone tests of [#389](#accessibility-and-device-checks-issue-389) covered use, not time |
+| Public host | **Unverified** |
+
+**Measurements.** Commit [92ad934](https://github.com/cdcavell/RCDS/commit/92ad9347f7d6a27fcd8aac9d5c63e86392c37339), Release publish, Linux container with 4 processors (Intel Xeon, 2.30 GHz), Playwright 1.66.1, headless Chromium 161.0.8219.4 and Firefox 162.0.1. *Limited* is Chromium at 5 Mbps down, 1 Mbps up, 100 ms latency and 4× CPU slowdown. Five new contexts for each row, one at a time, with the order of delivery changed each round. Median and range:
+
+| Profile | Delivery | Cold start, s | Over 10 s | Direct query, s | Reload, s | First edit, ms | Later edits, ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Limited | plain | 14.86 (14.69–15.37) | 5 of 5 | 2.60 (2.58–2.74) | 2.60 (2.44–2.68) | 349 (302–412) | 56 (50–80) |
+| Limited | gzip | 7.56 (7.45–7.75) | 0 of 5 | 2.53 (2.37–2.63) | 2.54 (2.46–2.66) | 321 (300–353) | 50 (42–78) |
+| Limited | Brotli | 6.42 (6.31–6.65) | 0 of 5 | 2.59 (2.26–2.97) | 2.49 (2.42–2.62) | 340 (304–343) | 52 (47–60) |
+| Chromium | plain | 0.57 (0.54–0.59) | 0 of 5 | 0.36 (0.29–0.40) | 0.34 (0.30–0.42) | 60 (50–67) | 14 (8–17) |
+| Chromium | gzip | 0.60 (0.54–0.64) | 0 of 5 | 0.37 (0.35–0.39) | 0.36 (0.35–0.39) | 56 (54–75) | 11 (8–17) |
+| Chromium | Brotli | 0.55 (0.55–0.63) | 0 of 5 | 0.37 (0.34–0.47) | 0.37 (0.34–0.50) | 60 (52–92) | 11 (9–17) |
+| Firefox | plain | 0.68 (0.59–0.74) | 0 of 5 | 0.73 (0.70–0.78) | 0.69 (0.66–0.81) | 88 (82–106) | 16 (14–19) |
+| Firefox | gzip | 0.62 (0.57–0.68) | 0 of 5 | 0.69 (0.68–0.73) | 0.70 (0.67–0.81) | 95 (89–120) | 18 (14–21) |
+| Firefox | Brotli | 0.62 (0.60–0.65) | 0 of 5 | 0.71 (0.68–0.75) | 0.67 (0.63–0.75) | 102 (85–104) | 17 (14–26) |
+
+No run failed and no edit took longer than 500 ms. In the limited profile an invalid edit took 40 to 86 ms and the recovery from it 44 to 64 ms. The pull request for #390 lists every sample.
+
+- **Cold start and reload** end when the calculator can be used. **Direct query** ends when the result is drawn, in a context that has already loaded the client. **Edits** run from the click on *Calculate* to the first frame with the new result and the focus on it, without typing. The target is applied to the first edit after loading, which is the slowest.
+- **Transfer.** A cold start sends 7,554,782 bytes plain, 3,042,663 with gzip and 2,466,380 with Brotli, in 45 requests and without counting headers. A reload that revalidates sends 45 requests and no file content.
+- **`RCDS.Core` alone.** A scratch build with a stopwatch around the engine call, not in the repository, gave a median of 3.4 ms (3.0–5.5) for the first evaluation in the limited profile, 0.6 ms in Chromium and 1.0 ms in Firefox, with five contexts each. Later evaluations took less than 1 ms, close to the resolution of the clock.
+- **Speech** is not part of any of these times.
+
+**Compared with #370.** That study used another computer, an earlier client and a harness that also counted its own overhead, so the numbers are not pooled and the difference is not an improvement of the client. In the same limited profile it reported median cold starts of 17.7 s plain, 9.7 s with gzip and 9.7 s with Brotli, and valid edits of 366 to 378 ms. Both studies reach the same outcome for each delivery mode. Two of its five gzip starts and one of its five Brotli starts took longer than 10 seconds, so a slower computer has little margin.
+
+**Delivery checks.** `delivery.py check` runs 50 checks in each browser:
+
+- Every published file is sent plain, as gzip and as Brotli with the expected `Content-Encoding`, type and `Vary`, and the browser decodes it to the published content.
+- The address without the last slash, direct queries, refresh, the site home and Back work. A path in another case, a missing file and a path below the client give 404. No other address is redirected to the client.
+- The client contacts only its own host and sends no referrer, and only the page request carries the query, also when a start fails.
+- Startup files that are blocked, missing or cut off, and WebAssembly and locale files with one changed bit, lead to the failure message and the MVC instructions, without a form or a result. *Try again* then works. If `startup.js` fails, the loading message stays and a reload works. If only the style sheet fails, the result is still correct.
+
+**Defect found and fixed.** File names carry no fingerprint, so after an update a browser that may reuse files without asking can combine an old loader script with new files. Blazor compares the WebAssembly and locale files with the hashes in that script and refuses to start. That is safe, but *Try again* loaded the same old script again and kept failing until the cached copy expired. *Try again* now first fetches the scripts and the style sheet again. The first start after such an update can still fail once.
+
+**What a host must do.** Compress `.wasm` files with gzip or Brotli. Preferably send `Cache-Control: no-cache`, so that browsers ask before they reuse a file; with that setting the update worked without a failure. Blazor does not compare its scripts with a hash, so an altered script would not be noticed.
+
+**Run it.** Publish the client and install Playwright as for the [parity comparison](#automated-parity-with-mvc-issue-388). Building the site needs the packages of `eng/site/requirements.txt`. Then:
+
+```powershell
+python eng/site/build_site.py --out artifacts/site
+python eng/laboratory/delivery.py check --report artifacts/delivery-check.md
+python eng/laboratory/delivery.py measure --report artifacts/delivery-measure.md
+```
+
+The measurement takes about six minutes. Leave the computer idle, because other work changes the times. The script checks that the client was published from the checkout commit. It does not run in CI.
+
+**Phone, by a person.** Start `python eng/laboratory/delivery.py serve --encoding br` and connect the phone as in step 6 of [#389](#accessibility-and-device-checks-issue-389), which uses the same port. In the desktop window that inspects the phone, open the *Performance* panel, record while reloading with the cache disabled, and read from the screenshots when the form appears. Record three to five runs, the phone model and the browser version. Files arrive over USB, so this measures the phone and not a mobile network.
+
+Prepared with AI assistance (Anthropic Claude) for [#390](https://github.com/cdcavell/RCDS/issues/390).
 
 ## Inherited scaffold and RCDS work
 
