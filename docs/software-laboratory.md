@@ -663,6 +663,78 @@ The measurement takes about six minutes. Leave the computer idle, because other 
 
 Prepared with AI assistance (Anthropic Claude, Microsoft Copilot and OpenAI Codex) for [#390](https://github.com/cdcavell/RCDS/issues/390).
 
+## Local MVC hosting baseline (#422)
+
+At commit `21db1176dd96ab4f74a01b4c70c5ce7ffe4afa61` after #420, the Laboratory served local requests while the host failed database readiness. Unmodified Production also failed before listening. Keep local support unchanged and hold public deployment. This is software evidence for #421 only. No Azure or Linux run, research validation or change to the deferred Pages trial occurred.
+
+### Reproduce the local comparison
+
+Windows 10.0.26300, win-x64, SDK 10.0.405. From the checkout root in PowerShell, use a fresh temporary destination.
+
+```powershell
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore -warnaserror
+$out = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+dotnet publish src/RCDS.Web -c Release --no-build -o $out
+dotnet test --solution RCDS.slnx -c Release --no-build
+(Get-ChildItem $out -File -Recurse | Measure-Object Length -Sum).Sum
+```
+
+Locked restore and build passed with zero build warnings or errors. Core, Shared and Web suites passed all 2,064 tests with none skipped. The framework-dependent publish contained 143,499,227 bytes before startup, 4,096 more than the preliminary 143,495,131-byte observation. Comparing file lengths across the two Windows checkouts accounts for the difference in RCDS.Web.dll (+3,584) and RCDS.Infrastructure.dll (+512). The cause of the assembly size variation remains unverified. This is an uncompressed file sum, excluding runtime state.
+
+Start each row below in a fresh child shell from a clean environment with the same published output path supplied as `$out`. Use a separate copy as the working directory to isolate logs, keys and database state. Stop each process before the next run. Substitute a free loopback port as needed.
+
+```powershell
+$run = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+Copy-Item -LiteralPath $out -Destination $run -Recurse
+Set-Location $run
+$env:DOTNET_ENVIRONMENT = $env:ASPNETCORE_ENVIRONMENT = 'Production'
+# Local row only: set both environment names to Development instead.
+# Control row only: uncomment the following process-local override.
+# $env:RCDS__ForwardedHeaders__KnownProxies__0 = '127.0.0.1'
+dotnet RCDS.Web.dll --urls http://127.0.0.1:18422
+```
+
+| Environment | Startup | GET /Laboratory/Rcds007 | GET /health/live | GET /health/ready |
+| --- | --- | --- | --- | --- |
+| Production defaults | Process exited | No listener | No listener | No listener |
+| Development defaults | Started | 200 | 200 | 503 |
+| Production loopback control | Started | 200 | 200 | 503 |
+
+Development uses the local launch profile's environment with the same published files and direct HTTP for comparison. For the control only, send `X-Forwarded-Proto: https` on every GET from loopback. For example, in a second shell run `curl.exe -i -H "X-Forwarded-Proto: https" http://127.0.0.1:18422/health/ready`. This simulates the forwarded scheme without testing TLS or establishing any Azure proxy identity.
+
+* **Startup (#424).** `ForwardedHeadersTrustDiagnosticsHostedService.StartAsync` raised `InvalidOperationException` because forwarded headers and client-IP limiting were enabled without trusted proxies or networks. Development skips this check. Changing only loopback trust in Production allowed startup. Preserve the strict check.
+* **Readiness (#425).** The log identified the unhealthy `application-database` check. The default SQLite source is relative (`application-dev.db`). No database file shipped or appeared at that path during the probes. `ApplicationDatabaseHealthCheck.IsMissingSqliteDatabase` returns failure before the connectivity attempt in this case. A successful calculation does not establish database or audit health. No schema or data was created to bypass the failure.
+
+### Route and fixture inventory
+
+Both running configurations returned HTTP 200 without redirects for all 31 direct GETs from `LaboratoryController`. Start with `/Laboratory`, then append each base below and each listed child separately, for example `/Laboratory/Rcds005/Norm`. This checks reachability only.
+
+| Base | Children |
+| --- | --- |
+| Rcds001 | Feedback, Chains |
+| Rcds002 | Gluing, Sectors, Digits, Coalgebras, Comparisons |
+| Rcds003 | Functor, Morphisms, FixedPoints, Pairing |
+| Rcds004 | CausalSet, Isomorphism |
+| Rcds005 | Unfold, Norm, Linearity, Order, Observation |
+| Rcds006 | Pair, Family |
+| Rcds007 | Calculator on base page |
+| Rcds013 | Realization, History |
+
+`RCDS.Web` owns MVC binding, rendering and local adapters. It references Core, Infrastructure and Laboratory.Shared. Shared references Core and supplies field parsing, limits, errors, submission and version helpers plus the RCDS-007 operation, links and descriptions. Keep the single C# engine. Regression anchors include `tests/RCDS.Web.Tests/Laboratory` (forms, parsers, endpoints, dependency guards and archived finite examples), `tests/RCDS.Laboratory.Shared.Tests`, Core tests and the 71 cases in `tests/Fixtures/Rcds007/cases.json` with reader `Rcds007Cases.cs`.
+
+On both running hosts, GET the following suffixes on `/Laboratory/Rcds007`. All three returned 200.
+
+| Query | Observed result |
+| --- | --- |
+| `?reading=1&zero=0&compare=5&clock=1` | Probability 1/2, conditional expectation 1/2 |
+| `?reading=1&zero=0&compare=5&clock=2` | Probability 1/2, conditional expectation -1/2 |
+| `?reading=-17&zero=0&compare=5&clock=1` | Preserved -17, error linked to #reading, supported range -16 to 16, no reproduction textarea |
+
+For each valid case, the decoded reproduction text contained the fixture record lines. Following its Request path reproduced the complete record including the pinned Core revision. An exploratory burst that repeatedly fetched queries per record line reached HTTP 429 in both environments. Discard that incomplete comparison. Fresh processes with the bounded requests above passed without changing limits. These probes do not claim a full live replay of all 71 cases.
+
+Keep inherited account and external authentication, application information API, diagnostic errors, health and audit endpoints outside the proposed public Laboratory surface pending #426 review. Review anonymous probes, local audit storage, file logs and the startup warning about key persistence without an XML encryptor. Do not publish runtime files or reuse local keys. Prepared with OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
