@@ -883,6 +883,49 @@ Local request logging omits query, user and remote IP by default but can include
 
 Windows Release rehearsal on loopback with Production configuration, simulated forwarding and a disposable certificate found no runtime keys, database or logs in the publish output. Two launches used one encrypted ring without the XML warning. Live returned 200 Healthy and missing storage returned 503 Unhealthy. A denied path returned an empty 404. Console and file captures omitted synthetic path, query, cookie, correlation and forwarded IP markers. This sample and exporter review cannot rule out platform logs, injected agents or every exception path. Verify those controls and the unresolved storage and proxy requirements before exposure. No Azure changes. Prepared with OpenAI Codex.
 
+## Offline publication rehearsal (#427)
+
+**Defer the Linux F1 trial.** The available Windows x64 workstation had no installed WSL distribution or usable Docker, Podman or local Linux VM runner. The following Windows control establishes a comparison point for Linux. Linux execution, permissions, case-sensitive behavior and service capacity remain unverified. No public traffic, provisioning, paid fallback or deployment was used.
+
+### Artifact and reproduction
+
+Source `404aa864c7b576518ef558e84112ab772ccb4db6` (#434), SDK 10.0.405, local .NET and ASP.NET Core 10.0.16. Use a fresh output directory outside the checkout. The portable framework-dependent output targets both shared frameworks at 10.0.0 and includes the Linux x64 native SQLite library. Start with `dotnet RCDS.Web.dll` from the output directory.
+
+```powershell
+$out = [IO.Directory]::CreateTempSubdirectory('rcds-publish-').FullName
+dotnet restore --locked-mode -v:q &&
+    dotnet build -c Release --no-restore -warnaserror -v:q &&
+    dotnet publish src/RCDS.Web -c Release --no-build --self-contained false -p:UseAppHost=false -o $out -v:q &&
+    dotnet test --solution RCDS.slnx -c Release --no-build
+```
+
+The build passed with 2,097 tests and no skips. The publish contained 138 files totaling 143,343,897 bytes. SHA-256 of `RCDS.Web.dll` was `8b09b9a3125d5aa18f45fe7be84348d8de706a481daca1b236042cfd8c719ce8`. SHA-256 of the UTF-8 inventory was `f10e0951e17a25763b5b0b9625aa96cfb5c112ac7fe3caec7dae9cf44bf617de` (sort relative paths ordinally, use forward slashes, write lowercase file SHA-256, two spaces, path and LF per file). All names were distinct after lowercasing. The DLL lacked the read-only attribute and a lowercase lookup succeeded. This can hide casing mistakes.
+
+Use disposable state separate from the output. Apply the seven migrations as in #425, then use ReadWrite mode without pooling, a dedicated log directory, an encrypted ring and a temporary test certificate as in #426. Start three consecutive Production processes sharing this state. For #424's single-proxy profile use only loopback as the trusted peer, clear inherited trust, require symmetry and set both allowed and single-proxy host to `lab.example`. A separate local HTTP proxy bound to IPv4 loopback opened a fresh backend connection per GET, set that Host and replaced forwarding headers with HTTPS and one fixed documentation address. TLS and App Service were absent. Never use this synthetic trust configuration on a public listener.
+
+### Bounded workload and results
+
+For each process time launch through the first complete #422 clock 1 target response, polling TCP readiness every 25 ms. Repeat that GET ten times serially through the proxy, then request live and ready. On the unrestricted local control also GET the 31 #422 routes once each. In each restricted process request the excluded Laboratory index once. In all three runs compare both #422 clock targets against the corresponding shared fixture record lines, then replay each decoded Request URL and compare the complete reproduction text. All 31 routes returned 200 and both signs and replays matched. The remaining fixture coverage comes from the automated suite.
+
+In trial mode Chromium loaded the invalid -17 reading, retained it without a reproduction record, and followed the focused error link with Enter. Focus reached the reading field. Selecting its contents, typing 1 and pressing Enter restored the record. After five quiet seconds the operator harness stopped the process and started another. This simulates recycling only. On restart both health checks passed. Moving the closed database aside produced readiness 503 while liveness stayed 200. Restoring it recovered readiness without restarting. One key file remained across launches.
+
+| Windows process | GETs | Cold ms | Warm min / median / max ms | CPU seconds | Peak working set bytes | Response body bytes | Cumulative state bytes (logs) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full MVC | 48 | 1994 | 4.39 / 9.55 / 28.38 | 4.234 | 155992064 | 690011 | 161492 (16273) |
+| Trial including browser | 22 | 1935 | 4.44 / 4.82 / 24.39 | 4.531 | 119967744 | 278152 | 162549 (17330) |
+| Trial restart | 21 | 1948 | 4.63 / 5.25 / 34.08 | 3.078 | 116948992 | 230516 | 164014 (18795) |
+
+The only non-200 responses were two expected empty 404s and the induced 503. CPU is worker user plus system time sampled before termination. Peak memory excludes the proxy, browser and platform. State includes database, key material, test certificate and logs at sample time. Temporary journals and recovery copies can increase the peak. Bytes count backend bodies once, excluding headers, TLS and platform accounting.
+
+Against #423 using decimal MB, the 91 responses totaled 1,198,679 bytes (about 0.73% of 165 MB). The workers used about 11.84 CPU seconds combined (6.6% of 180 seconds if grouped in five minutes and 0.33% of 3,600 daily). Peak working set was about 15.2% of 1,024 MB. Publish plus final state used about 14.4% of 1 GB. These ratios leave nominal room in this small sample only. They cannot establish daily traffic limits, sustained memory, log growth or F1 throughput.
+
+### Outstanding gates
+
+1. Repeat on isolated Linux x64 with the matching shared frameworks. Verify the inventory, actual loaded runtime, native dependencies and exact asset casing. Run as an unprivileged identity with read-only content and private writable state. Record ownership and modes, exercise denied writes and restore, and repeat the same parity and resource measurements. Stop on differences.
+2. Retain the #423–#426 blockers. Only a separately approved service test could verify regional free capacity, real forwarding and TLS, durable locks, key custody, platform logging and metering, and first-request recovery after a genuine 20-minute idle unload without probes. Do not extrapolate a zero-cost deployment from the workstation.
+
+Prepared with OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.

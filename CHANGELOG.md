@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the [offline MVC publication rehearsal](docs/software-laboratory.md#offline-publication-rehearsal-427) with Windows parity and resource measurements. Linux execution remains outstanding and F1 deployment stays deferred (#427). Prepared with OpenAI Codex.
+
 - Added an opt-in read-only [MVC trial surface](docs/software-laboratory.md#mvc-trial-exposure-review-426) with certificate requirements, reduced logging and runtime file exclusions. Public exposure remains blocked (#426). Prepared with OpenAI Codex.
 
 - Added [MVC database initialization and recovery guidance](docs/software-laboratory.md#mvc-database-readiness-and-recovery-425) and SQLite readiness checks for writable access, migrations and required tables. F1 hosting remains deferred pending safe persistence (#425).
