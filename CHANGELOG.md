@@ -34,6 +34,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Dependencies
 
+- Updated the .NET SDK minimum to 10.0.405 and the RCDS-007 browser runtime and build packs to 10.0.16 for [#404](https://github.com/cdcavell/RCDS/issues/404). Added a runtime and lock-file consistency test. Local support is unchanged. Prepared with OpenAI Codex (AI) assistance.
+
 - Pinned ICU (`72.1.0.3-3.azl3`) and Kerberos (`1.21.3-9.azl3`) in the Azure Linux runtime image.
 
 ## [0.0.0-alpha-15] - 2026-12-25

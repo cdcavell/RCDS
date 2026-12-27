@@ -264,7 +264,7 @@ The speed measurement was not repeated. The figures below are those of #390.
 
 **Open risks and known limits.**
 
-- The client pins the .NET browser runtime to 10.0.15 with SDK 10.0.404. .NET 10.0.16 of 2026-12-08 is a [security release](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md). Whether its fixes affect this client was not assessed. Updating means raising `global.json`, `BrowserPackVersion` and the lock file together.
+- At #391 the browser runtime was 10.0.15 with SDK 10.0.404. The later [#404 servicing review](https://github.com/cdcavell/RCDS/issues/404) updated both for the [December security release](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md). The package audit alone cannot establish browser runtime coverage. Recheck servicing before any public trial.
 - At maximum phone font size the closed clock selector clipped part of its description. The particle number stayed visible. See the [device results](#accessibility-and-device-checks-issue-389).
 - Safari, iOS and the speed of the current client on Windows were not checked. The parity, accessibility and delivery scripts are run by hand and not in CI, so a later change can break what they check without a failing build.
 
@@ -407,7 +407,9 @@ Prepared with AI assistance (Anthropic Claude) for [#385](https://github.com/cdc
 
 [#386](https://github.com/cdcavell/RCDS/issues/386) adds [`src/RCDS.WebAssembly`](../src/RCDS.WebAssembly/), a standalone Blazor WebAssembly project that builds to static files. This section covers the project, its build and its start page. The calculator followed in [#387](#rcds-007-in-the-browser-client-issue-387). The MVC laboratory stays supported, and nothing is deployed. The client is supported for local use since the [decision of #391](#maintainer-decision).
 
-**Requirements.** The .NET SDK of `global.json` (10.0.404, or a later 10.0.4xx patch) and no workload. Publishing suggests the optional `wasm-tools` workload. It is not needed, and output built with it was not checked. The preview needs Python 3, with no packages.
+**Requirements.** The .NET SDK of `global.json` (10.0.405, or a later 10.0.4xx patch) and no workload. Publishing suggests the optional `wasm-tools` workload. It is not needed, and output built with it was not checked. The preview needs Python 3, with no packages.
+
+For #404 the client pins the browser runtime and SDK-supplied packs to 10.0.16. Update `global.json`, `BrowserPackVersion` and the corresponding package lock together. Verify a new publish and replace old local output. Installing an SDK alone does not service files already published.
 
 **Build and publish.** From the repository root:
 

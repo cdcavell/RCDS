@@ -16,7 +16,7 @@
       10.0.4xx SDK, which global.json allows, would otherwise pick its own and no longer match packages.lock.json. A higher
       version fails to publish, because the trimmer needs that runtime installed. Raise it together with global.json.
     -->
-    <BrowserPackVersion>10.0.15</BrowserPackVersion>
+    <BrowserPackVersion>10.0.16</BrowserPackVersion>
     <RuntimeFrameworkVersion>$(BrowserPackVersion)</RuntimeFrameworkVersion>
   </PropertyGroup>
 
