@@ -37,6 +37,10 @@ public static class Rcds007Fields
         new("2", "particle 2 (rest observable J1x)"),
     ];
 
+    /// <summary>The help text of the clock-particle field.</summary>
+    public const string ClockHint =
+        "Swapping the clock also swaps the rest observable; the sign change depends on the declared state's relative phase i.";
+
     /// <summary>Gets the help text of the three index fields.</summary>
     public static string IndexHint { get; } =
         $"An integer from -{Rcds007Limits.MaxQuarterTurnIndex} to {Rcds007Limits.MaxQuarterTurnIndex}; each step is pi/2 in the dimensionless angle omega tau.";

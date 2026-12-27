@@ -1,0 +1,18 @@
+@* Text with its signed values in words for screen readers. The words are not displayed and not copied. *@
+@foreach (SpokenPart part in SpokenWords.Split(Text))
+{
+    if (part.Words is null)
+    {
+        @part.Text
+    }
+    else
+    {
+        <span aria-hidden="true">@part.Text</span><span class="spoken">@part.Words</span>
+    }
+}
+
+@code {
+    /// <summary>Gets or sets the displayed text.</summary>
+    [Parameter, EditorRequired]
+    public string Text { get; set; } = string.Empty;
+}

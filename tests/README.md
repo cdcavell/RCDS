@@ -6,7 +6,7 @@
 
 `RCDS.Laboratory.Shared.Tests` is RCDS work: it tests the host-independent input validation (issue #384) and RCDS-007 operation (issue #385) in `src/RCDS.Laboratory.Shared` without a web host, and checks that the library and `RCDS.Core` gain no host dependency. It tests no RCDS mathematics.
 
-`RCDS.WebAssembly.Tests` is RCDS work: it tests the static start page of the browser client (issue #386), its root component and the dependency boundary with `RCDS.Web`, without a browser. It tests no RCDS mathematics.
+`RCDS.WebAssembly.Tests` is RCDS work: it tests the static start page of the browser client (issue #386), its RCDS-007 page, address mapping and spoken words (issue #387) and the dependency boundary with `RCDS.Web`, without a browser. It tests no RCDS mathematics.
 
 The `Rcds007/` tests check exact quarter-turn values tied to O1, O2, O4 and O5 in the single declared finite instance; they do not prove the continuous identity or derive temporal order.
 

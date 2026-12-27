@@ -1,10 +1,250 @@
-@* Startup page for issue #386. The RCDS-007 form and results follow in issue #387. *@
-<p role="status">The browser client is running. It has no calculator yet: nothing on this page is calculated, and values in the address are not read.</p>
-<dl>
-    <dt>RCDS.Core version</dt>
-    <dd><code>@LaboratoryCoreVersion.Value</code></dd>
-    <dt>Research record</dt>
-    <dd><a href="@Rcds007Links.Record">RCDS-007</a></dd>
-    <dt>Independent review</dt>
-    <dd>Pending under <a href="@Rcds007Links.ReviewIssue">issue #204</a></dd>
-</dl>
+@* The RCDS-007 relational clock (issue #387). The address holds the submission: submitting, a preset, Reset, Back and Forward
+   all change the address, and the page shows the state of the current address. RCDS.Laboratory.Shared validates and evaluates. *@
+@implements IDisposable
+@inject NavigationManager Navigation
+@inject INavigationInterception Interception
+
+<p id="client-status" role="status">@_status</p>
+
+<aside class="notice" aria-label="Status">
+    <p><strong>Bounded relational-clock illustration; independent human review pending (<a href="@Rcds007Links.ReviewIssue">issue #204</a>)</strong></p>
+    <p>
+        RCDS-007 is active and open for independent review. Its O1–O5 arguments and mixed draft outcome remain provisional.
+        The <a href="@Rcds007Links.Record">investigation record</a> is the authority.
+    </p>
+    <p>
+        A <a href="@Rcds007Links.LaboratoryAuthorization">maintainer-authorized</a> interface to <code>RCDS.Core.Rcds007</code>, with bounded integer inputs and exact quarter-turn arithmetic.
+        It samples one declared finite instance; it does not prove the continuous identity, derive temporal order,
+        validate physics or constitute independent review.
+    </p>
+</aside>
+
+<p>@Rcds007Scope.Introduction</p>
+<p>
+    Record: <a href="@Rcds007Links.O1">O1</a>,
+    <a href="@Rcds007Links.O2">O2</a>,
+    <a href="@Rcds007Links.O3">O3</a>,
+    <a href="@Rcds007Links.O4">O4</a> and
+    <a href="@Rcds007Links.O5">O5</a>.
+</p>
+
+@if (_state.Outcome.State == Rcds007State.Rejected)
+{
+    <div @key="_state" class="errors" role="group" aria-labelledby="error-summary-title" tabindex="-1" @ref="_errorSummary">
+        <h2 id="error-summary-title">The input was not accepted</h2>
+        <p>Nothing was calculated. Correct the following and calculate again:</p>
+        <ul>
+            @foreach (LaboratoryFieldError error in _state.Errors)
+            {
+                <li><a href="@(_state.Address + "#" + error.Field)" @onclick="() => FocusFieldAsync(error.Field)" @onclick:preventDefault><SpokenText Text="@error.Message" /></a></li>
+            }
+        </ul>
+    </div>
+}
+
+<form method="get" novalidate aria-labelledby="form-title" @onsubmit="Submit">
+    <h2 id="form-title" tabindex="-1" @ref="_formTitle">Exact quarter-turn inputs</h2>
+    <IndexField Field="Rcds007Fields.Reading" @bind-Value="_reading" Error="@_state.ErrorFor(Rcds007Fields.Reading)" @ref="_readingField" />
+    <IndexField Field="Rcds007Fields.Zero" @bind-Value="_zero" Error="@_state.ErrorFor(Rcds007Fields.Zero)" @ref="_zeroField" />
+    <IndexField Field="Rcds007Fields.Compare" @bind-Value="_compare" Error="@_state.ErrorFor(Rcds007Fields.Compare)" @ref="_compareField" />
+    <div class="field">
+        <label for="clock">@Rcds007Fields.Clock.Label</label>
+        <p class="hint" id="clock-hint">@Rcds007Fields.ClockHint</p>
+        @if (_state.ErrorFor(Rcds007Fields.Clock) is { } clockError)
+        {
+            <p class="field-error" id="clock-error">@clockError</p>
+        }
+        <select id="clock" name="clock" aria-describedby="@(_state.ErrorFor(Rcds007Fields.Clock) is null ? "clock-hint" : "clock-hint clock-error")"
+                aria-invalid="@(_state.ErrorFor(Rcds007Fields.Clock) is null ? "false" : "true")" @bind="_clock" @ref="_clockField">
+            @foreach (Rcds007ClockChoice choice in Rcds007Fields.ClockChoices)
+            {
+                <option value="@choice.Value">@choice.Label</option>
+            }
+        </select>
+    </div>
+    <div class="actions">
+        <button type="submit">Calculate</button>
+        <a class="button" href="@Navigation.BaseUri">Reset</a>
+    </div>
+</form>
+
+<section aria-labelledby="presets-title">
+    <h2 id="presets-title">Recorded controls</h2>
+    <ul>
+        @foreach (Rcds007Preset preset in Rcds007Presets.All)
+        {
+            <li><a href="@(Navigation.BaseUri + Rcds007Address.Query(preset.Values))">@preset.Title</a></li>
+        }
+    </ul>
+</section>
+
+@if (_state.Outcome.Evaluation is { } evaluation)
+{
+    <section @key="_state" class="result" aria-labelledby="result-title">
+        <h2 id="result-title" tabindex="-1" @ref="_resultTitle">Exact result</h2>
+        <dl>
+            @foreach (Rcds007Description description in evaluation.Descriptions)
+            {
+                <dt>@description.Term</dt>
+                <dd>@foreach (LaboratoryTextRun run in description.Value)
+                {
+                    switch (run.Position)
+                    {
+                        case LaboratoryTextPosition.Subscript:
+                            <sub>@run.Text</sub>
+                            break;
+                        case LaboratoryTextPosition.Superscript:
+                            <sup>@run.Text</sup>
+                            break;
+                        default:
+                            <SpokenText Text="@run.Text" />
+                            break;
+                    }
+                }</dd>
+            }
+        </dl>
+        <p><strong>Interpretation boundary:</strong> @Rcds007Scope.InterpretationBoundary</p>
+        <h2 id="repro-title">Reproducibility details</h2>
+        <p class="hint" id="repro-hint">
+            Plain text for copying: select it and copy. The request line is the address in the local application described below.
+            On this page, the same query after the page address reproduces the calculation.
+        </p>
+        <textarea id="repro" readonly rows="12" aria-labelledby="repro-title" aria-describedby="repro-hint" value="@evaluation.Record"></textarea>
+    </section>
+}
+
+<section aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+        @foreach (string limitation in Rcds007Scope.Limitations)
+        {
+            <li>@limitation</li>
+        }
+    </ul>
+</section>
+
+<p class="hint">
+    Calculations run in C# in this browser (RCDS.Core <code>@LaboratoryCoreVersion.Value</code>). Inputs are part of the page address:
+    they may appear in browser history, and opening or refreshing the page sends them to the server that hosts it. Do not enter sensitive data.
+</p>
+
+@code {
+    private Rcds007PageState _state = null!;
+    private string _reading = string.Empty;
+    private string _zero = string.Empty;
+    private string _compare = string.Empty;
+    private string _clock = string.Empty;
+    private string? _status;
+    private bool _moveFocus;
+    private ElementReference _errorSummary;
+    private ElementReference _formTitle;
+    private ElementReference _resultTitle;
+    private ElementReference _clockField;
+    private IndexField _readingField = null!;
+    private IndexField _zeroField = null!;
+    private IndexField _compareField = null!;
+
+    /// <inheritdoc />
+    protected override void OnInitialized()
+    {
+        Show(Navigation.Uri);
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Preset and Reset links then change the address without loading the page again.
+            await Interception.EnableNavigationInterceptionAsync();
+
+            // The focus stays where it is while the page loads, so the status says what is there. It is filled in only now
+            // because a live region announces changes, not its first content.
+            _status = _state.Outcome.State switch
+            {
+                Rcds007State.Evaluated => "The calculator is ready. The result for this address is shown after the form.",
+                Rcds007State.Rejected => "The calculator is ready. The values in this address were not accepted, and nothing was calculated.",
+                _ => "The calculator is ready. Nothing has been calculated yet.",
+            };
+            StateHasChanged();
+        }
+
+        if (_moveFocus)
+        {
+            // The new focus is announced, so nothing else is: a live region would repeat it.
+            _moveFocus = false;
+            await (_state.Outcome.State switch
+            {
+                Rcds007State.Evaluated => _resultTitle,
+                Rcds007State.Rejected => _errorSummary,
+                _ => _formTitle,
+            }).FocusAsync();
+        }
+    }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        GC.SuppressFinalize(this);
+    }
+
+    private void Show(string address)
+    {
+        _state = new Rcds007PageState(address);
+        _reading = _state.ValueOf(Rcds007Fields.Reading);
+        _zero = _state.ValueOf(Rcds007Fields.Zero);
+        _compare = _state.ValueOf(Rcds007Fields.Compare);
+        _clock = _state.SelectedClock();
+    }
+
+    private void Submit()
+    {
+        string address = Navigation.BaseUri + Rcds007Address.Query(
+        [
+            new(Rcds007Fields.Reading.Name, _reading),
+            new(Rcds007Fields.Zero.Name, _zero),
+            new(Rcds007Fields.Compare.Name, _compare),
+            new(Rcds007Fields.Clock.Name, _clock),
+        ]);
+
+        // Submitting the same values again shows the result again without another history entry.
+        if (address == Navigation.Uri)
+        {
+            ShowAndMoveFocus(address);
+        }
+        else
+        {
+            Navigation.NavigateTo(address);
+        }
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs change)
+    {
+        // A link to a part of the page changes only the fragment.
+        if (change.Location.Contains('#', StringComparison.Ordinal) && Rcds007Address.WithoutFragment(change.Location) == _state.Address)
+        {
+            return;
+        }
+
+        _ = InvokeAsync(() =>
+        {
+            ShowAndMoveFocus(change.Location);
+            StateHasChanged();
+        });
+    }
+
+    private void ShowAndMoveFocus(string address)
+    {
+        Show(address);
+        _status = null;
+        _moveFocus = true;
+    }
+
+    private ValueTask FocusFieldAsync(string field) =>
+        field == Rcds007Fields.Reading.Name ? _readingField.FocusAsync()
+        : field == Rcds007Fields.Zero.Name ? _zeroField.FocusAsync()
+        : field == Rcds007Fields.Compare.Name ? _compareField.FocusAsync()
+        : _clockField.FocusAsync();
+}
