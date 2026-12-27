@@ -1,11 +1,13 @@
 using System.Net;
+using System.Text.RegularExpressions;
+using RCDS.Tests.Fixtures;
 using RCDS.Web.Tests.Extensions;
 using RCDS.Web.Tests.Infrastructure;
 
 namespace RCDS.Web.Tests.Laboratory;
 
 /// <summary>Integration checks for the bounded RCDS-007 laboratory specimen.</summary>
-public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication application)
+public sealed partial class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication application)
     : IClassFixture<Rcds007EndpointTests.ShippedApplication>
 {
     [Fact]
@@ -160,6 +162,55 @@ public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication
             Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
         }
     }
+
+    [Fact]
+    public async Task ClockSelector_IsNotRestoredByTheBrowser()
+    {
+        // Without this, Back can show a clock that does not belong to the result on the page (issue #388).
+        string body = await GetBodyAsync("/Laboratory/Rcds007?reading=1&zero=0&compare=5&clock=2");
+
+        Assert.Contains("<select id=\"clock\" name=\"clock\" autocomplete=\"off\"", body, StringComparison.Ordinal);
+    }
+
+    /// <summary>The cases of issue #388. eng/laboratory/parity.py opens the same ones in real browsers.</summary>
+    [Theory]
+    [MemberData(nameof(Rcds007Cases.Ids), MemberType = typeof(Rcds007Cases))]
+    public async Task ExpectedCase_IsShownCompletely(string id)
+    {
+        Rcds007Case expected = Rcds007Cases.Get(id);
+        string body = await GetBodyAsync("/Laboratory/Rcds007" + expected.Query);
+
+        // A browser drops line breaks from a single-line field and shows NUL as U+FFFD; the HTML still has them.
+        Assert.Equal(
+            expected.Inputs.Take(3),
+            InputPattern().Matches(body).Select(match => match.Groups["value"].Value.ReplaceLineEndings(string.Empty).Replace('\0', '\uFFFD')));
+        // Without a selected option, a browser shows the first one.
+        Match selected = SelectedPattern().Match(body);
+        Assert.Equal(expected.Inputs[3], selected.Success ? selected.Groups["value"].Value : "1");
+        Assert.Equal(expected.Errors, SummaryPattern().Matches(body).Select(match =>
+            match.Groups["field"].Value + ": " + match.Groups["message"].Value.Replace('\0', '\uFFFD')));
+        Assert.Equal(expected.Descriptions, DescriptionPattern().Matches(body).Select(match =>
+            match.Groups["term"].Value + ": " + match.Groups["value"].Value
+                .Replace("<sub>", "_", StringComparison.Ordinal).Replace("</sub>", string.Empty, StringComparison.Ordinal)
+                .Replace("<sup>", "^", StringComparison.Ordinal).Replace("</sup>", string.Empty, StringComparison.Ordinal)));
+        Assert.Equal(expected.Record is null ? [] : [expected.Record], RecordPattern().Matches(body).Select(match =>
+            match.Groups["record"].Value.ReplaceLineEndings("\n")));
+    }
+
+    [GeneratedRegex("<input id=\"[^\"]*\" name=\"[^\"]*\" type=\"text\" value=\"(?<value>.*?)\"\\s+inputmode=", RegexOptions.Singleline)]
+    private static partial Regex InputPattern();
+
+    [GeneratedRegex("<option value=\"(?<value>[^\"]*)\" selected")]
+    private static partial Regex SelectedPattern();
+
+    [GeneratedRegex("<li><a href=\"#(?<field>[a-z]+)\">(?<message>.*?)</a></li>", RegexOptions.Singleline)]
+    private static partial Regex SummaryPattern();
+
+    [GeneratedRegex("<dt>(?<term>[^<]*)</dt><dd>(?<value>.*?)</dd>", RegexOptions.Singleline)]
+    private static partial Regex DescriptionPattern();
+
+    [GeneratedRegex("<textarea id=\"repro\"[^>]*>\\r?\\n?(?<record>.*?)</textarea>", RegexOptions.Singleline)]
+    private static partial Regex RecordPattern();
 
     private async Task<string> GetBodyAsync(string path)
     {

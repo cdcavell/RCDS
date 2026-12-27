@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Components.Web.HtmlRendering;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using RCDS.Laboratory.Shared;
+using RCDS.Tests.Fixtures;
 
 namespace RCDS.WebAssembly.Tests;
 
@@ -184,6 +185,29 @@ public sealed partial class AppTests : IAsyncDisposable
             RecordOf(html), StringComparison.Ordinal);
     }
 
+    /// <summary>The cases of issue #388. eng/laboratory/parity.py opens the same ones in real browsers.</summary>
+    [Theory]
+    [MemberData(nameof(Rcds007Cases.Ids), MemberType = typeof(Rcds007Cases))]
+    public async Task ExpectedCase_IsShownCompletely(string id)
+    {
+        Rcds007Case expected = Rcds007Cases.Get(id);
+        string html = await RenderAsync(expected.Query);
+
+        AssertInputs(html, expected.Inputs[0], expected.Inputs[1], expected.Inputs[2], expected.Inputs[3]);
+        Assert.Equal(expected.Errors, SummaryPattern().Matches(html).Select(match => match.Groups["field"].Value + ": " + Displayed(match.Groups["message"].Value)));
+        Assert.Equal(
+            expected.Descriptions.Select(description => description.Replace("J_", "J", StringComparison.Ordinal).Replace("|^2", "|2", StringComparison.Ordinal)),
+            DescriptionPattern().Matches(html).Select(match => match.Groups["term"].Value + ": " + Displayed(match.Groups["value"].Value)));
+        if (expected.Record is null)
+        {
+            AssertNoResult(html);
+        }
+        else
+        {
+            Assert.Equal(expected.Record, RecordOf(html));
+        }
+    }
+
     public async ValueTask DisposeAsync()
     {
         await _renderer.DisposeAsync();
@@ -234,7 +258,7 @@ public sealed partial class AppTests : IAsyncDisposable
     [GeneratedRegex("<li><a href=\"[^\"]*#(?<field>[a-z]+)\"[^>]*>(?<message>.*?)</a></li>", RegexOptions.Singleline)]
     private static partial Regex SummaryPattern();
 
-    [GeneratedRegex("<input [^>]*\\bvalue=\"(?<value>[^\"]*)\"")]
+    [GeneratedRegex("<input [^>]*\\bvalue=\"(?<value>.*?)\"\\s*/>")]
     private static partial Regex InputPattern();
 
     [GeneratedRegex("<option value=\"(?<value>[^\"]*)\" selected")]
