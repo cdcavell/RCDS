@@ -401,15 +401,17 @@ Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#388](https
 
 [#389](https://github.com/cdcavell/RCDS/issues/389) retests the browser client against the failure in [#370](https://github.com/cdcavell/RCDS/issues/370), where Narrator dropped the minus sign of the index range. Automated checks and human observations are kept apart. The accessibility tree shows which words a screen reader receives, not what it says, and emulation says nothing about a real phone. This section claims no WCAG conformance.
 
-**Gates.** *Unverified* means that nobody has done the check yet, not that a fault is expected.
+**Human verification.** The maintainer completed all 20 manual scenarios on the Release publish of [1064a85](https://github.com/cdcavell/RCDS/commit/1064a85a4f7e7eca5b02859cd673a9b17717239c). The [12 phone tests](https://github.com/cdcavell/RCDS/issues/389#issuecomment-8120978647) used Chrome on a Samsung Galaxy S21 FE, including three with TalkBack. The [eight Windows tests](https://github.com/cdcavell/RCDS/issues/389#issuecomment-8121374905) used Windows 11 and Edge 159.0.4402.78, including four with Narrator. All passed on those configurations. The missing minus sign reported in [#370](https://github.com/cdcavell/RCDS/issues/370) did not recur.
 
-| Gate | Automated | Listener or device |
+| Gate | Automated checks | Maintainer observations |
 | --- | --- | --- |
-| 1. Index range on first entry, and after −17 and its error link | Passed: the words and the focus | Unverified: Narrator with Edge |
-| 2. Reading 1, zero 0, comparison 5 with both clocks: one half and minus one half, probability, copy and reuse | Passed: the words, values, exact copy and reuse of the clock 2 request | Unverified: Narrator with Edge |
-| 3. Preset, Reset, Back and recovery by keyboard alone | Passed; Back was a browser command, not its shortcut | Unverified: a person at a keyboard |
-| 4. 320 and 360 CSS pixels, zoom, enlarged text, text spacing, forced colors, long values | Passed after two fixes, with the limit below | Unverified: a Windows contrast theme |
-| 5. Touch, turning the phone, TalkBack with Chrome | Emulated touch and turning passed | Unverified: a physical phone |
+| 1. Signed bounds and error focus | Passed. Checked the accessible text and focus. | Passed. Narrator and TalkBack spoke both bounds and minus seventeen correctly. The error link returned focus to Reading without dropped or repeated signs. |
+| 2. Both clocks at reading 1, zero 0, comparison 5 | Passed. Checked values, exact copy and reuse of the clock 2 query. | Passed. Both readers distinguished one half from minus one half. Probability stayed one half. The complete record copied into Notepad. On the phone, reusing the copied query reproduced the result. |
+| 3. Keyboard operation | Passed. Back used a browser command. | Passed. All four presets, Reset, Back, Forward, refresh and error recovery worked by keyboard. Focus stayed visible and there were no traps. |
+| 4. Layout and contrast | Passed after fixes. Checked 320 and 360 CSS pixels, enlarged text, text spacing, forced colors and long values. | Passed with the selector limitation below. Night sky preserved visible focus and readable errors. Edge at 200% and 400% zoom showed no clipping or unexpected horizontal scrolling. On the phone, the 100-digit error was readable at maximum font size and recovery worked. |
+| 5. Physical phone | Emulated touch and rotation passed. | Passed. Touch and TalkBack supported independent operation. Rotation preserved the result and an unsubmitted edit. |
+
+**Reproduction limits.** The installed Narrator file version was 10.0.26100.10075 at follow-up. The tester did not record Narrator language, voice, punctuation, verbosity or scan mode, or the Android, Chrome and TalkBack versions and TalkBack language, voice, punctuation and navigation settings. The exact speech configurations remain unknown.
 
 **Run the automated checks.** Publish the client as for the [parity comparison](#automated-parity-with-mvc-issue-388), and install Playwright the same way. Then:
 
@@ -429,8 +431,8 @@ python eng/laboratory/accessibility.py --channel msedge --axe package/axe.min.js
 
 **Known limits.**
 
-- The closed clock selector cuts off the end of its text at 320 pixels, and earlier with enlarged text. "particle 1" or "particle 2" stays visible, the open list shows the whole text, and the result names the rest observable.
-- The record and the input fields hold exact text, so a screen reader gets their minus signs as characters, not as words. How it reads them is part of gates 1 and 2.
+- At maximum phone font size the maintainer could still identify the particle number, although the closed selector clipped part of the description. The closed clock selector cuts off the end of its text at 320 pixels, and earlier with enlarged text. "particle 1" or "particle 2" stays visible, the open list shows the whole text, and the result names the rest observable.
+- The record and the input fields hold exact text, so a screen reader gets their minus signs as characters, not as words. The maintainer found the record understandable with both readers.
 
 **Checks by a person.** Obtain consent before using assistive technology or changing device settings. Record the starting settings and restore them afterward, including any features that were already enabled. Use public specimen values only. Publish the client and start `python eng/laboratory/preview.py`. Note the versions of Windows and Edge, and the language, voice, punctuation level and scan mode of Narrator, or the same facts for the phone. Write down the words heard. Post no recording and no device identifier.
 
