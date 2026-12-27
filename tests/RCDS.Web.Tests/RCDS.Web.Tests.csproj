@@ -40,4 +40,10 @@
     <None Include="..\..\docs\rcds-013-preliminary-definitions.md" Link="Laboratory\rcds-013-preliminary-definitions.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Issue #388: the expected RCDS-007 cases that both hosts and eng/laboratory/parity.py share. -->
+    <Compile Include="..\Fixtures\Rcds007\Rcds007Cases.cs" Link="Fixtures\Rcds007Cases.cs" />
+    <None Include="..\Fixtures\Rcds007\cases.json" Link="Fixtures\rcds007-cases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

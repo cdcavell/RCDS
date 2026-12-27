@@ -48,7 +48,7 @@
         </div>
         <div class="lab-field">
             <label for="clock">@Rcds007Fields.Clock.Label</label>
-            <select id="clock" name="clock" aria-describedby="clock-hint">
+            <select id="clock" name="clock" autocomplete="off" aria-describedby="clock-hint">
                 @foreach (Rcds007ClockChoice choice in Rcds007Fields.ClockChoices)
                 {
                     <option value="@choice.Value" selected="@(clock == choice.Value)">@choice.Label</option>

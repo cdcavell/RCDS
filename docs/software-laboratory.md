@@ -322,7 +322,7 @@ Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/`. The script serves the pub
 
 The `Dockerfile`, workflows and project site are unchanged. The existing Build and test workflow now also builds and tests the client. The container image still publishes only `RCDS.Web`, and the site builder does not read `src/`.
 
-Tests: `tests/RCDS.WebAssembly.Tests` checks the static page, its policy and paths, the rendered page and the dependency boundary. It runs no browser. Automated browser comparison with MVC is the work of [#388](https://github.com/cdcavell/RCDS/issues/388).
+Tests: `tests/RCDS.WebAssembly.Tests` checks the static page, its policy and paths, the rendered page and the dependency boundary. It runs no browser. The browser comparison with MVC followed in [#388](#automated-parity-with-mvc-issue-388).
 
 Prepared with AI assistance (Anthropic Claude) and reviewed with OpenAI Codex assistance for [#386](https://github.com/cdcavell/RCDS/issues/386).
 
@@ -351,9 +351,49 @@ The query is the same on both. `Rcds007Address` reads it as ASP.NET Core does: r
 
 Both pages validate the original query. Single-line fields omit carriage returns and line feeds and display a replacement character (U+FFFD) for NUL. Calculate submits the visible values. Until then, the record of an accepted link retains the submitted field values in the canonical MVC request.
 
-Tests: `tests/RCDS.WebAssembly.Tests` renders the page for valid, rejected and changed addresses without a browser, and covers the address mapping and the spoken words. Typing, focus, history and copying need a browser, and their automated checks are the work of [#388](https://github.com/cdcavell/RCDS/issues/388).
+Tests: `tests/RCDS.WebAssembly.Tests` renders the page for valid, rejected and changed addresses without a browser, and covers the address mapping and the spoken words. Typing, focus, history and copying need a browser and are checked by the comparison of [#388](#automated-parity-with-mvc-issue-388).
 
 Prepared with AI assistance (Anthropic Claude) and reviewed with OpenAI Codex assistance for [#387](https://github.com/cdcavell/RCDS/issues/387).
+
+### Automated parity with MVC (issue #388)
+
+[#388](https://github.com/cdcavell/RCDS/issues/388) compares the MVC page and the published browser client, built from the same commit. Both use the same C# validation and engine, so they could agree and both be wrong. The expected content is therefore also written down as fixed cases, and the `RCDS.Core` tests stay in place. Agreement is evidence about the software only. It adds no mathematical claim, and review #204 is still pending.
+
+| File | Use |
+| --- | --- |
+| `tests/Fixtures/Rcds007/cases.json` | 71 addresses with the field values, ordered errors, seven descriptions and complete record that both pages must show |
+| `Rcds007EndpointTests.cs`, `AppTests.cs` | Check every case in C# without a browser, against the MVC response and the rendered client. They run with the solution's tests |
+| `eng/laboratory/parity.py` | Opens both pages in Chromium and Firefox and compares them with each other and with the cases. It calculates nothing |
+
+**Cases.** The expected values were written from the formulas in the [RCDS-007 record](investigations/RCDS-007.md) (O1, O2, O4 and O5) and the validation messages, not produced by the engine. The exact list of the 24 cases of [#369](https://github.com/cdcavell/RCDS/issues/369) and #370 was never published, so it is reconstructed: 16 cases marked `named` are described in #368 or #369, and 8 marked `inferred` fill in what those reports call bounds, both clocks, shifted zero, recurrence and non-recurrence. The 47 cases marked `added` are new. They include ±16 and ±17 in every field, blank, bare and repeated fields, key case, several errors at once, malformed escapes, and Unicode signs and digits.
+
+**Run the comparison.** From the repository root, with Python 3 and the SDK of `global.json`:
+
+```powershell
+python -m pip install playwright==1.66.1
+python -m playwright install chromium firefox
+dotnet restore RCDS.slnx --locked-mode
+dotnet build RCDS.slnx --configuration Release --no-restore
+dotnet publish src/RCDS.WebAssembly --configuration Release --no-restore --output artifacts/RCDS.WebAssembly
+python eng/laboratory/parity.py --report artifacts/parity.md
+```
+
+Delete `artifacts/RCDS.WebAssembly` before publishing again. The script starts both applications on free loopback ports and stops them at the end. It turns off the MVC rate limit for its own process, because it opens several hundred pages. It takes one to two minutes, prints every difference and exits with an error if there is one. `--report` writes the outcome of every check, with the commit and the versions. The script does not run in CI: that would need a workflow change.
+
+**What it checks.**
+
+- **Deep links:** every case as a new page load in en-US.
+- **In place:** every case without a fragment in one open tab, in en-US, fr-FR and ar-EG. Accepted and rejected cases alternate, so that anything left from the previous case shows.
+- **Journey:** recorded controls, *Reset*, valid and invalid edits, submission by button and Enter, recovery, Back, Forward, refresh, links from errors to fields, three quick changes, and copying the record with the keyboard.
+- **After each change in the client:** one navigation, the expected number of history entries, focus on the new content, and no request at all. While it loads, requests go only to the client's own folder, with no referrer and with the query only on the page itself.
+
+Text is compared exactly, including signs, invisible characters and field labels, help and error links. Only these differences are allowed: the wording of the index range, and the clock selector's error, which MVC shows in the summary only. The other presentation differences [listed for #387](#rcds-007-in-the-browser-client-issue-387) are outside the comparison. So are the words for screen readers, which `SpokenWordsTests.cs` covers. On the MVC page a link from an error to its field adds a history entry; in the client it does not.
+
+**Defect found.** After Back or Forward on the MVC page, Chromium put an earlier choice back into the clock selector, so the selector could disagree with the result shown. The text fields already had `autocomplete="off"`, and the selector now has it too. Selectors in the other explorers were not changed or checked.
+
+**Not covered.** Safari and Edge, physical devices and actual speech, which belong to [#389](https://github.com/cdcavell/RCDS/issues/389), and startup time and delivery, which belong to [#390](https://github.com/cdcavell/RCDS/issues/390). The locales apply to the browser. MVC ran under the culture of its computer; `Rcds007OperationTests.cs` checks that the shared text does not depend on it.
+
+Prepared with AI assistance (Anthropic Claude) for [#388](https://github.com/cdcavell/RCDS/issues/388).
 
 ## Inherited scaffold and RCDS work
 

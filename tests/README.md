@@ -8,6 +8,8 @@
 
 `RCDS.WebAssembly.Tests` is RCDS work: it tests the static start page of the browser client (issue #386), its RCDS-007 page, address mapping and spoken words (issue #387) and the dependency boundary with `RCDS.Web`, without a browser. It tests no RCDS mathematics.
 
+`Fixtures/Rcds007` holds the expected RCDS-007 pages of issue #388. `RCDS.Web.Tests` and `RCDS.WebAssembly.Tests` check them for their host, and [`eng/laboratory/parity.py`](../eng/laboratory/parity.py) checks both in real browsers; see [Automated parity with MVC](../docs/software-laboratory.md#automated-parity-with-mvc-issue-388).
+
 The `Rcds007/` tests check exact quarter-turn values tied to O1, O2, O4 and O5 in the single declared finite instance; they do not prove the continuous identity or derive temporal order.
 
 The `Rcds013/` tests (issue #299) compare the local planning statements of the RCDS-013 packet with complete enumeration on small carriers. RCDS-013 has no proof obligations, so the tests are named by those statements. They can refute a statement on a small carrier and prove none of them.
