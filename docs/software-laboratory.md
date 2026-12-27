@@ -28,7 +28,7 @@ The generated solution includes a production-oriented baseline for common web ap
 
 **Planning-only navigation.** The laboratory landing page also lists RCDS-008–013 with status summaries and links to their planning decisions and, for RCDS-008–012, their review packets. RCDS-008–010 and RCDS-012 have bounded C0 dispositions; RCDS-011 and RCDS-013 are Revise/defer, with no candidate activated. The page also shows three hand-worked RCDS-011 Boolean tables, the RCDS-012 matrix of extra-information controls, two recorded RCDS-013 tables, and a read-only card with one recorded table for the separate [RCDS-013 expansion](rcds-013-expansion-preliminary-definitions.md#phase-e7-presentation-on-the-site-preprint-and-laboratory-issue-326) (C0, issue #326). These tables are transcriptions, not calculators. Of the planning-only investigations, only RCDS-013 has a [planning explorer](#rcds-013-planning-explorer-issue-300). No target, calculation, proof obligation or independent review is authorized by displaying them. The separate methodology reviews of RCDS-008–011 (#232, #250, #266, #276) remain pending. The [RCDS-012 Phase 0 review packet](rcds-012-phase-0-review-packet.md) routes independent literature and methodology review through [#312](https://github.com/cdcavell/RCDS/issues/312). C0 remains in place. The RCDS-013 literature and methodology review is open under [#315](https://github.com/cdcavell/RCDS/issues/315), which pins the planning record and the explorer presentation.
 
-**Without installing anything.** The [archived finite examples](archived-finite-examples.md) (issue [#149](https://github.com/cdcavell/RCDS/issues/149)) show the exact *Reproducibility details* output of eight laboratory presets at tag `v0.0.0-alpha-5`, two for each of the four specimens that existed then (the RCDS-002 explorer came later and has no archived examples), with the snapshot, request paths and regeneration steps. `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` fails if the laboratory's output for any of those requests no longer equals the archived text (the engine version line excepted). The page is presentation only; it computes nothing. Whether to add a browser-executable laboratory (GitHub Codespaces or a Blazor WebAssembly build of the same C# engine) was assessed under issue [#150](https://github.com/cdcavell/RCDS/issues/150); see the [browser-executable laboratory assessment](browser-laboratory-assessment.md). Nothing was added; the recommendation awaits the maintainer's decision.
+**Without installing anything.** The [archived finite examples](archived-finite-examples.md) (issue [#149](https://github.com/cdcavell/RCDS/issues/149)) show the exact *Reproducibility details* output of eight laboratory presets at tag `v0.0.0-alpha-5`, two for each of the four specimens that existed then (the RCDS-002 explorer came later and has no archived examples), with the snapshot, request paths and regeneration steps. `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` fails if the laboratory's output for any of those requests no longer equals the archived text (the engine version line excepted). The page is presentation only; it computes nothing. Whether to add a browser-executable laboratory (GitHub Codespaces or a Blazor WebAssembly build of the same C# engine) was assessed under issue [#150](https://github.com/cdcavell/RCDS/issues/150); see the [browser-executable laboratory assessment](browser-laboratory-assessment.md). That assessment added nothing. The later backlog [#382](https://github.com/cdcavell/RCDS/issues/382) prepares a [standalone browser client](#standalone-browser-client-issue-386) for local use; it has no calculator yet and is not deployed.
 
 **Run it locally.** The [project site laboratory guide](https://cdcavell.github.io/RCDS/#laboratory) is informational. GitHub Pages serves only static files and does not host the ASP.NET Core calculators. Public hosting remains a separate decision. From the repository root:
 
@@ -251,7 +251,7 @@ Prepared with OpenAI Codex assistance for [#383](https://github.com/cdcavell/RCD
 
 ### Shared validation library (issue #384)
 
-[#384](https://github.com/cdcavell/RCDS/issues/384) extracts the common input handling described above into [`src/RCDS.Laboratory.Shared`](../src/RCDS.Laboratory.Shared/). The inventory above still describes the state before this step. Routes, pages, messages and calculations are unchanged, and no browser client exists yet.
+[#384](https://github.com/cdcavell/RCDS/issues/384) extracts the common input handling described above into [`src/RCDS.Laboratory.Shared`](../src/RCDS.Laboratory.Shared/). The inventory above still describes the state before this step. Routes, pages, messages and calculations are unchanged. That step added no browser client.
 
 | Type | Responsibility |
 | --- | --- |
@@ -289,6 +289,43 @@ Tests: `Rcds007OperationTests.cs` in `tests/RCDS.Laboratory.Shared.Tests` covers
 
 Prepared with AI assistance (Anthropic Claude) for [#385](https://github.com/cdcavell/RCDS/issues/385).
 
+### Standalone browser client (issue #386)
+
+[#386](https://github.com/cdcavell/RCDS/issues/386) adds [`src/RCDS.WebAssembly`](../src/RCDS.WebAssembly/), a standalone Blazor WebAssembly project that builds to static files. So far it starts the .NET runtime in the browser and shows the `RCDS.Core` version, the record and the pending review #204. It has no form, reads no query values and calculates nothing. The RCDS-007 interface is the work of [#387](https://github.com/cdcavell/RCDS/issues/387). The MVC laboratory stays the supported application, and nothing is deployed.
+
+**Requirements.** The .NET SDK of `global.json` (10.0.404, or a later 10.0.4xx patch) and no workload. Publishing suggests the optional `wasm-tools` workload. It is not needed, and output built with it was not checked. The preview needs Python 3, with no packages.
+
+**Build and publish.** From the repository root:
+
+```powershell
+dotnet restore RCDS.slnx --locked-mode
+dotnet publish src/RCDS.WebAssembly --configuration Release --no-restore --output artifacts/RCDS.WebAssembly
+```
+
+`artifacts/` is not tracked by Git. Delete `artifacts/RCDS.WebAssembly` before publishing again, because publishing does not remove old files. The static site is `artifacts/RCDS.WebAssembly/wwwroot`, and the client is in `RCDS/Laboratory/Rcds007` below it. The files outside `wwwroot` are not part of the site. The output is trimmed, which is the Release default for Blazor WebAssembly.
+
+**Preview on this computer.**
+
+```powershell
+python eng/laboratory/preview.py
+```
+
+Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/`. The script serves the published files on the loopback address only; `--port` and `--directory` change the defaults. The page does not work when opened as a file. For development, `dotnet run --project src/RCDS.WebAssembly` serves an unpublished build at `http://localhost:5197/RCDS/Laboratory/Rcds007/`.
+
+**Address.** The client is built for the path `/RCDS/Laboratory/Rcds007/`. The path is set in two places, `StaticWebAssetBasePath` in the project file and `<base href>` in `wwwroot/index.html`, and a test compares them. The address without the trailing slash also works, whether the host redirects it, as the preview does, or serves the page there. Query strings and fragments stay in the address when the page is opened directly or refreshed.
+
+**Startup and failure.** `wwwroot/index.html` shows a loading message and the MVC instructions before any script runs. `wwwroot/js/startup.js` starts Blazor and shows a message with a *Try again* button when WebAssembly is missing or a runtime file does not load. Blazor shows the same message after an unhandled error. If `startup.js` itself does not load, or JavaScript is off, the loading message and the MVC instructions remain.
+
+**Network.** Use public specimen data only. The address can appear in browser history and is sent to the server on navigation. The loopback preview omits the query from its access log. The page requests no referrer so that asset requests do not repeat the query in their headers. The page loads files from its own origin only. Its Content Security Policy blocks every other origin and all inline script and style, and links to GitHub load nothing until they are followed. File names carry no fingerprint, because fingerprinted names need an inline import map. A real host therefore needs a caching decision, which belongs to [#390](https://github.com/cdcavell/RCDS/issues/390).
+
+**Dependencies.** The client references `RCDS.Laboratory.Shared`, and through it `RCDS.Core`. `RCDS.Web` and the client do not reference each other. The new packages are `Microsoft.AspNetCore.Components.WebAssembly` and, for `dotnet run` only, its development server. The project file also pins the .NET runtime and build packs for the browser to the patch version of the pinned SDK. Without that pin, a later SDK patch would fail the locked restore. When `global.json` changes, update `BrowserPackVersion` and regenerate the lock file with `dotnet restore RCDS.slnx --force-evaluate`. NuGet's vulnerability audit does not cover the browser runtime pack, which is downloaded outside the package graph.
+
+The `Dockerfile`, workflows and project site are unchanged. The existing Build and test workflow now also builds and tests the client. The container image still publishes only `RCDS.Web`, and the site builder does not read `src/`.
+
+Tests: `tests/RCDS.WebAssembly.Tests` checks the static page, its policy and paths, the rendered start page and the dependency boundary. It runs no browser. Automated browser comparison with MVC is the work of [#388](https://github.com/cdcavell/RCDS/issues/388).
+
+Prepared with AI assistance (Anthropic Claude) and reviewed with OpenAI Codex assistance for [#386](https://github.com/cdcavell/RCDS/issues/386).
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
@@ -305,7 +342,7 @@ The interactive laboratory (issues #93, #94, #105 and #121) is the first such us
 | --- | --- | --- |
 | **Inherited NCAT code** | `src/RCDS.Web`, `src/RCDS.Infrastructure`, `tests/RCDS.Web.Tests`, `RCDS.slnx` (the solution file, which also lists the RCDS projects), `Dockerfile`, `docker-compose.yml`, `.env.example`, `ASSETS-LICENSES.md`, this document | Generated by the scaffold under the RCDS name. Since then changed by dependency updates (package versions, lock files, container image digests) and by the laboratory pages of issues #93 and #94 (`Controllers/LaboratoryController.cs`, `Laboratory/`, `Views/Laboratory/`, the `_Laboratory*` shared views, `wwwroot/css/laboratory.css` and `tests/RCDS.Web.Tests/Laboratory/`; links from the landing and sign-in pages, Web project reference and Docker restore inputs), which present `RCDS.Core` results. Not research. The pristine scaffold is kept on the `ncat-baseline` branch and the `ncat/v2.11.19` tag. |
 | **RCDS-modified infrastructure** | `.github/`, `eng/`, `.editorconfig` (header comment only), `Directory.Build.props`, `Directory.Packages.props`, `global.json`, `CITATION.cff`, `.zenodo.json`, [`SECURITY.md`](../SECURITY.md) | Added or changed by RCDS for CI, security scanning, the security reporting policy, repository controls, versioning, archival metadata and the site builder. Supports the research; produces no findings. |
-| **RCDS laboratory support** | [`src/RCDS.Laboratory.Shared`](../src/RCDS.Laboratory.Shared/) and [`tests/RCDS.Laboratory.Shared.Tests`](../tests/RCDS.Laboratory.Shared.Tests/) | Written in C# (issues #384 and #385). Host-independent input validation for the laboratory pages and presentation of the RCDS-007 specimen. Contains no RCDS mathematics and produces no findings. |
+| **RCDS laboratory support** | [`src/RCDS.Laboratory.Shared`](../src/RCDS.Laboratory.Shared/) and [`tests/RCDS.Laboratory.Shared.Tests`](../tests/RCDS.Laboratory.Shared.Tests/); [`src/RCDS.WebAssembly`](../src/RCDS.WebAssembly/), [`tests/RCDS.WebAssembly.Tests`](../tests/RCDS.WebAssembly.Tests/) and [`eng/laboratory/preview.py`](../eng/laboratory/preview.py) | Host-independent input validation for the laboratory pages and presentation of the RCDS-007 specimen (issues #384 and #385), and the standalone browser client with its local preview script (issue #386). Written in C#, except the static page, its startup script and the preview script. Contains no RCDS mathematics and produces no findings. |
 | **RCDS research code** | [`src/RCDS.Core`](../src/RCDS.Core/) (dependency-free library), [`src/RCDS.Rcds005.FiniteChecks`](../src/RCDS.Rcds005.FiniteChecks/) and [`src/RCDS.Rcds006.FiniteChecks`](../src/RCDS.Rcds006.FiniteChecks/) (runners) and [`tests/RCDS.Core.Tests`](../tests/RCDS.Core.Tests/) | Written in C#. Holds finite checks for RCDS-005 (issue #46), RCDS-006 (issue #91), RCDS-003 (issue #105) and RCDS-001 (issue #120); see *Computational artifacts* in the [RCDS-005](investigations/RCDS-005.md#computational-artifacts), [RCDS-006](investigations/RCDS-006.md#computational-artifacts), [RCDS-003](investigations/RCDS-003.md#computational-artifacts) and [RCDS-001](investigations/RCDS-001.md#computational-artifacts) records for how to run them. A finite check is a computational finding, never a proof. |
 | **Research documents** | [`RESEARCH_STATUS.md`](../RESEARCH_STATUS.md), [`docs/`](research-methodology.md) (methodology, attribution policy, investigation records, working paper, roadmap), [`literature/bibliography.bib`](../literature/bibliography.bib) | The authoritative research record. |
 | **Generated publication output** | The [project site](https://cdcavell.github.io/RCDS/), built from `site/` and the research documents by `eng/site/build_site.py` | Derived at deploy time and never committed. The source documents stay authoritative. |

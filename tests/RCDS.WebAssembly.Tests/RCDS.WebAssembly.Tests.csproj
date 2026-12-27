@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.MTP">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RCDS.WebAssembly\RCDS.WebAssembly.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Source files the tests read. -->
+    <None Include="..\..\src\RCDS.WebAssembly\wwwroot\index.html" Link="Source\index.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\RCDS.WebAssembly\RCDS.WebAssembly.csproj" Link="Source\RCDS.WebAssembly.csproj.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\RCDS.WebAssembly\packages.lock.json" Link="Source\RCDS.WebAssembly.lock.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\RCDS.Web\packages.lock.json" Link="Source\RCDS.Web.lock.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
