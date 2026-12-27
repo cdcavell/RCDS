@@ -735,6 +735,49 @@ For each valid case, the decoded reproduction text contained the fixture record 
 
 Keep inherited account and external authentication, application information API, diagnostic errors, health and audit endpoints outside the proposed public Laboratory surface pending #426 review. Review anonymous probes, local audit storage, file logs and the startup warning about key persistence without an XML encryptor. Do not publish runtime files or reuse local keys. Prepared with OpenAI Codex.
 
+## Azure Free F1 eligibility and costs (#423)
+
+**Defer provisioning.** On 2026-12-27 the read-only review against `56a328b` found no confirmed Linux F1 allocation for RCDS. The target is USD 0 per month for a bounded MVC experiment. Pay-as-you-go billing still permits charges. Local MVC remains supported. No provider registration, resource creation, budget edit, deployment or public link was authorized by this check.
+
+### What the subscription showed
+
+* The active RCDS subscription contains `rg-rcds-laboratory` in South Central US. That location governs [resource group metadata](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) and does not establish app placement.
+* Under RCDS → Usage + quotas, App Service (Public Preview) with all regions and all usage reported a registration requirement. Resource providers showed `Microsoft.Web` as `NotRegistered`. South Central US Linux F1 eligibility, remaining worker quota and physical capacity are **unknown**. An empty result does not mean zero quota. Avoid testing by creation because Azure can [register providers automatically](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types).
+* The project targets net10.0. Microsoft's [Linux runtime channel example, “How channels move forward”](https://azure.github.io/AppService/2026/05/06/platform-release-channel.html) lists DOTNETCORE 10. The managed .NET 10 runtime for this subscription, region and SKU remains unconfirmed. The local SDK version does not determine the hosted runtime patch.
+
+Before any trial, obtain a maintainer decision on registration and unresolved eligibility. With approved access, recheck provider status, regional App Service usage and remaining Free worker allowance for one Linux plan. In an authenticated CLI targeting RCDS, compare [az appservice list-locations](https://learn.microsoft.com/en-us/cli/azure/appservice?view=azure-cli-latest) using `--sku F1 --linux-workers-enabled` with [az webapp list-runtimes --os linux](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore). These are proposed catalogue checks. The CLI was unavailable for this review. Require South Central US and .NET 10 respectively, then verify the combination and zero price in the subscription. Record capacity requiring actual allocation as unknown until a separately approved trial. Escalate unavailable or ambiguous options to the maintainer. Never silently substitute another region, SKU or runtime.
+
+### Published limits for a single trial app
+
+Microsoft references checked 2026-12-27. [Linux pricing, App Service Free Plan](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/) lists shared F1 for experimentation without an SLA or production support. The [Azure App Service limits table, Free column and note 5](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits) lists Linux code hosting, one shared instance and a ceiling of ten Free plans per region. Use the following limits for offline comparisons in #427. [Quotas and quota enforcement](https://learn.microsoft.com/en-us/azure/app-service/web-sites-monitor) describe the consequences.
+
+| Measure | F1 allowance | Operational consequence |
+| --- | --- | --- |
+| CPU | 3 CPU minutes per 5 minutes and 60 per UTC day | Exceeding either stops service with HTTP 403 until its reset. Include cold starts and all requests. |
+| Outbound bandwidth | 165 MB per app per UTC day | Count HTML, scripts, styles, images, errors and repeated responses. Exhaustion yields 403 until midnight UTC. |
+| Memory | 1,024 MB per plan in the one-hour row | Excess can temporarily stop the app. Measure peaks as well as sustained use. |
+| File storage | 1 GB across plan content | Writes including logging fail at exhaustion. Include deployment files, logs, keys, SQLite journals and audit growth. The Windows publish size alone cannot establish headroom. |
+| Idle behavior | Always On unavailable | After [20 minutes without requests](https://learn.microsoft.com/en-us/azure/app-service/configure-common) the app unloads. Expect a cold request and test recovery without keep-alive traffic. |
+
+### Cost controls for a proposed trial
+
+These are selection criteria. No hosted configuration has been tested. Reject any mandatory billable dependency, unknown meter or paid default pending review. Do not rely on introductory credits.
+
+| Area | Proposed boundary |
+| --- | --- |
+| Compute and delivery | One F1 Linux code app only. No paid fallback, scaling, extra workers, deployment slots, container registry, paid build agents, Marketplace items or support upgrades. |
+| Data, protection and recovery | No managed SQL, cache, storage account, external file share, metered key service, scheduled backup or replicated copy. Require safe persistence and recovery within included storage or defer. Keep security and audit requirements intact. |
+| Logs and monitoring | Bound local logs and retention. Leave Application Insights, Log Analytics, external telemetry export, diagnostic sinks, paid Defender features, synthetic tests, custom alerts and automated actions off. Use included quota views and budget email. Check for policy-created resources. |
+| Traffic and identity | Use the platform hostname and included HTTPS only. Exclude custom DNS, domain purchases, certificate orders, dedicated IP, private networking, gateways, CDN, cross-region transfers and paid identity services. Track all outbound use and reject separately metered traffic. |
+
+### Budget evidence and response
+
+The saved subscription budget named `RCDS-Monthly-Budget` is **USD 1 annually**, expiring 2027-12-27. The first saved summary showed only 10%. A subsequent private portal read confirmed one email recipient and actual-cost alerts at 10%, 50% and 100% (USD 0.10, 0.50 and 1.00). Delivery remains untested. Keep identifiers and addresses private. Retain the annual warning and propose a separate USD 1 monthly budget with the same thresholds and verified recipient. Check renewal before expiry.
+
+[Microsoft's budget tutorial, evaluation timing and reset periods](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) describes typical cost reporting delays of 8–24 hours and daily evaluations. Alerts impose no spending cap. Before exposure, record baseline costs and inventory by resource and meter. During a trial the maintainer should check usage and costs daily, including subscription-wide charges outside the group. If data is stale, pause exposure and new activity until reconciled. For any unexpected charge, withdraw access immediately, identify the meter and obtain approval to remove billable trial resources. Stopping the app alone may leave charges. Preserve unrelated resources and review delayed usage through the next invoice before reporting a zero-cost result.
+
+Prepared with OpenAI Codex. This assessment supplies evidence for #421 and leaves the trial decision to #429.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.

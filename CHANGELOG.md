@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the Azure Linux Free F1 limits, cost controls and subscription checks for #423 under #421. Regional quota remains unknown and provisioning is deferred. Prepared with OpenAI Codex.
+
 - Recorded the local MVC baseline, Production proxy startup failure and missing SQLite readiness dependency for #422 under #421. No runtime or hosting changes. Prepared with OpenAI Codex.
 
 - Measured the staged RCDS-007 browser client on constrained and unthrottled desktops and a physical Android phone over USB (#407 under #402). Retained the failed phone sample separately from a diagnostic repeat. This measurement did not change support at the time. Prepared with OpenAI Codex.
