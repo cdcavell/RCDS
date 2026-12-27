@@ -59,7 +59,7 @@ SNAPSHOT = r"""() => {
     const field = name => {
         const input = document.getElementById(name);
         const described = input.getAttribute('aria-describedby').split(' ').map(id => [id, document.getElementById(id)]);
-        const text = suffix => described.filter(([id]) => id === name + suffix).map(([, node]) => node ? shown(node) : '(missing element)');
+        const text = suffix => described.filter(([id, node]) => id === name + suffix && node).map(([, node]) => shown(node));
         return {
             name: input.name, labels: [...input.labels].map(shown), value: input.value, maxLength: input.getAttribute('maxlength'),
             described: described.length, hint: text('-hint'), error: text('-error'), invalid: input.getAttribute('aria-invalid'),
@@ -117,7 +117,9 @@ def check_view(host: str, view: dict, expected: dict) -> list[str]:
             error, invalid = [], None
         found += differences(f"{host} {name} error", field["error"], error)
         found += differences(f"{host} {name} aria-invalid", field["invalid"], invalid)
-        found += differences(f"{host} {name} hints", len(field["hint"]), 1)
+        for key in ("labels", "hint"):
+            if len(field[key]) != 1 or not field[key][0].strip():
+                found.append(f"{host} {name} needs one nonempty {key}")
         found += differences(f"{host} {name} descriptions", field["described"], 1 + len(error))
     return found
 
@@ -215,6 +217,7 @@ class Run:
         self.mvc_address, self.client_address = servers
         self.cases = fixtures["cases"]
         self.header = fixtures["recordHeader"]
+        self.commit = git("rev-parse", "HEAD")
         self.version = ""
         self.report = report
         self.browsers: dict[str, str] = {}
@@ -228,8 +231,13 @@ class Run:
         page = await browser.new_page()
         await page.goto(self.mvc_address + "?reading=1&zero=0&compare=5&clock=1")
         record = await page.locator("#repro").input_value()
-        self.version = re.search(r"^RCDS\.Core version: (\S+)$", record, re.MULTILINE)[1]
         await page.close()
+        match = re.search(r"^RCDS\.Core version: (\S+)$", record, re.MULTILINE)
+        if not match or not match[1].endswith("+" + self.commit):
+            raise RuntimeError(f"Expected RCDS.Core from {self.commit}. Rebuild MVC and republish the client.")
+        if self.version and self.version != match[1]:
+            raise RuntimeError("MVC reported different RCDS.Core versions across browsers")
+        self.version = match[1]
 
     async def browser(self, launcher) -> None:
         name = launcher.name
@@ -277,7 +285,9 @@ class Run:
         context, mvc, client = await self.tabs(browser, locale)
         await client.open("")
         data = sorted({url.rsplit("/", 1)[1] for url, _ in client.requests if "/icudt" in url})
-        self.locale_data[name, locale] = f"{await client.page.evaluate('navigator.language')}, {', '.join(data)}"
+        language = await client.page.evaluate("navigator.language")
+        self.locale_data[name, locale] = f"{language}, {', '.join(data)}"
+        client.problems.extend(client.check_requests() + differences("browser locale", language, locale))
         client.requests.clear()
 
         for case in alternate([case for case in self.cases if "#" not in case["query"]]):
@@ -386,24 +396,30 @@ class Run:
         """Copies with the keyboard and pastes into an empty page, on both hosts."""
         found = []
         for host, tab in (("mvc", mvc), ("client", page)):
+            # Replace any previous record so a failed second copy cannot pass on stale text.
+            target = await context.new_page()
+            await target.set_content("<textarea>copy pending</textarea>")
+            await target.focus("textarea")
+            await target.keyboard.press("ControlOrMeta+a")
+            await target.keyboard.press("ControlOrMeta+c")
             await tab.bring_to_front()
             await tab.focus("#repro")
             await tab.keyboard.press("ControlOrMeta+a")
             await tab.keyboard.press("ControlOrMeta+c")
-            target = await context.new_page()
-            await target.set_content("<textarea></textarea>")
-            await target.focus("textarea")
+            await target.bring_to_front()
+            await target.fill("textarea", "")
             await target.keyboard.press("ControlOrMeta+v")
             pasted = await target.locator("textarea").input_value()
             await target.close()
-            found += differences(f"{host} copied text", [pasted], self.expected(case)["records"])
+            if [pasted] != self.expected(case)["records"]:
+                found.append(f"{host} copied text differs from expected record")
         return found
 
     async def error_links(self, mvc, client: Client, case: dict) -> list[str]:
         await mvc.goto(self.mvc_address + case["query"])
         await client.open(case["query"])
+        found = client.check_requests()
         client.requests.clear()
-        found = []
         for name in case["errors"]:
             for host, tab in (("mvc", mvc), ("client", client.page)):
                 await tab.locator(f"a[href$='#{name}']").click()
@@ -414,22 +430,28 @@ class Run:
                     found += differences("mvc link target", await tab.evaluate("document.querySelector(':target')?.id"), name)
         found += differences("client address after the links", client.page.url, self.client_address + case["query"])
         found += differences("client view after the links", (await client.view())["errors"], self.expected(case)["errors"])
-        return found + differences("client requests", [url for url, _ in client.requests], [])
+        return found + client.problems + differences("client requests", [url for url, _ in client.requests], [])
 
     async def quick_changes(self, client: Client, by_id: dict) -> list[str]:
         """Follows three recorded controls without waiting in between. The last one must win, and Back must reach the others."""
         await client.open("")
+        found = client.check_requests()
         client.requests.clear()
         client.addresses.clear()
         links = "titles => titles.forEach(title => [...document.querySelectorAll('a')].find(link => link.textContent === title).click())"
         await client.change(lambda: client.page.evaluate(links, list(PRESETS.values())[1:]), "evaluated")
         await client.page.wait_for_timeout(300)
-        found = check_view("client", await client.view(), self.expected(by_id["clock-2"]))
+        found += check_view("client", await client.view(), self.expected(by_id["clock-2"]))
         found += differences("navigations", len(client.addresses), 3)
         for case_id in ("shifted-zero", "non-recurrence"):
             await client.change(client.page.go_back, "evaluated")
             found += check_view("client", await client.view(), self.expected(by_id[case_id]))
-        return found + differences("requests", [url for url, _ in client.requests], [])
+        return found + client.problems + differences("requests", [url for url, _ in client.requests], [])
+
+
+class PreviewServer(http.server.ThreadingHTTPServer):
+    # Concurrent cold starts request many framework files before the first response.
+    request_queue_size = 128
 
 
 class QuietHandler(preview.Handler):
@@ -440,7 +462,7 @@ class QuietHandler(preview.Handler):
 @contextlib.contextmanager
 def serve_client(directory: Path):
     handler = functools.partial(QuietHandler, directory=str(directory))
-    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+    with PreviewServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         yield f"http://127.0.0.1:{server.server_port}/{preview.CLIENT_PATH}"
         server.shutdown()
@@ -482,7 +504,7 @@ def write_report(path: Path, run: Run, report: Report, seconds: float) -> None:
     changed = "with uncommitted changes" if git("status", "--porcelain") else "clean checkout"
     lines = [
         "# RCDS-007 parity report", "",
-        f"- Commit: {git('rev-parse', 'HEAD')} ({changed})",
+        f"- Commit: {run.commit} ({changed})",
         f"- RCDS.Core version in every record: `{run.version}`",
         f"- System: {platform.platform()}, Python {platform.python_version()}, Playwright {importlib.metadata.version('playwright')}",
         *(f"- {name}: {version}" for name, version in run.browsers.items()),
@@ -504,7 +526,9 @@ def write_report(path: Path, run: Run, report: Report, seconds: float) -> None:
 
 async def run_all(run: Run, names: list[str]) -> None:
     async with async_playwright() as playwright:
-        await asyncio.gather(*(run.browser(getattr(playwright, name)) for name in names))
+        # The keyboard journeys can share the system clipboard on desktop hosts.
+        for name in names:
+            await run.browser(getattr(playwright, name))
 
 
 def main() -> None:

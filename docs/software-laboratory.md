@@ -367,6 +367,8 @@ Prepared with AI assistance (Anthropic Claude) and reviewed with OpenAI Codex as
 
 **Cases.** The expected values were written from the formulas in the [RCDS-007 record](investigations/RCDS-007.md) (O1, O2, O4 and O5) and the validation messages, not produced by the engine. The exact list of the 24 cases of [#369](https://github.com/cdcavell/RCDS/issues/369) and #370 was never published, so it is reconstructed: 16 cases marked `named` are described in #368 or #369, and 8 marked `inferred` fill in what those reports call bounds, both clocks, shifted zero, recurrence and non-recurrence. The 47 cases marked `added` are new. They include ±16 and ±17 in every field, blank, bare and repeated fields, key case, several errors at once, malformed escapes, and Unicode signs and digits.
 
+A later comparison with the saved #370 inputs found 15 exact matches among the 24 reconstructed cases. The other nine original queries used a different nonorthogonal pair, two mixed-boundary combinations, the word `bad`, a repeated key at the end, padding on the reading alone, an encoded script tag, 101 sevens and a standalone encoded NUL. The suite covers these categories with different inputs.
+
 **Run the comparison.** From the repository root, with Python 3 and the SDK of `global.json`:
 
 ```powershell
@@ -378,7 +380,7 @@ dotnet publish src/RCDS.WebAssembly --configuration Release --no-restore --outpu
 python eng/laboratory/parity.py --report artifacts/parity.md
 ```
 
-Delete `artifacts/RCDS.WebAssembly` before publishing again. The script starts both applications on free loopback ports and stops them at the end. It turns off the MVC rate limit for its own process, because it opens several hundred pages. It takes one to two minutes, prints every difference and exits with an error if there is one. `--report` writes the outcome of every check, with the commit and the versions. The script does not run in CI: that would need a workflow change.
+Delete `artifacts/RCDS.WebAssembly` before publishing again. The script starts both applications on free loopback ports and stops them at the end. It checks the Core version against the checkout commit. Rebuild both hosts after changing revisions. The version cannot identify uncommitted edits. It turns off the MVC rate limit for its own process, because it opens several hundred pages. The browsers run in sequence because keyboard tests can share the clipboard. Use a test session where replacing clipboard contents is safe. The script reports differences and exits with an error on failure. `--report` writes the outcome of every check, with the commit and the versions. The script does not run in CI: that would need a workflow change.
 
 **What it checks.**
 
@@ -393,7 +395,7 @@ Text is compared exactly, including signs, invisible characters and field labels
 
 **Not covered.** Safari and Edge, physical devices and actual speech, which belong to [#389](https://github.com/cdcavell/RCDS/issues/389), and startup time and delivery, which belong to [#390](https://github.com/cdcavell/RCDS/issues/390). The locales apply to the browser. MVC ran under the culture of its computer; `Rcds007OperationTests.cs` checks that the shared text does not depend on it.
 
-Prepared with AI assistance (Anthropic Claude) for [#388](https://github.com/cdcavell/RCDS/issues/388).
+Prepared with AI assistance (Anthropic Claude and OpenAI Codex) for [#388](https://github.com/cdcavell/RCDS/issues/388).
 
 ## Inherited scaffold and RCDS work
 
