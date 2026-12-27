@@ -1,3 +1,4 @@
+﻿using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
@@ -12,7 +13,7 @@ namespace RCDS.Web.HealthChecks;
 /// <remarks>
 /// Registered with the <see cref="ApplicationHealthCheckTags.Ready"/> tag so an instance that cannot reach its database
 /// is removed from load balancing. The result description never includes connection strings or provider exception
-/// text. For SQLite, a database file that has not been created yet is reported as unavailable. When
+/// text. For SQLite, a missing, read-only or incompletely migrated database is reported as unavailable. When
 /// <see cref="ApplicationHealthCheckOptions.DatabaseReadinessCheckEnabled"/> is <see langword="false"/>, the check
 /// reports healthy without contacting the database.
 /// </remarks>
@@ -53,33 +54,74 @@ public sealed class ApplicationDatabaseHealthCheck(
         using IServiceScope scope = _scopeFactory.CreateScope();
         ApplicationDbContext dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-        if (IsMissingSqliteDatabase(dbContext))
+        bool ready;
+        if (dbContext.Database.IsSqlite() &&
+            new SqliteConnectionStringBuilder(dbContext.Database.GetConnectionString()) is { Mode: not SqliteOpenMode.Memory } settings &&
+            !string.Equals(settings.DataSource, ":memory:", StringComparison.OrdinalIgnoreCase))
         {
-            return new HealthCheckResult(context.Registration.FailureStatus, UnavailableDescription);
+            try
+            {
+                ready = IsFileReady(dbContext, settings, cancellationToken);
+            }
+            catch (SqliteException)
+            {
+                ready = false;
+            }
+        }
+        else
+        {
+            ready = await dbContext.Database.CanConnectAsync(cancellationToken).ConfigureAwait(false);
         }
 
-        bool canConnect = await dbContext.Database
-            .CanConnectAsync(cancellationToken)
-            .ConfigureAwait(false);
-
-        return canConnect
+        return ready
             ? HealthCheckResult.Healthy(AvailableDescription)
             : new HealthCheckResult(context.Registration.FailureStatus, UnavailableDescription);
     }
 
-    private static bool IsMissingSqliteDatabase(ApplicationDbContext dbContext)
+    private static bool IsFileReady(ApplicationDbContext context, SqliteConnectionStringBuilder settings, CancellationToken token)
     {
-        if (!string.Equals(
-                dbContext.Database.ProviderName,
-                "Microsoft.EntityFrameworkCore.Sqlite",
-                StringComparison.Ordinal))
+        if (settings.Mode == SqliteOpenMode.ReadOnly || !File.Exists(settings.DataSource))
         {
             return false;
         }
 
-        string dataSource = dbContext.Database.GetDbConnection().DataSource;
+        // A pooled handle can survive file replacement. Never create or migrate a database during a probe.
+        settings.Mode = SqliteOpenMode.ReadWrite;
+        settings.Pooling = false;
+        settings.DefaultTimeout = 1;
+        using SqliteConnection probe = new(settings.ToString());
+        probe.Open();
+        if (SQLitePCL.raw.sqlite3_db_readonly(probe.Handle, "main") != 0)
+        {
+            return false;
+        }
 
-        return !string.IsNullOrWhiteSpace(dataSource) &&
-            !string.Equals(dataSource, ":memory:", StringComparison.OrdinalIgnoreCase) && !File.Exists(dataSource);
+        using SqliteCommand command = probe.CreateCommand();
+        command.CommandText = """
+            SELECT MigrationId FROM __EFMigrationsHistory ORDER BY MigrationId;
+            SELECT name FROM sqlite_schema WHERE type = 'table';
+            """;
+        using SqliteDataReader reader = command.ExecuteReader();
+        foreach (string migration in context.Database.GetMigrations())
+        {
+            token.ThrowIfCancellationRequested();
+            if (!reader.Read() || reader.GetString(0) != migration)
+            {
+                return false;
+            }
+        }
+
+        if (reader.Read() || !reader.NextResult())
+        {
+            return false;
+        }
+
+        HashSet<string> tables = new(StringComparer.Ordinal);
+        while (reader.Read())
+        {
+            tables.Add(reader.GetString(0));
+        }
+
+        return context.Model.GetRelationalModel().Tables.All(table => tables.Contains(table.Name));
     }
 }

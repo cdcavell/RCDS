@@ -814,6 +814,45 @@ Before any exposure, require separate authorization and evidence that only the i
 
 Prepared with OpenAI Codex. No hosting or database changes were made in this rehearsal.
 
+## MVC database readiness and recovery (#425)
+
+**Defer F1 deployment.** The anonymous Laboratory controllers can compute through Shared and Core without database queries. The MVC host still registers application data access in `DataAccessServiceExtensions`. External sign-in uses `EfCoreExternalLoginAccountResolver` for durable account links. The save interceptor and pipeline use the local audit store, with completion outbox and reconciliation history in the same SQLite database. Dropping the provider, using memory or disabling audits or readiness would lose required behavior. Startup logs configuration and leaves schema upgrades to the operator.
+
+### Offline initialization on local disk
+
+Stop all writers. Use a private writable directory outside the publish tree on a durable local filesystem with working SQLite locks. Restrict access to the operator and app identity. Preserve existing data and key rings. For an upgrade, take a verified offline backup first and rehearse on a copy. For a **new disposable rehearsal**, run in a fresh PowerShell session from the repository root with .NET 10 and dotnet-ef 10 available.
+
+```powershell
+$state = [IO.Directory]::CreateTempSubdirectory('rcds-rehearsal-').FullName
+$db = Join-Path $state 'application.db'
+$env:DOTNET_ENVIRONMENT = $env:ASPNETCORE_ENVIRONMENT = 'Development'
+$env:ConnectionStrings__ApplicationDatabase = "Data Source=$db;Pooling=False"
+dotnet restore --locked-mode
+if ($LASTEXITCODE) { throw 'Restore failed' }
+dotnet build --configuration Release --no-restore
+if ($LASTEXITCODE) { throw 'Build failed' }
+dotnet ef database update --project src/RCDS.Infrastructure --startup-project src/RCDS.Web --context ApplicationDbContext --configuration Release --no-build
+if ($LASTEXITCODE) { throw 'Migration failed' }
+$env:ConnectionStrings__ApplicationDatabase = "Data Source=$db;Mode=ReadWrite;Pooling=False"
+$env:RCDS__DataProtection__KeyRingPath = Join-Path $state 'keys'
+$env:Serilog__WriteTo__1__Args__path = Join-Path $state 'logs/application-.log'
+dotnet run --project src/RCDS.Web --configuration Release --no-build --no-launch-profile --urls http://127.0.0.1:5195
+```
+
+Use the same absolute path on restart. Repeat only the offline update against that file for subsequent versions, with one migrator. Never run the temporary directory step to recover an existing installation. Keep Development confined to loopback. For persistent use substitute an approved durable path and retain the key ring separately from deployment files. Keep both runtime and migration settings out of source control.
+
+Check `/health/live` for process availability and `/health/ready` for a 200 before admitting traffic. File readiness uses a new noncreating read-write connection, checks effective access, exact migration history and mapped tables. It does not issue a test mutation, guarantee future disk space or verify every column. A 503 calls for checking the path, identity, directory permissions for journal files, free space, locks and migration version. Stop traffic on write or audit errors even if reads succeed.
+
+On failure stop the app, preserve the failed database and any WAL, SHM and journal alongside it, and investigate incomplete audit work. Never copy just the main file from a running WAL database. Restore a consistent backup into a separate directory with compatible binaries and keys. Verify SQLite integrity, account links, audit records, outstanding completions and reconciliation state before switching paths. Reconcile changes since backup or stay offline if any are unaccounted for. Investigate abandoned migration locks only after ruling out active migrations ([EF Core SQLite limitations, Concurrent migrations protection](https://learn.microsoft.com/en-us/ef/core/providers/sqlite/limitations#concurrent-migrations-protection)).
+
+### Evidence and storage decision
+
+Local Windows Release rehearsal with isolated files and synthetic forwarded HTTPS under the Production configuration returned live/ready 200/503 with no database and created no file. Seven migrations produced a 139,264-byte database in WAL mode. Live/ready became 200/200. Two overlapping Laboratory requests and two readiness requests returned 200. Removing the closed file returned readiness to 503 with liveness 200. Restoring it recovered readiness without restart. Restart gave 200/200 and read-only mode gave 200/503. A second immediate writer was locked while a reader succeeded. The automated test upgrades from migration six, checks account and audit persistence after repeated update and reopening, and rejects a missing audit table. These checks cover neither sustained load nor crash recovery on Azure.
+
+[App Service Linux FAQ, custom container SMB mount question](https://learn.microsoft.com/en-us/troubleshoot/azure/app-service/faqs-app-service-linux-new) describes a shared `/home/` option for custom containers. That example cannot certify locking on the proposed built-in Linux code host. [SQLite WAL §§1 and 2.2](https://sqlite.org/wal.html) requires same-host shared memory and rules out network filesystems. Switching journal modes alone leaves [network locking and sync risks, Channel Reliability](https://sqlite.org/useovernet.html). A single instance does not establish safe storage. Temporary local space cannot meet restart and replacement durability requirements. No supported durable local path with verified locks and recovery has been demonstrated here. No Azure resources or paid alternatives were provisioned.
+
+Illustrative planning within the 1 GB allowance above, in decimal MB: 200 publish, 150 rolled logs (14 × 10 MiB plus margin), 100 database including 80 for audit, outbox and reconciliation, 100 WAL/SHM or journal, 200 migration and recovery staging, 50 keys and other files, 200 reserve. These are estimates, not enforced limits. Measure actual bytes including sidecars before upgrades and during load. Long readers can delay checkpoints and audit retention can exhaust space. Stop intake before any allocation is exhausted and defer if verified recovery copies or growth cannot fit. Never prune audit history to fit. Prepared with OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
