@@ -14,6 +14,8 @@
 
 The [RCDS-007 Pages trial baseline](laboratory/pages-trial.md) records the existing artifact, proposed evidence and decision gates for #403. Support remains local only.
 
+The [browser servicing review](laboratory/browser-servicing.md) records the #404 runtime and package checks, output boundaries and reproduction steps.
+
 New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).
 
 See [What is inherited and what is RCDS work](../docs/software-laboratory.md#what-is-inherited-and-what-is-rcds-work) in the software laboratory guide.
