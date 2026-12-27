@@ -316,7 +316,7 @@ Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/`. The script serves the pub
 
 **Startup and failure.** `wwwroot/index.html` shows a loading message and the MVC instructions before any script runs. `wwwroot/js/startup.js` starts Blazor and shows a message with a *Try again* button when WebAssembly is missing or a runtime file does not load. Blazor shows the same message after an unhandled error. If `startup.js` itself does not load, or JavaScript is off, the loading message and the MVC instructions remain.
 
-**Network.** The page loads files from its own origin only. Its Content Security Policy blocks every other origin and all inline script and style, and links to GitHub load nothing until they are followed. File names carry no fingerprint, because fingerprinted names need an inline import map. A real host therefore needs a caching decision, which belongs to [#390](https://github.com/cdcavell/RCDS/issues/390).
+**Network.** Use public specimen data only. The address can appear in browser history and is sent to the server on navigation. The loopback preview omits the query from its access log. The page requests no referrer so that asset requests do not repeat the query in their headers. The page loads files from its own origin only. Its Content Security Policy blocks every other origin and all inline script and style, and links to GitHub load nothing until they are followed. File names carry no fingerprint, because fingerprinted names need an inline import map. A real host therefore needs a caching decision, which belongs to [#390](https://github.com/cdcavell/RCDS/issues/390).
 
 **Dependencies.** The client references `RCDS.Laboratory.Shared`, and through it `RCDS.Core`. `RCDS.Web` and the client do not reference each other. The new packages are `Microsoft.AspNetCore.Components.WebAssembly` and, for `dotnet run` only, its development server. The project file also pins the .NET runtime and build packs for the browser to the patch version of the pinned SDK. Without that pin, a later SDK patch would fail the locked restore. When `global.json` changes, update `BrowserPackVersion` and regenerate the lock file with `dotnet restore RCDS.slnx --force-evaluate`. NuGet's vulnerability audit does not cover the browser runtime pack, which is downloaded outside the package graph.
 
@@ -324,7 +324,7 @@ The `Dockerfile`, workflows and project site are unchanged. The existing Build a
 
 Tests: `tests/RCDS.WebAssembly.Tests` checks the static page, its policy and paths, the rendered start page and the dependency boundary. It runs no browser. Automated browser comparison with MVC is the work of [#388](https://github.com/cdcavell/RCDS/issues/388).
 
-Prepared with AI assistance (Anthropic Claude) for [#386](https://github.com/cdcavell/RCDS/issues/386).
+Prepared with AI assistance (Anthropic Claude) and reviewed with OpenAI Codex assistance for [#386](https://github.com/cdcavell/RCDS/issues/386).
 
 ## Inherited scaffold and RCDS work
 

@@ -18,6 +18,13 @@ public sealed partial class StartupPageTests
     }
 
     [Fact]
+    public void ReferrerPolicy_PrecedesAssetRequests()
+    {
+        int policy = _page.IndexOf("<meta name=\"referrer\" content=\"no-referrer\" />", StringComparison.Ordinal);
+        Assert.InRange(policy, 0, AssetPattern().Match(_page).Index - 1);
+    }
+
+    [Fact]
     public void Assets_AreRelativeToTheBaseAddress()
     {
         string[] assets = [.. AssetPattern().Matches(_page).Select(match => match.Groups["url"].Value)];

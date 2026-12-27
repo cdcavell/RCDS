@@ -24,6 +24,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".wasm": "application/wasm",
     }
 
+    def log_request(self, code="-", size="-") -> None:
+        # The default access log prints the full request, including laboratory inputs.
+        self.log_message("%s %s %s", self.command, getattr(self, "path", "").partition("?")[0], code)
+
     def end_headers(self) -> None:
         # A new publish must never be mixed with files the browser kept from an old one.
         self.send_header("Cache-Control", "no-store")
