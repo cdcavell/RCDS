@@ -8,6 +8,7 @@
 | [`site/`](../site/README.md) | Builder and tests for the [project site](https://cdcavell.github.io/RCDS/). Its output is generated at deploy time and never committed. |
 | `laboratory/preview.py` | Serves the published [browser client](../docs/software-laboratory.md#standalone-browser-client-issue-386) on the loopback address of this computer (issue #386). Not a deployment. |
 | `laboratory/parity.py` | Compares the MVC page and the published browser client for RCDS-007 in Chromium and Firefox ([issue #388](../docs/software-laboratory.md#automated-parity-with-mvc-issue-388)). Run by hand; it calculates nothing. |
+| `laboratory/accessibility.py` | Checks the published browser client with the keyboard, at narrow widths and in the accessibility tree ([issue #389](../docs/software-laboratory.md#accessibility-and-device-checks-issue-389)). Run by hand; it replaces no listener and no device. |
 | `Validate-DependencyCheckSuppressions.ps1` | Validates OWASP Dependency-Check suppressions. |
 
 New infrastructure is frozen while RCDS-005 is completed, unless a research need exposes a gap; see the [current priority](../RESEARCH_STATUS.md#current-priority).

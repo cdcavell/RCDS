@@ -113,7 +113,7 @@ public sealed partial class AppTests : IAsyncDisposable
         Assert.All(Rcds007Fields.Names, field =>
             Assert.Contains($"aria-describedby=\"{field}-hint {field}-error\" aria-invalid=\"true\"", html, StringComparison.Ordinal));
         Assert.Contains("<span class=\"spoken\">minus 17</span>", html, StringComparison.Ordinal);
-        Assert.Contains("<span class=\"spoken\">minus sixteen to plus sixteen</span>", html, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"spoken\">minus sixteen to plus sixteen.</span>", html, StringComparison.Ordinal);
     }
 
     [Fact]

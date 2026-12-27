@@ -33,7 +33,8 @@
         <section aria-labelledby="local-title">
             <h2 id="local-title">Use the local application instead</h2>
             <p>The RCDS-007 calculator is available in the ASP.NET Core laboratory. It needs a copy of the <a href="https://github.com/cdcavell/RCDS">RCDS repository</a> and the .NET SDK. From the repository root, run:</p>
-            <pre><code>dotnet restore RCDS.slnx --locked-mode
+            <!-- Not every browser lets the keyboard scroll a box that cannot have the focus. -->
+            <pre tabindex="0" role="region" aria-label="Commands"><code>dotnet restore RCDS.slnx --locked-mode
 dotnet run --project src/RCDS.Web --launch-profile http</code></pre>
             <p>Then open <code>http://localhost:5195/Laboratory/Rcds007</code> on the same computer.</p>
         </section>

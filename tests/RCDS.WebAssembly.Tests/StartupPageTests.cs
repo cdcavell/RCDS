@@ -48,6 +48,7 @@ public sealed partial class StartupPageTests
     [InlineData("id=\"blazor-error-ui\" role=\"alert\" hidden")]
     [InlineData("<button type=\"button\" id=\"startup-retry\">")]
     [InlineData("<noscript>")]
+    [InlineData("<pre tabindex=\"0\" role=\"region\" aria-label=\"Commands\">")]
     [InlineData("dotnet run --project src/RCDS.Web --launch-profile http")]
     [InlineData("http://localhost:5195/Laboratory/Rcds007")]
     public void StaticFallback_ComesBeforeTheRuntime(string expected)
