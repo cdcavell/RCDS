@@ -54,7 +54,7 @@ python -B eng/site/build_site.py --out "$ev/site"
 python -B -m unittest discover -s eng/site
 ```
 
-The Release build and 2,182 .NET tests passed. Using the [existing loopback helpers](parity.py), GET the [31 MVC routes](../../docs/software-laboratory.md#mvc-route-and-file-inventory) without redirects. All returned 200. Serve the separate local publish's wwwroot and compare the two clock queries above on both hosts. Both browsers returned matching reproduction records including the exact revision.
+The Release build and 2,182 .NET tests passed. Using the [existing loopback helpers](https://github.com/cdcavell/RCDS/blob/a5a8d23bccca7356ea0a46bb47ef2f628e0cfd75/eng/laboratory/parity.py), GET the [31 MVC routes](../../docs/software-laboratory.md#mvc-route-and-file-inventory) without redirects. All returned 200. Serve the separate local publish's wwwroot and compare the two clock queries above on both hosts. Both browsers returned matching reproduction records including the exact revision.
 
 All 183 site tests passed. The ordinary builder rendered 50 pages with the same 61 deployable paths after excluding the local marker. All 3,021 same-origin href and src references resolved, including directory indexes and HTML anchors. After normalizing line endings, differences from the deployed snapshot were confined to the guide, changelog and generated preprint source link. No unrelated update was reverted.
 

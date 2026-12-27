@@ -6,13 +6,13 @@
 | --- | --- |
 | [`repository-controls/`](repository-controls/README.md) | Branch model, version-controlled rulesets and the upstream maintenance flow for `ncat-baseline`, with a [run sheet](repository-controls/refresh-ncat-baseline.md) for refreshing it to a new NCAT release. |
 | [`site/`](../site/README.md) | Builder and tests for the [project site](https://cdcavell.github.io/RCDS/). Its output is generated at deploy time and never committed. |
-| `laboratory/preview.py` | Serves the published [browser client](../docs/software-laboratory.md#standalone-browser-client-issue-386) on the loopback address of this computer (issue #386). Not a deployment. |
-| `laboratory/parity.py` | Compares the MVC page and the published browser client for RCDS-007 in Chromium and Firefox ([issue #388](../docs/software-laboratory.md#automated-parity-with-mvc-issue-388)). Run by hand; it calculates nothing. |
-| `laboratory/accessibility.py` | Checks the published browser client with the keyboard, at narrow widths and in the accessibility tree ([issue #389](../docs/software-laboratory.md#accessibility-and-device-checks-issue-389)). Run by hand; it replaces no listener and no device. |
-| `laboratory/delivery.py` | Checks static delivery of the published browser client next to the project site, and measures startup and edits ([issue #390](../docs/software-laboratory.md#startup-edits-and-static-delivery-issue-390)). Run by hand on the loopback address; not a deployment. |
 | `Validate-DependencyCheckSuppressions.ps1` | Validates OWASP Dependency-Check suppressions. |
 
-The [RCDS-007 Pages trial baseline](laboratory/pages-trial.md) records the existing artifact, proposed evidence and decision gates for #403. Support remains local only.
+### Historical browser client evidence
+
+The [retirement decision](../docs/software-laboratory.md#standalone-client-retirement) supersedes standalone support. The following records describe earlier builds. Use the [archived tools](https://github.com/cdcavell/RCDS/tree/a5a8d23bccca7356ea0a46bb47ef2f628e0cfd75/eng/laboratory) and the revision specified in each record for historical reproduction. The current solution runs the MVC Laboratory.
+
+The [RCDS-007 Pages trial baseline](laboratory/pages-trial.md) records the existing artifact, proposed evidence and decision gates for #403. The client was local only.
 
 The [browser servicing review](laboratory/browser-servicing.md) records the #404 runtime and package checks, output boundaries and reproduction steps.
 The [offline staging rehearsal](laboratory/staging-405.md) records the #405 combined artifact, local checks and withdrawal procedure.

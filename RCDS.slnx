@@ -17,12 +17,10 @@
     <Project Path="src/RCDS.Rcds005.FiniteChecks/RCDS.Rcds005.FiniteChecks.csproj" />
     <Project Path="src/RCDS.Rcds006.FiniteChecks/RCDS.Rcds006.FiniteChecks.csproj" />
     <Project Path="src/RCDS.Web/RCDS.Web.csproj" />
-    <Project Path="src/RCDS.WebAssembly/RCDS.WebAssembly.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/RCDS.Core.Tests/RCDS.Core.Tests.csproj" />
     <Project Path="tests/RCDS.Laboratory.Shared.Tests/RCDS.Laboratory.Shared.Tests.csproj" />
     <Project Path="tests/RCDS.Web.Tests/RCDS.Web.Tests.csproj" />
-    <Project Path="tests/RCDS.WebAssembly.Tests/RCDS.WebAssembly.Tests.csproj" />
   </Folder>
 </Solution>

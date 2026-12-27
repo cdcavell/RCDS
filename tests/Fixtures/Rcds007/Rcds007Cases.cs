@@ -14,7 +14,7 @@ public sealed record Rcds007Case(
     string Id, string Query, IReadOnlyList<string> Inputs, IReadOnlyList<string> Errors, IReadOnlyList<string> Descriptions, string? Record);
 
 /// <summary>
-/// Reads cases.json, which the tests of both hosts and eng/laboratory/parity.py share. Each test project compiles this file.
+/// Reads the fixed RCDS-007 cases for the MVC endpoint tests.
 /// </summary>
 internal static class Rcds007Cases
 {
@@ -26,11 +26,14 @@ internal static class Rcds007Cases
     /// <summary>Gets one case.</summary>
     /// <param name="id">Its name.</param>
     /// <returns>The case.</returns>
-    public static Rcds007Case Get(string id) => _all[id];
+    public static Rcds007Case Get(string id)
+    {
+        return _all[id];
+    }
 
     private static Dictionary<string, Rcds007Case> Load()
     {
-        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "rcds007-cases.json")));
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "rcds007-cases.json")));
         string[] header = Strings(document.RootElement, "recordHeader");
         return document.RootElement.GetProperty("cases").EnumerateArray().Select(item => new Rcds007Case(
             item.GetProperty("id").GetString()!,
@@ -43,6 +46,8 @@ internal static class Rcds007Cases
                 : null)).ToDictionary(item => item.Id);
     }
 
-    private static string[] Strings(JsonElement item, string name) =>
-        item.TryGetProperty(name, out JsonElement values) ? [.. values.EnumerateArray().Select(value => value.GetString()!)] : [];
+    private static string[] Strings(JsonElement item, string name)
+    {
+        return item.TryGetProperty(name, out JsonElement values) ? [.. values.EnumerateArray().Select(value => value.GetString()!)] : [];
+    }
 }

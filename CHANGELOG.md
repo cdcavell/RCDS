@@ -8,13 +8,17 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Removed
+
+- Retired `RCDS.WebAssembly`, its tests, browser-specific packages and local trial tools. MVC remains supported with `RCDS.Laboratory.Shared` and the RCDS-007 fixtures. The [retirement decision](docs/software-laboratory.md#standalone-client-retirement) supersedes standalone support under #391. Prepared with OpenAI Codex.
+
 ### Decision
 
-- Closed out the [RCDS-007 Pages proposal](docs/software-laboratory.md#pages-trial-closeout-issue-411) after the maintainer deferred the trial (#409, #411). No public calculator or probe was deployed. Local MVC and standalone browser support continue. Prepared with OpenAI Codex.
+- Closed out the [RCDS-007 Pages proposal](docs/software-laboratory.md#pages-trial-closeout-issue-411) after the maintainer deferred the trial (#409, #411). No public calculator or probe was deployed. At closeout both local options were supported. The later retirement above supersedes standalone support. Prepared with OpenAI Codex.
 
 ### Added
 
-- Measured the staged RCDS-007 browser client on constrained and unthrottled desktops and a physical Android phone over USB (#407 under #402). Retained the failed phone sample separately from a diagnostic repeat. Local support remains unchanged. Prepared with OpenAI Codex.
+- Measured the staged RCDS-007 browser client on constrained and unthrottled desktops and a physical Android phone over USB (#407 under #402). Retained the failed phone sample separately from a diagnostic repeat. This measurement did not change support at the time. Prepared with OpenAI Codex.
 
 - Added a local trial notice and staged browser checks for RCDS-007 (#406 under #402). The parity and accessibility tools can now verify selected records without using the system clipboard. No public trial or change to supported hosting. Prepared with OpenAI Codex.
 

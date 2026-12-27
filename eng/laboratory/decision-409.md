@@ -26,7 +26,7 @@ The only candidate assessed was [54d5e548001077ec8f785682b6b5d44c1cbe4d62](https
 
 ## Exposure and withdrawal boundaries
 
-**No activation parameters exist.** There is no approved audience, UTC start or expiry, monitoring assignment, accountable operator, rollback owner, backup, response deadline or removal PR. An unlinked Pages URL would still be public. The [local notice](trial.html) lived separately at loopback `/trial.html`, with example links, query warning, documentation return and local MVC commands. Direct queries bypass it. No link was placed on the project site.
+**No activation parameters exist.** There is no approved audience, UTC start or expiry, monitoring assignment, accountable operator, rollback owner, backup, response deadline or removal PR. An unlinked Pages URL would still be public. The [local notice](https://github.com/cdcavell/RCDS/blob/a5a8d23bccca7356ea0a46bb47ef2f628e0cfd75/eng/laboratory/trial.html) lived separately at loopback `/trial.html`, with example links, query warning, documentation return and local MVC commands. Direct queries bypass it. No link was placed on the project site.
 
 For any future proposal, review a fresh candidate, manifest, scope and delivery assumptions before deciding again. Require a new decision for any change. The following safeguards would need approval before exposure:
 

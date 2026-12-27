@@ -171,17 +171,7 @@ dotnet run --project src/RCDS.Web --launch-profile https
 
 Open `https://localhost:7209/Laboratory` once the application is listening (the `https` profile also binds `http://localhost:5195`). For HTTP-only startup use `dotnet run --project src/RCDS.Web --launch-profile http` and open `http://localhost:5195/Laboratory`. On Windows or macOS, if the HTTPS development certificate is not trusted, run `dotnet dev-certs https --trust` and restart the application. Use the actual listening address if your local configuration overrides the default. No sign-in is required for the laboratory pages. See the [software laboratory guide](docs/software-laboratory.md#interactive-laboratory-issue-93) for example routes, input limits and configuration.
 
-**RCDS-007 in the browser.** The relational clock also has a standalone browser client that calculates in the browser with the same C# engine. It is supported for local use only. Building it needs the same SDK, and the preview needs Python 3:
-
-```powershell
-dotnet restore RCDS.slnx --locked-mode
-dotnet publish src/RCDS.WebAssembly --configuration Release --no-restore --output artifacts/RCDS.WebAssembly
-python eng/laboratory/preview.py
-```
-
-Open `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/`. See [the two supported ways, their limits and troubleshooting](docs/software-laboratory.md#two-supported-ways-to-run-rcds-007-and-closeout-record-issue-391).
-
-The maintainer [deferred the public trial](docs/software-laboratory.md#pages-trial-closeout-issue-411). The calculator never went live. Use either local option above or read the [archived examples](docs/archived-finite-examples.md) without installing software.
+**RCDS-007 relational clock.** Open `/Laboratory/Rcds007` in the local MVC Laboratory. The [standalone Blazor client was retired](docs/software-laboratory.md#standalone-client-retirement). The shared C# validation, calculation and reproduction record remain available through MVC.
 
 **Scope and availability.** These are bounded, exact finite-dimensional mathematical demonstrations, not proofs of infinite-dimensional statements, independent mathematical review, empirical validation or physical models. The NCAT-derived ASP.NET Core application on `main` hosts the calculators locally; GitHub Pages provides documentation only. No public calculator is deployed.
 
