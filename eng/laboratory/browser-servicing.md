@@ -54,4 +54,8 @@ Get-FileHash artifacts/RCDS.WebAssembly/wwwroot/RCDS/Laboratory/Rcds007/_framewo
 
 Retest the [MVC inventory](../../docs/software-laboratory.md#mvc-route-and-file-inventory) and [browser parity](../../docs/software-laboratory.md#automated-parity-with-mvc-issue-388). Record any failed or unavailable check separately. Retire older local publishes. The [trial baseline](pages-trial.md) remains historical.
 
+## Follow-up from #405
+
+The earlier file and string checks missed checkout paths inside compressed embedded debug data. The [offline rehearsal](staging-405.md) supersedes that output assessment for trial purposes. Reject default publishes for staging. Use the symbol-free build and verify the exact candidate again before considering exposure.
+
 Prepared with OpenAI Codex (AI) assistance.
