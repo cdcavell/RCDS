@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added an opt-in single-proxy profile and MVC integration tests for #424 under #421. Local defaults remain unchanged. Azure activation remains deferred pending evidence of a trusted peer and header handling. Prepared with OpenAI Codex.
+
 - Recorded the Azure Linux Free F1 limits, cost controls and subscription checks for #423 under #421. Regional quota remains unknown and provisioning is deferred. Prepared with OpenAI Codex.
 
 - Recorded the local MVC baseline, Production proxy startup failure and missing SQLite readiness dependency for #422 under #421. No runtime or hosting changes. Prepared with OpenAI Codex.
