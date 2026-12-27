@@ -28,7 +28,7 @@ The generated solution includes a production-oriented baseline for common web ap
 
 **Planning-only navigation.** The laboratory landing page also lists RCDS-008–013 with status summaries and links to their planning decisions and, for RCDS-008–012, their review packets. RCDS-008–010 and RCDS-012 have bounded C0 dispositions; RCDS-011 and RCDS-013 are Revise/defer, with no candidate activated. The page also shows three hand-worked RCDS-011 Boolean tables, the RCDS-012 matrix of extra-information controls, two recorded RCDS-013 tables, and a read-only card with one recorded table for the separate [RCDS-013 expansion](rcds-013-expansion-preliminary-definitions.md#phase-e7-presentation-on-the-site-preprint-and-laboratory-issue-326) (C0, issue #326). These tables are transcriptions, not calculators. Of the planning-only investigations, only RCDS-013 has a [planning explorer](#rcds-013-planning-explorer-issue-300). No target, calculation, proof obligation or independent review is authorized by displaying them. The separate methodology reviews of RCDS-008–011 (#232, #250, #266, #276) remain pending. The [RCDS-012 Phase 0 review packet](rcds-012-phase-0-review-packet.md) routes independent literature and methodology review through [#312](https://github.com/cdcavell/RCDS/issues/312). C0 remains in place. The RCDS-013 literature and methodology review is open under [#315](https://github.com/cdcavell/RCDS/issues/315), which pins the planning record and the explorer presentation.
 
-**Without installing anything.** The [archived finite examples](archived-finite-examples.md) (issue [#149](https://github.com/cdcavell/RCDS/issues/149)) show the exact *Reproducibility details* output of eight laboratory presets at tag `v0.0.0-alpha-5`, two for each of the four specimens that existed then (the RCDS-002 explorer came later and has no archived examples), with the snapshot, request paths and regeneration steps. `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` fails if the laboratory's output for any of those requests no longer equals the archived text (the engine version line excepted). The page is presentation only; it computes nothing. Whether to add a browser-executable laboratory (GitHub Codespaces or a Blazor WebAssembly build of the same C# engine) was assessed under issue [#150](https://github.com/cdcavell/RCDS/issues/150); see the [browser-executable laboratory assessment](browser-laboratory-assessment.md). That assessment added nothing. The later backlog [#382](https://github.com/cdcavell/RCDS/issues/382) prepares a [standalone browser client](#standalone-browser-client-issue-386) for local use, now with the [RCDS-007 calculator](#rcds-007-in-the-browser-client-issue-387). It is not deployed.
+**Without installing anything.** The [archived finite examples](archived-finite-examples.md) (issue [#149](https://github.com/cdcavell/RCDS/issues/149)) show the exact *Reproducibility details* output of eight laboratory presets at tag `v0.0.0-alpha-5`, two for each of the four specimens that existed then (the RCDS-002 explorer came later and has no archived examples), with the snapshot, request paths and regeneration steps. `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` fails if the laboratory's output for any of those requests no longer equals the archived text (the engine version line excepted). The page is presentation only; it computes nothing. Whether to add a browser-executable laboratory (GitHub Codespaces or a Blazor WebAssembly build of the same C# engine) was assessed under issue [#150](https://github.com/cdcavell/RCDS/issues/150); see the [browser-executable laboratory assessment](browser-laboratory-assessment.md). That assessment added nothing. The later backlog [#382](https://github.com/cdcavell/RCDS/issues/382) added a [standalone browser client](#standalone-browser-client-issue-386) with the [RCDS-007 calculator](#rcds-007-in-the-browser-client-issue-387). It is [supported for local use only](#two-supported-ways-to-run-rcds-007-and-closeout-record-issue-391) and not deployed, so building it still needs the SDK.
 
 **Run it locally.** The [project site laboratory guide](https://cdcavell.github.io/RCDS/#laboratory) is informational. GitHub Pages serves only static files and does not host the ASP.NET Core calculators. Public hosting remains a separate decision. From the repository root:
 
@@ -188,6 +188,117 @@ Tests: `tests/RCDS.Web.Tests/Laboratory/Rcds006InputParserTests.cs`, `Rcds006Lab
 
 Public hosting remains a separate decision; there is no public calculator URL.
 
+### Two supported ways to run RCDS-007 and closeout record (issue #391)
+
+RCDS-007 can be used in two ways on your own computer. Both use the same C# validation and engine. Neither is deployed, and neither is a proof or an independent review; review [#204](https://github.com/cdcavell/RCDS/issues/204) is still pending.
+
+| | MVC laboratory (`RCDS.Web`) | Browser client (`RCDS.WebAssembly`) |
+| --- | --- | --- |
+| Explorers | All: RCDS-001 to RCDS-007 and the RCDS-013 planning explorer | RCDS-007 only |
+| Where it calculates | In the ASP.NET Core application | In the browser |
+| To build and start it | The .NET SDK of `global.json` | The same SDK, and Python 3 for the preview script. No workload |
+| To use the running page | A browser. JavaScript is not needed | A current browser with JavaScript and WebAssembly. No .NET and no calculation server |
+| Checked in | Chromium and Firefox (RCDS-007) | Chromium, Firefox, Edge on Windows 11 and Chrome on one Android phone |
+| Start | `dotnet run --project src/RCDS.Web --launch-profile http` | Publish, then `python eng/laboratory/preview.py` |
+| Address | `http://localhost:5195/Laboratory` | `http://127.0.0.1:5196/RCDS/Laboratory/Rcds007/` |
+
+There is no public copy of the client, so someone has to build it or hand over the published files. The files need a web server, because the page does not work when opened as a file.
+
+**Clean build and start.** From the repository root of a new clone:
+
+```powershell
+dotnet restore RCDS.slnx --locked-mode
+dotnet build RCDS.slnx --configuration Release --no-restore -warnaserror
+dotnet test --solution RCDS.slnx --configuration Release --no-build
+dotnet publish src/RCDS.WebAssembly --configuration Release --no-restore --output artifacts/RCDS.WebAssembly
+python eng/laboratory/preview.py
+```
+
+For the MVC laboratory, the restore and the start command in the table are enough. Each application starts without the other. To reproduce a result, reuse the query of the record's request line on either page, with the build of the same commit. The browser checks are described under [#388](#automated-parity-with-mvc-issue-388), [#389](#accessibility-and-device-checks-issue-389) and [#390](#startup-edits-and-static-delivery-issue-390).
+
+**Troubleshooting.**
+
+| Symptom | What to do |
+| --- | --- |
+| The restore fails in locked mode | Use the SDK of `global.json` and an unmodified checkout. Do not regenerate the lock files to get past it |
+| Publishing suggests the `wasm-tools` workload | Ignore it. It is not needed |
+| The page stays on the loading message or reports a failure | Open it through the preview address, not as a file. Delete `artifacts/RCDS.WebAssembly`, publish again and reload. Until then, use the MVC page |
+| The preview or the application cannot use its port | Another copy is probably running. Stop it, or give the preview another `--port` |
+| `https://localhost:7209` is refused or not trusted | Use the `http` profile, or see [Run it locally](#interactive-laboratory-issue-93) |
+| `/` asks for a sign-in | Open `/Laboratory`, which needs none |
+| Many `RCDS.Web.Tests` fail on Linux with an inotify limit | Set `DOTNET_USE_POLLING_FILE_WATCHER=1` for the test run |
+
+#### Evidence
+
+Checked on 2026-12-27 from a new clone of [704139c](https://github.com/cdcavell/RCDS/commit/704139c744c9e05970b4e08396bf20ab9a7c9090) with an empty package cache. Linux x64 container, SDK 10.0.404, Python 3.13.18, Playwright 1.66.1, Chromium 161.0.8219.4 and Firefox 162.0.1.
+
+| Check | Result |
+| --- | --- |
+| Locked restore, then Release build with warnings as errors | Passed, 0 warnings. Lock files unchanged |
+| All .NET tests | 2,181 passed, 0 failed |
+| MVC started alone, `http` and `https` profiles | Started. With `http`, the landing page and all 30 explorer pages returned 200 without sign-in, and `/` leads to the sign-in page. With `https`, the landing page and the RCDS-007 page were checked |
+| Site tests and site build | 183 passed, 50 pages |
+| Client published and opened without MVC running, by preview and by `dotnet run` | The clock 2 result appeared in both browsers |
+| `parity.py` | 600 checks, 0 failed |
+| `accessibility.py --axe` in Chromium | 96 checks, 0 failed |
+| `delivery.py check` | 50 checks in each browser, 0 failed |
+| Client and its tests removed from a scratch copy | Locked restore and build passed; the other 2,063 tests passed |
+
+The speed measurement was not repeated. The figures below are those of #390.
+
+| Gate | State | Evidence |
+| --- | --- | --- |
+| MVC regression | Passed | The tests and page requests above; the baseline of [#383](#mvc-baseline-and-proposed-shared-boundary-issue-383) |
+| Exact parity | Passed in Chromium and Firefox | 71 fixed cases and 600 browser checks, [#388](#automated-parity-with-mvc-issue-388) |
+| Signed speech | Passed by the maintainer with Narrator and TalkBack at 1064a85. Later client changes touched only *Try again*. Speech settings were not recorded | [#389](#accessibility-and-device-checks-issue-389) |
+| Physical device, use | Passed by the maintainer on one Android phone | [#389](#accessibility-and-device-checks-issue-389) |
+| Physical device, speed | **Unverified** | Steps in [#390](#startup-edits-and-static-delivery-issue-390) |
+| Speed with gzip or Brotli | Passed on one computer: constrained median cold start 7.6 s and 6.4 s, target 10 s | [#390](#startup-edits-and-static-delivery-issue-390) |
+| Speed without compression | **Failed**: 14.9 s. The local preview does not compress, but it has no network delay | [#390](#startup-edits-and-static-delivery-issue-390) |
+| Delivery by a public host | **Unverified** | No host was tested |
+| Fallback | Passed, with one known limit below | [#390](#startup-edits-and-static-delivery-issue-390) |
+| Privacy | Passed locally: own origin only, no referrer, no request after an edit. The query stays in the address and the browser history | [#388](#automated-parity-with-mvc-issue-388), [#390](#startup-edits-and-static-delivery-issue-390) |
+| Dependency audit | No known vulnerable package reported by NuGet in any project. **The .NET runtime for the browser is outside this audit** | `dotnet list RCDS.slnx package --vulnerable --include-transitive` |
+
+**Open risks and known limits.**
+
+- The client contains the .NET browser runtime 10.0.15, the version of the pinned SDK. .NET 10.0.16 of 2026-12-08 is a [security release](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md). Whether its fixes affect this client was not assessed. Updating means raising `global.json`, `BrowserPackVersion` and the lock file together.
+- After a failed *Try again*, the button loses the keyboard focus. [#400](https://github.com/cdcavell/RCDS/pull/400) corrects this and was still open when this record was written.
+- Safari, iOS and the speed of the current client on Windows were not checked. The parity, accessibility and delivery scripts are run by hand and not in CI, so a later change can break what they check without a failing build.
+
+| Step | Pull request |
+| --- | --- |
+| [#383](https://github.com/cdcavell/RCDS/issues/383) MVC baseline | [#392](https://github.com/cdcavell/RCDS/pull/392) |
+| [#384](https://github.com/cdcavell/RCDS/issues/384) Shared validation | [#393](https://github.com/cdcavell/RCDS/pull/393) |
+| [#385](https://github.com/cdcavell/RCDS/issues/385) Shared RCDS-007 operation | [#394](https://github.com/cdcavell/RCDS/pull/394) |
+| [#386](https://github.com/cdcavell/RCDS/issues/386) Standalone client | [#395](https://github.com/cdcavell/RCDS/pull/395) |
+| [#387](https://github.com/cdcavell/RCDS/issues/387) RCDS-007 in the client | [#396](https://github.com/cdcavell/RCDS/pull/396) |
+| [#388](https://github.com/cdcavell/RCDS/issues/388) Parity | [#397](https://github.com/cdcavell/RCDS/pull/397) |
+| [#389](https://github.com/cdcavell/RCDS/issues/389) Accessibility and devices | [#398](https://github.com/cdcavell/RCDS/pull/398) |
+| [#390](https://github.com/cdcavell/RCDS/issues/390) Speed and delivery | [#399](https://github.com/cdcavell/RCDS/pull/399), follow-up [#400](https://github.com/cdcavell/RCDS/pull/400) |
+
+#### Recommendation
+
+Prepared by Anthropic Claude (AI): support the client for local use only. The local gates passed. A public trial is not recommended, because delivery by a public host and speed on a physical phone are unverified.
+
+#### Maintainer decision
+
+On 2026-12-27 the maintainer chose **local use only**, from four options: local use only, further correction first, deferral, or proposing a separate limited Pages trial. The browser client is supported on the user's own computer next to the MVC laboratory. The unverified checks above stay unverified.
+
+This decision authorizes no deployment, other explorer, workflow or release. Each needs a separate decision. The earlier decisions in the [assessment for #150](browser-laboratory-assessment.md) and in [#368](https://github.com/cdcavell/RCDS/issues/368), [#369](https://github.com/cdcavell/RCDS/issues/369) and [#370](https://github.com/cdcavell/RCDS/issues/370) stand as recorded. No investigation record, classification or review status changes.
+
+**When to withdraw the client.** Any of these is a reason to stop supporting it until it is corrected:
+
+- a result, error or record that differs from the MVC page or from the fixed cases;
+- a sign that a screen reader drops or doubles;
+- a form or result shown after a failed start, or no way back to the MVC instructions;
+- a request to another origin, or an input sent anywhere other than with the page address;
+- a known vulnerability that affects the client and cannot be updated.
+
+To withdraw it, mark it as unsupported here and in the README, or revert its projects. The MVC laboratory does not reference the client and stays available at the same addresses, as the check with the client removed shows.
+
+Prepared with AI assistance (Anthropic Claude) for [#391](https://github.com/cdcavell/RCDS/issues/391).
+
 ### MVC baseline and proposed shared boundary (issue #383)
 
 This inventory describes [main at 679e93a](https://github.com/cdcavell/RCDS/tree/679e93a4825d10e275ccd549ffb08783eb915add) before any extraction. [#382](https://github.com/cdcavell/RCDS/issues/382) proposes a second presentation of RCDS-007. The earlier assessment and studies #368–370 remain historical evidence. MVC remains the supported application. No browser client ships in this baseline.
@@ -291,7 +402,7 @@ Prepared with AI assistance (Anthropic Claude) for [#385](https://github.com/cdc
 
 ### Standalone browser client (issue #386)
 
-[#386](https://github.com/cdcavell/RCDS/issues/386) adds [`src/RCDS.WebAssembly`](../src/RCDS.WebAssembly/), a standalone Blazor WebAssembly project that builds to static files. This section covers the project, its build and its start page. The calculator followed in [#387](#rcds-007-in-the-browser-client-issue-387). The MVC laboratory stays the supported application, and nothing is deployed.
+[#386](https://github.com/cdcavell/RCDS/issues/386) adds [`src/RCDS.WebAssembly`](../src/RCDS.WebAssembly/), a standalone Blazor WebAssembly project that builds to static files. This section covers the project, its build and its start page. The calculator followed in [#387](#rcds-007-in-the-browser-client-issue-387). The MVC laboratory stays supported, and nothing is deployed. The client is supported for local use since the [decision of #391](#maintainer-decision).
 
 **Requirements.** The .NET SDK of `global.json` (10.0.404, or a later 10.0.4xx patch) and no workload. Publishing suggests the optional `wasm-tools` workload. It is not needed, and output built with it was not checked. The preview needs Python 3, with no packages.
 
