@@ -21,10 +21,16 @@
     ];
 
     const retryButton = document.getElementById('startup-retry');
+    const retryStatus = document.createElement('span');
+    retryStatus.setAttribute('role', 'status');
+    retryButton.after(retryStatus);
     const retry = async () => {
         retryButton.disabled = true;
+        retryStatus.textContent = ' Refreshing the browser client…';
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
         try {
-            const options = { cache: 'reload', signal: AbortSignal.timeout(10000) };
+            const options = { cache: 'reload', signal: controller.signal };
             await Promise.all(unchecked.map(async file => {
                 const response = await fetch(file, options);
                 if (!response.ok) throw new Error(`Could not refresh ${file}: HTTP ${response.status}`);
@@ -32,8 +38,12 @@
             }));
             window.location.reload();
         } catch (error) {
+            controller.abort();
             console.error('Could not refresh the RCDS browser client. Try again when the connection is available.', error);
+            retryStatus.textContent = ' Refresh failed. Check your connection and try again, or use the local application below.';
             retryButton.disabled = false;
+        } finally {
+            clearTimeout(timeout);
         }
     };
 

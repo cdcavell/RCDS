@@ -59,7 +59,11 @@ WATCH_STARTUP = r"""() => {
 }"""
 
 READ_STARTUP = r"""async name => {
-    while (!startupTimes[name]) await new Promise(resolve => setTimeout(resolve, 20));
+    const deadline = performance.now() + 30000;
+    while (!startupTimes[name]) {
+        if (performance.now() >= deadline) throw new Error('Missing startup milestone: ' + name);
+        await new Promise(resolve => setTimeout(resolve, 20));
+    }
     return startupTimes[name];
 }"""
 
@@ -130,9 +134,16 @@ class StaticServer(parity.PreviewServer):
 
 
 class Handler(preview.Handler):
+    # Windows may associate .dat with an installed application.
+    extensions_map = {**preview.Handler.extensions_map, ".dat": "application/octet-stream"}
     protocol_version = "HTTP/1.1"
     disable_nagle_algorithm = True
     server: StaticServer
+
+    def handle(self) -> None:
+        # A browser can cancel a keep-alive connection while the server awaits the next request.
+        with contextlib.suppress(ConnectionAbortedError, ConnectionResetError):
+            super().handle()
 
     def log_message(self, *arguments) -> None:
         pass
@@ -257,7 +268,8 @@ def check_log(server: StaticServer, requested: list[str]) -> list[str]:
     """No other host, no referrer, and the query only on the page itself."""
     found = [f"unexpected host: {url}" for url in requested if not url.startswith((server.origin + "/", "data:", "blob:"))]
     for entry in server.take_log():
-        if entry["referrer"]:
+        # The site home has its own policy. Exempt only requests from that page.
+        if entry["referrer"] and entry["referrer"] != server.origin + "/RCDS/":
             found.append(f"referrer {entry['referrer']} sent with {entry['path']}")
         if entry["query"] and entry["path"].rstrip("/") != "/" + preview.CLIENT_PATH.rstrip("/"):
             found.append(f"query sent with {entry['path']}")
@@ -313,13 +325,17 @@ def check_reuse(browser, server: StaticServer, name: str, checks: Checks) -> Non
         server.cache = cache
         context = browser.new_context()
         page = context.new_page()
+        requested: list[str] = []
+        page.on("request", lambda request: requested.append(request.url))
+        server.take_log()
         page.goto(server.address)
         ready(page)
-        server.take_log()
+        found = check_log(server, requested)
+        requested.clear()
         page.reload()
         ready(page)
-        again = [entry["path"] for entry in server.take_log() if entry["status"] == 200]
-        checks.add(name, "cache", f"reload with {cache} sends no file twice", again)
+        again = [entry["path"] for entry in server.log if entry["status"] == 200]
+        checks.add(name, "cache", f"reload with {cache} sends no file twice", again + found + check_log(server, requested))
         context.close()
     server.cache = REVALIDATE
 
@@ -370,6 +386,14 @@ def check_faults(browser, server: StaticServer, name: str, cases: Cases, checks:
             server.faults = faults
             page.goto(server.address + query)
             found += failed_view(page, message) if message else (ready(page) or cases.differences(page, "clock-2"))
+            if faults.get("_framework/dotnet.js") == "missing":
+                # Keep the fault for one retry. The same document must offer another attempt.
+                page.evaluate("window.retryMark = true")
+                page.locator(retry).click()
+                page.locator("#blazor-error-ui [role=status]", has_text="Refresh failed").wait_for()
+                found += parity.differences("same document", page.evaluate("window.retryMark === true"), True)
+                found += parity.differences("retry enabled", page.locator(retry).is_enabled(), True)
+                found += failed_view(page, message)
             server.faults = {}
             if message:
                 page.locator(retry).click() if retry else page.reload()
@@ -417,17 +441,14 @@ def run_checks(playwright, server: StaticServer, names: list[str], report: list[
         report.append(f"- {name} {browser.version}, RCDS.Core `{version}`")
         context = browser.new_context()
         page = context.new_page()
-        page.goto(server.address)
-        ready(page)
-        check_files(page, server, name, checks)
         requested: list[str] = []
         page.on("request", lambda request: requested.append(request.url))
         server.take_log()
+        page.goto(server.address)
+        ready(page)
+        check_files(page, server, name, checks)
         check_paths(page, server, name, cases, checks)
-        checks.add(name, "privacy", "own host only, no referrer, query only with the page", [
-            # The project site has its own referrer policy; this is about the client.
-            finding for finding in check_log(server, requested) if f"/{preview.CLIENT_PATH}" in finding
-        ])
+        checks.add(name, "privacy", "own host only, no client referrer, query only with the page", check_log(server, requested))
         context.close()
         check_reuse(browser, server, name, checks)
         check_faults(browser, server, name, cases, checks)
@@ -446,6 +467,13 @@ def run_checks(playwright, server: StaticServer, names: list[str], report: list[
 def one_context(browser, server: StaticServer, cases: Cases, limited: bool) -> dict:
     """One reader: cold start, then the other steps in the same context. Times in milliseconds."""
     context = browser.new_context()
+    try:
+        return measure_context(context, server, cases, limited)
+    finally:
+        context.close()
+
+
+def measure_context(context, server: StaticServer, cases: Cases, limited: bool) -> dict:
     context.set_default_timeout(90_000)
     page = context.new_page()
     page.add_init_script(f"({WATCH_STARTUP})()")
@@ -462,6 +490,8 @@ def one_context(browser, server: StaticServer, cases: Cases, limited: bool) -> d
     def loaded(phase: str, sign: str) -> None:
         ready(page)
         sample[phase] = page.evaluate(READ_STARTUP, sign)
+        if found := cases.differences(page, "initial" if phase == "cold" else "upper-bounds"):
+            raise RuntimeError("; ".join(found))
         entries = server.take_log()
         sample[phase + "Requests"] = len(entries)
         sample[phase + "Bytes"] = sum(entry["bytes"] for entry in entries)
@@ -487,8 +517,8 @@ def one_context(browser, server: StaticServer, cases: Cases, limited: bool) -> d
     sample["edit"], *sample["later"] = [submit(case_id) for case_id in EDITS]
     sample["invalid"] = submit("reading-17")
     sample["recovery"] = submit("target")
-    sample["editRequests"] = len(requested) + len(server.take_log())
-    context.close()
+    # The browser and server usually observe the same requests.
+    sample["editRequests"] = max(len(requested), len(server.take_log()))
     return sample
 
 
