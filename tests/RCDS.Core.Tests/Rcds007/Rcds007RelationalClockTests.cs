@@ -1,3 +1,4 @@
+using System.Globalization;
 using RCDS.Core.Rcds007;
 
 namespace RCDS.Core.Tests.Rcds007;
@@ -51,5 +52,22 @@ public sealed class Rcds007RelationalClockTests
     public void InvalidClock_IsRejected()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => Rcds007RelationalClock.Evaluate(1, 0, 5, 3));
+    }
+
+    [Fact]
+    public void NegativeFraction_UsesTheInvariantSignInEveryCulture()
+    {
+        CultureInfo original = CultureInfo.CurrentCulture;
+        var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+        culture.NumberFormat.NegativeSign = "\u2212";
+        try
+        {
+            CultureInfo.CurrentCulture = culture;
+            Assert.Equal("-1/2", new Rcds007Fraction(-1, 2).ToString());
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
     }
 }

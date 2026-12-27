@@ -139,6 +139,28 @@ public sealed class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApplication
         Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("1")]
+    [InlineData("-17")]
+    public async Task PaddedClockChoice_StaysSelectedEvenWhenAnotherFieldFails(string reading)
+    {
+        string path = $"/Laboratory/Rcds007?reading={reading}&zero=0&compare=5&clock=%202%20";
+        string body = await GetBodyAsync(path);
+
+        Assert.Contains("<option value=\"2\" selected", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("<option value=\"1\" selected", body, StringComparison.Ordinal);
+        if (reading == "1")
+        {
+            Assert.Contains("E(J<sub>1</sub>x | tau) = -1/2", body, StringComparison.Ordinal);
+            Assert.Contains("Request: " + path, body, StringComparison.Ordinal);
+        }
+        else
+        {
+            Assert.Contains("role=\"alert\"", body, StringComparison.Ordinal);
+            Assert.DoesNotContain("id=\"repro\"", body, StringComparison.Ordinal);
+        }
+    }
+
     private async Task<string> GetBodyAsync(string path)
     {
         using HttpResponseMessage response = await application.Client.GetAsync(path, TestContext.Current.CancellationToken);

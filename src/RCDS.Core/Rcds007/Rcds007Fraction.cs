@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace RCDS.Core.Rcds007;
 
 /// <summary>An exact reduced rational used by the bounded RCDS-007 specimen.</summary>
@@ -24,7 +26,9 @@ public readonly record struct Rcds007Fraction
     public int Denominator { get; }
 
     /// <inheritdoc />
-    public override string ToString() => Denominator == 1 ? Numerator.ToString(System.Globalization.CultureInfo.InvariantCulture) : $"{Numerator}/{Denominator}";
+    public override string ToString() => Denominator == 1
+        ? Numerator.ToString(CultureInfo.InvariantCulture)
+        : string.Create(CultureInfo.InvariantCulture, $"{Numerator}/{Denominator}");
 
     private static int GreatestCommonDivisor(int left, int right)
     {
