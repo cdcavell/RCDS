@@ -14,7 +14,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
-- Recorded the maintainer-approved [RCDS-015 C0 closeout](docs/rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452) (#452 under #448). The bounded candidate has elementary conditional recovery; no suitable target is selected. Retirement unregistered is the separate lifecycle outcome on acceptance on main; #450 and #451 were not started and existing review scopes remain unchanged. Prepared with OpenAI ChatGPT.
+- Recorded the maintainer-approved [RCDS-015 C0 closeout](docs/rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452) (#452 under #448). The bounded candidate has elementary conditional recovery; no suitable target is selected. Retirement without registration is a separate lifecycle decision, accepted by merging #454. #450 and #451 were not started, and existing review scopes are unchanged. Prepared with OpenAI ChatGPT, with review by Anthropic Claude.
 
 - Closed out RCDS-014 with the maintainer-approved [C0 disposition](docs/rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445) (#445 under #438): no bounded target is selected. Retirement without registration is a separate lifecycle decision, accepted by merging #447. #440 to #444 were not started, and existing review scopes are unchanged. Prepared with Anthropic Claude, with review by OpenAI ChatGPT, Microsoft Copilot and Meta AI.
 
