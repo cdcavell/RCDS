@@ -125,11 +125,13 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("Retired unregistered proposals", body, StringComparison.Ordinal);
         Assert.Contains("least worst-case alphabet size is three", body, StringComparison.Ordinal);
         Assert.Contains("exact one-deletion promise", body, StringComparison.Ordinal);
+        Assert.Contains("but only up to reversal", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {
             ("014", 445, "e2eb013740033cf7cdfeb2db9c9b46d1035d915b"),
-            ("015", 452, "eeed84a16ba9a00abf721df731cd176a79c5da86")
+            ("015", 452, "eeed84a16ba9a00abf721df731cd176a79c5da86"),
+            ("016", 460, "30b8cefea2da69187a7601e85d0195a1047e1322")
         })
         {
             Assert.Contains($"id=\"rcds-{number}-closeout\"", body, StringComparison.Ordinal);
