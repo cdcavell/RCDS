@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-28, for [#449](https://github.com/cdcavell/RCDS/issues/449) under [#448](https://github.com/cdcavell/RCDS/issues/448). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
+**C0 accepted by the maintainer on 2026-12-28.** See the [closeout](#closeout-c0-no-suitable-bounded-target-issue-452). The Phase 0A note below is preserved as the planning history, including its original recommendation. The lifecycle outcome takes effect on acceptance of the closeout on `main`.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed and has a positive answer, but that answer follows directly from degree bookkeeping under the supplied assumptions. It is a useful example of constrained local recovery, not a material remaining research question in this frozen model.
 
 ## Overlap
@@ -61,3 +63,42 @@ Prioritize existing independent review, particularly P2 of #89 or Phase 0D of #3
 Recommend proceeding directly to [#452](https://github.com/cdcavell/RCDS/issues/452) on separate instruction if the maintainer accepts C0; #450 and #451 remain unstarted. C0 and retirement without registration are distinct decisions. Neither is enacted by this note. No authoritative record, site, preprint, laboratory, register, research status, code, or previous investigation disposition is changed.
 
 Prepared with OpenAI ChatGPT assistance at the maintainer's request. Reviewed and adjusted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request in [PR #453](https://github.com/cdcavell/RCDS/pull/453): the complete-card step now rests on regularity, connectedness is recorded as unused, the path and triangle control is worded precisely, and the D4 link now also resolves on the site. After an AI-assisted review by Microsoft Copilot, posted on the same PR, the ledger formula was fixed so its table row renders, the unused order bound was recorded, and the attribution caveat was strengthened. After a further AI-assisted review by Meta AI, the non-complete branch now states its regularity step, simplicity is named as used, and the representatives and the scope of the overlap check are stated. An AI-assisted review by Grok (xAI) requested no changes. This is not independent human review.
+
+
+## Closeout: C0, no suitable bounded target (issue #452)
+
+**Decision date:** 2026-12-28. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on acceptance of this closeout:** retired unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+The maintainer explicitly accepted C0 and instructed work on [#452](https://github.com/cdcavell/RCDS/issues/452) and parent [#448](https://github.com/cdcavell/RCDS/issues/448), asking to close out RCDS-015 after successful build and testing. The evidence is the Phase 0A note in [PR #453](https://github.com/cdcavell/RCDS/pull/453), reviewed and corrected through commit [`2c1db52`](https://github.com/cdcavell/RCDS/commit/2c1db52a802a8fea1e88dfd4eefe69af141848dd). PR #453 merged on 2026-12-28 in [`114797d`](https://github.com/cdcavell/RCDS/commit/114797d2728084fa7505f4e8a4e34e4644e2104b), whose tree matches the reviewed head. The closeout now awaits acceptance on `main`. As with the [RCDS-014 closeout](rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445), retirement unregistered is the proposed reading of the separate instruction to close out the investigation, not a mathematical consequence of C0. Acceptance of this closeout on `main` records that lifecycle decision too. If the maintainer intends to retain the proposal instead, amend this entry before merge. Until then RCDS-015 remains proposed/unregistered.
+
+**In plain language.** Yes, in the one frozen model, each designated part determines the whole's unmarked graph type. The part preserves the connections among all surviving vertices. If the card is complete, the whole must be complete. Otherwise the card's largest degree gives the regular degree of the whole, and the vertices missing one connection identify the neighbors of the missing vertex. Adding that vertex and exactly those connections restores the whole up to isomorphism. The reader knows the common regular-graph class and that exactly one vertex is missing; the latter also determines the original order from the card's size. No instance-specific external answer is supplied.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Frozen candidate L15 | One connected simple undirected regular-graph family on 3–6 vertices, one unmarked vertex-deleted induced card, one whole-isomorphism-type target, one decoder across the family. See [frozen model and input ledger](#frozen-model-and-input-ledger). | Local definitions |
+| Recovery | The complete-card and degree-deficit branches in the [typing check](#typing-check-and-contribution-risk) establish the positive answer as a local planning argument. Isomorphisms of cards extend to the reconstructed graph. Simplicity, regularity, the lower order bound and the exact single-deletion promise are used; connectedness and the upper order bound are retained but unused by the argument. | Derived from local definitions; not a selected reproduction or formal proof obligation |
+| Nonconstant target and weakened-assumption control | The triangular prism and $K_{3,3}$ have the same order and degree but distinct card types (the prism retains a triangle); without regularity, the three-vertex path and triangle can give the same edge card. These are the Phase 0A controls, not execution of #450 or an exhaustive check of its controls. | Hand illustrations derived from local definitions |
+| Limit | The decoder recovers a type, not original identities, the original omitted vertex identity, a rooted whole, history or time. Arbitrary smaller parts, repeated deletions, internally represented observers and recursive self-definition are outside the model. The conditional recovery does not settle the stronger motivational question or establish anything physical. | Scope limitation |
+| Contribution and sources | The elementary rule leaves no identified material reproduction question in this bounded model. Standard graph reconstruction is an attribution risk, not an established citation. No external source search or audit was performed; #451 is unstarted, and no priority, novelty or source attribution is claimed. | Planning judgment; attribution unresolved |
+
+C0 is an administrative no-fit decision: it selects no target for reproduction or activation. It is not an impossibility theorem, a refutation of L15, or a claim that no stronger or different question could merit study. The positive example illustrates how a relational part can suffice given declared structural constraints, not how the whole or those constraints originate.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#449](https://github.com/cdcavell/RCDS/issues/449), 0A | Completed; PR #453 merged | Bounded overlap, input ledger and positive typing check |
+| [#450](https://github.com/cdcavell/RCDS/issues/450), 0B | Unstarted; close as not planned | Approved early stop at 0A |
+| [#451](https://github.com/cdcavell/RCDS/issues/451), 0C | Unstarted; close as not planned | No identified material attribution/reproduction question survives; source audit skipped |
+| [#452](https://github.com/cdcavell/RCDS/issues/452), 0D | Completed by this entry on acceptance on `main` | Explicit maintainer instruction |
+| [#448](https://github.com/cdcavell/RCDS/issues/448), parent | Completed on acceptance on `main` | Bounded planning acceptance met through the permitted early stop |
+
+After this closeout is accepted on `main`, close #448 and #452 as completed and #450 and #451 as not planned, with the closeout link. Do not describe unstarted work as completed. No formal activation, new proof obligations, register or investigation record, site navigation, preprint, laboratory, implementation, release, publication or independent-review gate is authorized. No further RCDS-015 work is planned.
+
+### Review priority and unchanged scope
+
+Public status was rechecked on 2026-12-28: [#89](https://github.com/cdcavell/RCDS/issues/89) remains open with three preparation comments, [#315](https://github.com/cdcavell/RCDS/issues/315) remains open without comments, and [#207](https://github.com/cdcavell/RCDS/issues/207) remains open without comments as their coordination issue. No public independent human report is recorded in the checked gates; private review submissions are not visible. The priority established in Phase 0A (especially #89 and #315) and all existing review scopes and previous investigation dispositions, including RCDS-014's C0 retirement unregistered, are unchanged. Any future proposal requires separate maintainer instruction.
+
+Prepared with OpenAI ChatGPT assistance at the maintainer's request. This is not independent human review.
