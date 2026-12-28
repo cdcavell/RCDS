@@ -410,7 +410,31 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 29, 2026-12-26", self.html)
+        self.assertIn("Revision 30, 2026-12-28", self.html)
+
+    def test_retired_proposals_are_separate_historical_summaries(self) -> None:
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        anchor = "20-retired-unregistered-proposals-rcds-014-and-015"
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
+        self.assertIn("six remain Planned", home)
+        for number, issue, commit in (("014", 445, "e2eb013740033cf7cdfeb2db9c9b46d1035d915b"),
+                                      ("015", 452, "eeed84a16ba9a00abf721df731cd176a79c5da86")):
+            closeout = f"closeout-c0-no-suitable-bounded-target-issue-{issue}"
+            card = home.split(f'id="rcds-{number}-closeout"', 1)[1].split("</div>", 1)[0]
+            self.assertIn("Retired unregistered", card)
+            self.assertIn(f"docs/rcds-{number}-overlap-check.html#{closeout}", card)
+            self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
+            self.assertIn(commit, section)
+            self.assertNotIn(f"RCDS-{number}", register)
+            self.assertFalse((self.out / f"docs/investigations/RCDS-{number}.html").exists())
+        self.assertIn("not impossibility theorems", section)
+        self.assertIn("not independently reviewed", home)
+        self.assertIn("least worst-case alphabet size is three", section)
+        self.assertIn("exact one-deletion promise", section)
+        assert_internal_links_resolve(self, self.out, "index.html")
+        assert_internal_links_resolve(self, self.out, "research-status.html")
 
     def test_rcds004_expansion_is_separate_from_the_finite_reproduction(self) -> None:
         anchor = "18-planning-summary-rcds-004-expansion"
