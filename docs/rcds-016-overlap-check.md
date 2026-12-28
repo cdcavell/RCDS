@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-28, for [#457](https://github.com/cdcavell/RCDS/issues/457) under [#456](https://github.com/cdcavell/RCDS/issues/456). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
+**Closed out on merge of [PR #462](https://github.com/cdcavell/RCDS/pull/462).** The maintainer accepted C0 on 2026-12-28; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-460). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed, and its answer follows at once from reversal of the two possible output tuples. A unique diameter path is determined by adjacency, but only up to reversal. The stated criterion never singles out one direction: either both directions are invariant or neither is. No material question is left for a hand-check.
 
 ## Frozen model and candidate
@@ -107,3 +109,53 @@ These reviews come before optional RCDS-016 work. No review scope changes and no
 If the maintainer accepts C0, the next step is the closeout [#460](https://github.com/cdcavell/RCDS/issues/460) on separate instruction, with [#458](https://github.com/cdcavell/RCDS/issues/458) and [#459](https://github.com/cdcavell/RCDS/issues/459) left unstarted. Whether RCDS-016 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed and clarified the selection-rule domain, provenance and scope. This is not independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #460)
+
+**Decision date:** 2026-12-28. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on acceptance of this closeout:** retired unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #461](https://github.com/cdcavell/RCDS/pull/461), the maintainer wrote “I accept C0” and asked for work on [#460](https://github.com/cdcavell/RCDS/issues/460) to close out RCDS-016. The evidence is the Phase 0A note above, reviewed through commit [`700980e`](https://github.com/cdcavell/RCDS/commit/700980e2db907ef52e08bf90d7147421872da2bb) and merged in [`8cf3cc8`](https://github.com/cdcavell/RCDS/commit/8cf3cc84becd293a2ff2c81b982e16969d5e9804) with an identical tree.
+
+**Retirement is a separate decision.** The maintainer did not mention retirement in words. “Retired unregistered” is how the instruction to close out is read here, following [RCDS-014](rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445) and [RCDS-015](rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452). It does not follow from C0. Merging [PR #462](https://github.com/cdcavell/RCDS/pull/462) accepts it. If the proposal should be kept instead, this entry is to be amended before merge; until then RCDS-016 remains proposed and unregistered.
+
+### Plain-language answer
+
+- **Is the path determined?** Yes, when a tree has exactly one longest path. Its connections fix which vertices lie on the path and which lie between which. When several paths tie for longest, the rule gives no output.
+- **Can the two ends be told apart?** Only if no symmetry of the tree swaps them. This is a condition; no particular tree was checked for it.
+- **Is one direction preferred?** Never by this criterion. If a symmetry swaps the ends, neither direction is invariant. Otherwise both are, equally. Choosing one needs a further convention, such as which end to prefer.
+- **Is this a process or time?** No. The model has no event, step, clock or history. A path is an arrangement, not something that happens.
+
+Being able to tell the ends apart is enough for *some* label-independent choice of direction. It is not enough to make that choice the *only* one.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied | Unmarked adjacency, trees on 4 to 7 vertices, ordinary isomorphism, and the criterion “greatest number of edges, and only if unique”. See the [input ledger](#input-ledger) | Local definitions |
+| Derived | Graph distance, the unique path when there is one, and the pair of opposite traversals | Derived from local definitions |
+| Count of invariant traversals | Zero or two, never one. See the [typing check](#typing-check) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Overlap | [RCDS-009](rcds-009-preliminary-definitions.md#typed-symmetry-and-provenance-tests-local-planning-criteria) already separates invariance and asymmetry from a preferred direction | Comparison of the linked passages only |
+| Sources | None searched or opened. L16 is probably elementary known material, but that is unchecked | Attribution unresolved; no novelty claimed |
+| Contribution | No material question remains in this bounded model | Planning judgment |
+
+C0 is an administrative decision that no suitable bounded target was found. It is not a theorem, a refutation of L16, or evidence for or against emergent time. Other structures or criteria might fix a direction; this work did not examine them.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#457](https://github.com/cdcavell/RCDS/issues/457), 0A | Completed; PR #461 merged | Overlap, input ledger and typing check |
+| [#458](https://github.com/cdcavell/RCDS/issues/458), 0B | Unstarted; close as not planned | Early stop at 0A; the hand controls were not run |
+| [#459](https://github.com/cdcavell/RCDS/issues/459), 0C | Unstarted; close as not planned | No attribution question survived that warrants the audit |
+| [#460](https://github.com/cdcavell/RCDS/issues/460), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#456](https://github.com/cdcavell/RCDS/issues/456), parent | Completed on merge | Planning acceptance met through the permitted early stop |
+
+Merging PR #462 closes #456 and #460 as completed. #458 and #459 are then closed separately as not planned, each with a link to this closeout.
+
+No target is selected and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. No further RCDS-016 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2026-12-28 and matches the [table above](#review-priority-and-next-step): #89, #204, #232 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
