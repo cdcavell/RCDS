@@ -18,6 +18,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added the RCDS-014 [overlap check and review priority note](docs/rcds-014-overlap-check.md) (#439 under #438). It recommends stopping with C0 and giving priority to existing independent review. Planning only; no target is selected. Prepared with Anthropic Claude.
+
 - Recorded the maintainer’s [F1 readiness decision](docs/software-laboratory.md#f1-readiness-decision-429) to request corrective work before reconsideration. Local MVC remains supported and deployment remains blocked (#429). Prepared with OpenAI Codex.
 
 - Documented [manual F1 trial controls and withdrawal](docs/software-laboratory.md#manual-f1-trial-and-withdrawal-428) and rehearsed package rollback offline. Azure execution remains blocked (#428). Prepared with OpenAI Codex.
