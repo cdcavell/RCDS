@@ -118,6 +118,28 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task LandingPage_ShowsRetiredProposalsAsReadOnlyCloseouts()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+
+        Assert.Contains("Retired unregistered proposals", body, StringComparison.Ordinal);
+        Assert.Contains("least worst-case alphabet size is three", body, StringComparison.Ordinal);
+        Assert.Contains("exact one-deletion promise", body, StringComparison.Ordinal);
+        Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
+        foreach ((string number, int issue, string commit) in new[]
+        {
+            ("014", 445, "e2eb013740033cf7cdfeb2db9c9b46d1035d915b"),
+            ("015", 452, "eeed84a16ba9a00abf721df731cd176a79c5da86")
+        })
+        {
+            Assert.Contains($"id=\"rcds-{number}-closeout\"", body, StringComparison.Ordinal);
+            Assert.Contains($"/Laboratory#rcds-{number}-closeout", body, StringComparison.Ordinal);
+            Assert.Contains($"blob/{commit}/docs/rcds-{number}-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-{issue}", body, StringComparison.Ordinal);
+            Assert.DoesNotContain($"/Laboratory/Rcds{number}", body, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
     public async Task LandingPage_ShowsRcds012PlanningAndRecordedControls()
     {
         string body = await GetBodyAsync("/Laboratory");

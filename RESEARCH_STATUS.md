@@ -236,6 +236,17 @@ The seven active investigations have **authoritative investigation records**. RC
 
 Each planning draft contains a proposed activation checklist or stopping gate. Activation requires a separate maintainer decision and record change. Those conditions are met for every active investigation that passed through the planning-draft workflow; RCDS-005's active record predates that workflow. They are not met for RCDS-008, RCDS-009, RCDS-010, RCDS-011, RCDS-012 or RCDS-013. The conceptual unity of RCDS-001 to RCDS-013 remains a motivation, not evidence.
 
+## Retired unregistered proposals
+
+This is a historical disposition list, not an extension of the investigation register. As of 2026-12-28, seven registered investigations are Active and six are Planned; the following two proposals were screened and retired without registration. Neither has an authoritative investigation record or independently reviewed finding.
+
+| Proposal | Disposition | Evidence and limits |
+| --- | --- | --- |
+| RCDS-014 — Limits of exact recovery after a finite order transformation | **Retired unregistered · C0, no suitable bounded target**; Phase 0A and closeout only; parent #438 and #445 completed | [Closeout at accepted commit](https://github.com/cdcavell/RCDS/blob/e2eb013740033cf7cdfeb2db9c9b46d1035d915b/docs/rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445). In the frozen three-element strict-order example, the final cover count is ambiguous. With unrestricted auxiliary information the least worst-case alphabet size is three; it separates target types that share a reading, not information recovered from the final order. The full source audit was not performed; a limited lookup supplied an attribution lead only. |
+| RCDS-015 — Intrinsic representation and internal structural reconstruction | **Retired unregistered · C0, no suitable bounded target**; Phase 0A and closeout only; parent #448 and #452 completed; #450–451 not planned | [Closeout at accepted commit](https://github.com/cdcavell/RCDS/blob/eeed84a16ba9a00abf721df731cd176a79c5da86/docs/rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452). In connected simple undirected regular graphs on three to six vertices, one unmarked induced vertex-deleted card determines the whole’s isomorphism type under the known regularity and exact one-deletion promise. A complete card gives a complete whole; otherwise the maximum card degree identifies the original degree and vertices missing one connection identify the new vertex’s neighbors. This does not recover original labels, arbitrary smaller parts, history or a self-inclusive observer. The source audit was not performed. |
+
+Both C0 decisions are administrative bounded no-fit decisions, not impossibility theorems. No targets, formal proof obligations, activation, research computations or review gates were added. RCDS-008–013 remain Planned, not retired; #89, #315 and #207 and all existing independent review scopes are unchanged. Prepared with OpenAI ChatGPT assistance.
+
 ## Candidate questions
 
 - Which categories and functors admit nontrivial reversible fixed-point constructions?
