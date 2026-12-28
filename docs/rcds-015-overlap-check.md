@@ -6,7 +6,7 @@ Phase 0A, 2026-12-28, for [#449](https://github.com/cdcavell/RCDS/issues/449) un
 
 ## Overlap
 
-| Earlier record | Difference from L15 |
+| Earlier record | Difference from L15 (stated under [Frozen model](#frozen-model-and-input-ledger)) |
 | --- | --- |
 | [RCDS-002, G4](investigations/RCDS-002.md#g4-terminality-theorem-21) and [G5 controls](investigations/RCDS-002.md#g5-controls) | The terminality argument and reversible fixed-point controls are not recovery from a proper induced subgraph. |
 | [RCDS-003, P5](investigations/RCDS-003.md#p5-the-cantor-pairing-fixed-point-on-the-natural-numbers) and [P6](investigations/RCDS-003.md#p6-no-canonical-fixed-point-under-definition-43) | Pairing fixed points and the absence of a canonical fixed point under the stated definition do not assert that each proper part recovers its whole. |
@@ -25,9 +25,9 @@ Let $\mathcal G$ contain all finite connected simple undirected regular graphs $
 
 | Available | Not available |
 | --- | --- |
-| Fixed family (including connectedness, simplicity, regularity and order bound); exactly one vertex has been deleted | Actual whole degree, missing adjacency, identities of original or omitted vertices, full graph type or target tag |
+| Fixed family (including connectedness, simplicity, regularity and order bound); exactly one vertex has been deleted | Actual whole degree as an input (the decoder derives it from the card), missing adjacency, identities of original or omitted vertices, full graph type or target tag |
 | One unmarked induced card: its vertex count and adjacency, and degrees or other isomorphism-invariant functions derived from them | Other cards, aggregation, root, index, history, event record or per-instance metadata |
-| Original order $n=|V(H_v)|+1$, inferred using the supplied one-deletion guarantee | Any independently supplied instance-specific size parameter |
+| Original order $n=\lvert V(H_v)\rvert+1$, inferred using the supplied one-deletion guarantee | Any independently supplied instance-specific size parameter |
 
 This is a literal induced subgraph furnished to a mathematical decoder. It is neither a physical observer nor an internally stored measurement report. It does not implement the stronger self-inclusive model excluded by RCDS-011. Only designated vertex-deleted parts are in scope, not all proper subgraphs, recursion or repeated deletion.
 
@@ -38,13 +38,13 @@ Write $d$ for the regular degree of the unknown whole. In its card, every remain
 - If the card is complete, all retained vertices have the same degree. Regularity therefore forces either all or none to be adjacent to the omitted vertex. None is impossible: the omitted vertex would have degree 0, while each of the $n-1\geq2$ retained vertices has degree $n-2\geq1$, so the whole would not be regular. The decoder adds a vertex adjacent to every retained vertex, giving the complete whole.
 - Otherwise the whole is not complete, so the omitted vertex has a retained nonneighbor. The maximum degree in the card is then $d$. The decoder adds one vertex adjacent to precisely the vertices whose card degree is one below this maximum; all other adjacencies are kept.
 
-These branches use only the card and the shared assumptions. Neither uses connectedness, which stays part of the frozen family but is not what makes recovery work; regularity, the lower bound $n\geq3$ and the one-deletion guarantee are. A card isomorphism preserves degrees and completeness, and extends to an isomorphism of the reconstructed graphs by matching the two new vertices. Hence equal card types have a common reconstruction, and the rule is a single well-defined decoder on attained types. No labels or copied answer are needed.
+These branches use only the card and the shared assumptions. Neither uses connectedness, which stays part of the frozen family but is not what makes recovery work; regularity, the lower bound $n\geq3$ and the one-deletion guarantee are. The bound $n\leq6$ is likewise unused: the same argument applies for every $n\geq3$. A card isomorphism preserves degrees and completeness, and extends to an isomorphism of the reconstructed graphs by matching the two new vertices. Hence equal card types have a common reconstruction, and the rule is a single well-defined decoder on attained types. No labels or copied answer are needed.
 
 The target is nonconstant even with order and degree fixed: the triangular prism and $K_{3,3}$ are both connected cubic graphs on six vertices, but only the prism has triangles. Removing any vertex of the prism retains the opposite triangle; removing any vertex of $K_{3,3}$ gives the triangle-free $K_{2,3}$. Thus the available adjacency distinguishes these whole types; order and degree alone do not. Regularity is consequential: without it the three-vertex path would be admitted, and deleting a leaf from that path or any vertex from the triangle, which is in the family, yields the same single edge.
 
 This is a local definition-based planning argument, not a selected reproduction or the full hand-check of #450. It answers the narrow candidate positively without identifying original vertex identities, a rooted whole, a universal fixed point, a history or a recursive process. Recovery is conditional on the family and exact deletion guarantee; it is not unconditional self-knowledge. The completion uses no new information beyond that input.
 
-Single-card reconstruction of a regular graph may be standard graph-reconstruction material. No external source audit has been performed, no novelty or priority is asserted, and no formal proof obligations have been opened. Within the frozen family the rule already determines the entire answer; a larger enumeration or separate proof programme would add no identified material question. This is why C0 is recommended, not because recovery fails.
+Single-card reconstruction of a regular graph is likely standard graph-reconstruction material; this is an expectation, not a checked attribution. No external source audit has been performed, no novelty or priority is asserted, and no formal proof obligations have been opened. Within the frozen family the rule already determines the entire answer; a larger enumeration or separate proof programme would add no identified material question. This is why C0 is recommended, not because recovery fails.
 
 ## Review priority and next step
 
@@ -60,4 +60,4 @@ Prioritize existing independent review, particularly P2 of #89 or Phase 0D of #3
 
 Recommend proceeding directly to [#452](https://github.com/cdcavell/RCDS/issues/452) on separate instruction if the maintainer accepts C0; #450 and #451 remain unstarted. C0 and retirement without registration are distinct decisions. Neither is enacted by this note. No authoritative record, site, preprint, laboratory, register, research status, code, or previous investigation disposition is changed.
 
-Prepared with OpenAI ChatGPT assistance at the maintainer's request. Reviewed and adjusted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request in [PR #453](https://github.com/cdcavell/RCDS/pull/453): the complete-card step now rests on regularity, connectedness is recorded as unused, the path and triangle control is worded precisely, and the D4 link now also resolves on the site. This is not independent human review.
+Prepared with OpenAI ChatGPT assistance at the maintainer's request. Reviewed and adjusted with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request in [PR #453](https://github.com/cdcavell/RCDS/pull/453): the complete-card step now rests on regularity, connectedness is recorded as unused, the path and triangle control is worded precisely, and the D4 link now also resolves on the site. After an AI-assisted review by Microsoft Copilot, posted on the same PR, the ledger formula was fixed so its table row renders, the unused order bound was recorded, and the attribution caveat was strengthened. This is not independent human review.

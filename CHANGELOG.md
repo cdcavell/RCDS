@@ -20,7 +20,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
-- Added the RCDS-015 [overlap check and single-card model freeze](docs/rcds-015-overlap-check.md) (#449 under #448). The proposed recovery is conditional on the regular-graph family and exact deletion guarantee; C0 is recommended but not enacted. Planning only; no target is selected or activated. Prepared with OpenAI ChatGPT, with review by Anthropic Claude.
+- Added the RCDS-015 [overlap check and single-card model freeze](docs/rcds-015-overlap-check.md) (#449 under #448). The proposed recovery is conditional on the regular-graph family and exact deletion guarantee; C0 is recommended but not enacted. Planning only; no target is selected or activated. Prepared with OpenAI ChatGPT, with review by Anthropic Claude and Microsoft Copilot.
 
 - Added the RCDS-014 [overlap check and review priority note](docs/rcds-014-overlap-check.md) (#439 under #438). It recommends stopping with C0, notes the likely zero-error side-information precedent, and gives priority to existing independent review. Planning only; no target is selected. Prepared with Anthropic Claude, with review by OpenAI ChatGPT, Grok and Meta AI.
 
