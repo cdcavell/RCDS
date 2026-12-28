@@ -24,7 +24,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
-- Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 31 with the RCDS-016 closeout. It joins RCDS-014 and RCDS-015 as a retired unregistered proposal; summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
+- Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 31 with the RCDS-016 closeout. It joins RCDS-014 and RCDS-015 as a retired unregistered proposal; summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude, with review by OpenAI ChatGPT.
 
 - Added the RCDS-016 [overlap check and undirected-tree typing note](docs/rcds-016-overlap-check.md) (#457 under #456). A unique diameter path is fixed only up to reversal, and the stated criterion never singles out one direction; C0 is recommended but not enacted. Planning only; no target is selected or activated. Prepared with Anthropic Claude, with review by OpenAI ChatGPT.
 

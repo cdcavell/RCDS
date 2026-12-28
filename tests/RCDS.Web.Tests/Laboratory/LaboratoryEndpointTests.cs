@@ -126,6 +126,8 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("least worst-case alphabet size is three", body, StringComparison.Ordinal);
         Assert.Contains("exact one-deletion promise", body, StringComparison.Ordinal);
         Assert.Contains("but only up to reversal", body, StringComparison.Ordinal);
+        Assert.Contains("no choice of direction can respect every symmetry of the unmarked tree", body, StringComparison.Ordinal);
+        Assert.Contains("If both are invariant, selecting one requires a further convention", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {

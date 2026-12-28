@@ -739,7 +739,7 @@ In connected simple undirected regular graphs on three to six vertices, one unma
 
 RCDS-016 is not an active or Planned investigation. It asked whether undirected structure alone can fix a sequence, without supplying time. It ended after Phase 0A and closeout with the maintainer-approved **C0, no suitable bounded target** decision and separate retirement without registration. The following summary reports the recorded elementary planning argument only.
 
-In finite simple undirected trees on four to seven vertices, connections alone fix a longest path when exactly one exists, but only up to reversal; when several tie, the rule gives no output. The criterion never singles out one direction: either no directed traversal of the path is unchanged by every symmetry of the tree, or both are. Choosing one needs a further convention. The model has no event, step, clock or history, so this says nothing about time. No external source was searched or opened, and the planned hand controls were not run.
+In finite simple undirected trees on four to seven vertices, connections alone fix a longest path when exactly one exists, but only up to reversal; when several tie, the rule gives no output. The criterion never singles out one direction: either no directed traversal of the path is unchanged by every symmetry of the tree, or both are. If neither traversal is invariant, no choice of direction can respect every symmetry of the unmarked tree. If both are invariant, selecting one requires a further convention. The model has no event, step, clock or history, so this says nothing about time. No external source was searched or opened, and the planned hand controls were not run.
 
 The reason is short. A symmetry of the tree must send a unique longest path to itself, so it either fixes every vertex on the path or reverses the path. If some symmetry reverses it, neither direction is unchanged by all symmetries; if none does, both directions are. The count is therefore zero or two, never one. When the count is two, the ends of the path can be told apart, which allows a label-independent choice of direction but does not make either choice the only one.
 
@@ -912,4 +912,4 @@ Revision 29 was drafted with Anthropic Claude assistance and clarified with Open
 
 Revision 30 was drafted with OpenAI ChatGPT assistance at the maintainer's request from the accepted closeout records. No new research, source verification or independent review was performed.
 
-Revision 31 was drafted with Anthropic Claude assistance at the maintainer's request from the accepted RCDS-016 closeout. No source was newly checked for it, no research computation was run, and it is not independent review.
+Revision 31 was drafted with Anthropic Claude assistance at the maintainer's request from the accepted RCDS-016 closeout and reviewed with OpenAI ChatGPT assistance. No source was newly checked for it, no research computation was run, and it is not independent review.

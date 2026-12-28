@@ -452,6 +452,8 @@ class LivingPreprintTests(unittest.TestCase):
         for text in (card, section, retired):
             self.assertIn("only up to reversal", text)
             self.assertIn("No external source was searched or opened", text)
+            self.assertIn("no choice of direction can respect every symmetry of the unmarked tree", text)
+            self.assertIn("If both are invariant, selecting one requires a further convention", text)
         for text in (section, retired):
             self.assertIn("30b8cefea2da69187a7601e85d0195a1047e1322", text)
         self.assertIn("not an impossibility theorem", section)
