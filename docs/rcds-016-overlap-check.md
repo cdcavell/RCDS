@@ -2,7 +2,7 @@
 
 Phase 0A, 2026-12-28, for [#457](https://github.com/cdcavell/RCDS/issues/457) under [#456](https://github.com/cdcavell/RCDS/issues/456). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
-**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed, and its answer follows at once from a two-element symmetry. A unique diameter path is determined by adjacency, but only up to reversal. The stated criterion never singles out one direction: either both directions are invariant or neither is. No material question is left for a hand-check.
+**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed, and its answer follows at once from reversal of the two possible output tuples. A unique diameter path is determined by adjacency, but only up to reversal. The stated criterion never singles out one direction: either both directions are invariant or neither is. No material question is left for a hand-check.
 
 ## Frozen model and candidate
 
@@ -33,7 +33,7 @@ Comparing path lengths uses the order of the integers. It is a static comparison
 
 *The path is determined.* An automorphism preserves path lengths, so it permutes $D(T)$. If $P$ is the only element, every automorphism maps $P$ to itself.
 
-*Two possible actions.* An isomorphism of a path to itself is either the identity or the reversal. So each automorphism $\varphi$ gives $\varphi(p)=p$ or $\varphi(p)=\bar p$, and the second happens exactly when $\varphi$ exchanges the endpoints. This proves the first sentence of L16.
+*Two possible actions.* An isomorphism of a path to itself is either the identity or the reversal. Indeed, once the image of an endpoint is fixed, its successive neighbors along the path are forced. So each automorphism $\varphi$ gives $\varphi(p)=p$ or $\varphi(p)=\bar p$, and the second happens exactly when $\varphi$ exchanges the endpoints. This proves the first sentence of L16.
 
 *The count is zero or two, never one.* If $\varphi(p)=p$, then $\varphi(\bar p)=\bar p$, and conversely.
 
@@ -42,9 +42,9 @@ Comparing path lengths uses the order of the integers. It is a static comparison
 | Some automorphism exchanges the endpoints | 0 | No direction respects the symmetry |
 | No automorphism exchanges the endpoints | 2 | Both directions respect it equally |
 
-*Invariant tuple versus rule across the family.* A rule $s$ that picks a traversal for each tree must satisfy $s(T')=h(s(T))$ for every isomorphism $h:T\to T'$, so that it cannot depend on labels. On one isomorphism class there is no such rule in the first case. In the second there are exactly two: choose either traversal on one representative and carry it along isomorphisms. The result is well defined because automorphisms fix the chosen tuple. So such a rule can exist without being forced, and swapping the choice gives an equally valid rule.
+*Invariant tuple versus rule across the family.* A rule $s$ on an isomorphism-closed domain of trees with unique diameter paths, if it picks a traversal for every tree in that domain, must satisfy $s(T')=h(s(T))$ for every isomorphism $h:T\to T'$, so that it cannot depend on labels. On one isomorphism class there is no such rule in the first case. In the second there are exactly two: choose either traversal on one representative and carry it along isomorphisms. The result is well defined because automorphisms fix the chosen tuple. So such a rule can exist without being forced, and swapping the choice gives an equally valid rule. The selector is necessarily partial wherever the frozen unique-path rule has no output or an endpoint-exchanging automorphism prevents an invariant traversal.
 
-The argument uses only that $P$ is unique and has at least one edge. The size bound plays no other part, so moving to another tree in the family cannot produce a count of one. Which trees fall in which case was not examined; that belongs to the controls of #458, and the recommendation does not depend on it.
+The argument uses only that $P$ is unique and has at least one edge. The size bound plays no other part, so moving to another tree in the family cannot produce a count of one. No classification of the trees by these cases was attempted; that belongs to the controls of #458, and the recommendation does not depend on it.
 
 ## What would count as a structurally determined direction
 
@@ -57,7 +57,7 @@ For this model, a direction is structurally determined only if the supplied inpu
 | Unique direction under the criterion | Never. The criterion treats a path and its reverse alike |
 | Actual succession or time | Not in the model. No state, event, step or clock is present |
 
-An asymmetric tree may let its endpoints be told apart from adjacency alone. That gives a *difference* between the ends, not a *start*. “Nearer to the branch first”, “farther first”, an order on canonical codes and a named endpoint are all supplied conventions, even when the features they compare are derived. Each selects one of two equally valid rules.
+An asymmetric tree may let its endpoints be told apart from adjacency alone. That gives a *difference* between the ends, not a *start*. Where adjacency distinguishes the endpoints, a preference such as “nearer to a uniquely distinguished branch first” versus “farther first” (when the distances differ) can define an equivariant selection on the applicable domain. An order on distinguishing canonical codes similarly needs a declared comparison. These are additional selection conventions, not consequences of the frozen criterion. A named endpoint instead supplies extra marked data and is excluded; it need not define an equivariant rule on the original unmarked trees.
 
 This is a statement about one criterion. It is not a claim that no structural rule of any kind could determine a direction.
 
@@ -80,11 +80,11 @@ This is a statement about one criterion. It is not a claim that no structural ru
 
 ## Contribution risk and recommendation
 
-The candidate reduces to a two-element symmetry acting on a pair. The local argument above, derived from the definitions, settles both parts of it. What remains is one of the following, and none justifies Phase 0B:
+The candidate reduces to a reversal involution on the two output tuples; the induced automorphism action is either trivial or exchanges the pair. The local argument above settles both parts of it by unfolding the definitions. It is a planning consequence, not a source-attributed reproduction or a research proof obligation; no outside theorem is used. What remains is one of the following, and none justifies Phase 0B:
 
 - sorting the trees on 4 to 7 vertices into the two cases, which is bookkeeping;
 - choosing between the two directions, which is a convention;
-- adding a criterion that tells a path from its reverse, which would be a new model.
+- adding a criterion that tells a path from its reverse, which would change the frozen selection rule (and would require a separate decision even if the tree family were retained).
 
 The model is not ill typed or blocked, so Revise/defer does not fit. C0 would record that this bounded target is unsuitable. It would not say that L16 is false, that sequence cannot arise from structure, or anything about time.
 
@@ -106,4 +106,4 @@ These reviews come before optional RCDS-016 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#460](https://github.com/cdcavell/RCDS/issues/460) on separate instruction, with [#458](https://github.com/cdcavell/RCDS/issues/458) and [#459](https://github.com/cdcavell/RCDS/issues/459) left unstarted. Whether RCDS-016 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed and clarified the selection-rule domain, provenance and scope. This is not independent human review.
