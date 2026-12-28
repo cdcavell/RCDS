@@ -6,6 +6,8 @@ Dated 2026-12-28, for [#439](https://github.com/cdcavell/RCDS/issues/439) under 
 
 **Recommendation: stop here with C0, no suitable bounded target.** The proposed lemma L adds one count to what earlier phases already argue, and the count supplies no material reason to pursue this bounded target. The decision is the maintainer's.
 
+**Lemma L, as screened.** For a nonempty finite history class with reading map $B$ and target map $T$, let $m$ be the least size of an alphabet for an auxiliary map $E$, allowed to depend on the full history, such that $T$ is a function of $(B,E)$. Then $m=\max_b\lvert T(B^{-1}(b))\rvert$ over the attained readings $b$: the largest number of distinct target values sharing one reading.
+
 ## Overlap
 
 | Part of #438 | Already recorded |
@@ -17,7 +19,9 @@ Dated 2026-12-28, for [#439](https://github.com/cdcavell/RCDS/issues/439) under 
 
 The [RCDS-006 reproduction](investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel) (#82) bounds how many linear observations are needed, not how many values one extra datum must take. It does not contain L.
 
-**One distinction.** The passages above do not state the minimum number of auxiliary values, $m$, for a general finite target. This is a statement about those passages, not a claim of novelty; no literature was searched.
+**One distinction.** The passages above do not state $m$. This is a statement about those passages, not a claim of novelty. L appears to be a special case of the zero-error side-information problem of Witsenhausen, “The zero-error side information problem and chromatic numbers”, *IEEE Trans. Inf. Theory* 22(5), 1976, pp. 592–593. There the least number of codewords is the chromatic number of a graph that joins source values the decoder could confuse. Take the pair $(B,T)$ as the source and $B$ as the side information. Two pairs are then confusable exactly when they share a reading and differ in the target, so the graph is a disjoint union of complete graphs, and its chromatic number is the largest group size.
+
+**What was checked.** The pages match the [Crossref record](https://doi.org/10.1109/TIT.1976.1055607). The result is described here from a later paper, Tripathy and Ramamoorthy, [arXiv:1805.03730v1](https://arxiv.org/abs/1805.03730v1), §I, p. 1. Witsenhausen's paper was not opened, so no bibliography entry is added. This was one lookup, not a literature survey or the attribution gate of #442.
 
 **Why it is not material.** In #438's finite history class, over one reading $b$, a sufficient $E$ needs distinct values for distinct target values. Numbering the targets separately over each attainable $b$ and reusing a common alphabet of size $m$ attains the largest such count. This assumes that the auxiliary map may use the full history, including the reading and target. It does not establish that $E$ is accessible from the final state: a function of the reading alone cannot separate a collision. The minimum is a worst-case alphabet cardinality, not an entropy or an assertion of information creation. This is a planning argument **derived from local definitions**, not a selected reproduction or a literature-status claim.
 
@@ -29,7 +33,7 @@ For the fixed specimen, every genuine deletion is equivalent by renaming its tok
 | 1 | One pair, common minimum, common maximum | 3 |
 | 2 | Common minimum, common maximum, total | 3 |
 
-So $m=3$ under the unrestricted auxiliary-map assumption, with an explicit ambiguity at cover count 1 or 2. This local count supports the C0 recommendation; it is read off the earlier table and is not a separate execution of #441.
+So $m=3$ under the unrestricted auxiliary-map assumption. Every final cover count is ambiguous; the maximum of three start types occurs at counts 1 and 2. This local count supports the C0 recommendation; it is read off the earlier table and is not a separate execution of #441.
 
 ## Review status and priority
 
