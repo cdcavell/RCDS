@@ -22,6 +22,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added the RCDS-016 [overlap check and undirected-tree typing note](docs/rcds-016-overlap-check.md) (#457 under #456). A unique diameter path is fixed only up to reversal, and the stated criterion never singles out one direction; C0 is recommended but not enacted. Planning only; no target is selected or activated. Prepared with Anthropic Claude.
+
 - Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 30 with the RCDS-014 and RCDS-015 closeouts. Retired unregistered proposals are separate from the seven Active and six Planned investigations; summaries only, no new calculator, activation or review gate. Prepared with OpenAI ChatGPT.
 
 - Added the RCDS-015 [overlap check and single-card model freeze](docs/rcds-015-overlap-check.md) (#449 under #448). The proposed recovery is conditional on the regular-graph family and exact deletion guarantee; C0 is recommended but not enacted. Planning only; no target is selected or activated. Prepared with OpenAI ChatGPT, with review by Anthropic Claude, Microsoft Copilot, Grok and Meta AI.
