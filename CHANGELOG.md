@@ -14,7 +14,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
-- Closed out RCDS-014 with the maintainer-approved [C0 disposition](docs/rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445) (#445 under #438): no bounded target is selected and RCDS-014 is retired unregistered. #440 to #444 were not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
+- Closed out RCDS-014 with the maintainer-approved [C0 disposition](docs/rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445) (#445 under #438): no bounded target is selected. The closeout records retirement without registration as a separate lifecycle decision for maintainer acceptance on merge of #447. #440 to #444 were not started, and existing review scopes are unchanged. Prepared with Anthropic Claude and reviewed with OpenAI ChatGPT.
 
 - Closed out the [RCDS-007 Pages proposal](docs/software-laboratory.md#pages-trial-closeout-issue-411) after the maintainer deferred the trial (#409, #411). No public calculator or probe was deployed. At closeout both local options were supported. The later retirement above supersedes standalone support. Prepared with OpenAI Codex.
 
