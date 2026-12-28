@@ -4,6 +4,8 @@ This Phase 0A note compares the proposed RCDS-014 lemma with earlier RCDS work a
 
 Dated 2026-12-28, for [#439](https://github.com/cdcavell/RCDS/issues/439) under parent [#438](https://github.com/cdcavell/RCDS/issues/438). **Lifecycle:** proposed in #438 only. RCDS-014 is not in the register, and this note adds no register, research-status, navigation or homepage entry. **Review:** not independently reviewed. Nothing is selected or activated.
 
+**Closed out 2026-12-28.** The maintainer approved C0; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-445). The text between this line and that section is the Phase 0A note as merged and is kept as history.
+
 **Recommendation: stop here with C0, no suitable bounded target.** The proposed lemma L adds one count to what earlier phases already argue, and the count supplies no material reason to pursue this bounded target. C0 covers only the unrestricted lemma and specimen stated below. The decision is the maintainer's.
 
 **Lemma L, as screened.** Let $H$ be a nonempty finite set of histories, with a reading $B:H\to Y$ and a target $T:H\to Z$. Consider auxiliary maps $E:H\to A$ into a finite alphabet for which some decoder $D$ gives $T=D\circ(B,E)$. The least possible size of $A$ is $m=\max_b\lvert T(B^{-1}(b))\rvert$ over the attained readings $b$: the largest number of target values sharing one reading.
@@ -61,3 +63,42 @@ If the maintainer agrees, go to the closeout [#445](https://github.com/cdcavell/
 This note identifies no such gap, so it suggests the first. C0 would not show that recovery is impossible, or that L is false or new.
 
 Prepared with AI assistance (Anthropic Claude), with clarification and review by OpenAI ChatGPT and review comments prepared with Grok and Meta AI, at the maintainer's request. None of this is independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #445)
+
+**Decision date:** 2026-12-28. **Lifecycle:** retired unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+Christopher D. Cavell approved the **C0** disposition after [PR #446](https://github.com/cdcavell/RCDS/pull/446) merged at commit [d53ccae](https://github.com/cdcavell/RCDS/blob/d53ccae77b60dacd9d82209e60775f59db5b5a06/docs/rcds-014-overlap-check.md), and gave the instruction to “close out RCDS-014” under [#445](https://github.com/cdcavell/RCDS/issues/445). C0 was approved in those terms. The lifecycle outcome was not named: “retired unregistered” is the reading of “close out” drafted here, following the suggestion under [Next step](#next-step). It takes effect only if the maintainer accepts this entry.
+
+**In plain language.** The question was how much extra information is needed to recover a fact about a starting structure from an incomplete reading of the final one. The extra information must tell apart every possible answer that the reading leaves open, so the number of values it needs is the largest number of answers sharing one reading. In the three-element example that number is three. This is a short count on top of what RCDS had already recorded, so there is no reason to pursue it as a separate target.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Model and target | Strict partial orders on three elements, zero or one deletion of a covering pair without closure; $B$ is the final cover count and $T$ the isomorphism type of the start. As stated in #438 and screened above; #440 did not verify or freeze it | Local definitions |
+| Ambiguity | Final cover count 1 fits three start types: one pair with nothing deleted, or a common minimum or common maximum with one pair deleted. Counts 0 and 2 also leave more than one type. So $B$ alone does not recover $T$ | Hand count, derived from local definitions |
+| Additional data | An unrestricted $E$ with three values suffices and two do not. One such $E$ numbers the possible start types within each count, so it supplies the missing answer instead of finding it in the final order. Whether any accessible $E$ does the same was not examined | Derived from local definitions |
+| Lemma L | Supported above by a short planning argument for finite histories and unrestricted $E$. Not written up as a formal proof, not a selected reproduction and not independently reviewed | Derived from local definitions |
+| Value beyond earlier work | The separation criterion is already in [RCDS-012 Phase 0C](rcds-012-preliminary-definitions.md#what-an-extra-datum-is) (#283). [RCDS-013 Phase E5](rcds-013-expansion-preliminary-definitions.md#five-questions-and-how-they-are-related) (#324) and [RCDS-006 Phase D](rcds-006-expansion-preliminary-definitions.md#the-four-readings-by-hand) (#376) cover the related readings and deletions. Only the count $m$ is added, and it is judged not material | Planning judgment |
+| Sources | The source audit of #442 was **not performed**. Witsenhausen (1976) is a likely precedent known here only through a later paper. No originality is claimed | Source gap, left open |
+
+The useful negative evidence is the ambiguity in this one model. C0 is separate: it is an administrative decision that no bounded target is selected. It does not show that recovery is impossible in general, that L is false or new, or that no restricted version is worth studying.
+
+### Phases
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#439](https://github.com/cdcavell/RCDS/issues/439), 0A | Completed | Merged in PR #446 |
+| [#440](https://github.com/cdcavell/RCDS/issues/440), 0B | Unstarted | Early stop at 0A |
+| [#441](https://github.com/cdcavell/RCDS/issues/441), 0C | Unstarted | Early stop at 0A. The count above supports the recommendation and does not execute this phase |
+| [#442](https://github.com/cdcavell/RCDS/issues/442), 0D | Unstarted | Needed a specific material basis after #441; none was identified |
+| [#443](https://github.com/cdcavell/RCDS/issues/443), 0E | Inapplicable | Needed selection in #442 and a separate activation |
+| [#444](https://github.com/cdcavell/RCDS/issues/444), 0F | Inapplicable | No computation is needed for five finite types, and no code was authorized |
+| [#445](https://github.com/cdcavell/RCDS/issues/445), 0G | Completed by this entry on merge | Maintainer instruction |
+
+### What stays the same
+
+RCDS-014 gets no register entry, investigation record, preprint section, laboratory page or review gate. Earlier RCDS results and dispositions are unchanged. As checked on 2026-12-28, #89, #315 and #207 remain open with no independent human review found, and their scopes and the priority given above are unchanged. No further RCDS-014 work is recommended. A later question about a restricted, accessible $E$ would need its own proposal and a separate maintainer decision.
+
+This closeout was prepared with AI assistance (Anthropic Claude) at the maintainer's request. It is not independent human review.
