@@ -1211,14 +1211,14 @@ No phase was skipped or deferred, and no early stop was used.
 
 | Item | Answer |
 | --- | --- |
-| Every substantive sentence has a pinned locator, assumptions, classification, review status and restriction | **Partially met; explicit maintainer acceptance of the exception is pending.** The [traceability matrix](#traceability-matrix) and the tables of S1 to S3 carry these. The plain-language text and the public summaries point back to them instead. Source locators are carried forward and were not checked again |
+| Every substantive sentence has a pinned locator, assumptions, classification, review status and restriction | **Accepted with an explicit maintainer exception on 2026-12-29.** Row-level traceability is approved in place of the literal sentence-level criterion throughout the historical synthesis. The [traceability matrix](#traceability-matrix) and the tables of S1 to S3 carry these. The plain-language text and the public summaries point back to them instead. Source locators are carried forward and were not checked again |
 | Common vocabulary is only a comparison device, and each connection is classified | Met: [S1](#purported-correspondences) and the matrix |
 | Positive and negative examples preserved, with missing data and alternative explanations | Met: S2, S3 and the [gap register](#gap-register) |
 | Dispositions and review scopes unchanged; nothing promoted or selected | Met: see [below](#reviews-that-stay-open) |
 | Neutral outcome, gaps and falsifiers documented; the maintainer chooses how to end | Met: S4 and [option 1](#maintainer-disposition-option-1) |
 | Conditional presentation reconciled or deferred; no release, calculator or activation | Met by this phase |
 
-S5 can close on merge. The parent [#497](https://github.com/cdcavell/RCDS/issues/497) remains open pending explicit maintainer acceptance of row-level traceability in place of the literal sentence-level criterion, or a request to reconcile it sentence by sentence. The substantive S4 option-1 disposition (close the documentary comparison as complete) is unchanged; this is an administrative acceptance exception, not a research gap, validation, or authorization to reopen a model.
+On 2026-12-29 the maintainer explicitly approved the documented row-level traceability exception and directed that PR #509 close parent [#497](https://github.com/cdcavell/RCDS/issues/497) upon merge. Accordingly, S5 and its parent can close when PR #509 is merged; neither issue is closed by this approval alone. The substantive S4 option-1 disposition (close the documentary comparison as complete) is unchanged; this is an administrative acceptance exception, not a research gap, validation, or authorization to reopen a model.
 
 ### Reviews that stay open
 
@@ -1271,3 +1271,5 @@ These checks cover the repository, not the mathematics.
 - 2026-12-29: Phase S5 for #503, at the maintainer's instruction and with the maintainer's authorization for public summaries and a laboratory card. Prepared with AI assistance (Anthropic Claude, Claude Code). The text of #503 was drafted with OpenAI ChatGPT. This is not independent human review.
 
 - 2026-12-29: OpenAI ChatGPT reviewed S5 against #503 and #497, clarified public-summary scope and the preprint's original-model assumptions, added a public-summary traceability crosswalk, and recorded the parent acceptance exception. The recorded S4 disposition and public presentation authorization are unchanged. Documentation and presentation checks only, not independent human review.
+
+- 2026-12-29: Recorded the maintainer's explicit approval of row-level traceability in place of the literal sentence-level criterion for #497 and instruction to close #497 upon merge of PR #509. Prepared with OpenAI ChatGPT assistance; no mathematical claim, research disposition or independent review status changes.
