@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Added
+
+- Added the [RCDS-017 Phase 0A overlap check](docs/rcds-017-overlap-check.md) (#465 under #464). It types one binary constraint model on small graphs and recommends C0, subject to maintainer decision. Planning only: RCDS-017 stays proposed and unregistered, #466 to #468 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
+
 ## [0.0.0-alpha-17] - 2026-12-29
 
 ### Removed
