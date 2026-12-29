@@ -116,7 +116,7 @@ RCDS-011, RCDS-012 and RCDS-013 have no authoritative investigation record, beca
 | **Transformed state** | Not in the record | None; time is recorded as not applicable | A successor vertex is selected, but there is no update of the underlying transition structure and no temporal dynamics | A new order, by adding the pair and closing |
 | **Comparison** | Equality of vectors and outputs | Isomorphism of views and of rooted graphs | Equality, or relabeling of vertices | Equality of named orders; isomorphism as a separate case |
 
-The RCDS-006 expansion adds one linear update, and the RCDS-013 expansion adds deletion and rewiring rules. The selected RCDS-012 label is not the realized successor; the baseline excludes the latter. Neither belongs to the primary record beside it.
+The RCDS-006 expansion adds one linear update, and the RCDS-013 expansion adds deletion and rewiring rules. Neither belongs to the primary record beside it. In RCDS-012, the selected label is not the realized successor, and the baseline excludes the latter.
 
 ### Results, counterexamples and computations
 
