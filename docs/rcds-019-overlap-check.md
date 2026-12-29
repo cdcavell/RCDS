@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-29, for [#482](https://github.com/cdcavell/RCDS/issues/482) under [#481](https://github.com/cdcavell/RCDS/issues/481). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
+**Closed out on merge of [PR #487](https://github.com/cdcavell/RCDS/pull/487).** The maintainer accepted C0 and separately chose retirement without registration on 2026-12-29; retirement takes effect on merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-485). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed and holds in both directions. A graph can force a reading that differs from vertex to vertex while leaving two inequivalent rules open. But the argument is one short exchange of edges along cycles, the general idea is already in RCDS-012, and no material question is left for a hand-check or a source audit.
 
 ## Frozen model and candidate
@@ -146,3 +148,56 @@ These reviews come before optional RCDS-019 work. No review scope changes and no
 If the maintainer accepts C0, the next step is the closeout [#485](https://github.com/cdcavell/RCDS/issues/485) on separate instruction, with [#483](https://github.com/cdcavell/RCDS/issues/483) and [#484](https://github.com/cdcavell/RCDS/issues/484) left unstarted. Whether RCDS-019 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed the hand argument, clarified literal versus equivalence-class uniqueness, the reference-free cycle condition and the role of the degree query. The mathematics was worked by hand; no research computation was performed. This is not independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #485)
+
+**Decision date:** 2026-12-29. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's separate decision; until then RCDS-019 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #486](https://github.com/cdcavell/RCDS/pull/486), the maintainer wrote “I accept C0 and want to retire RCDS-019 unregistered. I would like you to do the closeout in #485 and leave #483 and #484 unstarted.” The evidence is the Phase 0A note above, merged in [`def8bdc`](https://github.com/cdcavell/RCDS/commit/def8bdc938a94720f326293f835d4fb2538ba706).
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here the maintainer stated both.
+
+### Plain-language answer
+
+The motivating question was: under what conditions can a structure's internal relationships determine its possible configurations, governing transformations and observable properties without additional information being supplied? For this model only:
+
+- **What was supplied?** A small connected network of points and permitted links; the requirement that every point be paired with exactly one linked partner; the kind of rule allowed, which swaps the two members of each pair; the question asked of it, namely how many links each point's partner has; and the way of comparing answers. No particular pairing or rule was supplied.
+- **Is there always a full pairing?** No. In a star of four points, every link is permitted, but the three outer points all need the same partner. There is then no rule and nothing to read.
+- **Are the possible pairings determined?** Yes, as a set. That does not pick one of them.
+- **Is the rule determined?** Exactly one rule fits, in the literal sense, if and only if exactly one full pairing exists. Uniqueness up to symmetries only requires that all compatible pairings belong to one equivalence class, so several literal rules may still fit. A rule and a pairing are the same data in this model. That match was built in, and it does not show laws arising by themselves.
+- **Can a property be determined when the rule is not?** Yes. In the eight-point example four rules fit, of two kinds that no symmetry of the network exchanges. For each point, all four rules give the same reading. That shared reading is not constant across points: the six prism points read 4, the point named w in the witness reads 1 and its forced partner z reads 7. This is agreement across rules, not a claim that every point has a distinct value.
+- **When exactly?** Provided at least one full pairing exists, take any such pairing for the test, and look at every simple cycle (a closed loop with no repeated point apart from its return) whose links are alternately in and out of it. The reading is determined exactly when, on every such loop, the two loop neighbors of each point have equally many links. The answer does not depend on which pairing is used for the test.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied and unknown | See the [input ledger](#input-ledger) | Local definitions |
+| L19 | Holds in both directions, for any reference matching. See the [screen](#screen-of-l19) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Reference matching | Used in the argument only, not an input | Bookkeeping |
+| Controls | The star was used for the empty case and control 4 as the [one witness](#one-witness-forced-nonconstant-and-still-ambiguous). The path, the four-cycle, the edge deletion and the relabeling were not run, so no graph with a reading that varies across compatible rules is exhibited | Hand illustration |
+| Overlap | [RCDS-012](rcds-012-preliminary-definitions.md#baseline-definitions) is closest: L19 asks its determination question for one baseline and one target. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None searched or opened. The exchange argument is expected to be standard matching theory, but that is unchecked | Attribution unresolved; no novelty claimed |
+| Contribution | No material question remains in this bounded model | Planning judgment |
+
+C0 is an administrative decision, not an impossibility theorem and not a refutation of L19, which holds in this model. The result depends on the full-pairing requirement, the rule class, the degree query and the comparison convention. Other choices were not examined. It says nothing about the origin of structure or law, observers, time, causality, reality or consciousness.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#482](https://github.com/cdcavell/RCDS/issues/482), 0A | Completed; PR #486 merged | Frozen model, input ledger, screen of L19 and overlap check |
+| [#483](https://github.com/cdcavell/RCDS/issues/483), 0B | Unstarted; close as not planned | Early stop at 0A; no witness or criterion question remained |
+| [#484](https://github.com/cdcavell/RCDS/issues/484), 0C | Unstarted; close as not planned | No material source-comparison question was identified |
+| [#485](https://github.com/cdcavell/RCDS/issues/485), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#481](https://github.com/cdcavell/RCDS/issues/481), parent | Completed on merge | Planning acceptance met through the permitted early stop |
+
+Merging PR #487 closes #481 and #485 as completed. #483 and #484 are then closed separately as not planned, each with a link to this closeout.
+
+No target is selected and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. No further RCDS-019 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #89, #276, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI ChatGPT reviewed the closeout and clarified symmetry-class uniqueness, the distinction between readings across vertices and across rules, and the nonempty/simple-cycle conditions. This is not independent human review.
