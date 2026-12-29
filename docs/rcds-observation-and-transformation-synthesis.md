@@ -2,7 +2,7 @@
 
 Phase S0, 2026-12-29, for [#498](https://github.com/cdcavell/RCDS/issues/498) under [#497](https://github.com/cdcavell/RCDS/issues/497). **Planning only; not independently reviewed.** This record compares RCDS-006, RCDS-011, RCDS-012 and RCDS-013 as they stand. It is not RCDS-021, an investigation record, a new model or a finding, and it changes no earlier disposition or review.
 
-**Current checkpoint:** [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499) ([#499](https://github.com/cdcavell/RCDS/issues/499), 2026-12-29) adds a typed vocabulary and an access ledger for the four records, and finds that a side-by-side comparison of definitions survives, narrowly. [Phase S2](#phase-s2-distinguishability-recovery-and-sufficiency-issue-500) ([#500](https://github.com/cdcavell/RCDS/issues/500), 2026-12-29) sets out what each declared description determines, and finds different conditions and no connection beyond the shared test. [Phase S3](#phase-s3-permitted-outcomes-structural-change-and-recoverable-traces-issue-501) ([#501](https://github.com/cdcavell/RCDS/issues/501), 2026-12-29) compares permitted and realized outcomes, change and recovery, and finds that the answers on change stay inside RCDS-013, its expansion and the RCDS-006 expansion. RCDS-012 adds only that different outcomes can have different later options, without any change of structure. [Phase S4](#phase-s4-supported-connections-gaps-and-decision-packet-issue-502) ([#502](https://github.com/cdcavell/RCDS/issues/502), 2026-12-29) finds no formal bridge and no suitable distinct next question, and recommends closing the documentary synthesis as complete with every row still provisional. The maintainer has not yet recorded a disposition. The sections before Phase S1 are the Phase S0 record. S5 is not started.
+**Current checkpoint:** [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499) ([#499](https://github.com/cdcavell/RCDS/issues/499), 2026-12-29) adds a typed vocabulary and an access ledger for the four records, and finds that a side-by-side comparison of definitions survives, narrowly. [Phase S2](#phase-s2-distinguishability-recovery-and-sufficiency-issue-500) ([#500](https://github.com/cdcavell/RCDS/issues/500), 2026-12-29) sets out what each declared description determines, and finds different conditions and no connection beyond the shared test. [Phase S3](#phase-s3-permitted-outcomes-structural-change-and-recoverable-traces-issue-501) ([#501](https://github.com/cdcavell/RCDS/issues/501), 2026-12-29) compares permitted and realized outcomes, change and recovery, and finds that the answers on change stay inside RCDS-013, its expansion and the RCDS-006 expansion. RCDS-012 adds only that different outcomes can have different later options, without any change of structure. [Phase S4](#phase-s4-supported-connections-gaps-and-decision-packet-issue-502) ([#502](https://github.com/cdcavell/RCDS/issues/502), 2026-12-29) finds no formal bridge and no suitable distinct next question, and recommends closing the documentary synthesis as complete with every row still provisional. The maintainer [chose that option](#maintainer-disposition-option-1) on the same day. The sections before Phase S1 are the Phase S0 record. S5 is not started.
 
 **Overarching question, from #497.** Under what conditions can a structure's internal relationships determine what can be observed, what can occur, and how those possibilities change as the structure transforms?
 
@@ -944,7 +944,7 @@ These are open or missing in the records. S3 does not work on them, and listing 
 
 **Date:** 2026-12-29, for [#502](https://github.com/cdcavell/RCDS/issues/502). **Planning only; not independently reviewed.** The maintainer instructed this phase on 2026-12-29. S0 to S3 were all completed, so no early stop applies. This phase adds no example, computation, source or target. Where it combines two recorded statements to test a gap, it says so. The cited records are unchanged since the [evidence baseline](#evidence-baseline), so the same pinned commit is used.
 
-**No decision is recorded here.** The options and a recommendation are in the [decision packet](#decision-packet-for-the-maintainer). The maintainer records the disposition separately, before S5.
+The options and a recommendation are in the [decision packet](#decision-packet-for-the-maintainer), written before any decision. The maintainer's choice is [recorded separately](#maintainer-disposition-option-1) after it.
 
 ### S4 result in brief
 
@@ -1130,7 +1130,19 @@ No new independent report was found, so no row changes. The expansions have no g
 
 **What none of the options does.** None selects a target, activates or reopens an investigation, changes a disposition or a review scope, or authorizes a release or outreach. RCDS-006 stays Active under #89, RCDS-011 and RCDS-013 stay under Revise/defer, and RCDS-012 and the three expansions stay at C0. The independent reviews keep priority under all three.
 
-**Maintainer disposition:** not recorded. Merging this phase accepts the document and does not choose an option.
+### Maintainer disposition: option 1
+
+**Date:** 2026-12-29. After the packet above was drafted and PR #508 was opened, the maintainer, Christopher D. Cavell, was asked how the synthesis should end and offered the three options, with option 1 recommended. The maintainer chose **option 1, close it as complete**. No reason was stated, and none is supplied here. The choice was not inferred from the recommendation or from a merge.
+
+| Point | State |
+| --- | --- |
+| Documentary synthesis, S0 to S4 | Closed as complete, with no suitable distinct next question |
+| Status of its rows | Provisional and not independently reviewed. The [rule for rechecking](#review-gates-checked-again) applies |
+| Options 2 and 3 | Offered, not selected |
+| S5, [#503](https://github.com/cdcavell/RCDS/issues/503), and parent [#497](https://github.com/cdcavell/RCDS/issues/497) | Open. S5 is not started and needs its own instruction |
+| Investigations, dispositions, review gates | Unchanged |
+
+“Complete” means that the comparison has been made. It does not mean that any statement has been validated.
 
 ### Acceptance items of #502
 
@@ -1138,7 +1150,7 @@ No new independent report was found, so no row changes. The expansions have no g
 | --- | --- |
 | Positive, contradictory, inapplicable and unanswered items all appear; no common theory asserted | [Traceability matrix](#traceability-matrix) and the table of kinds after it; [Pattern or bridge?](#pattern-or-bridge) |
 | Every substantive claim linked to its original record and status; no verification or independent review claimed that did not happen | Locators and review columns. The combined readings under G1 and G10 are marked as unreviewed |
-| Recommendation and alternatives justified; disposition recorded separately before S5; nothing selected, activated, published or reopened | [Decision packet](#decision-packet-for-the-maintainer) |
+| Recommendation and alternatives justified; disposition recorded separately before S5; nothing selected, activated, published or reopened | [Decision packet](#decision-packet-for-the-maintainer); [disposition](#maintainer-disposition-option-1) |
 
 **Review dependency.** The synthesis rests on all four gates, with the coverage limits stated in [S0](#review-scopes-and-dependencies), [S2](#acceptance-items-of-500) and [S3](#acceptance-items-of-501). The rows marked **X** have no gate.
 
@@ -1165,3 +1177,5 @@ No new independent report was found, so no row changes. The expansions have no g
 - 2026-12-29: Follow-up to a Microsoft Copilot AI-assisted review of PR #507, posted by the maintainer. Completed the list of RCDS-013 items that #315 does not name individually, linked the RCDS-020 closeout, and clarified the checkpoint, one answer and one acceptance entry. Prepared with AI assistance (Anthropic Claude, Claude Code). Documentation only. Not independent human review.
 
 - 2026-12-29: Phase S4 for #502, at the maintainer's instruction. Prepared with AI assistance (Anthropic Claude, Claude Code). The text of #502 was drafted with OpenAI ChatGPT. This is not independent human review.
+
+- 2026-12-29: Recorded the maintainer's choice of option 1 for the synthesis. Prepared with AI assistance (Anthropic Claude, Claude Code). The decision is the maintainer's; it is not independent review.
