@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-29, for [#474](https://github.com/cdcavell/RCDS/issues/474) under [#473](https://github.com/cdcavell/RCDS/issues/473). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
+**Closed out on merge of [PR #479](https://github.com/cdcavell/RCDS/pull/479).** The maintainer accepted C0 and separately authorized retirement without registration on 2026-12-29; retirement takes effect on merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-477). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed and holds in full. The supplied description always admits a rule, never fixes which one, and leaves exactly two inequivalent kinds, of algebraic orders 3 and 4. But the whole argument is a short piece of finite linear algebra, and no material question is left for a hand-check or a source audit.
 
 ## Frozen model and candidate
@@ -139,3 +141,56 @@ These reviews come before optional RCDS-018 work. No review scope changes and no
 If the maintainer accepts C0, the next step is the closeout [#477](https://github.com/cdcavell/RCDS/issues/477) on separate instruction, with [#475](https://github.com/cdcavell/RCDS/issues/475) and [#476](https://github.com/cdcavell/RCDS/issues/476) left unstarted. Whether RCDS-018 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed the hand argument and clarified the exactness convention, class-versus-literal ambiguity, and limits of the inverse problem. An AI-assisted review by Microsoft Copilot, posted on [PR #478](https://github.com/cdcavell/RCDS/pull/478), found no error in the argument and led to one wording change. That review also ran a throwaway enumeration of its own. It is not in the repository and is not evidence here. No research computation was performed for this note. This is not independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #477)
+
+**Decision date:** 2026-12-29. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's separate instruction; until then RCDS-018 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #478](https://github.com/cdcavell/RCDS/pull/478), the maintainer wrote “I agree with C0, please retire RCDS-018 unregistered, and do the closeout in #477”, and asked that #475 and #476 be closed as not planned. The evidence is the Phase 0A note above, reviewed through commit [`69c2104`](https://github.com/cdcavell/RCDS/commit/69c2104d37ceb3c94605764af081c92e5461ba76) and merged in [`a64fbe9`](https://github.com/cdcavell/RCDS/commit/a64fbe9f215d0a286048cef5d479e6d8fa890bbe) with an identical tree.
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here the maintainer stated both.
+
+### Plain-language answer
+
+- **What was supplied?** Eight states with their binary vector-space operations, the two states designated as the exact fixed-state set, and the kind of rule allowed: reversible and linear. The exactness condition was a requirement on any compatible rule, not a promise that one existed. Only the rule itself was unknown.
+- **Does some rule fit?** Yes, always.
+- **Is it the only one?** Never. Two genuinely different kinds of rule leave exactly the same two states fixed. The least positive number of repeated applications that returns every state to its start is three for one kind and four for the other.
+- **Could they be one rule written in two ways?** No. That least common return count (the algebraic order of the rule) does not change when the coordinates change.
+- **Is there a third kind?** No. Every rule that fits is one of these two kinds. Knowing the kind still does not give the exact rule, because a rule and its inverse are of the same kind and differ.
+- **Do the fixed states say how the other six move?** They say that each of the six moves, not where it goes. “Same fixed states” is not “same behavior on all states”.
+
+These return counts refer to repeated composition of a map on the entire carrier, not to the return count of each individual state or to elapsed time.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied and unknown | See the [input ledger](#input-ledger) | Local definitions |
+| Existence, ambiguity and class count | L18 holds: $R(V,K)$ is nonempty and has exactly two classes, of orders 3 and 4. See the [typing check](#typing-check) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Literal ambiguity | Present within each class as well. See [What the description determines](#what-the-description-determines) | Derived from local definitions |
+| Controls | Rules A and B were used as the two witnesses, and the identity map to show the exactness convention. The control programme of #475 was not run | Hand illustration |
+| Overlap | [RCDS-012](rcds-012-preliminary-definitions.md#baseline-definitions) is closest: L18 (ii) is an instance of its test for when a baseline fails to determine a target. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None searched or opened. L18 is expected to be known material on normal forms and conjugacy classes, but that is unchecked | Attribution unresolved; no novelty claimed |
+| Contribution | No material question remains in this bounded model | Planning judgment |
+
+C0 is an administrative decision, not a theorem and not a refutation of L18, which holds in this model. The result depends on the field, the dimension, the exact fixed-state convention, the reversible linear rule class and the declared equivalence. Other choices were not examined. It does not show whether structures in general determine their rules, and it says nothing about physical laws, time, causality, the origin of reality, observers or consciousness.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#474](https://github.com/cdcavell/RCDS/issues/474), 0A | Completed; PR #478 merged | Frozen model, input ledger, typing and overlap check |
+| [#475](https://github.com/cdcavell/RCDS/issues/475), 0B | Unstarted; close as not planned | Early stop at 0A; no class or witness question remained |
+| [#476](https://github.com/cdcavell/RCDS/issues/476), 0C | Unstarted; close as not planned | No material source-comparison question was identified |
+| [#477](https://github.com/cdcavell/RCDS/issues/477), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#473](https://github.com/cdcavell/RCDS/issues/473), parent | Completed on merge | Planning acceptance met through the permitted early stop |
+
+Merging PR #479 closes #473 and #477 as completed. #475 and #476 are then closed separately as not planned, each with a link to this closeout.
+
+No target is selected and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. No further RCDS-018 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #104, #122, #89, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request; OpenAI ChatGPT reviewed and clarified the lifecycle timing and plain-language mathematical scope. This is not independent human review.
