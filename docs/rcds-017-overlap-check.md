@@ -134,7 +134,7 @@ Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's 
 
 ## Closeout: C0, no suitable bounded target (issue #468)
 
-**Decision date:** 2026-12-29. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle:** retired unregistered, by the same maintainer's separate instruction. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+**Decision date:** 2026-12-29. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's separate instruction; until then RCDS-017 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
 
 After merging [PR #470](https://github.com/cdcavell/RCDS/pull/470), the maintainer wrote “I accept C0” and asked for work on [#468](https://github.com/cdcavell/RCDS/issues/468) and to “retire RCDS-017 unregistered, as with RCDS-014 to 016”. The evidence is the Phase 0A note above, reviewed through commit [`b0f2a4f`](https://github.com/cdcavell/RCDS/commit/b0f2a4f043bc12e5b4b3514eac11a4a95e5f3882) and merged in [`4805639`](https://github.com/cdcavell/RCDS/commit/4805639972f81a094142bbeeb1ca61e0f4b706ad) with an identical tree.
 
@@ -145,7 +145,7 @@ After merging [PR #470](https://github.com/cdcavell/RCDS/pull/470), the maintain
 - **What was supplied?** The network of links, the names of the shared points, the two possible values, and a rule on each link: *equal* or *unequal*. Only the common assignment of values was unknown.
 - **Do the local checks settle whether a whole exists?** No. Each rule can be met on its own, and neighboring rules allow the same values at a shared point. Both hold for every network in the model, so they cannot tell a workable network from an unworkable one.
 - **What does settle it?** Going round each closed loop, count the *unequal* links. A common assignment exists exactly when every loop has an even count. Three points that must all differ pairwise fail, because the loop has three.
-- **Is the assignment unique?** Never literally. When one exists there are exactly two, each the other with both values swapped. They count as one only under the declared complement equivalence.
+- **Is the assignment unique?** Never literally. Every network in the model is connected, and when an assignment exists there are exactly two, each the other with both values swapped. They count as one only under the declared complement equivalence.
 - **Does the whole emerge from nothing?** No. The network and its rules are given. The result says when given rules can be met together.
 
 ### What the stop rests on
@@ -180,4 +180,4 @@ No target is selected and formal activation is deferred. There is no register en
 
 Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #141, #89, #276, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. After an AI-assisted review by Microsoft Copilot, posted on PR #471, the lifecycle line was tied to the merge and the plain-language count now names connectedness. This is not independent human review.

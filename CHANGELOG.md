@@ -10,7 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
-- Recorded the maintainer-approved [RCDS-017 C0 closeout](docs/rcds-017-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-468) (#468 under #464): no bounded target is selected. By separate maintainer instruction, RCDS-017 is retired unregistered. #466 and #467 were not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
+- Recorded the maintainer-approved [RCDS-017 C0 closeout](docs/rcds-017-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-468) (#468 under #464): no bounded target is selected. Retirement without registration is a separate lifecycle decision, given by separate maintainer instruction and accepted by merging #471. #466 and #467 were not started, and existing review scopes are unchanged. Prepared with Anthropic Claude, with review by Microsoft Copilot.
 
 ### Added
 
