@@ -20,6 +20,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added Phase S1 of the [RCDS observation and transformation synthesis](docs/rcds-observation-and-transformation-synthesis.md#phase-s1-vocabulary-and-access-ledger-issue-499) (#499 under #497). It sets the definitions of RCDS-006, RCDS-011, RCDS-012 and RCDS-013 side by side, lists what each record supplies, derives, realizes or excludes, and classifies sixteen purported correspondences. Only the shared form of the determination test matches exactly. Planning only: no finding, activation or disposition change, #500 to #503 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
+
 - Added Phase S0 of the [RCDS observation and transformation synthesis](docs/rcds-observation-and-transformation-synthesis.md) (#498 under #497). It pins the evidence of RCDS-006, RCDS-011, RCDS-012 and RCDS-013, records what earlier comparisons already answer, proposes one question for a side-by-side comparison and recommends that the independent reviews keep priority. Planning only: no finding, activation or disposition change, #499 to #503 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
 
 - Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 35 with the RCDS-020 closeout, the seventh retired unregistered proposal. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
