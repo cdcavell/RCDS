@@ -18,7 +18,7 @@ Phase 0A, 2026-12-29, for [#465](https://github.com/cdcavell/RCDS/issues/465) un
 | Global realization | A function $x:V\to\{0,1\}$ with $x(u)\oplus x(v)=b(uv)$ on every edge. $S(G,b)$ is the set of them, possibly empty |
 | Global existence | $S(G,b)\neq\varnothing$ |
 | Solution count | $\lvert S(G,b)\rvert$, counting literal assignments |
-| Complement equivalence | $x\sim\bar x$, where $\bar x(v)=x(v)\oplus1$ for every $v$ at once |
+| Complement equivalence | $x\sim y$ if and only if $y=x$ or $y=\bar x$, where $\bar x(v)=x(v)\oplus1$ for every $v$ at once |
 | Comparison of instances | Graph isomorphisms $h$ with $b'(h(u)h(v))=b(uv)$. They carry $x$ to $x\circ h^{-1}$ |
 
 **L17 (candidate, as posed in #464).** (i) Nonempty local relations and overlap compatibility do not guarantee global existence. (ii) $S(G,b)\neq\varnothing$ exactly when the bits on every simple cycle sum to 0 modulo 2. (iii) If $S(G,b)\neq\varnothing$, it consists of exactly two assignments, complements of each other.
@@ -52,7 +52,7 @@ The second row holds because every vertex lies on an edge, so agreeing choices d
 
 **Parity is necessary.** Let $x\in S(G,b)$ and add the edge equations around a simple cycle. Each vertex value occurs twice and cancels, so the bits sum to 0.
 
-**Parity is sufficient.** Let every simple cycle have even parity. Pick any spanning tree and any reference vertex $r$. Let $x(v)$ be the sum of the bits on the tree path from $r$ to $v$.
+**Parity is sufficient.** Let every simple cycle have even parity. Choose any reference vertex $r$ for the argument. Start with just $r$ and no edges, and while a vertex is missing, add an edge joining a reached vertex to an unreached one. Connectedness ensures that such an edge exists: a path from $r$ to an unreached vertex must first leave the reached set. Adding one new vertex by one edge preserves connectedness and cannot create a cycle. Finiteness makes this terminate with a connected acyclic spanning subgraph (a spanning tree). Its path between two vertices is unique: two distinct simple paths would contain a cycle. Let $x(v)$ be the sum of the bits on the tree path from $r$ to $v$, with the empty sum at $r$ equal to 0.
 
 - A tree edge satisfies its constraint, because one of the two paths extends the other by that edge.
 - For an edge $uv$ outside the tree, the tree path from $u$ to $v$ has sum $x(u)\oplus x(v)$, since the common part of the paths from $r$ cancels. Adding $uv$ closes a simple cycle. Even parity gives $b(uv)=x(u)\oplus x(v)$.
@@ -63,30 +63,30 @@ So $x\in S(G,b)$, which proves part (ii).
 
 | Question | Answer in this model |
 | --- | --- |
-| Does a common assignment exist? | Exactly when every simple cycle has even parity. A tree always has one |
+| Does a common assignment exist? | Exactly when every simple cycle has even parity. A tree always admits a realization |
 | Is it literally unique? | Never |
 | Is it unique up to complement? | Yes, whenever it exists. This uses the *declared* equivalence |
 
-**Which hypotheses are used.** Connectedness is needed only for the count. The size bounds 3 and 6 are not used, so a larger graph in the same style would add nothing. Simplicity excludes loops and parallel edges, which would need their own convention for cycles. The two-value domain is used throughout. Other domains and constraint types were not examined.
+**Which hypotheses are used.** Connectedness is used to construct a single spanning tree and to establish the two-assignment count. The existence criterion alone would apply component by component, but disconnected instances are outside the frozen family. The size bounds 3 and 6 do not enter the argument, so enlarging the connected finite family would not change the criterion or count. Simplicity excludes loops and parallel edges, which would need their own convention for cycles. The two-value domain is used throughout. Other domains and constraint types were not examined.
 
 ## Is the criterion circular?
 
 No. The parity of a cycle is computed from the supplied bits. It mentions no assignment, and the argument derives existence from it. The reference vertex and the tree are not inputs: another choice gives either the same $x$ or $\bar x$.
 
-It is, however, a condition on whole cycles, not on overlaps. In this model the requirements that decide existence cannot be read from pairs of neighboring constraints.
+It is, however, a condition on whole cycles, not just on unary overlaps. In this model the truth values of the individual local-satisfiability and pairwise overlap-compatibility tests are identical for every instance and cannot distinguish realizable from unrealizable specifications. This does not say that the full edge relations and their shared identities, collected over all pairs, lack the information needed to decide existence: they describe the supplied network.
 
 ## Overlap with earlier records
 
 | Earlier record | Bearing on L17 |
 | --- | --- |
-| RCDS-002: [Lemma P](investigations/RCDS-002.md#lemma-p-the-pushout), [G4](investigations/RCDS-002.md#g4-terminality-theorem-21), [G5](investigations/RCDS-002.md#g5-controls) | Gluing there *builds* a quotient, which always exists, and asks for a universal solution among coalgebras. L17 builds nothing. It asks whether one assignment meets given constraints, and has no universal property or self-similarity |
+| RCDS-002: [Lemma P](investigations/RCDS-002.md#lemma-p-the-pushout), [G4](investigations/RCDS-002.md#g4-terminality-theorem-21), [G5](investigations/RCDS-002.md#g5-controls) | Gluing there *builds* a quotient, which always exists, and asks for a universal solution among coalgebras. L17 does not construct a quotient or a new carrier. It asks whether one assignment meets given constraints, and constructs a witness when the criterion holds; it has no claimed universal property or self-similarity |
 | RCDS-006: [P1](investigations/RCDS-006.md#p1-product-linearity-and-joint-injectivity), [P3](investigations/RCDS-006.md#p3-individually-non-injective-observations-may-jointly-separate) | A state is supplied and the question is whether joint readings determine it: *at most one* solution. L17 (ii) asks for *at least one*. Only the count in (iii) resembles P1, since the difference of two solutions satisfies the all-E constraints. P1 is stated over the real numbers and is not used here |
 | RCDS-011: [determination vocabulary](rcds-011-preliminary-definitions.md#structural-equivalence-determination-and-reconstruction-local-planning-vocabulary); [expansion definitions](rcds-011-expansion-preliminary-definitions.md#definitions), PD6 | The models compatible with an attained reading form a nonempty set by construction. PD6 compares two readings of one supplied object. In L17 no common object is supplied |
-| RCDS-012: [pilot](rcds-012-preliminary-definitions.md#provisional-pilot-stated-exactly), [hand observation](rcds-012-preliminary-definitions.md#what-the-pilot-settles-by-hand) | Every full model already contains a realized successor, so the models over a baseline are never an empty set. The question is whether they agree on a target, not whether one exists |
-| RCDS-013: [V1](rcds-013-preliminary-definitions.md#propositions); [expansion models](rcds-013-expansion-preliminary-definitions.md#models) | **Closest in form among the records #465 names.** V1 shows that no strict order contains both a given order and a pair that is not admissible, because a closed loop of relations would arise. That is also an exact existence condition with a cycle as obstruction. But V1 starts from one global order and adds a pair under a supplied rule. The expansion's tokens and transitions are likewise supplied |
+| RCDS-012: [pilot](rcds-012-preliminary-definitions.md#provisional-pilot-stated-exactly), [hand observation](rcds-012-preliminary-definitions.md#what-the-pilot-settles-by-hand) | Every full model already contains a realized successor, so the fiber over any attained baseline is nonempty. The question is whether they agree on a target, not whether one exists |
+| RCDS-013: [V1](rcds-013-preliminary-definitions.md#propositions); [expansion models](rcds-013-expansion-preliminary-definitions.md#models) | **Closest in form among the records #465 names.** V1 shows that no strict order contains both a given order and a pair that is not admissible, because a closed loop of relations would arise. That is also an exact existence condition with self-relation or a directed cycle as obstruction. But V1 starts from one global order and adds a pair under a supplied rule. The expansion's tokens and transitions are likewise supplied |
 | [RCDS-014](rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445), [RCDS-015](rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452), [RCDS-016](rcds-016-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-460) | These concern missing information, recovery of a whole from a part known to come from one, and direction along a path. In each the whole is supplied. RCDS-016 also ends in a count of 0 or 2 from a two-way symmetry, but of traversals, not solutions |
 
-**One further passage.** #465 does not name RCDS-004, but [RB6 in its expansion](rcds-004-expansion-preliminary-definitions.md#c-hypotheses-dropped) has a similar pattern. Two orientable pieces are joined in two places. The result is orientable when the two joins have the same sign and not when the signs are opposite. That is also a local-to-global obstruction by signs around a loop. It is a step inside a different, unreviewed argument, and neither result is used for the other.
+**One further passage.** #465 does not name RCDS-004, but [RB6 in its expansion](rcds-004-expansion-preliminary-definitions.md#c-hypotheses-dropped) has a similar pattern. For the dimension-at-least-three pair there, two orientable pieces are joined in two places. The result is orientable when the two joins have the same sign and not when the signs are opposite. That is also a local-to-global obstruction by signs around a loop. It is a step inside a different, unreviewed argument, and neither result is used for the other.
 
 **Limits of this check.** Only the linked passages were compared. They do not state L17. That is an observation about them, not a claim of novelty.
 
@@ -94,7 +94,7 @@ It is, however, a condition on whole cycles, not on overlaps. In this model the 
 
 | Item | Status |
 | --- | --- |
-| L17 (i) to (iii) | Elementary consequence, *derived from local definitions*. A planning argument, not a reproduction or a discharged proof obligation |
+| L17 (i) to (iii) | Elementary consequence, *derived from local definitions*: the spanning subgraph, paths, cancellations and complement count are justified from the finite connected simple graph and binary equations, with no external theorem applied. A planning argument, not a reproduction or a discharged proof obligation |
 | Attributed reproduction | None. No external source was searched or opened |
 | Attribution | Unresolved. Signed-graph balance and binary parity constraints are where L17 is expected to be known. That is an expectation, not a checked attribution |
 | Candidate novelty | None claimed |
@@ -102,7 +102,7 @@ It is, however, a condition on whole cycles, not on overlaps. In this model the 
 What could still be done does not justify a later phase:
 
 - **Hand controls (#466).** Each listed case is a direct application of (ii) and (iii). They would illustrate the criterion, not test an open point.
-- **Source check (#467).** It could name who proved this first. It would not change the answer or give RCDS a target of its own.
+- **Source check (#467).** It could establish attribution to a checked source or compare exact hypotheses; priority of discovery would require separate evidence. No material source-comparison question has been identified that would justify proceeding.
 - **Richer constraints.** Overlap compatibility is always true here, so the model cannot show a local condition doing partial work. Another constraint language might, but #464 excludes it. It would be a new proposal, not a repair of this one.
 
 The model is neither ill typed nor blocked, so Revise/defer does not fit. C0 would record that this bounded target is unsuitable. It would not say that L17 is false or that local-to-global questions are exhausted.
@@ -128,4 +128,4 @@ These reviews come before optional RCDS-017 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#468](https://github.com/cdcavell/RCDS/issues/468) on separate instruction, with [#466](https://github.com/cdcavell/RCDS/issues/466) and [#467](https://github.com/cdcavell/RCDS/issues/467) left unstarted. Whether RCDS-017 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT also reviewed and clarified the local derivation, scope of the compatibility test, and attribution limits. This is not independent human review.
