@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-29, for [#490](https://github.com/cdcavell/RCDS/issues/490) under [#489](https://github.com/cdcavell/RCDS/issues/489). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
+**Closed out on merge of [PR #495](https://github.com/cdcavell/RCDS/pull/495).** The maintainer accepted C0 and separately chose retirement without registration on 2026-12-29; retirement takes effect on merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-493). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The model is well typed, and the effect asked about is real in it: a slide can change which new partners a vertex could gain next while that vertex's own links stay the same. The exact condition fits in a four-row table and follows from the definitions in a few lines. The general pattern is already in RCDS-012 and RCDS-013, and no material question is left for more hand controls or a source audit.
 
 ## Frozen model and candidate
@@ -160,3 +162,54 @@ These reviews come before optional RCDS-020 work. No review scope changes and no
 If the maintainer accepts C0, the next step is the closeout [#493](https://github.com/cdcavell/RCDS/issues/493) on separate instruction, with [#491](https://github.com/cdcavell/RCDS/issues/491) and [#492](https://github.com/cdcavell/RCDS/issues/492) left unstarted. Whether RCDS-020 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed this planning note and clarified that direct readings do not determine possible partners in general, rather than in every individual case. The mathematics was worked by hand; no research computation was performed. This is not independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #493)
+
+**Decision date:** 2026-12-29. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's separate decision; until then RCDS-020 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #494](https://github.com/cdcavell/RCDS/pull/494), the maintainer wrote “I accept C0. Please retire RCDS-020 unregistered, work issue #493 and close #491 and #492 as not planned.” The evidence is the Phase 0A note above, merged in [`ae53844`](https://github.com/cdcavell/RCDS/commit/ae5384418f8b7715085b6592c0cc30f6ebd8c6e4).
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here the maintainer stated both.
+
+### Plain-language answer
+
+The central question was: under what conditions can a structure be constituted entirely by internal observational relationships, such that changes in those relationships recursively transform the structure and its subsequent observational possibilities? For this model only:
+
+- **What was supplied?** The points, the first set of links, the reading of each link as an observational relationship, and one rule: among three distinct points, a point linked to a second point may link to one of the second point's neighbors only if it is not already linked to that neighbor. The neighbor gives up its link to the second point in exchange, while the link between the first and second points stays.
+- **Is the structure made entirely of observational relationships?** Only because the model says so. The changing state is the set of links, and calling them observational was a choice. The points and the rule did not come from the links.
+- **Can a change alter what is possible next?** Yes. In the four-point path x, a, b, c, one move takes x from one possible new partner to two, although x keeps its single link and takes no part in the move. A second move, linking x to c, then becomes possible. Reversing the first move removes that option.
+- **When exactly?** A point outside the move is affected only if it is linked to exactly one of the three points taking part, and only if no other shared neighbor makes up for the change. The [table](#screen-of-l20) lists every case.
+- **What do a point's own unchanged links tell it?** If it is given that exactly one slide took place and can compare its links before and after, it can establish that it was not one of the three participants. Unchanged links alone do not establish whether a move happened. In general they do not tell it whether its possible next partners changed. Sometimes a direct reading is sufficient: if the carrier is known and the point is already linked to every other point, it has no possible new partner. Its direct relationships do not in general establish how far the network extends.
+- **Which move happens?** The links fix the set of allowed moves, but not the one that is made.
+- **What is recursive here?** Only that the same supplied rule is applied again to the new links. This recovers no history, gives no clock and produces no law.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied, derived and realized | See the [input ledger](#input-ledger) | Local definitions |
+| L20 | Holds, with an exact four-row criterion for every vertex outside the slide. See the [screen](#screen-of-l20) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Controls | The four-vertex path was used for gain and loss, as the [one witness](#one-witness-the-four-vertex-path). The terminal case was settled by a general argument. The five-vertex swap, the alternate-witness graph and the separate relabelings were not worked | Hand illustration |
+| Overlap | The RCDS-013 expansion is closest in the rule and the reading, and [RCDS-012](rcds-012-preliminary-definitions.md#baseline-definitions) in the logic. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None searched or opened. The argument is expected to be familiar graph theory, but that is unchecked | Attribution unresolved; no novelty claimed |
+| Contribution | No material question remains in this bounded model | Planning judgment |
+
+C0 is an administrative decision, not an impossibility theorem and not a refutation of L20, which holds in this model. The result depends on the slide rule, the direct query and the definition of a potential partner. Other choices were not examined. The hand example is not evidence for the wider idea that observation constitutes reality, and nothing here concerns consciousness, physical time, causality or the origin of structure or law.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#490](https://github.com/cdcavell/RCDS/issues/490), 0A | Completed; PR #494 merged | Frozen model, input ledger, screen of L20 and overlap check |
+| [#491](https://github.com/cdcavell/RCDS/issues/491), 0B | Unstarted; closed as not planned on maintainer instruction | Early stop at 0A; no witness or criterion question remained |
+| [#492](https://github.com/cdcavell/RCDS/issues/492), 0C | Unstarted; closed as not planned on maintainer instruction | No material source-comparison question was identified |
+| [#493](https://github.com/cdcavell/RCDS/issues/493), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#489](https://github.com/cdcavell/RCDS/issues/489), parent | Completed on merge | Planning acceptance met through the permitted early stop |
+
+No target is selected and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. No further RCDS-020 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #89, #276, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI ChatGPT reviewed the closeout and clarified the supplied move's eligibility and the information required for the single-slide nonparticipation inference. This is not independent human review.
