@@ -131,6 +131,9 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("every simple cycle has an even number of unequal constraints", body, StringComparison.Ordinal);
         Assert.Contains("there are exactly two kinds, of algebraic orders 3 and 4", body, StringComparison.Ordinal);
         Assert.Contains("the two cycle neighbors of each vertex have equal degree", body, StringComparison.Ordinal);
+        Assert.Contains("The rule is literally unique exactly when one full pairing exists", body, StringComparison.Ordinal);
+        Assert.Contains("Uniqueness up to symmetry is a separate question", body, StringComparison.Ordinal);
+        Assert.Contains("The reference pairing is used for the test, not supplied as additional information", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {

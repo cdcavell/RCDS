@@ -518,11 +518,15 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
         for text in (card, section, retired):
             self.assertIn("the two cycle neighbors of each vertex have equal degree", text)
+            self.assertIn("The rule is literally unique exactly when one full pairing exists", text)
+            self.assertIn("Uniqueness up to symmetry is a separate question", text)
+            self.assertIn("The reference pairing is used for the test, not supplied as additional information", text)
             self.assertIn("does not show that structures in general determine their own rules or properties", text)
             self.assertIn("No external source was searched or opened", text)
         for text in (section, retired):
             self.assertIn("82fba6f367851898c70703a89a875859e4db45b3", text)
         self.assertIn("not an impossibility theorem", section)
+        self.assertIn("no graph on which the reading varies across compatible rules was exhibited", section)
         self.assertNotIn("RCDS-019", register)
         self.assertFalse((self.out / "docs/investigations/RCDS-019.html").exists())
 
