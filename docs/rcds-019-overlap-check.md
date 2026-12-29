@@ -47,7 +47,7 @@ Fix $M\in C(G)$.
 
 **If the cycle condition holds, the reading is forced.** Let $M'$ be any perfect matching and take the edges that lie in exactly one of $M$ and $M'$. A vertex with $M(v)=M'(v)$ meets none of them. Every other vertex meets exactly two, one from each matching. These edges therefore form disjoint simple cycles that alternate between $M$ and $M'$, so each is $M$-alternating. If $v$ is on one of them, its cycle neighbors are $M(v)$ and $M'(v)$, which have equal degree by assumption. If not, its partner is unchanged. Either way the readings agree at $v$. ∎
 
-**The reference matching is not an extra input.** The left side of L19 does not mention $M$, and the argument works for any $M$. So the cycle condition has the same answer for every reference matching. It can also be stated without one: a cycle $Z$ is alternating for *some* perfect matching exactly when it has even length and the vertices outside $Z$ can be perfectly matched among themselves. The condition must hold on all such cycles.
+**The reference matching is not an extra input.** The left side of L19 does not mention $M$, and the argument works for any $M$. So the cycle condition has the same answer for every reference matching. It can also be stated without one: a cycle $Z$ is alternating for *some* perfect matching exactly when it has even length and the vertices outside $Z$ can be perfectly matched among themselves. The condition must hold on all such cycles. Here a perfect matching of the empty complement is the empty set of edges, so a cycle spanning the graph is not excluded.
 
 **It is not circular, but it is close to the definition.** The cycle condition mentions no reading and no second matching. Each alternating cycle does, however, encode one other matching, the one obtained by exchanging along it. L19 therefore says that single exchanges are enough to test all matchings. That reduction is its whole content.
 
@@ -112,7 +112,7 @@ The last two rows are easily confused. The first of them compares *rules*, the s
 **Materiality test of #481.** The criterion passes it as worded. It separates a forced, nonconstant reading from an ambiguous rule, even up to automorphism, and it says exactly when a reading stops being forced. #481 also says that a criterion which is elementary should lead to an early C0, and that is the case here:
 
 - **Overlap.** The question is an instance of the RCDS-012 test, and the answer adds one familiar kind of exchange argument.
-- **Degree does no work.** The proof would be the same for any vertex function fixed by the graph, so the result says nothing particular about this reading.
+- **The exchange argument does not use a special property of degree.** The same argument works for any function on the vertices fixed by the graph before a rule is chosen. The degree convention matters to the readings and the witness, but not to the exchange criterion's general form.
 - **Hand controls (#483).** The criterion is already argued in both directions. The path, the four-cycle, the edge deletion and the relabeling would illustrate it. They were not run, so this note exhibits no graph on which the reading varies.
 - **Source check (#484).** It could supply credit for a known argument. No material source-comparison question has been identified.
 - **Other settings.** Another graph family, rule class or reading would be a new proposal, not a repair of this one. #481 excludes substitution.
@@ -124,8 +124,8 @@ The model is neither ill typed nor blocked, so Revise/defer does not fit. C0 wou
 *Under what conditions can a structure's internal relationships determine its possible configurations, governing transformations and observable properties without additional information being supplied?*
 
 - **Possible configurations: always, as a set.** The graph fixes which full pairings are possible, including the case where there are none. It fixes a single one only when exactly one exists.
-- **Governing transformation: only when exactly one full pairing exists.** This is the same condition, because in this model a rule and a pairing are the same data.
-- **Observable property: under a weaker condition.** Given that some full pairing exists, the partner-degree reading is fixed exactly when every alternating cycle passes the degree test of L19. That can happen while the rule stays open.
+- **Governing transformation: literally unique only when exactly one full pairing exists.** This is the same condition because a rule and a pairing are the same data. Uniqueness up to graph automorphism instead means that the nonempty set of full pairings forms a single equivalence class; it need not contain just one pairing.
+- **Observable property: under a weaker condition.** Given that some full pairing exists, the partner-degree reading is fixed exactly when every alternating cycle relative to any one reference matching passes the degree test of L19 (equivalently, every even cycle with a perfectly matchable complement passes). That can happen while the rule stays open.
 
 “Without additional information” means that no particular pairing or rule was given. The meaning of a full pairing, the kind of rule allowed and the question asked of it were all supplied. The graph determines answers only relative to those conventions. This says nothing about structures in general, physical laws, observers, time or the origin of any structure.
 
@@ -145,4 +145,4 @@ These reviews come before optional RCDS-019 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#485](https://github.com/cdcavell/RCDS/issues/485) on separate instruction, with [#483](https://github.com/cdcavell/RCDS/issues/483) and [#484](https://github.com/cdcavell/RCDS/issues/484) left unstarted. Whether RCDS-019 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand; no research computation was performed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed the hand argument, clarified literal versus equivalence-class uniqueness, the reference-free cycle condition and the role of the degree query. The mathematics was worked by hand; no research computation was performed. This is not independent human review.
