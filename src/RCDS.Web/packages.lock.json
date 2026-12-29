@@ -707,7 +707,7 @@
       "rcds.laboratory.shared": {
         "type": "Project",
         "dependencies": {
-          "RCDS.Core": "[0.0.0-alpha-16, )"
+          "RCDS.Core": "[0.0.0-alpha-17, )"
         }
       },
       "Microsoft.Bcl.Cryptography": {

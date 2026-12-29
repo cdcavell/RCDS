@@ -8,6 +8,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-17] - 2026-12-29
+
 ### Removed
 
 - Retired `RCDS.WebAssembly`, its tests, browser-specific packages and local trial tools. MVC remains supported with `RCDS.Laboratory.Shared` and the RCDS-007 fixtures. The [retirement decision](docs/software-laboratory.md#standalone-client-retirement) supersedes standalone support under #391. Prepared with OpenAI Codex.
@@ -521,7 +523,12 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-12...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-17...HEAD
+[0.0.0-alpha-17]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-16...v0.0.0-alpha-17
+[0.0.0-alpha-16]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-15...v0.0.0-alpha-16
+[0.0.0-alpha-15]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-14...v0.0.0-alpha-15
+[0.0.0-alpha-14]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-13...v0.0.0-alpha-14
+[0.0.0-alpha-13]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-12...v0.0.0-alpha-13
 [0.0.0-alpha-12]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-11...v0.0.0-alpha-12
 [0.0.0-alpha-11]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-10...v0.0.0-alpha-11
 [0.0.0-alpha-10]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-9...v0.0.0-alpha-10
