@@ -1,5 +1,5 @@
-name: Independent review verdict
-description: Report an independent human assessment of one commit-pinned part of an RCDS record.
+name: Independent review verdict (public)
+description: Publicly report an independent human assessment of one commit-pinned part of an RCDS record.
 title: "[Review verdict] RCDS-0XX — named part"
 labels: ["review-verdict", "needs-maintainer-decision"]
 body:
@@ -13,7 +13,7 @@ body:
         - Review one named part (proof obligation, lemma, comparison, or planning-review scope). Even a full check of one part is partial gate coverage. Follow the selected gate's own review and reporting requirements. This form is an optional alternative to reporting on the existing gate; the maintainer will cross-link the report there.
         - Use the commit-pinned evidence for that gate. Your assessment applies only to the version and scope identified.
         - Supported, corrected, unresolved, refuted and disagreeing assessments are welcome. A submission alone changes no lifecycle, review status, claim classification or finding. Qualifying coverage is reconciled in the appropriate authoritative or planning record; any later promotion or disposition change requires a separate maintainer decision.
-        - **Everything entered here is public.** Do not enter private contact details or information you do not wish to publish. See [how to arrange private submission](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict) if public identity or qualifications would be a barrier.
+        - **Everything entered here becomes public when submitted.** Do not enter email addresses, private contact details or any information you do not wish to publish. A dedicated private submission form is not yet available. If public attribution or disclosure is a barrier, follow the [private review arrangement instructions](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict) instead.
 
   - type: dropdown
     id: investigation
@@ -134,7 +134,7 @@ body:
     id: name
     attributes:
       label: Reviewer name or stable attributable identity
-      description: How you would like to be credited publicly. If public attribution is a barrier, arrange private submission instead.
+      description: How you would like to be credited publicly (a stable, attributable GitHub identity may be used, subject to the selected gate's verification requirements). Do not include private identity or contact details. If public attribution is a barrier, see the private review arrangement instructions.
     validations:
       required: true
 
@@ -199,5 +199,7 @@ body:
           required: true
         - label: I did not produce the argument under review and this assessment is my own independent human judgement.
           required: true
-        - label: I understand that this submission and any attribution details I enter are public, and that the submission alone changes no research or review status.
+        - label: I understand that this submission, including my stated attribution and review findings, will be public, and I consent to their public disclosure in this issue and cross-linking to the applicable gate.
+          required: true
+        - label: I understand that submission alone changes no research or review status.
           required: true
