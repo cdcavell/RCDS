@@ -1168,7 +1168,7 @@ No new independent report was found, so no row changes. The expansions have no g
 | Work on #503 | A separate instruction |
 | Public presentation | Asked separately whether to authorize it, and offered summaries without a laboratory card (recommended), summaries with one, or deferral. The maintainer chose **summaries with a laboratory card** |
 
-These were given in the private project thread with the drafting assistant, so there is no public comment to link. No reason was stated for the choices.
+These were given in the private project thread with the drafting assistant, so there is no public comment to link. No reason was stated for the choices. The exception for #497, recorded [below](#acceptance-items-of-497), was not given in that thread. The maintainer recorded it separately, in a commit prepared with OpenAI ChatGPT assistance.
 
 ### What is presented, and where
 
@@ -1236,7 +1236,7 @@ These checks cover the repository, not the mathematics.
 | Generated site | Built; internal links and anchors resolve on this page, the preprint, the status page and the home page |
 | Summary text | Identical in all five places, checked by an added site test and an added laboratory test |
 
-**Limits.** The checks reported above were run by the drafting assistant before the AI-assisted follow-up changes. Follow-up review compared the five source paragraphs, verified pinned line ranges in the baseline records and inspected the revised preprint table and read-only card checks. The follow-up did not rerun the full build, .NET or site test suites. The original checks show that the pages then agreed with one another and with the recorded status. They do not show that any comparison is correct. The drafting assistant compared the summary with the S4 text, which is not independent human review.
+**Limits.** All of these checks were run again after the AI-assisted follow-up changes to this phase. They show that the pages agree with one another and with the recorded status. They do not show that any comparison is correct. The drafting assistant compared the summary with the S4 text, which is not independent human review.
 
 **Not done, by the boundary of #503.** No outreach, tag, release, Zenodo archive, new infrastructure, target selection or activation. No original record, disposition or review issue was edited.
 
@@ -1273,3 +1273,5 @@ These checks cover the repository, not the mathematics.
 - 2026-12-29: OpenAI ChatGPT reviewed S5 against #503 and #497, clarified public-summary scope and the preprint's original-model assumptions, added a public-summary traceability crosswalk, and recorded the parent acceptance exception. The recorded S4 disposition and public presentation authorization are unchanged. Documentation and presentation checks only, not independent human review.
 
 - 2026-12-29: Recorded the maintainer's explicit approval of row-level traceability in place of the literal sentence-level criterion for #497 and instruction to close #497 upon merge of PR #509. Prepared with OpenAI ChatGPT assistance; no mathematical claim, research disposition or independent review status changes.
+
+- 2026-12-29: Follow-up to a Microsoft Copilot AI-assisted review of PR #509, posted by the maintainer. Ran the full validation again, said where the #497 exception was recorded, corrected the kernel wording in preprint §26, and aligned the attribution and links. Prepared with AI assistance (Anthropic Claude, Claude Code). Not independent human review.

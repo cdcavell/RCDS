@@ -577,7 +577,7 @@ class LivingPreprintTests(unittest.TestCase):
         for text in (card, section, entry, laboratory):
             self.assertEqual(expected, paragraph(text))
         self.assertIn("no supported formal bridge", expected)
-        for text in (section, entry, laboratory):
+        for text in (card, section, entry, laboratory):
             self.assertIn(pin, text)
         for target in ("phase-s4-supported-connections-gaps-and-decision-packet-issue-502", "maintainer-disposition-option-1", "in-plain-words", "phase-s5-public-presentation-and-closeout-issue-503"):
             self.assertIn(f'id="{target}"', note)

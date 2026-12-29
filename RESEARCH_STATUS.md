@@ -260,7 +260,7 @@ This is a planning comparison of existing records, not an entry in the investiga
 
 [Result at accepted commit](https://github.com/cdcavell/RCDS/blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#phase-s4-supported-connections-gaps-and-decision-packet-issue-502) · [Plain-language summary](docs/rcds-observation-and-transformation-synthesis.md#in-plain-words) · [Maintainer disposition](https://github.com/cdcavell/RCDS/blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#maintainer-disposition-option-1) · [Closeout](docs/rcds-observation-and-transformation-synthesis.md#phase-s5-public-presentation-and-closeout-issue-503) · [Preprint §26](docs/paper/preprint.md#26-four-record-synthesis-of-rcds-006-011-012-and-013)
 
-RCDS-006 remains Active. RCDS-011 and RCDS-013 remain Planned under Revise/defer, and RCDS-012 remains Planned at C0. Reviews #89, #276, #312 and #315, coordinated under #207, stay open with their scopes unchanged. No target, proof obligation, activation or review gate was added. Prepared with Anthropic Claude assistance; OpenAI ChatGPT and Microsoft Copilot reviewed earlier phases, which is not independent human review.
+RCDS-006 remains Active. RCDS-011 and RCDS-013 remain Planned under Revise/defer, and RCDS-012 remains Planned at C0. Reviews #89, #276, #312 and #315, coordinated under #207, stay open with their scopes unchanged. No target, proof obligation, activation or review gate was added. Prepared with Anthropic Claude assistance; OpenAI ChatGPT and Microsoft Copilot reviewed this and earlier phases. None of this is independent human review.
 
 ## Candidate questions
 
