@@ -252,6 +252,16 @@ This is a historical disposition list, not an extension of the investigation reg
 
 All seven C0 decisions are administrative bounded no-fit decisions, not impossibility theorems. No targets, formal proof obligations, activation, research computations or review gates were added. RCDS-008–013 remain Planned, not retired; #89, #315 and #207 and all existing independent review scopes are unchanged. Prepared with OpenAI ChatGPT assistance; the RCDS-016 to RCDS-020 entries were added with Anthropic Claude assistance; OpenAI ChatGPT reviewed the RCDS-019 summary.
 
+## Cross-record synthesis
+
+This is a planning comparison of existing records, not an entry in the investigation register and not a retired proposal. It does not change the counts above.
+
+**RCDS observation and transformation synthesis (parent #497, phases #498 to #503).** This planning comparison set RCDS-006, RCDS-011, RCDS-012 and RCDS-013 side by side. It asked when the relationships inside a structure determine what can be observed, what can occur and how those possibilities change. Within the comparisons undertaken, it found no single answer and no supported formal bridge between the four records. The shared test asks whether equal data force equal values of a target; its common schematic form is not a shared theorem. Accessible information can constrain a target without uniquely determining it; this is not a mechanism that selects or generates outcomes. The answers about change rest on RCDS-013 and on two planning expansions, because the primary records of RCDS-006, RCDS-011 and RCDS-012 have no changing structure. Ten gaps were listed, and none was established as a suitable distinct next question for this synthesis. No external source was searched, and no new research computation was performed. The maintainer closed the comparison as complete. That means the comparison was made, not that it was validated: every row is provisional and not independently reviewed.
+
+[Result at accepted commit](https://github.com/cdcavell/RCDS/blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#phase-s4-supported-connections-gaps-and-decision-packet-issue-502) · [Plain-language summary](docs/rcds-observation-and-transformation-synthesis.md#in-plain-words) · [Maintainer disposition](https://github.com/cdcavell/RCDS/blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#maintainer-disposition-option-1) · [Closeout](docs/rcds-observation-and-transformation-synthesis.md#phase-s5-public-presentation-and-closeout-issue-503) · [Preprint §26](docs/paper/preprint.md#26-four-record-synthesis-of-rcds-006-011-012-and-013)
+
+RCDS-006 remains Active. RCDS-011 and RCDS-013 remain Planned under Revise/defer, and RCDS-012 remains Planned at C0. Reviews #89, #276, #312 and #315, coordinated under #207, stay open with their scopes unchanged. No target, proof obligation, activation or review gate was added. Prepared with Anthropic Claude assistance; OpenAI ChatGPT and Microsoft Copilot reviewed this and earlier phases. None of this is independent human review.
+
 ## Candidate questions
 
 - Which categories and functors admit nontrivial reversible fixed-point constructions?

@@ -410,7 +410,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 35, 2026-12-29", self.html)
+        self.assertIn("Revision 36, 2026-12-29", self.html)
 
     def test_retired_proposals_are_separate_historical_summaries(self) -> None:
         home = (self.out / "index.html").read_text(encoding="utf-8")
@@ -443,7 +443,7 @@ class LivingPreprintTests(unittest.TestCase):
         closeout = "closeout-c0-no-suitable-bounded-target-issue-460"
         section = self.html.split(f'id="{anchor}"', 1)[1].split('id="22-retired-unregistered-proposal-rcds-017"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
-        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-016-closeout"', 1)[1].split("</div>", 1)[0]
         self.assertIn("Seven further proposals were retired unregistered", home)
         self.assertIn("Retired unregistered", card)
@@ -467,7 +467,7 @@ class LivingPreprintTests(unittest.TestCase):
         closeout = "closeout-c0-no-suitable-bounded-target-issue-468"
         section = self.html.split(f'id="{anchor}"', 1)[1].split('id="23-retired-unregistered-proposal-rcds-018"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
-        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-017-closeout"', 1)[1].split("</div>", 1)[0]
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-017-overlap-check.html#{closeout}", card)
@@ -489,7 +489,7 @@ class LivingPreprintTests(unittest.TestCase):
         closeout = "closeout-c0-no-suitable-bounded-target-issue-477"
         section = self.html.split(f'id="{anchor}"', 1)[1].split('id="24-retired-unregistered-proposal-rcds-019"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
-        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-018-closeout"', 1)[1].split("</div>", 1)[0]
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-018-overlap-check.html#{closeout}", card)
@@ -511,7 +511,7 @@ class LivingPreprintTests(unittest.TestCase):
         closeout = "closeout-c0-no-suitable-bounded-target-issue-485"
         section = self.html.split(f'id="{anchor}"', 1)[1].split('id="25-retired-unregistered-proposal-rcds-020"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
-        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-019-closeout"', 1)[1].split("</div>", 1)[0]
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-019-overlap-check.html#{closeout}", card)
@@ -535,9 +535,9 @@ class LivingPreprintTests(unittest.TestCase):
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
         anchor = "25-retired-unregistered-proposal-rcds-020"
         closeout = "closeout-c0-no-suitable-bounded-target-issue-493"
-        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="26-four-record-synthesis-of-rcds-006-011-012-and-013"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
-        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-020-closeout"', 1)[1].split("</div>", 1)[0]
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-020-overlap-check.html#{closeout}", card)
@@ -554,6 +554,40 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("no evidence that observation constitutes a structure", section)
         self.assertNotIn("RCDS-020", register)
         self.assertFalse((self.out / "docs/investigations/RCDS-020.html").exists())
+
+    def test_four_record_synthesis_summaries_match_and_stay_provisional(self) -> None:
+        def paragraph(text: str) -> str:
+            start = text.index("This planning comparison set RCDS-006")
+            end = "every row is provisional and not independently reviewed."
+            return text[start:text.index(end, start) + len(end)]
+
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        note = (self.out / "docs/rcds-observation-and-transformation-synthesis.html").read_text(encoding="utf-8")
+        repo = Path(__file__).resolve().parents[2]
+        readme = (repo / "README.md").read_text(encoding="utf-8")
+        laboratory = (repo / "src/RCDS.Web/Views/Laboratory/Index.cshtml").read_text(encoding="utf-8")
+        anchor = "26-four-record-synthesis-of-rcds-006-011-012-and-013"
+        pin = "6dc63d954c56ca0b79e9fca76ae348e8bdacccd8"
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
+        entry = status.split('id="cross-record-synthesis"', 1)[1].split('id="candidate-questions"', 1)[0]
+        card = home.split('id="four-record-synthesis"', 1)[1].split("</div>", 1)[0]
+        expected = paragraph(readme)
+        for text in (card, section, entry, laboratory):
+            self.assertEqual(expected, paragraph(text))
+        self.assertIn("no supported formal bridge", expected)
+        for text in (card, section, entry, laboratory):
+            self.assertIn(pin, text)
+        for target in ("phase-s4-supported-connections-gaps-and-decision-packet-issue-502", "maintainer-disposition-option-1", "in-plain-words", "phase-s5-public-presentation-and-closeout-issue-503"):
+            self.assertIn(f'id="{target}"', note)
+        self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
+        self.assertIn("no new result, equivalence or unification", section)
+        self.assertNotIn("synthesis", register.lower())
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
+        self.assertNotIn("This planning comparison set RCDS-006", retired)
+        self.assertIn("Within the comparisons undertaken", expected)
+        self.assertIn("no new research computation", expected)
 
     def test_rcds004_expansion_is_separate_from_the_finite_reproduction(self) -> None:
         anchor = "18-planning-summary-rcds-004-expansion"

@@ -2,7 +2,7 @@
 
 Phase S0, 2026-12-29, for [#498](https://github.com/cdcavell/RCDS/issues/498) under [#497](https://github.com/cdcavell/RCDS/issues/497). **Planning only; not independently reviewed.** This record compares RCDS-006, RCDS-011, RCDS-012 and RCDS-013 as they stand. It is not RCDS-021, an investigation record, a new model or a finding, and it changes no earlier disposition or review.
 
-**Current checkpoint:** [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499) ([#499](https://github.com/cdcavell/RCDS/issues/499), 2026-12-29) adds a typed vocabulary and an access ledger for the four records, and finds that a side-by-side comparison of definitions survives, narrowly. [Phase S2](#phase-s2-distinguishability-recovery-and-sufficiency-issue-500) ([#500](https://github.com/cdcavell/RCDS/issues/500), 2026-12-29) sets out what each declared description determines, and finds different conditions and no connection beyond the shared test. [Phase S3](#phase-s3-permitted-outcomes-structural-change-and-recoverable-traces-issue-501) ([#501](https://github.com/cdcavell/RCDS/issues/501), 2026-12-29) compares permitted and realized outcomes, change and recovery, and finds that the answers on change stay inside RCDS-013, its expansion and the RCDS-006 expansion. RCDS-012 adds only that different outcomes can have different later options, without any change of structure. [Phase S4](#phase-s4-supported-connections-gaps-and-decision-packet-issue-502) ([#502](https://github.com/cdcavell/RCDS/issues/502), 2026-12-29) finds no supported formal bridge or established suitable distinct next question in the comparison undertaken, and recommends closing the documentary synthesis as complete with every row still provisional. The maintainer [chose that option](#maintainer-disposition-option-1) on the same day. The sections before Phase S1 are the Phase S0 record. S5 is not started.
+**Current checkpoint:** [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499) ([#499](https://github.com/cdcavell/RCDS/issues/499), 2026-12-29) adds a typed vocabulary and an access ledger for the four records, and finds that a side-by-side comparison of definitions survives, narrowly. [Phase S2](#phase-s2-distinguishability-recovery-and-sufficiency-issue-500) ([#500](https://github.com/cdcavell/RCDS/issues/500), 2026-12-29) sets out what each declared description determines, and finds different conditions and no connection beyond the shared test. [Phase S3](#phase-s3-permitted-outcomes-structural-change-and-recoverable-traces-issue-501) ([#501](https://github.com/cdcavell/RCDS/issues/501), 2026-12-29) compares permitted and realized outcomes, change and recovery, and finds that the answers on change stay inside RCDS-013, its expansion and the RCDS-006 expansion. RCDS-012 adds only that different outcomes can have different later options, without any change of structure. [Phase S4](#phase-s4-supported-connections-gaps-and-decision-packet-issue-502) ([#502](https://github.com/cdcavell/RCDS/issues/502), 2026-12-29) finds no supported formal bridge or established suitable distinct next question in the comparison undertaken, and recommends closing the documentary synthesis as complete with every row still provisional. The maintainer [chose that option](#maintainer-disposition-option-1) on the same day. The sections before Phase S1 are the Phase S0 record. [Phase S5](#phase-s5-public-presentation-and-closeout-issue-503) ([#503](https://github.com/cdcavell/RCDS/issues/503), 2026-12-29) presents this result in short public summaries, changes nothing in it and closes the synthesis.
 
 **Overarching question, from #497.** Under what conditions can a structure's internal relationships determine what can be observed, what can occur, and how those possibilities change as the structure transforms?
 
@@ -1156,6 +1156,90 @@ No new independent report was found, so no row changes. The expansions have no g
 
 **Not done, by the boundary of #502.** No source search, proof programme, computation, expansion or activation. No disposition, review scope or gate changes. The README, research status, site pages, preprint and laboratory are unchanged, because presentation belongs to S5 ([#503](https://github.com/cdcavell/RCDS/issues/503)), which is not started. The rows were checked against the pinned text by the drafting assistant and in an AI-assisted follow-up review, not an independent human review.
 
+## Phase S5: public presentation and closeout (issue #503)
+
+**Date:** 2026-12-29, for [#503](https://github.com/cdcavell/RCDS/issues/503). **Planning only; not independently reviewed.** This phase presents the S4 result and records how the synthesis ends. It adds no argument, source, computation or comparison. S0 to S4 are kept as they were accepted, at commit [`6dc63d9`](https://github.com/cdcavell/RCDS/blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#phase-s4-supported-connections-gaps-and-decision-packet-issue-502). Statements there that S5 is not started, or that public pages are unchanged, describe those earlier dates.
+
+### Maintainer decisions for S5
+
+| Decision | What the maintainer, Christopher D. Cavell, gave on 2026-12-29 |
+| --- | --- |
+| How the synthesis ends | [Option 1](#maintainer-disposition-option-1), close as complete |
+| Work on #503 | A separate instruction |
+| Public presentation | Asked separately whether to authorize it, and offered summaries without a laboratory card (recommended), summaries with one, or deferral. The maintainer chose **summaries with a laboratory card** |
+
+These were given in the private project thread with the drafting assistant, so there is no public comment to link. No reason was stated for the choices. The exception for #497, recorded [below](#acceptance-items-of-497), was not given in that thread. The maintainer recorded it separately, in a commit prepared with OpenAI ChatGPT assistance.
+
+### What is presented, and where
+
+The same short summary appears in five places. Each says that the comparison is planning only, provisional and not independently reviewed. The summary is grounded in the accepted S4 evidence and status ledger, not a new claim-evidence row. The following crosswalk supplies sentence-group traceability for the public summary; the pinned S0–S4 evidence governs.
+
+| Public summary content | Accepted record / evidence | Classification and limit |
+| --- | --- | --- |
+| Scope, overarching question, and no supported bridge | [S4 four answers](#four-answers), [pattern or bridge](#pattern-or-bridge), [T1–T13](#traceability-matrix) | Planning comparison only; no impossibility claim or common theorem |
+| Equal-data test and limits of access | [T1–T4](#traceability-matrix); [S1 correspondences](#purported-correspondences) | Exact schematic form only; partial analogies in the supplied models; not selection or generation |
+| Changes and primary-record limits | [S3 matrices](#matrix-1-from-the-current-state-to-the-next-options), [S4 four answers](#four-answers) | Original 013 and the two C0 expansions; no transfer of dynamics to the other primary records |
+| Ten gaps, no suitable distinct next question | [S4 gap register](#gap-register), [decision packet](#decision-packet-for-the-maintainer) | Within compared records only; no literature-wide claim |
+| No new research computation or source search, closure and provisional status | [S4 disposition](#maintainer-disposition-option-1), [reviews](#reviews-that-stay-open), S5 validation below | Documentary completion, not mathematical validation; software checks are not research computation |
+
+The accepted synthesis is pinned at `6dc63d9` above; each referenced table retains its own original-record locators, restrictions and review dependencies. This crosswalk does not assert literal sentence-level coverage throughout the full historical record.
+
+| Surface | Change |
+| --- | --- |
+| [README](../README.md) | One paragraph after the programme disposition |
+| [Research status](../RESEARCH_STATUS.md#cross-record-synthesis) | A separate section, outside the investigation register and the list of retired proposals |
+| [Living preprint, §26](paper/preprint.md#26-four-record-synthesis-of-rcds-006-011-012-and-013) | Revision 36: the summary, one table of the four models, and limits. No claim-evidence row |
+| Project site | A summary block on the home page, and the pages above through the existing generator |
+| Laboratory | One read-only card and a menu link. No calculator |
+
+Supporting notes were added to the [preprint guide](paper/README.md#living-preprint-revision-lifecycle), the [laboratory guide](software-laboratory.md) and the [changelog](../CHANGELOG.md). The counts of seven Active, six Planned and seven retired proposals are unchanged, because the synthesis is none of these.
+
+### How each phase ended
+
+| Phase | State |
+| --- | --- |
+| S0, [#498](https://github.com/cdcavell/RCDS/issues/498) | Completed, PR #504 |
+| S1, [#499](https://github.com/cdcavell/RCDS/issues/499) | Completed, PR #505 |
+| S2, [#500](https://github.com/cdcavell/RCDS/issues/500) | Completed, PR #506 |
+| S3, [#501](https://github.com/cdcavell/RCDS/issues/501) | Completed, PR #507 |
+| S4, [#502](https://github.com/cdcavell/RCDS/issues/502) | Completed, PR #508 |
+| S5, [#503](https://github.com/cdcavell/RCDS/issues/503) | Completed when the pull request carrying this section is merged |
+
+No phase was skipped or deferred, and no early stop was used.
+
+### Acceptance items of #497
+
+| Item | Answer |
+| --- | --- |
+| Every substantive sentence has a pinned locator, assumptions, classification, review status and restriction | **Accepted with an explicit maintainer exception on 2026-12-29.** Row-level traceability is approved in place of the literal sentence-level criterion throughout the historical synthesis. The [traceability matrix](#traceability-matrix) and the tables of S1 to S3 carry these. The plain-language text and the public summaries point back to them instead. Source locators are carried forward and were not checked again |
+| Common vocabulary is only a comparison device, and each connection is classified | Met: [S1](#purported-correspondences) and the matrix |
+| Positive and negative examples preserved, with missing data and alternative explanations | Met: S2, S3 and the [gap register](#gap-register) |
+| Dispositions and review scopes unchanged; nothing promoted or selected | Met: see [below](#reviews-that-stay-open) |
+| Neutral outcome, gaps and falsifiers documented; the maintainer chooses how to end | Met: S4 and [option 1](#maintainer-disposition-option-1) |
+| Conditional presentation reconciled or deferred; no release, calculator or activation | Met by this phase |
+
+On 2026-12-29 the maintainer explicitly approved the documented row-level traceability exception and directed that PR #509 close parent [#497](https://github.com/cdcavell/RCDS/issues/497) upon merge. Accordingly, S5 and its parent can close when PR #509 is merged; neither issue is closed by this approval alone. The substantive S4 option-1 disposition (close the documentary comparison as complete) is unchanged; this is an administrative acceptance exception, not a research gap, validation, or authorization to reopen a model.
+
+### Reviews that stay open
+
+[#89](https://github.com/cdcavell/RCDS/issues/89) (RCDS-006), [#276](https://github.com/cdcavell/RCDS/issues/276) (RCDS-011), [#312](https://github.com/cdcavell/RCDS/issues/312) (RCDS-012), [#315](https://github.com/cdcavell/RCDS/issues/315) (RCDS-013) and the coordination issue [#207](https://github.com/cdcavell/RCDS/issues/207) were all open on 2026-12-29. Their scopes are unchanged, and they keep priority. The [rule for rechecking](#review-gates-checked-again) still applies after closeout, and it now covers the public summaries too: if a report changes a row they rest on, correct them in a dated entry. The expansions and this synthesis have no review gate.
+
+### Validation of this change
+
+These checks cover the repository, not the mathematics.
+
+| Check | Outcome on 2026-12-29 |
+| --- | --- |
+| Release build with warnings as errors | 0 warnings, 0 errors |
+| .NET tests | 2,099 of 2,099 passed (873 core, 72 shared laboratory, 1,154 web) |
+| Site tests | 190 of 190 passed |
+| Generated site | Built; internal links and anchors resolve on this page, the preprint, the status page and the home page |
+| Summary text | Identical in all five places, checked by an added site test and an added laboratory test |
+
+**Limits.** All of these checks were run again after the AI-assisted follow-up changes to this phase. They show that the pages agree with one another and with the recorded status. They do not show that any comparison is correct. The drafting assistant compared the summary with the S4 text, which is not independent human review.
+
+**Not done, by the boundary of #503.** No outreach, tag, release, Zenodo archive, new infrastructure, target selection or activation. No original record, disposition or review issue was edited.
+
 ## Revision and attribution
 
 - 2026-12-29: Phase S0. Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The text of #497 and #498 was drafted with OpenAI ChatGPT. This is not independent human review.
@@ -1183,3 +1267,11 @@ No new independent report was found, so no row changes. The expansions have no g
 - 2026-12-29: OpenAI ChatGPT reviewed S4 against #502, the pinned records and S0–S3. Clarified inference versus generation of eligibility, limited the G1/G10 duplicate screening to named access, distinguished fixed-rule results from cross-model bridges, corrected plain-language examples and traceability/review qualifications, and retained option 1 as a recommendation only. Documentation only; no new proof, target, activation, disposition or review scope. Not independent human review.
 
 - 2026-12-29: Follow-up to a Microsoft Copilot AI-assisted review of PR #508, posted by the maintainer. Pinned the second RCDS-020 link, restated option 3 as a real option, said where the disposition was given, simplified one plain-language example, and aligned rows T4 and T12. Prepared with AI assistance (Anthropic Claude, Claude Code). Documentation only. Not independent human review.
+
+- 2026-12-29: Phase S5 for #503, at the maintainer's instruction and with the maintainer's authorization for public summaries and a laboratory card. Prepared with AI assistance (Anthropic Claude, Claude Code). The text of #503 was drafted with OpenAI ChatGPT. This is not independent human review.
+
+- 2026-12-29: OpenAI ChatGPT reviewed S5 against #503 and #497, clarified public-summary scope and the preprint's original-model assumptions, added a public-summary traceability crosswalk, and recorded the parent acceptance exception. The recorded S4 disposition and public presentation authorization are unchanged. Documentation and presentation checks only, not independent human review.
+
+- 2026-12-29: Recorded the maintainer's explicit approval of row-level traceability in place of the literal sentence-level criterion for #497 and instruction to close #497 upon merge of PR #509. Prepared with OpenAI ChatGPT assistance; no mathematical claim, research disposition or independent review status changes.
+
+- 2026-12-29: Follow-up to a Microsoft Copilot AI-assisted review of PR #509, posted by the maintainer. Ran the full validation again, said where the #497 exception was recorded, corrected the kernel wording in preprint §26, and aligned the attribution and links. Prepared with AI assistance (Anthropic Claude, Claude Code). Not independent human review.
