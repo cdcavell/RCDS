@@ -13,7 +13,7 @@ body:
         - Review one named part (proof obligation, lemma, comparison, or planning-review scope). Even a full check of one part is partial gate coverage. Follow the selected gate's own review and reporting requirements. This form is an optional alternative to reporting on the existing gate; the maintainer will cross-link the report there.
         - Use the commit-pinned evidence for that gate. Your assessment applies only to the version and scope identified.
         - Supported, corrected, unresolved, refuted and disagreeing assessments are welcome. A submission alone changes no lifecycle, review status, claim classification or finding. Qualifying coverage is reconciled in the appropriate authoritative or planning record; any later promotion or disposition change requires a separate maintainer decision.
-        - **Everything entered here is public.** Do not enter private contact details or information you do not wish to publish. Use the [private submission route](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict) if public identity or qualifications would be a barrier.
+        - **Everything entered here is public.** Do not enter private contact details or information you do not wish to publish. See [how to arrange private submission](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict) if public identity or qualifications would be a barrier.
 
   - type: dropdown
     id: investigation
@@ -134,7 +134,7 @@ body:
     id: name
     attributes:
       label: Reviewer name or stable attributable identity
-      description: How you would like to be credited publicly. If public attribution is a barrier, use the private route instead.
+      description: How you would like to be credited publicly. If public attribution is a barrier, arrange private submission instead.
     validations:
       required: true
 
