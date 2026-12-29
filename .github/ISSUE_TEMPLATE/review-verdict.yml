@@ -1,0 +1,205 @@
+name: Independent review verdict (public)
+description: Publicly report an independent human assessment of one commit-pinned part of an RCDS record.
+title: "[Review verdict] RCDS-0XX — named part"
+labels: ["review-verdict", "needs-maintainer-decision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing RCDS work.
+
+        **Before you start**
+        - See the [review packets and submission instructions](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md) and [review priorities (#207)](https://github.com/cdcavell/RCDS/issues/207). All thirteen gates remain open to reviewers regardless of priority.
+        - Review one named part (proof obligation, lemma, comparison, or planning-review scope). Even a full check of one part is partial gate coverage. Follow the selected gate's own review and reporting requirements. This form is an optional alternative to reporting on the existing gate; the maintainer will cross-link the report there.
+        - Use the commit-pinned evidence for that gate. Your assessment applies only to the version and scope identified.
+        - Supported, corrected, unresolved, refuted and disagreeing assessments are welcome. A submission alone changes no lifecycle, review status, claim classification or finding. Qualifying coverage is reconciled in the appropriate authoritative or planning record; any later promotion or disposition change requires a separate maintainer decision.
+        - **Everything entered here becomes public when submitted.** Do not enter email addresses, private contact details or any information you do not wish to publish. A dedicated private submission form is not yet available. If public attribution or disclosure is a barrier, follow the [private review arrangement instructions](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict) instead.
+
+  - type: dropdown
+    id: investigation
+    attributes:
+      label: Investigation and existing review gate
+      description: Choose the exact gate for the evidence reviewed.
+      options:
+        - "RCDS-001 — Guarded stream feedback (review #122)"
+        - "RCDS-002 — Freyd's interval system (review #141)"
+        - "RCDS-003 — Fixed points of the product endofunctor (review #104)"
+        - "RCDS-004 — Causal orders and causal sets (review #187)"
+        - "RCDS-005 — Hilbert-space construction (review #21)"
+        - "RCDS-006 — Joint linear observations (review #89)"
+        - "RCDS-007 — Page–Wootters conditional dynamics (review #204)"
+        - "RCDS-008 — Internal vantage and induced order — methodology (review #232)"
+        - "RCDS-009 — Intrinsic duality and emergent relational order — methodology (review #250)"
+        - "RCDS-010 — Fundamental temporal structure — methodology (review #266)"
+        - "RCDS-011 — Internal observability and structural indistinguishability — methodology (review #276)"
+        - "RCDS-012 — Structural sufficiency — methodology (review #312)"
+        - "RCDS-013 — Structural transformation and recoverable traces — methodology (review #315)"
+    validations:
+      required: true
+
+  - type: input
+    id: part
+    attributes:
+      label: Part reviewed
+      description: Name the exact obligation, lemma, comparison or planning-review scope as specified in the selected gate.
+      placeholder: "e.g. RCDS-006 P2 / scope B, or RCDS-013 scope C / Y5"
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Pinned commit reviewed
+      description: Enter the full commit SHA of the evidence actually reviewed, including any separately reviewed revision where applicable.
+      placeholder: "40-character commit SHA"
+    validations:
+      required: true
+
+  - type: input
+    id: packet
+    attributes:
+      label: Review packet or record link
+      description: Link to the applicable review packet or pinned planning evidence and section.
+      placeholder: "https://github.com/cdcavell/RCDS/blob/<commit>/docs/..."
+    validations:
+      required: true
+
+  - type: input
+    id: review_date
+    attributes:
+      label: Review date
+      description: When did you complete the review?
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Assessment
+      description: |
+        Choose the applicable gate's assessment vocabulary. A narrowed statement can be supported with correction or refuted as originally stated; explain which. For planning methodology reviews use Disagrees rather than Refuted.
+      options:
+        - Supported as written (Confirmed)
+        - Supported with correction(s) (Corrected or narrowed)
+        - Unresolved
+        - Refuted (mathematical review)
+        - Disagrees (methodology review)
+    validations:
+      required: true
+
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Reasoning
+      description: Explain how you checked the named part and why you reached this assessment. Identify steps, equations, assumptions and exact locators used. For a correction, refutation or disagreement give specific reasons.
+    validations:
+      required: true
+
+  - type: textarea
+    id: corrections
+    attributes:
+      label: Corrections or counterexample
+      description: If applicable, give the exact correction, missing hypothesis, narrowed statement or counterexample. For unresolved items, describe the obstacle.
+    validations:
+      required: false
+
+  - type: textarea
+    id: literature
+    attributes:
+      label: Sources and locators actually consulted
+      description: Give versions, authors, theorem or page locators for sources personally checked. Explicitly distinguish unverified suggestions. Say none if no external source was consulted.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope of your check
+      options:
+        - Full check of the named part (not the full gate)
+        - Partial check of the named part
+    validations:
+      required: true
+
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations and follow-up
+      description: Identify what was not checked or could not be accessed, and whether further review is needed.
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Reviewer name or stable attributable identity
+      description: How you would like to be credited publicly (a stable, attributable GitHub identity may be used, subject to the selected gate's verification requirements). Do not include private identity or contact details. If public attribution is a barrier, see the private review arrangement instructions.
+    validations:
+      required: true
+
+  - type: input
+    id: orcid
+    attributes:
+      label: ORCID iD (optional)
+      description: A public ORCID iD may help establish attribution. It is not verified by this form or required for consideration.
+      placeholder: "0000-0000-0000-0000"
+    validations:
+      required: false
+
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation or public profile (optional)
+      description: A public institutional or professional page, if available. Do not supply private details.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expertise
+    attributes:
+      label: Relevant expertise
+      description: Describe your relevant background for this review; the applicable gate's qualification and independence requirements still govern.
+    validations:
+      required: true
+
+  - type: textarea
+    id: conflicts
+    attributes:
+      label: Independence and conflicts of interest
+      description: State whether you contributed to the argument under review and disclose any relevant relationship or conflict, or explicitly state none.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ai_use
+    attributes:
+      label: AI assistance
+      description: Disclose AI assistance; AI-generated assessment alone does not qualify as independent human review.
+      options:
+        - No AI tools were used in this review
+        - AI tools were used (describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_details
+    attributes:
+      label: AI assistance details
+      description: If used, identify tools and their role, clearly separated from your own mathematical or methodology assessment.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I reviewed the identified version and have stated my actual scope and limitations.
+          required: true
+        - label: I did not produce the argument under review and this assessment is my own independent human judgement.
+          required: true
+        - label: I understand that this submission, including my stated attribution and review findings, will be public, and I consent to their public disclosure in this issue and cross-linking to the applicable gate.
+          required: true
+        - label: I understand that submission alone changes no research or review status.
+          required: true
