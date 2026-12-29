@@ -32,7 +32,7 @@ An edge is *read as* a realized, symmetric observational relationship between it
 | Bookkeeping | Vertex names; the marked $x$, which is a comparison vantage and not an input to the rule |
 | Excluded | An external observer, hidden state, stored history, clock, probability, scheduler, a derivation of the vertices, the initial graph or the rule |
 
-Three things must be kept apart: the links $x$ has, the links $x$ could gain in one slide, and the slide that actually happens. $N_G(x)$ is the first. $P_G(x)$ describes the second, and $x$ cannot read it from $N_G(x)$. The third is in neither.
+Three things must be kept apart: the links $x$ has, the links $x$ could gain in one slide, and the slide that actually happens. $N_G(x)$ is the first. $P_G(x)$ describes the second and is not determined by $N_G(x)$ alone in general, as the path witness below shows even with the carrier fixed. This is not a claim that every direct reading is insufficient: for example, if $N_G(x)=V\setminus\{x\}$, no new partner is possible. Neither query supplies the identity of the realized triple.
 
 ## Typing check
 
@@ -159,4 +159,4 @@ These reviews come before optional RCDS-020 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#493](https://github.com/cdcavell/RCDS/issues/493) on separate instruction, with [#491](https://github.com/cdcavell/RCDS/issues/491) and [#492](https://github.com/cdcavell/RCDS/issues/492) left unstarted. Whether RCDS-020 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand; no research computation was performed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed this planning note and clarified that direct readings do not determine possible partners in general, rather than in every individual case. The mathematics was worked by hand; no research computation was performed. This is not independent human review.
