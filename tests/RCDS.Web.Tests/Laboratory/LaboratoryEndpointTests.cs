@@ -158,6 +158,20 @@ public sealed class LaboratoryEndpointTests
     }
 
     [Fact]
+    public async Task LandingPage_ShowsFourRecordSynthesisAsReadOnlyCard()
+    {
+        string body = await GetBodyAsync("/Laboratory");
+
+        Assert.Contains("id=\"four-record-synthesis\"", body, StringComparison.Ordinal);
+        Assert.Contains("/Laboratory#four-record-synthesis", body, StringComparison.Ordinal);
+        Assert.Contains("no supported formal bridge between the four records", body, StringComparison.Ordinal);
+        Assert.Contains("every row is provisional and not independently reviewed", body, StringComparison.Ordinal);
+        Assert.Contains("This card is read-only and has no calculator", body, StringComparison.Ordinal);
+        Assert.Contains("blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#phase-s4-supported-connections-gaps-and-decision-packet-issue-502", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("/Laboratory/Synthesis", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task LandingPage_ShowsRcds012PlanningAndRecordedControls()
     {
         string body = await GetBodyAsync("/Laboratory");
