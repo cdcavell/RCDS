@@ -14,6 +14,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added the [RCDS-018 Phase 0A overlap check](docs/rcds-018-overlap-check.md) (#474 under #473). It types one binary linear model with an unknown rule and recommends C0, subject to maintainer decision. Planning only: RCDS-018 stays proposed and unregistered, #475 to #477 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude, with review by OpenAI ChatGPT and Microsoft Copilot.
+
 - Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 32 with the RCDS-017 closeout, the fourth retired unregistered proposal. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
 
 - Added the [RCDS-017 Phase 0A overlap check](docs/rcds-017-overlap-check.md) (#465 under #464). It types one binary constraint model on small graphs and recommends C0, subject to maintainer decision. Planning only: RCDS-017 stays proposed and unregistered, #466 to #468 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude, with review by OpenAI ChatGPT.
