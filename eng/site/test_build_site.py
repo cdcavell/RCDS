@@ -410,7 +410,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 32, 2026-12-29", self.html)
+        self.assertIn("Revision 33, 2026-12-29", self.html)
 
     def test_retired_proposals_are_separate_historical_summaries(self) -> None:
         home = (self.out / "index.html").read_text(encoding="utf-8")
@@ -445,7 +445,7 @@ class LivingPreprintTests(unittest.TestCase):
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
         retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
         card = home.split('id="rcds-016-closeout"', 1)[1].split("</div>", 1)[0]
-        self.assertIn("Four further proposals were retired unregistered", home)
+        self.assertIn("Five further proposals were retired unregistered", home)
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-016-overlap-check.html#{closeout}", card)
         self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
@@ -465,7 +465,7 @@ class LivingPreprintTests(unittest.TestCase):
         status = (self.out / "research-status.html").read_text(encoding="utf-8")
         anchor = "22-retired-unregistered-proposal-rcds-017"
         closeout = "closeout-c0-no-suitable-bounded-target-issue-468"
-        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="23-retired-unregistered-proposal-rcds-018"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
         retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
         card = home.split('id="rcds-017-closeout"', 1)[1].split("</div>", 1)[0]
@@ -481,6 +481,28 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("not an impossibility theorem", section)
         self.assertNotIn("RCDS-017", register)
         self.assertFalse((self.out / "docs/investigations/RCDS-017.html").exists())
+
+    def test_rcds018_is_a_separate_retired_summary(self) -> None:
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        anchor = "23-retired-unregistered-proposal-rcds-018"
+        closeout = "closeout-c0-no-suitable-bounded-target-issue-477"
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="candidate-questions"', 1)[0]
+        card = home.split('id="rcds-018-closeout"', 1)[1].split("</div>", 1)[0]
+        self.assertIn("Retired unregistered", card)
+        self.assertIn(f"docs/rcds-018-overlap-check.html#{closeout}", card)
+        self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
+        for text in (card, section, retired):
+            self.assertIn("there are exactly two kinds, of algebraic orders 3 and 4", text)
+            self.assertIn("does not show whether structures in general determine their rules", text)
+            self.assertIn("No external source was searched or opened", text)
+        for text in (section, retired):
+            self.assertIn("6933da20c30121ec3d0a5371da6826f77bf74494", text)
+        self.assertIn("not an impossibility theorem", section)
+        self.assertNotIn("RCDS-018", register)
+        self.assertFalse((self.out / "docs/investigations/RCDS-018.html").exists())
 
     def test_rcds004_expansion_is_separate_from_the_finite_reproduction(self) -> None:
         anchor = "18-planning-summary-rcds-004-expansion"

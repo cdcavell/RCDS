@@ -129,13 +129,15 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("no choice of direction can respect every symmetry of the unmarked tree", body, StringComparison.Ordinal);
         Assert.Contains("If both are invariant, selecting one requires a further convention", body, StringComparison.Ordinal);
         Assert.Contains("every simple cycle has an even number of unequal constraints", body, StringComparison.Ordinal);
+        Assert.Contains("there are exactly two kinds, of algebraic orders 3 and 4", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {
             ("014", 445, "e2eb013740033cf7cdfeb2db9c9b46d1035d915b"),
             ("015", 452, "eeed84a16ba9a00abf721df731cd176a79c5da86"),
             ("016", 460, "30b8cefea2da69187a7601e85d0195a1047e1322"),
-            ("017", 468, "16ac4406cf292cac00985c902c0567c3bcb487ac")
+            ("017", 468, "16ac4406cf292cac00985c902c0567c3bcb487ac"),
+            ("018", 477, "6933da20c30121ec3d0a5371da6826f77bf74494")
         })
         {
             Assert.Contains($"id=\"rcds-{number}-closeout\"", body, StringComparison.Ordinal);
