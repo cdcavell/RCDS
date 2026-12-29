@@ -1172,7 +1172,17 @@ These were given in the private project thread with the drafting assistant, so t
 
 ### What is presented, and where
 
-The same short summary appears in five places. Each says that the comparison is planning only, provisional and not independently reviewed.
+The same short summary appears in five places. Each says that the comparison is planning only, provisional and not independently reviewed. The summary is grounded in the accepted S4 evidence and status ledger, not a new claim-evidence row. The following crosswalk supplies sentence-group traceability for the public summary; the pinned S0–S4 evidence governs.
+
+| Public summary content | Accepted record / evidence | Classification and limit |
+| --- | --- | --- |
+| Scope, overarching question, and no supported bridge | [S4 four answers](#four-answers), [pattern or bridge](#pattern-or-bridge), [T1–T13](#traceability-matrix) | Planning comparison only; no impossibility claim or common theorem |
+| Equal-data test and limits of access | [T1–T4](#traceability-matrix); [S1 correspondences](#purported-correspondences) | Exact schematic form only; partial analogies in the supplied models; not selection or generation |
+| Changes and primary-record limits | [S3 matrices](#matrix-1-from-the-current-state-to-the-next-options), [S4 four answers](#four-answers) | Original 013 and the two C0 expansions; no transfer of dynamics to the other primary records |
+| Ten gaps, no suitable distinct next question | [S4 gap register](#gap-register), [decision packet](#decision-packet-for-the-maintainer) | Within compared records only; no literature-wide claim |
+| No new research computation or source search, closure and provisional status | [S4 disposition](#maintainer-disposition-option-1), [reviews](#reviews-that-stay-open), S5 validation below | Documentary completion, not mathematical validation; software checks are not research computation |
+
+The accepted synthesis is pinned at `6dc63d9` above; each referenced table retains its own original-record locators, restrictions and review dependencies. This crosswalk does not assert literal sentence-level coverage throughout the full historical record.
 
 | Surface | Change |
 | --- | --- |
@@ -1201,14 +1211,14 @@ No phase was skipped or deferred, and no early stop was used.
 
 | Item | Answer |
 | --- | --- |
-| Every substantive sentence has a pinned locator, assumptions, classification, review status and restriction | **Met at the level of rows, not of every sentence.** The [traceability matrix](#traceability-matrix) and the tables of S1 to S3 carry these. The plain-language text and the public summaries point back to them instead. Source locators are carried forward and were not checked again |
+| Every substantive sentence has a pinned locator, assumptions, classification, review status and restriction | **Partially met; explicit maintainer acceptance of the exception is pending.** The [traceability matrix](#traceability-matrix) and the tables of S1 to S3 carry these. The plain-language text and the public summaries point back to them instead. Source locators are carried forward and were not checked again |
 | Common vocabulary is only a comparison device, and each connection is classified | Met: [S1](#purported-correspondences) and the matrix |
 | Positive and negative examples preserved, with missing data and alternative explanations | Met: S2, S3 and the [gap register](#gap-register) |
 | Dispositions and review scopes unchanged; nothing promoted or selected | Met: see [below](#reviews-that-stay-open) |
 | Neutral outcome, gaps and falsifiers documented; the maintainer chooses how to end | Met: S4 and [option 1](#maintainer-disposition-option-1) |
 | Conditional presentation reconciled or deferred; no release, calculator or activation | Met by this phase |
 
-The parent [#497](https://github.com/cdcavell/RCDS/issues/497) can close once this phase is merged, because the authorized deliverables are then in place. Closing it is not a validation of the result.
+S5 can close on merge. The parent [#497](https://github.com/cdcavell/RCDS/issues/497) remains open pending explicit maintainer acceptance of row-level traceability in place of the literal sentence-level criterion, or a request to reconcile it sentence by sentence. The substantive S4 option-1 disposition (close the documentary comparison as complete) is unchanged; this is an administrative acceptance exception, not a research gap, validation, or authorization to reopen a model.
 
 ### Reviews that stay open
 
@@ -1226,7 +1236,7 @@ These checks cover the repository, not the mathematics.
 | Generated site | Built; internal links and anchors resolve on this page, the preprint, the status page and the home page |
 | Summary text | Identical in all five places, checked by an added site test and an added laboratory test |
 
-**Limits.** The checks show that the pages agree with one another and with the recorded status. They do not show that any comparison is correct. The drafting assistant compared the summary with the S4 text, which is not independent human review.
+**Limits.** The checks reported above were run by the drafting assistant before the AI-assisted follow-up changes. Follow-up review compared the five source paragraphs, verified pinned line ranges in the baseline records and inspected the revised preprint table and read-only card checks. The follow-up did not rerun the full build, .NET or site test suites. The original checks show that the pages then agreed with one another and with the recorded status. They do not show that any comparison is correct. The drafting assistant compared the summary with the S4 text, which is not independent human review.
 
 **Not done, by the boundary of #503.** No outreach, tag, release, Zenodo archive, new infrastructure, target selection or activation. No original record, disposition or review issue was edited.
 
@@ -1259,3 +1269,5 @@ These checks cover the repository, not the mathematics.
 - 2026-12-29: Follow-up to a Microsoft Copilot AI-assisted review of PR #508, posted by the maintainer. Pinned the second RCDS-020 link, restated option 3 as a real option, said where the disposition was given, simplified one plain-language example, and aligned rows T4 and T12. Prepared with AI assistance (Anthropic Claude, Claude Code). Documentation only. Not independent human review.
 
 - 2026-12-29: Phase S5 for #503, at the maintainer's instruction and with the maintainer's authorization for public summaries and a laboratory card. Prepared with AI assistance (Anthropic Claude, Claude Code). The text of #503 was drafted with OpenAI ChatGPT. This is not independent human review.
+
+- 2026-12-29: OpenAI ChatGPT reviewed S5 against #503 and #497, clarified public-summary scope and the preprint's original-model assumptions, added a public-summary traceability crosswalk, and recorded the parent acceptance exception. The recorded S4 disposition and public presentation authorization are unchanged. Documentation and presentation checks only, not independent human review.

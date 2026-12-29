@@ -169,6 +169,16 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("This card is read-only and has no calculator", body, StringComparison.Ordinal);
         Assert.Contains("blob/6dc63d954c56ca0b79e9fca76ae348e8bdacccd8/docs/rcds-observation-and-transformation-synthesis.md#phase-s4-supported-connections-gaps-and-decision-packet-issue-502", body, StringComparison.Ordinal);
         Assert.DoesNotContain("/Laboratory/Synthesis", body, StringComparison.Ordinal);
+
+        int cardStart = body.IndexOf("id=\"four-record-synthesis\"", StringComparison.Ordinal);
+        int cardEnd = body.IndexOf("</article>", cardStart, StringComparison.Ordinal);
+        Assert.True(cardEnd > cardStart);
+        string card = body[cardStart..cardEnd];
+        Assert.Contains("not independently reviewed", card, StringComparison.Ordinal);
+        Assert.DoesNotContain("<form", card, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("<input", card, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("<button", card, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("/Laboratory/", card, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
