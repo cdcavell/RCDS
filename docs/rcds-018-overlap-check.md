@@ -20,13 +20,13 @@ Phase 0A, 2026-12-29, for [#474](https://github.com/cdcavell/RCDS/issues/474) un
 | Comparison of inputs | A linear isomorphism $h:V\to V'$ with $h(K)=K'$ carries $T$ to $hTh^{-1}$ |
 | Algebraic order | The least $m\geq1$ with $T^m=\mathrm{id}$. It is not elapsed time |
 
-**L18 (candidate, as posed in #473).** For every $(V,K)$: (i) $R(V,K)$ is nonempty; (ii) it is not a single class under $\sim$; (iii) it consists of exactly two classes, one of maps of order 3 and one of maps of order 4.
+**L18 (candidate, as posed in #473).** For every $(V,K)$: (i) $R(V,K)$ is nonempty; (ii) it is not a single class under $\sim$; (iii) its quotient $R(V,K)/{\sim}$ consists of exactly two classes, one of maps of order 3 and one of maps of order 4.
 
 ## Input ledger
 
 | Status | Items |
 | --- | --- |
-| Supplied | The field, the dimension and the vector operations; the distinguished subspace $K$; the promise that $K$ is the complete fixed-state set; the restriction to invertible linear maps; the equivalence |
+| Supplied | The field, the dimension and the vector operations; the distinguished subspace $K$; the exact-fixed-state convention that any admissible rule must have $\mathrm{Fix}(T)=K$ (no prior existence promise); the restriction to invertible linear maps; the equivalence |
 | Derived | The counts eight and two; whether $R(V,K)$ is empty; its classes; the orders 3 and 4 |
 | Unknown | The rule $T$, including what it does to the six states outside $K$ |
 | Bookkeeping | Any basis, matrix, reference vector or representative of a coset. The argument chooses them; the input does not contain them |
@@ -62,7 +62,7 @@ The input is not only a set of eight states with two marked. The linear structur
 | Fixed-state set | $K$ | $K$ |
 | Order | 3: $e_2\mapsto e_3\mapsto e_2+e_3\mapsto e_2$, and the same cycle returns $e_3$ | 4: with $N=B-\mathrm{id}$, $N^2e_3=e_1\neq0$ and $N^3=0$. Over $\mathbb F_2$, $B^2=\mathrm{id}+N^2\neq\mathrm{id}$ and $B^4=\mathrm{id}+N^4=\mathrm{id}$ |
 
-A linear map with only the zero vector sent to zero is invertible here. A sends $ae_1+be_2+ce_3$ to zero only if $a=c=b+c=0$, and B only if $c=b+c=a+b=0$. So both are in $R(V,K)$, which proves (i).
+A linear self-map of this finite space with only the zero vector sent to zero is injective (equal images give a zero difference in its kernel) and therefore bijective. A sends $ae_1+be_2+ce_3$ to zero only if $a=c=b+c=0$, and B only if $c=b+c=a+b=0$. So both are in $R(V,K)$, which proves (i).
 
 **Exactly two classes.** Cases 2 and 3 show that every compatible rule acts as A or as B in some basis whose first vector is $k$. If two rules both act as A, the linear map $P$ taking one basis to the other has $P(k)=k$, so $P(K)=K$, and it conjugates one rule to the other. The same holds for B. So there are at most two classes. Conjugate maps have the same order, since $(PTP^{-1})^m=PT^mP^{-1}$, and 3 is not 4. So there are exactly two, which proves (ii) and (iii).
 
@@ -76,7 +76,7 @@ A linear map with only the zero vector sent to zero is invertible here. A sends 
 | Is it literally unique? | Never |
 | Is it unique up to equivalence? | Never. There are exactly two classes |
 | Are the two classes only two descriptions of one rule? | No. The order is unchanged by every change of coordinates |
-| Does adding the class identify the rule? | No. $A^2$ has order 3 and $A^2\neq A$. $\mathrm{Fix}(A)\subseteq\mathrm{Fix}(A^2)\subseteq\mathrm{Fix}(A^4)=\mathrm{Fix}(A)$, so $A^2$ is also compatible and lies in the class of $A$ |
+| Does adding the class identify the rule? | No, in either class. For any compatible $T$, $\mathrm{Fix}(T^{-1})=\mathrm{Fix}(T)=K$ (apply $T$ or $T^{-1}$ to the fixed-state equation). The inverse has the same order as $T$, hence lies in the same class by L18. Since either order is greater than two, $T^{-1}\neq T$ |
 
 **Shared by every compatible rule.** By definition, each vector of $K$ stays fixed and each of the other six moves. As a consequence, $\bar T$ is not the identity, $T$ has order 3 or 4, and $T^{12}=\mathrm{id}$. This is not offered as a complete list of shared properties.
 
@@ -92,9 +92,9 @@ A linear map with only the zero vector sent to zero is invertible here. A sends 
 | RCDS-003: [question](investigations/RCDS-003.md#question), [P5](investigations/RCDS-003.md#p5-the-cantor-pairing-fixed-point-on-the-natural-numbers), [P6](investigations/RCDS-003.md#p6-no-canonical-fixed-point-under-definition-43) | A fixed point there is a set $D$ with a bijection $D\to P(D)$ for a supplied functor $P$. Here it is a vector with $T(v)=v$ for an unknown map. The shared word does not carry a result across |
 | RCDS-006: [P1](investigations/RCDS-006.md#p1-product-linearity-and-joint-injectivity) | **Related in form.** $\mathrm{Fix}(T)$ is the kernel of $T-\mathrm{id}$, and P1 says which inputs a *supplied* linear map can tell apart from its kernel. L18 starts from the kernel and asks for the map. P1 is stated over the real numbers and is not used here |
 | RCDS-006 expansion: [definitions](rcds-006-expansion-preliminary-definitions.md#definitions), [quantifiers](rcds-006-expansion-preliminary-definitions.md#quantifiers) | The update $F$ is part of the instance and is fixed before any pair of inputs is compared. The unknown is an input or a reading, never $F$ |
-| RCDS-012: [determination](rcds-012-preliminary-definitions.md#baseline-definitions), [Criterion (L)](rcds-012-preliminary-definitions.md#what-an-extra-datum-is) | **Closest overlap.** Take the pairs $(K,T)$ with $T\in R(V,K)$ as full models, $K$ as the baseline and the class of $T$ as the target. A and B have equal baselines and different targets, which is exactly the refutation that the definition of determination asks for. Criterion (L) then says that an extra datum suffices only if it separates the two classes. Only existence and the exact count are specific to this model |
+| RCDS-012: [determination](rcds-012-preliminary-definitions.md#baseline-definitions), [Criterion (L)](rcds-012-preliminary-definitions.md#what-an-extra-datum-is) | **Closest overlap.** Take the triples $(V,K,T)$ with $T\in R(V,K)$ as full models, $(V,K)$ as the baseline and the class of $T$ as the target (or hold $V$ fixed and use $K$). A and B have equal baselines and different targets, which is exactly the refutation that the definition of determination asks for. Criterion (L) then says that an extra datum determines the class exactly when no two distinct rule classes over the same baseline also share that datum. This does not by itself identify the literal map. Only existence and the exact count are specific to this model |
 | RCDS-013: [recovery propositions](rcds-013-preliminary-definitions.md#recovery-propositions), M1 and M3; [expansion access](rcds-013-expansion-preliminary-definitions.md#common-definitions), TD8 | The transformation rule is supplied to the decoder, and the unknown is the original, the outcome or the history. L18 has no result of a step and no history |
-| [RCDS-014](rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445), [RCDS-015](rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452), [RCDS-016](rcds-016-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-460), [RCDS-017](rcds-017-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-468) | The unknowns are missing information, a whole graph, a direction along a path and an assignment. In RCDS-017 the constraints are supplied and an assignment is sought; here fixed states are supplied and a rule is sought. RCDS-016 has a comparable outcome, a criterion that leaves two candidates, but there a reversal exchanges them and here nothing in the comparison does |
+| [RCDS-014](rcds-014-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-445), [RCDS-015](rcds-015-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-452), [RCDS-016](rcds-016-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-460), [RCDS-017](rcds-017-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-468) | The unknowns are missing information, a whole graph, a direction along a path and an assignment. In RCDS-017 the constraints are supplied and an assignment is sought; here fixed states are supplied and a rule is sought. RCDS-016 has a comparable outcome, a criterion that leaves two candidates, but there reversal interchanges the two candidate output tuples (whether or not an automorphism realizes it); here conjugacy cannot interchange the two rule classes |
 
 **One further passage.** #474 does not name RCDS-011, but its [identifiability criterion](rcds-011-preliminary-definitions.md#structural-equivalence-determination-and-reconstruction-local-planning-vocabulary) has the same form: a property is identifiable when it is constant on the models that share a reading.
 
@@ -115,7 +115,7 @@ What could still be done does not justify a later phase:
 - **Source check (#476).** It could supply an attribution for a classification that is already argued here. No material source-comparison question has been identified.
 - **Other settings.** Another dimension, field, rule class or kind of supplied information would be a new proposal, not a repair of this one. #473 excludes them.
 
-There is also a methodological reason. The description says where the rule does nothing and leaves out what it does elsewhere. That it does not fix the rule is close to what [RCDS-012](rcds-012-preliminary-definitions.md#disqualification-check-on-the-pilot) called an arbitrarily omitted input. The exact count of two is the only part that is not visible at once, and it follows in three short cases.
+There is also a methodological reason for caution. The description supplies precisely which states the rule fixes and intentionally omits its action elsewhere. That restriction is legitimate for this inverse problem: non-identifiability does not follow merely from omitting the action, and the two inequivalent witnesses are necessary to establish it. The concern in [RCDS-012](rcds-012-preliminary-definitions.md#disqualification-check-on-the-pilot) about arbitrarily omitted input applies if we interpret the ambiguity as evidence for a further fundamental ingredient. We do not. The exact classification into two equivalence classes follows in three short cases, and no materially distinct research question remains within this model.
 
 The model is neither ill typed nor blocked, so Revise/defer does not fit. C0 would record that this bounded target is unsuitable. It would not say that L18 is false.
 
@@ -138,4 +138,4 @@ These reviews come before optional RCDS-018 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#477](https://github.com/cdcavell/RCDS/issues/477) on separate instruction, with [#475](https://github.com/cdcavell/RCDS/issues/475) and [#476](https://github.com/cdcavell/RCDS/issues/476) left unstarted. Whether RCDS-018 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The argument was worked by hand and nothing was computed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI ChatGPT reviewed the hand argument and clarified the exactness convention, class-versus-literal ambiguity, and limits of the inverse problem. No research computation was performed. This is not independent human review.
