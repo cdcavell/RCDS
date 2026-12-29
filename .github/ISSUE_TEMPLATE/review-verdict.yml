@@ -1,6 +1,6 @@
 name: Independent review verdict
-description: Report your verdict on one commit-pinned part of an RCDS investigation.
-title: "[Review verdict] RCDS-0XX <obligation>: <Confirmed | Corrected | Refuted or narrowed>"
+description: Report an independent human assessment of one commit-pinned part of an RCDS record.
+title: "[Review verdict] RCDS-0XX — named part"
 labels: ["review-verdict", "needs-maintainer-decision"]
 body:
   - type: markdown
@@ -9,26 +9,31 @@ body:
         Thank you for reviewing RCDS work.
 
         **Before you start**
-        - Review **one part at a time** (one proof obligation, lemma or comparison). A verdict on one part is partial coverage. It is not a verdict on the whole investigation.
-        - Use the **commit-pinned review packet** for that investigation. Your verdict applies only to the version at that commit.
-        - Every RCDS result is currently provisional and not independently reviewed. A *Corrected* or *Refuted or narrowed* verdict is a valuable outcome, not a failure.
-        - **Your verdict does not change any status by itself.** The maintainer records a separate, public acceptance decision in `RESEARCH_STATUS.md` that cites this issue.
-        - Everything you enter here is **public**, including your name and ORCID iD.
+        - See the [review packets and submission instructions](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md) and [review priorities (#207)](https://github.com/cdcavell/RCDS/issues/207). All thirteen gates remain open to reviewers regardless of priority.
+        - Review one named part (proof obligation, lemma, comparison, or planning-review scope). Even a full check of one part is partial gate coverage. Follow the selected gate's own review and reporting requirements. This form is an optional alternative to reporting on the existing gate; the maintainer will cross-link the report there.
+        - Use the commit-pinned evidence for that gate. Your assessment applies only to the version and scope identified.
+        - Supported, corrected, unresolved, refuted and disagreeing assessments are welcome. A submission alone changes no lifecycle, review status, claim classification or finding. Qualifying coverage is reconciled in the appropriate authoritative or planning record; any later promotion or disposition change requires a separate maintainer decision.
+        - **Everything entered here is public.** Do not enter private contact details or information you do not wish to publish. Use the [private submission route](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict) if public identity or qualifications would be a barrier.
 
   - type: dropdown
     id: investigation
     attributes:
-      label: Investigation
-      description: Which investigation did you review?
+      label: Investigation and existing review gate
+      description: Choose the exact gate for the evidence reviewed.
       options:
-        - RCDS-001 — Guarded stream feedback (review #122)
-        - RCDS-002 — Freyd's interval system (review #141)
-        - RCDS-003 — Fixed points of the product endofunctor (review #104)
-        - RCDS-004 — Causal orders and causal sets (review #187)
-        - RCDS-005 — Hilbert-space construction (review #21)
-        - RCDS-006 — Joint linear observations (review #89)
-        - RCDS-007 — Page–Wootters conditional dynamics (review #204)
-        - Planning-record methodology review (RCDS-008 to RCDS-013; #232, #250, #276, #312, #315)
+        - "RCDS-001 — Guarded stream feedback (review #122)"
+        - "RCDS-002 — Freyd's interval system (review #141)"
+        - "RCDS-003 — Fixed points of the product endofunctor (review #104)"
+        - "RCDS-004 — Causal orders and causal sets (review #187)"
+        - "RCDS-005 — Hilbert-space construction (review #21)"
+        - "RCDS-006 — Joint linear observations (review #89)"
+        - "RCDS-007 — Page–Wootters conditional dynamics (review #204)"
+        - "RCDS-008 — Internal vantage and induced order — methodology (review #232)"
+        - "RCDS-009 — Intrinsic duality and emergent relational order — methodology (review #250)"
+        - "RCDS-010 — Fundamental temporal structure — methodology (review #266)"
+        - "RCDS-011 — Internal observability and structural indistinguishability — methodology (review #276)"
+        - "RCDS-012 — Structural sufficiency — methodology (review #312)"
+        - "RCDS-013 — Structural transformation and recoverable traces — methodology (review #315)"
     validations:
       required: true
 
@@ -36,8 +41,8 @@ body:
     id: part
     attributes:
       label: Part reviewed
-      description: The exact obligation, lemma or comparison you checked, as named in the review packet.
-      placeholder: "e.g. RCDS-006 P2, or RCDS-002 Lemma P"
+      description: Name the exact obligation, lemma, comparison or planning-review scope as specified in the selected gate.
+      placeholder: "e.g. RCDS-006 P2 / scope B, or RCDS-013 scope C / Y5"
     validations:
       required: true
 
@@ -45,32 +50,41 @@ body:
     id: commit
     attributes:
       label: Pinned commit reviewed
-      description: The full commit hash from the review packet you used.
-      placeholder: "e.g. f4b8594..."
+      description: Enter the full commit SHA of the evidence actually reviewed, including any separately reviewed revision where applicable.
+      placeholder: "40-character commit SHA"
     validations:
       required: true
 
   - type: input
     id: packet
     attributes:
-      label: Review packet link
-      description: Link to the review packet or record section you used.
+      label: Review packet or record link
+      description: Link to the applicable review packet or pinned planning evidence and section.
       placeholder: "https://github.com/cdcavell/RCDS/blob/<commit>/docs/..."
+    validations:
+      required: true
+
+  - type: input
+    id: review_date
+    attributes:
+      label: Review date
+      description: When did you complete the review?
+      placeholder: "YYYY-MM-DD"
     validations:
       required: true
 
   - type: dropdown
     id: verdict
     attributes:
-      label: Verdict
+      label: Assessment
       description: |
-        **Confirmed:** the argument holds as written.
-        **Corrected:** the argument holds after the specific fixes you describe below (gaps, errors or missing hypotheses).
-        **Refuted or narrowed:** the claim is false as stated, or holds only under stronger or narrower assumptions.
+        Choose the applicable gate's assessment vocabulary. A narrowed statement can be supported with correction or refuted as originally stated; explain which. For planning methodology reviews use Disagrees rather than Refuted.
       options:
-        - Confirmed
-        - Corrected
-        - Refuted or narrowed
+        - Supported as written (Confirmed)
+        - Supported with correction(s) (Corrected or narrowed)
+        - Unresolved
+        - Refuted (mathematical review)
+        - Disagrees (methodology review)
     validations:
       required: true
 
@@ -78,7 +92,7 @@ body:
     id: reasoning
     attributes:
       label: Reasoning
-      description: Explain how you checked the argument and why you reached this verdict. Name the steps, equations or locators you relied on. LaTeX ($...$) is supported.
+      description: Explain how you checked the named part and why you reached this assessment. Identify steps, equations, assumptions and exact locators used. For a correction, refutation or disagreement give specific reasons.
     validations:
       required: true
 
@@ -86,50 +100,58 @@ body:
     id: corrections
     attributes:
       label: Corrections or counterexample
-      description: Required in practice for *Corrected* or *Refuted or narrowed*. Give the exact fix, the missing hypothesis, the narrowed statement or the counterexample.
+      description: If applicable, give the exact correction, missing hypothesis, narrowed statement or counterexample. For unresolved items, describe the obstacle.
     validations:
       required: false
 
   - type: textarea
     id: literature
     attributes:
-      label: Relevant literature (optional)
-      description: Any source that already states this result or contradicts it, with an exact locator (author, year, theorem or page).
+      label: Sources and locators actually consulted
+      description: Give versions, authors, theorem or page locators for sources personally checked. Explicitly distinguish unverified suggestions. Say none if no external source was consulted.
     validations:
-      required: false
+      required: true
 
   - type: dropdown
     id: scope
     attributes:
       label: Scope of your check
       options:
-        - Full check of the named part
-        - Partial check (please describe the limits in Reasoning)
+        - Full check of the named part (not the full gate)
+        - Partial check of the named part
+    validations:
+      required: true
+
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations and follow-up
+      description: Identify what was not checked or could not be accessed, and whether further review is needed.
     validations:
       required: true
 
   - type: input
     id: name
     attributes:
-      label: Name
-      description: How you would like to be credited publicly.
+      label: Reviewer name or stable attributable identity
+      description: How you would like to be credited publicly. If public attribution is a barrier, use the private route instead.
     validations:
       required: true
 
   - type: input
     id: orcid
     attributes:
-      label: ORCID iD
-      description: Your 16-digit ORCID iD. The maintainer checks the public ORCID record before acceptance. If you have no ORCID iD, enter "none" and give an institutional page below.
+      label: ORCID iD (optional)
+      description: A public ORCID iD may help establish attribution. It is not verified by this form or required for consideration.
       placeholder: "0000-0000-0000-0000"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: affiliation
     attributes:
       label: Affiliation or public profile (optional)
-      description: Institution, or a public page that confirms your identity and field.
+      description: A public institutional or professional page, if available. Do not supply private details.
     validations:
       required: false
 
@@ -137,15 +159,15 @@ body:
     id: expertise
     attributes:
       label: Relevant expertise
-      description: One or two sentences on your background in this area.
+      description: Describe your relevant background for this review; the applicable gate's qualification and independence requirements still govern.
     validations:
       required: true
 
   - type: textarea
     id: conflicts
     attributes:
-      label: Conflicts of interest
-      description: Any relationship with the maintainer or the project, or "None".
+      label: Independence and conflicts of interest
+      description: State whether you contributed to the argument under review and disclose any relevant relationship or conflict, or explicitly state none.
     validations:
       required: true
 
@@ -153,10 +175,10 @@ body:
     id: ai_use
     attributes:
       label: AI assistance
-      description: RCDS discloses AI assistance in all of its work and asks reviewers to do the same.
+      description: Disclose AI assistance; AI-generated assessment alone does not qualify as independent human review.
       options:
         - No AI tools were used in this review
-        - AI tools were used (please describe below)
+        - AI tools were used (describe below)
     validations:
       required: true
 
@@ -164,7 +186,7 @@ body:
     id: ai_details
     attributes:
       label: AI assistance details
-      description: If AI tools were used, name them and say what they were used for. The mathematical judgement must be your own.
+      description: If used, identify tools and their role, clearly separated from your own mathematical or methodology assessment.
     validations:
       required: false
 
@@ -173,9 +195,9 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I reviewed the version at the pinned commit given above.
+        - label: I reviewed the identified version and have stated my actual scope and limitations.
           required: true
-        - label: This verdict is my own independent judgement.
+        - label: I did not produce the argument under review and this assessment is my own independent human judgement.
           required: true
-        - label: I understand that my name, ORCID iD and this verdict will be shown publicly, and that the maintainer makes a separate acceptance decision.
+        - label: I understand that this submission and any attribution details I enter are public, and that the submission alone changes no research or review status.
           required: true
