@@ -175,11 +175,11 @@ After merging [PR #494](https://github.com/cdcavell/RCDS/pull/494), the maintain
 
 The central question was: under what conditions can a structure be constituted entirely by internal observational relationships, such that changes in those relationships recursively transform the structure and its subsequent observational possibilities? For this model only:
 
-- **What was supplied?** The points, the first set of links, the reading of each link as an observational relationship, and one rule: a point linked to a second point may link to one of that point's other neighbors, which gives up its link to the second point in exchange.
+- **What was supplied?** The points, the first set of links, the reading of each link as an observational relationship, and one rule: among three distinct points, a point linked to a second point may link to one of the second point's neighbors only if it is not already linked to that neighbor. The neighbor gives up its link to the second point in exchange, while the link between the first and second points stays.
 - **Is the structure made entirely of observational relationships?** Only because the model says so. The changing state is the set of links, and calling them observational was a choice. The points and the rule did not come from the links.
 - **Can a change alter what is possible next?** Yes. In the four-point path x, a, b, c, one move takes x from one possible new partner to two, although x keeps its single link and takes no part in the move. A second move, linking x to c, then becomes possible. Reversing the first move removes that option.
 - **When exactly?** A point outside the move is affected only if it is linked to exactly one of the three points taking part, and only if no other shared neighbor makes up for the change. The [table](#screen-of-l20) lists every case.
-- **What do a point's own unchanged links tell it?** That it did not take part in the move. In general they do not tell it whether its possible next partners changed. Sometimes they do settle the matter: a point already linked to every other point has no possible new partner. A point's own links are not the edge of the network.
+- **What do a point's own unchanged links tell it?** If it is given that exactly one slide took place and can compare its links before and after, it can establish that it was not one of the three participants. Unchanged links alone do not establish whether a move happened. In general they do not tell it whether its possible next partners changed. Sometimes a direct reading is sufficient: if the carrier is known and the point is already linked to every other point, it has no possible new partner. Its direct relationships do not in general establish how far the network extends.
 - **Which move happens?** The links fix the set of allowed moves, but not the one that is made.
 - **What is recursive here?** Only that the same supplied rule is applied again to the new links. This recovers no history, gives no clock and produces no law.
 
@@ -212,4 +212,4 @@ No target is selected and formal activation is deferred. There is no register en
 
 Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #89, #276, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI ChatGPT reviewed the closeout and clarified the supplied move's eligibility and the information required for the single-slide nonparticipation inference. This is not independent human review.
