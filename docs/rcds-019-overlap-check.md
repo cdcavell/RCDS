@@ -164,9 +164,9 @@ The motivating question was: under what conditions can a structure's internal re
 - **What was supplied?** A small connected network of points and permitted links; the requirement that every point be paired with exactly one linked partner; the kind of rule allowed, which swaps the two members of each pair; the question asked of it, namely how many links each point's partner has; and the way of comparing answers. No particular pairing or rule was supplied.
 - **Is there always a full pairing?** No. In a star of four points, every link is permitted, but the three outer points all need the same partner. There is then no rule and nothing to read.
 - **Are the possible pairings determined?** Yes, as a set. That does not pick one of them.
-- **Is the rule determined?** Exactly one rule fits only when exactly one full pairing exists. A rule and a pairing are the same data in this model. That match was built in, and it does not show laws arising by themselves.
-- **Can a property be determined when the rule is not?** Yes. In the eight-point example four rules fit, of two kinds that no symmetry of the network exchanges. All four give the same reading at every point, and the reading differs from point to point.
-- **When exactly?** Take any full pairing, and look at every closed loop whose links are alternately in and out of it. The reading is determined exactly when, on every such loop, the two loop neighbors of each point have equally many links. The answer does not depend on which pairing is used for the test.
+- **Is the rule determined?** Exactly one rule fits, in the literal sense, if and only if exactly one full pairing exists. Uniqueness up to symmetries only requires that all compatible pairings belong to one equivalence class, so several literal rules may still fit. A rule and a pairing are the same data in this model. That match was built in, and it does not show laws arising by themselves.
+- **Can a property be determined when the rule is not?** Yes. In the eight-point example four rules fit, of two kinds that no symmetry of the network exchanges. For each point, all four rules give the same reading. That shared reading is not constant across points: the six prism points read 4, the point named w in the witness reads 1 and its forced partner z reads 7. This is agreement across rules, not a claim that every point has a distinct value.
+- **When exactly?** Provided at least one full pairing exists, take any such pairing for the test, and look at every simple cycle (a closed loop with no repeated point apart from its return) whose links are alternately in and out of it. The reading is determined exactly when, on every such loop, the two loop neighbors of each point have equally many links. The answer does not depend on which pairing is used for the test.
 
 ### What the stop rests on
 
@@ -175,7 +175,7 @@ The motivating question was: under what conditions can a structure's internal re
 | Supplied and unknown | See the [input ledger](#input-ledger) | Local definitions |
 | L19 | Holds in both directions, for any reference matching. See the [screen](#screen-of-l19) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
 | Reference matching | Used in the argument only, not an input | Bookkeeping |
-| Controls | The star was used for the empty case and control 4 as the [one witness](#one-witness-forced-nonconstant-and-still-ambiguous). The path, the four-cycle, the edge deletion and the relabeling were not run, so no graph with a varying reading is exhibited | Hand illustration |
+| Controls | The star was used for the empty case and control 4 as the [one witness](#one-witness-forced-nonconstant-and-still-ambiguous). The path, the four-cycle, the edge deletion and the relabeling were not run, so no graph with a reading that varies across compatible rules is exhibited | Hand illustration |
 | Overlap | [RCDS-012](rcds-012-preliminary-definitions.md#baseline-definitions) is closest: L19 asks its determination question for one baseline and one target. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
 | Sources | None searched or opened. The exchange argument is expected to be standard matching theory, but that is unchecked | Attribution unresolved; no novelty claimed |
 | Contribution | No material question remains in this bounded model | Planning judgment |
@@ -200,4 +200,4 @@ No target is selected and formal activation is deferred. There is no register en
 
 Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #89, #276, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI ChatGPT reviewed the closeout and clarified symmetry-class uniqueness, the distinction between readings across vertices and across rules, and the nonempty/simple-cycle conditions. This is not independent human review.
