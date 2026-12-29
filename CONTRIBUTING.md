@@ -39,6 +39,8 @@ Open an issue describing the research question, primary sources, relevant defini
 
 ## Review
 
+For independent human mathematical or literature/methodology review, start with the [current reviewer-discovery priorities](docs/independent-review.md#current-reviewer-discovery-priorities) coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207). All thirteen gates remain required and open to parallel review. Choose one named part of the applicable commit-pinned evidence and report directly on the gate or via the optional [public review verdict form](https://github.com/cdcavell/RCDS/issues/new?template=review-verdict.yml). Follow the [submission and privacy instructions](docs/independent-review.md#submit-a-review-verdict): both routes are public and require a GitHub account, so do not enter personal contact details or private information. A dedicated private form is deferred; arrange a separate channel with the maintainer before sending private evidence. The form does not verify identity, satisfy a review gate by itself, or change a research status.
+
 A pull request should summarize the research question, sources, contribution type, changes, validation performed, and unresolved limitations. Reviewers should check mathematical assumptions, attribution, reproducibility and whether conclusions follow from the evidence. A merged contribution is not necessarily a peer-reviewed theorem. Unverified claims must remain explicitly labeled.
 
 Respect other contributors and critique arguments rather than individuals. Report errors through issues or focused corrective pull requests; preserve the correction history.

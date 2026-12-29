@@ -16,6 +16,10 @@ This is a research motivation, not a proved universal statement. No original the
 
 ## Current priority
 
+**Maintainer direction, 2026-12-29 (following the completed synthesis, [#207](https://github.com/cdcavell/RCDS/issues/207)).** Independent review takes priority over starting another investigation. The reviewer-discovery order is **RCDS-006 (#89), RCDS-013 (#315), RCDS-011 (#276), RCDS-012 (#312)**. This is an attention order, not a merits ranking, sequence, or scope change. All thirteen existing gates (seven mathematical and six literature/methodology) remain required and open to parallel review; any reviewer may start with any gate. See the [detailed priority slices](docs/independent-review.md#current-reviewer-discovery-priorities) and [public reporting and privacy instructions](docs/independent-review.md#submit-a-review-verdict) (merged [#510](https://github.com/cdcavell/RCDS/pull/510)). Any qualifying report affecting the synthesis is reconciled under its [rule for rechecking](docs/rcds-observation-and-transformation-synthesis.md#review-gates-checked-again), without retroactively rewriting history or treating review of one statement as validation of the comparison. No change to lifecycle, disposition, gate closure criteria, activation, outreach or release. Prepared with AI assistance (OpenAI ChatGPT).
+
+### Historical priority and decisions
+
 Recorded 2026-12-12; superseded by the maintainer decision recorded 2026-12-15 below. The earlier priority made completion of RCDS-005 the gatekeeper for the rest of the programme and required it to:
 
 1. prove or disprove the stated properties ([proof obligations](docs/investigations/RCDS-005.md#proof-obligations));

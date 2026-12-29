@@ -2940,6 +2940,41 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn("- [ ] Engagement log started", plan)
         self.assertIn("| | | | | | | | |", log)
 
+    def test_review_discovery_priority_and_public_intake(self) -> None:
+        """The #207 discovery order is visible without replacing any existing gate."""
+        priority = (89, 315, 276, 312)
+        all_gates = (21, 89, 104, 122, 141, 187, 204, 232, 250, 266, 276, 312, 315)
+        prefix = "https://github.com/cdcavell/RCDS"
+        verdict = f'{prefix}/issues/new?template=review-verdict.yml'
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        start = home.index('id="current-review-priorities"')
+        home_priority = home[start:home.index('</ol>', start)]
+        start = self.html.index('id="current-reviewer-discovery-priorities"')
+        guide_priority = self.html[start:self.html.index('</table>', start)]
+        for section in (home_priority, guide_priority):
+            positions = [section.index(f'{prefix}/issues/{gate}"') for gate in priority]
+            self.assertEqual(positions, sorted(positions))
+            self.assertIn("P2", section)
+            self.assertIn("Y3/Y5", section)
+            self.assertIn("D1", section)
+            self.assertIn("K1", section)
+        for gate in all_gates:
+            self.assertIn(f'href="{prefix}/issues/{gate}"', self.html)
+        for text in (home, self.html):
+            self.assertIn(f'href="{verdict}"', text)
+            self.assertIn("dedicated private", text.lower())
+            self.assertIn("parallel review", text)
+            self.assertIn("GitHub account", text)
+            self.assertIn("email addresses", text)
+            self.assertNotIn("mailto:", text)
+        for source in ("README.md", "RESEARCH_STATUS.md", "CONTRIBUTING.md"):
+            text = (self.repo / source).read_text(encoding="utf-8")
+            self.assertIn("docs/independent-review.md#current-reviewer-discovery-priorities", text)
+            self.assertIn("docs/independent-review.md#submit-a-review-verdict", text)
+        self.assertIn("review-gates-checked-again", self.html)
+        self.assertIn("does not independently validate the comparison", self.html)
+        self.assertIn('href="docs/independent-review.html#submit-a-review-verdict"', home)
+
     def test_review_coordination_and_metadata_current(self) -> None:
         self.assertIn('href="https://github.com/cdcavell/RCDS/issues/207"', self.html)
         self.assertIn("separate RCDS-008", self.html)
@@ -4115,7 +4150,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
                       (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         assert_internal_links_resolve(self, self.out, page)
         outreach = (self.repo / "docs/_reviewer-outreach/README.md").read_text(encoding="utf-8")
-        self.assertIn("eleven open underlying review issues", outreach)
+        self.assertIn("thirteen open underlying review issues", outreach)
         self.assertIn("issues/276", outreach)
         for name in ("invitations.md", "engagement-log.md"):
             self.assertIn("#276", (self.repo / "docs/_reviewer-outreach" / name).read_text(encoding="utf-8"))
