@@ -2981,6 +2981,13 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn("rcds-012-phase-0-review-packet.html#gate-opening-and-later-submission-requirements", self.html)
         self.assertIn("does not independently validate the comparison", self.html)
         self.assertIn('href="docs/independent-review.html#submit-a-review-verdict"', home)
+        readme = (self.repo / "README.md").read_text(encoding="utf-8")
+        for quick_start in (home, readme):
+            self.assertIn("six methodology gates assess planning records, not activated proof obligations", quick_start)
+            self.assertIn("Refuted for mathematical review, Disagrees for methodology review", quick_start)
+            self.assertIn("full collective coverage and reconciliation requirements", quick_start)
+            self.assertIn("sources and locators actually checked", quick_start)
+        self.assertIn("Refuted for mathematical review, Disagrees for methodology review", self.html)
 
     def test_review_coordination_and_metadata_current(self) -> None:
         self.assertIn('href="https://github.com/cdcavell/RCDS/issues/207"', self.html)
