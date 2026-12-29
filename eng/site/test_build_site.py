@@ -2972,6 +2972,13 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertIn("docs/independent-review.md#current-reviewer-discovery-priorities", text)
             self.assertIn("docs/independent-review.md#submit-a-review-verdict", text)
         self.assertIn("review-gates-checked-again", self.html)
+        # The standing constraints must not read as history under the new direction.
+        status = (self.repo / "RESEARCH_STATUS.md").read_text(encoding="utf-8")
+        current = status[status.index("## Current priority"):status.index("## Investigation register")]
+        self.assertNotIn("### Historical", current)
+        self.assertIn("still apply unless a later entry supersedes them", current)
+        self.assertLess(current.index("### Standing constraints"), current.index("Infrastructure remains frozen"))
+        self.assertIn("rcds-012-phase-0-review-packet.html#gate-opening-and-later-submission-requirements", self.html)
         self.assertIn("does not independently validate the comparison", self.html)
         self.assertIn('href="docs/independent-review.html#submit-a-review-verdict"', home)
 
