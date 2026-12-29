@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Arrange private review submission
+  - name: Private review arrangements (instructions only)
     url: "https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md#submit-a-review-verdict"
-    about: "Prefer private submission? See how to request a separate private channel without posting your review or personal details publicly."
+    about: "No dedicated private form is available yet. See the instructions for arranging a separate channel; do not post private details."
   - name: Review packets and open review issues
     url: "https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md"
     about: "Find the commit-pinned evidence and applicable review gate before submitting a review."
