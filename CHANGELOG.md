@@ -8,6 +8,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+### Decision
+
+- Recorded the maintainer-approved [RCDS-017 C0 closeout](docs/rcds-017-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-468) (#468 under #464): no bounded target is selected. Retirement without registration is a separate lifecycle decision, given by separate maintainer instruction and accepted by merging #471. #466 and #467 were not started, and existing review scopes are unchanged. Prepared with Anthropic Claude, with review by Microsoft Copilot.
+
 ### Added
 
 - Added the [RCDS-017 Phase 0A overlap check](docs/rcds-017-overlap-check.md) (#465 under #464). It types one binary constraint model on small graphs and recommends C0, subject to maintainer decision. Planning only: RCDS-017 stays proposed and unregistered, #466 to #468 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude, with review by OpenAI ChatGPT.
