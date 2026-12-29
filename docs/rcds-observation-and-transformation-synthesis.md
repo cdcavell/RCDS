@@ -2,7 +2,7 @@
 
 Phase S0, 2026-12-29, for [#498](https://github.com/cdcavell/RCDS/issues/498) under [#497](https://github.com/cdcavell/RCDS/issues/497). **Planning only; not independently reviewed.** This record compares RCDS-006, RCDS-011, RCDS-012 and RCDS-013 as they stand. It is not RCDS-021, an investigation record, a new model or a finding, and it changes no earlier disposition or review.
 
-**Current checkpoint:** [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499) ([#499](https://github.com/cdcavell/RCDS/issues/499), 2026-12-29) adds a typed vocabulary and an access ledger for the four records, and finds that a side-by-side comparison of definitions survives, narrowly. The sections before it are the Phase S0 record. S2 to S5 are not started.
+**Current checkpoint:** [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499) ([#499](https://github.com/cdcavell/RCDS/issues/499), 2026-12-29) adds a typed vocabulary and an access ledger for the four records, and finds that a side-by-side comparison of definitions survives, narrowly. [Phase S2](#phase-s2-distinguishability-recovery-and-sufficiency-issue-500) ([#500](https://github.com/cdcavell/RCDS/issues/500), 2026-12-29) sets out what each declared description determines, and finds different conditions and no connection beyond the shared test. The sections before Phase S1 are the Phase S0 record. S3 to S5 are not started.
 
 **Overarching question, from #497.** Under what conditions can a structure's internal relationships determine what can be observed, what can occur, and how those possibilities change as the structure transforms?
 
@@ -481,6 +481,219 @@ These are differences between definitions. They are elementary, no novelty is cl
 
 **Not done, by the boundary of #499.** No source search, proof, computation, expansion or activation. No disposition, review scope or gate changes. The README, research status, site pages, preprint and laboratory are unchanged, because presentation belongs to S5.
 
+## Phase S2: distinguishability, recovery and sufficiency (issue #500)
+
+**Date:** 2026-12-29, for [#500](https://github.com/cdcavell/RCDS/issues/500). **Planning only; not independently reviewed.** The maintainer instructed this phase on 2026-12-29. It collects conditions, examples and failures that the records already contain. It adds no example, proof, computation, source or target. The cited records are unchanged since the [evidence baseline](#evidence-baseline), so the same pinned commit is used. Terms are those of [Phase S1](#phase-s1-vocabulary-and-access-ledger-issue-499).
+
+**Question for this phase.** What can be observed or determined from a declared internal description?
+
+### S2 result in brief
+
+- **There is no single answer across the records.** Each one gives a condition for its own class, data and target. The conditions have different content and none carries over.
+- **A property can be settled while the whole is not.** This is recorded in all four, for four different reasons.
+- **More information helps only if it separates the cases that matter.** Each record has an example where extra data help and one where they do not.
+- **RCDS-012 is about specified data, not observation.** Its baseline fails to settle its target because the realized successor is left out. Putting it back answers the question by definition and discovers nothing.
+- **Every row below keeps its provisional or planning status.** All four independent reviews are open.
+
+### Condition matrix
+
+The matrix is split into two tables per record so that it can be read. The heading names the model, and rows with the same number belong together. The first table gives the data, target, condition and witness. The second gives the input class, source, classification, review gate and transfer limitation.
+
+The answers use these words. **Determined**: the target is constant on every equal-data class of the stated input class. **Not determined**: a recorded pair refutes that. **Conditional**: it holds exactly, or as far as recorded, under the stated condition. **Control**: the data contain or were given the answer. **Unresolved**: the record leaves it open. **Not applicable**: a needed object is missing. Some conditions concern one data value, for example one result; they settle the target there and not on the whole class.
+
+#### RCDS-006: linear readings of a vector
+
+| Row | Accessible data | Target | Answer and condition | Witness |
+| --- | --- | --- | --- | --- |
+| 6a | The joint output $T_J(v)$ | The input vector | **Conditional.** Determined exactly when the common kernel $K_J$ is zero | Holds: the two coordinate maps together. Fails: maps $a_ix$ with $a_i\ne0$ only, where $(0,0)$ and $(0,1)$ agree |
+| 6b | The joint output of a subfamily, $T_J(v)$ | Every distinction the full family makes | **Conditional.** Determined when $K_J=K_I$. Some finite $J$ with at most $n-\dim K_I$ maps achieves this | In the infinite family $x+ty$, the maps for $t=0$ and $t=1$ suffice |
+| 6c | One coordinate alone, then both | The input vector | **Not determined** by either alone; **determined** by both | $(0,0)$ with $(0,1)$ for the first; $(0,0)$ with $(1,0)$ for the second |
+| 6d | Any finite set of coordinates of a finitely supported sequence | The sequence | **Not determined**, although all coordinates together determine it | A unit vector at a coordinate that was left out |
+
+| Row | Input class | Source | Classification | Review gate | Why it does not transfer |
+| --- | --- | --- | --- | --- | --- |
+| 6a | Any real vector space with a fixed family of linear maps | [P1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L132-L152), [case 2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L192) | Output calculation derived from local definitions; zero-kernel criterion a provisional reproduction; the failure is a counterexample | #89 A; case #89 C | It needs subtraction and linear maps. Graphs, transition systems and orders have neither here |
+| 6b | Finite-dimensional $V$, any family | [P2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L154-L176), [case 3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L194) | Provisional reproduction; the bound is *proved, source not located* | #89 B; case #89 C | It counts drops in dimension. The other records have no dimension |
+| 6c | $V=\mathbb R^2$ | [P3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L178-L182) | Derived from local definitions | #89 C | It is an example in one space, not a rule about joint readings elsewhere |
+| 6d | Infinite-dimensional; **outside** the class of RCDS-006 | [case 5](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L198) | Counterexample to dropping finite dimension | #89 C | A boundary test. It does not refute 6b |
+
+P2 shows that a suitable finite subfamily exists. It gives no effective way to find one, no unique choice and no smallest one in general ([P2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L154-L176)).
+
+#### RCDS-011: one rooted view of a graph
+
+| Row | Accessible data | Target | Answer and condition | Witness |
+| --- | --- | --- | --- | --- |
+| 11a | One complete walk view | Number of vertices; the whole pointed graph | **Not determined** | The four- and five-cycle with cyclic ports |
+| 11b | One complete walk view | Whether the graph has a cycle | **Determined**, by an unreviewed elementary argument. Finiteness and connectedness must be supplied | Values differ on the two-vertex path and the four-cycle. Without either premise it fails: the infinite path; the path beside a separate cycle |
+| 11c | One complete walk view | The same, by the direct quotient formula | **Unresolved.** This is the unselected candidate; the formula was not reproduced | The hand controls agree with it, which is not a proof |
+| 11d | The view cut at one fixed depth $k$ | Whether the graph has a cycle | **Not determined** on the class. For a tree, the cut at its greatest distance from the root settles it. For a graph with a cycle, no finite depth does | For each $k$, a path with $2k+4$ edges and the four-cycle |
+| 11e | All distinct views from every root | Number of vertices | **Not determined.** One complete view already gives this set | The same two cycles |
+| 11f | All views with their multiplicities | Number of vertices; the unrooted graph | Size **determined** by counting; the graph **not determined** | $K_{3,3}$ and the triangular prism, six equal views each |
+| 11g | The full pointed graph | Any invariant property | **Control.** Determined by definition | $\mathcal O_{\mathrm{full}}$ |
+| 11h | The labeled graph without a root | One vertex, picked by a rule that respects symmetry | **Not possible** on the whole class | Rotation of the cyclic four-cycle moves every vertex |
+
+| Row | Input class | Source | Classification | Review gate | Why it does not transfer |
+| --- | --- | --- | --- | --- | --- |
+| 11a | $\mathcal M$ | [control](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L204-L211), [determination](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L242-L251) | Hand control | #276 B and C | It rests on walks that cannot see when they return to a vertex |
+| 11b | $\mathcal M$ | [argument](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L402), [premises](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L310-L313) | Local planning argument | #276 C | It uses walks that never reverse at once in a finite connected graph |
+| 11c | $\mathcal M$ | [candidate](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L306-L334) | Source-supported candidate, not selected and not activated | #276 A and C | It is known graph mathematics about this one signature |
+| 11d | $\mathcal M$ | [fixed depth](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L393-L400), [least depth](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L500) | Local planning argument with hand controls | #276 C | Depth is walk length. It is not a number of maps, steps or moments |
+| 11e | $\mathcal M$ | [comparisons](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L253-L265), [controls](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L380-L391) | Hand control | #276 B and C | It uses connectedness: every other root is reached by some walk |
+| 11f | $\mathcal M$, with **extra** access | [controls](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L390), [witness](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L404-L411) | Hand control | #276 C | The multiplicities are not in the declared access |
+| 11g | $\mathcal M$, with **extra** access | [control](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L209-L210) | Observation-restating control | #276 B | It answers by supplying everything |
+| 11h | All bases without a root | [symmetry](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L471-L475) | Hand obstruction | #276 C | It concerns a hypothetical selector on the whole class. Restricted classes or added data can allow one |
+
+#### RCDS-011 expansion: two descriptions of one oriented tree
+
+These rows come from a closed expansion with disposition C0. They are used as overlap controls. **No independent review is open for them.**
+
+| Row | Accessible data | Target | Answer and condition | Witness |
+| --- | --- | --- | --- | --- |
+| 11i | The walk view of the tree | The undirected tree; the directions | The tree **determined**; the directions **not determined** | HW8 and HW9: one edge, two directions |
+| 11j | The walk view alone | The number of edges coming into the mark | **Not determined** in general. **Conditional:** determined when exactly one edge is promised to leave the mark | Fails: HW8 and HW9. Holds under the promise: HW8, HW5 and HW10, with values 0, 1 and 2 |
+| 11k | The walk view and the marked past, together | How many elements come after the mark | **Not determined**, even under the promise | HW11 and HW12 |
+
+| Row | Input class | Source | Classification | Review gate | Why it does not transfer |
+| --- | --- | --- | --- | --- | --- |
+| 11i | Oriented finite trees $\mathcal W$ | [PS3, PS4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L149-L160), [HW8, HW9](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L354-L355) | Derived from local definitions | None opened | It needs a tree. On all of $\mathcal M$ the view does not fix the graph (11a) |
+| 11j | $\mathcal W$; then the promised class $\mathcal W_1$ | [implications](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L376-L388), [HS2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L419-L426) | Derived from local definitions; counterexample | None opened | The promise supplies the missing number. It is edge counting |
+| 11k | $\mathcal W_1$ | [HW11, HW12](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L357-L358), [closeout](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L743) | Counterexample | None opened | It shows that two complete readings of these kinds can still miss something, not that all pairs of readings do |
+
+#### RCDS-012: does the baseline settle the target?
+
+“Accessible data” means specified data here. No reading is declared.
+
+| Row | Accessible data | Target | Answer and condition | Witness |
+| --- | --- | --- | --- | --- |
+| 12a | The baseline $B$: transitions, mark, chosen label | Whether the realized successor $w$ is terminal | **Not determined** on $M_0$ | K1: one baseline, $w=1$ terminal and $w=2$ not |
+| 12b | $B$ | The same | **Conditional.** Determined over a baseline exactly when its permitted successors are all terminal or all nonterminal | K3: the target is settled although $w$ is not. K2: one successor |
+| 12c | $B$ and an extra datum $E$ | The same | **Conditional.** Determined exactly when, over every baseline, $E$ separates terminal from nonterminal permitted successors | Fails: X2 varies but is irrelevant; X3 is relevant but not enough. Holds: X8, the number of transitions leaving $w$ |
+| 12d | $B$ and $w$ | The same | **Control.** The omitted outcome is supplied | X4, K6 |
+| 12e | $B$ and the target itself | The same | **Control.** The answer is supplied | X6, K8 |
+| 12f | A reading from the mark | The same | **Not applicable.** No reading was declared, and this part was not run | – |
+
+| Row | Input class | Source | Classification | Review gate | Why it does not transfer |
+| --- | --- | --- | --- | --- | --- |
+| 12a | $M_0$ | [K1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L79), [sufficiency](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L213-L215) | Derived from local definitions; hand control | #312 B | The gap is one omitted component. In RCDS-006 and RCDS-011 no outcome is omitted |
+| 12b | $M_0$, one baseline at a time; or the **smaller** classes of K2 and K3 | [observation](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L73), [K2, K3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L80-L81), [restrictions](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L91-L95) | Derived from local definitions; hand control | #312 B | Restricting the class changes the question. Uniform successors assume the answer |
+| 12c | $M_0$ | [criterion](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L303-L307), [X2, X3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L316-L317), [X8](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L322) | Derived from local definitions; hand control | #312 C | Any sufficient $E$ fixes the target once $B$ is known, so sufficiency explains nothing |
+| 12d | $M_0$ | [K6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L84), [X4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L318) | Hand control | #312 B and C | Ordinary outcome information |
+| 12e | $M_0$ | [K8](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L86), [X6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L320) | Hand control | #312 B and C | Answer encoding |
+| 12f | $M_0$ | [observation](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L343-L351) | Not run; not a negative finding | #312 C | There is nothing to compare |
+
+**Choice is not outcome.** In K1 the chosen label is $a$ in both models, and it is part of the baseline. The realized successor differs. Knowing which alternative was chosen is therefore not knowing what occurred ([definitions](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L29-L41)). Supplying $w$, or a rule that gives it, closes the gap because the target is a property of $w$. It is no discovery, and RCDS-012 draws no conclusion about a further ingredient from it ([synthesis](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L339-L341)).
+
+#### RCDS-013: recovery after one step, as a bounded contrast
+
+The step rule and the fact that exactly one realization took place are always known. $R$ is the result and $m\ge1$ is its number of related pairs. Named comparison is used. Only recovery that the record already states is listed; how the structure changes belongs to S3.
+
+| Row | Accessible data | Target | Answer and condition | Witness |
+| --- | --- | --- | --- | --- |
+| 13a | The named result $R$ | The original; whether anything changed | **Not determined**, for every result | Z1: $a\prec b$, reached from itself or from no relations |
+| 13b | $R$, and the information that it changed | The original and the token | **Conditional.** Both determined exactly when $m=1$ | Holds: Z4. Fails: the chain, from E2 or E3 |
+| 13c | $R$ | Whether one related pair of $R$ was already in the original | **Conditional.** Certain exactly when no covering pair lies on every cover chain between its ends | Z6: one old relation is certain while the original and the token stay open |
+| 13d | The reading $O_h(R)$ from **one** mark, with change known | The original and the token | **Not determined** for three or more elements | X2, from $b$ or from $c$ |
+| 13e | The joint reading from $b$ and $c$, with change known | The same | **Determined** in this example | X2, from both marks |
+| 13f | $O_h(R)$ | Whether one related pair of $R$ was already in the original | **Conditional.** As 13c for pairs whose later element is visible; never for the others | X4: the same trace is certain from $d$ and invisible from $b$ |
+| 13g | Readings before and after, when they differ | The token; the original | Token **determined**. **Conditional** for the original: exactly when all of $U$ is visible afterwards | X5, where both are recovered |
+| 13h | Readings before and after, when they are equal | Whether anything changed | **Conditional.** Settled exactly when all of $U$ is visible | X6: a change that $c$ does not see |
+| 13i | $R$ and a record of the token | The token | **Control.** The answer is supplied | A6 |
+
+| Row | Input class | Source | Classification | Review gate | Why it does not transfer |
+| --- | --- | --- | --- | --- | --- |
+| 13a | All admissible pairs $(S,r)$ on a fixed $U$ | [M3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L654-L656), [Z1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L721) | Derived from local definitions; counterexample | #315 (M3 not named individually) | It rests on steps that can change nothing |
+| 13b | Pairs whose step changed the order | [M3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L654-L656), [E2, E3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L184-L185), [Z4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L724) | Derived from local definitions; hand example | #315 (M3 not named individually) | “It changed” is counted as extra information |
+| 13c | As 13a | [M5](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L680-L682), [Z6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L726) | Derived from local definitions; counterexample | #315 (M5 not named individually) | It uses covering pairs and an add-only rule |
+| 13d | As 13b, one mark, $n\ge3$ | [Y3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L843-L853), [X2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L892) | Derived from local definitions; counterexample | #315 C | The reading is the past of a mark in an order |
+| 13e | The one result of X2 | [X2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L892) | Positive control in one example | #315 C, through Y3 | It resembles 6c in form only. Y3 states when any family recovers |
+| 13f | As 13a, one mark | [Y4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L855-L860), [X4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L894) | Derived from local definitions; counterexample | #315 (Y4 not named individually) | Survival, visibility and certainty are separate there |
+| 13g | As 13a, with a kept reading | [Y5](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L862-L871), [X5](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L895) | Derived from local definitions; counterexample | #315 C | The kept reading is an added assumption |
+| 13h | As 13a, with a kept reading | [Y5](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L862-L871), [X6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L896) | Derived from local definitions; counterexample | #315 C | As 13g |
+| 13i | As 13a | [A6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L78), [inventory](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L635) | Control | – | Answer encoding |
+
+### A property without the whole
+
+| Record | Settled | Still open | Reason in that model |
+| --- | --- | --- | --- |
+| RCDS-006 | All distinctions of the full family, from one map of a redundant family ([case 2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L192)) | The input vector | The full family has a nonzero common kernel, so there is less to preserve |
+| RCDS-011 | Whether there is a cycle (11b) | The size and the graph (11a) | The walks show whether one can go on forever without reversing, not where one returns |
+| RCDS-012 | Terminality, on a uniform baseline ([K3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L81)) or with X8 ([X8](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L322)) | Which successor occurred | Different successors share the property |
+| RCDS-013 | That one relation was already there ([Z6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L726)) | The original and the token | Every possible original contains that relation |
+
+The common part is only that a coarser target can be constant where a finer one is not. The reasons differ, and none gives a rule for the other three.
+
+### When information changes and the structure does not
+
+In every row here the model is held fixed and only the data about it change. The target keeps its value. What changes is which other models remain compatible with the data.
+
+| Record | Extra data that help | Extra data that do not |
+| --- | --- | --- |
+| RCDS-006 | The second coordinate (6c) | Another copy of the same map, or another multiple of it ([cases 2 and 6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L192-L206)) |
+| RCDS-011 | More depth, for a tree (11d). Multiplicities, for size (11f) | More depth or all distinct views, for the size of the two cycles (11a, 11e) |
+| RCDS-011 expansion | The promise of one outgoing edge (11j) | Both complete readings together, for what comes after the mark (11k) |
+| RCDS-012 | X8, or the successor itself (12c, 12d) | X1, a function of the baseline; X2; X3 ([X1–X3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L315-L317)) |
+| RCDS-013 | A second mark (13e); a kept earlier reading that differs (13g); the fact of change when $m=1$ (13b) | Any reading of the result, when the result itself does not settle the question ([X10](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L900)) |
+
+Four cautions follow from the records.
+
+1. **Adding is not the same as replacing.** If one description is a function of another, the finer one settles everything the coarser one does ([011](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L479-L482)). Moving to a different root is not such a refinement. At a fixed depth it can gain or lose a property ([011](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L483), [011](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L498)).
+2. **A promise is information.** Finite, connected, one edge leaving the mark, or “the structure changed” each narrows the class. The answer then holds for that class only.
+3. **Restricting the class is not observing more.** RCDS-012 separates the two ([X7](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L321)).
+4. **A change in what is known is not a change in the structure.** In RCDS-013 an equal reading can hide a real change, and a relation that has just become visible may be old ([X5, X6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L895-L896)).
+
+**A viewpoint is not a physical horizon.** RCDS-006 lists physical horizons among its exclusions ([limits](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/investigations/RCDS-006.md?plain=1#L216-L222)). RCDS-011 describes its limit as loss of information relative to a class of models. It lies in the set of compatible models and not at a place in the graph, and a cut in depth is not a causal barrier ([011](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L413-L415)). RCDS-013 has no spacetime, signal or surface, and says that its marked past is not a Cauchy or event horizon ([013](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L933)). RCDS-012 has no reading at all.
+
+### Audit of earlier comparisons
+
+| Comparison | What was tried | What failed or stopped | How S2 treats it |
+| --- | --- | --- | --- |
+| [#269](https://github.com/cdcavell/RCDS/issues/269), [Phase 3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-preliminary-definitions.md?plain=1#L417-L427) | RCDS-006 P1–P3 beside the graph views | No subtraction, kernel or common finite dimension on the class of graphs. No bound applies | Rows 6a–6d and 11a–11h stand apart. The transport is not tried again |
+| [#337](https://github.com/cdcavell/RCDS/issues/337), [closeout](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L685-L811) | A quantity that a graph view and a marked past each compute alone | Without a promise only constants are shared ([HS1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L405-L409)). With it, the promise is the agreement ([QA1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-011-expansion-preliminary-definitions.md?plain=1#L553-L557)) | Used as a negative control (11i–11k). No new pair of descriptions is proposed |
+| [#376](https://github.com/cdcavell/RCDS/issues/376), [Phase D](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-006-expansion-preliminary-definitions.md?plain=1#L551-L713) | A linear statement about gaining and losing distinctions, tested on one partial update of orders | The conclusion fails there, because the update leaves its own domain ([UF2, UF4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-006-expansion-preliminary-definitions.md?plain=1#L630-L652)) | Not used in the matrix, because it concerns an update. It is left to S3 with its C0 and without a review gate |
+| [RCDS-013 Phase 0E audit](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L913-L933) | Which notions of 006, 011 and 012 fit horizon readings | Only the general notions of separation and side information, not the theorems | Rows 13d–13h keep that limit |
+
+Joint readings illustrate the point. Two readings settle the input in 6c and the outcome in 13e, and two complete readings fail in 11k. “Several views together suffice” is therefore not a general rule, and neither is its opposite.
+
+### Supported, not determined and not applicable
+
+| Status | Rows | Reason |
+| --- | --- | --- |
+| **Supported, provisionally, within the stated class** | 6a–6c, 11b, 11d (one-sided part), 11e, 11f (size), 11i (tree), 11j (with the promise), 12b, 12c, 13b, 13c, 13e, 13f, 13g, 13h | A recorded condition or example gives the answer. Independent review is outstanding, or was never opened for 11i and 11j |
+| **Not determined** | 6c (one map), 6d, 11a, 11d (one depth for all), 11f (graph), 11h, 11i (directions), 11j (no promise), 11k, 12a, 13a, 13d | A recorded pair or argument refutes determination for that class, data and target |
+| **Unresolved** | 11c | The quotient formula was never reproduced |
+| **Control only** | 11g, 12d, 12e, 13i | The answer was supplied |
+| **Not applicable** | 12f; a vantage in RCDS-006; an outcome in RCDS-006 and RCDS-011 | The record has no such object |
+
+In 11e the supported statement is that one view gives the set of all distinct views; the size stays undetermined. In 11h “not determined” means that no such selector exists on the whole class.
+
+**Model-relative and global statements.** Every row is about one class, one kind of data and one target. The rows do not support any of the following, and none is claimed:
+
+- that an internal description always, or never, settles the whole;
+- that there is a universal amount or number of readings that suffices;
+- that Structure, Perspective and Choice are complete, or that a further ingredient exists. RCDS-012 says that its result does not bear on this ([inference](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L231));
+- that the four conditions are cases of one theorem.
+
+**Answer to the question of this phase.** What a declared description determines depends on the class of models, the data and the target together. In these records a target is settled exactly when every model that agrees on the data also agrees on the target, and that sentence is the shared test from [S0](#overlap-table) and nothing more. What S2 adds is the list of different conditions under which it happens, and the reasons it fails.
+
+### Consequences for later phases
+
+- S3 ([#501](https://github.com/cdcavell/RCDS/issues/501)) can take rows 12a–12e and 13a–13i as its starting point for outcomes and traces. RCDS-006 and RCDS-011 give it nothing on outcomes.
+- **Evidence for S4.** S2 found no connection between the records beyond the shared test. S4 ([#502](https://github.com/cdcavell/RCDS/issues/502)) could weigh that as a negative result for unification; the maintainer decides.
+- The [scheduling recommendation](#scheduling-and-review-priority) is unchanged. The independent reviews come first, and S3 is better after them. S3 to S5 are not started.
+
+### Acceptance items of #500
+
+| Item | Answer |
+| --- | --- |
+| At least one positive and one negative recorded control; nothing manufactured | Each record has both: 6a, 11b with 11a, 12b with 12a, 13b. Every witness is cited from its record |
+| Model-relative conditions kept apart from global claims; no universal number of ingredients | [Supported, not determined and not applicable](#supported-not-determined-and-not-applicable) |
+| What is supported, not determined and inapplicable, with a reason for every row | The same section, and the last column of the second table for each record |
+| Original status and scope inherited; no new lookup or target | Classification and review columns. No source was opened and no target was selected |
+
+**Review dependency.** RCDS-006 rows depend on #89 A–C, RCDS-011 rows on #276 A–C, RCDS-012 rows on #312 B and C, and RCDS-013 rows on #315. M3, M5 and Y4 are not named individually in #315, so a completed review must be checked for them. The expansion rows have no gate. If a review finds an error, the affected rows must be redone.
+
+**Not done, by the boundary of #500.** No disposition, review scope or gate changes. The README, research status, site pages, preprint and laboratory are unchanged, because presentation belongs to S5. The rows were checked against the pinned text by the drafting assistant only.
+
 ## Revision and attribution
 
 - 2026-12-29: Phase S0. Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The text of #497 and #498 was drafted with OpenAI ChatGPT. This is not independent human review.
@@ -490,3 +703,5 @@ These are differences between definitions. They are elementary, no novelty is cl
 - 2026-12-29: Phase S1 for #499, at the maintainer's instruction. Prepared with AI assistance (Anthropic Claude, Claude Code). The text of #499 was drafted with OpenAI ChatGPT. The same change moves one sentence of the S0 paragraph below the models table, so that “Neither” again refers to the two expansions; its meaning is unchanged. This is not independent human review.
 
 - 2026-12-29: OpenAI ChatGPT reviewed S1 against #499, the pinned records and S0. Clarified the schematic-only match, interpretation of the comparison test, the RCDS-013 identity-step and history-access boundaries, the RCDS-012 terminality target versus extra data, and the distinction between a full successor and a pointed reading. Planning documentation only; no mathematical argument, disposition or review scope changed. Not independent human review.
+
+- 2026-12-29: Phase S2 for #500, at the maintainer's instruction. Prepared with AI assistance (Anthropic Claude, Claude Code). The text of #500 was drafted with OpenAI ChatGPT. This is not independent human review.
