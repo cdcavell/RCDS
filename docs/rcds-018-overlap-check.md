@@ -2,7 +2,7 @@
 
 Phase 0A, 2026-12-29, for [#474](https://github.com/cdcavell/RCDS/issues/474) under [#473](https://github.com/cdcavell/RCDS/issues/473). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target.
 
-**Closed out on merge of [PR #479](https://github.com/cdcavell/RCDS/pull/479).** The maintainer accepted C0 and retired RCDS-018 unregistered on 2026-12-29; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-477). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+**Closed out on merge of [PR #479](https://github.com/cdcavell/RCDS/pull/479).** The maintainer accepted C0 and separately authorized retirement without registration on 2026-12-29; retirement takes effect on merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-477). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
 
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate is well typed and holds in full. The supplied description always admits a rule, never fixes which one, and leaves exactly two inequivalent kinds, of algebraic orders 3 and 4. But the whole argument is a short piece of finite linear algebra, and no material question is left for a hand-check or a source audit.
 
@@ -152,14 +152,14 @@ After merging [PR #478](https://github.com/cdcavell/RCDS/pull/478), the maintain
 
 ### Plain-language answer
 
-- **What was supplied?** Eight states with their addition rule, the two states that stay fixed, the statement that no others do, and the kind of rule allowed: reversible and linear. Only the rule itself was unknown.
+- **What was supplied?** Eight states with their binary vector-space operations, the two states designated as the exact fixed-state set, and the kind of rule allowed: reversible and linear. The exactness condition was a requirement on any compatible rule, not a promise that one existed. Only the rule itself was unknown.
 - **Does some rule fit?** Yes, always.
-- **Is it the only one?** Never. Two genuinely different kinds of rule leave exactly the same two states fixed. One returns every state to its start after three applications, the other after four.
-- **Could they be one rule written in two ways?** No. The number of applications needed does not change when the coordinates change.
+- **Is it the only one?** Never. Two genuinely different kinds of rule leave exactly the same two states fixed. The least positive number of repeated applications that returns every state to its start is three for one kind and four for the other.
+- **Could they be one rule written in two ways?** No. That least common return count (the algebraic order of the rule) does not change when the coordinates change.
 - **Is there a third kind?** No. Every rule that fits is one of these two kinds. Knowing the kind still does not give the exact rule, because a rule and its inverse are of the same kind and differ.
 - **Do the fixed states say how the other six move?** They say that each of the six moves, not where it goes. “Same fixed states” is not “same behavior on all states”.
 
-“After three applications” counts repeated composition of a map. It is not elapsed time.
+These return counts refer to repeated composition of a map on the entire carrier, not to the return count of each individual state or to elapsed time.
 
 ### What the stop rests on
 
@@ -193,4 +193,4 @@ No target is selected and formal activation is deferred. There is no register en
 
 Public status was rechecked on 2026-12-29 and matches the [table above](#review-priority-and-next-step): #104, #122, #89, #312 and #315 remain open under #207, with no public independent human report found. They keep their priority and their scopes. All earlier dispositions are unchanged.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request; OpenAI ChatGPT reviewed and clarified the lifecycle timing and plain-language mathematical scope. This is not independent human review.
