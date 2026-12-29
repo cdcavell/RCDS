@@ -20,6 +20,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 35 with the RCDS-020 closeout, the seventh retired unregistered proposal. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
+
 - Added the [RCDS-020 Phase 0A overlap check](docs/rcds-020-overlap-check.md) (#490 under #489). It types one edge-slide model on small connected graphs, gives the exact condition under which a slide changes a vertex's possible new partners while its own links stay the same, and recommends C0, subject to maintainer decision. Planning only: RCDS-020 stays proposed and unregistered, #491 to #493 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
 
 - Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 34 with the RCDS-019 closeout, the sixth retired unregistered proposal. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude, with review by OpenAI ChatGPT.

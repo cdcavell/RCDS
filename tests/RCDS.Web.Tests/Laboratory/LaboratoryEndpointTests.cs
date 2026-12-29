@@ -134,6 +134,10 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("The rule is literally unique exactly when one full pairing exists", body, StringComparison.Ordinal);
         Assert.Contains("Uniqueness up to symmetry is a separate question", body, StringComparison.Ordinal);
         Assert.Contains("The reference pairing is used for the test, not supplied as additional information", body, StringComparison.Ordinal);
+        Assert.Contains("yet the set of vertices it could newly link to in one further move can change", body, StringComparison.Ordinal);
+        Assert.Contains("only if it is linked to exactly one of the three", body, StringComparison.Ordinal);
+        Assert.Contains("The links determine which moves are allowed, not which move happens", body, StringComparison.Ordinal);
+        Assert.Contains("does not show that structures in general are constituted by observation", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {
@@ -142,7 +146,8 @@ public sealed class LaboratoryEndpointTests
             ("016", 460, "30b8cefea2da69187a7601e85d0195a1047e1322"),
             ("017", 468, "16ac4406cf292cac00985c902c0567c3bcb487ac"),
             ("018", 477, "6933da20c30121ec3d0a5371da6826f77bf74494"),
-            ("019", 485, "82fba6f367851898c70703a89a875859e4db45b3")
+            ("019", 485, "82fba6f367851898c70703a89a875859e4db45b3"),
+            ("020", 493, "3cf5c1317561cee5ae12b3ea0cb7402c225918f4")
         })
         {
             Assert.Contains($"id=\"rcds-{number}-closeout\"", body, StringComparison.Ordinal);
