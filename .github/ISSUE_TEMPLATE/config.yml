@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Submit a review verdict by email
+    url: mailto:cdcavell@gmail.com?subject=RCDS%20review%20verdict
+    about: No GitHub account? Email your verdict using the same fields. With your permission, the maintainer posts it here and credits you.
+  - name: Review packets and open review issues
+    url: https://github.com/cdcavell/RCDS/blob/main/RESEARCH_STATUS.md
+    about: Find the commit-pinned review packet for each investigation before you start.

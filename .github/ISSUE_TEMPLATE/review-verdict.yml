@@ -1,0 +1,181 @@
+name: Independent review verdict
+description: Report your verdict on one commit-pinned part of an RCDS investigation.
+title: "[Review verdict] RCDS-0XX <obligation>: <Confirmed | Corrected | Refuted or narrowed>"
+labels: ["review-verdict", "needs-maintainer-decision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing RCDS work.
+
+        **Before you start**
+        - Review **one part at a time** (one proof obligation, lemma or comparison). A verdict on one part is partial coverage. It is not a verdict on the whole investigation.
+        - Use the **commit-pinned review packet** for that investigation. Your verdict applies only to the version at that commit.
+        - Every RCDS result is currently provisional and not independently reviewed. A *Corrected* or *Refuted or narrowed* verdict is a valuable outcome, not a failure.
+        - **Your verdict does not change any status by itself.** The maintainer records a separate, public acceptance decision in `RESEARCH_STATUS.md` that cites this issue.
+        - Everything you enter here is **public**, including your name and ORCID iD.
+
+  - type: dropdown
+    id: investigation
+    attributes:
+      label: Investigation
+      description: Which investigation did you review?
+      options:
+        - RCDS-001 — Guarded stream feedback (review #122)
+        - RCDS-002 — Freyd's interval system (review #141)
+        - RCDS-003 — Fixed points of the product endofunctor (review #104)
+        - RCDS-004 — Causal orders and causal sets (review #187)
+        - RCDS-005 — Hilbert-space construction (review #21)
+        - RCDS-006 — Joint linear observations (review #89)
+        - RCDS-007 — Page–Wootters conditional dynamics (review #204)
+        - Planning-record methodology review (RCDS-008 to RCDS-013; #232, #250, #276, #312, #315)
+    validations:
+      required: true
+
+  - type: input
+    id: part
+    attributes:
+      label: Part reviewed
+      description: The exact obligation, lemma or comparison you checked, as named in the review packet.
+      placeholder: "e.g. RCDS-006 P2, or RCDS-002 Lemma P"
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Pinned commit reviewed
+      description: The full commit hash from the review packet you used.
+      placeholder: "e.g. f4b8594..."
+    validations:
+      required: true
+
+  - type: input
+    id: packet
+    attributes:
+      label: Review packet link
+      description: Link to the review packet or record section you used.
+      placeholder: "https://github.com/cdcavell/RCDS/blob/<commit>/docs/..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      description: |
+        **Confirmed:** the argument holds as written.
+        **Corrected:** the argument holds after the specific fixes you describe below (gaps, errors or missing hypotheses).
+        **Refuted or narrowed:** the claim is false as stated, or holds only under stronger or narrower assumptions.
+      options:
+        - Confirmed
+        - Corrected
+        - Refuted or narrowed
+    validations:
+      required: true
+
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Reasoning
+      description: Explain how you checked the argument and why you reached this verdict. Name the steps, equations or locators you relied on. LaTeX ($...$) is supported.
+    validations:
+      required: true
+
+  - type: textarea
+    id: corrections
+    attributes:
+      label: Corrections or counterexample
+      description: Required in practice for *Corrected* or *Refuted or narrowed*. Give the exact fix, the missing hypothesis, the narrowed statement or the counterexample.
+    validations:
+      required: false
+
+  - type: textarea
+    id: literature
+    attributes:
+      label: Relevant literature (optional)
+      description: Any source that already states this result or contradicts it, with an exact locator (author, year, theorem or page).
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope of your check
+      options:
+        - Full check of the named part
+        - Partial check (please describe the limits in Reasoning)
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: How you would like to be credited publicly.
+    validations:
+      required: true
+
+  - type: input
+    id: orcid
+    attributes:
+      label: ORCID iD
+      description: Your 16-digit ORCID iD. The maintainer checks the public ORCID record before acceptance. If you have no ORCID iD, enter "none" and give an institutional page below.
+      placeholder: "0000-0000-0000-0000"
+    validations:
+      required: true
+
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation or public profile (optional)
+      description: Institution, or a public page that confirms your identity and field.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expertise
+    attributes:
+      label: Relevant expertise
+      description: One or two sentences on your background in this area.
+    validations:
+      required: true
+
+  - type: textarea
+    id: conflicts
+    attributes:
+      label: Conflicts of interest
+      description: Any relationship with the maintainer or the project, or "None".
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ai_use
+    attributes:
+      label: AI assistance
+      description: RCDS discloses AI assistance in all of its work and asks reviewers to do the same.
+      options:
+        - No AI tools were used in this review
+        - AI tools were used (please describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_details
+    attributes:
+      label: AI assistance details
+      description: If AI tools were used, name them and say what they were used for. The mathematical judgement must be your own.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I reviewed the version at the pinned commit given above.
+          required: true
+        - label: This verdict is my own independent judgement.
+          required: true
+        - label: I understand that my name, ORCID iD and this verdict will be shown publicly, and that the maintainer makes a separate acceptance decision.
+          required: true
