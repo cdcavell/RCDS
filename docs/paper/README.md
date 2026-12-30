@@ -12,7 +12,7 @@ Until 2026-12-17 this folder held rules and no manuscript text, and the working 
 - **Canonical URL.** `docs/paper/preprint.md` is published at <https://cdcavell.github.io/RCDS/docs/paper/preprint.html>. If the path ever has to change, record the change here and keep the old URL working where possible.
 - **Visible status.** The page opens with the disclaimer and status convention under [rules for manuscript text](#rules-for-manuscript-text).
 - **Publication gate.** The maintainer's merge of the pull request that changes the preprint is the approval for that revision of the living page. It does not authorize a finalized PDF, a release, a tag or a Zenodo deposit.
-- **Scope.** The preprint may summarize provisional material with explicit labels. It does not satisfy or bypass [issue #23](https://github.com/cdcavell/RCDS/issues/23) (integration of *accepted* RCDS-005 findings, which depends on [#21](https://github.com/cdcavell/RCDS/issues/21) and [#22](https://github.com/cdcavell/RCDS/issues/22); since 2026-12-30 it proceeds [without independent review](#rcds-005-exception-2026-12-30)), discharge a proof obligation, or close a review issue. Seven investigations are active, and all except RCDS-005 await independent mathematical review; RCDS-008–011 remain Planned with separate literature and methodology review gates (#232, #250, #266, #276), RCDS-012 remains Planned under C0, with independent literature and methodology review open under [#312](https://github.com/cdcavell/RCDS/issues/312), and RCDS-013 remains Planned under Revise/defer with independent literature and methodology review open under [#315](https://github.com/cdcavell/RCDS/issues/315). The separate RCDS-013 expansion is planning only under C0, with no review issue. Their planning dispositions may be summarized as such, not as findings; no investigation, proof claim, framework, recurring workflow, release mechanism or archival process is authorized by the preprint.
+- **Scope.** The preprint may summarize provisional material with explicit labels. It does not satisfy or bypass [issue #23](https://github.com/cdcavell/RCDS/issues/23) (integration of *accepted* RCDS-005 findings, which depends on [#21](https://github.com/cdcavell/RCDS/issues/21) and [#22](https://github.com/cdcavell/RCDS/issues/22); since 2026-12-30 it proceeds [without independent review](#rcds-005-exception-2026-12-30)), discharge a proof obligation, or close a review issue. Seven investigations are active, and all await independent mathematical review; RCDS-008–011 remain Planned with separate literature and methodology review gates (#232, #250, #266, #276), RCDS-012 remains Planned under C0, with independent literature and methodology review open under [#312](https://github.com/cdcavell/RCDS/issues/312), and RCDS-013 remains Planned under Revise/defer with independent literature and methodology review open under [#315](https://github.com/cdcavell/RCDS/issues/315). The separate RCDS-013 expansion is planning only under C0, with no review issue. Their planning dispositions may be summarized as such, not as findings; no investigation, proof claim, framework, recurring workflow, release mechanism or archival process is authorized by the preprint.
 
 ## Manuscript layers
 
@@ -27,7 +27,7 @@ Each layer is no stronger than the one before it. A claim moves to a later layer
 
 ### RCDS-005 exception (2026-12-30)
 
-No independent review of RCDS-005 was received, and the maintainer [accepted its results without one](../investigations/RCDS-005.md#maintainer-decision-acceptance-without-independent-review-2026-12-30). Preprint §6 therefore presents them as **accepted by the maintainer, not independently reviewed**, always with both halves of that label. The recorded classifications are unchanged, and P1, P2 and P4 stay provisional reproductions. The exception covers RCDS-005 only.
+No independent review of RCDS-005 was received, and the maintainer [accepted its results without one](../investigations/RCDS-005.md#maintainer-decision-acceptance-without-independent-review-2026-12-30). Preprint §6 therefore presents them as **accepted by the maintainer, not independently reviewed**, always with both halves of that label. The recorded classifications are unchanged, and P1, P2 and P4 stay provisional reproductions. The exception covers RCDS-005 only. Its independent review [stays open](../investigations/RCDS-005.md#maintainer-decision-review-stays-open-2026-12-30) on [#21](https://github.com/cdcavell/RCDS/issues/21).
 
 ## Rules for manuscript text
 
@@ -62,6 +62,8 @@ No independent review of RCDS-005 was received, and the maintainer [accepted its
 
 [Revision 37](preprint.md#6-unfolding-a-sequence-space-rcds-005) integrates the RCDS-005 results that the maintainer accepted [without independent review](#rcds-005-exception-2026-12-30) (#23). No claim classification changes, and the other twelve review gates are unchanged.
 
+Revision 38 records that the RCDS-005 review [stays open](../investigations/RCDS-005.md#maintainer-decision-review-stays-open-2026-12-30) (#21 reopened). The acceptance and every classification are unchanged.
+
 ### Citation identity
 
 A revision is identified by title, author, revision number, the date of the last substantive revision, the canonical URL, and the immutable Git commit that holds it. The page shows the date of the last substantive revision, not the build time. For a main-branch GitHub Actions build, the preprint footer links to the exact manuscript source at the build commit; local previews link to the current repository source instead. The pinned evidence commit identifies the underlying records and is not the manuscript's commit. The preprint has no DOI. The Zenodo DOIs of the repository's software releases identify software snapshots and are not presented as manuscript DOIs. The preprint's [How to cite this revision](preprint.md#how-to-cite-this-revision) section gives the citation form.
@@ -88,7 +90,7 @@ The preprint's appendix maps each manuscript claim to its record anchor, its sou
 
 ### Independent review
 
-Reviewer identity and qualifications, independence, the exact reviewed commit, sources and obligations, the date and the outcome are recorded in the investigation record, through its review issue ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104), [#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#187](https://github.com/cdcavell/RCDS/issues/187), [#204](https://github.com/cdcavell/RCDS/issues/204)). Only then are the corresponding preprint claims updated, and only those claims. A review covers the text it reviewed: if a reviewed claim later changes materially, the preprint marks it *pending recheck* until the record shows a new review. The mathematical review issues stay separate. Issue #21 is closed as not planned, with no independent review recorded for RCDS-005. The four planning reviews (#232, #250, #266, #276) are recorded through dated planning-record supplements, not the mathematical claim-evidence crosswalk. Their dispositions do not authorize activation.
+Reviewer identity and qualifications, independence, the exact reviewed commit, sources and obligations, the date and the outcome are recorded in the investigation record, through its review issue ([#21](https://github.com/cdcavell/RCDS/issues/21), [#89](https://github.com/cdcavell/RCDS/issues/89), [#104](https://github.com/cdcavell/RCDS/issues/104), [#122](https://github.com/cdcavell/RCDS/issues/122), [#141](https://github.com/cdcavell/RCDS/issues/141), [#187](https://github.com/cdcavell/RCDS/issues/187), [#204](https://github.com/cdcavell/RCDS/issues/204)). Only then are the corresponding preprint claims updated, and only those claims. A review covers the text it reviewed: if a reviewed claim later changes materially, the preprint marks it *pending recheck* until the record shows a new review. The mathematical review issues stay separate. The four planning reviews (#232, #250, #266, #276) are recorded through dated planning-record supplements, not the mathematical claim-evidence crosswalk. Their dispositions do not authorize activation.
 
 ### Maintenance triggers
 
@@ -97,7 +99,7 @@ The preprint is updated in the pull request that causes the change, not by a per
 - a new or changed investigation record, or a newly activated investigation;
 - a counterexample, correction or changed classification;
 - a change of scope or priority by the maintainer;
-- a review disposition on #89, #104, #122, #141, #187 or #204, or an acceptance decision such as #23;
+- a review disposition on #21, #89, #104, #122, #141, #187 or #204, or an acceptance decision such as #23;
 - publication of a finalized paper (#134).
 
 ### Maintainer review checklist

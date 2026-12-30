@@ -27,8 +27,6 @@ Common facts used below:
 
 ## Functional analysis
 
-**Withdrawn 2026-12-30; do not send.** RCDS-005 no longer asks for reviewers: the maintainer [accepted its results without independent review](../investigations/RCDS-005.md#maintainer-decision-acceptance-without-independent-review-2026-12-30). The draft is kept as history. The general drafts below that mention RCDS-005 or seven open investigations need the same correction before any use.
-
 > **Subject:** Request for independent review of one bounded proof obligation (even/odd splitting of ℓ²)
 >
 > I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-005, studies the even/odd splitting of real square-summable sequences, u(x) = ((x₀, x₂, …), (x₁, x₃, …)), from ℓ² to ℓ² × ℓ², with interleaving as the proposed inverse in the draft argument. I am looking for someone independent to check one of its six proof obligations.
@@ -167,7 +165,9 @@ For people the maintainer already knows, or a seminar or reading-group list the 
 
 ## Update comment for AsiBackbone Discussion #89
 
-A comment for the maintainer to post, if approved, on the existing RCDS-005 request (<https://github.com/orgs/AsiBackbone/discussions/89>), so that it points to the current dedicated review packet without opening a duplicate request.
+**Withdrawn 2026-12-30; do not send.** The maintainer deleted that discussion, and RCDS-005 review now runs only on [#21](https://github.com/cdcavell/RCDS/issues/21). The draft is kept as history.
+
+A comment for the maintainer to post, if approved, on the existing RCDS-005 request (AsiBackbone organization Discussion #89), so that it points to the current dedicated review packet without opening a duplicate request.
 
 > **Update (date of approved posting):** The current RCDS-005 dedicated review packet pins the investigation record to commit `6898e1a9fe427b349c65379e41293facbf99bb98`: <https://cdcavell.github.io/RCDS/docs/rcds-005-review-packet.html>. It consolidates the six mathematical obligations, P7 literature/classification audit, and the post-alpha-5 P2 source disposition. The original scopes A to D remain valid for snapshot `c8e53ee` and the later alpha-5 packet remains valid for `22d0813`; a new review should use the dedicated packet. At `c8e53ee` the finite artifact was a Python script; it has since been replaced by C# checks, which do not prove the general claims. Requirements for a review, including a private alternative, are at <https://cdcavell.github.io/RCDS/docs/rcds-005-review-packet.html#how-to-submit-a-review>; findings should be linked from <https://github.com/cdcavell/RCDS/issues/21>. No independent human review of RCDS-005 has been recorded; prior AI-assisted comments remain identified as such. For other current scopes see <https://cdcavell.github.io/RCDS/docs/independent-review.html>.
 >

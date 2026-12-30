@@ -22,7 +22,7 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
     private const string _archivedVersion = "RCDS.Core version: 0.0.0-alpha-5+22d081370aa14358bfd7f8542fbb06445638f960";
 
     private const string _archivedRcds005Status = "Independent human review pending (issue #21).";
-    private const string _currentRcds005Status = "Accepted by the maintainer without independent human review (issue #21).";
+    private const string _currentRcds005Status = "Accepted by the maintainer; independent human review pending (issue #21).";
 
     /// <summary>Gets the archived blocks of the page, keyed by their request path.</summary>
     public static TheoryData<string> RequestPaths()
