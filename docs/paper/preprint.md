@@ -881,7 +881,7 @@ A sphere and a torus (the surface of a ring) are each given only as a list of tr
 
 The reason is a count. On n points, a sphere in this model has 3n − 6 edges and a torus has 3n. With 7 points the torus therefore has all 21 possible edges. With 8 points, blocking every move that would take a neighbor from a point with six neighbors needs at least 21 edges. The sphere has 18, so it can never block them all. The torus has 24, which allows the blocking but does not force it.
 
-The torus examined is a 7-point torus with one triangle divided into three by an eighth point. Its only unjoined pairs involve that new point, so exactly three moves are possible. At one marked point the number of neighbors stays 6 under all three. At another point, also with six neighbors, it can stay 6 or become 7. So surface type, edge count and number of neighbors together do not settle the possible next views.
+The torus examined is a 7-point torus with one triangle divided into three by an eighth point. Its only unjoined pairs involve that new point. A legal move must create one of those edges, so it must flip a side of the subdivided triangle; checking the opposite corners shows that all three sides can be flipped and no other edge can. At one marked point the number of neighbors stays 6 under all three. At another point, also with six neighbors, it can stay 6 or become 7. So surface type, edge count and number of neighbors together do not settle the possible next views.
 
 [Accepted closeout (#543)](https://github.com/cdcavell/RCDS/blob/7cdff729e558cb56c53cfedd2f54a92a1d3faebb/docs/rcds-022-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-543); #541 and #542 were not planned. The closest overlaps among the records compared are [RCDS-021](../rcds-021-overlap-check.md#screen-of-l21) in the model and [RCDS-012](../rcds-012-preliminary-definitions.md#baseline-definitions) in the logic.
 
@@ -1092,4 +1092,4 @@ Revision 37 was drafted with Anthropic Claude assistance at the maintainer's req
 
 Revision 38 was drafted with Anthropic Claude assistance at the maintainer's request from the maintainer's later decision of 2026-12-30 on the RCDS-005 review. No source was newly checked for it, no research computation was run, and it is not independent review.
 
-Revision 39 was drafted with Anthropic Claude assistance at the maintainer's request from the accepted RCDS-021 and RCDS-022 closeouts. No source was newly checked for it, no research computation was run, and it is not independent review.
+Revision 39 was drafted with Anthropic Claude assistance at the maintainer's request from the accepted RCDS-021 and RCDS-022 closeouts. No source was newly checked for it, no research computation was run, and it is not independent review. OpenAI ChatGPT assisted with an editorial clarification at the maintainer's request, without changing the mathematical evidence or disposition.
