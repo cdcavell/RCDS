@@ -20,6 +20,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Exercised the MVC forwarding boundary with a loopback proxy and documented [why the worker must exclude direct callers](docs/software-laboratory.md#linux-f1-ingress-decision-518) (#518). Prepared with OpenAI Codex.
+
 - Added a live SQLite backup and restore regression test and recorded the [Linux F1 storage decision](docs/software-laboratory.md#sqlite-storage-decision-517). Durable local locking remains unverified (#517). Prepared with OpenAI Codex.
 
 - Recorded Microsoft.Web registration and the [West Central US Linux F1 preference](docs/software-laboratory.md#west-central-us-eligibility-review-516) for #516. Regional F1 quota is available there. Linux eligibility and the USD 10 monthly ceiling remain unverified. Prepared with OpenAI Codex.

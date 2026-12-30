@@ -1,6 +1,11 @@
 using System.Net;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using RCDS.Web.Tests.Infrastructure;
 
@@ -11,6 +16,110 @@ public sealed class SingleProxyTests
 {
     private const string _peer = "192.0.2.10";
     private const string _path = "/Laboratory/Rcds007?reading=1&zero=0&compare=5&clock=2";
+
+    private static HttpClient LoopbackClient(IServiceProvider services)
+    {
+        var addresses = services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>();
+        var address = new Uri(Assert.Single(addresses!.Addresses));
+        Assert.Equal(IPAddress.Loopback.ToString(), address.Host);
+        return new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false, UseCookies = false })
+        {
+            BaseAddress = address
+        };
+    }
+
+    /// <summary>Use real loopback sockets and keep the two HTTP hops independent of machine proxy settings.</summary>
+    [Fact]
+    public async Task LoopbackProxy_ReplacesCallerHeaders_ButCannotProtectAnExposedWorker()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var settings = Profile();
+        settings["RCDS:ForwardedHeaders:KnownProxies:0"] = IPAddress.Loopback.ToString();
+        settings["RCDS:RateLimiting:GlobalFixedWindow:PermitLimit"] = "1";
+        await using var worker = new ApplicationWebApplicationFactory(settings);
+        worker.UseKestrel(options => options.Listen(IPAddress.Loopback, 0));
+        worker.StartServer();
+        using var upstream = LoopbackClient(worker.Services);
+        upstream.DefaultRequestHeaders.Host = "lab.example";
+
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, 0));
+        await using WebApplication edge = builder.Build();
+        // Fixed test routes simulate the external scheme. Never copy caller headers or choose a target from input.
+        edge.MapGet("/plain", context => ForwardAsync(context, "http"));
+        edge.MapGet("/secure", context => ForwardAsync(context, "https"));
+        async Task ForwardAsync(HttpContext context, string scheme)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, _path);
+            request.Headers.Add("X-Forwarded-For", "198.51.100.1");
+            request.Headers.Add("X-Forwarded-Proto", scheme);
+            using var response = await upstream.SendAsync(request, context.RequestAborted);
+            context.Response.StatusCode = (int)response.StatusCode;
+            if (response.Headers.Location is Uri location)
+            {
+                context.Response.Headers.Location = location.AbsoluteUri;
+            }
+        }
+
+        await edge.StartAsync(token);
+        using var browser = LoopbackClient(edge.Services);
+        browser.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
+        browser.DefaultRequestHeaders.Add("X-Forwarded-Host", "other.example");
+        browser.DefaultRequestHeaders.Add("X-Forwarded-For", "198.51.100.2");
+        using var redirect = await browser.GetAsync("/plain", token);
+        Assert.Equal(HttpStatusCode.TemporaryRedirect, redirect.StatusCode);
+        Assert.Equal(new Uri("https://lab.example" + _path), redirect.Headers.Location);
+        using var secure = await browser.GetAsync("/secure", token);
+        Assert.Equal(HttpStatusCode.OK, secure.StatusCode);
+        Assert.Null(secure.Headers.Location);
+        browser.DefaultRequestHeaders.Remove("X-Forwarded-For");
+        browser.DefaultRequestHeaders.Add("X-Forwarded-For", "198.51.100.3");
+        using var limited = await browser.GetAsync("/secure", token);
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+
+        // Confirm which client actually consumed the permit, independent of both spoofed values.
+        using var original = new HttpRequestMessage(HttpMethod.Get, _path);
+        original.Headers.Add("X-Forwarded-For", "198.51.100.1");
+        original.Headers.Add("X-Forwarded-Proto", "https");
+        using var sameClient = await upstream.SendAsync(original, token);
+        Assert.Equal(HttpStatusCode.TooManyRequests, sameClient.StatusCode);
+
+        // Negative control: another caller sharing the exact trusted socket identity can claim a fresh client.
+        using var bypass = new HttpRequestMessage(HttpMethod.Get, _path);
+        bypass.Headers.Add("X-Forwarded-For", "198.51.100.2");
+        bypass.Headers.Add("X-Forwarded-Proto", "https");
+        using var accepted = await upstream.SendAsync(bypass, token);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+    }
+
+    /// <summary>Omitted fields and repeated identical fields must fail before any redirect.</summary>
+    [Theory]
+    [InlineData("X-Forwarded-For", false)]
+    [InlineData("X-Forwarded-Proto", false)]
+    [InlineData("X-Forwarded-For", true)]
+    [InlineData("X-Forwarded-Proto", true)]
+    public async Task RequiresExactlyOneOfEachField(string name, bool repeat)
+    {
+        using var factory = new ApplicationWebApplicationFactory(Profile());
+        using var client = new HttpClient(factory.Server.CreateHandler(context =>
+        {
+            context.Connection.RemoteIpAddress = IPAddress.Parse(_peer);
+            var headers = context.Request.Headers;
+            headers["X-Forwarded-For"] = "198.51.100.1";
+            headers["X-Forwarded-Proto"] = "http";
+            if (repeat)
+            {
+                headers.Append(name, headers[name]);
+            }
+            else
+            {
+                headers.Remove(name);
+            }
+        }));
+        using var response = await client.GetAsync(new Uri("http://lab.example" + _path), TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Null(response.Headers.Location);
+    }
 
     private static Dictionary<string, string?> Profile() => new()
     {
