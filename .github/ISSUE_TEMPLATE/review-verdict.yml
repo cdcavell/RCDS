@@ -9,7 +9,7 @@ body:
         Thank you for reviewing RCDS work.
 
         **Before you start**
-        - See the [review packets and submission instructions](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md) and [review priorities (#207)](https://github.com/cdcavell/RCDS/issues/207). All twelve open gates accept reviewers regardless of priority.
+        - See the [review packets and submission instructions](https://github.com/cdcavell/RCDS/blob/main/docs/independent-review.md) and [review priorities (#207)](https://github.com/cdcavell/RCDS/issues/207). All thirteen gates remain open to reviewers regardless of priority.
         - Review one named part (proof obligation, lemma, comparison, or planning-review scope). Even a full check of one part is partial gate coverage. Follow the selected gate's own review and reporting requirements. This form is an optional alternative to reporting on the existing gate; the maintainer will cross-link the report there.
         - Use the commit-pinned evidence for that gate. Your assessment applies only to the version and scope identified.
         - Supported, corrected, unresolved, refuted and disagreeing assessments are welcome. A submission alone changes no lifecycle, review status, claim classification or finding. Qualifying coverage is reconciled in the appropriate authoritative or planning record; any later promotion or disposition change requires a separate maintainer decision.
@@ -25,6 +25,7 @@ body:
         - "RCDS-002 — Freyd's interval system (review #141)"
         - "RCDS-003 — Fixed points of the product endofunctor (review #104)"
         - "RCDS-004 — Causal orders and causal sets (review #187)"
+        - "RCDS-005 — Hilbert-space construction (review #21)"
         - "RCDS-006 — Joint linear observations (review #89)"
         - "RCDS-007 — Page–Wootters conditional dynamics (review #204)"
         - "RCDS-008 — Internal vantage and induced order — methodology (review #232)"

@@ -29,7 +29,7 @@ Public reports may be submitted directly on the applicable gate or via the optio
 
 ## Before this log
 
-The AI-assisted reviews posted before issue #151 (Grok and Microsoft Copilot on [issue #21](https://github.com/cdcavell/RCDS/issues/21) and [AsiBackbone Discussion #89](https://github.com/orgs/AsiBackbone/discussions/89), 2026-12-13) are recorded in the [RCDS-005 record](../investigations/RCDS-005.md) and are not independent reviews. They are not repeated here.
+The AI-assisted reviews posted before issue #151 (Grok and Microsoft Copilot on [issue #21](https://github.com/cdcavell/RCDS/issues/21) and AsiBackbone Discussion #89, 2026-12-13; the discussion was deleted on 2026-12-30) are recorded in the [RCDS-005 record](../investigations/RCDS-005.md) and are not independent reviews. They are not repeated here.
 
 ---
 

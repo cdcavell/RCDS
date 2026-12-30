@@ -88,7 +88,7 @@ PAGE_DESCRIPTIONS = {
     ),
     "docs/rcds-005-review-packet.md": (
         "Commit-pinned RCDS-005 review packet: even/odd splitting on real l2, D1–D8, P1–P7, the verified P2 source "
-        "disposition, counterexamples and classifications. Historical; no independent review was received (#21)."
+        "disposition, counterexamples and classifications. Independent review invited (#21)."
     ),
     "docs/rcds-006-review-packet.md": (
         "Commit-pinned RCDS-006 review packet: exact joint linear observation, P1–P3, common-kernel reduction, "
@@ -144,7 +144,7 @@ PAGE_DESCRIPTIONS = {
     ),
     "docs/investigations/RCDS-005.md": (
         "RCDS-005 record: even/odd splitting of real square-summable sequences ℓ², norms, smoothness and orders. "
-        "Accepted by the maintainer without independent review (issue #21, closed as not planned)."
+        "Accepted by the maintainer without independent review, which stays open (issue #21)."
     ),
     "docs/investigations/RCDS-006.md": (
         "RCDS-006 record: joint linear observation on a finite-dimensional real vector space and finite reduction "
