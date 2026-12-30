@@ -2925,11 +2925,11 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn("Each external update needs separate approval", plan)
         self.assertIn("issue #578", plan)
 
-    def test_proposed_priority_invitations_use_gate_pins_and_reporting_routes(self) -> None:
+    def test_priority_invitations_use_gate_pins_and_reporting_routes(self) -> None:
         """Issue #512: four targeted drafts and one general draft, kept apart from the approved drafts."""
         invites = (self.repo / "docs" / "_reviewer-outreach" / "invitations.md").read_text(encoding="utf-8")
-        proposed, earlier = invites.split("## Earlier drafts and what was approved", 1)
-        drafts = re.split(r"^### Proposed \d: ", proposed, flags=re.M)[1:]
+        priority, earlier = invites.split("## Earlier drafts and what was approved", 1)
+        drafts = re.split(r"^### Invitation \d: ", priority, flags=re.M)[1:]
         self.assertEqual(5, len(drafts))
         expected = (
             ("RCDS-006", 89, "c46a77a7cb664f6d3b7689704c5af1d448680dc0", "**refuted**"),
@@ -2945,6 +2945,7 @@ class IndependentReviewTests(unittest.TestCase):
                 self.assertIn(f"the commit (`{pin}`)", draft)
                 self.assertIn(outcome, draft)
         self.assertIn("<https://github.com/cdcavell/RCDS/issues/207>", drafts[4])
+        self.assertIn("does not authorize distribution or contact with any individual", priority)
         for draft in drafts:
             self.assertIn("> **Subject:** ", draft)
             self.assertNotIn("/blob/main/", draft)

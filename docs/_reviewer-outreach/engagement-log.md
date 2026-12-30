@@ -1,6 +1,6 @@
 # Reviewer engagement log
 
-> **Status: not started.** No outreach has been sent as part of issue [#151](https://github.com/cdcavell/RCDS/issues/151) or [#512](https://github.com/cdcavell/RCDS/issues/512). The outreach plan and the invitations of that date were approved on 2026-12-21; the five drafts proposed on 2026-12-30 are not yet approved; actual outreach requires separate maintainer authorization. Start this log on the date of the first separately authorized post or message; see the [outreach plan](README.md).
+> **Status: not started.** No outreach has been sent as part of issue [#151](https://github.com/cdcavell/RCDS/issues/151) or [#512](https://github.com/cdcavell/RCDS/issues/512). The outreach plan and the invitations of that date were approved on 2026-12-21; the wording of the five #512 drafts was approved on 2026-12-30, for preparation only; actual outreach requires separate maintainer authorization. Start this log on the date of the first separately authorized post or message; see the [outreach plan](README.md).
 
 This file is in a public repository, even though it is excluded from GitHub Pages. Record only public responses or non-sensitive summaries approved for publication by the responder. Never commit private correspondence, contact details, private URLs, or identities or qualifications supplied in confidence. The maintainer handles any private evidence securely outside the public repository; a private review may be reconciled only under the packet's requirements and an agreed disclosure arrangement.
 
@@ -41,4 +41,4 @@ Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](ht
 
 2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): #151 is closed for preparation and plan/invitation approval only. The engagement log remains empty; no distribution or independent review is claimed.
 
-2026-12-30: checked against the five proposed invitations and all thirteen gates for issue [#512](https://github.com/cdcavell/RCDS/issues/512), with AI assistance (Anthropic Claude) at the maintainer's request. The entry types already cover every gate. No entry added.
+2026-12-30: checked against the five #512 invitations and all thirteen gates for issue [#512](https://github.com/cdcavell/RCDS/issues/512), with AI assistance (Anthropic Claude) at the maintainer's request. The entry types already cover every gate. No entry added.

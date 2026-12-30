@@ -1,26 +1,30 @@
 # Invitation drafts (not sent)
 
-> **Status: nothing sent.** This file holds two groups of drafts. The [five proposed drafts](#proposed-invitations-issue-512) of 2026-12-30 are **not yet approved**. The [earlier drafts](#earlier-drafts-and-what-was-approved) were approved on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151), except the revised RCDS-004 wording. Actual outreach requires separate maintainer authorization.
+> **Status: nothing sent.** This file holds two groups of drafts. The wording of the [five priority and general drafts](#priority-and-general-invitations-issue-512) was approved on 2026-12-30 under [#512](https://github.com/cdcavell/RCDS/issues/512). The [earlier drafts](#earlier-drafts-and-what-was-approved) were approved on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151), except the revised RCDS-004 wording. Actual outreach requires separate maintainer authorization.
 
 See the [outreach plan](README.md) for the ground rules and candidate channels. Keep the AI-assistance and no-validation statements if you edit a draft. Do not use these AI-drafted texts on channels that prohibit them, including Mathematics Stack Exchange. Before posting, check every link and the channel's current rules. The evidence pins are the review snapshots listed in the [outreach plan](README.md), not the latest release commit. The [independent review page](../independent-review.md) is the stable address to share, and [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates the seven mathematical and six literature and methodology reviews.
 
-## Proposed invitations (issue #512)
+## Priority and general invitations (issue #512)
 
-**Status: proposed 2026-12-30; not yet approved; not sent.** These five drafts are new or revised wording for [#512](https://github.com/cdcavell/RCDS/issues/512). The 2026-12-21 approval does not cover them. The order of the four targeted drafts follows the [reviewer-discovery priorities](../independent-review.md#current-reviewer-discovery-priorities) in [#207](https://github.com/cdcavell/RCDS/issues/207). It is an attention order only: all thirteen gates are open in parallel.
+**Status: wording approved 2026-12-30; not sent.** Christopher D. Cavell approved the wording of all five drafts on 2026-12-30, as they stood at [commit `0b36745`](https://github.com/cdcavell/RCDS/blob/0b36745b9bd5f07927946b876467c9d93430491b/docs/_reviewer-outreach/invitations.md) in [PR #532](https://github.com/cdcavell/RCDS/pull/532).
 
-| Draft | Audience | Gate and type | Evidence commit | Proposed first part |
+**Limits of the approval.** It covers preparation only. It does not authorize distribution or contact with any individual. All independent-review requirements and closure conditions stay as they are. The revised RCDS-004 wording is not part of it. A later change to the wording of any of the five needs a new approval.
+
+The order of the four targeted drafts follows the [reviewer-discovery priorities](../independent-review.md#current-reviewer-discovery-priorities) in [#207](https://github.com/cdcavell/RCDS/issues/207). It is an attention order only: all thirteen gates are open in parallel.
+
+| Draft | Audience | Gate and type | Evidence commit | Suggested first part |
 | --- | --- | --- | --- | --- |
-| [1. RCDS-006](#proposed-1-rcds-006-joint-linear-observation) | Linear algebra, functional analysis, observation models | [#89](https://github.com/cdcavell/RCDS/issues/89), mathematical | `c46a77a7cb664f6d3b7689704c5af1d448680dc0` | P2 (scope B) |
-| [2. RCDS-013](#proposed-2-rcds-013-transformation-and-recoverable-traces) | Order and graph theory, recoverability | [#315](https://github.com/cdcavell/RCDS/issues/315), literature and methodology | `11d29507de153d353753781d97884f6803e8be90`; presentation `a390672e4c4191f76169939d59eb40ff4edae425` | V2 (scope B), or Y3 with Y5, or L9(3) (scope C) |
-| [3. RCDS-011](#proposed-3-rcds-011-internal-observability) | Graph theory, distributed computing, logic | [#276](https://github.com/cdcavell/RCDS/issues/276), literature and methodology | `88bf7aab35df78aa94be72f29a6d1d95b478110e` | Reversal-free-walk argument (scope C), or D1–D5 (scope B) |
-| [4. RCDS-012](#proposed-4-rcds-012-structural-sufficiency) | Logic, finite models, definability | [#312](https://github.com/cdcavell/RCDS/issues/312), literature and methodology | `ce44f16a32cc41ca000a6f9ede1bd3eb8aead309` | K1 and baseline sufficiency (scope B), or the fiber criterion with X1–X8 (scope C) |
-| [5. General](#proposed-5-general-invitation) | Known colleagues, seminars, reading groups | All thirteen, through [#207](https://github.com/cdcavell/RCDS/issues/207) | Each gate's own pin | Reader's choice |
+| [1. RCDS-006](#invitation-1-rcds-006-joint-linear-observation) | Linear algebra, functional analysis, observation models | [#89](https://github.com/cdcavell/RCDS/issues/89), mathematical | `c46a77a7cb664f6d3b7689704c5af1d448680dc0` | P2 (scope B) |
+| [2. RCDS-013](#invitation-2-rcds-013-transformation-and-recoverable-traces) | Order and graph theory, recoverability | [#315](https://github.com/cdcavell/RCDS/issues/315), literature and methodology | `11d29507de153d353753781d97884f6803e8be90`; presentation `a390672e4c4191f76169939d59eb40ff4edae425` | V2 (scope B), or Y3 with Y5, or L9(3) (scope C) |
+| [3. RCDS-011](#invitation-3-rcds-011-internal-observability) | Graph theory, distributed computing, logic | [#276](https://github.com/cdcavell/RCDS/issues/276), literature and methodology | `88bf7aab35df78aa94be72f29a6d1d95b478110e` | Reversal-free-walk argument (scope C), or D1–D5 (scope B) |
+| [4. RCDS-012](#invitation-4-rcds-012-structural-sufficiency) | Logic, finite models, definability | [#312](https://github.com/cdcavell/RCDS/issues/312), literature and methodology | `ce44f16a32cc41ca000a6f9ede1bd3eb8aead309` | K1 and baseline sufficiency (scope B), or the fiber criterion with X1–X8 (scope C) |
+| [5. General](#invitation-5-general-invitation) | Known colleagues, seminars, reading groups | All thirteen, through [#207](https://github.com/cdcavell/RCDS/issues/207) | Each gate's own pin | Reader's choice |
 
 A review of a named part is partial coverage. It does not replace a gate's full review obligations, and no draft changes a gate, a disposition or a review status.
 
-### Proposed 1: RCDS-006, joint linear observation
+### Invitation 1: RCDS-006, joint linear observation
 
-**Proposed 2026-12-30 (#512) — not yet approved; not sent.** Intended to replace the [approved linear algebra draft](#linear-algebra) if the maintainer approves it.
+**Wording approved 2026-12-30 (#512) — not sent.** Replaces the [2026-12-21 linear algebra draft](#linear-algebra).
 
 > **Subject:** Would you check one short linear algebra argument? (common kernels of linear maps)
 >
@@ -46,9 +50,9 @@ A review of a named part is partial coverage. It does not replace a gate's full 
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
-### Proposed 2: RCDS-013, transformation and recoverable traces
+### Invitation 2: RCDS-013, transformation and recoverable traces
 
-**Proposed 2026-12-30 (#512) — not yet approved; not sent.** New draft; there was no earlier RCDS-013 invitation.
+**Wording approved 2026-12-30 (#512) — not sent.** New draft; there was no earlier RCDS-013 invitation.
 
 > **Subject:** Would you check one short argument about finite orders and lost history?
 >
@@ -78,9 +82,9 @@ A review of a named part is partial coverage. It does not replace a gate's full 
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
-### Proposed 3: RCDS-011, internal observability
+### Invitation 3: RCDS-011, internal observability
 
-**Proposed 2026-12-30 (#512) — not yet approved; not sent.** New draft; there was no earlier RCDS-011 invitation.
+**Wording approved 2026-12-30 (#512) — not sent.** New draft; there was no earlier RCDS-011 invitation.
 
 > **Subject:** Would you check one argument about what a graph looks like from inside?
 >
@@ -108,9 +112,9 @@ A review of a named part is partial coverage. It does not replace a gate's full 
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
-### Proposed 4: RCDS-012, structural sufficiency
+### Invitation 4: RCDS-012, structural sufficiency
 
-**Proposed 2026-12-30 (#512) — not yet approved; not sent.** New draft; there was no earlier RCDS-012 invitation.
+**Wording approved 2026-12-30 (#512) — not sent.** New draft; there was no earlier RCDS-012 invitation.
 
 > **Subject:** Would you check one small question about when a description is enough?
 >
@@ -140,9 +144,9 @@ A review of a named part is partial coverage. It does not replace a gate's full 
 >
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
-### Proposed 5: general invitation
+### Invitation 5: general invitation
 
-**Proposed 2026-12-30 (#512) — not yet approved; not sent.** Intended to replace the [approved general version](#general-version) if the maintainer approves it. For people the maintainer already knows, a seminar or reading group the maintainer belongs to, or another separately approved audience.
+**Wording approved 2026-12-30 (#512) — not sent.** Replaces the [2026-12-21 general version](#general-version). For people the maintainer already knows, a seminar or reading group the maintainer belongs to, or another separately approved audience.
 
 > **Subject:** Would you check one small part of an open research project?
 >
@@ -176,11 +180,11 @@ The maintainer's 2026-12-21 approval under [#151](https://github.com/cdcavell/RC
 | Draft below | Covered by the 2026-12-21 approval? |
 | --- | --- |
 | Category theory and coalgebra (RCDS-001, RCDS-003); Functional analysis (RCDS-005); RCDS-002; RCDS-007; RCDS-008 | Yes; wording unchanged |
-| Linear algebra (RCDS-006); General version | Yes; wording unchanged. Proposed replacements are above, and the approved text stands until the maintainer decides |
+| Linear algebra (RCDS-006); General version | Yes; wording unchanged. Replaced on 2026-12-30 by invitations 1 and 5 above, and kept as history |
 | RCDS-004 | Only the earlier wording, in the approved version linked above. The 2026-12-25 revision below still needs approval |
 | Update comment for AsiBackbone Discussion #89 | Approved, then withdrawn on 2026-12-30; do not send |
 
-RCDS-009 and RCDS-010 have no targeted draft; the proposed general invitation covers them.
+RCDS-009 and RCDS-010 have no targeted draft; the general invitation above covers them.
 
 Common facts used in the earlier drafts:
 
@@ -225,7 +229,7 @@ Common facts used in the earlier drafts:
 
 ## Linear algebra
 
-Approved 2026-12-21. A [proposed replacement](#proposed-1-rcds-006-joint-linear-observation) awaits the maintainer's decision.
+Approved 2026-12-21 and kept as history. Use [invitation 1](#invitation-1-rcds-006-joint-linear-observation) instead.
 
 > **Subject:** Request for independent review of one bounded proof obligation (common kernels of linear maps)
 >
@@ -337,7 +341,7 @@ Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causal
 
 ## General version
 
-Approved 2026-12-21, before the RCDS-009 to RCDS-013 reviews opened, so its description of the programme is out of date. A [proposed replacement](#proposed-5-general-invitation) awaits the maintainer's decision.
+Approved 2026-12-21, before the RCDS-009 to RCDS-013 reviews opened, so its description of the programme is out of date. Kept as history; use [invitation 5](#invitation-5-general-invitation) instead.
 
 For people the maintainer already knows, or a seminar or reading-group list the maintainer belongs to.
 
@@ -370,3 +374,5 @@ Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](ht
 2026-12-30: added the five proposed drafts and the approval table with AI assistance (Anthropic Claude) at the maintainer's request for issue [#512](https://github.com/cdcavell/RCDS/issues/512). The wording of the earlier drafts is unchanged. **Review status:** proposed drafts not yet approved by the maintainer; nothing sent and no recipient or channel chosen.
 
 2026-12-30: reviewed and refined the five still-unapproved #512 drafts with AI assistance (OpenAI ChatGPT) at the maintainer's request. Clarified named scopes, model assumptions, the separate RCDS-013 expansion and public/private intake and reporting requirements. Historical draft wording and approval provenance are unchanged; no distribution, approval or independent review is recorded.
+
+2026-12-30 approval record (AI assistance: Anthropic Claude, at the maintainer's request): the maintainer approved the wording of the five #512 drafts at `0b36745`, for preparation only. This supersedes the earlier 2026-12-30 notes that call them proposed or unapproved. The invitation texts were not changed when the approval was recorded. No message was sent and no recipient or channel was chosen.
