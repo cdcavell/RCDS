@@ -20,6 +20,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded Microsoft.Web registration and the [West Central US Linux F1 preference](docs/software-laboratory.md#west-central-us-eligibility-review-516) for #516. Regional F1 quota is available there. Linux eligibility and the USD 10 monthly ceiling remain unverified. Prepared with OpenAI Codex.
+
 - Recorded the [Linux offline rehearsal](docs/software-laboratory.md#linux-offline-results) for #427 at `003cfaa`, including MVC checks, recovery timings and resource measurements. Azure deployment remains deferred. Prepared with OpenAI Codex.
 
 - Reconciled independent review navigation, current priority, public verdict submission and private-channel guidance across the README, research status, contributing instructions, project site and reviewer-discovery documentation with [#207](https://github.com/cdcavell/RCDS/issues/207) and merged [#510](https://github.com/cdcavell/RCDS/pull/510). All thirteen gates and closure criteria remain unchanged; dedicated private intake deferred, no outreach or research status change. Prepared with AI assistance (OpenAI ChatGPT).

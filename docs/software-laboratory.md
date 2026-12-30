@@ -739,6 +739,87 @@ For each valid case, the decoded reproduction text contained the fixture record 
 
 Keep inherited account and external authentication, application information API, diagnostic errors, health and audit endpoints outside the proposed public Laboratory surface pending #426 review. Review anonymous probes, local audit storage, file logs and the startup warning about key persistence without an XML encryptor. Do not publish runtime files or reuse local keys. Prepared with OpenAI Codex.
 
+## West Central US eligibility review (#516)
+
+**Prefer West Central US for evaluation. Defer provisioning.** The maintainer selected this region
+after the quota comparison below. This supersedes South Central US as the proposed app and plan
+location in #423 and step 4 of #428. Keep the existing resource group in South Central US.
+[Resource Manager, resource groups](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
+allows resources in a different region from their group.
+
+The [#515](https://github.com/cdcavell/RCDS/issues/515) review at `6f6a46f` considered one Linux Free F1
+shared worker and one Code Web App for a bounded MVC experiment.
+Prefer USD 0. The revised ceiling is **USD 10 per month in total**, including dependencies, usage,
+overages and applicable taxes. This replaces the earlier cost target for evaluation only.
+The [#429 decision](#f1-readiness-decision-429) still blocks deployment and spending.
+
+### Evidence and gaps
+
+Microsoft references and the RCDS subscription were checked on 2026-12-30. The read-only Azure portal
+review confirmed an active Azure Plan and a displayed current cost and forecast of 0.00 with no reported
+resource usage. This is a baseline only. The initial check reproduced the
+[#423 registration barrier](#azure-free-f1-eligibility-and-costs-423). With separate maintainer approval,
+the operator registered only `Microsoft.Web` for RCDS and verified `Registered` in Resource providers.
+No quota increase was requested. No plan or app was created and no endpoint was probed.
+
+After registration, RCDS → Usage + quotas → App Service (Public Preview), all regions and all usage,
+showed these **F1 VMs** values on 2026-12-30.
+
+| Region | Used | Limit | Remaining | Decision for one worker |
+| --- | ---: | ---: | ---: | --- |
+| South Central US | 0 | 0 | 0 | Blocked by the observed quota |
+| West Central US | 0 | 30 | 30 | Preferred candidate. Sufficient reported quota for one worker |
+
+The portal row does not distinguish Linux workers. The 30 units are neither reserved capacity nor a
+count of free plans. The [App Service limits, Free column](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits)
+separately list ten plans per region and one shared instance per plan. Supported below means documented at the indicated scope.
+
+| Requirement | Finding | Evidence needed before relying on it |
+| --- | --- | --- |
+| Offer and workload | **Supported** for experimentation under the published [Linux pricing, App Service Free Plan](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/). **Blocked** for supported production use. F1 has no SLA. | The subscription showed Microsoft Azure Plan. Reconfirm current offer, F1 selection, exclusions and price with the subscription owner. Do not assume trial credits, a spending cap or free dependent services. |
+| Provider and quota visibility | **Verified** for RCDS after registration. | Refresh the selected region’s F1 VM usage and limit before any decision. |
+| Policy and allowed SKUs | **Unknown** for the exact SKU. At RCDS scope, Policy showed no assignments across all definition types, no compliance assignments and no exemptions. No location or SKU restriction was visible. | Confirm effective inherited restrictions and offer eligibility for West Central US, server farms, sites, Linux F1 and required settings. An empty policy view cannot grant SKU access. |
+| Location and capacity | **Unknown** for the combined West Central US Linux F1 offer and physical allocation. | Check the Linux-specific listing and subscription offer. Neither a listing nor positive quota guarantees allocation. Never create a plan to check. |
+| Linux Code and process architecture | **Supported** generally. The limits table includes Linux Code but lists 32-bit under Free. [App Service plans, process architecture](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans) specifically describes Linux processes as 64-bit. | Require confirmation of Linux x64 for the offered stack. Keep the exact regional combination **unknown** until verified. |
+| Managed .NET 10 | **Supported** as a documented Linux stack. [Platform release channels, How channels move forward](https://azure.github.io/AppService/2026/05/06/platform-release-channel.html) lists DOTNETCORE 10. | Confirm the built-in Linux .NET 10 stack together with F1 and the region. Standard is the default channel. Patches advance under platform control. Record the actual runtime and repeat compatibility checks after changes. The WSL2 version cannot pin Azure. |
+| Default HTTPS | **Supported** for the platform hostname. See the Free column, custom domains and SSL rows, and [App Service TLS, Azure-managed domains](https://learn.microsoft.com/en-us/azure/app-service/overview-tls). | Use the assigned azurewebsites.net hostname and included certificate. Exclude custom domains. HTTPS Only enforcement and trusted forwarding still require verification. |
+
+### Limits for one app on one plan
+
+Use the Free column above with [Monitor App Service, Quotas and Quota enforcement](https://learn.microsoft.com/en-us/azure/app-service/web-sites-monitor).
+Microsoft describes the following enforcement for these meters. No automatic paid excess is assumed or approved.
+
+| Supported allowance | Window or reset | At exhaustion |
+| --- | --- | --- |
+| 3 CPU minutes per app | Every 5 minutes | HTTP 403 until reset |
+| 60 CPU minutes per app | Midnight UTC daily | HTTP 403 until reset |
+| 165 MB outgoing per app | Midnight UTC daily | HTTP 403 until reset |
+| 1,024 MB per plan | One-hour measure. Exact restart time unknown. | Temporary app stop |
+| 1 GB file storage | Occupied capacity. No scheduled reset. | Writes fail, including logs. Restore headroom before resuming. |
+
+**Total cost unknown.** These service limits cannot bound separately billed storage, backups, diagnostics,
+egress outside the included allowance or other dependencies. The historical USD 1 annual budget does
+not enforce the monthly ceiling. Require the [#521](https://github.com/cdcavell/RCDS/issues/521) worst-case
+meter review before relying on affordability. Defer if the bound is missing or exceeds USD 10.
+
+### Minimum next decision
+
+1. The subscription owner should confirm West Central US policy and offer details. The separate
+   [provider registration](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types)
+   approval is fulfilled. It grants no permission to provision, change policy, increase quotas or spend.
+2. With existing authorized access, compare the [Linux F1 locations](https://learn.microsoft.com/en-us/cli/azure/appservice?view=azure-cli-latest#az-appservice-list-locations)
+   and [Linux runtime catalog](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore).
+   The following are pending read-only checks in the verified RCDS context.
+
+   ```sh
+   az appservice list-locations --sku F1 --linux-workers-enabled
+   az webapp list-runtimes --os linux
+   ```
+
+3. Require West Central US in the first result and .NET 10 in the second. Record dated, sanitized results and any access denial. Neither list verifies the combined offer.
+   Carry unresolved eligibility and allocation risks to [#524](https://github.com/cdcavell/RCDS/issues/524).
+   Keep local MVC and stop dependent implementation pending review. Prepared with OpenAI Codex.
+
 ## Azure Free F1 eligibility and costs (#423)
 
 **Defer provisioning.** On 2026-12-27 the read-only review against `56a328b` found no confirmed Linux F1 allocation for RCDS. The target is USD 0 per month for a bounded MVC experiment. Pay-as-you-go billing still permits charges. Local MVC remains supported. No provider registration, resource creation, budget edit, deployment or public link was authorized by this check.
@@ -1000,7 +1081,7 @@ predates this run. The maintainer's request for corrective work still stands. Ha
 1. Record a named maintainer as operator, a backup contact, an attended UTC window and a private evidence location. The operator owns containment, removal and invoice follow-up. Obtain written approval for the exact subscription, group, artifact, operator-only audience, time limit, USD 0 target and emergency withdrawal authority. Require separate approval for provider registration. No public release is included.
 2. Resolve #423–#427 first. Require Linux x64 parity and rollback with the selected build, verified proxy identity, durable SQLite locks and audit recovery, protected key storage and rotation, restricted ingress and logging. Identify how to check each meter, including delayed charges, and verify access to the next invoice. If rollback, deletion rights or charge verification is incomplete, stop before creation.
 3. In the portal confirm the intended directory, active **RCDS** subscription and existing **rg-rcds-laboratory**. Compare private identifiers, roles, locks, inherited policy and provider status. Repeat the read-only quota and runtime checks in #423. Capture a timestamped inventory of existing resources, dependencies, costs, meters and budget delivery status across the subscription. Preserve this baseline. Never treat an empty cost view as zero.
-4. Prepare a private change list with exact resource IDs when available, owner, creation time, purpose, expiry, dependencies and removal authority. Allow only a dedicated single-worker **Linux Free F1** plan and one **Web App**, Code, South Central US, supported built-in .NET 10 x64, platform hostname and HTTPS Only. Require the verified runtime and region together. Reject an existing shared plan, paid upgrade, alternate region, container, extra instance, slots, Always On, storage or database add-ons, backups, private endpoints, domains, certificate purchases, Application Insights, Log Analytics, paid Defender, diagnostic exports, continuous deployment and policy-added services. Apply all #423 exclusions.
+4. Prepare a private change list with exact resource IDs when available, owner, creation time, purpose, expiry, dependencies and removal authority. Allow only a dedicated single-worker **Linux Free F1** plan and one **Web App**, Code, West Central US (preferred under [#516](#west-central-us-eligibility-review-516), replacing South Central US), supported built-in .NET 10 x64, platform hostname and HTTPS Only. Require the verified runtime and region together. Reject an existing shared plan, paid upgrade, alternate region, container, extra instance, slots, Always On, storage or database add-ons, backups, private endpoints, domains, certificate purchases, Application Insights, Log Analytics, paid Defender, diagnostic exports, continuous deployment and policy-added services. Apply all #423 exclusions.
 5. **Final cost gate.** On Review + create compare every proposed resource and meter against the list. Require an explicit zero price, available quota, sufficient storage for deployment and recovery, and a documented way to keep both app and deployment access closed by default. A budget alert cannot cap charges. If any price or dependency is unclear, cancel. Record a fresh maintainer go/no-go before selecting Create. Reconcile actual resources and SKU immediately, including partial failures. Withdraw on drift.
 
 ### Restricted delivery after approval
