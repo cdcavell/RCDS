@@ -889,6 +889,10 @@ Windows Release rehearsal on loopback with Production configuration, simulated f
 
 ## Offline publication rehearsal (#427)
 
+The [Linux follow-up](#linux-offline-results) supplies the local execution evidence missing from the original Windows assessment below. The [hosting decision](#f1-readiness-decision-429) remains deferred.
+
+### Original Windows assessment
+
 **Defer the Linux F1 trial.** The available Windows x64 workstation had no installed WSL distribution or usable Docker, Podman or local Linux VM runner. The following Windows control establishes a comparison point for Linux. Linux execution, permissions, case-sensitive behavior and service capacity remain unverified. No public traffic, provisioning, paid fallback or deployment was used.
 
 ### Artifact and reproduction
@@ -929,6 +933,63 @@ Against #423 using decimal MB, the 91 responses totaled 1,198,679 bytes (about 0
 2. Retain the #423–#426 blockers. Only a separately approved service test could verify regional free capacity, real forwarding and TLS, durable locks, key custody, platform logging and metering, and first-request recovery after a genuine 20-minute idle unload without probes. Do not extrapolate a zero-cost deployment from the workstation.
 
 Prepared with OpenAI Codex.
+
+### Linux offline results
+
+The maintainer ran `Test-RCDS-Linux.sh` on Ubuntu x64 under WSL2 at 2026-12-29 11:59:20 UTC.
+The sanitized report records a clean checkout of [003cfaa](https://github.com/cdcavell/RCDS/commit/003cfaa08fb52d168c721269ae7153305a7c58f1).
+This confirms local Linux execution for that revision only. Later MVC views, tests and dependency locks changed by
+[`a96ce54`](https://github.com/cdcavell/RCDS/compare/003cfaa...a96ce54). Repeat the rehearsal on the proposed deployment revision before reconsideration.
+
+**Build and artifact.** SDK 10.0.405, .NET and ASP.NET Core 10.0.16, EF tools 10.0.16.
+Locked restore, Release build with warnings as errors, framework-dependent publish and site build passed.
+All 2,098 .NET tests passed with zero skips, and 185 site tests passed. An earlier default-watcher run at
+`2a22f71` failed 136 Web tests with file-watcher exhaustion. The harness used
+`DOTNET_USE_POLLING_FILE_WATCHER=1` for tests only. The original limit remains unresolved.
+
+The case-sensitive publish contained 138 files (143,341,782 bytes). The publish directory and DLL were read-only
+(`0500` and `0400`). Writable state used `0700` and the database used `0600`. SQLite passed integrity checks in WAL mode with seven migrations.
+
+| Artifact | SHA-256 from the report |
+| --- | --- |
+| Publish tree | `351ff4240c3904ba74843967ad1e748b91c01f79f2a523246f3f7c64e459e2c2` |
+| RCDS.Web.dll | `e656979ffb1f2b91e3948c642142d0f7cfcc8fff25405f85c78cfb197be4db97` |
+| Offline package | `cf1a7169df57a9f3f236b287812127d35ab48c164de2a8886cc4c145ca8de4d6` |
+
+**Parity and recovery.** A loopback HTTP proxy simulated HTTPS forwarding. The full run exercised all 31 MVC routes.
+Each launch passed liveness, readiness and exact replay for both RCDS-007 clock signs. Published HTTP replay sampled
+two shared fixtures out of 71. Chromium verified invalid input, linked focus and keyboard recovery.
+After five quiet seconds the harness recycled the process. It exercised dependency loss and restoration,
+confirmed that damaged runtime configuration prevented startup and restored the clean package.
+Database and encrypted key-ring hashes stayed stable across runs. This does not establish key recovery.
+
+Each cold measurement runs from launch through the first target response. Each warm sample comprises ten serial GETs.
+
+| Run | GETs | Expected errors | Cold ms | Warm min / median / max ms | Worker CPU s |
+| --- | ---: | --- | ---: | --- | ---: |
+| Full | 48 | None | 1025.9 | 3.69 / 4.36 / 12.94 | 2.40 |
+| Trial | 22 | 404 | 932.7 | 3.26 / 3.84 / 16.06 | 1.88 |
+| Restart | 21 | 404, 503 | 891.8 | 3.24 / 3.95 / 16.07 | 1.61 |
+| Rollback | 18 | 404 | 5782.4 | 6.56 / 6.79 / 34.34 | 7.52 |
+
+Rollback succeeded but took 5.78 seconds cold, compared with 1.18 seconds in the earlier run at `2a22f71`.
+The cause is unknown. Retain this observation for repeat testing.
+
+**Offline comparison with [#423](https://github.com/cdcavell/RCDS/issues/423).** Across 109 GETs the harness grouped all sampled worker CPU into one five-minute window.
+The daily comparison uses the same sample without extrapolation. Response bodies exclude protocol overhead.
+Storage includes 19,788 final log bytes and excludes staging and backups.
+
+| Measure | Observed | Reference | Nominal remaining |
+| --- | ---: | ---: | ---: |
+| Five-minute CPU seconds | 13.410 | 180 | 92.55% |
+| Daily CPU seconds | 13.410 | 3,600 | 99.63% |
+| Backend body bytes | 1,461,856 | 165,000,000 | 99.11% |
+| Peak worker RSS bytes | 193,232,896 | 1,024,000,000 | 81.13% |
+| Deployment and state bytes | 143,507,070 | 1,000,000,000 | 85.65% |
+
+Azure capacity, zero-cost eligibility, trusted ingress, TLS, platform idle eviction, storage durability,
+key custody and recovery remain unverified. No deployment occurred. The historical #429 assessment below
+predates this run. The maintainer's request for corrective work still stands. Harness and summary prepared with OpenAI Codex.
 
 ## Manual F1 trial and withdrawal (#428)
 
