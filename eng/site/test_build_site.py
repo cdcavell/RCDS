@@ -410,7 +410,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 36, 2026-12-29", self.html)
+        self.assertIn("Revision 37, 2026-12-30", self.html)
 
     def test_retired_proposals_are_separate_historical_summaries(self) -> None:
         home = (self.out / "index.html").read_text(encoding="utf-8")
@@ -2274,22 +2274,24 @@ class HomepageTests(unittest.TestCase):
             self.assertIn(f'href="https://github.com/cdcavell/RCDS/issues/{review}"', section)
             self.assertIn(f"docs/investigations/{record}.md", readme_section)
             self.assertIn(f"https://github.com/cdcavell/RCDS/issues/{review}", readme_section)
-        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 7)
-        self.assertEqual(readme_section.count("**Provisional draft outcome.**"), 7)
+        # RCDS-005 was accepted by the maintainer without independent review on 2026-12-30 (#21, #23).
+        self.assertEqual(section.count("<dt>Provisional draft outcome</dt>"), 6)
+        self.assertEqual(readme_section.count("**Provisional draft outcome.**"), 6)
+        self.assertIn("<dt>Outcome (accepted by the maintainer, not independently reviewed)</dt>", section)
+        self.assertIn("**Outcome (accepted by the maintainer, not independently reviewed).**", readme_section)
 
     def test_fifteen_minute_review_routes(self) -> None:
-        """Issue #146: four pinned routes near the top of the homepage and README, checked against the packet."""
+        """Issue #146: pinned routes (RCDS-005 withdrawn 2026-12-30) near the top of the homepage and README, checked against the packet."""
         repo = Path(__file__).resolve().parents[2]
         packet = (repo / "docs" / "alpha-5-review-packet.md").read_text(encoding="utf-8")
         readme = (repo / "README.md").read_text(encoding="utf-8")
         pinned = "https://github.com/cdcavell/RCDS/blob/22d081370aa14358bfd7f8542fbb06445638f960/docs/investigations/"
         routes = (("RCDS-001", "q4-exactly-one-guarded-solution", 122), ("RCDS-003", "p2-the-empty-algebra-is-initial", 104),
-                  ("RCDS-005", "p2-norm-preservation", 21), ("RCDS-006", "p2-finite-reduction-preserving-the-common-kernel", 89))
+                  ("RCDS-006", "p2-finite-reduction-preserving-the-common-kernel", 89))
         prerequisites = (("RCDS-001", "q1-the-final-chain-of-the-stream-functor"),
                          ("RCDS-001", "q2-chain-maps-and-causal-stream-functions"),
                          ("RCDS-001", "q3-the-initial-value-from-a-fixed-letter"),
                          ("RCDS-003", "p1-the-product-functor-is-an-endofunctor"),
-                         ("RCDS-005", "p1-square-summability"),
                          ("RCDS-006", "p1-product-linearity-and-joint-injectivity"))
         start = self.html.index('id="review-in-15-minutes"')
         self.assertLess(start, self.html.index('id="start-here"'))
@@ -4164,7 +4166,7 @@ class Rcds011Phase0Tests(unittest.TestCase):
                       (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         assert_internal_links_resolve(self, self.out, page)
         outreach = (self.repo / "docs/_reviewer-outreach/README.md").read_text(encoding="utf-8")
-        self.assertIn("thirteen open underlying review issues", outreach)
+        self.assertIn("twelve open underlying review issues", outreach)
         self.assertIn("issues/276", outreach)
         for name in ("invitations.md", "engagement-log.md"):
             self.assertIn("#276", (self.repo / "docs/_reviewer-outreach" / name).read_text(encoding="utf-8"))

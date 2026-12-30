@@ -1,5 +1,7 @@
 # RCDS-005 independent mathematical review packet
 
+> **Historical since 2026-12-30.** No independent review was received, and the maintainer [accepted the RCDS-005 results without one](investigations/RCDS-005.md#maintainer-decision-acceptance-without-independent-review-2026-12-30). [Issue #21](https://github.com/cdcavell/RCDS/issues/21) is closed as not planned and RCDS-005 no longer asks for reviewers. The invitation and instructions below are kept as they were published.
+
 > **Invitation:** review one bounded part of the even/odd splitting argument, not the entire research programme. Positive, negative, corrected and inconclusive outcomes are equally welcome. This is an invitation for technically informed independent human review, not a claim of peer review or validation.
 
 ## Exact snapshot
