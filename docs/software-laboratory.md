@@ -863,6 +863,73 @@ The saved subscription budget named `RCDS-Monthly-Budget` is **USD 1 annually**,
 
 Prepared with OpenAI Codex. This assessment supplies evidence for #421 and leaves the trial decision to #429.
 
+## Linux F1 ingress decision (#518)
+
+**Keep ingress closed.** On 2026-12-30 the maintainer approved Azure Linux F1 deployment.
+West Central US remains preferred under [#516](#west-central-us-eligibility-review-516).
+Approval settles the permission question for that target. The exclusive proxy path,
+[durable storage](#sqlite-storage-decision-517) and USD 10 all-in monthly ceiling remain unverified.
+No Azure resource was created or probed. Continue local MVC and carry these blockers to
+[#524](https://github.com/cdcavell/RCDS/issues/524). The earlier #424 and #429 entries retain their historical context.
+
+### Documented path and required trust
+
+Microsoft references rechecked 2026-12-30. The arrows describe logical boundaries.
+The number of internal platform hops and the worker's immediate peer remain unknown.
+
+```text
+Client -> default app endpoint -> App Service front end (external TLS terminates)
+                                      |
+                                      v
+                            worker -> MVC peer check -> forwarding -> HTTPS / limiter
+Other local or direct path ---------^  must be excluded independently
+Operator -> SCM / Kudu endpoint        separate access rules
+Private endpoint, if introduced        separate network path outside this design
+```
+
+* [Detect HTTPS session](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore)
+  describes forwarding the original scheme and client. [End-to-end TLS encryption](https://learn.microsoft.com/en-us/azure/app-service/overview-tls)
+  distinguishes public TLS from the default unencrypted worker leg. Do not assume end-to-end TLS on F1.
+* [Forward the scheme for Linux and non-IIS reverse proxies](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-10.0)
+  gives no universal App Service peer address. No reviewed source establishes exclusive use of one stable
+  peer, replacement of caller headers or exactly one forwarded value per field for this plan.
+* [Access restrictions, site access and advanced tools](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions)
+  distinguish the app and SCM rule sets. Private endpoint traffic would require separate controls.
+  Filtering public clients alone cannot establish the identity of a worker-side caller.
+
+### Local controls and counterexample
+
+[SingleProxyTests](../tests/RCDS.Web.Tests/SingleProxyTests.cs) runs an HTTP proxy and the MVC worker
+on separate ephemeral IPv4 loopback sockets. The proxy sends a fixed Laboratory query with a fixed
+authority and synthetic client, discards caller headers and selects the simulated external scheme
+by test route. Redirect following and system proxies are disabled. No external TLS connection is made.
+
+| Control | Observed result |
+| --- | --- |
+| Forged client, host and HTTPS assertions on the plain route | One 307 to the expected HTTPS authority with the complete query. The secure route returned 200 without another redirect. |
+| One permit, then a different forged address | 429. A direct check with the proxy's synthetic client also returned 429, confirming the charged identity. |
+| Direct caller with the same socket address as the proxy, claiming another client | **200**. This is a failed isolation scenario. The worker cannot tell which process supplied a well-formed pair from the trusted address. |
+| TestServer controls with injected peers | Unknown peer returned 403. Either missing field, identical repeated fields, comma lists, invalid host or forwarded host/prefix returned 400 without a redirect. |
+| Additional TestServer controls | Secure and HttpOnly host cookie, HSTS, client separation and same-client port changes passed. Unsafe profiles and unconfigured Production trust still failed startup. |
+
+### Operator checks before admitting traffic
+
+1. Retain the [one-hop settings](#candidate-configuration-for-one-verified-hop) below only if the operator
+   can prove an exclusive immediate peer. Require one exact DNS authority, HTTPS Only, one explicit peer,
+   symmetric For and Proto, limit one and a single forwarding pass. Never substitute loopback, a broad
+   network, automatic forwarding or an observed public IP for verified trust.
+2. Before delivering the app, require documented isolation of worker and administrative paths, default
+   denial for app and SCM, and a tested withdrawal route. If unavailable on the chosen offer, stop.
+   Do not enable public access for discovery or add a paid proxy.
+3. Only after the other hosting gates pass, use restricted operator traffic to confirm the transport peer
+   before middleware, address family and header counts across restart and replacement. Compare effective
+   scheme and client with two controlled callers. Require stripping and replacement of supplied values.
+   A forged identity must never change the charged client. Deny direct routes independently.
+4. Verify external HTTP upgrades once to the canonical HTTPS query without looping, cookies remain secure,
+   and rate limits separate clients. Record whether the platform or MVC issued the redirect. Retain only
+   sanitized outcomes. Stop on peer drift, extra hops, header ambiguity, any bypass or missing evidence.
+   No production trust settings changed. Prepared with OpenAI Codex.
+
 ## Single-proxy rehearsal (#424)
 
 **Keep the profile off in Azure.** The #423 quota blocker remains. Microsoft's [Detect HTTPS session](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore) describes TLS termination before the Linux app and the use of X-Forwarded-For and X-Forwarded-Proto. The ASP.NET Core 10 guidance on [forwarding the scheme for Linux](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-10.0) confirms there is no universal App Service proxy address or CIDR. Neither source establishes an exclusive, stable peer or the exact forwarding chain for this subscription. Do not infer trust from an inbound site address, an outbound IP list, one observed connection or a private network range.
