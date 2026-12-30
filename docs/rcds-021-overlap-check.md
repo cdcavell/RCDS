@@ -2,7 +2,7 @@
 
 Phase 0A, 2026-12-30, for [#534](https://github.com/cdcavell/RCDS/issues/534) under [#533](https://github.com/cdcavell/RCDS/issues/533). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target. Evidence is pinned to `main` at [`093696f`](https://github.com/cdcavell/RCDS/tree/093696f6cc8448001d7e5ff7d76dc7aaf3624b9a).
 
-**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The model is well typed and needs no surrounding space. The candidate L21 has a complete answer by hand: it holds with 6 or 7 vertices and fails with 8, in exactly one case, when the marked vertex has degree 6. The proof is short bookkeeping with degrees and one separation argument. The form of the question is already in RCDS-012 and the RCDS-006 and RCDS-013 expansions, and no material gap is left for more hand controls or a source audit.
+**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The model is well typed and needs no surrounding space. The candidate L21 has a complete answer by hand: it holds with 6 or 7 vertices and fails with 8, with degree 6 the only degree at which equal readings can have unequal next-reading sets. The proof is short bookkeeping with degrees and one separation argument. The form of the question is already in RCDS-012 and the RCDS-006 and RCDS-013 expansions, and no material gap is left for more hand controls or a source audit.
 
 ## Frozen model and candidate
 
@@ -40,7 +40,7 @@ Everything is a finite set of vertices and a list of triples. There is no pictur
 
 **No surrounding space.** Each definition above mentions only membership, equality and counting. A drawing could illustrate a complex but would supply nothing. Not needing an outside is a property of these definitions. It does not show that anything physical has no outside.
 
-**Three meanings of “no boundary”.** They are independent of one another.
+**Three distinct notions.** Do not infer one merely from another.
 
 - *The surface has no boundary:* every edge is in two triangles.
 - *The star has a boundary:* the link cycle, where the reading stops. The surface continues past it.
@@ -48,7 +48,13 @@ Everything is a finite set of vertices and a list of triples. There is no pictur
 
 ## Typing check
 
-**The sphere condition can be used as a count.** For a connected closed surface, a mod 2 combination of triangles with no boundary edge is either empty or all the triangles, since triangles can be reached from each other across edges. So the mod 2 Betti numbers in degrees 0 and 2 are both 1, and with the count equal to 2 the one in degree 1 is 0. In plain words, every closed cycle of edges is the mod 2 boundary of some set of triangles. This is the only topological fact used below. That the count 2 means “homeomorphic to the sphere” is the standard classification of surfaces, *cited here without a checked source*. The arguments do not use it.
+**The sphere condition can be used as a count.** Write $n$, $e$ and $f$ for the numbers of vertices, edges and triangles. For a subset of triangles, define its mod 2 boundary as the edges incident to an odd number of selected triangles. Every vertex has even degree in this boundary, because each selected triangle contributes two incident edges at each of its vertices, counted modulo two.
+
+Triangles are connected by chains across shared edges: triangles at a vertex form a cyclic sequence by the link condition, and the connected edge graph joins these sequences. Consequently a subset with empty mod 2 boundary is either empty or all the triangles: membership must agree across every shared edge. Two subsets have the same boundary exactly when their symmetric difference has empty boundary, so there are exactly $2^{f-1}$ distinct boundaries.
+
+There can be at most $2^{e-n+1}$ edge subsets having even degree at every vertex. Indeed, take a spanning tree of the connected edge graph (grow it from one vertex by adding an edge to a new vertex until all vertices are reached). It has $n-1$ edges. Two even-degree subsets agreeing off the tree have an even-degree symmetric difference supported on the tree, which must be empty: a nonempty set of tree edges has a vertex incident to exactly one of them. Thus the choices off the tree determine such subsets. Since $n-e+f=2$, the two counts agree. Every even-degree edge subset, including each simple cycle of edges, is therefore the mod 2 boundary of some triangle subset. Also, counting triangle-edge incidences gives $3f=2e$, hence $e=3n-6$.
+
+This is an intrinsic counting argument; it uses no metric, embedding, ambient space, classification theorem or topological separation theorem. The identification of the entire connected closed count-2 class with the sphere homeomorphism type is a standard surface-classification statement and remains an unchecked source lead, not a checked citation. The argument applies directly to the declared count-2 class and hence to its sphere instances; for the specific witnesses below the sphere type is also apparent from their intrinsic two-disk constructions.
 
 **A flip stays in the class.** Let $ab$ be flipped to $cd$. The four outer edges $ac$, $ad$, $bc$, $bd$ each lose one triangle and gain one. The new edge $cd$ is in exactly the two new triangles. In the link of $a$, the path $c,b,d$ becomes the edge $cd$, and likewise at $b$. This leaves a cycle, because $\deg a=3$ would make $cd$ an edge already. In the link of $c$, the edge $ab$ becomes the path $a,d,b$, where $d$ is new because $cd$ was not an edge; likewise at $d$. The path $a,c,b$ keeps the graph connected. The numbers of vertices, edges and triangles are unchanged.
 
@@ -68,7 +74,7 @@ So $S(K,v)\subseteq\{k-1,k,k+1\}$, and the question is which of the three occur.
 
 **Separation.** Let $C$ be a cycle $x,p,r$ of three edges, and let $D$ be a set of triangles with mod 2 boundary $C$. At a vertex not on $C$, either all triangles are in $D$ or none is. Two such vertices joined by an edge share a triangle, so they have the same status. Around $x$, the status switches exactly at the edges $xp$ and $xr$. Two consequences follow.
 
-- **(S1)** If $p,q,r,s$ are neighbors of $x$ in this cyclic order, then $pr$ and $qs$ are not both edges.
+- **(S1)** If $p,q,r,s$ are neighbors of $x$ in this cyclic order, then $pr$ and $qs$ are not both edges. Suppose $pr$ exists. In the link cycle of $x$, the switches across $xp$ and $xr$ split the incident triangles into two runs, with opposite membership in $D$. The vertices $q$ and $s$ lie in different runs, and neither is on $C$. Each has all incident triangles of one status, so their statuses differ. An edge $qs$ would give a common incident triangle and force those statuses to agree, a contradiction.
 - **(S2)** If $\deg x\ge4$, some edge at $x$ has a legal flip. Take consecutive neighbors $u_1,u_2,u_3,u_4$. The flip of $xu_2$ is blocked only by $u_1u_3$, and that of $xu_3$ only by $u_2u_4$. By S1 not both are edges.
 
 **Closing up.** If a nonempty set of triangles contains both triangles on each of its edges, it is all of $K$. This is again connectedness.
@@ -112,7 +118,7 @@ So L21 holds for $n=6$ and $n=7$ and fails for $n=8$. The middle row of the firs
 
 ## One witness: eight vertices, degree six
 
-Both complexes use the vertices $v,w,1,2,3,4,5,6$. In both, the six triangles at $v$ are $v12$, $v23$, $v34$, $v45$, $v56$, $v61$, so the readings are not only equivalent but literally the same.
+Both complexes use the vertices $v,w,1,2,3,4,5,6$. In both, the six triangles at $v$ are $v12$, $v23$, $v34$, $v45$, $v56$, $v61$, so the readings are not only equivalent but literally the same. Intrinsically, the star at $v$ is a disk with hexagonal boundary. The complementary disk in $L$ is the cone from $w$ over the same cycle. In $K$ it is the cone from $w$ over $1,3,5$, with the three triangles $123$, $345$, $561$ attached along its three boundary edges, yielding the same hexagonal boundary. Each complex is the double of a disk up to homeomorphism (two disks glued along their boundary), i.e. an abstract sphere, without requiring any enclosing space.
 
 | | $K$ (capped) | $L$ (open) |
 | --- | --- | --- |
@@ -167,7 +173,7 @@ The remaining flips of $K$, at $w$, are blocked by the edges $13$, $35$, $51$. A
 | Item | Status |
 | --- | --- |
 | Typing, reversal, renaming | Elementary consequences, *derived from local definitions* |
-| S1, S2 and the three-row result | *Derived from local definitions*, with standard mod 2 counting. A planning argument, not a reproduction or a discharged proof obligation |
+| S1, S2 and the three-row result | *Derived from local definitions*: the explicit finite subset-counting and separation arguments above use only the declared incidence, cycle and count conditions and elementary counting/logic; no surface-classification result is used. A planning argument, not a reproduction or a discharged proof obligation |
 | The witness | Counterexample to L21 at $n=8$, checked by hand |
 | Attribution | Unresolved. Flips of triangulated surfaces, degree changes under flips, and the compatibility of an equivalence with a transition relation (known under names such as lumpability and bisimulation) are expected to be familiar topics. That is an expectation, not a checked attribution |
 | Sources | None searched or opened |
@@ -176,7 +182,7 @@ The remaining flips of $K$, at $w$, are blocked by the edges $13$, $35$, $51$. A
 #533 and #534 name an elementary answer as a reason to stop. The difference found is real and survives isomorphism, but nothing is left to investigate in the frozen model.
 
 - **The question is fully answered.** Every pair of $n$ and $k$ in the class is settled, one of them by a counterexample.
-- **The reason is simple.** A closed star reaches one step from $v$. Whether the degree can rise depends on triangles one step further out. For small degree the sphere has no room to hide them.
+- **The reason is structural.** A closed star reaches one step from $v$. Whether the degree can rise depends on the other triangles incident to its link edges. For $k$ at most 5, if there are any nonneighbors at all, the closure and separation conditions force at least one open link edge; they do not reveal the complete unseen configuration.
 - **Hand controls (#535).** They would repeat cases already covered by the general argument or by the witness.
 - **Source check (#536).** It could supply credit for known arguments. No open source question affects the answer.
 
@@ -192,7 +198,7 @@ Revise/defer needs a precise unresolved gap, and none was found. C0 would record
 - **Determines its observational horizons: only given the reading.** Once the closed star is chosen as the reading, the triangles fix what it contains and which complexes look the same. The choice itself was supplied.
 - **Does a local view settle its own possible next views? Not always.** It does for 6 and 7 vertices. With 8 vertices, two surfaces can look the same from the mark and allow different next views.
 
-So the model shows no self-determination in the stronger sense of a structure producing its own rule or its own outcome. It says nothing about physical space, time, cosmology or consciousness.
+So the model does not establish self-determination in the stronger sense of a structure producing its own rule, access convention or outcome. The rule and access convention are supplied here; this is not a general impossibility result. It says nothing about physical space, time, cosmology or consciousness.
 
 ## Review priority and next step
 
@@ -211,3 +217,5 @@ These reviews come before optional RCDS-021 work. A correction to any record in 
 If the maintainer accepts C0, the next step is the closeout [#537](https://github.com/cdcavell/RCDS/issues/537) on separate instruction, with [#535](https://github.com/cdcavell/RCDS/issues/535) and [#536](https://github.com/cdcavell/RCDS/issues/536) left unstarted. Whether RCDS-021 is then retired unregistered is a separate decision. This note enacts neither, and it changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+
+**PR #538 review clarification (OpenAI ChatGPT, AI-assisted; not independent human review).** The original conclusions and proposed C0 disposition are unchanged. The count argument now explicitly derives the cycle-boundary property without relying on an unchecked homology or separation theorem, the S1 contradiction is spelled out, the witnesses' intrinsic disk decompositions are recorded, and the scope of the self-determination claim is clarified. No additional research model, controls, code or computation was introduced.
