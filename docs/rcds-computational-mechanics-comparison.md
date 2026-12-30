@@ -9,11 +9,11 @@
 ## Result in brief
 
 - **The papers give a precise answer to a narrower question.** Given the probability law of a stationary process, they say which differences between pasts matter for predicting the future, and what is the least information that keeps them. They do not say where the law, the time order or the observations come from.
-- **Horizons.** The first two papers use the whole past. The third uses past and future lightcones, built from a supplied lattice, time index and propagation speed. None derives an observer's horizon.
+- **Horizons.** The first two papers use the whole past (and EMC uses the whole future for retrodiction). The third uses past and future lightcones, built from a supplied lattice, time index and propagation speed. None derives an observer's horizon.
 - **Transformation.** A process moves between causal states. The set of states and the transition probabilities stay fixed. None of the three constructions changes its own rule or topology.
 - **Recovery.** Causal states keep what matters for prediction and discard the rest of the past. The information measures count bits. They do not say that a particular past event can be recovered.
 - **Match with RCDS.** The only exact match is the form of the test already recorded by the [synthesis](https://github.com/cdcavell/RCDS/blob/6b06a07c1ed615e3903ae697fffb1435168dc764/docs/rcds-observation-and-transformation-synthesis.md?plain=1#L1015-L1024): equal data must force equal values. The other connections are partial, incompatible or unresolved. No formal bridge was found.
-- **One open item is affected.** RCDS-013 Phase E4 left open the least item that a history-dependent rule must store. The papers answer a question of that kind for stationary processes with probabilities. The answer does not transfer as it stands, but it is a reason not to treat the open item as unexplored.
+- **One open item is affected.** RCDS-013 Phase E4 left open the least item that a history-dependent rule must store. SC answers a related stochastic prediction question and explicitly points to non-stochastic finite-automaton minimality and Nerode equivalence in Appendix G.4 (p. 23). Neither result is transferred to the Phase E4 rule; its existing C0 disposition is unchanged.
 - **Recommendation of the drafting assistant:** close as a documented overlap with a mixed result (option A).
 
 ## Authority, timing and priority
@@ -70,7 +70,7 @@ These words organize this comparison. They are not new definitions for any recor
 | Rule | The process law, or a cellular automaton rule | Only 012 (transitions) and 013 (admissibility and update) have one |
 | Event | The next symbol | 013: a token. 012: a realized successor |
 | Transition | From one causal state to another on a symbol | 012: a labeled transition. 013: an update of the order |
-| Allowed possibility | A continuation with positive probability | An admissible successor or token, without probability |
+| Allowed possibility | A finite continuation with positive conditional probability in the stochastic models | An admissible successor or token, without probability |
 | Realized outcome | The symbol that occurs; sampled, not explained | Supplied |
 | Retained trace | What the state keeps of the past | 013: relations that survive, or a stored item in **X** |
 | Exact reconstruction | Not the aim; see [recovery](#axis-3-recoverable-information) | Equal data force an equal target |
@@ -86,13 +86,13 @@ All three were read by the drafting assistant on 2026-12-30 as arXiv PDFs. Page 
 
 | Source | Version | Passages used |
 | --- | --- | --- |
-| **SC.** Shalizi and Crutchfield [@shalizi2001computational] | [arXiv:cond-mat/9907176v2](https://arxiv.org/abs/cond-mat/9907176v2) | §II.E, p. 5; §III.A–B, Defs. 1–2, pp. 6–7; Def. 4, p. 8; §IV.A, Def. 5, Lemmas 2–3, pp. 9–10; §IV.B, Def. 8, Lemmas 4–6, pp. 11–12; Def. 10, p. 12; Thm. 1, Cor. 1, p. 13; Lemma 7, p. 14; Thms. 2–3, p. 15; Def. 13, Thm. 5, p. 16; §VII.B, pp. 18–19; Eq. (A12), p. 20 |
+| **SC.** Shalizi and Crutchfield [@shalizi2001computational] | [arXiv:cond-mat/9907176v2](https://arxiv.org/abs/cond-mat/9907176v2) | §II.E, p. 5; §III.A–B, Defs. 1–2, pp. 6–7; Def. 4, p. 8; §IV.A, Def. 5, Lemmas 2–3, pp. 9–10; §IV.B, Def. 8, Lemmas 4–6, pp. 11–12; Def. 10, p. 12; Thm. 1, Cor. 1, p. 13; Lemma 7, p. 14; Thms. 2–3, p. 15; Def. 13, Thm. 5, p. 16; §VII.B, pp. 18–19; Eq. (A12), p. 20; Appendix G.4, p. 23 (added in PR review) |
 | **EMC.** Ellison, Mahoney and Crutchfield [@ellison2009prediction] | [arXiv:0905.3587v1](https://arxiv.org/abs/0905.3587v1) | Eqs. (1)–(5), p. 2; retrodiction, Props. 1–2, p. 3; Thm. 1, Prop. 3, bidirectional machine, p. 4; Props. 6–7, p. 5; irreversibility and crypticity, Eqs. (15)–(18), Prop. 8, Thm. 2, p. 6; examples, pp. 10–14 |
 | **RC.** Rupe and Crutchfield [@rupe2018local] | [arXiv:1801.00515v1](https://arxiv.org/abs/1801.00515v1) | §I, p. 2; §II.A–C, Eqs. (1)–(4), pp. 4–6; §III.A.3, Eqs. (10)–(11), pp. 10–11; §III.B, p. 11; §V, p. 22; §VI, pp. 22–23 |
 
 **Optional companion not used.** *Time's Barbed Arrow* was allowed only to settle an ambiguity about crypticity or irreversibility. EMC defines both explicitly, and the one tension about crypticity is settled by its own Theorem 2. The companion's file was downloaded, but nothing beyond its title page and abstract was read and nothing here rests on it.
 
-**Scope.** No literature search was made. Three named papers were read at the passages above. Works that they cite were not opened. Nothing here says whether a question is open in the literature.
+**Scope.** No general literature survey was made. Three named papers were read at the passages above; the PR review also checked SC Appendix G.4 in the author manuscript marked arXiv v2, hosted at [Caltech](https://www.its.caltech.edu/~theory/compmech.pdf). The additional references in that appendix were not audited. Nothing here says whether a question is open in the literature.
 
 ### What each construction establishes
 
@@ -105,6 +105,7 @@ Everything in this table is a statement of the source. The classification *estab
 | Sufficiency | Causal states predict as well as the whole past (SC Thm. 1 and Cor. 1, p. 13) | As above; the exact law is known |
 | Minimality and uniqueness | Any equally predictive partition refines the causal states, except on a set of probability zero (SC Lemma 7, p. 14). Causal states have the least statistical complexity and are unique up to such sets (SC Thms. 2–3, p. 15) | Prediction of futures of all lengths; entropies must be finite where they are compared |
 | Reconstruction | Any procedure that produces the states and transitions from the process law or an approximation of it (SC Def. 10, p. 12) | Reconstructs the predictive model, not the realized past |
+| Non-stochastic correspondence (context, not an imported theorem) | SC Appendix G.4, p. 23, explicitly relates probability-stripped epsilon-machines to formal-language automata and notes established analogues of minimality and uniqueness for finite-state regular languages, including Nerode equivalence | The formal-language analogy alone supplies neither a particular RCDS language nor a verified correspondence preserving observations, allowed continuations and rule updates |
 | Forward and reverse states | Retrodictive states group futures that give the same conditional distribution of pasts (EMC p. 3) | A stationary process |
 | Excess entropy $\mathbf E$ | Mutual information between past and future (SC Def. 13, p. 16), equal to that between forward and reverse states (EMC Thm. 1, p. 4) | As above |
 | Statistical complexity $C_\mu$ | Entropy of the causal states (SC Defs. 4 and 12, pp. 8 and 15). $\mathbf E\le C_\mu$ (SC Thm. 5, p. 16) | As above |
@@ -135,7 +136,7 @@ Everything in this table is a statement of the source. The classification *estab
 
 **Four differences to keep apart.**
 
-1. *Equal distributions and equal possibilities.* Causal states need equal probabilities. SH1 **X** needs equal sets of allowed continuations. Two pasts can allow the same continuations with different probabilities.
+1. *Equal distributions and equal possibilities.* Causal states need equal probabilities. SH1 **X** needs equal sets of finite feasible continuations. Two pasts can have the same positive-probability finite continuations with different probabilities. Individual infinite sequences can have probability zero even when their finite prefixes have positive probability.
 2. *Equal readings, equal states and isomorphic structures.* A causal state is a class of equal predictions. In 011, equal views do not make two graphs isomorphic.
 3. *Moving between states and changing the rule.* A move between causal states leaves all states and probabilities as they were.
 4. *A model of the data and the system behind it.* SC notes that internal states can be elaborated freely while the observed process stays the same (p. 15). The causal states are the least predictive choice, not a proof of what the mechanism is.
@@ -205,13 +206,13 @@ These were noticed in the arXiv versions while reading. The published versions w
 
 ### Connections and their category
 
-Categories follow #513. *Exact* is limited to the stated scope. Every row depends on the open reviews named in it and stays provisional. In every row, items of the papers are established results or definitions of their authors, the RCDS items keep the class given in their own records, and the correspondence is *interpretation*.
+Categories follow #513. *Exact* is limited to the stated scope. Every row stays provisional; existing review dependencies are indicated where applicable. Rows marked None are outside the named review scopes and are not independently validated. In every row, items of the papers are established results or definitions of their authors, the RCDS items keep the class given in their own records, and the correspondence is *interpretation*.
 
 | Row | Proposed connection | Category | Why, and what is assumed | Evidence | Review |
 | --- | --- | --- | --- | --- | --- |
 | CM1 | Causal states use the test “equal data force equal values” | **Exact within declared scope: form only** | Data: a statistic of the past. Target: the distribution of futures. A statistic is sufficient when it refines that target, up to probability zero. This is the shared test again, so it is **not a bridge** | SC Def. 5 p. 9, Lemma 7 p. 14; [T1](https://github.com/cdcavell/RCDS/blob/6b06a07c1ed615e3903ae697fffb1435168dc764/docs/rcds-observation-and-transformation-synthesis.md?plain=1#L970-L989), [013 D7](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L51) | #89 A, #276 B, #312 B; D7 in #315 D only as implemented |
-| CM2 | SH1 is the causal-state condition | **Partial** | SH1 asks whether the current order separates pasts with different sets of allowed continuations. SC uses distributions over infinite futures and a stationary law. Equal distributions are the stronger demand | SC Def. 5 p. 9; [SH1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L797-L807) **X** | None |
-| CM3 | Causal states give the least item that a history-dependent rule must store | **Partial** | SC solves a problem of this kind: the coarsest summary that predicts everything. The rules of Phase E4 have no probabilities, are not stationary and stop after finitely many steps. A transfer would need a version for sets of possibilities, which no source here supplies | SC Thm. 2 with Remark 3 p. 15; [SH3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L822-L831), [open item](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L964) **X** | None |
+| CM2 | SH1 is the causal-state condition | **Partial** | SH1 asks whether the current order separates pasts with different sets of allowed continuations. SC uses distributions over futures and a stationary law. Equal distributions imply equal positive-probability finite-word supports under that law; the converse need not hold | SC Def. 5 p. 9; [SH1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L797-L807) **X** | None |
+| CM3 | Causal states give the least item that a history-dependent rule must store | **Partial** | SC solves a problem of this kind: the coarsest summary that predicts everything. The rules of Phase E4 have no probabilities, are not stationary and stop after finitely many steps. SC Appendix G.4 expressly identifies the non-stochastic finite-automaton analogue. Applying it would still require a declared language, a continuation equivalence and a verified correspondence to the rule and allowed starts; no such correspondence is established here | SC Thm. 2 with Remark 3 p. 15; Appendix G.4 p. 23; [SH3](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L822-L831), [open item](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L964) **X** | None |
 | CM4 | The least sufficient datum of 012 is a minimal sufficient statistic | **Partial** | Both are fixed by every sufficient datum. 012 has a yes-or-no target, no probability and one supplied successor. Its datum is the answer itself, relative to the baseline | SC Lemma 7 and Thm. 2 pp. 14–15; [criterion (L), 2](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L303-L307) | #312 C |
 | CM5 | State and event fix the next state | **Partial** | True in SC for causal states and symbols, and in 013 for orders and tokens. The first is a lemma about a law, the second is how the update is defined. In 012 the label does not fix the successor | SC Lemma 5 p. 11; [013 D4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L38-L42); [012 K1](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L79) | #315 D as implemented; #312 B |
 | CM6 | What may happen does not say what does | **Partial** | SC gives probabilities, 012 and 013 give sets. In each the actual outcome is supplied. 012 already notes that a probability law would not fix the outcome when both target values have positive probability | SC Def. 8 p. 11; [012 note](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-012-preliminary-definitions.md?plain=1#L89); [013 D6](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-preliminary-definitions.md?plain=1#L49) | #312 B; #315 D as implemented |
@@ -230,7 +231,7 @@ Categories follow #513. *Exact* is limited to the stated scope. Every row depend
 
 ### Answer to the question
 
-**In precise terms.** Let a stationary process with a known law be given. Its causal states are then the coarsest partition of pasts, up to probability zero, that keeps the conditional distribution of all futures. They evolve by transitions in which the current state and the next symbol fix the next state. The mutual information between past and future is at most the entropy of these states. Under added lattice, time and finite-speed assumptions, the same construction works with lightcones. None of this derives the law, the index order, the observation or the realized symbol, and none gives exact recovery of a history.
+**In precise terms.** Let a stationary process with a known law be given. Its causal states are then the coarsest partition of pasts, up to probability zero, that keeps the conditional distribution of all futures. They evolve by transitions in which the current state and the next symbol fix the next state. The mutual information between past and future is at most the entropy of these states. Under added lattice, time and finite-speed assumptions, the same construction works with lightcones. None of this derives the law, the index order, the observation or the realized symbol, and none guarantees exact recovery of individual histories in general.
 
 | Part of the question | Unified by the papers | Conditional | Unsupported | Supplied, not derived |
 | --- | --- | --- | --- | --- |
@@ -252,9 +253,9 @@ So the papers join prediction, memory and change of state. They do not show that
 | G9, a reading for 012 | No. None is declared, and the papers do not supply one |
 | G1, G8, G10 | Already closed by the synthesis; nothing changes |
 | G2, T13 | Only as in CM14 |
-| [Open item of Phase E4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L964) **X**, the least stored item | A close relative is answered for stationary processes (CM3). The version for sets of possibilities is not treated at the passages used. Phase E4 already names the Myhill–Nerode theorem as an unopened lead |
+| [Open item of Phase E4](https://github.com/cdcavell/RCDS/blob/7a25655db3513ac49aabce4323bdefd9017d2b5e/docs/rcds-013-expansion-preliminary-definitions.md?plain=1#L964) **X**, the least stored item | A close relative is answered for stationary processes (CM3). SC Appendix G.4, p. 23, also identifies the formal-language analogue (Nerode equivalence). Phase E4 already names the Myhill–Nerode theorem as an unopened lead; its original theorem references and applicability to the declared rule have not been audited |
 
-**Does a distinct question survive?** None is proposed. The nearest is the least stored item of CM3. It belongs to an expansion closed at C0, it is likely to be standard, and the lead that would show this lies outside the fixed sources. A difference in wording between RCDS and these papers is not evidence of novelty.
+**Does a distinct question survive?** None is proposed. The nearest is the least stored item of CM3. It belongs to an expansion closed at C0. SC explicitly identifies an existing non-stochastic analogue; the underlying automata literature and its applicability to Phase E4 remain unaudited. A difference in wording between RCDS and these papers is not evidence of novelty.
 
 ### Reviews that would change this comparison
 
@@ -269,6 +270,8 @@ So the papers join prediction, memory and change of state. They do not show that
 The [recheck rule of the synthesis](https://github.com/cdcavell/RCDS/blob/6b06a07c1ed615e3903ae697fffb1435168dc764/docs/rcds-observation-and-transformation-synthesis.md?plain=1#L1090-L1104) applies: correct the affected rows in a dated entry and keep the old text visible. A review that confirms one statement does not confirm a comparison built on it.
 
 ### Decision packet for the maintainer
+
+The following is the decision packet as offered before the PR-review check of SC Appendix G.4. The additional source clarification above strengthens the overlap rationale; it does not change the selected disposition or authorize work on the unselected option.
 
 | Option | What it would mean | For | Against |
 | --- | --- | --- | --- |
@@ -317,3 +320,5 @@ Closing records that the comparison was made. It does not validate any statement
 - 2026-12-30: First version, for #513, at the maintainer's instruction. Prepared with AI assistance (Anthropic Claude, Claude Code), including the reading of the sources. The text of #513 was drafted with OpenAI ChatGPT. This is not independent human review.
 
 - 2026-12-30: Recorded the maintainer's choice of option A. Prepared with AI assistance (Anthropic Claude, Claude Code). The decision is the maintainer's; it is not independent review.
+
+- 2026-12-30: PR #531 review clarification with OpenAI ChatGPT at the maintainer's request. Checked SC Appendix G.4 (preprint p. 23, author manuscript marked arXiv v2), which directly identifies the previously omitted non-stochastic automaton analogy. The previous draft stated that no checked source supplied a version for sets of possibilities; the revised text distinguishes this source-level analogy from an unestablished transfer to RCDS. Also clarified finite-word support, the scope of history recovery and review dependencies. Option A, all classifications, investigation dispositions and existing review gates remain unchanged. This is AI-assisted documentary checking, not independent human review or a new proof.
