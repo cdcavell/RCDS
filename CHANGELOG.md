@@ -20,6 +20,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Require explicit database-free settings for the restricted MVC Laboratory trial (#517).
+  The full local app retains its SQLite default. Existing account and audit records are untouched.
+  Prepared with OpenAI Codex.
+
 - Exercised the MVC forwarding boundary with a loopback proxy and documented [why the worker must exclude direct callers](docs/software-laboratory.md#linux-f1-ingress-decision-518) (#518). Prepared with OpenAI Codex.
 
 - Added a live SQLite backup and restore regression test and recorded the [Linux F1 storage decision](docs/software-laboratory.md#sqlite-storage-decision-517). Durable local locking remains unverified (#517). Prepared with OpenAI Codex.
