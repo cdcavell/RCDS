@@ -43,7 +43,7 @@ The definitions of complex, link, degree, legal flip, rooted state, reading and 
 | 7 | 21 | 15 | 21, every pair |
 | 8 | 28 | 18 | 24, all but four pairs |
 
-So a torus has no six-vertex member in this class. At fixed $n$, genus and edge count always change together. **No comparison in this model can separate an effect of genus from an effect of edge density.**
+So a torus has no six-vertex member in this class. At fixed $n$, genus and edge count always change together. **This matched comparison cannot isolate an effect of genus independently of edge count or density. This count constraint does not say that edge count alone fixes flip eligibility or next readings.**
 
 ## Input ledger
 
@@ -80,7 +80,7 @@ Five things stay separate:
 
 That the class is preserved is a property of the supplied rule. It is not a law that the surface gives itself.
 
-**Contractible or not, from inside.** Whether a cycle of edges is the mod 2 boundary of a set of triangles is a question about the triangle list alone. On the sphere class every cycle is such a boundary; this is the counting step behind [separation S1](rcds-021-overlap-check.md#screen-of-l21). On a torus S1 cannot be assumed, and [it fails below](#where-the-separation-argument-fails).
+**Mod 2 boundary or not, from inside.** Whether a cycle of edges is the mod 2 boundary of a set of triangles is a question about the triangle list alone. This algebraic boundary test is not a general test of whether a loop is contractible. On the sphere class every cycle is such a boundary; this is the counting step behind [separation S1](rcds-021-overlap-check.md#screen-of-l21). On a torus S1 cannot be assumed, and [it fails below](#where-the-separation-argument-fails).
 
 ## Terminal control: seven vertices
 
@@ -145,7 +145,7 @@ The degree cannot rise either. That needs a link edge of 6 whose other triangle 
 
 **L22 is answered: yes.** The state is not terminal, and its next-reading set omits 5. The absence of 5 and 7 covers every flip. It is not one failed attempt.
 
-**Choice of mark.** Vertex 6 was selected. The same three flips also settle the other old vertices outside $A_0$. Vertices 2, 4 and 5 have degree 6, and each gains the edge to $w$ in one flip and is unaffected by the other two, so their set is $\{6,7\}$. It omits 5 as well.
+**Choice of mark.** Vertex 6 was selected. The same three flips also settle the other old vertices outside $A_0$. Vertices 2, 4 and 5 have degree 6, and each gains the edge to $w$ in one flip and is unaffected by the other two, so their set is $\{6,7\}$. It omits 5 as well. Thus even within this very same torus, identical rooted-star types, identical genus and identical total edge count do not determine the exact set of next readings: marks 6 and 2 give $\{6\}$ and $\{6,7\}$ respectively. This follows from the already listed flips, without another model or control. It is an instance of the same determination test, not a new target or a claim about all tori.
 
 ## Matched comparison
 
@@ -160,7 +160,7 @@ The degree cannot rise either. That needs a link edge of 6 whose other triangle 
 
 *Orientations of the spheres.* RCDS-021 gave their two-disk construction but no explicit orders. In both, order the star as $(v,i,i+1)$, with 1 after 6. For $L$ use $(w,i+1,i)$. For $K$ use $(1,3,2)$, $(3,5,4)$, $(5,1,6)$, $(w,3,1)$, $(w,5,3)$, $(w,1,5)$. Each edge is run both ways.
 
-The three stars are isomorphic with marks matched, since each is a cone over a six-cycle. The full complexes differ: the edge counts separate the torus from the spheres, and RCDS-021 separates $K$ from $L$. **So a local star does not reveal the genus.** What differs is the set of possible next readings, not which one happens.
+The three stars are isomorphic with marks matched, since each is a cone over a six-cycle. The full complexes differ: the edge counts separate the torus from the spheres, and RCDS-021 separates $K$ from $L$. **So a local star need not reveal the genus when both topological classes are admissible.** If the class is supplied in advance, the conclusion is about the star alone, not what the observer can infer using that additional information. What differs is the set of possible next readings, not which one happens.
 
 ### Why the sphere differs
 
@@ -173,7 +173,7 @@ $$E\ge21.$$
 - **Sphere:** $E=18$. The six diagonals cannot all be present, so 5 always occurs. This proves the RCDS-021 guarantee for this case again, without S1 or S2.
 - **Torus:** $E=24$. The count allows all six, and $T^+$ has them.
 
-The contrast at $n=8$, $k=6$ is therefore explained by the edge count alone. Genus enters only through $E=3(n-\chi)$.
+The edge count therefore gives a necessary obstruction condition: the sphere cannot block all six degree-decreasing flips, whereas the torus has enough edges to permit such blocking. The explicit incidence pattern of $T^+$, not the number 24 alone, establishes that the blocking occurs. In this particular counting argument genus enters through $E=3(n-\chi)$; the comparison does not isolate a causal effect of genus or establish that total edge count determines $S$. Indeed, the [choice-of-mark observation](#screen-of-l22) shows different next-reading sets in the very same complex at the same degree, genus and edge count.
 
 ### Where the separation argument fails
 
@@ -181,13 +181,13 @@ In $T^+$ the vertices $1,5,3,4$ are consecutive in the link of 6, and both $13$ 
 
 ## What the comparison does not show
 
-- **Not topology alone.** Genus and edge count change together here. The result fits an explanation by edge density and cannot be credited to genus separately.
+- **Not topology alone, nor edge count alone.** Genus and edge count change together here; the sphere's smaller count rules out the blocked degree-decrease pattern, but the torus's higher count merely permits it. The arrangement of edges determines eligibility. The existing marks 6 and 2 demonstrate that neither genus and edge count together nor degree and genus and edge count together specify the exact next-reading set.
 - **Not all tori.** One torus was examined at eight vertices. Whether every torus state with $n=8$ and $k=6$ omits 5 was not examined.
 - **Not a selection.** $T^+$ has three legal flips. Its next *reading* is settled at 6, but which flip happens is not.
 - **Not a self-made rule or view.** The rule, the class and the closed star were supplied. That they arise from the structure is unsupported.
 - **Not a horizon or a physical statement.** The star is a chosen local view. Nothing here concerns space, time, cosmology or consciousness.
 
-**What would refute this.** An error in the triangle lists, a legal flip of $T^+$ missing from the table, or an eight-vertex sphere with a degree-6 mark and all six short diagonals.
+**Falsifiers and checks.** An error in the triangle lists or membership checks could invalidate the witness. A legal flip missing from the table would refute its completeness; a flip lowering the degree of 6 would refute L22's witness, and a flip raising it would refute the asserted singleton set but not necessarily L22. An eight-vertex sphere with a degree-6 mark and all six short diagonals would contradict the sphere count argument.
 
 **Controls not run.** No relabeled copies, second flips, other eight-vertex tori or marks of another degree were worked, and no complexes were enumerated. No computation was performed.
 
@@ -212,11 +212,11 @@ The review status and disposition of each record are as listed in the [RCDS-021 
 
 ## Sources and attribution
 
-No source is relied on. Every step is checked above from the triangle lists.
+No external source is relied on for the finite incidence and count argument; the retained RCDS-021 sphere comparison is identified above. The general identification of the orientable count classes with the named surface types remains an unchecked source lead.
 
 | Lead | State |
 | --- | --- |
-| Seven-vertex torus: W. Kühnel, “Generalized Heawood numbers”, *Electronic Journal of Combinatorics* 30(4) (2023), #P4.17, pp. 1–3 | Looked at only through an automated text summary, not read directly. The summary reports a unique seven-vertex triangulation of the torus with all pairs joined, and credits Cayley and Möbius. Uniqueness is not used here |
+| Seven-vertex torus: [Electronic Journal of Combinatorics 30(4), #P4.17 (2023), p. 2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v30i4p17/pdf/), as listed in #539 | Seen only through an automated text summary, not read directly; bibliographic metadata and exact statements are not verified. Neither uniqueness nor historical attribution is used here |
 | [Császár polyhedron](https://mathworld.wolfram.com/CsaszarPolyhedron.html), MathWorld | Secondary, seen the same way. It reports 7 vertices, 21 edges and 14 faces, and cites Császár's paper of 1949–1950, which was not opened |
 | Classification of closed surfaces | Not searched. Needed only for the names “sphere” and “torus” |
 | Flips of triangulated surfaces, and subdividing a triangle | Not searched. Expected to be familiar, which is not a checked attribution |
@@ -251,7 +251,7 @@ Revise/defer needs a precise unresolved gap. The unexamined tori are not one: L2
 - **Without external space:** yes. Both surfaces are lists of triangles, and every check uses only the lists.
 - **Ability to transform:** the class fixes the number of edges, and a flip needs a missing edge. With 7 vertices a torus has none missing and cannot move at all. A sphere of the same size always can.
 - **Subsequent observational possibilities:** with 8 vertices, a sphere and a torus can look the same from a point with six neighbors. On the sphere some move always takes one neighbor away. On the torus examined, no move does.
-- **Is topology the reason?** Only through the number of edges, as far as this comparison shows. The two cannot be separated here.
+- **Is topology the reason?** The surface counts constrain which patterns of edges are possible, and the actual pattern determines which flips are legal. This comparison cannot separate topology from total edge count, and neither fixes the exact next readings by itself. Even different marks with the same local view on the very same torus can have different sets of possible next views.
 - **Determine:** the triangles and the supplied rule fix the set of possible next views. They do not fix which move happens, or why this is the rule or the view.
 
 ## Review priority and next step
@@ -271,3 +271,5 @@ These reviews come before optional RCDS-022 work. No review scope changes and no
 If the maintainer accepts C0, the next step is the closeout [#543](https://github.com/cdcavell/RCDS/issues/543) on separate instruction, with #541 and #542 left unstarted. Whether RCDS-022 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+
+**PR #545 review clarification (OpenAI ChatGPT, AI-assisted; not independent human review).** The finite examples, L22 answer and recommendation of C0 are unchanged. Clarified that the edge-count inequality is necessary rather than sufficient for blocking all six degree-decreasing flips; the actual incidence pattern supplies the witness. Made the distinction between a mod 2 boundary and contractibility explicit, qualified inference of genus from the local view, and noted the within-torus distinction already present in the listed marks and flips. Unchecked bibliographic details remain leads, not citations. No new model, controls, research computation or source audit was performed.
