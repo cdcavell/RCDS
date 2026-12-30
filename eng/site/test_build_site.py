@@ -609,6 +609,7 @@ class LivingPreprintTests(unittest.TestCase):
             "on the one torus examined, no move does",
             "This does not show that the kind of surface is the cause",
             "it is the actual arrangement of its edges that blocks them",
+            "On this same torus, two points with the same view have different possible next views",
             "the source leads were not verified",
         ):
             self.assertIn(phrase, summary)
