@@ -4,7 +4,7 @@
 
 **Question, from #513.** Can the internal relationships that constitute a structure determine its observational horizons, govern its transformations, and preserve recoverable evidence of its own history?
 
-**Status.** The comparison is drafted. The maintainer has not yet chosen a disposition; see the [decision packet](#decision-packet-for-the-maintainer).
+**Status.** Complete as a documentary comparison. The maintainer [chose option A](#maintainer-disposition-option-a) on 2026-12-30: close as a documented overlap with a mixed result. Every row stays provisional and not independently reviewed.
 
 ## Result in brief
 
@@ -18,7 +18,7 @@
 
 ## Authority, timing and priority
 
-The issue asked for a separate maintainer instruction before work began. The maintainer, Christopher D. Cavell, gave it on 2026-12-30 in the private project thread with the drafting assistant, asking for the issue to be worked and a pull request to be opened. That instruction selects no option below.
+The issue asked for a separate maintainer instruction before work began. The maintainer, Christopher D. Cavell, gave it on 2026-12-30 in the private project thread with the drafting assistant, asking for the issue to be worked and a pull request to be opened. That instruction selected no option; the choice was [made separately](#maintainer-disposition-option-a) after the packet was written.
 
 Independent review keeps priority. This record adds no condition for reviewers and opens no gate. All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) stay available, and [#512](https://github.com/cdcavell/RCDS/issues/512) is not affected.
 
@@ -276,7 +276,21 @@ The [recheck rule of the synthesis](https://github.com/cdcavell/RCDS/blob/6b06a0
 | **B. Defer** | #513 stays open until named reviews report | Most cautious. CM5 to CM7, CM9, CM10, CM12 and CM13 lean on #312 or #315 | No report is scheduled. The main limits come from the papers, so a review is unlikely to remove them |
 | **C. Record an unselected future lead** | List the least stored item for rules without probabilities as a lead, not a target. *Prerequisites:* a separate instruction, a check of the Myhill–Nerode literature and a reason to look past C0. *Drop it if* that literature already gives the answer, or if the item is only the set of allowed continuations renamed | It is the one place where a source touches an item left open here | It is probably standard, and it lies inside a closed expansion |
 
-None of the options selects a target, activates or reopens anything, authorizes a release or outreach, or counts as independent review. **No choice has been recorded yet.**
+None of the options selects a target, activates or reopens anything, authorizes a release or outreach, or counts as independent review.
+
+### Maintainer disposition: option A
+
+**Date:** 2026-12-30. After the packet above was drafted and PR #531 was opened, the maintainer, Christopher D. Cavell, was offered the three options, with option A recommended, and answered: “Option A — Close as documented overlap with a mixed result.” The answer was given in the private project thread with the drafting assistant, so there is no public comment to link. No reason was stated, and none is supplied here.
+
+| Point | State |
+| --- | --- |
+| This comparison | Closed as a documented overlap with a mixed result |
+| Its rows | Provisional and not independently reviewed. The [recheck rule](#reviews-that-would-change-this-comparison) applies |
+| Options B and C | Offered, not selected. No future lead is recorded |
+| #513 | Closes when PR #531 is merged |
+| Investigations, dispositions, review gates and priority | Unchanged |
+
+Closing records that the comparison was made. It does not validate any statement and does not count as independent review.
 
 ## Limits
 
@@ -296,8 +310,10 @@ None of the options selects a target, activates or reopens anything, authorizes 
 | Three axes answered separately; no forbidden inference | [Axis 1](#axis-1-observational-horizons), [axis 2](#axis-2-structural-transformation), [axis 3](#axis-3-recoverable-information) |
 | No change to records, dispositions, reviews, register, priority, site pages, preprint, laboratory or engine | Only this file, the bibliography and the changelog change |
 | No new obligation, code, experiment, theorem or novelty claim | None made |
-| Maintainer selects a disposition before closing | **Open.** #513 should stay open until then |
+| Maintainer selects a disposition before closing | [Option A](#maintainer-disposition-option-a), 2026-12-30 |
 
 ## Revision and attribution
 
 - 2026-12-30: First version, for #513, at the maintainer's instruction. Prepared with AI assistance (Anthropic Claude, Claude Code), including the reading of the sources. The text of #513 was drafted with OpenAI ChatGPT. This is not independent human review.
+
+- 2026-12-30: Recorded the maintainer's choice of option A. Prepared with AI assistance (Anthropic Claude, Claude Code). The decision is the maintainer's; it is not independent review.
