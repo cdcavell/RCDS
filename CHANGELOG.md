@@ -23,6 +23,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added the [RCDS-021 Phase 0A overlap check](docs/rcds-021-overlap-check.md) (#534 under #533). It types one flip model on small abstract sphere triangulations without any surrounding space, answers by hand when a marked vertex's local view settles its possible next local views (always with 6 or 7 vertices, not always with 8), and recommends C0, subject to maintainer decision. Planning only: RCDS-021 stays proposed and unregistered, #535 to #537 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
+
 - Added a [focused literature comparison with computational mechanics](docs/rcds-computational-mechanics-comparison.md) (#513). It checks three papers on causal states, prediction and retrodiction, and local causal states against RCDS-006, RCDS-011, RCDS-012 and RCDS-013 on three separate questions: what can be observed, what changes and what can be recovered. The only exact match is the form of the already recorded test; no formal bridge and no distinct next question were found. Planning only, not independently reviewed: no finding, target, investigation disposition, review scope or research priority changes. The maintainer [closed it as a documented overlap with a mixed result](docs/rcds-computational-mechanics-comparison.md#maintainer-disposition-option-a) (option A). Prepared with Anthropic Claude.
 
 - Require explicit database-free settings for the restricted MVC Laboratory trial (#517).
