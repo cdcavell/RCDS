@@ -10,7 +10,7 @@ public static class Rcds005Reproducibility
 {
     private const string _header =
         "RCDS interactive laboratory, RCDS-005 finite-dimensional computational demonstration. "
-        + "Independent human review pending (issue #21). Not a proof.";
+        + "Accepted by the maintainer without independent human review (issue #21). Not a proof.";
 
     /// <summary>Builds the record for the unfold/recompose demonstration.</summary>
     /// <param name="request">The request path and query that reproduce the calculation.</param>

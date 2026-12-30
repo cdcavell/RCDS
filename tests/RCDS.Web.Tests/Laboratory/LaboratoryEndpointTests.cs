@@ -14,7 +14,7 @@ namespace RCDS.Web.Tests.Laboratory;
 public sealed class LaboratoryEndpointTests
 {
     private const string _statusLabel =
-        "Finite-dimensional computational demonstration; independent human review pending";
+        "Finite-dimensional computational demonstration; accepted by the maintainer without independent human review";
 
     [Theory]
     [InlineData("/Laboratory/Rcds005")]
@@ -446,7 +446,7 @@ public sealed class LaboratoryEndpointTests
     {
         string body = await GetBodyAsync("/Laboratory/Rcds005/Norm?x=3,4,0,12");
 
-        Assert.Contains("Finite-dimensional computational demonstration; independent human review pending (<a href=\"https://github.com/cdcavell/RCDS/issues/21\">#21</a>)", body, StringComparison.Ordinal);
+        Assert.Contains("Finite-dimensional computational demonstration; accepted by the maintainer without independent human review (<a href=\"https://github.com/cdcavell/RCDS/issues/21\">#21</a>)", body, StringComparison.Ordinal);
         Assert.DoesNotContain("issues/89", body, StringComparison.Ordinal);
     }
 

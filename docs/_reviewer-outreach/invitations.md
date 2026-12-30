@@ -27,6 +27,8 @@ Common facts used below:
 
 ## Functional analysis
 
+**Withdrawn 2026-12-30; do not send.** RCDS-005 no longer asks for reviewers: the maintainer [accepted its results without independent review](../investigations/RCDS-005.md#maintainer-decision-acceptance-without-independent-review-2026-12-30). The draft is kept as history. The general drafts below that mention RCDS-005 or seven open investigations need the same correction before any use.
+
 > **Subject:** Request for independent review of one bounded proof obligation (even/odd splitting of ℓ²)
 >
 > I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository. One investigation, RCDS-005, studies the even/odd splitting of real square-summable sequences, u(x) = ((x₀, x₂, …), (x₁, x₃, …)), from ℓ² to ℓ² × ℓ², with interleaving as the proposed inverse in the draft argument. I am looking for someone independent to check one of its six proof obligations.

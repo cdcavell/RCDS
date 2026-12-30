@@ -6,7 +6,8 @@ namespace RCDS.Web.Tests.Laboratory;
 /// <summary>
 /// Consistency checks for the issue #149 page <c>docs/archived-finite-examples.md</c>: every archived example block must
 /// equal, line for line, the reproducibility text that the laboratory prints today for the same request, so the page
-/// cannot drift from the C# engine. Only the final engine version line, which names the build's own commit, is not compared.
+/// cannot drift from the C# engine. The final engine version line, which names the build's own commit, is not compared. The
+/// archived RCDS-005 review status is the alpha-5 one, so the test expects the 2026-12-30 status in its place.
 /// </summary>
 /// <remarks>
 /// The page is copied into the test output by the project file. The tests share one application instance through
@@ -19,6 +20,9 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
     private const string _requestPrefix = "Request: ";
     private const string _versionPrefix = "RCDS.Core version: ";
     private const string _archivedVersion = "RCDS.Core version: 0.0.0-alpha-5+22d081370aa14358bfd7f8542fbb06445638f960";
+
+    private const string _archivedRcds005Status = "Independent human review pending (issue #21).";
+    private const string _currentRcds005Status = "Accepted by the maintainer without independent human review (issue #21).";
 
     /// <summary>Gets the archived blocks of the page, keyed by their request path.</summary>
     public static TheoryData<string> RequestPaths()
@@ -83,7 +87,15 @@ public sealed partial class ArchivedFiniteExamplesTests(Rcds003EndpointTests.Shi
 
         Assert.Single(current, line => line.StartsWith(_versionPrefix, StringComparison.Ordinal));
         Assert.StartsWith(_versionPrefix, current[^1], StringComparison.Ordinal);
-        Assert.Equal(archived[..^1], current[..^1]);
+
+        string[] expected = archived[..^1];
+        if (requestPath.StartsWith("/Laboratory/Rcds005/", StringComparison.Ordinal))
+        {
+            Assert.Contains(_archivedRcds005Status, expected[0], StringComparison.Ordinal);
+            expected[0] = expected[0].Replace(_archivedRcds005Status, _currentRcds005Status, StringComparison.Ordinal);
+        }
+
+        Assert.Equal(expected, current[..^1]);
     }
 
     private static string ReadPage() =>
