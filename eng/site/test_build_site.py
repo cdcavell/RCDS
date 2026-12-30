@@ -2925,6 +2925,38 @@ class IndependentReviewTests(unittest.TestCase):
         self.assertIn("Each external update needs separate approval", plan)
         self.assertIn("issue #578", plan)
 
+    def test_proposed_priority_invitations_use_gate_pins_and_reporting_routes(self) -> None:
+        """Issue #512: four targeted drafts and one general draft, kept apart from the approved drafts."""
+        invites = (self.repo / "docs" / "_reviewer-outreach" / "invitations.md").read_text(encoding="utf-8")
+        proposed, earlier = invites.split("## Earlier drafts and what was approved", 1)
+        drafts = re.split(r"^### Proposed \d: ", proposed, flags=re.M)[1:]
+        self.assertEqual(5, len(drafts))
+        expected = (
+            ("RCDS-006", 89, "c46a77a7cb664f6d3b7689704c5af1d448680dc0", "**refuted**"),
+            ("RCDS-013", 315, "11d29507de153d353753781d97884f6803e8be90", "**disagrees**"),
+            ("RCDS-011", 276, "88bf7aab35df78aa94be72f29a6d1d95b478110e", "**disagrees**"),
+            ("RCDS-012", 312, "ce44f16a32cc41ca000a6f9ede1bd3eb8aead309", "**disagrees**"),
+        )
+        for draft, (investigation, issue, pin, outcome) in zip(drafts, expected):
+            with self.subTest(investigation=investigation):
+                self.assertTrue(draft.startswith(investigation))
+                self.assertIn(f"<https://github.com/cdcavell/RCDS/issues/{issue}>", draft)
+                self.assertIn(f"/blob/{pin}/docs/", draft)
+                self.assertIn(f"the commit (`{pin}`)", draft)
+                self.assertIn(outcome, draft)
+        self.assertIn("<https://github.com/cdcavell/RCDS/issues/207>", drafts[4])
+        for draft in drafts:
+            self.assertIn("> **Subject:** ", draft)
+            self.assertNotIn("/blob/main/", draft)
+            self.assertIn("issues/new?template=review-verdict.yml", draft)
+            self.assertIn("docs/independent-review.html#submit-a-review-verdict", draft)
+            self.assertIn("**No finding has been independently validated**", draft)
+            self.assertIn("drafted with AI assistance", draft)
+            self.assertNotRegex(draft, r"[\w.+-]+@[\w-]+\.\w+")
+        self.assertIn('id="submit-a-review-verdict"', self.html)
+        self.assertIn("## Linear algebra", earlier)
+        self.assertIn("## General version", earlier)
+
     def test_outreach_plan_approval_is_not_distribution_authorization(self) -> None:
         outreach = self.repo / "docs" / "_reviewer-outreach"
         plan = (outreach / "README.md").read_text(encoding="utf-8")

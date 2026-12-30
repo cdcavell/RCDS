@@ -1,6 +1,6 @@
 # Reviewer engagement log
 
-> **Status: not started.** No outreach has been sent as part of issue [#151](https://github.com/cdcavell/RCDS/issues/151). The outreach plan and invitations were approved on 2026-12-21; actual outreach requires separate maintainer authorization. Start this log on the date of the first separately authorized post or message; see the [outreach plan](README.md).
+> **Status: not started.** No outreach has been sent as part of issue [#151](https://github.com/cdcavell/RCDS/issues/151) or [#512](https://github.com/cdcavell/RCDS/issues/512). The outreach plan and the invitations of that date were approved on 2026-12-21; the five drafts proposed on 2026-12-30 are not yet approved; actual outreach requires separate maintainer authorization. Start this log on the date of the first separately authorized post or message; see the [outreach plan](README.md).
 
 This file is in a public repository, even though it is excluded from GitHub Pages. Record only public responses or non-sensitive summaries approved for publication by the responder. Never commit private correspondence, contact details, private URLs, or identities or qualifications supplied in confidence. The maintainer handles any private evidence securely outside the public repository; a private review may be reconciled only under the packet's requirements and an agreed disclosure arrangement.
 
@@ -31,6 +31,8 @@ Public reports may be submitted directly on the applicable gate or via the optio
 
 The AI-assisted reviews posted before issue #151 (Grok and Microsoft Copilot on [issue #21](https://github.com/cdcavell/RCDS/issues/21) and AsiBackbone Discussion #89, 2026-12-13; the discussion was deleted on 2026-12-30) are recorded in the [RCDS-005 record](../investigations/RCDS-005.md) and are not independent reviews. They are not repeated here.
 
+The [open call in AsiBackbone Learning](https://asibackbone.github.io/Learning/articles/2026/rcds-independent-mathematical-review.html) for RCDS-003, RCDS-005 and RCDS-006 was published separately, not under #151 or #512. It is an invitation, not engagement, so it has no row in the log. A technical response to it would be logged like any other.
+
 ---
 
 Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](https://github.com/cdcavell/RCDS/issues/151). **Original template status:** not yet reviewed by the maintainer.
@@ -38,3 +40,5 @@ Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](ht
 2026-12-21: template reconciled with #207 and the separate #232 methodology review, with AI assistance (OpenAI ChatGPT) at the maintainer's request. No engagement entry or independent outcome added.
 
 2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): #151 is closed for preparation and plan/invitation approval only. The engagement log remains empty; no distribution or independent review is claimed.
+
+2026-12-30: checked against the five proposed invitations and all thirteen gates for issue [#512](https://github.com/cdcavell/RCDS/issues/512), with AI assistance (Anthropic Claude) at the maintainer's request. The entry types already cover every gate. No entry added.

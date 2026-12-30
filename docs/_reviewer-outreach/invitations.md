@@ -1,8 +1,188 @@
-# Approved invitation drafts (not sent)
+# Invitation drafts (not sent)
 
-> **Status: invitation drafts approved, nothing sent.** The maintainer approved these drafts on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151). The RCDS-004 draft was revised on 2026-12-25 at the maintainer's request; the revised wording is not covered by that approval until the maintainer accepts it. Actual outreach requires separate maintainer authorization. See the [outreach plan](README.md) for the ground rules and candidate channels. Each draft keeps its AI-assistance and no-validation statements; edit the wording freely but keep those, and do not use these AI-drafted texts on channels that prohibit them (including Mathematics Stack Exchange). Before posting, check every link and each channel's current rules. The evidence pins are the current dedicated packet snapshots listed in the [outreach plan](README.md), not necessarily the latest release commit. The alpha-5 packet remains an immutable historical route. The [independent review page](../independent-review.md) is the stable shareable destination; [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates seven mathematical gates and separate RCDS-008, RCDS-009 and RCDS-010 Phase 0 and RCDS-011 Phases 0–5 methodology reviews. These approved #151 drafts predate RCDS-009 review #250, RCDS-010 review #266 and RCDS-011 review #276; they do not authorize a new invitation or expansion of outreach.
+> **Status: nothing sent.** This file holds two groups of drafts. The [five proposed drafts](#proposed-invitations-issue-512) of 2026-12-30 are **not yet approved**. The [earlier drafts](#earlier-drafts-and-what-was-approved) were approved on 2026-12-21 under [#151](https://github.com/cdcavell/RCDS/issues/151), except the revised RCDS-004 wording. Actual outreach requires separate maintainer authorization.
 
-Common facts used below:
+See the [outreach plan](README.md) for the ground rules and candidate channels. Keep the AI-assistance and no-validation statements if you edit a draft. Do not use these AI-drafted texts on channels that prohibit them, including Mathematics Stack Exchange. Before posting, check every link and the channel's current rules. The evidence pins are the review snapshots listed in the [outreach plan](README.md), not the latest release commit. The [independent review page](../independent-review.md) is the stable address to share, and [#207](https://github.com/cdcavell/RCDS/issues/207) coordinates the seven mathematical and six literature and methodology reviews.
+
+## Proposed invitations (issue #512)
+
+**Status: proposed 2026-12-30; not yet approved; not sent.** These five drafts are new or revised wording for [#512](https://github.com/cdcavell/RCDS/issues/512). The 2026-12-21 approval does not cover them. The order of the four targeted drafts follows the [reviewer-discovery priorities](../independent-review.md#current-reviewer-discovery-priorities) in [#207](https://github.com/cdcavell/RCDS/issues/207). It is an attention order only: all thirteen gates are open in parallel.
+
+| Draft | Audience | Gate and type | Evidence commit | Proposed first part |
+| --- | --- | --- | --- | --- |
+| [1. RCDS-006](#proposed-1-rcds-006-joint-linear-observation) | Linear algebra, functional analysis, observation models | [#89](https://github.com/cdcavell/RCDS/issues/89), mathematical | `c46a77a7cb664f6d3b7689704c5af1d448680dc0` | P2 (scope B) |
+| [2. RCDS-013](#proposed-2-rcds-013-transformation-and-recoverable-traces) | Order and graph theory, recoverability | [#315](https://github.com/cdcavell/RCDS/issues/315), literature and methodology | `11d29507de153d353753781d97884f6803e8be90`; presentation `a390672e4c4191f76169939d59eb40ff4edae425` | V2 (scope B), or Y3 with Y5, or L9(3) (scope C) |
+| [3. RCDS-011](#proposed-3-rcds-011-internal-observability) | Graph theory, distributed computing, logic | [#276](https://github.com/cdcavell/RCDS/issues/276), literature and methodology | `88bf7aab35df78aa94be72f29a6d1d95b478110e` | Reversal-free-walk argument (scope C), or D1–D5 (scope B) |
+| [4. RCDS-012](#proposed-4-rcds-012-structural-sufficiency) | Logic, finite models, definability | [#312](https://github.com/cdcavell/RCDS/issues/312), literature and methodology | `ce44f16a32cc41ca000a6f9ede1bd3eb8aead309` | K1 and baseline sufficiency (scope B), or the fiber criterion with X1–X8 (scope C) |
+| [5. General](#proposed-5-general-invitation) | Known colleagues, seminars, reading groups | All thirteen, through [#207](https://github.com/cdcavell/RCDS/issues/207) | Each gate's own pin | Reader's choice |
+
+A review of a named part is partial coverage. It does not replace a gate's full review obligations, and no draft changes a gate, a disposition or a review status.
+
+### Proposed 1: RCDS-006, joint linear observation
+
+**Proposed 2026-12-30 (#512) — not yet approved; not sent.** Intended to replace the [approved linear algebra draft](#linear-algebra) if the maintainer approves it.
+
+> **Subject:** Would you check one short linear algebra argument? (common kernels of linear maps)
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository, and I am looking for an independent person to check one bounded argument.
+>
+> **The question.** Several linear maps are applied to the same unknown vector. Which vectors can the results tell apart, and how many of the maps are really needed? Two vectors give the same results exactly when their difference lies in the common kernel K.
+>
+> **The part to check: P2.** Let V be a finite-dimensional real vector space with any indexed family of linear maps out of it, possibly infinite. P2 argues that at most dim V − dim K of those maps already have the same common kernel K. Does each step hold, including the empty family, K = V and dim V = 0? The bound is met by coordinate maps, and the finite conclusion can fail in infinite dimensions; those examples are listed separately under "Exact validation cases".
+>
+> - P2 at the reviewed commit: <https://github.com/cdcavell/RCDS/blob/c46a77a7cb664f6d3b7689704c5af1d448680dc0/docs/investigations/RCDS-006.md#p2-finite-reduction-preserving-the-common-kernel>
+> - Examples and edge cases: <https://github.com/cdcavell/RCDS/blob/c46a77a7cb664f6d3b7689704c5af1d448680dc0/docs/investigations/RCDS-006.md#exact-validation-cases-issue-82>
+> - Review packet, with P1, P3 and the other parts if you prefer one of those: <https://cdcavell.github.io/RCDS/docs/rcds-006-review-packet.html>
+>
+> **Background:** kernels, subspaces and dimension; quotient spaces, functional analysis or observation models also fit.
+>
+> **Limits.** This is a mathematical review of one part, not of the whole investigation. Exact linear maps only: no noise, physical measurement or observer is modeled. The result is provisional. It is also the formal observation example in a wider comparison of four RCDS records, but confirming P2 would not validate the full investigation or that comparison. The arguments were prepared with AI assistance, and earlier AI and maintainer checks are not independent review. **No finding has been independently validated**, and none is claimed to be new.
+>
+> **How to respond.** Post publicly on <https://github.com/cdcavell/RCDS/issues/89>, or use the form at <https://github.com/cdcavell/RCDS/issues/new?template=review-verdict.yml> and select #89. Both need a GitHub account and publish what you submit. For a private review, first read <https://cdcavell.github.io/RCDS/docs/independent-review.html#submit-a-review-verdict>. There is no private form, and a request posted on GitHub is itself public, so please leave out the review and any private details. Private material is published only with your permission.
+>
+> Please give your name or another attributable identity, relevant expertise, independence and any conflicts, the date, the commit (`c46a77a7cb664f6d3b7689704c5af1d448680dc0`), the part you checked, the sources and page or theorem numbers you actually consulted, your reasoning, what you did not check, and any AI assistance. Your own judgment is what counts; an AI-generated assessment alone does not. Choose one: **supported as written**, **supported with correction**, **unresolved** or **refuted**. Corrections, counterexamples and refutations are as useful as support.
+>
+> **Effort.** About fifteen minutes to get oriented. A careful review takes longer. No software is needed; any programs in the repository are optional illustrations, not proof.
+>
+> Thank you for considering it. *(This message was drafted with AI assistance.)*
+
+### Proposed 2: RCDS-013, transformation and recoverable traces
+
+**Proposed 2026-12-30 (#512) — not yet approved; not sent.** New draft; there was no earlier RCDS-013 invitation.
+
+> **Subject:** Would you check one short argument about finite orders and lost history?
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository, and I am looking for an independent person to check one bounded part of a planning study.
+>
+> **The question.** Take a finite strict partial order. One step relates two chosen elements and adds whatever transitivity then forces. What evidence of the step survives in the result, what has to be supplied from outside, and what stays ambiguous about the past?
+>
+> **The part to check.** Please choose any one:
+>
+> 1. **V2 (suggested start).** For an allowed step, the order changes exactly when the two elements were unrelated, and a changed order is never isomorphic to the original. <https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#propositions>
+> 2. **Y3 and Y5.** What the elements at or below chosen marks reveal about a step. The marks and the full set of elements are supplied, and Y3 separates the cases where it is also known that a change happened. Y5 adds a reading kept from before the step. Is the supplied information counted correctly? <https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#horizon-propositions>
+> 3. **L9, part 3.** Only the final order and the number of steps are supplied, and every step is known to have changed the order. The starting order is recovered exactly when the step count equals the number of related pairs. The order of the steps is recovered only when there is a single related pair. <https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md#composition-propositions>
+>
+> - Whole planning record at the reviewed commit: <https://github.com/cdcavell/RCDS/blob/11d29507de153d353753781d97884f6803e8be90/docs/rcds-013-preliminary-definitions.md>
+> - How it was later presented on the site (separate commit): <https://github.com/cdcavell/RCDS/blob/a390672e4c4191f76169939d59eb40ff4edae425/docs/rcds-013-preliminary-definitions.md#phase-0h-final-rectification-of-the-site-preprint-and-laboratory-issue-300>
+> - All review scopes: <https://cdcavell.github.io/RCDS/docs/independent-review.html#rcds-013-literature-and-methodology-review>
+>
+> **Background:** finite order or graph theory, structural transformation, or questions of recoverability and access to information. If you know a source that already covers one of these statements, that is especially useful.
+>
+> **Limits.** This is a literature and methodology review of Phases 0A–0H. RCDS-013 is still only **planned**, with the decision **Revise/defer**: no target has been selected or activated, and a favorable review would not approve one. "Step" and "history" describe order operations, not physical time. The later RCDS-013 expansion is outside this review. The arguments were prepared with AI assistance. **No finding has been independently validated**, and none is claimed to be new.
+>
+> **How to respond.** Post publicly on <https://github.com/cdcavell/RCDS/issues/315>, or use the form at <https://github.com/cdcavell/RCDS/issues/new?template=review-verdict.yml> and select #315. Both need a GitHub account and publish what you submit. For a private review, first read <https://cdcavell.github.io/RCDS/docs/independent-review.html#submit-a-review-verdict>. There is no private form, and a request posted on GitHub is itself public, so please leave out the review and any private details. Private material is published only with your permission.
+>
+> Please give your name or another attributable identity, relevant expertise, independence and any conflicts, the date, the commit (`11d29507de153d353753781d97884f6803e8be90`), the part you checked, the sources and page or theorem numbers you actually consulted, your reasoning, what you did not check, and any AI assistance. Your own judgment is what counts; an AI-generated assessment alone does not. Choose one: **supported as written**, **supported with correction**, **unresolved** or **disagrees**. Corrections, counterexamples and disagreements are as useful as support.
+>
+> **Effort.** About fifteen minutes to get oriented. A careful review takes longer. No software is needed; any programs in the repository are optional illustrations, not proof.
+>
+> Thank you for considering it. *(This message was drafted with AI assistance.)*
+
+### Proposed 3: RCDS-011, internal observability
+
+**Proposed 2026-12-30 (#512) — not yet approved; not sent.** New draft; there was no earlier RCDS-011 invitation.
+
+> **Subject:** Would you check one argument about what a graph looks like from inside?
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository, and I am looking for an independent person to check one bounded part of a planning study.
+>
+> **The question.** A structure and what can be told about it from one place inside it are different things. Here the structure is a finite connected graph with locally numbered edge ends, and the view is the tree of all walks from one chosen vertex. Which properties does that view settle, and which can it never settle?
+>
+> **The part to check.** Please choose either:
+>
+> 1. **The reversal-free-walk argument (suggested start).** It argues that the complete view settles whether the graph has a cycle. A finite-depth view can confirm that there is no cycle, but can never confirm that there is one. Are both directions right? <https://github.com/cdcavell/RCDS/blob/88bf7aab35df78aa94be72f29a6d1d95b478110e/docs/rcds-011-preliminary-definitions.md#restricted-full-and-additional-information-controls>
+> 2. **The model, D1–D5.** Are the graph, the view, the comparison of views and the allowed access stated consistently, with nothing extra assumed to be visible? A 4-cycle and a 5-cycle with matching edge numbers give the same complete view, so size is not settled. <https://github.com/cdcavell/RCDS/blob/88bf7aab35df78aa94be72f29a6d1d95b478110e/docs/rcds-011-preliminary-definitions.md#declared-model-and-observation-signature-l-unless-marked-s>
+>
+> - Whole planning record at the reviewed commit: <https://github.com/cdcavell/RCDS/blob/88bf7aab35df78aa94be72f29a6d1d95b478110e/docs/rcds-011-preliminary-definitions.md>
+> - Review packet, with all scopes and sources: <https://cdcavell.github.io/RCDS/docs/rcds-011-planning-review-packet.html>
+>
+> **Background:** graph theory, logic, distributed computing (anonymous networks), observational equivalence or finite-depth views.
+>
+> **Limits.** This is a literature and methodology review of Phases 0–5. RCDS-011 is still only **planned**, with the decision **Revise/defer** (recorded after the reviewed commit; the packet links it): no reproduction has been activated. The arguments hold only for the declared model. A depth limit is a limit on the view; it does not show that the structure has no overall boundary, and nothing physical is claimed. The arguments were prepared with AI assistance. **No finding has been independently validated**, and none is claimed to be new.
+>
+> **How to respond.** Post publicly on <https://github.com/cdcavell/RCDS/issues/276>, or use the form at <https://github.com/cdcavell/RCDS/issues/new?template=review-verdict.yml> and select #276. Both need a GitHub account and publish what you submit. For a private review, first read <https://cdcavell.github.io/RCDS/docs/independent-review.html#submit-a-review-verdict>. There is no private form, and a request posted on GitHub is itself public, so please leave out the review and any private details. Private material is published only with your permission.
+>
+> Please give your name or another attributable identity, relevant expertise, independence and any conflicts, the date, the commit (`88bf7aab35df78aa94be72f29a6d1d95b478110e`), the part you checked, the sources and page or theorem numbers you actually consulted, your reasoning, what you did not check, and any AI assistance. Your own judgment is what counts; an AI-generated assessment alone does not. Choose one: **supported as written**, **supported with correction**, **unresolved** or **disagrees**. Corrections, counterexamples and disagreements are as useful as support.
+>
+> **Effort.** About fifteen minutes to get oriented. A careful review takes longer. No software is needed; any programs in the repository are optional illustrations, not proof.
+>
+> Thank you for considering it. *(This message was drafted with AI assistance.)*
+
+### Proposed 4: RCDS-012, structural sufficiency
+
+**Proposed 2026-12-30 (#512) — not yet approved; not sent.** New draft; there was no earlier RCDS-012 invitation.
+
+> **Subject:** Would you check one small question about when a description is enough?
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository, and I am looking for an independent person to critique one bounded part of a planning study.
+>
+> **The question.** A finite system lists its permitted labeled moves, a current state and a chosen label. Is that enough to settle whether the state actually reached is a dead end? The study says no in general, because several outcomes may be permitted and only one is realized. It then asks what extra information would close the gap.
+>
+> **The part to check.** Please choose either:
+>
+> 1. **K1 and baseline sufficiency (suggested start).** Is the two-outcome counterexample correct, and is the condition for when the description is enough stated correctly? <https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#baseline-sufficiency> (all controls K1–K9: <https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#what-the-pilot-settles-by-hand>)
+> 2. **Extra information.** Is the criterion for a sufficient extra datum right <https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#what-an-extra-datum-is>, and do controls X1–X8 apply it correctly, including the difference between imposing a rule and supplying data? <https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#control-matrix>
+>
+> A related question for logicians: does the record keep "determined by the description" apart from "implicitly definable"? <https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md#does-the-definability-distinction-apply>
+>
+> - Whole planning record at the reviewed commit: <https://github.com/cdcavell/RCDS/blob/ce44f16a32cc41ca000a6f9ede1bd3eb8aead309/docs/rcds-012-preliminary-definitions.md>
+> - Review packet, with all scopes and sources: <https://cdcavell.github.io/RCDS/docs/rcds-012-phase-0-review-packet.html>
+>
+> **Background:** mathematical logic, definability, finite models, transition systems or information sufficiency.
+>
+> **Limits.** This is a literature and methodology review of Phase 0. RCDS-012 is still only **planned**, with the decision **C0**: no suitable bounded target was found within the audit. I am asking for a critique of the method and that decision, not for verification of an activated result. The study declares no observation channel, so it makes no claim about what an observer could see. The arguments were prepared with AI assistance. **No finding has been independently validated**, and none is claimed to be new.
+>
+> **How to respond.** Post publicly on <https://github.com/cdcavell/RCDS/issues/312>, or use the form at <https://github.com/cdcavell/RCDS/issues/new?template=review-verdict.yml> and select #312. Both need a GitHub account and publish what you submit. For a private review, first read <https://cdcavell.github.io/RCDS/docs/independent-review.html#submit-a-review-verdict>. There is no private form, and a request posted on GitHub is itself public, so please leave out the review and any private details. Private material is published only with your permission.
+>
+> Please give your name or another attributable identity, relevant expertise, independence and any conflicts, the date, the commit (`ce44f16a32cc41ca000a6f9ede1bd3eb8aead309`), the part you checked, the sources and page or theorem numbers you actually consulted, your reasoning, what you did not check, and any AI assistance. Your own judgment is what counts; an AI-generated assessment alone does not. Choose one: **supported as written**, **supported with correction**, **unresolved** or **disagrees**. Corrections, counterexamples and disagreements are as useful as support.
+>
+> **Effort.** About fifteen minutes to get oriented. A careful review takes longer. No software is needed; any programs in the repository are optional illustrations, not proof.
+>
+> Thank you for considering it. *(This message was drafted with AI assistance.)*
+
+### Proposed 5: general invitation
+
+**Proposed 2026-12-30 (#512) — not yet approved; not sent.** Intended to replace the [approved general version](#general-version) if the maintainer approves it. For people the maintainer already knows, a seminar or reading group the maintainer belongs to, or another separately approved audience.
+
+> **Subject:** Would you check one small part of an open research project?
+>
+> I maintain RCDS (Recursive Causal Differentiable Structure), an open repository of small, bounded studies in mathematics and its foundations. I am looking for independent people to check one part each. You do not need to know the project.
+>
+> **What is open.** There are thirteen separate reviews, and you can start with any of them:
+>
+> - **Seven mathematical reviews (RCDS-001 to 007):** recursion on streams, self-similarity of the interval, fixed points of a functor, causal order on finite sets of events, splitting square-summable sequences, common kernels of linear maps, and a finite quantum clock model.
+> - **Six literature and methodology reviews (RCDS-008 to 013):** planning studies on accessible regions and order, duality, declared time, views from inside a graph, when a description is enough, and what survives a structural change. None has an activated target.
+>
+> **Where help is most useful now:** RCDS-006 (linear algebra), RCDS-013 (finite orders), RCDS-011 (graphs seen from inside) and RCDS-012 (logic and finite models). This is where I am looking for reviewers first, not a ranking or a required order.
+>
+> **Why those four.** A recent comparison put them side by side and asked what observations made inside a structure can distinguish, what further information may be needed, and what traces survive when the structure changes. It is provisional and limited to those records. It found no formal bridge between them, and it has not been independently validated.
+>
+> **Please be aware.** The studies and this message were prepared with AI assistance. **No finding has been independently validated**, including RCDS-005, which I accepted for the working paper without independent review and which is still open for one. Nothing is claimed to be new, peer reviewed or confirmed by experiment.
+>
+> **How to take part.** Choose a part, by background, at <https://cdcavell.github.io/RCDS/docs/independent-review.html>. The full list of reviews is at <https://github.com/cdcavell/RCDS/issues/207>. Expect about fifteen minutes to get oriented; a careful review takes longer. No software is needed; any programs in the repository are optional illustrations, not proof. One checked part is partial coverage of its review, and that is welcome.
+>
+> Post publicly on the review's own issue, or use the form at <https://github.com/cdcavell/RCDS/issues/new?template=review-verdict.yml>. Both need a GitHub account and publish what you submit. For a private review, first read <https://cdcavell.github.io/RCDS/docs/independent-review.html#submit-a-review-verdict>. There is no private form, and a request posted on GitHub is itself public, so please leave out the review and any private details. Private material is published only with your permission.
+>
+> Please give your name or another attributable identity, relevant expertise, independence and any conflicts, the date, the exact commit named by that review, the part you checked, the sources and page or theorem numbers you actually consulted, your reasoning, what you did not check, and any AI assistance. Your own judgment is what counts; an AI-generated assessment alone does not. The outcomes are **supported as written**, **supported with correction**, **unresolved**, and **refuted** for a mathematical review or **disagrees** for a methodology review. "This step is wrong" is as useful as "this step is right".
+>
+> Thank you for considering it, or for passing it to someone who might. *(This message was drafted with AI assistance.)*
+
+## Earlier drafts and what was approved
+
+> **Status: invitation drafts approved, nothing sent.** This applies to the drafts in this part only, with the RCDS-004 and Discussion #89 exceptions in the table.
+
+The maintainer's 2026-12-21 approval under [#151](https://github.com/cdcavell/RCDS/issues/151) covers the wording in the [approved version of this file, commit `21c671b`](https://github.com/cdcavell/RCDS/blob/21c671b46828bbe93b61b6cc660fcbbf01d03a05/docs/_reviewer-outreach/invitations.md). It covers preparation, not distribution. The sections below keep those drafts.
+
+| Draft below | Covered by the 2026-12-21 approval? |
+| --- | --- |
+| Category theory and coalgebra (RCDS-001, RCDS-003); Functional analysis (RCDS-005); RCDS-002; RCDS-007; RCDS-008 | Yes; wording unchanged |
+| Linear algebra (RCDS-006); General version | Yes; wording unchanged. Proposed replacements are above, and the approved text stands until the maintainer decides |
+| RCDS-004 | Only the earlier wording, in the approved version linked above. The 2026-12-25 revision below still needs approval |
+| Update comment for AsiBackbone Discussion #89 | Approved, then withdrawn on 2026-12-30; do not send |
+
+RCDS-009 and RCDS-010 have no targeted draft; the proposed general invitation covers them.
+
+Common facts used in the earlier drafts:
 
 - Review page: <https://cdcavell.github.io/RCDS/docs/independent-review.html>
 - Submission and independence requirements: use the applicable dedicated packet, including its private alternative.
@@ -44,6 +224,8 @@ Common facts used below:
 > Thank you for considering it. *(This message was drafted with AI assistance.)*
 
 ## Linear algebra
+
+Approved 2026-12-21. A [proposed replacement](#proposed-1-rcds-006-joint-linear-observation) awaits the maintainer's decision.
 
 > **Subject:** Request for independent review of one bounded proof obligation (common kernels of linear maps)
 >
@@ -155,6 +337,8 @@ Not sent. Revised 2026-12-25 as a message to one causal-set or Lorentzian-causal
 
 ## General version
 
+Approved 2026-12-21, before the RCDS-009 to RCDS-013 reviews opened, so its description of the programme is out of date. A [proposed replacement](#proposed-5-general-invitation) awaits the maintainer's decision.
+
 For people the maintainer already knows, or a seminar or reading-group list the maintainer belongs to.
 
 > I maintain RCDS (Recursive Causal Differentiable Structure), an open research repository with seven small, bounded investigations open for review: guarded recursion on streams, Freyd's interval system and fixed points of the product functor in **Set** (category theory), the even/odd splitting of ℓ² (functional analysis), common kernels of arbitrary indexed families of linear maps on finite-dimensional real vector spaces (linear algebra), and the causal order induced on finite sets of events in a causal spacetime (Lorentzian causal structure), and a finite Page–Wootters conditional-clock construction (quantum foundations). There is also a separate planning-methodology review of RCDS-008, not a proof obligation or mathematical finding. The draft arguments were prepared with AI assistance and **none has been independently checked by a person**, which is the next step the project needs. No novelty is claimed.
@@ -182,3 +366,5 @@ Drafted by Anthropic Claude (AI) at the maintainer's request for issue [#151](ht
 2026-12-21 approval reconciliation (AI assistance: OpenAI ChatGPT): the plan and invitations are approved under #151, but each distribution action and channel still requires separate authorization. No messages were sent.
 
 2026-12-25: RCDS-004 invitation revised with AI assistance (Anthropic Claude) at the maintainer's request, after considering three AI assessments the maintainer supplied. They are not independent reviews. The earlier wording said the arguments had been checked by the maintainer; the record says no human has checked the mathematics, so the message now says that. No message was sent, no recipient was chosen and no argument, status or review scope changed. **Review status:** revised wording not yet reviewed by the maintainer.
+
+2026-12-30: added the five proposed drafts and the approval table with AI assistance (Anthropic Claude) at the maintainer's request for issue [#512](https://github.com/cdcavell/RCDS/issues/512). The wording of the earlier drafts is unchanged. **Review status:** proposed drafts not yet approved by the maintainer; nothing sent and no recipient or channel chosen.
