@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-30, for [#534](https://github.com/cdcavell/RCDS/issues/534) under [#533](https://github.com/cdcavell/RCDS/issues/533). **Proposed, unregistered, planning only; not independently reviewed.** Freezing a candidate for screening is not selecting or activating a research target. Evidence is pinned to `main` at [`093696f`](https://github.com/cdcavell/RCDS/tree/093696f6cc8448001d7e5ff7d76dc7aaf3624b9a).
 
+**Closed out on merge of the closeout for [#537](https://github.com/cdcavell/RCDS/issues/537).** The maintainer accepted C0 and separately chose retirement on 2026-12-30; retirement takes effect on that merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-537). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The model is well typed and needs no surrounding space. The candidate L21 has a complete answer by hand: it holds with 6 or 7 vertices and fails with 8, with degree 6 the only degree at which equal readings can have unequal next-reading sets. The proof is short bookkeeping with degrees and one separation argument. The form of the question is already in RCDS-012 and the RCDS-006 and RCDS-013 expansions, and no material gap is left for more hand controls or a source audit.
 
 ## Frozen model and candidate
@@ -219,3 +221,56 @@ If the maintainer accepts C0, the next step is the closeout [#537](https://githu
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
 
 **PR #538 review clarification (OpenAI ChatGPT, AI-assisted; not independent human review).** The original conclusions and proposed C0 disposition are unchanged. The count argument now explicitly derives the cycle-boundary property without relying on an unchecked homology or separation theorem, the S1 contradiction is spelled out, the witnesses' intrinsic disk decompositions are recorded, and the scope of the self-determination claim is clarified. No additional research model, controls, code or computation was introduced.
+
+## Closeout: C0, no suitable bounded target (issue #537)
+
+**Decision date:** 2026-12-30. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's separate decision; until then RCDS-021 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #538](https://github.com/cdcavell/RCDS/pull/538), the maintainer wrote “I have merged #538 and Approve C0, retiring RCDS-021 and starting the closeout (#537).” The evidence is the Phase 0A note above, merged in [`7bb30df`](https://github.com/cdcavell/RCDS/commit/7bb30df15be7b5369b08afca8d74c32e033a8ef7).
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here the maintainer stated both.
+
+### Plain-language answer
+
+The central question was: can there exist a borderless, recursively transforming structure whose internal relationships determine both its subsequent configurations and its observational horizons? For this model only:
+
+- **What makes the surface borderless?** Only its list of triangles. Every edge belongs to exactly two of them, so no edge is a border. No surrounding space, position or distance is used. That is a feature of the mathematics. It is not a claim that a universe has no outside.
+- **What does a move do?** Two triangles that share an edge are replaced by two others on the same four points, if the new edge is not already there. The surface stays borderless, and in this class some move is always possible.
+- **What can a point see?** By the chosen convention, only the triangles that touch it. That view comes down to how many neighbors it has. The view has an edge although the surface has none.
+- **Does the view settle the possible next views?** With 6 or 7 points, yes. With 8 points, it can fail only when the point has six neighbors. Two surfaces then look the same from that point, but only in one of them can it gain a seventh neighbor. The [witness](#one-witness-eight-vertices-degree-six) lists both.
+- **Does the structure determine what happens next?** Given the rule, it determines which moves are allowed. It does not determine which one happens.
+- **Does it determine its own rule or its own horizon?** Not shown. The rule and the choice of view were supplied. Self-determination in that stronger sense was not established, and not ruled out in general.
+- **What is recursive here?** Only that the same supplied rule is applied again to the new triangles. This gives no clock, history or law.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied, derived and realized | See the [input ledger](#input-ledger) | Local definitions |
+| L21 | Holds for 6 and 7 vertices. Fails for 8, only at degree 6. See the [screen](#screen-of-l21) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Controls | One pair of 8-vertex spheres, checked over every flip. Relabeled copies and second steps were not worked | Counterexample, checked by hand |
+| Overlap | [RCDS-012](rcds-012-preliminary-definitions.md#baseline-definitions) is closest in the logic, the RCDS-006 expansion in the question and the RCDS-013 expansion in the rule. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None searched or opened. The arguments are expected to be familiar, but that is unchecked. The surface-classification statement remains an unchecked source lead and is not used in the screen | Attribution unresolved; no novelty claimed |
+| Gaps | None left within the frozen model. Larger carriers, other surfaces, views and rules were not examined | Planning judgment |
+
+C0 is an administrative decision, not an impossibility theorem. The result depends on the declared class, flip rule and view, for 6 to 8 vertices. Nothing here concerns physical space, cosmology, time, consciousness or the origin of laws.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#534](https://github.com/cdcavell/RCDS/issues/534), 0A | Completed; PR #538 merged | Frozen model, input ledger, screen of L21 and overlap check |
+| [#535](https://github.com/cdcavell/RCDS/issues/535), 0B | Unstarted; closed as not planned on maintainer instruction, after merge | Early stop at 0A; no witness or criterion question remained |
+| [#536](https://github.com/cdcavell/RCDS/issues/536), 0C | Unstarted; closed as not planned on maintainer instruction, after merge | No open source question affected the answer |
+| [#537](https://github.com/cdcavell/RCDS/issues/537), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#533](https://github.com/cdcavell/RCDS/issues/533), parent | Completed after merge, on maintainer instruction | Acceptance met through the permitted early stop |
+
+The decision quoted above did not mention #533, #535 or #536. The maintainer was asked separately on 2026-12-30 and chose to close #535 and #536 as not planned and #533 as completed, once this closeout is merged.
+
+No target is selected and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. No further RCDS-021 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2026-12-30 and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority and scopes, and all earlier dispositions are unchanged.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
