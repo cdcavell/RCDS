@@ -15,6 +15,40 @@ namespace RCDS.Web.Tests;
 /// </summary>
 public sealed class DataAccessServiceExtensionsTests
 {
+    [Theory]
+    [InlineData(null, "false")]
+    [InlineData("Sqlite", "false")]
+    [InlineData("SqlServer", "false")]
+    [InlineData("None", null)]
+    [InlineData("None", "true")]
+    public void LaboratoryTrial_RejectsImplicitOrPersistentStorage(string? provider, string? auditing)
+    {
+        IConfiguration settings = TrialSettings(provider, auditing);
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(
+            () => new ServiceCollection().AddApplicationDataAccess(settings));
+        Assert.Contains("Laboratory trial", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void LaboratoryTrial_RegistersNoDatabaseAccountResolverOrAuditStore()
+    {
+        ServiceCollection services = new();
+        services.AddApplicationDataAccess(TrialSettings("None", "false"));
+        using ServiceProvider provider = services.BuildServiceProvider();
+        Assert.Null(provider.GetService<ApplicationDbContext>());
+        Assert.Null(provider.GetService<IExternalLoginAccountResolver>());
+        Assert.Null(provider.GetService<IApplicationAuditStore>());
+        Assert.False(provider.GetRequiredService<IOptions<DataAccessOptions>>().Value.Auditing.Enabled);
+    }
+
+    private static IConfiguration TrialSettings(string? provider, string? auditing) =>
+        new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["RCDS:LaboratoryTrial"] = "true",
+            ["RCDS:DataAccess:Provider"] = provider,
+            ["RCDS:DataAccess:Auditing:Enabled"] = auditing
+        }).Build();
+
     /// <summary>
     /// Verifies that SQLite remains the default provider when no data access provider is explicitly configured.
     /// </summary>

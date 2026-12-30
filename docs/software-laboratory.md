@@ -1094,6 +1094,43 @@ the recovery point. A healthy restored copy alone cannot establish continuity.
    replacement, low-space and recovery trials for a separately approved isolated service test.
    If preconditions cannot be met, remain local. Prepared with OpenAI Codex.
 
+### Database-free trial decision (#517)
+
+The maintainer selected database-free hosting for the anonymous MVC trial and declined
+audit-table retention for that application. This supersedes the database prerequisite
+for that trial only. The SQLite finding above still applies to any stateful deployment.
+No SQL Server implementation, database service, migration, data copy or purge is required.
+Existing local accounts, audit history, backups and retention duties stay with their original store.
+
+Set all three values **before process startup** and restart after any change.
+
+```text
+RCDS__LaboratoryTrial=true
+RCDS__DataAccess__Provider=None
+RCDS__DataAccess__Auditing__Enabled=false
+```
+
+Omit database credentials and connection overrides. Leave readiness enabled. Trial startup
+rejects a persistent provider or enabled auditing. The existing disabled provider skips EF,
+account mapping, audit storage and the database probe. There is no database, WAL, shared memory
+sidecar, outbox, database backup or migration scratch space to mount or recover in this profile.
+Health now covers only registered checks. Verify the restricted routes separately on every start.
+Without the trial switch the full application remains available locally with its SQLite defaults.
+Reject a missing switch before opening ingress. Never switch it off as a recovery step.
+
+On Windows loopback, two starts of the published Release app with Production settings, a temporary PFX and synthetic forwarded HTTPS returned healthy probes, CSS and clock expectations +1/2 and −1/2. The index, login and audit probe returned empty 404 responses. Both starts logged disabled EF registration and no database file appeared. An earlier start without a trusted peer was refused. This exercise used no Azure services.
+
+Use the #426 path restrictions and #428 restart checks. Require the disabled-provider startup
+message, no database files, both clock results and an identical replay after process replacement.
+Stop on unexpected writes, account access or scope drift. Roll back only to a tested database-free
+package with matching settings and compatible encrypted keys, otherwise withdraw. Reintroducing
+accounts or durable audit writes requires a new storage and recovery decision.
+
+This removes the database charge from the design. Keep deployment deferred until the full
+monthly cost including tax is verified below USD 10, preferably zero. Proxy trust, key custody,
+bounded logs, Linux verification of this profile and service eligibility remain separate checks.
+Prepared with OpenAI Codex.
+
 ## MVC trial exposure review (#426)
 
 **Keep public exposure blocked.** The proposed exercise is the bounded RCDS-007 relational clock with synthetic inputs. Set `RCDS__LaboratoryTrial=true` only for an isolated rehearsal with the settings below. The switch restricts the app at startup. It does not provision a host or certify deployment. Verify the switch and negative routes after every restart before opening ingress. An absent switch preserves the full local application.
@@ -1230,12 +1267,16 @@ predates this run. The maintainer's request for corrective work still stands. Ha
 
 ## Manual F1 trial and withdrawal (#428)
 
+**Superseded database steps.** For the database-free trial use the
+[updated settings](#database-free-trial-decision-517) instead of every SQLite, account
+and audit persistence step below. The historical stateful procedure cannot be used as written.
+
 **Blocked. No Azure action is authorized by this runbook or its merge.** Use local MVC with `dotnet run --project src/RCDS.Web --launch-profile http` and open `http://localhost:5195/Laboratory`. Keep that path available throughout. Do not change Pages, DNS, repository settings or workflows.
 
 ### Before creation
 
 1. Record a named maintainer as operator, a backup contact, an attended UTC window and a private evidence location. The operator owns containment, removal and invoice follow-up. Obtain written approval for the exact subscription, group, artifact, operator-only audience, time limit, USD 0 target and emergency withdrawal authority. Require separate approval for provider registration. No public release is included.
-2. Resolve #423–#427 first. Require Linux x64 parity and rollback with the selected build, verified proxy identity, durable SQLite locks and audit recovery, protected key storage and rotation, restricted ingress and logging. Identify how to check each meter, including delayed charges, and verify access to the next invoice. If rollback, deletion rights or charge verification is incomplete, stop before creation.
+2. Resolve #423–#427 first. Require Linux x64 parity and rollback with the selected build, verified proxy identity, the database-free trial settings and restart checks, protected key storage and rotation, restricted ingress and logging. Identify how to check each meter, including delayed charges, and verify access to the next invoice. If rollback, deletion rights or charge verification is incomplete, stop before creation.
 3. In the portal confirm the intended directory, active **RCDS** subscription and existing **rg-rcds-laboratory**. Compare private identifiers, roles, locks, inherited policy and provider status. Repeat the read-only quota and runtime checks in #423. Capture a timestamped inventory of existing resources, dependencies, costs, meters and budget delivery status across the subscription. Preserve this baseline. Never treat an empty cost view as zero.
 4. Prepare a private change list with exact resource IDs when available, owner, creation time, purpose, expiry, dependencies and removal authority. Allow only a dedicated single-worker **Linux Free F1** plan and one **Web App**, Code, West Central US (preferred under [#516](#west-central-us-eligibility-review-516), replacing South Central US), supported built-in .NET 10 x64, platform hostname and HTTPS Only. Require the verified runtime and region together. Reject an existing shared plan, paid upgrade, alternate region, container, extra instance, slots, Always On, storage or database add-ons, backups, private endpoints, domains, certificate purchases, Application Insights, Log Analytics, paid Defender, diagnostic exports, continuous deployment and policy-added services. Apply all #423 exclusions.
 5. **Final cost gate.** On Review + create compare every proposed resource and meter against the list. Require an explicit zero price, available quota, sufficient storage for deployment and recovery, and a documented way to keep both app and deployment access closed by default. A budget alert cannot cap charges. If any price or dependency is unclear, cancel. Record a fresh maintainer go/no-go before selecting Create. Reconcile actual resources and SKU immediately, including partial failures. Withdraw on drift.
@@ -1244,7 +1285,7 @@ predates this run. The maintainer's request for corrective work still stands. Ha
 
 Keep the app isolated from general traffic from creation onward. Verify explicit unmatched **Deny** separately for [main and SCM site access](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions), including alternate hostnames. Permit only the approved operator source for probes and open SCM only to the deployment operator during transfer. If unavailable on this tier, defer. Disable FTP and basic publishing credentials. Require HTTPS on the platform hostname, valid TLS and a verified single forwarding hop. Do not bypass trust checks.
 
-Apply settings only to this app before launch. Use the complete #424 block with verified host and peer, the #425 offline initialization and compatible backup, and #426 log limits and key controls. The following placeholders must be replaced privately. Keep the database check, audit and rate limits enabled.
+Apply settings only to this app before launch. Use the complete #424 block with verified host and peer, the #517 database-free profile, and #426 log limits and key controls. The following placeholders must be replaced privately. Keep health checks and rate limits enabled.
 
 ```text
 DOTNET_ENVIRONMENT=Production
@@ -1252,7 +1293,8 @@ ASPNETCORE_ENVIRONMENT=Production
 RCDS__LaboratoryTrial=true
 RCDS__OpenTelemetry__Enabled=false
 RCDS__OpenTelemetry__Otlp__Enabled=false
-ConnectionStrings__ApplicationDatabase=Data Source=<approved-absolute-local-file>;Mode=ReadWrite;Pooling=False
+RCDS__DataAccess__Provider=None
+RCDS__DataAccess__Auditing__Enabled=false
 RCDS__DataProtection__ApplicationName=<isolated-trial-name>
 RCDS__DataProtection__KeyRingPath=<private-absolute-directory>
 RCDS__DataProtection__KeyEncryptionCertificatePath=<private-absolute-pfx>
@@ -1274,13 +1316,13 @@ Reject demands for broad roles, publish profiles, public staging URLs or alterna
 
 Limit the reservation to **30 minutes from first creation**, including setup. Begin withdrawal by minute 20 or earlier on failure. No unattended extension. Record UTC times and sanitized results. At startup and after one controlled restart, check HTTPS and security headers, anonymous `/health/live` and `/health/ready` (200 Healthy), `/Account/Login` and `/health/audit-integrity` (empty 404), then the three #422 RCDS-007 queries. Require probability 1/2, expectations +1/2 and −1/2 respectively, exact replay and linked validation for −17. Verify no cookie issuance or sensitive error details. Use synthetic inputs only. No public traffic tests or keep-alive loop.
 
-Check plan, inventory, costs, CPU, memory, outbound bytes, disk and errors before delivery, after probes, every five minutes and at shutdown. Stop on any charge or unexpected meter, stale or unavailable monitoring, scope drift, half of any #423 quota consumed or forecast, failed probe, throttling, incorrect result, lost audit, privacy concern or operator absence. Delayed cost data cannot clear a spending check. If the required visibility is unavailable, remain closed.
+Check plan, inventory, costs, CPU, memory, outbound bytes, disk and errors before delivery, after probes, every five minutes and at shutdown. Stop on any charge or unexpected meter, stale or unavailable monitoring, scope drift, half of any #423 quota consumed or forecast, failed probe, throttling, incorrect result, unexpected database access, privacy concern or operator absence. Delayed cost data cannot clear a spending check. If the required visibility is unavailable, remain closed.
 
 ### Containment, rollback and removal
 
 1. Immediately deny traffic, halt probes and stop the app. Record the incident and preserve restricted evidence. Revoke deployment access and rotate any exposed credentials. Do not reopen automatically.
-2. **Code recovery** applies only within an approved window. Check schema, audit and key compatibility before restoring a verified known-good ZIP and matching settings through the same restricted path. Verify the manifest and repeat probes behind restrictions. Never downgrade the database or replace the ring to force success. With no compatible predecessor, failed recovery or expired approval, keep the app offline and withdraw.
-3. **Resource withdrawal** is mandatory even after successful recovery. Compare current inventory with the baseline and approved change list. Secure required audit and recovery records first. Verify exact ownership and deletion authority, then remove the trial app. Recheck dependencies and [remove the dedicated plan](https://learn.microsoft.com/en-us/azure/app-service/app-service-plan-manage) only if it remains and is empty. Reconcile trial-only grants, credentials, temporary artifacts and policy-created resources individually. Escalate ambiguous or shared items immediately. Never delete the group, subscription, shared data or unrelated resources. Verify resource absence, closed access and restored baseline. Stopping alone is insufficient.
+2. **Code recovery** applies only within an approved window. Check database-free configuration and key compatibility before restoring a verified known-good ZIP and matching settings through the same restricted path. Verify the manifest and repeat probes behind restrictions. Never enable the database or replace the ring to force success. With no compatible predecessor, failed recovery or expired approval, keep the app offline and withdraw.
+3. **Resource withdrawal** is mandatory even after successful recovery. Compare current inventory with the baseline and approved change list. Secure required operational and recovery records first. Verify exact ownership and deletion authority, then remove the trial app. Recheck dependencies and [remove the dedicated plan](https://learn.microsoft.com/en-us/azure/app-service/app-service-plan-manage) only if it remains and is empty. Reconcile trial-only grants, credentials, temporary artifacts and policy-created resources individually. Escalate ambiguous or shared items immediately. Never delete the group, subscription, shared data or unrelated resources. Verify resource absence, closed access and restored baseline. Stopping alone is insufficient.
 4. **Billing closure** stays open after deletion. Compare subscription-wide and per-resource costs by meter and usage date with baseline at removal, after 24 and 48 hours, daily until usage settles and against the next invoice. Include deleted IDs and charges outside the group. Preserve timestamps and reporting freshness. Escalate any discrepancy to the maintainer and billing support, identify the source and verify remediation. Report USD 0 only after invoice reconciliation. Block another trial while any charge or resource remains unexplained.
 
 ### Offline rollback evidence

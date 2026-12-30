@@ -12,7 +12,9 @@ public sealed class LaboratoryTrialTests
     {
         using ApplicationWebApplicationFactory factory = new(new Dictionary<string, string?>
         {
-            ["RCDS:LaboratoryTrial"] = "true"
+            ["RCDS:LaboratoryTrial"] = "true",
+            ["RCDS:DataAccess:Provider"] = "None",
+            ["RCDS:DataAccess:Auditing:Enabled"] = "false"
         });
         using HttpClient client = factory.CreateHttpsClient();
         CancellationToken token = TestContext.Current.CancellationToken;

@@ -1,6 +1,7 @@
 using RCDS.Infrastructure.Data;
 using RCDS.Infrastructure.Data.Auditing;
 using RCDS.Infrastructure.Data.Extensions;
+using RCDS.Infrastructure.Data.Options;
 using RCDS.Infrastructure.Data.Services;
 using RCDS.Web.Accessors;
 using RCDS.Web.HealthChecks;
@@ -22,6 +23,14 @@ public static class DataAccessServiceExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configuration);
+
+        if (configuration.GetValue<bool>("RCDS:LaboratoryTrial") &&
+            (!DataAccessOptions.IsDisabledProvider(configuration["RCDS:DataAccess:Provider"]) ||
+             configuration.GetValue<bool?>("RCDS:DataAccess:Auditing:Enabled") != false))
+        {
+            throw new InvalidOperationException(
+                "The Laboratory trial requires RCDS:DataAccess:Provider=None and RCDS:DataAccess:Auditing:Enabled=false.");
+        }
 
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentActorAccessor, HttpContextCurrentActorAccessor>();
