@@ -142,6 +142,7 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("does not show that a structure determines its own rule or its own horizon", body, StringComparison.Ordinal);
         Assert.Contains("on the one torus examined, no move does", body, StringComparison.Ordinal);
         Assert.Contains("This does not show that the kind of surface is the cause", body, StringComparison.Ordinal);
+        Assert.Contains("On this same torus, two points with the same view have different possible next views", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {
