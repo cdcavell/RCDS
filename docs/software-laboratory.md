@@ -938,6 +938,95 @@ Local Windows Release rehearsal with isolated files and synthetic forwarded HTTP
 
 Illustrative planning within the 1 GB allowance above, in decimal MB: 200 publish, 150 rolled logs (14 × 10 MiB plus margin), 100 database including 80 for audit, outbox and reconciliation, 100 WAL/SHM or journal, 200 migration and recovery staging, 50 keys and other files, 200 reserve. These are estimates, not enforced limits. Measure actual bytes including sidecars before upgrades and during load. Long readers can delay checkpoints and audit retention can exhaust space. Stop intake before any allocation is exhausted and defer if verified recovery copies or growth cannot fit. Never prune audit history to fit. Prepared with OpenAI Codex.
 
+## SQLite storage decision (#517)
+
+**Defer the West Central US F1 trial.** Keep local MVC and its existing SQLite account and audit store.
+The [regional quota](#west-central-us-eligibility-review-516) and [WSL2 rehearsal](#linux-offline-results)
+cannot establish durable local storage on a replacement App Service worker. This follow-up to
+[#425](#mvc-database-readiness-and-recovery-425) records a blocker for [#524](https://github.com/cdcavell/RCDS/issues/524).
+No cloud resources, database settings or application behavior changed.
+
+### Required storage contract
+
+Sources checked 2026-12-30. Microsoft's [App Service settings, HOME and APP_SVC_RUN_FROM_COPY](https://learn.microsoft.com/en-us/azure/app-service/reference-app-settings)
+describe shared storage and a local copy of application code. Neither establishes a durable local
+database mount with SQLite locking and sync guarantees for built-in Linux Code. The precise filesystem
+and mount options for this offer remain unknown. The paths below are design requirements only.
+
+| Location | Contents and constraints |
+| --- | --- |
+| `/home/site/wwwroot` | Shared deployment content. Keep replaceable and read-only to the app. Never put private state under the web root. |
+| `/home/rcds/state/application.db` | Reject this shared candidate. [SQLite WAL §§1 and 2.2](https://sqlite.org/wal.html) excludes network filesystems. One worker cannot change the backing filesystem. |
+| `<durable-local>/state/application.db` | Required but no qualifying F1 path identified. One database holds migrations, external links, audit records, completion outbox, findings and remediations. Require crash-safe flushes, exclusive writer coordination and survival across recycle, redeployment and worker replacement. |
+| Same directory, suffixes `-wal`, `-shm`, `-journal` | Keep WAL, shared-memory index and any rollback journal beside the database. Require reliable byte-range locks, shared memory and directory create, rename and delete rights. Never redirect sidecars to temporary space. |
+| `/tmp/rcds-<run>/` | Disposable private scratch only. Verify the effective SQLite temporary directory, spill behavior and local quota before use. Assume loss on replacement. Clean only owned scratch after all users exit. |
+| `<independent-private>/backup/<generation>/application.db` | Require an encrypted, access-controlled recovery copy outside the worker failure domain. No destination or price approved. Stage restores in a fresh private directory on a qualified local volume. |
+
+Use owner-only directories and files (0700 and 0600 or verified equivalents), restricted to the service
+and authorized recovery operator. Check actual identity, ownership, denied access and permissions on new
+sidecars. See [SQLite temporary files §§2.1–2.3 and 5](https://sqlite.org/tempfiles.html).
+
+### Local interruption and growth evidence
+
+On 2026-12-30 a disposable C# process used the application services at `d2897c7` on Windows NTFS,
+Release .NET 10, with pooling off, a fresh migrated database and synthetic identities. The first
+standalone helper restore warned about a transitive package. Repeating with the repository's
+Microsoft.Bcl.Cryptography 10.0.16 pin produced a warning-free build and the same byte counts.
+For this measurement only, disable automatic checkpoints on one open test connection and save
+one new external account per transaction. These are sampled file lengths, not maximum disk use.
+
+| Sample | Database bytes | WAL bytes | SHM bytes |
+| --- | ---: | ---: | ---: |
+| After migration and close | 139,264 | 0 | 0 |
+| First commit | 139,264 | 49,472 | 32,768 |
+| 25 commits | 139,264 | 1,264,872 | 32,768 |
+| After abrupt exit, before reopen | 139,264 | 1,264,872 | 32,768 |
+| After recovery, one further commit and successful truncate checkpoint | 163,840 | 0 | 32,768 |
+| Final close | 163,840 | 0 | 0 |
+
+The helper saved the 25 account and 25 audit IDs, then staged another account inside an open transaction.
+A second immediate writer returned SQLITE_BUSY after a one-second timeout. Its reader saw 25 accounts.
+The helper terminated itself without disposal. A fresh process verified integrity and exact committed ID
+sets, then committed another account, reaching 26 accounts and 26 audits. This run had an empty outbox.
+
+A separate run staged one synthetic pending completion after the 25 commits and took an online backup
+before interrupting the next transaction. The WAL reached 1,314,312 bytes. The recovered database and
+backup each contained one matching outbox ID, status and idempotency key. The additional outbox save
+also left one more audit record than in the first run. Delivery, power loss, disk exhaustion and Azure
+worker replacement remain untested.
+
+The [readiness tests](../tests/RCDS.Web.Tests/ApplicationDatabaseHealthCheckTests.cs) cover missing and
+read-only storage, migration and missing audit schema. The online backup test opens a live WAL database,
+takes a snapshot, commits a later audited account and restores into an empty directory. It checks
+readiness, integrity, the original identity and the exact earlier audit IDs. The later write is outside
+the recovery point. A healthy restored copy alone cannot establish continuity.
+
+### Stop, recover and reconsider
+
+1. Retain the #425 planning bounds within 1 GB shared plan storage. Stop intake before the database
+   reaches 100 MB, journals and sidecars reach 100 MB, staging reaches 200 MB or the reserve falls below 200 MB.
+   Account separately for scratch, backups, logs and keys. These are operator thresholds without automated
+   enforcement. The 25-commit WAL grew by 1,215,400 bytes after the first commit. Do not extrapolate a safe lifetime.
+2. Drain writes and readers. Preserve failed state and sidecars together. On a healthy source use the
+   [online backup API](https://sqlite.org/backup.html) and verify the closed snapshot before rotating copies.
+   Keep the last verified generation until its replacement passes restore. If space is insufficient, stay offline.
+   For planned cleanup on a verified healthy database check [wal_checkpoint(TRUNCATE)](https://sqlite.org/pragma.html#pragma_wal_checkpoint)
+   for busy or error and confirm zero WAL length. Never unlink live sidecars or prune audit history to reclaim space.
+3. Restore to a new path with matching binaries and keys. Check integrity, migrations, identity mappings,
+   audit IDs, pending completions and reconciliation against the recovery manifest. Account for every
+   post-snapshot write before switching. Require healthy readiness and a controlled audited write.
+   On any gap retain both generations, deny traffic and investigate. Keep readiness enabled.
+4. Reject ephemeral primary storage and network WAL. A rollback journal still needs
+   [reliable network locking and write ordering](https://sqlite.org/useovernet.html). A server database
+   would require separate approval, provider and migration work, transaction and audit parity, backup drills
+   and bounded pricing. A stateless design would need a separate decision on identity and audit obligations.
+   Neither is an approved fallback.
+5. Before reconsideration require documented mount guarantees, a bounded retention and recovery plan,
+   and [#521](https://github.com/cdcavell/RCDS/issues/521) evidence for all charges including backups,
+   transfer and taxes within USD 10 monthly, preferably zero. Reserve mount inspection, contention,
+   replacement, low-space and recovery trials for a separately approved isolated service test.
+   If preconditions cannot be met, remain local. Prepared with OpenAI Codex.
+
 ## MVC trial exposure review (#426)
 
 **Keep public exposure blocked.** The proposed exercise is the bounded RCDS-007 relational clock with synthetic inputs. Set `RCDS__LaboratoryTrial=true` only for an isolated rehearsal with the settings below. The switch restricts the app at startup. It does not provision a host or certify deployment. Verify the switch and negative routes after every restart before opening ingress. An absent switch preserves the full local application.

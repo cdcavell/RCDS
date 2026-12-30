@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -137,6 +138,80 @@ public sealed class ApplicationDatabaseHealthCheckTests
 
         Assert.Empty(report.Entries);
         Assert.Equal(HealthStatus.Healthy, report.Status);
+    }
+
+    /// <summary>Checks that a live WAL backup recovers the account and audit boundary together.</summary>
+    [Fact]
+    public async Task Readiness_OnlineBackup_PreservesCommittedAccountAndAuditBoundary()
+    {
+        CancellationToken token = TestContext.Current.CancellationToken;
+        DirectoryInfo root = Directory.CreateTempSubdirectory("rcds-backup-");
+        try
+        {
+            string source = Path.Combine(root.FullName, "source.db");
+            string backup = Path.Combine(root.FullName, "snapshot.db");
+            string restored = Path.Combine(root.CreateSubdirectory("restore").FullName, "app.db");
+            Guid user = Guid.NewGuid();
+            Guid[] auditIds;
+            await using (ServiceProvider provider = BuildProvider(CreateSqliteConfiguration(source)))
+            await using (AsyncServiceScope scope = provider.CreateAsyncScope())
+            {
+                ApplicationDbContext db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await db.Database.MigrateAsync(token);
+                await db.Database.OpenConnectionAsync(token);
+                SqliteConnection writer = (SqliteConnection)db.Database.GetDbConnection();
+                await using SqliteCommand mode = writer.CreateCommand();
+                mode.CommandText = "PRAGMA journal_mode";
+                Assert.Equal("wal", await mode.ExecuteScalarAsync(token));
+                // Keep the new account in the WAL so a main-file-only copy would lose it.
+                mode.CommandText = "PRAGMA wal_autocheckpoint=0";
+                await mode.ExecuteNonQueryAsync(token);
+                db.ExternalLoginAccounts.Add(new ExternalLoginAccount
+                {
+                    LocalUserId = user,
+                    ProviderName = "test",
+                    ProviderUserId = "before"
+                });
+                await db.SaveChangesAsync(token);
+                Assert.True(new FileInfo(source + "-wal").Length > 0);
+                auditIds = await db.AuditRecords.OrderBy(a => a.Id).Select(a => a.Id).ToArrayAsync(token);
+                Assert.NotEmpty(auditIds);
+                string? backupConnection = CreateSqliteConfiguration(backup).GetConnectionString("ApplicationDatabase");
+                await using (SqliteConnection destination = new(backupConnection))
+                {
+                    await destination.OpenAsync(token);
+                    writer.BackupDatabase(destination);
+                }
+
+                db.ExternalLoginAccounts.Add(new ExternalLoginAccount
+                {
+                    LocalUserId = Guid.NewGuid(),
+                    ProviderName = "test",
+                    ProviderUserId = "after"
+                });
+                await db.SaveChangesAsync(token);
+                Assert.True(await db.AuditRecords.CountAsync(token) > auditIds.Length);
+            }
+
+            File.Copy(backup, restored);
+            IConfiguration configuration = CreateSqliteConfiguration(restored);
+            Assert.Equal(HealthStatus.Healthy, (await CheckReadinessAsync(configuration)).Status);
+            await using ServiceProvider restart = BuildProvider(configuration);
+            await using AsyncServiceScope reopened = restart.CreateAsyncScope();
+            ApplicationDbContext copy = reopened.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            await copy.Database.OpenConnectionAsync(token);
+            await using var check = copy.Database.GetDbConnection().CreateCommand();
+            check.CommandText = "PRAGMA integrity_check";
+            Assert.Equal("ok", await check.ExecuteScalarAsync(token));
+            ExternalLoginAccount account = await copy.ExternalLoginAccounts.SingleAsync(token);
+            Assert.Equal(user, account.LocalUserId);
+            Assert.Equal("before", account.ProviderUserId);
+            Assert.Equal(auditIds, await copy.AuditRecords.OrderBy(a => a.Id).Select(a => a.Id).ToArrayAsync(token));
+        }
+        finally
+        {
+            root.Delete(recursive: true);
+        }
     }
 
     private static ServiceProvider BuildProvider(IConfiguration configuration)
