@@ -2,6 +2,8 @@
 
 Phase 0A, 2026-12-30, for [#540](https://github.com/cdcavell/RCDS/issues/540) under [#539](https://github.com/cdcavell/RCDS/issues/539). **Proposed, unregistered, planning only; not independently reviewed.** Screening a candidate is not selecting or activating a research target. Evidence is pinned to `main` at [`0a2c632`](https://github.com/cdcavell/RCDS/tree/0a2c632a9cba03542e12fb8de384839781900954).
 
+**Closed out on merge of the closeout for [#543](https://github.com/cdcavell/RCDS/issues/543).** The maintainer accepted C0 and separately chose retirement on 2026-12-30; retirement takes effect on that merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-543). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate L22 has a positive answer by hand. An eight-vertex torus and an eight-vertex sphere can look the same from a marked vertex of degree 6, and only the sphere must allow degree 5 next. The reason is elementary: on the torus below, every pair of old vertices is already joined, so no flip can lower the mark's degree. On an eight-vertex sphere there are too few edges for that to happen. No material gap is left for more hand controls or a source audit.
 
 ## Baseline: RCDS-021 as accepted
@@ -273,3 +275,60 @@ If the maintainer accepts C0, the next step is the closeout [#543](https://githu
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
 
 **PR #545 review clarification (OpenAI ChatGPT, AI-assisted; not independent human review).** The finite examples, L22 answer and recommendation of C0 are unchanged. Clarified that the edge-count inequality is necessary rather than sufficient for blocking all six degree-decreasing flips; the actual incidence pattern supplies the witness. Made the distinction between a mod 2 boundary and contractibility explicit, qualified inference of genus from the local view, and noted the within-torus distinction already present in the listed marks and flips. Unchecked bibliographic details remain leads, not citations. No new model, controls, research computation or source audit was performed.
+
+## Closeout: C0, no suitable bounded target (issue #543)
+
+**Decision date:** 2026-12-30. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's separate decision; until then RCDS-022 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #545](https://github.com/cdcavell/RCDS/pull/545), the maintainer wrote “I approve C0 and retirement of RCDS-022. Please work issue #543 and close #541 and #542 as not planned.” The evidence is the Phase 0A note above, merged in [`9e2a2c0`](https://github.com/cdcavell/RCDS/commit/9e2a2c0).
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here the maintainer stated both.
+
+### Plain-language answer
+
+The central question was: how does the intrinsic topology of a borderless structure constrain its ability to transform and determine its subsequent observational possibilities, without reference to external space? For this comparison only:
+
+- **What is compared?** Two kinds of borderless surface, a sphere and a torus (the surface of a ring), each given only as a list of triangles. No surrounding space is used. Both follow the same supplied move and the same supplied way of looking.
+- **What does the kind of surface fix?** With the number of points held fixed, it fixes the number of edges. A torus has more edges than a sphere, so fewer pairs of points are left unjoined.
+- **Can it block all change?** Yes, in one case. A move needs an unjoined pair. A torus with 7 points has none, so it cannot move at all. A sphere with 7 points always can.
+- **What about 8 points?** A point with six neighbors has the same local view on both surfaces. On the sphere, some move always takes one neighbor away. On the torus worked here, no move does, although three moves are possible elsewhere. The [comparison](#matched-comparison) lists them.
+- **Is the kind of surface the cause?** Not shown. Surface type and edge count always change together here, so the comparison cannot separate them. The sphere has too few edges to block those moves. The torus has enough, but it is the actual arrangement of its edges that blocks them.
+- **Does the kind of surface settle what can be seen next?** No. On this same torus, two points with the same local view have different possible next views: marks 6 and 2 give $\{6\}$ and $\{6,7\}$.
+- **Can a point tell which surface it is on?** Not from this local view alone, when both kinds are allowed.
+- **Does the structure determine what happens?** Its triangles and the supplied rule fix which moves are allowed. They do not fix which one happens, and the rule and the view were supplied, not produced by the surface.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied and derived | See the [input ledger](#input-ledger) | Local definitions |
+| Seven-vertex control | Every seven-vertex torus in the class is terminal. See the [control](#terminal-control-seven-vertices) | Derived from local definitions |
+| L22 | Positive, by one eight-vertex torus checked over every flip. See the [screen](#screen-of-l22) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Sphere side | Blocking needs at least 21 edges and a sphere has 18. This is necessary for blocking, not sufficient. See [why the sphere differs](#why-the-sphere-differs) | Derived from local definitions, for 8 vertices and degree 6 only |
+| Genus as the cause | Not separable from edge count in this comparison | Unsupported |
+| Controls | Worked: the seven-vertex torus, one eight-vertex torus, and the two retained RCDS-021 spheres. Not worked: relabeled copies, second flips, other eight-vertex tori, and marks of another degree. No attempted witness failed | Checked by hand; no computation |
+| Overlap | RCDS-021 is closest in the model and RCDS-012 in the logic. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None relied on. The leads in the [source table](#sources-and-attribution) were not verified | Attribution unresolved; no novelty claimed |
+| Gaps | None left in L22 as posed. Whether every such torus omits degree 5 was outside the question | Planning judgment |
+
+C0 is an administrative decision, not an impossibility theorem. It does not say that topology has no effect on transformation. The result depends on the declared classes, flip rule and view, at 7 and 8 vertices. Nothing here concerns physical space, horizons, cosmology, time, consciousness or the origin of laws.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#540](https://github.com/cdcavell/RCDS/issues/540), 0A | Completed; PR #545 merged | Frozen model, terminal control, screen of L22 and overlap check |
+| [#541](https://github.com/cdcavell/RCDS/issues/541), 0B | Unstarted; closed as not planned on maintainer instruction, 2026-12-30 | Early stop at 0A; the named witness was already fully checked |
+| [#542](https://github.com/cdcavell/RCDS/issues/542), 0C | Unstarted; closed as not planned on maintainer instruction, 2026-12-30 | No open source question affected the answer |
+| [#543](https://github.com/cdcavell/RCDS/issues/543), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#539](https://github.com/cdcavell/RCDS/issues/539), parent | Completed on merge | Acceptance met through the permitted early stop |
+
+The decision quoted above did not mention #539. It is set to close with this closeout because no phase remains; the maintainer accepts that by merging.
+
+No target is selected and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. RCDS-021 and all other dispositions are unchanged. No further RCDS-022 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2026-12-30 and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority and scopes.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
