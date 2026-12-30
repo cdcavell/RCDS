@@ -20,7 +20,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
-- Refreshed [South Central US Linux F1 eligibility](docs/software-laboratory.md#south-central-us-eligibility-review-516) for #516. Subscription eligibility and the USD 10 monthly ceiling remain unverified. Prepared with OpenAI Codex.
+- Recorded Microsoft.Web registration and the [West Central US Linux F1 preference](docs/software-laboratory.md#west-central-us-eligibility-review-516) for #516. Regional F1 quota is available there. Linux eligibility and the USD 10 monthly ceiling remain unverified. Prepared with OpenAI Codex.
 
 - Recorded the [Linux offline rehearsal](docs/software-laboratory.md#linux-offline-results) for #427 at `003cfaa`, including MVC checks, recovery timings and resource measurements. Azure deployment remains deferred. Prepared with OpenAI Codex.
 
