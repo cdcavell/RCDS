@@ -23,6 +23,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added a [focused literature comparison with computational mechanics](docs/rcds-computational-mechanics-comparison.md) (#513). It checks three papers on causal states, prediction and retrodiction, and local causal states against RCDS-006, RCDS-011, RCDS-012 and RCDS-013 on three separate questions: what can be observed, what changes and what can be recovered. The only exact match is the form of the already recorded test; no formal bridge and no distinct next question were found. Planning only, not independently reviewed: no finding, target, disposition, review scope or research priority changes, and the maintainer's choice of disposition is still open. Prepared with Anthropic Claude.
+
 - Require explicit database-free settings for the restricted MVC Laboratory trial (#517).
   The full local app retains its SQLite default. Existing account and audit records are untouched.
   Prepared with OpenAI Codex.
