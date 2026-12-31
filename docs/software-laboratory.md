@@ -2719,6 +2719,67 @@ affected month. No paid fallback or public access.
 
 Prepared by OpenAI Codex.
 
+## Continuing hosting decision (#578)
+
+**2026-12-31 · Maintainer decision for continuing hosting**
+
+“I approve and authorize the F1 configuration for continuing hosting.”
+
+The maintainer subsequently **approved deployment of the F1 configuration**
+and explicitly accepted that the USD 8 monthly target including tax cannot
+be guaranteed. This extends the [configuration approval](#trial-readiness-review-575)
+and supersedes the requirement to guarantee the cost ceiling before deployment.
+Keep tracking actual costs and escalate any forecast or actual overrun.
+The remaining [#578 stop conditions](https://github.com/cdcavell/RCDS/issues/578)
+on isolation, key custody and independent cleanup still apply. Resolve them
+before execution. The [#576 preflight](#restricted-trial-preflight-576) stopped before
+creation at 14:08 UTC. The operator skipped the hosted trial. No hosted
+result exists even for the proposed database-free RCDS-007 profile.
+This decision under [#570](https://github.com/cdcavell/RCDS/issues/570)
+does not extend to other explorers. Local MVC, persistence, Pages and
+research status remain unchanged.
+
+### Evidence and outstanding work on 2026-12-31
+
+Keep each issue open. The owners below must resolve prerequisites before
+allocation and reserve host observations for a separately authorized trial.
+
+| Issue and owner | Evidence and decision | Deferred hosted checks |
+| --- | --- | --- |
+| [#516](https://github.com/cdcavell/RCDS/issues/516) · Subscription administrator | [#571](#regional-qualification-before-allocation-571) confirmed Microsoft.Web registration and no visible policy assignments at subscription and group scopes. Defer until inherited policy coverage and West Central US Linux F1 capacity are verified. | Check placement, effective SKU, one worker, runtime patch and included allowances. |
+| [#518](https://github.com/cdcavell/RCDS/issues/518) · Network and application owners | [#572](#trusted-path-qualification-572) rejected the proposed trust boundary. Establish an exclusive stable peer, hop count and replacement of caller-supplied forwarding headers. | Verify TLS, redirects and distinct client identities through the actual proxy. |
+| [#519](https://github.com/cdcavell/RCDS/issues/519) · Security and recovery owners | [#573](#f1-isolation-and-custody-qualification-573) found the integrated certificate option unsuitable for F1. Local key recovery cannot establish hosted custody. Resolve initial app and SCM denial, private delivery, renewal and log disposal. | Verify excluded-client denial, publisher revocation, access separation and recovery after restart. |
+| [#521](https://github.com/cdcavell/RCDS/issues/521) · Billing owner | [#574](#monthly-cost-qualification-574) lacked five-minute visibility. Estimate exposure through failed cleanup and verify alert delivery. The maintainer accepts the uncertain maximum. | Measure subscription usage against a fresh baseline and reconcile any actual trial through settlement. |
+
+The local Windows MVC test passed route, health, input and exclusion
+checks. The release owner still needs to verify the retained [#522 ZIP](#corrected-candidate-rehearsal-522)
+against its recorded digest or qualify a replacement. The independent
+cleanup operator must confirm effective removal rights, staffing, alarms
+and escalation before a timed run.
+
+At 14:19 UTC the [#577 review](#withdrawal-review-577) found zero listed
+resources. Withdrawal, incremental trial charges and trial tax reconciliation
+were **inapplicable**. Independent deletion remains untested. The portal's
+USD 0.00 snapshot leaves the monthly maximum, subscription tax and fees,
+and remaining margin (USD 8 less all charges) **unknown**. Keep USD 2
+in reserve outside the target and require zero incremental trial cost.
+
+### Consequences of continuing operation
+
+Sustained traffic could exhaust shared quotas and interrupt service or
+increase transfer costs. Suspend access on quota or cost risk without
+paid fallback. Expired certificates or lost keys could prevent recovery.
+Require tested renewal, revocation and restoration before service resumes.
+Failed withdrawal could prolong exposure and charges across billing periods.
+Escalate immediately and continue containment and billing checks until
+resolved. A short successful trial could not establish these long-term bounds.
+
+The written approval above covers continuing operation of the specified
+F1 resources only. Public release requires separate written authorization.
+Closing #570 grants no additional rights.
+
+Prepared by OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
