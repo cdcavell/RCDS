@@ -1754,6 +1754,124 @@ and audit persistence step below. The historical stateful procedure cannot be us
 
 **Blocked. No Azure action is authorized by this runbook or its merge.** Use local MVC with `dotnet run --project src/RCDS.Web --launch-profile http` and open `http://localhost:5195/Laboratory`. Keep that path available throughout. Do not change Pages, DNS, repository settings or workflows.
 
+### Operator-only withdrawal rehearsal (#523)
+
+**Planning only. Defer creation.** This revision governs the #428 procedure
+below wherever they differ. Neither merge nor earlier approval opens access.
+The local alternative remains available. No Azure calls, external probes,
+billing edits or live trial were part of the 2026-12-31 tabletop.
+
+#### Private change record required before any decision
+
+| Field | Proposed scope |
+| --- | --- |
+| Accountable person | Repository maintainer `cdcavell`, proposed hosting operator and RCDS subscription owner. Confirm both roles, a named alternate with independent management access, an attended UTC window and private incident contacts in writing. No implicit delegation. |
+| Protected baseline | RCDS subscription, existing South Central US group `rg-rcds-laboratory`, budget, roles, policies, registrations, existing resources and every unrelated dependency. Capture their IDs and relationships before creation. Never delete the group. |
+| Only proposed additions | One new single-worker Linux Free F1 plan and one new Code Web App in West Central US. Built-in .NET 10 x64, framework-dependent `dotnet RCDS.Web.dll`, default hostname only. No paid fallback or extra services. Apply every exclusion below. |
+| Candidate | [#522 rehearsal](#corrected-candidate-rehearsal-522) at `787e740188702fe8e44ec43903caa311c5779ace`. Only the retained ZIP with SHA-256 `87ec5d6901eebf244eeaac78592078f53b02e5c2abed170db56b5b4f448b2a78` is proposed. Rehash privately and match the #522 manifest and reviewed settings. A rebuild is a new candidate requiring requalification. |
+| Authority and expiry | Before creation obtain fresh written permission for these two exact planned IDs, containment, removal and revocation of trial-only grants. Record owner, purpose, dependencies, timestamps and observed creation IDs. Start T at first creation request, including partial failure. Begin withdrawal by T+20 minutes and finish by T+30. Expiry ends testing even during recovery. Emergency containment and cleanup authority must survive expiry. |
+
+**Cost gate.** Keep the #521 $0 target and stop on **any charge**. The $8
+monthly maximum for the entire subscription including tax preserves $2
+of the $10 ceiling. It grants no trial spending allowance. Before T, require
+a zero incremental upper bound even during failed cleanup. Exclude paid
+meters through enforceable restrictions and verify fixed prices or hard
+limits including transfer, storage, key custody, logging and residual
+resources. Include pending liabilities in the subscription maximum.
+Neither elapsed time, stopping the worker nor delayed alerts enforce this.
+The bounds and timely visibility remain unverified. Cancel before T.
+
+#### Ordered checks for a future authorized operator
+
+1. **Before T.** Require the #516 offer, quota, policy and runtime evidence,
+   tested management denial and removal rights, rollback compatibility,
+   current meter visibility and invoice access. Verify independently that
+   application and SCM unmatched traffic can both be denied atomically at
+   creation, including alternate paths. A permissive interval followed by
+   lockdown fails. Keep both closed if either check fails.
+2. **Before delivery.** Reconcile actual IDs, region, SKU and dependencies.
+   Verify denial separately on both hosts from a sanctioned excluded source
+   before any package transfer. Disable FTP and basic publishing. Allow
+   only the named operator source and temporary scoped Entra identity on
+   SCM during transfer. Keep application ingress closed. Use the Production
+   settings below with #517 data access disabled, no connection strings,
+   no database or application audit retention. Require #519 private ring,
+   recoverable encryption certificate, rotation and restricted redacted
+   logs outside content. Confirm platform audit visibility and retention
+   separately. Reject missing custody, unexpected export or any database
+   access. Verify deployed hashes and runtime patch, revoke temporary
+   access and verify SCM denial again.
+3. **Operator only.** After separate access approval allow one operator
+   source on the app. Verify HTTPS Only, certificate chain and hostname,
+   HTTP refusal or safe HTTPS redirect, security headers and #518's
+   explicit single trusted peer. Require sanitized evidence of header
+   replacement, symmetric client and scheme fields and no direct worker
+   bypass. Never infer trust from one observed IP or relax the allowlist.
+4. **Bounded smoke test.** At most two serial passes, one before and one
+   after one controlled restart. Per pass GET each health and excluded
+   route in the attended checklist below once, plus the index (empty
+   404), CSS (200) and each of the three #422 queries once. Replay each
+   valid record once. Require identical records, both signs, preserved
+   invalid input and keyboard focus on the linked field. Check ring
+   continuity and effective settings across restart. No retries, public
+   load, background pings or real user data. A five-second local recycle
+   exercises process recovery. It cannot demonstrate platform idle
+   eviction, which requires independently observed inactivity and unload.
+   Do not extend this window to measure it.
+
+Record timestamped inventory, SKU, costs, meter freshness, errors and
+usage at T, before delivery, after each probe sequence, every five minutes
+through removal and at shutdown. Apply the immediate stops below to
+observed or projected use at **half** any #423 limit (90 CPU seconds per
+five minutes, 1,800 per day, 82.5 MB daily outbound, 512 MB memory or
+0.5 GB disk). Also stop on lost operator coverage, stale evidence,
+unexpected meters, access drift, parity or probe failure, security concern
+or insufficient time to remove everything. Never wait for the next sample.
+
+#### Mock inventory and incident decisions
+
+The local exercise used an in-memory protected group and existing resource,
+plus mock plan and app IDs. It checked removal order and residual sets
+only. Actions below are operator decisions, not service observations.
+
+| Scenario | Decision and mock result |
+| --- | --- |
+| Upfront denial unavailable | Cancel. Nothing added or removed. |
+| Partial creation | Reconcile the operation record. Only the confirmed empty new plan was removed. |
+| Bad package | Deny both hosts, halt probes and stop the app. With no separately verified compatible predecessor, return to local MVC. Remove app then empty plan. |
+| Unexpected plan attachment | Remove verified trial app only. Preserve shared plan and escalate. |
+| Locked app | Both resources remain. Escalate immediately without removing locks or widening rights. |
+| Unrecognized inventory | Remove verified independent app and empty plan only. Preserve and investigate the unknown ID. |
+| Delayed charge | Remove both in order. Keep billing incident open even with zero residual IDs. |
+| Stale readings | Withdraw immediately. Remove both in order and suspend further trials. |
+
+All eight cases preserved both baseline entries. For any stop, first deny
+both surfaces, revoke temporary grants, halt delivery and traffic, stop the
+worker and secure evidence. Rotate exposed secrets. A privately rehearsed
+restore of the pinned package after corruption requires matching settings,
+keys and manifest behind denial. It never resets T or authorizes reopening.
+If identity, ownership or dependencies are uncertain, preserve the disputed
+resource. Names or tags alone cannot establish ownership.
+
+The operator compares fresh subscription and group inventories with the
+baseline, including child resources, grants, deployments, storage, logs
+and meters. Verify app absence and no other attachments before removing
+the dedicated plan. Repeat after deletion settles. If access fails, the
+alternate takes containment and the subscription owner immediately
+escalates to Azure support through the approved channel. Record residual
+IDs, ongoing exposure and handoff privately. Keep the incident open until
+removal and billing are verified. The owner checks daily through the next
+invoice, matching opening balances, usage, late postings and tax by meter.
+Investigate every difference before claiming zero incremental cost.
+
+**Open evidence for #524.** Require preallocation proof of restrictive
+creation, enforceable cost bounds, timely monitoring and guaranteed
+withdrawal before reconsideration. Only an allocated service could confirm
+actual placement and patch, live TLS and proxy behavior, SCM isolation,
+storage and key survival, platform audit and quota behavior, deletion
+completion and eventual billing. This exercise authorizes none of those
+checks. Prepared by OpenAI Codex.
+
 ### Before creation
 
 1. Record a named maintainer as operator, a backup contact, an attended UTC window and a private evidence location. The operator owns containment, removal and invoice follow-up. Obtain written approval for the exact subscription, group, artifact, operator-only audience, time limit, USD 0 target and emergency withdrawal authority. Require separate approval for provider registration. No public release is included.
@@ -1785,7 +1903,7 @@ SCM_DO_BUILD_DURING_DEPLOYMENT=false
 
 Supply the certificate password only through the approved protected channel in #426. Keep secrets out of ZIPs, command history, screenshots and evidence. Never reuse workstation data or keys. Reject writable state inside published content. Verify effective settings after restart without dumping values.
 
-Build from the reviewed SHA as in #427. Check the inventory and exclude runtime files, development secrets and source. Archive the **contents** of the publish directory with the DLL at ZIP root. Retain SHA-256, manifest, matching configuration revision and known-good package privately. Obtain delivery approval for those hashes. Use a temporary Microsoft Entra identity grant limited to required publish operations on this app. Keep creation and removal privileges separate. With basic authentication disabled use a supported [Azure CLI with Entra authentication](https://learn.microsoft.com/en-us/azure/app-service/deploy-authentication-types) and [manual ZIP deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip). Confirm the subscription and destination again. The following is a future operator example only.
+Use the pinned #522 ZIP. Verify the DLL at ZIP root and exclude runtime state, development secrets and source. If the ZIP is unavailable, defer and repeat #522 before reviewing a replacement. Retain SHA-256, manifest, matching configuration revision and known-good package privately. Obtain delivery approval for those hashes. Use a temporary Microsoft Entra identity grant limited to required publish operations on this app. Keep creation and removal privileges separate. With basic authentication disabled use a supported [Azure CLI with Entra authentication](https://learn.microsoft.com/en-us/azure/app-service/deploy-authentication-types) and [manual ZIP deployment](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip). Confirm the subscription and destination again. The following is a future operator example only.
 
 ```text
 az webapp deploy --subscription <verified-id> --resource-group rg-rcds-laboratory --name <trial-app> --src-path <verified-local-zip> --type zip
@@ -1802,7 +1920,7 @@ Check plan, inventory, costs, CPU, memory, outbound bytes, disk and errors befor
 ### Containment, rollback and removal
 
 1. Immediately deny traffic, halt probes and stop the app. Record the incident and preserve restricted evidence. Revoke deployment access and rotate any exposed credentials. Do not reopen automatically.
-2. **Code recovery** applies only within an approved window. Check database-free configuration and key compatibility before restoring a verified known-good ZIP and matching settings through the same restricted path. Verify the manifest and repeat probes behind restrictions. Never enable the database or replace the ring to force success. With no compatible predecessor, failed recovery or expired approval, keep the app offline and withdraw.
+2. **Code recovery** applies only within an approved window. Check database-free configuration and key compatibility before restoring a verified known-good ZIP and matching settings through the same restricted path. Verify the manifest behind restrictions. Recovery does not grant additional probes or reopening. Never enable the database or replace the ring to force success. With no compatible predecessor, failed recovery or expired approval, keep the app offline and withdraw.
 3. **Resource withdrawal** is mandatory even after successful recovery. Compare current inventory with the baseline and approved change list. Secure required operational and recovery records first. Verify exact ownership and deletion authority, then remove the trial app. Recheck dependencies and [remove the dedicated plan](https://learn.microsoft.com/en-us/azure/app-service/app-service-plan-manage) only if it remains and is empty. Reconcile trial-only grants, credentials, temporary artifacts and policy-created resources individually. Escalate ambiguous or shared items immediately. Never delete the group, subscription, shared data or unrelated resources. Verify resource absence, closed access and restored baseline. Stopping alone is insufficient.
 4. **Billing closure** stays open after deletion. Compare subscription-wide and per-resource costs by meter and usage date with baseline at removal, after 24 and 48 hours, daily until usage settles and against the next invoice. Include deleted IDs and charges outside the group. Preserve timestamps and reporting freshness. Escalate any discrepancy to the maintainer and billing support, identify the source and verify remediation. Report USD 0 only after invoice reconciliation. Block another trial while any charge or resource remains unexplained.
 

@@ -27,6 +27,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Revised the operator-only F1 runbook and recorded eight mock withdrawal cases (#523). Live use remains deferred. Prepared with OpenAI Codex.
+
 - Recorded the #522 local rehearsal against the #422 route inventory and prior Linux evidence. Prepared with OpenAI Codex.
 
 - Added the West Central US F1 monthly cost worksheet and billing review (#521). Unknown all-in costs keep the trial deferred. Prepared with OpenAI Codex.
