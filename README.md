@@ -1,5 +1,9 @@
 # RCDS — Recursive Causal Differentiable Structure
 
+[Open the public MVC Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory)
+to explore RCDS-001 through RCDS-007. The [public package](docs/software-laboratory.md#public-azure-laboratory)
+shares one request limit across visitors. The research remains open for independent review.
+
 > Recursivity is a property of the structure. The horizon is a property of our relationship with it.
 
 RCDS is an open mathematical and computational research laboratory. It investigates existing and emerging research on recursive structures, causality, differentiability, structural invariance, observational horizons and relational time. The guiding line above is a research motivation, not a proved universal statement, and the name RCDS is a working designation, not a claim of an established theory.

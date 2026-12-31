@@ -23,7 +23,14 @@ public static class PipelineExtensions
         // Move order-sensitive middleware only after reviewing the documented invariants.
 
         // 1. Proxy/load balancer correction must happen early.
-        app.UseApplicationForwardedHeaders();
+        if (PublicLaboratory.Enabled)
+        {
+            PublicLaboratory.Configure(app);
+        }
+        else
+        {
+            app.UseApplicationForwardedHeaders();
+        }
 
         // 2. Structured request logging should see corrected scheme, host, and client IP.
         bool trial = app.Configuration.GetValue<bool>("RCDS:LaboratoryTrial");
@@ -46,8 +53,11 @@ public static class PipelineExtensions
             app.Use(LaboratoryTrialAsync);
         }
 
-        // 5. HTTPS enforcement.
-        app.UseHttpsRedirection();
+        // App Service HTTPS Only redirects before TLS termination for the public package.
+        if (!PublicLaboratory.Enabled)
+        {
+            app.UseHttpsRedirection();
+        }
 
         // 6. Static files before routing if using MVC/Razor UI.
         app.UseStaticFiles();
@@ -76,8 +86,11 @@ public static class PipelineExtensions
     {
         HttpRequest request = context.Request;
         context.Response.Headers.CacheControl = "no-store";
-        if (!HttpMethods.IsGet(request.Method) ||
-            request.Path.Value is not ("/Laboratory/Rcds007" or "/css/laboratory.css" or "/health/live" or "/health/ready"))
+        bool allowedMethod = HttpMethods.IsGet(request.Method) ||
+            (PublicLaboratory.Enabled && HttpMethods.IsHead(request.Method));
+        bool allowedPath = request.Path.Value is "/Laboratory/Rcds007" or "/css/laboratory.css" or "/health/live" or "/health/ready" ||
+            (PublicLaboratory.Enabled && PublicLaboratory.IsExplorerPath(request.Path.Value));
+        if (!allowedMethod || !allowedPath)
         {
             context.Response.StatusCode = StatusCodes.Status404NotFound;
         }

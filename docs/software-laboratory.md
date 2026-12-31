@@ -1,5 +1,58 @@
 # Software laboratory
 
+## Public Azure Laboratory
+
+**2026-12-31 · [Open the seven explorers](https://rcds-laboratory.azurewebsites.net/Laboratory).**
+The maintainer subsequently authorized direct public deployment of RCDS-001
+through RCDS-007, superseding the restricted-only decision and disposable
+trial requirement below. This changes distribution only. Independent review
+and research status are unchanged. No additional paid services were selected.
+The $8 monthly target includes fees and taxes and is not a guaranteed cap.
+
+The original deployment was built separately from `73aa393` with local
+changes (ZIP SHA-256 `c441eaf0694acbff927cc2b037e40b843ff92e085a0d363d42cd95ebea3a7ce2`).
+This integration isolates that behavior behind a build option. A rebuild
+has a different binary identity. Merging does not deploy or update Azure.
+
+### Build and verify locally
+
+From the repository root with PowerShell 7.4+, Python 3 and the .NET 10 SDK,
+choose a new directory outside the checkout.
+
+```powershell
+$out = Join-Path ([IO.Path]::GetTempPath()) ("rcds-public-" + [guid]::NewGuid())
+./eng/laboratory/Publish-PublicLaboratory.ps1 -OutputDirectory $out
+python eng/laboratory/verify_public_lab.py (Join-Path $out 'publish')
+```
+
+The [packager](../eng/laboratory/Publish-PublicLaboratory.ps1) uses isolated
+build outputs and locked restore. It produces a framework-dependent
+`laboratory.zip` with the DLL at its root. The [smoke test](../eng/laboratory/verify_public_lab.py)
+starts Kestrel on loopback with the expected Host. It checks the index,
+27 explorer routes, CSS, health, forbidden paths, query limit and host filter.
+Ordinary builds retain local MVC and the earlier single-explorer trial option.
+
+### Public operating settings
+
+Use only the existing West Central US Linux F1 site with one worker,
+`DOTNETCORE|10.0`, startup `dotnet RCDS.Web.dll`, Production and
+`rcds-laboratory.azurewebsites.net`. Keep HTTPS Only enabled, minimum TLS
+1.2, Always On off, FTP disabled, both basic publishing policies disabled
+and automatic forwarding off. The worker relies on Azure for HTTPS redirects.
+Do not expose its HTTP listener directly. Leave SCM default-deny independent
+of the public site. The initial Entra ZIP upload used a temporary single-IP
+SCM exception, removed after deployment. Verify SCM returns 403 afterwards.
+
+The public build serves anonymous read-only requests with no application
+database, audit tables, external login or persistent keys. Restart invalidates
+protected state. It ignores forwarded identity and shares 60 permits per
+minute across visitors to rate-limited routes. One visitor can exhaust the
+shared budget. The fixed loopback address is not a client identity. Console
+logging remains, with request logging and telemetry disabled. Planning records
+on the index remain readable. The RCDS-013 calculator stays local.
+
+Prepared by OpenAI Codex from the maintainer-authorized deployment.
+
 > **Provenance.** This document is the consumer-oriented README of the [NetCoreApplicationTemplate](https://github.com/AsiBackbone/NetCoreApplicationTemplate) (NCAT) v2.11.19 scaffold from which RCDS was generated. It describes inherited application infrastructure, not RCDS research. It was moved here from the repository [README](../README.md) so that the README can lead with the research; apart from this note, the introduction below, the interactive laboratory section, the [inherited scaffold and RCDS work](#inherited-scaffold-and-rcds-work) section (moved from the README) and the closing sections, its text is unchanged from the scaffold. The scaffold text remains available under the [MIT License](../LICENSE.txt).
 
 RCDS is hosted in an ASP.NET Core application created from the `netcoreapp-template` template. The application is the host of the RCDS [interactive laboratory](#interactive-laboratory-issue-93). It implements no RCDS mathematics itself: its laboratory pages present calculations made by the `RCDS.Core` C# library (see [research status](../RESEARCH_STATUS.md)). [Why the repository contains an ASP.NET Core application](#why-the-repository-contains-an-aspnet-core-application) below explains why it is here and which parts of the repository are inherited.

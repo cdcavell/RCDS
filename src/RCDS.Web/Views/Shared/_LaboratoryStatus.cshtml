@@ -1,4 +1,5 @@
 @{
+    string deploymentNote = RCDS.Web.Extensions.PublicLaboratory.Enabled ? "" : "It is not deployed publicly.";
     string? specimen = ViewData["Specimen"] as string;
 }
 @if (specimen == "RCDS-001")
@@ -13,8 +14,8 @@
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001LaboratoryIssue">issue #121</a>: a local, server-rendered interface
-                to the finite C# component <code>RCDS.Core.Rcds001</code> of issue #120, with bounded input and exact integer arithmetic. It is not deployed publicly.
+                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds001LaboratoryIssue">issue #121</a>: a server-rendered interface
+                to the finite C# component <code>RCDS.Core.Rcds001</code> of issue #120, with bounded input and exact integer arithmetic. @deploymentNote
                 A finite prefix or truncated chain illustrates one case; it does not establish statements about streams, the ω-chain or every causal map,
                 and it is not empirical validation or independent review.
             </dd>
@@ -33,8 +34,8 @@ else if (specimen == "RCDS-002")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds002LaboratoryIssue">issue #140</a>: a local, server-rendered interface
-                to the finite C# component <code>RCDS.Core.Rcds002</code> of issue #138, with bounded input and exact rational arithmetic. It is not deployed publicly.
+                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds002LaboratoryIssue">issue #140</a>: a server-rendered interface
+                to the finite C# component <code>RCDS.Core.Rcds002</code> of issue #138, with bounded input and exact rational arithmetic. @deploymentNote
                 A finite diagram, rational point or truncation illustrates one case; it does not establish terminality, the natural isomorphism of G2,
                 connected components of infinite complexes or the comparison outcomes, and it is not empirical validation or independent review.
             </dd>
@@ -54,8 +55,8 @@ else if (specimen == "RCDS-004")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds004LaboratoryIssue">issue #186</a>: a local, server-rendered interface
-                to the finite C# component <code>RCDS.Core.Rcds004</code> of issues #184 and #185, with bounded input and exact rational arithmetic. It is not deployed publicly.
+                Laboratory specimen of <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds004LaboratoryIssue">issue #186</a>: a server-rendered interface
+                to the finite C# component <code>RCDS.Core.Rcds004</code> of issues #184 and #185, with bounded input and exact rational arithmetic. @deploymentNote
                 A finite event set illustrates one case; it does not establish E1–E4, the bridge claims, a faithful embedding or any continuum,
                 geometric or physical claim, and it is not empirical validation or independent review.
             </dd>
@@ -74,8 +75,8 @@ else if (specimen == "RCDS-003")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                Laboratory Stage 4 (issue #105): a local, server-rendered interface to the finite C# component <code>RCDS.Core.Rcds003</code>,
-                with bounded input and exact arithmetic. It is not deployed publicly. A finite check illustrates one case; it does not establish
+                Laboratory Stage 4 (issue #105): a server-rendered interface to the finite C# component <code>RCDS.Core.Rcds003</code>,
+                with bounded input and exact arithmetic. @deploymentNote A finite check illustrates one case; it does not establish
                 initiality, terminality, canonicality or bijectivity on ℕ, and it is not empirical validation or independent review.
             </dd>
         </dl>
@@ -94,9 +95,9 @@ else if (specimen == "RCDS-006")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                Laboratory Stage 3 (issue #94): a local, server-rendered interface to the finite C# artifact of
+                Laboratory Stage 3 (issue #94): a server-rendered interface to the finite C# artifact of
                 <a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds006ArtifactIssue">issue #91</a>, with bounded integer input and exact arithmetic.
-                It is not deployed publicly. A computed example illustrates one finite family; it does not prove P1–P3,
+                @deploymentNote A computed example illustrates one finite family; it does not prove P1–P3,
                 does not cover infinite families or infinite-dimensional spaces, and is not empirical validation or independent review.
             </dd>
         </dl>
@@ -114,8 +115,8 @@ else if (specimen == "RCDS-005")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                Laboratory Stage 1 (issue #93): a local, server-rendered demonstrator with bounded integer input and exact arithmetic.
-                It is not deployed publicly. A computed example illustrates a finite truncation; it proves nothing about
+                Laboratory Stage 1 (issue #93): a server-rendered demonstrator with bounded integer input and exact arithmetic.
+                @deploymentNote A computed example illustrates a finite truncation; it proves nothing about
                 the infinite-dimensional statements and is not empirical validation.
             </dd>
         </dl>
@@ -133,8 +134,8 @@ else if (specimen == "RCDS-007")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                A <a href="@RCDS.Laboratory.Shared.Rcds007Links.LaboratoryAuthorization">maintainer-authorized</a> local interface to <code>RCDS.Core.Rcds007</code>, with bounded integer inputs and exact quarter-turn arithmetic.
-                It is not deployed publicly. It samples one declared finite instance; it does not prove the continuous identity, derive temporal order,
+                A <a href="@RCDS.Laboratory.Shared.Rcds007Links.LaboratoryAuthorization">maintainer-authorized</a> interface to <code>RCDS.Core.Rcds007</code>, with bounded integer inputs and exact quarter-turn arithmetic.
+                @deploymentNote It samples one declared finite instance; it does not prove the continuous identity, derive temporal order,
                 validate physics or constitute independent review.
             </dd>
         </dl>
@@ -152,8 +153,8 @@ else if (specimen == "RCDS-013")
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                A maintainer-authorized local interface (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds013LaboratoryIssue">issue #300</a>) to the C# planning specimen
-                <code>RCDS.Core.Rcds013</code> of issue #299, limited to its tested cutoffs. It is not deployed publicly. An example on a small order proves
+                A maintainer-authorized interface (<a href="@RCDS.Web.Laboratory.LaboratoryLinks.Rcds013LaboratoryIssue">issue #300</a>) to the C# planning specimen
+                <code>RCDS.Core.Rcds013</code> of issue #299, limited to its tested cutoffs. @deploymentNote An example on a small order proves
                 none of the planning statements and is not independent review.
             </dd>
         </dl>
@@ -172,8 +173,8 @@ else
             </dd>
             <dt>Implementation status</dt>
             <dd>
-                A local, server-rendered demonstrator with bounded input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94; Stage 4, issue #105; RCDS-001 specimen, issue #121; RCDS-002 specimen, issue #140; RCDS-004 specimen, issue #186; and the maintainer-authorized RCDS-007 specimen).
-                It is not deployed publicly. A computed example illustrates a finite case; it proves nothing about
+                A server-rendered demonstrator with bounded input and exact arithmetic (Stage 1, issue #93; Stage 3, issue #94; Stage 4, issue #105; RCDS-001 specimen, issue #121; RCDS-002 specimen, issue #140; RCDS-004 specimen, issue #186; and the maintainer-authorized RCDS-007 specimen).
+                @deploymentNote A computed example illustrates a finite case; it proves nothing about
                 infinite-dimensional statements or universal properties and is not empirical validation.
             </dd>
         </dl>
