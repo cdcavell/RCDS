@@ -229,6 +229,52 @@ public sealed class SingleProxyTests
         Assert.Null(response.Headers.Location);
     }
 
+    // Negative controls for #597. Keep the host and limiter, but drop all edge attribution.
+    private static Dictionary<string, string?> WithoutForwarding() => new()
+    {
+        ["AllowedHosts"] = "lab.example",
+        ["HTTPS_PORT"] = "443",
+        ["RCDS:ForwardedHeaders:Enabled"] = "false",
+        ["RCDS:RateLimiting:Enabled"] = "true",
+        ["RCDS:RateLimiting:UseGlobalLimiter"] = "true",
+        ["RCDS:RateLimiting:GlobalFixedWindow:PermitLimit"] = "1"
+    };
+
+    /// <summary>Replay one browser upgrade through a TLS terminator that always connects over HTTP.</summary>
+    [Fact]
+    public async Task IgnoringForwarding_RedirectsAnAlreadySecureBrowserBackToItself()
+    {
+        using var factory = new ApplicationWebApplicationFactory(WithoutForwarding());
+        using var plain = Client(factory, scheme: "http");
+        using var secure = Client(factory, scheme: "https");
+        var token = TestContext.Current.CancellationToken;
+        using var first = await plain.GetAsync(_path, token);
+        Assert.Equal(HttpStatusCode.TemporaryRedirect, first.StatusCode);
+        Assert.Equal(new Uri("https://lab.example" + _path), first.Headers.Location);
+
+        using var second = await secure.GetAsync(first.Headers.Location!.PathAndQuery, token);
+        Assert.Equal(HttpStatusCode.TemporaryRedirect, second.StatusCode);
+        Assert.Equal(first.Headers.Location, second.Headers.Location);
+    }
+
+    /// <summary>Even with TLS to the worker, distinct clients would share the proxy's permit.</summary>
+    [Fact]
+    public async Task IgnoringForwarding_BackendTlsStillCombinesClientsAtOnePeer()
+    {
+        using var factory = new ApplicationWebApplicationFactory(WithoutForwarding());
+        using var first = Client(factory);
+        using var second = Client(factory, address: "198.51.100.2");
+        using var otherPeer = Client(factory, peer: "192.0.2.11");
+        var uri = new Uri("https://lab.example" + _path);
+        var token = TestContext.Current.CancellationToken;
+        using var allowed = await first.GetAsync(uri, token);
+        using var shared = await second.GetAsync(uri, token);
+        using var independent = await otherPeer.GetAsync(uri, token);
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests, shared.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, independent.StatusCode);
+    }
+
     private static Dictionary<string, string?> Profile() => new()
     {
         ["RCDS:ForwardedHeaders:RequireSingleProxy"] = "true",
