@@ -1399,11 +1399,57 @@ predates this run. The maintainer's request for corrective work still stands. Ha
 
 ### Watcher and rollback follow-up (#520)
 
-**Linux measurements pending.** Preserve the 136 default-watcher Web failures and the
+**Baseline reproduced, mitigation pending Linux validation.** Preserve the 136 default-watcher Web failures and the
 5.78 s versus 1.18 s cold observations above. The observations involve different runs.
 Neither a persistent leak nor an extraction delay follows from them. The Windows review
-host lacked WSL and the existing secondary-laptop SSH identity was rejected. No system
-limits, production watcher settings or test scheduling defaults changed.
+host lacked WSL. The maintainer supplied a secondary-laptop report and four test logs.
+No system limits or production watcher settings changed.
+
+#### Secondary laptop baseline, 2026-12-30
+
+Clean `8d822fe6ef2588d8862b3963196fe43ca7ce600b`, SDK 10.0.405, kernel
+`6.18.58.1-microsoft-standard-WSL2`, eight CPUs in affinity, default runner parallelism.
+Soft/hard open files 10,240/1,048,576. Inotify limits were 128 instances, 524,288 watches
+and 16,384 queued events. The harness exited unsuccessfully after recording both experiments.
+
+| Sequence | Passed / 2,124 | Failed | Peak group descriptors | Peak inotify references |
+| --- | ---: | ---: | ---: | ---: |
+| Default 1 | 1,867 | 257 | 889 | 120 |
+| Polling 2 | 2,124 | 0 | 815 | 0 |
+| Polling 3 | 2,124 | 0 | 817 | 0 |
+| Default 4 | 1,867 | 257 | 885 | 120 |
+
+No skips. All 257 failures in each default run included the inotify diagnostic.
+Stacks implicated JSON configuration during host construction and Razor file versioning.
+Each group peaked at one Web command line and returned to zero on all three measures.
+User totals returned to 1,131 descriptors with zero inotify references and Web processes.
+The comparison supports within-process watcher pressure. It cannot attribute ownership
+to a specific provider or exclude transient peaks between samples.
+
+The test factory now releases tracked physical providers after host shutdown. A separate
+nonparallel test warms one host and renders through eight fresh factories. On Linux it
+allows at most one extra inotify descriptor after disposal. Verify this candidate with
+the same four-run sequence on the changed commit. Do not treat polling as a fix.
+
+| Metric, minimum / median / maximum | Normal | Restored |
+| --- | --- | --- |
+| Extraction ms | N/A | 775.548 / 798.615 / 857.511 |
+| Cold ms | 873.297 / 875.983 / 923.398 | 868.704 / 897.148 / 898.153 |
+| Warm median ms | 2.069 / 2.150 / 2.206 | 2.061 / 2.093 / 2.229 |
+| Worker CPU seconds | 0.94 / 0.95 / 0.96 | 0.93 / 0.94 / 0.95 |
+| Peak KiB | 133644 / 134064 / 134172 | 133732 / 134052 / 134184 |
+| One-minute load | 2.000 / 2.087 / 2.285 | 1.920 / 2.087 / 2.182 |
+
+All ten launches completed without a request or integrity failure. Neither group exceeded
+twice its median. Restored median startup was 21.165 ms higher with overlapping ranges.
+The earlier delay did not recur. Five pairs cannot exclude rare contention or isolate its
+cause. The encrypted ring stayed unchanged and the separate SQLite fixture passed integrity
+with seven migrations. This is local evidence only.
+
+- ZIP SHA-256 `035ac5e0fc76f0f4d836a5f1c92b547678fd6c2bbea9d460709cfc0dcb018a18`
+- DLL SHA-256 `6cf332f38a4d1e62bcdc5c090a4a8eba1e77414f780827fd5aef60f984fe640d`
+
+#### Reproduce the baseline
 
 Run [linux-520.py](../eng/laboratory/linux-520.py) as a regular Ubuntu user with Python
 3.11+, Git, OpenSSL, the #427 .NET SDK and dotnet-ef under the user profile. Use a trusted
