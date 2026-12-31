@@ -2980,6 +2980,53 @@ stop condition, begin by minute 20 and finish by minute 30 without extension.
 Keep [#576](https://github.com/cdcavell/RCDS/issues/576) blocked pending
 disposition. Prepared by OpenAI Codex.
 
+### Restricted trial recheck after #591
+
+**2026-12-31, 16:10 UTC · Stop before creation.** The
+[maintainer's continuing F1 approval](#continuing-hosting-decision-578)
+stands, including acceptance of an uncertain $8 monthly total with tax
+and fees. Preserve the separate $2 reserve and zero incremental trial
+cost. The [replacement review](#candidate-review-after-production-changes-575)
+still defers a timed trial. No verified UTC window, independent removal
+session, observer or concurrent withdrawal coverage was available.
+Remaining authorized time could not be established. No creation request
+was sent, so neither the 20-minute withdrawal deadline nor the 30-minute
+expiry started.
+
+**Retained package verified.** This supersedes the earlier missing ZIP
+finding for the replacement only. The release check read the retained
+archive without executing it. Its companion report matched the shared
+Linux report byte for byte. Independent SHA-256 checks of the ZIP, web DLL
+and sorted per-file manifest matched the [three recorded digests](#replacement-package-and-linux-rehearsal).
+All 138 entries were distinct ignoring case and totaled 143,382,742
+uncompressed bytes. The runtime configuration requests Microsoft.NETCore.App
+and Microsoft.AspNetCore.App 10.0.0. The Linux report records patch 10.0.16.
+Neither establishes the installed Azure patch. The [merge comparison](https://github.com/cdcavell/RCDS/compare/3d367a316954f78612895555a84ec48feec68e82...017a28fa0cee1b9257576574e7f8f63ea7adb460)
+contains only documentation and changelog changes. Keep the verified bytes
+pinned and repeat the digest comparison immediately before any delivery.
+
+**Local regression coverage.** The [restricted MVC test](../tests/RCDS.Web.Tests/Laboratory/LaboratoryTrialTests.cs)
+uses two fresh database-free test hosts with auditing disabled. On each
+it submits an out-of-range reading, requires no reproduction record, then
+checks exactly one complete record against each fixed clock fixture with
+no error carried forward or cookie issued. A fresh test host does not
+exercise an App Service recycle.
+
+| Owner | Hosted evidence still absent |
+| --- | --- |
+| [#516](#regional-evidence-after-deployment-approval-571) | No fresh allocation baseline. Inherited policy and Linux quota remain unresolved. Placement, SKU, worker count and runtime are untested. |
+| [#519](#isolation-and-key-custody-after-approval-573) | Initial app and SCM denial, custody and independent removal remain unverified. No authorized-source probe, publisher grant, upload, revocation or repeated denial took place. |
+| [#518](#trusted-peer-review-after-deployment-approval-572) | No trusted path was established. Hosted HTTPS, client separation, health, both fixtures, invalid input, recovery and restart remain untested. |
+| [#521](#monthly-worksheet-after-deployment-approval-574) | No fresh complete meter baseline or five-minute coverage. No pre-upload, post-probe, periodic or shutdown readings exist. No trial ran to reconcile. |
+
+Keep [#576](https://github.com/cdcavell/RCDS/issues/576) open. Do not retry
+automatically. Any future scoped run must track partial creation from the
+first request and withdraw immediately on failed checks, drift, exposure,
+any charge, unexpected meters, stale readings, half quota or expiry.
+Never extend the window.
+
+Prepared by OpenAI Codex.
+
 ## Withdrawal review (#577)
 
 **2026-12-31, 14:19 UTC · No withdrawal or trial reconciliation required.**
