@@ -1397,6 +1397,52 @@ Azure capacity, zero-cost eligibility, trusted ingress, TLS, platform idle evict
 key custody and recovery remain unverified. No deployment occurred. The historical #429 assessment below
 predates this run. The maintainer's request for corrective work still stands. Harness and summary prepared with OpenAI Codex.
 
+### Watcher and rollback follow-up (#520)
+
+**Linux measurements pending.** Preserve the 136 default-watcher Web failures and the
+5.78 s versus 1.18 s cold observations above. The observations involve different runs.
+Neither a persistent leak nor an extraction delay follows from them. The Windows review
+host lacked WSL and the existing secondary-laptop SSH identity was rejected. No system
+limits, production watcher settings or test scheduling defaults changed.
+
+Run [linux-520.py](../eng/laboratory/linux-520.py) as a regular Ubuntu user with Python
+3.11+, Git, OpenSSL, the #427 .NET SDK and dotnet-ef under the user profile. Use a trusted
+local clone containing the reviewed SHA. Allow space for six publish trees and the build.
+The script uses a new temporary clone and local disposable state. Locked restore needs
+the package cache or configured NuGet sources. Keep raw logs private. Inspect the printed
+report locally and share only sanitized results.
+
+```sh
+cd ~/GitHub/RCDS
+python3 eng/laboratory/linux-520.py "$PWD" 8d822fe6ef2588d8862b3963196fe43ca7ce600b
+```
+
+1. The fixed default, polling, polling, default sequence compares the same Release build
+   without retrying failed tests. Polling applies only to the two indicated commands.
+   Record CPU affinity, SDK, kernel, file limits and inotify limits. Keep the solution
+   runner and xUnit defaults. At 250 ms intervals sample process-group descriptors,
+   inotify references and Web test command lines. Compare group peaks and one-second
+   survivors with visible user totals before and after each run. These are sampled
+   references, not unique kernel instances or proof of individual host disposal.
+   Inspect private failures by test class and isolate any repeated growth before proposing
+   a scoped regression fix. Escalate surviving hosts. Never raise global limits.
+2. Independently initialize an encrypted ring once. Alternate pair order over five pairs
+   of process starts from the original publish and fresh extractions of one ZIP.
+   Check archive and tree identity outside the startup timer. Measure extraction separately.
+   Cold spans process creation through the first clock response, including socket detection.
+   Warm is the median of ten exact replays. Record worker CPU, peak RSS and preceding
+   one-minute host load. Report min, median and max across five observations per mode.
+   Flag cold values over twice their mode median for inspection without excluding samples.
+   No cache flush, platform idle eviction or real proxy is simulated.
+3. The current restricted app has no database dependency. Keep a migrated SQLite fixture
+   outside the package, verify its bytes and integrity, and compare encrypted ring hashes
+   after each launch. This checks preservation during package replacement only.
+   Retain #519 for payload recovery and #517 for stateful recovery. Stop on integrity,
+   key, launch or verification failures. Missing completion, failed tests or unexplained
+   timing remain open for #524. The offline unit controls use simulated workers.
+
+Prepared with OpenAI Codex.
+
 ## Manual F1 trial and withdrawal (#428)
 
 **Superseded database steps.** For the database-free trial use the
