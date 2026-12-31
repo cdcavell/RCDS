@@ -33,6 +33,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added [attended F1 monitoring and monthly cost scenarios](docs/software-laboratory.md#subscription-monitoring-and-owner-checks-600) and recorded the authorized 2027 budget and pending delivery evidence (#600). Prepared with OpenAI Codex.
+
 - Recorded the [West Central US offer and policy check](docs/software-laboratory.md#west-central-us-implementation-check-599), separating visible Free plan count from worker quota. Linux entitlement and inherited policy coverage remain unresolved (#599). Prepared with OpenAI Codex.
 
 - Added [memory-only Data Protection](docs/software-laboratory.md#anonymous-trial-key-lifecycle-598) for the explicit anonymous database-free RCDS-007 trial. Restart invalidates previous payloads. Persistent profiles retain existing certificate checks (#598). Prepared with OpenAI Codex.

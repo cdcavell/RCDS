@@ -1425,6 +1425,92 @@ unexpected charges and continue daily reconciliation through settlement.
 
 Prepared by OpenAI Codex.
 
+### Subscription monitoring and owner checks (#600)
+
+**2026-12-31, 19:25–19:31 UTC · [#595](https://github.com/cdcavell/RCDS/issues/595)
+handoff for [#521](https://github.com/cdcavell/RCDS/issues/521) and
+[#574](https://github.com/cdcavell/RCDS/issues/574).** The billing profile
+was active with billing profile owner access and matched the active RCDS
+subscription. All billing subscriptions showed USD 0.00 month to date.
+Download usage and prices showed No Usage for all 13 periods including
+December 1–31. No file was available to verify download or meter coverage.
+Invoices showed no items. The timestamp records observation only. Pending
+usage, support, tax, fees and the all-in margin remain unknown until the
+profile owner reconciles the first real file and invoice. No trial started,
+so there is no trial charge to reconcile. No synthetic charges were made.
+
+With specific maintainer authorization the operator created and reopened
+`RCDS-F1-Monthly-2027` at the unfiltered subscription scope. Verified USD 8,
+monthly from January 1 through December 31, 2027, resetting on the first,
+and the confirmed owner address. Actual thresholds were 1.25%, 50%, 80%
+and 100% ($0.10, $4, $6.40 and $8), forecast 80% ($6.40). The details
+view rounds dollar labels. The percentages matched the editor. The separate
+$1 annual budget remains. Billing owner to review renewal by December 1,
+2027. No notification receipt has been established. Record UTC receipt
+privately when available and investigate missing mail without inducing spend.
+Alerts do not cap spending or include every invoice item. Preserve $2 outside
+the $8 target. No paid monitoring, credits dependency or automatic upgrades.
+
+#### Attended checks
+
+Run [f1_monitor.py](../eng/laboratory/f1_monitor.py) from the repository
+root with Python 3. Feed a private JSON file on standard input, for example
+`python eng/laboratory/f1_monitor.py < sample.json` in Bash. The tool evaluates
+one reading. It neither polls Azure nor stops resources. The operator and
+observer must set independent timers and apply the
+[#596 stop procedure](#operating-rules-for-restricted-f1-596) immediately
+on nonzero exit, missing evidence, missed checks or tool failure. The
+following synthetic example deliberately stops on unverified email.
+
+```json
+{
+  "mode":"trial", "oldest":"2027-01-01T12:00:00Z",
+  "cpu5":20, "cpuDay":120, "outboundMB":4, "memoryMB":190, "diskMB":150,
+  "errors":0, "controlsOK":true, "review":"2027-01-01T10:00:00Z",
+  "coverageKnown":true, "unexpectedMeter":false, "emailOK":false,
+  "posted":0, "pending":0, "support":0, "fees":0, "tax":null,
+  "recovery":0, "keys":0, "telemetry":0, "trialDelta":0, "forecast":0
+}
+```
+
+- Trial operator checks baseline, pre-delivery, after probes, every five
+  minutes from creation and at shutdown. Record the oldest UTC signal,
+  maximum of actual and projected five-minute and daily CPU seconds, daily
+  outbound MB, memory and disk MB (decimal), and unexpected error count.
+  Confirm SKU, access, inventory, staffing, privacy, probes and withdrawal
+  readiness in controlsOK. Stop on half quota even at equality.
+- Billing owner runs mode `daily` without operational fields before start
+  and every 24 hours through settlement. Carry the last review into trial
+  samples. Record source cutoff and gaps privately. Set coverageKnown false
+  on unavailable or indeterminate coverage. Known posting lag permits an
+  on-time review with null uncovered amounts. Null means unknown, never
+  settled. Enter disjoint USD amounts for the whole subscription, replacing
+  pending estimates as posted. Include existing commitments and transfer
+  once. Forecast is the all-in projection. Trial delta is the incremental
+  subset already counted. Escalate any trial charge or actual or projected
+  overrun. After removal keep reconciling outstanding items and corrections.
+
+#### Monthly sensitivity
+
+Run mode `model` separately for every affected calendar month, including
+each month of failed removal. Example input
+`{"mode":"model","month":"2027-01","remainingGB":0,"base":0,"trial":0}`.
+Use the [worksheet assumptions](#monthly-worksheet-after-deployment-approval-574)
+only while applicable. Base includes all non-modeled amounts including
+support, recovery, keys, telemetry, fees and tax exactly once. Trial is
+the corresponding subset. Use only remaining shared GB. Each alternative
+attributes modeled transfer to the trial. Replace estimates with actuals
+for reconciliation. Model output is sensitivity only and never clears a run.
+
+With zero base and no free allowance, January normal, cold, high and quota
+transfer deltas are $0.013485, $0.053940, $0.404550 and $0.445005.
+Failed removal at full quota yields January $0.445005 ($7.554995 left)
+and February 2027 $0.401940 ($7.598060 left) before additional costs.
+Each positive trial delta violates the zero incremental rule even with
+positive monthly margin. No upper bound or live trial is implied.
+
+Prepared by OpenAI Codex from redacted portal observations and synthetic tests.
+
 ## Linux F1 ingress decision (#518)
 
 **Keep ingress closed.** On 2026-12-30 the maintainer approved Azure Linux F1 deployment.
