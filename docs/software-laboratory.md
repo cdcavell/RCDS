@@ -1625,6 +1625,127 @@ python3 eng/laboratory/linux-520.py "$PWD" 4fe57243b6e13a79d079b8fbc530a49012f88
 
 Prepared with OpenAI Codex.
 
+### Corrected candidate rehearsal (#522)
+
+Candidate [787e740](https://github.com/cdcavell/RCDS/commit/787e740188702fe8e44ec43903caa311c5779ace)
+includes the merged corrections through #521. This entry supplements the
+[earlier Linux run](https://github.com/cdcavell/RCDS/pull/514). Prepared by
+OpenAI Codex from repository comparisons and local test evidence.
+
+**Parity inventory.** Compared with [003cfaa](https://github.com/cdcavell/RCDS/compare/003cfaa...787e740),
+the Laboratory controller, static source assets and shared fixtures are
+unchanged. The #422 GET inventory still totals 31 under `/Laboratory`.
+
+| Group | Routes including each group root |
+| --- | ---: |
+| Index | 1 |
+| Rcds001, Rcds002, Rcds003, Rcds004 | 3, 6, 5, 3 |
+| Rcds005, Rcds006, Rcds007, Rcds013 | 6, 3, 1, 3 |
+
+The index, layout, status text and RCDS-005 record header changed. Other
+changes include dependency locks, forwarded-header validation, trial data
+access checks and test host lifetime. Route parity alone cannot establish
+identical responses. The Windows locked restore and Release build with
+warnings as errors passed. All 2,125 .NET tests passed without skips.
+
+**Suite coverage.** `Rcds007EndpointTests.ExpectedCase_IsShownCompletely`
+uses all 71 shared cases in a test host. `SingleProxyTests` checks replacement
+of caller headers and the exposed-worker limitation. The encrypted-ring test
+in `DataProtectionServiceExtensionsTests` exercises restart, rollover, loss,
+restore and revocation with synthetic payloads. The audit accountability
+tests exercise grouped mutations and receipts in isolated contexts.
+The #517 trial intentionally has no persistent audit stream or database.
+SQLite checks belong to the unrestricted control only.
+
+**First Linux attempt, 2026-12-31 03:11:52 UTC.** The maintainer ran
+`Test-RCDS-522.sh` (SHA-256
+`9751fe29c2e00ab809cddb672fffa0d642c6890b56881b6874821c5c0db79b64`)
+on Linux x86_64, kernel `6.18.58.1-microsoft-standard-WSL2`, SDK 10.0.405,
+.NET and ASP.NET Core 10.0.16. Locked restore, Release build with warnings
+as errors, default-watcher tests (2,125 passed, zero failed or skipped),
+framework-dependent publish, 194 site tests and site build passed.
+Playwright reported 1.66.1. The EF version field was blank. The x64
+`dotnet-ef` launcher exited 131 before migration because the user-local
+runtime was outside its search path. No published HTTP or rollback evidence
+came from this attempt. The revised harness exports `DOTNET_ROOT` and
+`DOTNET_ROOT_X64` for the process tree and requires EF version discovery
+before restore. No runtime installation or machine-wide change was needed.
+
+**Corrected run, 2026-12-31 03:19:27 UTC.** The maintainer's report
+confirms the same candidate, kernel, SDK, runtimes and Playwright version
+with EF 10.0.16. The harness cloned a local Git bundle, checked out the
+pinned SHA detached and verified HEAD and a clean working tree at exit.
+Locked restore, Release build with warnings as errors, all 2,125 .NET
+tests (zero failures or skips, 55.464 s), framework-dependent publish
+without apphost, 194 site tests (112.991 s) and a 61-page build passed.
+Compared with #514 this adds 27 .NET and nine site tests. No polling
+override was needed. The unrestricted SQLite control migrated successfully.
+
+| Review artifact | SHA-256 reported on Linux |
+| --- | --- |
+| Corrected Test-RCDS-522.sh | `5199dfa6e87dd0dc12f148cce8b4827eed455601877a6f932e8d21be57422a0d` |
+| Sorted publish manifest | `eebdd34ae76819a73bccc33dbf230f574de6eafda3605803f9fd74a4395d623d` |
+| RCDS.Web.dll | `f400a7e9bf038269635fd5f90e636bf4b46e3e90c7896c82c9b34713fc29f288` |
+| Retained release.zip | `87ec5d6901eebf244eeaac78592078f53b02e5c2abed170db56b5b4f448b2a78` |
+
+Review only that ZIP in the private Linux run directory. Recheck its
+digest before use. The harness checked the archive before extraction and
+compared relative paths and file digests after restoration. The original
+publish retained 138 files and grew by 39,936 bytes to 143,381,718.
+Directory and DLL modes were `0500` and `0400`, state and database
+`0700` and `0600`. Lowercase `rcds.web.dll` was absent. Assets included
+`wwwroot/css/laboratory.css`, `wwwroot/css/landing.css` and
+`wwwroot/favicon.ico`. The restricted app served `/css/laboratory.css`.
+
+**Published HTTP sample.** A loopback proxy supplied synthetic HTTPS and
+client headers. Both unrestricted launches rendered all 31 routes. Each
+restricted launch denied the index with 404. All five returned healthy live
+and ready responses and matched the two clock records (reading 1, zero 0,
+compare 5, clocks 1 and 2 giving +1/2 and −1/2). Each record replayed
+exactly. This sampled two of 71 cases. Chromium checked invalid reading
+−17, absence of a result, linked keyboard focus and correction to 1.
+The operator simulated recycling after five quiet seconds.
+
+SQLite passed integrity checks in WAL mode with seven migrations. With
+the database removed, readiness returned 503 while liveness stayed
+healthy. Restoration recovered readiness. The database and encrypted
+ring hashes remained stable through all five launches. This checks
+preservation of the control files only. No published audit writes were
+exercised. Missing certificate startup failed as expected and restart
+with the original PFX succeeded. A deliberately malformed runtime config
+failed before rollback to the pinned ZIP. Payload recovery was checked
+in the suite. No Azure key recovery was attempted.
+
+Cold time includes launch through the first clock response. Warm times
+cover ten subsequent serial requests per launch. Counts include expected
+negative responses. There were no unexpected HTTP failures.
+
+| Launch | GETs | Cold ms | Warm min / median / max ms | CPU s | Peak RSS bytes | Body bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 48 | 1003.2 | 3.74 / 3.91 / 12.68 | 2.330 | 193556480 | 756717 |
+| Dependency | 51 | 1043.8 | 3.40 / 3.96 / 13.12 | 2.440 | 193753088 | 756740 |
+| Trial | 23 | 924.4 | 3.18 / 3.35 / 18.52 | 1.350 | 141246464 | 305349 |
+| Restart | 19 | 896.8 | 3.20 / 3.51 / 18.49 | 1.000 | 137781248 | 255560 |
+| Rollback | 19 | 896.8 | 3.09 / 3.56 / 26.40 | 1.000 | 137351168 | 255560 |
+
+The earlier 5,782.4 ms rollback did not recur in this single rollback
+sample. Its cause remains unknown. The workload changed from 109 to 160
+GETs with a separate dependency run. Against #423, grouping sampled
+worker CPU into five minutes leaves 95.49% of 180 seconds and 99.77%
+of 3,600 daily seconds (8.120 seconds used). Backend bodies total
+2,329,926 bytes excluding protocol overhead (98.59% remaining).
+Peak RSS leaves 81.08% nominally. Publish and state total 143,563,104
+bytes including 35,886 log bytes and excluding staging and backups
+(85.64% remaining). None reached the half-quota stop point. These
+samples exclude failed startup processes and platform overhead.
+
+**Decision for #524.** Defer. Stay local at $0 incremental Azure cost.
+The #521 ceiling remains $8 all-in including tax with $2 reserved. Local
+measurements cannot bound metered usage, show real ingress isolation,
+verify certificate custody or establish F1 availability, idle recycling
+or recovery. Repeat affected checks for any candidate or artifact change.
+No deployment, cloud changes or research decisions are part of this run.
+
 ## Manual F1 trial and withdrawal (#428)
 
 **Superseded database steps.** For the database-free trial use the
