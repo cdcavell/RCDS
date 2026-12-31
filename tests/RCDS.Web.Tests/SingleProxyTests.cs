@@ -65,6 +65,8 @@ public sealed class SingleProxyTests
         using var browser = LoopbackClient(edge.Services);
         browser.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
         browser.DefaultRequestHeaders.Add("X-Forwarded-Host", "other.example");
+        browser.DefaultRequestHeaders.Add("Forwarded", "for=198.51.100.3;proto=http");
+        browser.DefaultRequestHeaders.Add("X-Original-Proto", "http");
         browser.DefaultRequestHeaders.Add("X-Forwarded-For", "198.51.100.2");
         using var redirect = await browser.GetAsync("/plain", token);
         Assert.Equal(HttpStatusCode.TemporaryRedirect, redirect.StatusCode);
@@ -179,6 +181,38 @@ public sealed class SingleProxyTests
         settings["RCDS:ForwardedHeaders:" + key] = value;
         using var factory = new ApplicationWebApplicationFactory(settings);
         Assert.Throws<OptionsValidationException>(() => factory.Server);
+    }
+
+    /// <summary>Reject competing metadata before redirect or rate limiting on the restricted trial route.</summary>
+    [Theory]
+    [InlineData("Forwarded", "for=198.51.100.3;proto=https")]
+    [InlineData("x-Forwarded-Port", "443")]
+    [InlineData("X-Forwarded-Ssl", "on")]
+    [InlineData("X-Original-For", "198.51.100.3")]
+    [InlineData("x-original-proto", "https")]
+    [InlineData("X-Original-Host", "other.example")]
+    [InlineData("X-Original-Prefix", "/other")]
+    public async Task TrialRejectsCompetingHeadersBeforeChargingClient(string header, string value)
+    {
+        var settings = Profile();
+        settings["RCDS:LaboratoryTrial"] = "true";
+        settings["RCDS:DataAccess:Provider"] = "None";
+        settings["RCDS:DataAccess:Auditing:Enabled"] = "false";
+        settings["RCDS:RateLimiting:GlobalFixedWindow:PermitLimit"] = "1";
+        using var factory = new ApplicationWebApplicationFactory(settings);
+        using var client = Client(factory);
+        var token = TestContext.Current.CancellationToken;
+        using var request = new HttpRequestMessage(HttpMethod.Get, _path);
+        request.Headers.Add(header, value);
+        using var denied = await client.SendAsync(request, token);
+        Assert.Equal(HttpStatusCode.BadRequest, denied.StatusCode);
+        Assert.Null(denied.Headers.Location);
+        Assert.Empty(await denied.Content.ReadAsStringAsync(token));
+        using var accepted = await client.GetAsync(_path, token);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.False(accepted.Headers.Contains("Set-Cookie"));
+        using var limited = await client.GetAsync(_path, token);
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
     }
 
     /// <summary>Only the configured transport peer can assert a client identity.</summary>

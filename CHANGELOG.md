@@ -27,6 +27,9 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Hardened the optional MVC single-proxy profile against competing forwarding headers
+  and added restricted trial rate-limit checks (#518). Prepared with OpenAI Codex.
+
 - Added a readiness check for changes to the database-free MVC trial settings and
   reconciled the West Central US eligibility review with the approved trial scope
   (#516, #517). Prepared with OpenAI Codex.

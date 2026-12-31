@@ -887,8 +887,10 @@ Prepared with OpenAI Codex. This assessment supplies evidence for #421 and leave
 
 **Keep ingress closed.** On 2026-12-30 the maintainer approved Azure Linux F1 deployment.
 West Central US remains preferred under [#516](#west-central-us-eligibility-review-516).
-Approval settles the permission question for that target. The exclusive proxy path,
-[durable storage](#sqlite-storage-decision-517) and USD 10 all-in monthly ceiling remain unverified.
+The [database-free trial](#database-free-trial-decision-517) removes the SQLite durability
+requirement for this restricted route. Its readiness check verifies storage configuration only.
+Neither that check nor the West Central US quota identifies the immediate proxy. Exclusive
+ingress, key custody and an all-in bill below USD 10 per month remain unverified.
 No Azure resource was created or probed. Continue local MVC and carry these blockers to
 [#524](https://github.com/cdcavell/RCDS/issues/524). The earlier #424 and #429 entries retain their historical context.
 
@@ -919,6 +921,15 @@ Private endpoint, if introduced        separate network path outside this design
 
 ### Local controls and counterexample
 
+After #558 the opt-in single-proxy profile accepts only `X-Forwarded-For` and
+`X-Forwarded-Proto` in the forwarded header family. It rejects `Forwarded`, other
+`X-Forwarded-*` fields and incoming `X-Original-*` fields before middleware runs.
+ASP.NET Core can generate original-value fields during processing, as described in
+[Forwarded Headers Middleware](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-10.0#forwarded-headers).
+Rejecting preexisting fields is a local policy choice. A platform that adds any of
+these fields may fail this profile even for legitimate traffic. Keep it closed if so.
+The default local MVC configuration is unchanged.
+
 [SingleProxyTests](../tests/RCDS.Web.Tests/SingleProxyTests.cs) runs an HTTP proxy and the MVC worker
 on separate ephemeral IPv4 loopback sockets. The proxy sends a fixed Laboratory query with a fixed
 authority and synthetic client, discards caller headers and selects the simulated external scheme
@@ -930,6 +941,8 @@ by test route. Redirect following and system proxies are disabled. No external T
 | One permit, then a different forged address | 429. A direct check with the proxy's synthetic client also returned 429, confirming the charged identity. |
 | Direct caller with the same socket address as the proxy, claiming another client | **200**. This is a failed isolation scenario. The worker cannot tell which process supplied a well-formed pair from the trusted address. |
 | TestServer controls with injected peers | Unknown peer returned 403. Either missing field, identical repeated fields, comma lists, invalid host or forwarded host/prefix returned 400 without a redirect. |
+| Restricted trial with competing metadata | Seven cases covered Forwarded, port, SSL and original client, scheme, host and prefix. Each returned empty 400 without redirect, followed by a clean 200 without a cookie and then 429 for the same client under a one-permit limit. |
+| Published Release, Production settings on Windows loopback | With the database-free trial and one synthetic peer, Forwarded, X-Original-Proto and X-Forwarded-Port each returned 400. Both health probes, CSS and both clock fixtures returned 200 with the expected clock values. The index, login and audit integrity returned empty 404s. This used simulated HTTPS and a temporary key protection certificate. |
 | Additional TestServer controls | Secure and HttpOnly host cookie, HSTS, client separation and same-client port changes passed. Unsafe profiles and unconfigured Production trust still failed startup. |
 
 ### Operator checks before admitting traffic
@@ -944,6 +957,9 @@ by test route. Redirect following and system proxies are disabled. No external T
 3. Only after the other hosting gates pass, use restricted operator traffic to confirm the transport peer
    before middleware, address family and header counts across restart and replacement. Compare effective
    scheme and client with two controlled callers. Require stripping and replacement of supplied values.
+   Check for competing metadata before forwarding. Record field names and counts only.
+   Require the [database-free settings](#database-free-trial-decision-517), healthy probes,
+   a successful anonymous clock request with no cookie and empty 404s for login and audit integrity.
    A forged identity must never change the charged client. Deny direct routes independently.
 4. Verify external HTTP upgrades once to the canonical HTTPS query without looping, cookies remain secure,
    and rate limits separate clients. Record whether the platform or MVC issued the redirect. Retain only

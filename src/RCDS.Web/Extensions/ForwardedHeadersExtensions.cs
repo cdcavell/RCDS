@@ -145,7 +145,12 @@ public static class ForwardedHeadersExtensions
             string scheme = headers["X-Forwarded-Proto"].ToString();
             string client = headers["X-Forwarded-For"].ToString();
             if (!string.Equals(context.Request.Host.Value, host, StringComparison.OrdinalIgnoreCase) ||
-                headers.ContainsKey("X-Forwarded-Host") || headers.ContainsKey("X-Forwarded-Prefix") ||
+                headers.ContainsKey("Forwarded") ||
+                headers.Keys.Any(static name =>
+                    name.StartsWith("X-Original-", StringComparison.OrdinalIgnoreCase) ||
+                    (name.StartsWith("X-Forwarded-", StringComparison.OrdinalIgnoreCase) &&
+                     !name.Equals("X-Forwarded-For", StringComparison.OrdinalIgnoreCase) &&
+                     !name.Equals("X-Forwarded-Proto", StringComparison.OrdinalIgnoreCase))) ||
                 scheme is not ("http" or "https") || !IsSingleClient(client))
             {
                 context.Response.StatusCode = StatusCodes.Status400BadRequest;
