@@ -104,6 +104,8 @@ Then open `http://localhost:5195/Laboratory`. Running without a launch profile n
 
 ### RCDS-001 guarded feedback explorer (issue #121)
 
+[Open the live RCDS-001 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds001).
+
 [Issue #121](https://github.com/cdcavell/RCDS/issues/121) made an RCDS-001 specimen conditional on a written evaluation and on maintainer approval of its scope. On 2026-12-17 the maintainer approved two pages, a guarded feedback page and a chain explorer, that reuse the existing `RCDS.Core.Rcds001` checks of [issue #120](https://github.com/cdcavell/RCDS/issues/120) with no new framework, workflow or persistence, and with the causality-witness diagnostic factored into the shared core. The explorer illustrates the one authorized instance of the [RCDS-001 record](investigations/RCDS-001.md): **Set**, streams over an inhabited R, one feedback loop closed with the guard i<sup>r</sup> ∘ next. It is an educational interface, not a proof, an independent verification or a second research target; definitions, arguments, classifications and review status are untouched, and independent review remains open ([issue #122](https://github.com/cdcavell/RCDS/issues/122)). Every RCDS-001 page is labelled *finite guarded-feedback demonstration; independent human review pending (#122)*.
 
 | Route | Demonstration | Record |
@@ -121,6 +123,8 @@ Then open `http://localhost:5195/Laboratory`. Running without a launch profile n
 **Reproduce.** From the repository root, `dotnet test -c Release --filter "FullyQualifiedName~Rcds001"` runs the core checks (`tests/RCDS.Core.Tests/Rcds001/`) and the laboratory tests (`tests/RCDS.Web.Tests/Laboratory/Rcds001InputParserTests.cs`, `Rcds001LaboratoryTests.cs` and `Rcds001EndpointTests.cs`: the Q6 running sums, an invalid candidate, both unguarded failure checks, the Q2 counts and section obstruction, causal and non-causal candidates, invalid input, status labels and anonymous access). Every page prints a plain-text reproducibility record with the request URL and the `RCDS.Core` version.
 
 ### RCDS-002 Freyd interval explorer (issue #140)
+
+[Open the live RCDS-002 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds002).
 
 [Issue #140](https://github.com/cdcavell/RCDS/issues/140) made an RCDS-002 specimen conditional on a written proposal and on maintainer approval of its scope. On 2026-12-18 the maintainer approved all four proposed areas (A interval gluing, B sector complexes, C fixed points and boundary cases, D structural comparisons). The explorer illustrates the one authorized target of the [RCDS-002 record](investigations/RCDS-002.md): Freyd's interval system in **Set**, the gluing endofunctor G on C = ⟨A, Set⟩ and the terminal coalgebra (I, ι) of Theorem 2.1, with the two separately authorized comparisons. It is an educational interface, not a proof, an independent verification or a new comparison target; definitions, arguments, classifications, comparison outcomes and review status are untouched, and independent review remains open ([issue #141](https://github.com/cdcavell/RCDS/issues/141)). Every RCDS-002 page is labelled *finite set-level self-similarity demonstration; independent human review pending (#141)*.
 
@@ -143,6 +147,8 @@ Then open `http://localhost:5195/Laboratory`. Running without a launch profile n
 
 ### RCDS-003 fixed-point explorer (issue #105)
 
+[Open the live RCDS-003 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds003).
+
 Stage 4 ([issue #105](https://github.com/cdcavell/RCDS/issues/105)) adds an RCDS-003 explorer to the same laboratory, after activation ([issue #102](https://github.com/cdcavell/RCDS/issues/102)) and the bounded reproduction of P1–P6 ([issue #103](https://github.com/cdcavell/RCDS/issues/103)). It illustrates the one authorized target of the [RCDS-003 record](investigations/RCDS-003.md): the category **Set** and the endofunctor P(X) = X × X, P(f) = f × f. It is an educational interface, not a proof, an independent verification or a second research target, and the record’s Computational artifacts section links to the explorer; definitions, arguments, classifications and review status are untouched, and independent review remains open ([issue #104](https://github.com/cdcavell/RCDS/issues/104)). Every RCDS-003 page is labelled *finite categorical demonstration; independent human review pending (#104)*.
 
 | Route | Demonstration | Record |
@@ -162,6 +168,8 @@ Stage 4 ([issue #105](https://github.com/cdcavell/RCDS/issues/105)) adds an RCDS
 Tests: `tests/RCDS.Core.Tests/Rcds003/` (functor laws over every composable pair on sets of size at most 2, morphism censuses for every algebra and coalgebra on carriers of size at most 2, the fixed-point census for sizes 0 to 4, the record's Cantor values, witnesses and failed approach, and rejected inputs) and `tests/RCDS.Web.Tests/Laboratory/Rcds003InputParserTests.cs`, `Rcds003LaboratoryTests.cs` and `Rcds003EndpointTests.cs` (record presets, invalid input, status labels and anonymous access).
 
 ### RCDS-007 relational-clock explorer
+
+[Open the live RCDS-007 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds007).
 
 By separate maintainer authorization after issue #203 closed, `/Laboratory/Rcds007` samples exact quarter turns in the declared two-spin instance. It displays the nonzero denominator, conditional expectation, projector overlap and recurrence, zero-point shift and clock/rest swap from `RCDS.Core.Rcds007`. The supplied clock parameter and its order remain inputs. The page is an educational illustration, not proof of the continuous identity, physical validation, a temporal-order derivation or independent review; issue #204 remains open.
 
@@ -183,6 +191,8 @@ The explorer covers the original rule, which only adds relations. The deletion a
 
 ### RCDS-004 causal-order explorer (issue #186)
 
+[Open the live RCDS-004 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds004).
+
 The [expansion](rcds-004-expansion-preliminary-definitions.md#final-property-map-continuum) is planning only. On the RCDS-004 page, **Same order, different durations** opens Explorer B with two two-event chains, the E5(iii) control of the original record. The supplied metric gives squared intervals −1 and −4. No explorer reconstructs the continuum or tests RB5. See [preprint §18](paper/preprint.md#18-planning-summary-rcds-004-expansion).
 
 [Issue #186](https://github.com/cdcavell/RCDS/issues/186) made an RCDS-004 specimen conditional on a written proposal and on maintainer approval of its scope. On 2026-12-20 the maintainer approved both proposed routes (finite causal sets and order isomorphism); the other options were the causal-set route only or no specimen. The explorer illustrates the one authorized target of the [RCDS-004 record](investigations/RCDS-004.md) (K1: a finite set of events with the relation induced by the causal past, as a causal set satisfying condition (1)) in $1+1$ Minkowski space, and the [bounded bridge to RCDS-005](investigations/RCDS-004.md#bounded-bridge-to-rcds-005-issue-185). It is an educational interface, not a proof, an independent verification or a new comparison target; definitions, arguments, classifications, outcomes and review status are untouched, and independent review remains open ([issue #187](https://github.com/cdcavell/RCDS/issues/187)). Every RCDS-004 page is labelled *finite causal-order demonstration; independent human review pending (#187)*.
@@ -202,6 +212,8 @@ The [expansion](rcds-004-expansion-preliminary-definitions.md#final-property-map
 **Reproduce.** From the repository root, `dotnet test -c Release --filter "FullyQualifiedName~Rcds004"` runs the core checks (`tests/RCDS.Core.Tests/Rcds004/`) and the laboratory tests (`tests/RCDS.Web.Tests/Laboratory/Rcds004InputParserTests.cs`, `Rcds004LaboratoryTests.cs` and `Rcds004EndpointTests.cs`: the record presets, condition-(1) failures, the null boundary, BC-4 and BC-5, E5(iii), invalid input, status labels and anonymous access). Every page prints a plain-text reproducibility record with the request URL and the `RCDS.Core` version.
 
 ### RCDS-005 finite unfolding explorer (issue #93)
+
+[Open the live RCDS-005 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds005).
 
 | Route | Demonstration | Record |
 | --- | --- | --- |
@@ -224,6 +236,8 @@ Tests: `tests/RCDS.Core.Tests/Rcds005/FiniteLinearCombinationTests.cs` and `test
 
 ### RCDS-006 joint observation explorer (issue #94)
 
+[Open the live RCDS-006 explorer](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds006).
+
 The [expansion](rcds-006-expansion-preliminary-definitions.md#closing-review-of-parent-issue-372) is planning only and ended at C0. On the RCDS-006 page, **One known step, two inputs** shows a read-only transcription of its one finite example, a partial analogy. No explorer applies an update or computes that table. See [preprint §19](paper/preprint.md#19-planning-summary-rcds-006-expansion).
 
 Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) adds an RCDS-006 explorer to the same laboratory. It is an educational interface to the finite C# artifact of [issue #91](https://github.com/cdcavell/RCDS/issues/91) (`src/RCDS.Core/Rcds006/`, through its `ObservationFamily.Analyze` contract), not an independent verification or a mathematical finding, and it changes nothing in the [RCDS-006 record](investigations/RCDS-006.md): its arguments, conclusions, classifications and review status are untouched, and independent review remains open ([issue #89](https://github.com/cdcavell/RCDS/issues/89)). Every RCDS-006 page is labelled *finite-dimensional exact linear demonstration; independent human review pending (#89)*; the RCDS-005 pages keep their own label.
@@ -242,8 +256,6 @@ Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) adds an RCDS-0
 - The selected subfamily J is one deterministic choice of the implementation; the pages say that P2 asserts existence within the bound, not a minimal or unique subfamily, and that for a non-injective family J preserves the failures as well as the distinctions. Validation case 5 (infinite-dimensional domain) is explained on the overview page and is not computed.
 
 Tests: `tests/RCDS.Web.Tests/Laboratory/Rcds006InputParserTests.cs`, `Rcds006LaboratoryTests.cs` (each validation-case preset against the values in the record and the #91 checks table) and new endpoint checks in `LaboratoryEndpointTests.cs`.
-
-The RCDS-006 explorer is also on the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds006) since 2026-12-31 ([public deployment](#public-azure-laboratory)).
 
 ### Standalone client retirement
 

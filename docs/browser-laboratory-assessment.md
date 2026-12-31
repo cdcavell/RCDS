@@ -2,6 +2,8 @@
 
 > **Assessment only.** This page records a bounded feasibility assessment for [issue #150](https://github.com/cdcavell/RCDS/issues/150). It adds no devcontainer, badge, project, package, workflow, deployment, billing or public service, and it changes no code, investigation record, classification or review gate. The infrastructure freeze in [`RESEARCH_STATUS.md`](../RESEARCH_STATUS.md#current-priority) stays in force. Implementing either new-infrastructure option (A or B) needs the maintainer's explicit approval of a narrowly scoped freeze exception and a separate implementation issue. Continuing option C requires no exception. This is reviewer-enablement work, not a mathematical investigation or an independent review; no finite demonstration is a proof.
 
+> **Later update, 2026-12-31.** The maintainer has since authorized a [public deployment](software-laboratory.md#public-azure-laboratory): the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory) serves the RCDS-001 to RCDS-007 explorers with nothing to install. The assessment below is kept as written on 2026-12-18.
+
 ## Question
 
 Can a reviewer run the four finite explorers (RCDS-001, RCDS-003, RCDS-005, RCDS-006) and the finite-check runners without installing the .NET SDK, while `RCDS.Core` stays the single C# engine with exact arithmetic and the established input bounds? Three options were compared:

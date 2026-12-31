@@ -39,7 +39,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
-- Linked the project site, living preprint, laboratory guide and archived examples to the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory). These links open in a new tab on the site. Corrected statements that no public calculator exists. Editorial for the preprint: revision 39, its evidence pins and all claims are unchanged. Prepared with Anthropic Claude.
+- Linked the project site, living preprint, README, research status, review page, laboratory guide and archived examples to the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory). These links open in a new tab on the site. Corrected statements that no public calculator exists. Editorial for the preprint: revision 39, its evidence pins and all claims are unchanged. Prepared with Anthropic Claude.
 
 - Added the [public Azure Laboratory package](docs/software-laboratory.md#public-azure-laboratory) for RCDS-001 through RCDS-007, with an isolated publish command and loopback smoke checks. Ordinary MVC and restricted builds retain their existing routes. Prepared with OpenAI Codex.
 
