@@ -3347,6 +3347,41 @@ target including taxes and fees, $2 separate reserve and $0 incremental trial co
 
 Prepared by OpenAI Codex.
 
+### Disposable trial outcome (#603)
+
+**2026-12-31 20:09 UTC · Stopped before the first request.** The
+[merged #602 decision](#implementation-candidate-602) blocks allocation.
+The private record confirmed no UTC window, permitted sources, designated
+publisher, independent recovery operator or observer. The deletion list
+was empty. The maintainer's continuing F1 approval stands. The review
+time above is not a trial start.
+
+No Azure creation request was sent, including partial or timed-out
+requests. We made no access changes, uploads or endpoint probes.
+The changes from the rehearsed source `719f012` through `b369d35` were
+confined to this document and the changelog. The Linux rehearsal remains
+local evidence only.
+
+#### Evidence for #595 and earlier issues
+
+| Issue | Reason for stopping and outstanding live checks |
+| --- | --- |
+| #516 | [Regional eligibility](#west-central-us-implementation-check-599) and inherited policy remain unresolved. No immediate inventory, identity, access, clock or meter refresh. West Central US Linux F1 allocation, one worker, .NET 10 patch and dependencies remain untested. |
+| #518 | [Peer trust](#restricted-ingress-implementation-597) remains unverified. No hosted TLS, single query-preserving redirect, two-client separation or spoof rejection checks ran. |
+| #519 | [Initial isolation and recovery](#containment-rehearsal-601) remain unproven. No excluded-source app or SCM denial, temporary publishing, revocation or post-restart denial test ran. Hosted memory-only key handling and residual log retention remain unverified. Never probe to discover initial protection. |
+| #576 | No operator admission or hosted health, exact clock fixtures, invalid input, keyboard recovery, restart, route denial or database and audit write checks ran. |
+| #521 | [Billing evidence](#subscription-monitoring-and-owner-checks-600) remains incomplete. No delivery, probe, five-minute or shutdown samples exist. No live stop response was demonstrated. |
+| #577 | No trial clock started. The minute-20 containment and minute-30 independent removal checks never became due. No trial grants or resources require withdrawal. Preserve the existing group and both budgets. |
+
+No trial reconciliation period opened. This makes no claim about current
+subscription charges. Retain the $8 monthly whole-subscription target
+including taxes and fees, $2 separate reserve and $0 incremental trial
+cost requirement. Return this outcome to [#595](https://github.com/cdcavell/RCDS/issues/595)
+for disposition without automatic retry, paid fallback, public testing
+or conversion to continuing service.
+
+Prepared by OpenAI Codex.
+
 ## Restricted trial preflight (#576)
 
 **Stopped before creation at the 2026-12-31 14:08 UTC review.**

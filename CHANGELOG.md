@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
+- Recorded [why the disposable F1 trial did not start](docs/software-laboratory.md#disposable-trial-outcome-603), the untested Azure checks and the absence of trial cleanup or reconciliation (#603). Prepared with OpenAI Codex.
+
 - Retired the previous F1 packages after proxy and key handling changes. Recorded the [candidate review and blocked trial](docs/software-laboratory.md#implementation-candidate-602) for #602. Prepared with OpenAI Codex.
 
 - Updated the [restricted F1 operating checklist](docs/software-laboratory.md#operating-rules-for-restricted-f1-596) for five-minute operational checks and daily billing reconciliation. Retained independent recovery and observation, the $8 all-in monthly target and zero incremental trial cost (#596). Prepared with OpenAI Codex.
