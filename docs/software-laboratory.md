@@ -1463,7 +1463,90 @@ Check existing exports and downstream copies independently.
 
 No incremental database service is planned. Certificate issuance, renewal, secret custody,
 storage, backups, recovery transfer, logs and taxes remain unpriced. Prefer zero and require
-a verified all-in bound below USD 10 monthly before proceeding. Prepared with OpenAI Codex.
+a verified all-in bound of at most USD 8 monthly including taxes after the approved reserve. Prepared with OpenAI Codex.
+
+### Access and certificate recovery recheck after #567
+
+**2026-12-31 · Keep the trial closed.** The approved West Central US Linux
+F1 listing and the local TLS exercise do not establish management isolation.
+This review uses synthetic local material only. No Azure request, policy
+change, certificate purchase or deployment was made for this exercise.
+
+#### Initial denial and withdrawal
+
+The [Microsoft.Web/sites schema, SiteProperties and SiteConfig](https://learn.microsoft.com/en-us/azure/templates/microsoft.web/sites)
+exposes these controls together on the site resource. Use the following
+as a review checklist for the proposed initial state and the emergency
+denial state. A property supported by the schema still requires evidence
+of enforcement on this SKU from the first instant of allocation.
+
+| Property under the site's properties | Required closed state |
+| --- | --- |
+| `publicNetworkAccess` | Explicit `Disabled`. Reject omission or conflicting configuration. No private endpoints or alternative ingress. |
+| `httpsOnly` and `siteConfig.ftpsState` | `true` and `Disabled`. Separately require both FTP and SCM basic publishing credentials disabled. |
+| `siteConfig.ipSecurityRestrictionsDefaultAction` | `Deny` with no app allow rules. |
+| `siteConfig.scmIpSecurityRestrictionsUseMain` | `false`. Never inherit a temporary application exception. |
+| `siteConfig.scmIpSecurityRestrictionsDefaultAction` | `Deny` with no SCM allow rules. |
+
+The [access restriction evaluation order, unmatched rule and advanced tools site](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions)
+matter during transitions. An empty list alone can allow traffic. The
+public access switch gates the default endpoint before individual rules.
+If the initial controls require a second operation that leaves either
+surface open, reject the offer. The subscription owner must establish
+an independent management path for denial, grant revocation and removal
+before authorizing any allocation.
+
+If separately authorized, read back both sets of rules and test denial
+before any upload. To admit a deployment source, stage only its narrow
+SCM rule behind the closed switch. Enabling public access on Linux
+restarts the app. Repeat both negative checks after the transition and
+verify the temporary publisher identity separately. Keep app traffic
+denied throughout delivery. Close the switch and revoke the SCM grant
+and exception before considering operator-only app admission. Recheck
+both hosts after every restart and withdrawal. A failed transition
+triggers the [withdrawal procedure](#operator-only-withdrawal-rehearsal-523).
+If those transitions and verification cannot fit the existing window,
+remain local.
+
+**Audit gap.** Microsoft's [IP security audit log description](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions)
+excludes the unmatched rule. Absence of events cannot prove rejection.
+The security owner must correlate timestamped excluded-source outcomes
+for both hosts with configuration readback and management events. Record
+only the test role, surface, expected and actual disposition and UTC time.
+Account for [automatic deployment logs](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
+and [90-day Activity Log retention](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log)
+separately from local diagnostic retention. No new export is approved.
+
+#### Offline certificate replacement and recovery
+
+[DataProtectionServiceExtensionsTests](../tests/RCDS.Web.Tests/DataProtectionServiceExtensionsTests.cs)
+now exercises the discontinuous cutover described in #426. With the
+application name and purpose held fixed, fresh providers use a second
+disposable PFX and a fresh ring. The retired payload must fail. A new
+canary must survive restart. After revoking its key, generate a current
+canary and copy the complete XML set, including revocations. Restore
+into a different directory with a separately copied replacement PFX.
+The old PFX against the replacement ring must fail to read the current
+canary. The restored provider must accept only the current payload and
+reject both retired and revoked payloads. All these checks passed in the
+Windows Release suite (2,127 passed, zero skipped). The ten Data Protection
+tests also passed in a separate run.
+
+Use this procedure only where explicit invalidation is acceptable.
+Never restore a stale ring to recover a revoked session. The test uses
+one temporary filesystem and cannot verify independent backup media,
+production secret custody or continuity across overlapping certificates.
+No change to the single-certificate loader is implied.
+
+**Remaining evidence.** The security owner must establish atomic denial,
+scoped access and reliable withdrawal. The recovery operator must verify
+private durable paths, independent certificate and password custody,
+backup freshness and restoration after worker replacement. Operations
+must verify redaction, retention, access and purge at every platform sink.
+The subscription owner must bound all costs including recovery and tax
+within $8 monthly with $2 reserved and retain the any-charge stop.
+These remain prerequisites under [#524](#hosting-reconsideration-524).
+Prepared by OpenAI Codex.
 
 ## Offline publication rehearsal (#427)
 
