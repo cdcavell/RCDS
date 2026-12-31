@@ -1399,7 +1399,7 @@ predates this run. The maintainer's request for corrective work still stands. Ha
 
 ### Watcher and rollback follow-up (#520)
 
-**Baseline reproduced, mitigation pending Linux validation.** Preserve the 136 default-watcher Web failures and the
+**Watcher failure reproduced and mitigated on WSL2.** Preserve the 136 default-watcher Web failures and the
 5.78 s versus 1.18 s cold observations above. The observations involve different runs.
 Neither a persistent leak nor an extraction delay follows from them. The Windows review
 host lacked WSL. The maintainer supplied a secondary-laptop report and four test logs.
@@ -1428,8 +1428,8 @@ to a specific provider or exclude transient peaks between samples.
 
 The test factory now releases tracked physical providers after host shutdown. A separate
 nonparallel test warms one host and renders through eight fresh factories. On Linux it
-allows at most one extra inotify descriptor after disposal. Verify this candidate with
-the same four-run sequence on the changed commit. Do not treat polling as a fix.
+allows at most one extra inotify descriptor after disposal. The comparison below uses
+the same four-run sequence on the changed commit. Polling remains a diagnostic control.
 
 | Metric, minimum / median / maximum | Normal | Restored |
 | --- | --- | --- |
@@ -1449,7 +1449,45 @@ with seven migrations. This is local evidence only.
 - ZIP SHA-256 `035ac5e0fc76f0f4d836a5f1c92b547678fd6c2bbea9d460709cfc0dcb018a18`
 - DLL SHA-256 `6cf332f38a4d1e62bcdc5c090a4a8eba1e77414f780827fd5aef60f984fe640d`
 
-#### Reproduce the baseline
+#### Secondary laptop verification, 2026-12-30
+
+The maintainer supplied a second report and all four test logs for clean
+`4fe57243b6e13a79d079b8fbc530a49012f88daf`. SDK, kernel, affinity, limits and runner
+defaults matched the baseline. The build recorded zero warnings and errors. All four
+runs passed 2,125 tests each, including the new host lifetime regression, with no skips.
+
+| Run | Seconds | Peak group descriptors | Peak inotify references |
+| --- | ---: | ---: | ---: |
+| Default 1 | 57.950 | 825 | 34 |
+| Polling 2 | 52.134 | 819 | 0 |
+| Polling 3 | 54.016 | 819 | 0 |
+| Default 4 | 55.466 | 821 | 34 |
+
+Each group peaked at one Web command line and returned to zero on all three measures.
+User totals were 1,141 descriptors and zero watcher references and Web processes before
+and after each run. Default sampled peaks fell from 120 to 34. Keep the test factory
+cleanup and use default watchers. This comparison cannot isolate which provider accounted
+for each reference or guarantee the same headroom under different parallelism.
+
+| Five launches each, minimum / median / maximum | Normal | Restored |
+| --- | --- | --- |
+| Extraction ms | N/A | 747.026 / 801.127 / 932.184 |
+| Cold ms | 871.522 / 897.139 / 1089.816 | 876.312 / 970.184 / 989.436 |
+| Warm median ms | 2.090 / 2.282 / 2.817 | 2.086 / 2.318 / 2.591 |
+| Worker CPU seconds | 0.94 / 0.96 / 1.20 | 0.97 / 1.02 / 1.06 |
+| Peak KiB | 133816 / 133968 / 133976 | 133780 / 134100 / 134280 |
+| One-minute load | 2.221 / 2.356 / 2.387 | 2.221 / 2.327 / 2.387 |
+
+All ten launches passed. Restored median startup was 73.045 ms higher excluding extraction.
+Ranges overlapped and no cold sample exceeded twice its mode median. The earlier 5.78 s
+delay remains unexplained and did not recur. Keep extraction separate in future timings.
+The seven-migration SQLite fixture passed integrity and the encrypted ring stayed unchanged.
+Carry uncertainty about real worker replacement and idle startup to #524.
+
+- ZIP SHA-256 `2631b288b807d006b5a550ea3da29ae8c09e916ab425c06393531e97fd6e3de4`
+- DLL SHA-256 `ba2943e8d2f0b1731afb4b98759a3533266171eb0722f0b54a380bea9d71d6e1`
+
+#### Reproduce the comparison
 
 Run [linux-520.py](../eng/laboratory/linux-520.py) as a regular Ubuntu user with Python
 3.11+, Git, OpenSSL, the #427 .NET SDK and dotnet-ef under the user profile. Use a trusted
@@ -1461,6 +1499,7 @@ report locally and share only sanitized results.
 ```sh
 cd ~/GitHub/RCDS
 python3 eng/laboratory/linux-520.py "$PWD" 8d822fe6ef2588d8862b3963196fe43ca7ce600b
+python3 eng/laboratory/linux-520.py "$PWD" 4fe57243b6e13a79d079b8fbc530a49012f88daf
 ```
 
 1. The fixed default, polling, polling, default sequence compares the same Release build
