@@ -1437,6 +1437,51 @@ broader trust, extra time or public traffic is approved. Keep the $0 trial
 requirement and $8 monthly subscription ceiling including taxes and fees.
 Prepared by OpenAI Codex.
 
+#### Trusted peer review after deployment approval (#572)
+
+**2026-12-31 · [#518](https://github.com/cdcavell/RCDS/issues/518) remains open.**
+The [deployment decision](#continuing-hosting-decision-578) accepts cost
+uncertainty. The ingress decision still depends on the following facts.
+No hosted endpoint was created or probed.
+
+The proposed path is client → App Service TLS front end → Linux Code
+worker → Kestrel → one forwarding pass → MVC. Microsoft places
+[access restrictions at the front end](https://learn.microsoft.com/en-us/azure/app-service/app-service-ip-restrictions)
+in the introductory description of the worker boundary. Its
+[ASP.NET Core forwarding example](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore)
+configures For and Proto processing. These establish neither the number of
+internal proxies nor their identities. Treat the worker segment as unknown.
+
+Before allocation, obtain a written platform answer for **West Central US,
+Linux Code, Free F1, .NET 10**. Keep identifiers private. Record the dated
+source and answer to each question in #518.
+
+| Question for the platform owner | Required answer for this profile | Current finding |
+| --- | --- | --- |
+| What connects directly to Kestrel on start, recycle, scale-unit maintenance and worker replacement? | One fixed socket IP and family across all four events, with one authoritative forwarding hop. | Unknown. Do not substitute a public VIP, DNS result or observed first connection. |
+| Which senders can open that listener, including from inside the worker environment? | Only the identified proxy, with no bypass even during startup. | Unknown. Front-end filtering alone cannot answer this. |
+| How does that proxy handle repeated, mixed-case and comma-joined caller headers? | Strip caller forwarding metadata, emit exactly one transport-derived For and Proto pair, preserve the bare configured Host and emit no competing fields. | Unknown. Appending to a chain or retaining a caller pair fails. |
+
+**Local correction.** The [single-peer startup guard](../src/RCDS.Web/Extensions/ForwardedHeadersExtensions.cs)
+now requires the configured IP to round-trip through the .NET address
+formatter ignoring case. It excludes interface scopes and unspecified
+addresses, including mapped zero. Six new
+[UnsafeProfileFailsStartup cases](../tests/RCDS.Web.Tests/SingleProxyTests.cs)
+failed before this change. ExplicitTransportPeerAcceptsMatchingSocket
+checks IPv4, IPv6 and mapped IPv6 as distinct configured socket forms.
+A valid literal alone gives no evidence of Azure ownership or stability.
+
+If all three answers are established, use the [operator matrix](#conditional-operator-verification)
+on a denied site. Check the configured peer against the private socket
+readback before admitting traffic. During the restricted window compare
+clean A, A claiming B and clean B, then repeat after restart and separately
+on confirmed worker replacement. Require unchanged peer family, correct
+client attribution and one query-preserving HTTPS upgrade. Withdraw on
+missing evidence, drift, spoof acceptance or redirect failure. Never widen
+trust to accommodate the result.
+
+Prepared by OpenAI Codex.
+
 ### Operator checks before admitting traffic
 
 1. Retain the [one-hop settings](#candidate-configuration-for-one-verified-hop) below only if the operator

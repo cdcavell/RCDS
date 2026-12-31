@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Tightened [single-proxy startup checks](docs/software-laboratory.md#trusted-peer-review-after-deployment-approval-572) and recorded the remaining Azure ingress questions (#572). Prepared by OpenAI Codex.
+
 - Updated the [West Central US F1 evidence](docs/software-laboratory.md#regional-evidence-after-deployment-approval-571) and documented read-only checks for inherited policy and Linux availability (#571). Prepared by OpenAI Codex.
 
 - Recorded [F1 deployment approval](docs/software-laboratory.md#continuing-hosting-decision-578), acceptance of the uncertain tax-inclusive monthly cost, outstanding controls and deferred hosted checks (#578). Prepared by OpenAI Codex.

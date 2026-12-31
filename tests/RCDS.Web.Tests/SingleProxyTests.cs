@@ -272,9 +272,30 @@ public sealed class SingleProxyTests
         Assert.Throws<OptionsValidationException>(() => factory.Server);
     }
 
+    /// <summary>Keep the configured address family when matching the transport peer.</summary>
+    [Theory]
+    [InlineData("192.0.2.10")]
+    [InlineData("2001:db8::10")]
+    [InlineData("::ffff:192.0.2.10")]
+    public async Task ExplicitTransportPeerAcceptsMatchingSocket(string peer)
+    {
+        var settings = Profile();
+        settings["RCDS:ForwardedHeaders:KnownProxies:0"] = peer;
+        using var factory = new ApplicationWebApplicationFactory(settings);
+        using var client = Client(factory, peer);
+        using var response = await client.GetAsync("/health/live", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
     /// <summary>Unsafe overrides fail at startup, before the first request.</summary>
     [Theory]
     [InlineData("SingleProxyHost", "*")]
+    [InlineData("KnownProxies:0", "127.1")]
+    [InlineData("KnownProxies:0", "0xc000020a")]
+    [InlineData("KnownProxies:0", "0.0.0.0")]
+    [InlineData("KnownProxies:0", "::")]
+    [InlineData("KnownProxies:0", "::ffff:0.0.0.0")]
+    [InlineData("KnownProxies:0", "fe80::1%3")]
     [InlineData("KnownNetworks:0", "0.0.0.0/0")]
     [InlineData("ForwardLimit", "2")]
     [InlineData("RequireExplicitProxyTrust", "false")]
