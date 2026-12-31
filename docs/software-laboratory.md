@@ -1749,6 +1749,46 @@ a failed check triggers the [#596 stop procedure](#operating-rules-for-restricte
 
 Prepared by OpenAI Codex.
 
+### Forwarding alternative results (#597)
+
+**2026-12-31 · Corrective review after #613.** Keep the
+[restricted F1 decision](#restricted-f1-disposition-604) in force. No
+provider endpoint was created or probed. No change to production code,
+the [pinned candidate](#linux-release-evidence) or the trust assumptions.
+
+Microsoft's [Detect HTTPS session](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore#detect-https-session)
+describes TLS termination at the load balancer and forwarding scheme and
+client information over HTTP. Its private-range example cannot establish
+one exclusive socket peer. The [end-to-end TLS tier list](https://learn.microsoft.com/en-us/azure/app-service/overview-tls#end-to-end-tls-encryption)
+includes Basic, Standard, Premium and Isolated, omitting Free F1. The
+[inbound IP](https://learn.microsoft.com/en-us/azure/app-service/overview-inbound-outbound-ips#when-inbound-ip-changes)
+is the address clients contact. Do not copy it into KnownProxies as
+evidence of the worker's immediate peer.
+
+Two [SingleProxyTests](../tests/RCDS.Web.Tests/SingleProxyTests.cs)
+exercise the existing MVC pipeline with forwarding disabled in the test
+host only. Both retain the exact host allowlist and global limiter.
+
+| Local experiment | Observed outcome |
+| --- | --- |
+| Model HTTP to the worker before and after a browser upgrades to HTTPS. Preserve the RCDS-007 query and change the forwarded protocol. | Both responses were 307 to the same HTTPS URL. Repeating the second request would loop. |
+| Give the worker an HTTPS request directly as a hypothetical stronger transport. Send two distinct forwarded client addresses through one peer with one permit, then change only the peer relative to the first request. | 200, 429, 200. Even this transport leaves clients sharing the peer's permit. Address logging would attribute traffic to the peer. Keep IP and query logging off. |
+
+**Handoff to #518 and #572.** The network owner needs a supported Linux
+Code F1 contract identifying the exclusive last hop, whether a direct
+worker path exists, the exact Host delivered, and how the edge replaces
+caller-supplied For and Proto values. Require the same guarantees across
+restart and replacement, including peer address family. A sample request
+cannot establish exclusivity. Reject the alternative and keep allocation
+blocked. No wider trust range, paid tier or public diagnostic is authorized.
+Only after those guarantees are established apply the
+[one-hop settings](#candidate-configuration-for-one-verified-hop) and repeat
+the [restricted checks](#conditional-operator-verification), including
+certificate name, chain, expiry, redirect, spoof rejection and independent
+client limits before and after restart.
+
+Prepared by OpenAI Codex.
+
 ### Operator checks before admitting traffic
 
 1. Retain the [one-hop settings](#candidate-configuration-for-one-verified-hop) below only if the operator
