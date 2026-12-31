@@ -1507,6 +1507,39 @@ privately when available and investigate missing mail without inducing spend.
 Alerts do not cap spending or include every invoice item. Preserve $2 outside
 the $8 target. No paid monitoring, credits dependency or automatic upgrades.
 
+#### Billing readback after #615
+
+**2026-12-31, 21:08–21:10 UTC · Read-only follow-up for #600, #521
+and #574.** Azure CLI confirmed the enabled RCDS subscription and matched
+its billing property to an active USD profile. The profile invoice list
+(Microsoft.Billing 2024-04-01) and subscription usage details
+(Microsoft.Consumption 2024-08-01) returned zero rows for December 1–31.
+The unfiltered usage read also returned zero rows. Reads succeeded, but
+there was no real usage file or invoice to download and reconcile.
+The requested dates are not a provider cutoff. This observation predates
+month end. Pending usage, support, fees, taxes, actual total and margin
+remain unknown. No trial began and no trial reconciliation is due.
+
+Subscription budget readback returned two unfiltered USD budgets, each
+showing $0 evaluated spend. All eight enabled notifications matched the
+confirmed owner address. Each uses strict `GreaterThan`.
+
+| Amount and reset | Returned dates (UTC) | Actual thresholds | Forecast |
+| --- | --- | --- | --- |
+| $1 annual | 2026-12-01 to 2027-12-27 | 10%, 50%, 100% | None |
+| $8 monthly, first of month | 2027-01-01 to 2027-12-31 | 1.25%, 50%, 80%, 100% | 80% |
+
+The monthly window had not yet started. The subscription Cost Management
+alerts list returned no rows. **Delivery pending.** Verify a genuine alert
+against private mailbox receipt and UTC time. Do not generate charges.
+The billing owner must reconcile the first available usage export against
+the matching invoice, including adjustments and outstanding liabilities.
+Keep coverage and email unverified until supported. No budget edits, paid
+services or resource changes were made. The [#604 stop](#restricted-f1-disposition-604)
+and separate $2 reserve stand.
+
+Prepared by OpenAI Codex from redacted subscription reads.
+
 #### Attended checks
 
 Run [f1_monitor.py](../eng/laboratory/f1_monitor.py) from the repository
@@ -1557,6 +1590,12 @@ support, recovery, keys, telemetry, fees and tax exactly once. Trial is
 the corresponding subset. Use only remaining shared GB. Each alternative
 attributes modeled transfer to the trial. Replace estimates with actuals
 for reconciliation. Model output is sensitivity only and never clears a run.
+Use 0–100 remaining GB for the [North American internet egress assumption](https://azure.microsoft.com/en-us/pricing/details/bandwidth/).
+The model reports all five cases and exits 1 if any case exceeds $8 or
+adds trial cost, even with positive margin. Exit 0 means no modeled
+violation. Invalid evidence exits 2. Earlier versions printed ESCALATE
+but returned 0. Daily and trial reports now separate forecast margin from
+actual margin and withhold the latter on stale or unverified coverage.
 
 With zero base and no free allowance, January normal, cold, high and quota
 transfer deltas are $0.013485, $0.053940, $0.404550 and $0.445005.
