@@ -33,6 +33,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added an opt-in [restricted ingress guard](docs/software-laboratory.md#restricted-ingress-implementation-597) for matching host and global rate limits. Strict forwarding rejects unspecified client addresses. F1 peer guarantees remain unverified (#597). Prepared with OpenAI Codex.
+
 - Reconciled the [F1 hosting decision after #593](docs/software-laboratory.md#corrective-review-after-593) with the verified replacement package and outstanding Azure checks (#578). Prepared by OpenAI Codex.
 
 - Updated the [F1 withdrawal procedure](docs/software-laboratory.md#withdrawal-preflight-after-592) to preserve the plan during app deletion and verify ownership and attachments independently (#577). Prepared by OpenAI Codex.

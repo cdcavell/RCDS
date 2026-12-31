@@ -27,6 +27,12 @@ public static class ForwardedHeadersExtensions
         services
             .AddOptions<ApplicationForwardedHeadersOptions>()
             .Bind(configuration.GetSection(ApplicationForwardedHeadersOptions.SectionName))
+            .Validate(settings => !settings.RequireSingleProxy ||
+                (settings.SingleProxyHost is { Length: > 0 } host &&
+                 string.Equals(configuration["AllowedHosts"], host, StringComparison.OrdinalIgnoreCase) &&
+                 configuration.GetValue<bool>($"{ApplicationRateLimitingOptions.SectionName}:Enabled") &&
+                 configuration.GetValue<bool>($"{ApplicationRateLimitingOptions.SectionName}:UseGlobalLimiter")),
+                "RequireSingleProxy requires one matching AllowedHosts and SingleProxyHost and active global rate limiting.")
             .Validate(settings => settings.SingleProxyHost is null ||
                 (Uri.CheckHostName(settings.SingleProxyHost) == UriHostNameType.Dns &&
                  settings.Enabled && settings.RequireExplicitProxyTrust &&
@@ -167,13 +173,13 @@ public static class ForwardedHeadersExtensions
     private static bool IsExplicitPeer(string value)
     {
         // Do not silently reinterpret shorthand or a machine-local interface scope.
-        if (!IPAddress.TryParse(value, out IPAddress? peer) || value.Contains('%') ||
-            !value.Equals(peer.ToString(), StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
+        return IPAddress.TryParse(value, out IPAddress? peer) && !value.Contains('%') &&
+               value.Equals(peer.ToString(), StringComparison.OrdinalIgnoreCase) && IsSpecified(peer);
+    }
 
-        IPAddress address = peer.IsIPv4MappedToIPv6 ? peer.MapToIPv4() : peer;
+    private static bool IsSpecified(IPAddress value)
+    {
+        IPAddress address = value.IsIPv4MappedToIPv6 ? value.MapToIPv4() : value;
         return !address.Equals(IPAddress.Any) && !address.Equals(IPAddress.IPv6Any);
     }
 
@@ -182,6 +188,7 @@ public static class ForwardedHeadersExtensions
         // TryParse alone accepts IPv4 shorthands and alternate numeric bases.
         // Require one canonical IP literal, optionally with a source port.
         return !value.Contains('%') && IPEndPoint.TryParse(value, out IPEndPoint? client) &&
+               IsSpecified(client.Address) &&
                (value.Equals(client.Address.ToString(), StringComparison.OrdinalIgnoreCase) ||
                 value.Equals(client.ToString(), StringComparison.OrdinalIgnoreCase));
     }

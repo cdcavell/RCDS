@@ -16,6 +16,9 @@ public sealed class ApplicationForwardedHeadersOptions
     /// </summary>
     public string? SingleProxyHost { get; set; }
 
+    /// <summary>Require the restricted ingress profile even when the host setting is missing.</summary>
+    public bool RequireSingleProxy { get; set; }
+
     /// <summary>
     /// Enables or disables forwarded headers middleware.
     /// </summary>
