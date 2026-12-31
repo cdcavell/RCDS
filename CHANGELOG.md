@@ -27,6 +27,9 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added local Linux diagnostics for file-watcher exhaustion and restored-package
+  startup timing (#520). No production or system limits changed. Prepared with OpenAI Codex.
+
 - Reviewed restricted MVC app and SCM access, key custody and log retention (#519).
   Added encrypted key lifecycle and denied route tests. Prepared with OpenAI Codex.
 

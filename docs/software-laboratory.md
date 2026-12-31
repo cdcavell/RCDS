@@ -1397,6 +1397,137 @@ Azure capacity, zero-cost eligibility, trusted ingress, TLS, platform idle evict
 key custody and recovery remain unverified. No deployment occurred. The historical #429 assessment below
 predates this run. The maintainer's request for corrective work still stands. Harness and summary prepared with OpenAI Codex.
 
+### Watcher and rollback follow-up (#520)
+
+**Watcher failure reproduced and mitigated on WSL2.** Preserve the 136 default-watcher Web failures and the
+5.78 s versus 1.18 s cold observations above. The observations involve different runs.
+Neither a persistent leak nor an extraction delay follows from them. The Windows review
+host lacked WSL. The maintainer supplied a secondary-laptop report and four test logs.
+No system limits or production watcher settings changed.
+
+#### Secondary laptop baseline, 2026-12-30
+
+Clean `8d822fe6ef2588d8862b3963196fe43ca7ce600b`, SDK 10.0.405, kernel
+`6.18.58.1-microsoft-standard-WSL2`, eight CPUs in affinity, default runner parallelism.
+Soft/hard open files 10,240/1,048,576. Inotify limits were 128 instances, 524,288 watches
+and 16,384 queued events. The harness exited unsuccessfully after recording both experiments.
+
+| Sequence | Passed / 2,124 | Failed | Peak group descriptors | Peak inotify references |
+| --- | ---: | ---: | ---: | ---: |
+| Default 1 | 1,867 | 257 | 889 | 120 |
+| Polling 2 | 2,124 | 0 | 815 | 0 |
+| Polling 3 | 2,124 | 0 | 817 | 0 |
+| Default 4 | 1,867 | 257 | 885 | 120 |
+
+No skips. All 257 failures in each default run included the inotify diagnostic.
+Stacks implicated JSON configuration during host construction and Razor file versioning.
+Each group peaked at one Web command line and returned to zero on all three measures.
+User totals returned to 1,131 descriptors with zero inotify references and Web processes.
+The comparison supports within-process watcher pressure. It cannot attribute ownership
+to a specific provider or exclude transient peaks between samples.
+
+The test factory now releases tracked physical providers after host shutdown. A separate
+nonparallel test warms one host and renders through eight fresh factories. On Linux it
+allows at most one extra inotify descriptor after disposal. The comparison below uses
+the same four-run sequence on the changed commit. Polling remains a diagnostic control.
+
+| Metric, minimum / median / maximum | Normal | Restored |
+| --- | --- | --- |
+| Extraction ms | N/A | 775.548 / 798.615 / 857.511 |
+| Cold ms | 873.297 / 875.983 / 923.398 | 868.704 / 897.148 / 898.153 |
+| Warm median ms | 2.069 / 2.150 / 2.206 | 2.061 / 2.093 / 2.229 |
+| Worker CPU seconds | 0.94 / 0.95 / 0.96 | 0.93 / 0.94 / 0.95 |
+| Peak KiB | 133644 / 134064 / 134172 | 133732 / 134052 / 134184 |
+| One-minute load | 2.000 / 2.087 / 2.285 | 1.920 / 2.087 / 2.182 |
+
+All ten launches completed without a request or integrity failure. Neither group exceeded
+twice its median. Restored median startup was 21.165 ms higher with overlapping ranges.
+The earlier delay did not recur. Five pairs cannot exclude rare contention or isolate its
+cause. The encrypted ring stayed unchanged and the separate SQLite fixture passed integrity
+with seven migrations. This is local evidence only.
+
+- ZIP SHA-256 `035ac5e0fc76f0f4d836a5f1c92b547678fd6c2bbea9d460709cfc0dcb018a18`
+- DLL SHA-256 `6cf332f38a4d1e62bcdc5c090a4a8eba1e77414f780827fd5aef60f984fe640d`
+
+#### Secondary laptop verification, 2026-12-30
+
+The maintainer supplied a second report and all four test logs for clean
+`4fe57243b6e13a79d079b8fbc530a49012f88daf`. SDK, kernel, affinity, limits and runner
+defaults matched the baseline. The build recorded zero warnings and errors. All four
+runs passed 2,125 tests each, including the new host lifetime regression, with no skips.
+
+| Run | Seconds | Peak group descriptors | Peak inotify references |
+| --- | ---: | ---: | ---: |
+| Default 1 | 57.950 | 825 | 34 |
+| Polling 2 | 52.134 | 819 | 0 |
+| Polling 3 | 54.016 | 819 | 0 |
+| Default 4 | 55.466 | 821 | 34 |
+
+Each group peaked at one Web command line and returned to zero on all three measures.
+User totals were 1,141 descriptors and zero watcher references and Web processes before
+and after each run. Default sampled peaks fell from 120 to 34. Keep the test factory
+cleanup and use default watchers. This comparison cannot isolate which provider accounted
+for each reference or guarantee the same headroom under different parallelism.
+
+| Five launches each, minimum / median / maximum | Normal | Restored |
+| --- | --- | --- |
+| Extraction ms | N/A | 747.026 / 801.127 / 932.184 |
+| Cold ms | 871.522 / 897.139 / 1089.816 | 876.312 / 970.184 / 989.436 |
+| Warm median ms | 2.090 / 2.282 / 2.817 | 2.086 / 2.318 / 2.591 |
+| Worker CPU seconds | 0.94 / 0.96 / 1.20 | 0.97 / 1.02 / 1.06 |
+| Peak KiB | 133816 / 133968 / 133976 | 133780 / 134100 / 134280 |
+| One-minute load | 2.221 / 2.356 / 2.387 | 2.221 / 2.327 / 2.387 |
+
+All ten launches passed. Restored median startup was 73.045 ms higher excluding extraction.
+Ranges overlapped and no cold sample exceeded twice its mode median. The earlier 5.78 s
+delay remains unexplained and did not recur. Keep extraction separate in future timings.
+The seven-migration SQLite fixture passed integrity and the encrypted ring stayed unchanged.
+Carry uncertainty about real worker replacement and idle startup to #524.
+
+- ZIP SHA-256 `2631b288b807d006b5a550ea3da29ae8c09e916ab425c06393531e97fd6e3de4`
+- DLL SHA-256 `ba2943e8d2f0b1731afb4b98759a3533266171eb0722f0b54a380bea9d71d6e1`
+
+#### Reproduce the comparison
+
+Run [linux-520.py](../eng/laboratory/linux-520.py) as a regular Ubuntu user with Python
+3.11+, Git, OpenSSL, the #427 .NET SDK and dotnet-ef under the user profile. Use a trusted
+local clone containing the reviewed SHA. Allow space for six publish trees and the build.
+The script uses a new temporary clone and local disposable state. Locked restore needs
+the package cache or configured NuGet sources. Keep raw logs private. Inspect the printed
+report locally and share only sanitized results.
+
+```sh
+cd ~/GitHub/RCDS
+python3 eng/laboratory/linux-520.py "$PWD" 8d822fe6ef2588d8862b3963196fe43ca7ce600b
+python3 eng/laboratory/linux-520.py "$PWD" 4fe57243b6e13a79d079b8fbc530a49012f88daf
+```
+
+1. The fixed default, polling, polling, default sequence compares the same Release build
+   without retrying failed tests. Polling applies only to the two indicated commands.
+   Record CPU affinity, SDK, kernel, file limits and inotify limits. Keep the solution
+   runner and xUnit defaults. At 250 ms intervals sample process-group descriptors,
+   inotify references and Web test command lines. Compare group peaks and one-second
+   survivors with visible user totals before and after each run. These are sampled
+   references, not unique kernel instances or proof of individual host disposal.
+   Inspect private failures by test class and isolate any repeated growth before proposing
+   a scoped regression fix. Escalate surviving hosts. Never raise global limits.
+2. Independently initialize an encrypted ring once. Alternate pair order over five pairs
+   of process starts from the original publish and fresh extractions of one ZIP.
+   Check archive and tree identity outside the startup timer. Measure extraction separately.
+   Cold spans process creation through the first clock response, including socket detection.
+   Warm is the median of ten exact replays. Record worker CPU, peak RSS and preceding
+   one-minute host load. Report min, median and max across five observations per mode.
+   Flag cold values over twice their mode median for inspection without excluding samples.
+   No cache flush, platform idle eviction or real proxy is simulated.
+3. The current restricted app has no database dependency. Keep a migrated SQLite fixture
+   outside the package, verify its bytes and integrity, and compare encrypted ring hashes
+   after each launch. This checks preservation during package replacement only.
+   Retain #519 for payload recovery and #517 for stateful recovery. Stop on integrity,
+   key, launch or verification failures. Missing completion, failed tests or unexplained
+   timing remain open for #524. The offline unit controls use simulated workers.
+
+Prepared with OpenAI Codex.
+
 ## Manual F1 trial and withdrawal (#428)
 
 **Superseded database steps.** For the database-free trial use the

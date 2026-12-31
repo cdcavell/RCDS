@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
 using RCDS.Web.Tests.TestControllers;
 
 namespace RCDS.Web.Tests.Infrastructure;
@@ -18,6 +20,60 @@ namespace RCDS.Web.Tests.Infrastructure;
 internal sealed class ApplicationWebApplicationFactory(IReadOnlyDictionary<string, string?> configurationValues) : WebApplicationFactory<Program>
 {
     private readonly IReadOnlyDictionary<string, string?> _configurationValues = configurationValues;
+    private readonly HashSet<PhysicalFileProvider> _hostFiles = [];
+
+    /// <inheritdoc/>
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        IHost host = base.CreateHost(builder);
+        // Razor asset versioning starts a watcher independent of JSON configuration.
+        // Only track physical providers belonging to this test host.
+        IWebHostEnvironment environment = host.Services.GetRequiredService<IWebHostEnvironment>();
+        Track(environment.WebRootFileProvider);
+        Track(environment.ContentRootFileProvider);
+        if (host.Services.GetRequiredService<IConfiguration>() is IConfigurationRoot root)
+        {
+            foreach (FileConfigurationProvider file in root.Providers.OfType<FileConfigurationProvider>())
+            {
+                Track(file.Source.FileProvider);
+            }
+        }
+
+        return host;
+    }
+
+    private void Track(IFileProvider? provider)
+    {
+        if (provider is PhysicalFileProvider physical)
+        {
+            _hostFiles.Add(physical);
+        }
+        else if (provider is CompositeFileProvider composite)
+        {
+            foreach (IFileProvider child in composite.FileProviders)
+            {
+                Track(child);
+            }
+        }
+    }
+
+    /// <inheritdoc/>
+    public override async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await base.DisposeAsync();
+        }
+        finally
+        {
+            foreach (PhysicalFileProvider provider in _hostFiles)
+            {
+                provider.Dispose();
+            }
+
+            _hostFiles.Clear();
+        }
+    }
 
     private const string _requireAuthenticatedUserByDefaultKey =
         "RCDS:Authorization:RequireAuthenticatedUserByDefault";
