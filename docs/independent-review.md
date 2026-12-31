@@ -97,7 +97,7 @@ A supplied cross-project AI assessment identified three useful reviewer routes. 
 
 ## Choose by background
 
-Each list below links the obligations at the pinned commit. The first one named is the suggested starting point from the [15-minute routes](https://cdcavell.github.io/RCDS/#review-in-15-minutes). Choosing an obligation and starting to read it is estimated at about fifteen minutes; that is an orientation estimate, not an estimate of how long a careful review takes. No software is needed to review an argument.
+Each list below links the obligations at the pinned commit. The first one named is the suggested starting point from the [15-minute routes](https://cdcavell.github.io/RCDS/#review-in-15-minutes). Choosing an obligation and starting to read it is estimated at about fifteen minutes; that is an orientation estimate, not an estimate of how long a careful review takes. No software is needed to review an argument. If a finite example helps, the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory) runs bounded exact cases for RCDS-001 to RCDS-007. It illustrates the arguments and proves nothing, it follows newer code than the pinned packets, and running it is not a review.
 
 ### Functional analysis
 

@@ -2310,6 +2310,27 @@ class HomepageTests(unittest.TestCase):
                     if target_url.fragment:
                         self.assertIn(f'id="{target_url.fragment}"', target.read_text(encoding="utf-8"), href)
 
+    def test_live_laboratory_links_open_in_a_new_tab(self) -> None:
+        live = b.LABORATORY_URL
+        hero = self.html[:self.html.index('id="start-here"')]
+        lab = self.html[self.html.index('id="laboratory"'):self.html.index('id="method"')]
+        preprint = (self.out / "docs/paper/preprint.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{live}"', hero)
+        self.assertIn(f'href="{live}"', preprint)
+        for number in range(1, 8):
+            self.assertIn(f'href="{live}/Rcds00{number}"', lab)
+        # The RCDS-013 planning explorer is not on the public site.
+        self.assertNotIn(f"{live}/Rcds013", self.html + preprint)
+        for path in self.out.rglob("*.html"):
+            text = path.read_text(encoding="utf-8")
+            for tag in re.findall(rf'<a [^>]*href="{re.escape(live)}[^>]*>', text):
+                with self.subTest(page=path.name, tag=tag):
+                    self.assertIn('target="_blank"', tag)
+                    self.assertIn('rel="noopener"', tag)
+        for text in (self.html, preprint):
+            self.assertNotIn("no public calculator", text)
+            self.assertNotIn("not publicly deployed", text)
+
     def test_primary_navigation_retains_resource_destinations(self) -> None:
         resources = self.html[self.html.index('id="resources"'):]
         for href in ("research-status.html", "references.html", "docs/research-methodology.html",
