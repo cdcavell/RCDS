@@ -961,6 +961,62 @@ on any discrepancy. No hosted checks ran.
 
 Prepared by OpenAI Codex from redacted portal observations and Microsoft documentation.
 
+### Subscription eligibility recheck (#599)
+
+**2026-12-31, 20:53–20:56 UTC · Read-only after #614.** The RCDS
+operator used Azure CLI 2.94.1 and Resource Manager GET requests. This
+updates the [portal observations](#west-central-us-implementation-check-599)
+for #516 and #571. The [#595 disposition](#restricted-f1-disposition-604)
+stands. **Blocked before allocation.** No validation submission, resource
+change, policy edit, registration, quota request or region change occurred.
+
+| Prerequisite | Result |
+| --- | --- |
+| Scope and inventory | **Pass for visible resources.** Matched the expected enabled RCDS subscription. Microsoft.Web was Registered. The existing group remains in South Central US. Subscription and group resource lists were empty. Separate subscription-wide Microsoft.Web serverfarms and sites lists were also empty. Preserve the group, both budgets, registration, access and all baseline objects. |
+| Regional plan allowance | **Pass for count.** Zero visible West Central US Free plans. One proposed plan would use 1 of 10, with one shared instance. See [Azure App Service limits, Free column](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#azure-app-service-limits). |
+| Linux offer and runtime | **Pass for catalog.** The [Linux worker query](https://learn.microsoft.com/en-us/cli/azure/appservice#az-appservice-list-locations) with SKU F1 returned West Central US. The [Linux dotnet runtime query](https://learn.microsoft.com/en-us/cli/azure/webapp#az-webapp-list-runtimes) returned `DOTNETCORE:10.0`. No worker was reserved. |
+| Worker quota | **Pass for reported usage, unknown for Linux applicability.** Microsoft.Web locations/westcentralus/usages (2024-11-01) returned 0 of 30 instances for F1 VMs and separately 0 of 30 for Total Regional VMs. Do not add them. Both report name, unit, current value and limit without OS. Linux catalog membership does not establish entitlement or available capacity. |
+| Visible controls | **Pass for visible lists only.** Subscription and group lock and deny-assignment lists returned zero. Inherited policy reads returned two assignments and no exemptions at both scopes. The same assignments appear twice across the reads. |
+| Defaults | **Fail** the earlier paid default. **Unknown** whether mandatory dependencies or automatic tier changes can be excluded on this subscription. No paid substitution. |
+
+#### Correction to the portal policy observation
+
+The empty portal tables did not establish an absence of inherited policy.
+The [assignment query](https://learn.microsoft.com/en-us/cli/azure/policy/assignment#az-policy-assignment-list)
+with `atScope()` and scope-strict matching disabled confirmed the two
+Resource Manager results at group scope. Both came from Tenant Root Group
+with Default enforcement, individual built-in definitions, no initiatives,
+excluded scopes, selectors, overrides or supplied parameters. Review
+applies to both Microsoft.Web/sites and Microsoft.Web/serverfarms.
+
+- **Resources should not be created in West Europe** denies location
+  `westeurope` in Indexed mode. West Central US does not match this rule.
+- **Multi Factor Authentication Enforcement - Delete** uses All mode
+  and defaults to DenyAction for delete. For a user identity the observed
+  rule denies deletion when neither the MFA authentication-method claim
+  nor the p1 authentication context is present. Empty deny-assignment
+  lists do not remove this policy. **Recovery unverified.** Before any
+  request, the independent recovery operator must demonstrate a qualifying
+  session and effective removal rights for both IDs through the entire
+  withdrawal window. No delete test ran.
+
+Direct root reads of assignments, exemptions and deny assignments returned
+`AuthorizationFailed`. **Unknown for complete ancestor coverage.** Obtain
+redacted tenant administrator confirmation of effective controls including
+any forced modifications or deployments. The subscription owner needs
+Microsoft confirmation of Linux F1 quota applicability and exclusion of
+mandatory extras. Neither visible rule supplies those guarantees.
+
+Retain the [exact two-resource proposal and denied-host checks](#allowed-change-and-evidence-still-required).
+Only a qualified, isolated host can confirm actual placement, SKU, worker
+count, runtime patch, architecture, default hostname and TLS, effective
+publishing settings and resulting inventory. Do not provision to discover
+initial isolation or proxy trust. Preserve restricted deployment approval,
+the $8 monthly subscription target including taxes and fees, separate $2
+reserve and $0 incremental trial requirement. No public release.
+
+Prepared by OpenAI Codex from redacted operator-session reads.
+
 ### Evidence and gaps
 
 Microsoft references and the RCDS subscription were checked on 2026-12-30. The read-only Azure portal
