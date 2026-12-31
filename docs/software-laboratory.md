@@ -1564,6 +1564,48 @@ trust to accommodate the result.
 
 Prepared by OpenAI Codex.
 
+### Restricted ingress implementation (#597)
+
+**2026-12-31 · Local implementation only.** Keep #518 and #572 open.
+The [App Service ASP.NET Core guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore)
+describes TLS termination at the load balancer, HTTP to the app and
+forwarding For and Proto. [General settings](https://learn.microsoft.com/en-us/azure/app-service/configure-common)
+describes HTTPS Only as an HTTP redirect. Neither establishes an exclusive
+Kestrel peer on Linux Code F1, a fixed address family after replacement,
+preservation of the exact Host or removal of caller-supplied identities.
+The [three platform questions](#trusted-peer-review-after-deployment-approval-572)
+remain unanswered. No F1 endpoint was observed. **Do not allocate or
+deliver this profile on the strength of the local tests.**
+
+**Alternative evaluated and rejected.** Ignoring all forwarding fields
+and matching Host still leaves an HTTP worker connection. Redirecting
+that connection can loop on an already secure request. Forcing HTTPS
+would mislabel any direct request. The socket address would charge both
+clients to the same proxy bucket and identify the proxy in any address
+logs. An aggregate quota cannot demonstrate independent client limits.
+Caller headers cannot repair this. Keep the existing trust assumptions.
+Require explicit security review before changing them.
+
+Use the [conditional settings](#candidate-configuration-for-one-verified-hop)
+only with verified values. Check the required flag independently in the
+deployment manifest and effective settings before traffic and after restart.
+Without it, ordinary local configuration remains possible. With it, startup
+requires an exact matching host allowlist, the strict proxy profile and
+global limiting. Reject unspecified client IPs including mapped zero.
+Leave request IP and query logging off. Collect only private, redacted
+pass/fail results. Do not expose a diagnostic route.
+
+For a later restricted run, verify the platform certificate against the
+exact configured DNS name with SNI, normal chain validation and validity
+dates. A mismatched name must fail. From approved sources only, require
+one HTTP upgrade retaining the path and query, followed by HTTPS 200
+without another redirect. Use the [operator matrix](#conditional-operator-verification)
+for spoofing, independent client budgets and restart. Repeat after worker
+replacement. Reject any peer drift before forwarding. Missing evidence or
+a failed check triggers the [#596 stop procedure](#operating-rules-for-restricted-f1-596).
+
+Prepared by OpenAI Codex.
+
 ### Operator checks before admitting traffic
 
 1. Retain the [one-hop settings](#candidate-configuration-for-one-verified-hop) below only if the operator
@@ -1596,6 +1638,7 @@ Leave `SingleProxyHost` absent for local MVC. The following environment settings
 ```text
 ASPNETCORE_ENVIRONMENT=Production
 AllowedHosts=<verified-public-dns-name>
+RCDS__ForwardedHeaders__RequireSingleProxy=true
 RCDS__ForwardedHeaders__SingleProxyHost=<same-verified-public-dns-name>
 RCDS__ForwardedHeaders__Enabled=true
 RCDS__ForwardedHeaders__RequireExplicitProxyTrust=true
@@ -1607,6 +1650,8 @@ RCDS__ForwardedHeaders__Headers__0=XForwardedFor
 RCDS__ForwardedHeaders__Headers__1=XForwardedProto
 RCDS__RateLimiting__Enabled=true
 RCDS__RateLimiting__UseGlobalLimiter=true
+RCDS__RequestLogging__IncludeRemoteIpAddress=false
+RCDS__RequestLogging__IncludeQueryString=false
 ```
 
 Use the bare DNS name without a port. Leave KnownNetworks empty and remove any extra array entries from all configuration sources. Keep automatic forwarding (`ASPNETCORE_FORWARDEDHEADERS_ENABLED`) unset. An earlier forwarding pass could replace the socket peer before validation. Require HTTPS Only at the platform and preserve the original Host. Do not enable forwarded host or prefix processing.

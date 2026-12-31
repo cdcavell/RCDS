@@ -231,6 +231,10 @@ public sealed class SingleProxyTests
 
     private static Dictionary<string, string?> Profile() => new()
     {
+        ["RCDS:ForwardedHeaders:RequireSingleProxy"] = "true",
+        ["AllowedHosts"] = "lab.example",
+        ["RCDS:RateLimiting:Enabled"] = "true",
+        ["RCDS:RateLimiting:UseGlobalLimiter"] = "true",
         ["RCDS:ForwardedHeaders:SingleProxyHost"] = "lab.example",
         ["RCDS:ForwardedHeaders:KnownProxies:0"] = _peer,
         ["RCDS:ForwardedHeaders:ClearKnownNetworksAndProxies"] = "true",
@@ -285,6 +289,24 @@ public sealed class SingleProxyTests
         using var client = Client(factory, peer);
         using var response = await client.GetAsync("/health/live", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    /// <summary>Incomplete restricted settings must never fall back to ordinary forwarding.</summary>
+    [Theory]
+    [InlineData("RCDS:ForwardedHeaders:SingleProxyHost", null)]
+    [InlineData("AllowedHosts", null)]
+    [InlineData("AllowedHosts", "*")]
+    [InlineData("AllowedHosts", "other.example")]
+    [InlineData("AllowedHosts", "lab.example;other.example")]
+    [InlineData("RCDS:RateLimiting:Enabled", "false")]
+    [InlineData("RCDS:RateLimiting:UseGlobalLimiter", "false")]
+    public void RestrictedSettingsFailClosed(string key, string? value)
+    {
+        var settings = Profile();
+        settings[key] = value;
+        using var factory = new ApplicationWebApplicationFactory(settings);
+        var failure = Assert.Throws<OptionsValidationException>(() => factory.Server);
+        Assert.Contains("RequireSingleProxy", failure.Message, StringComparison.Ordinal);
     }
 
     /// <summary>Unsafe overrides fail at startup, before the first request.</summary>
@@ -391,6 +413,9 @@ public sealed class SingleProxyTests
     [Theory]
     [InlineData("", "https")]
     [InlineData("invalid", "https")]
+    [InlineData("0.0.0.0", "https")]
+    [InlineData("::", "https")]
+    [InlineData("[::ffff:0.0.0.0]:1234", "https")]
     [InlineData("127.1", "https")]
     [InlineData("198.51.100.1:99999", "https")]
     [InlineData("fe80::1%3", "https")]
