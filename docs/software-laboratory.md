@@ -3838,6 +3838,36 @@ eligibility and billing checks in #597–#600.
 
 Prepared by OpenAI Codex.
 
+#### Recovery and isolation recheck (#601)
+
+**2026-12-31 UTC after #616.** The maintainer confirmed an independent
+recovery operator and separate observer. **Recovery access is untested.**
+This updates the staffing observation above. Keep contacts, identities,
+UTC alarms and acknowledgements private. No grant, provisioning, endpoint
+probe, deletion or change to the restricted approval occurred.
+
+| Acceptance item | Corrective work and remaining evidence |
+| --- | --- |
+| Initial isolation | The [offline tests](../eng/laboratory/test_f1_containment.py) now reject missing settings, unsafe intermediate states and a failed publishing policy child even when a later snapshot passes. The [site API](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/create-or-update?view=rest-appservice-2025-05-01) exposes configuration fields. It supplies no verified guarantee here of atomic denial across the two child policies. Require provider evidence before creation. |
+| Temporary publication | The model rejects unknown revocation and non-Boolean evidence for expiry enforcement and old-session denial. [Kudu permissions](https://learn.microsoft.com/en-us/azure/app-service/resources-kudu) identify Microsoft.Web/sites/publish/Action for Entra access. That action alone cannot demonstrate ZIP-only privilege, source expiry or revocation. The publisher must verify effective scope, enforced expiry and denial of the previous session before operator access. |
+| Recovery | For the [inherited delete control](#correction-to-the-portal-policy-observation), the independent operator must demonstrate qualifying authentication and effective rights for both planned IDs. The observer records separate results for denial, revocation, stop and removal. Confirm the session survives publisher loss. A role name or empty lock list is insufficient. |
+| Withdrawal | Offline tests hold app removal on absent policy evidence while still modeling a worker stop. Require fresh plan-specific evidence after the app operation or plan-only creation. A lost observer, unknown lock or app-only evidence blocks plan removal. Retain the [plan preservation and attachment checks](#withdrawal-preflight-after-592). Real timing and rights remain untested. |
+| Retention and sinks | At 21:19 UTC, subscription GETs returned zero diagnostic settings (2021-05-01-preview), legacy log profiles (2016-03-01) and visible resources. Subscription and group lock lists were empty. This establishes the visible baseline only. Future resource exports, inherited changes, actual readers and costs remain unverified. |
+
+Microsoft documents [90 days of default Activity Log retention](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log)
+without an entry charge. Treat those events as residual after removal.
+[Resource Manager deployment history](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-history-deletions)
+is separate from Kudu deployment copies. Count-based pruning supplies no
+disposal date. Do not put credentials in deployment outputs or publish
+raw logs. Recheck destinations and retention before any authorized window.
+
+For #519, #573 and #577, retain the [#604 stop](#restricted-f1-disposition-604).
+No paid sink, public release or automatic retry. The $8 monthly target
+includes taxes and fees, with $2 separate and $0 incremental trial cost.
+
+Prepared by OpenAI Codex from maintainer confirmation, read-only checks
+and synthetic rehearsals.
+
 ## Continuing hosting decision (#578)
 
 **2026-12-31 · Maintainer decision for continuing hosting**
