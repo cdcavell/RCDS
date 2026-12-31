@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Updated the [F1 withdrawal procedure](docs/software-laboratory.md#withdrawal-preflight-after-592) to preserve the plan during app deletion and verify ownership and attachments independently (#577). Prepared by OpenAI Codex.
+
 - Verified the [retained Linux package](docs/software-laboratory.md#restricted-trial-recheck-after-591) and added database-free MVC fixture checks after invalid input across fresh test hosts (#576).
 
 - Recorded the [F1 candidate review](docs/software-laboratory.md#candidate-review-after-production-changes-575) after proxy and certificate changes superseded the earlier package (#575). Prepared by OpenAI Codex.

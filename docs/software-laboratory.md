@@ -3089,6 +3089,87 @@ affected month. No paid fallback or public access.
 
 Prepared by OpenAI Codex.
 
+### Withdrawal preflight after #592
+
+**2026-12-31, 16:20 UTC · Inactive.** The [#576 recheck](#restricted-trial-recheck-after-591)
+verified the replacement ZIP and stopped before creation. The live deletion
+allowlist remains empty. No withdrawal deadlines, trial usage period or
+trial invoice reconciliation apply. No Azure action was taken. Keep
+[#577](https://github.com/cdcavell/RCDS/issues/577) open for independent
+operator verification. The [deployment approval](#continuing-hosting-decision-578)
+stands.
+
+#### Protect the plan during app removal
+
+This corrects the app-then-plan sequence in the [#523 rehearsal](#mock-inventory-and-incident-decisions)
+and the [withdrawal checklist](#withdrawal-conditions-for-a-future-authorized-trial).
+The [Web Apps Delete API, 2025-05-01, URI parameters](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/delete?view=rest-appservice-2025-05-01)
+can remove an empty plan as part of deleting the app. **Require an explicit
+`deleteEmptyServerFarm=false`** on any future app deletion through this API.
+Reject tooling that cannot demonstrate equivalent preservation before the
+trial starts. Do not infer plan ownership from the app association.
+
+1. Before creation, privately bind the approved site and plan IDs to the
+   operation record. Exclude the existing group, all baseline IDs, roles,
+   policies, provider registration and budget. Freeze unrelated changes
+   during cleanup. Start independent alarms on the first request, even
+   when the response times out.
+2. On a stop or by minute 20, deny app and SCM, remove exceptions and
+   revoke trial-only grants. Verify denial with the prior sessions and
+   stop the worker. A failed upload still requires these steps. Escalate
+   any failure immediately and continue safe containment.
+3. Remove only the confirmed trial app with plan preservation. Wait for
+   pending operations to settle. If only the plan was created, skip the
+   app operation once absence is established. A timeout or denied read
+   cannot establish absence.
+4. Independently reread the exact plan and its attachments across groups.
+   Compare its creation record with the baseline and confirm no concurrent
+   changes. Only a verified, new, empty trial plan qualifies for the
+   [separate plan operation](https://learn.microsoft.com/en-us/rest/api/appservice/app-service-plans/delete?view=rest-appservice-2025-05-01).
+   Preserve and escalate any ambiguous or shared plan. Never delete the group.
+5. By minute 30 compare fresh independent inventory and authorized reads
+   of each ID. Require completed operations, absent trial IDs, unchanged
+   protected assets and no outstanding grants, credentials, secrets,
+   archives, paid destinations or unexpected resources. Apply the
+   [log retention review](#isolation-and-key-custody-after-approval-573)
+   separately. Escalate discrepancies or missed deadlines immediately.
+   Continue cleanup across month boundaries without extending the trial.
+
+#### Independent operator evidence
+
+Use the [Microsoft.Web operations table](https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/web-and-mobile)
+and [Microsoft.Authorization operations table](https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/management-and-governance)
+as checks on existing effective permissions. These are not role grants.
+
+| Scope | Private evidence required with publisher access unavailable |
+| --- | --- |
+| App and SCM | Verify Microsoft.Web site and site configuration read/write permissions for network denial and both rule sets, plus `sites/stop/Action` and `sites/Delete`. |
+| Trial grant | For temporary Azure RBAC assignments verify `Microsoft.Authorization/roleAssignments/delete` at the assignment scope and a separate readback of effective revocation. |
+| Plan and inventory | Verify `Microsoft.Web/serverfarms/Read` and `Microsoft.Web/serverfarms/Delete`, complete attachment visibility, independent inventory reads, applicable locks and denies. |
+
+**Unknown for all three scopes.** The original operator's Owner role does
+not establish alternate access. Record named operators, separate observer,
+reachable escalation contacts, UTC alarms and evidence of access surviving
+publisher expiry in the [private record](#private-change-record-required-before-any-decision).
+No live deletion rehearsal was performed.
+
+**Offline check.** Nine synthetic decisions covered an inactive run,
+three eligible plan reviews (settled partial creation, failed upload after
+containment and minute-20 withdrawal) and five holds (unsettled request,
+missing preservation control, baseline plan, late attachment and lock).
+Eligibility assumes verified ownership, empty inventory of attachments
+and effective removal rights. No case establishes actual service behavior.
+
+For any future trial the billing owner must use the
+[updated #574 worksheet](#monthly-worksheet-after-deployment-approval-574)
+daily through settlement, the next invoice and later corrections. Report
+the trial delta and $8 less the whole subscription total including tax and
+fees to [#521](https://github.com/cdcavell/RCDS/issues/521) for each affected
+month. Preserve $2 outside the target. Escalate any trial charge, forecast
+overrun or discrepancy immediately. Leave incomplete totals unknown.
+
+Prepared by OpenAI Codex.
+
 ## Continuing hosting decision (#578)
 
 **2026-12-31 · Maintainer decision for continuing hosting**
