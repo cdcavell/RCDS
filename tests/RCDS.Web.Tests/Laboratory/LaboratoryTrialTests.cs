@@ -34,7 +34,8 @@ public sealed class LaboratoryTrialTests
         {
             "/", "/Laboratory", "/Laboratory/Rcds005", "/Laboratory/Rcds007/", "/Account/Login", "/Account/Logout",
             "/External/Challenge", "/signin-google", "/admin", "/api/application-information", "/api/v1/application-information",
-            "/Home/Error/500", "/health", "/health/audit-integrity", "/css/landing.css", "/secret-marker"
+            "/Home/Error/500", "/health", "/health/audit-integrity", "/css/landing.css", "/secret-marker",
+            "/api/deployments", "/api/zipdeploy", "/DebugConsole", "/LogFiles/", "/keys/test.xml", "/trial.pfx"
         })
         {
             using HttpResponseMessage response = await client.GetAsync(path, token);

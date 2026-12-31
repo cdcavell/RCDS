@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
@@ -13,6 +14,81 @@ namespace RCDS.Web.Tests;
 
 public sealed class DataProtectionServiceExtensionsTests
 {
+    [Fact]
+    public void Trial_EncryptedRingSurvivesRolloverAndRestore_ButRejectsLostAndRevokedKeys()
+    {
+        string root = CreateTemporaryDirectory();
+        try
+        {
+            string ring = Path.Combine(root, "ring");
+            string backup = Path.Combine(root, "backup");
+            Dictionary<string, string?> settings = new()
+            {
+                ["RCDS:LaboratoryTrial"] = "true",
+                ["RCDS:DataProtection:KeyRingPath"] = ring,
+                ["RCDS:DataProtection:KeyEncryptionCertificatePath"] = CreateKeyEncryptionCertificate(root, "fixture"),
+                ["RCDS:DataProtection:KeyEncryptionCertificatePassword"] = "fixture"
+            };
+            ServiceProvider Start() => CreateServiceProvider(root, "Trial", settings);
+            static IDataProtector Protector(ServiceProvider provider) =>
+                provider.GetRequiredService<IDataProtectionProvider>().CreateProtector("trial-fixture");
+
+            DateTimeOffset now = DateTimeOffset.UtcNow;
+            Guid oldId;
+            string original;
+            string current;
+            using (ServiceProvider first = Start())
+            {
+                oldId = first.GetRequiredService<IKeyManager>().CreateNewKey(now.AddDays(-2), now.AddDays(30)).KeyId;
+                original = Protector(first).Protect("synthetic-account");
+            }
+
+            using (ServiceProvider restarted = Start())
+            {
+                Assert.Equal("synthetic-account", Protector(restarted).Unprotect(original));
+                restarted.GetRequiredService<IKeyManager>().CreateNewKey(now.AddHours(-1), now.AddDays(60));
+            }
+
+            using (ServiceProvider rolled = Start())
+            {
+                Assert.Equal("synthetic-account", Protector(rolled).Unprotect(original));
+                current = Protector(rolled).Protect("new-payload");
+            }
+
+            string[] files = Directory.GetFiles(ring, "key-*.xml");
+            Assert.Equal(2, files.Length);
+            foreach (string file in files)
+            {
+                string xml = File.ReadAllText(file);
+                Assert.Contains("EncryptedData", xml, StringComparison.Ordinal);
+                Assert.DoesNotContain("<masterKey", xml, StringComparison.Ordinal);
+            }
+
+            Directory.Move(ring, backup);
+            using (ServiceProvider lost = Start())
+            {
+                Assert.Throws<CryptographicException>(() => Protector(lost).Unprotect(current));
+            }
+
+            // Recover into a clean directory, never merge keys created during the loss window.
+            Directory.Move(ring, Path.Combine(root, "quarantine"));
+            Directory.Move(backup, ring);
+            using (ServiceProvider restored = Start())
+            {
+                Assert.Equal("new-payload", Protector(restored).Unprotect(current));
+                restored.GetRequiredService<IKeyManager>().RevokeKey(oldId, "fixture");
+            }
+
+            using ServiceProvider revoked = Start();
+            Assert.Throws<CryptographicException>(() => Protector(revoked).Unprotect(original));
+            Assert.Equal("new-payload", Protector(revoked).Unprotect(current));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     [Fact]
     public void SharedKeyRingAndApplicationName_AllowCrossInstancePayloadRoundTrip()
     {
