@@ -904,6 +904,63 @@ Prepared by OpenAI Codex.
 
 Prepared by OpenAI Codex from redacted portal observations.
 
+### West Central US implementation check (#599)
+
+**2026-12-31, 19:04–19:08 UTC · Read-only RCDS portal review after #607.**
+Keep [#599](https://github.com/cdcavell/RCDS/issues/599), [#516](https://github.com/cdcavell/RCDS/issues/516)
+and [#571](https://github.com/cdcavell/RCDS/issues/571) open under the
+[#595 implementation](https://github.com/cdcavell/RCDS/issues/595).
+**Defer allocation.** The maintainer's approval stands. No validation,
+creation, registration, policy, lock, quota or billing change was submitted.
+No additional administrator or Microsoft confirmation was available.
+
+| Check | Result and evidence |
+| --- | --- |
+| Subscription and provider | **Pass.** RCDS Overview showed Active, Azure Plan and Owner for the signed-in operator. Resource providers filtered to Microsoft.Web showed Registered. **Unknown** for a separate recovery identity. |
+| Protected baseline | **Pass for visible inventory.** Resource groups showed one existing rg-rcds-laboratory in South Central US. Its overview and subscription Resources each showed 0 of 0. Preserve the group, subscription, registration, budgets, policies, standing access and anything outside the two future resource IDs. Refresh before execution. |
+| Denies and locks | **Pass for visible lists.** Access control → Deny assignments returned no results and Locks showed none separately at subscription and group. This does not demonstrate recovery permissions. |
+| Policies | **Pass for visible scopes.** Assignments and Exemptions each returned empty for RCDS and again for RCDS/rg-rcds-laboratory. No visible initiatives, parameters, exclusions or exemption expiries to evaluate. **Unknown** for Tenant Root Group. The picker exposed subscription, resource group and resource only. |
+| Regional plan allowance | **Pass against published count.** All groups, types and locations returned zero resources, hence zero visible West Central US server farms of any SKU. One new plan would bring the visible Free count to 1 of 10 under [App Service limits, Free column](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits). The same table permits Linux Code and one shared instance. **Unknown** for stricter offer limits. |
+| Worker quota | **Pass for displayed count only.** Usage + quotas → App Service (Public Preview), all regions and usage, showed F1 VMs in West Central US at 0 of 30. Filtering for Linux returned no data. **Unknown** whether this pool admits a Linux F1 worker. It reserves no capacity. |
+| Regional Linux offer and runtime | **Pass for selection only.** Reused the [same-day unsaved selector result](#regional-offer-recheck-after-565) for this subscription, group, Linux Code, West Central US, .NET 10 LTS and F1. The [runtime table](https://azure.github.io/AppService/2026/05/06/platform-release-channel.html) lists DOTNETCORE 10 and [process architecture](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans) specifies 64-bit Linux. **Unknown** for live Linux-filtered location and runtime output. Azure CLI and Az PowerShell were unavailable here. |
+| Defaults and charges | **Fail** the observed P0V3 default. **Pass** for the earlier selectable F1 estimate of USD 0 for compute. **Unknown** whether submission would force a paid dependency or upgrade. Preserve the [#596 rules](#operating-rules-for-restricted-f1-596), $8 monthly subscription target including tax and fees, separate $2 reserve and $0 incremental trial cost. |
+
+#### Allowed change and evidence still required
+
+The actual change in this review was zero. For a future restricted run,
+allow exactly two new top-level resources in the existing group, both in
+West Central US. Record private IDs before creation and allow only the
+reviewed site configuration and publishing restrictions beneath them.
+
+1. One Microsoft.Web/serverfarms Linux plan, reserved Linux flag true,
+   SKU F1, tier Free, capacity one shared instance. No autoscale, automatic
+   tier change, additional plan or paid fallback.
+2. One Microsoft.Web/sites Code app bound to that plan, Linux .NET 10
+   x64, Always On off, HTTPS Only on, [platform hostname and default TLS certificate](https://learn.microsoft.com/en-us/azure/app-service/overview-tls).
+   Start with public networking disabled, app and SCM denied, FTP disabled
+   and both basic publishing policies disabled. Require [strict ingress](#restricted-ingress-implementation-597)
+   and [anonymous trial settings](#anonymous-trial-key-lifecycle-598).
+   No database, audit persistence, custom domain, storage account, PFX,
+   monitoring add-on or other resource. Reject any unexpected change.
+
+**Before creation** the tenant administrator must establish inherited
+coverage for both types, including initiative members, exclusions,
+enforcement, exemptions, denies and any modify or deploy effects. Request
+redacted scope and results only. The subscription administrator must
+complete the [Linux catalog reads](#read-only-checks-to-resolve-the-gaps)
+and obtain provider confirmation of Linux quota applicability and any
+mandatory extras. The #597 peer guarantee and initial isolation remain
+unresolved. Never allocate to discover whether these prerequisites hold.
+
+**Only on a separately qualified, denied host** compare actual placement,
+SKU, worker count, runtime patch and architecture, hostname, TLS, network
+and publishing defaults, effective settings and resulting inventory with
+the recorded plan before upload. A snapshot cannot prove initial isolation.
+Stop and follow [withdrawal](#withdrawal-conditions-for-a-future-authorized-trial)
+on any discrepancy. No hosted checks ran.
+
+Prepared by OpenAI Codex from redacted portal observations and Microsoft documentation.
+
 ### Evidence and gaps
 
 Microsoft references and the RCDS subscription were checked on 2026-12-30. The read-only Azure portal
