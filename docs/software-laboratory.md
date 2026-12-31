@@ -753,6 +753,44 @@ Prefer USD 0. Require **less than USD 10 per month in total**, including depende
 overages and applicable taxes. This replaces the earlier cost target for evaluation only.
 The [#429 decision](#f1-readiness-decision-429) still blocks deployment and spending.
 
+### Regional offer recheck after #565
+
+**2026-12-31 · [#516](https://github.com/cdcavell/RCDS/issues/516).**
+The maintainer approved the configuration below for the restricted,
+database-free MVC Laboratory. This updates the offer evidence behind
+[the #524 decision](#hosting-reconsideration-524). Keep MVC local.
+Configuration approval does not authorize provisioning, delivery,
+traffic, a billing change or spending.
+
+| Check | Read-only observation and disposition |
+| --- | --- |
+| Subscription and provider | **Verified.** RCDS was Active on Azure Plan. Resource providers returned Microsoft.Web as Registered. No further registration is needed for this check. |
+| Scope | **Verified.** Existing `rg-rcds-laboratory` is in South Central US. The proposed plan and app location is West Central US. |
+| Regional quota | **Blocked** in South Central US (0 used of 0). **Sufficient reported quota** in West Central US (0 used of 30). Usage + quotas, App Service (Public Preview), all regions and all usage, filtered to F1 VMs. These rows do not identify worker OS or reserve capacity. |
+| Policy | **No visible restriction.** Policy Overview and Assignments showed no assignments at both RCDS subscription and target group scope. Group Exemptions also showed none. No visible assignment required an exception for location, resource type or SKU. **Unknown** whether all inherited or offer restrictions would allow the precise request. Refresh both scopes and inspect any applicable parameters, exclusions and exemptions before a future decision. See [Azure Policy, Assignment scopes](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope#assignment-scopes). |
+| Combined SKU listing | **Supported in the selector.** In the unsaved Web App Basics form for that subscription and group, Code, .NET 10 (LTS), Linux, West Central US and a new Free F1 plan were selectable together. The F1 entry showed 1 GB memory and an estimated USD 0.00/month. The initial Premium V3 P0V3 selection is excluded. Never accept a paid default or fallback. |
+| Runtime and hostname | **Documented support.** Linux processes are 64-bit per [App Service plans, process architecture](https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans). The [release channel table](https://azure.github.io/AppService/2026/05/06/platform-release-channel.html) lists DOTNETCORE 10. Record and retest the platform-managed patch if authorized. Use only the default [Azure-managed hostname and certificate](https://learn.microsoft.com/en-us/azure/app-service/overview-tls). Actual worker architecture, patch and HTTPS enforcement remain **unverified**. |
+
+The operator can repeat the readback by selecting the group, Code,
+runtime, Linux and region before opening the pricing list. Confirm the
+region on the Linux plan and recheck all fields after selecting Free F1.
+Discard the form. This review stopped before validation or submission.
+No resource was created. No Azure CLI results are claimed. The combined
+listing resolves the earlier catalog uncertainty only. Physical capacity,
+request acceptance and actual runtime require separate evidence.
+
+Use the [one-app limits](#limits-for-one-app-on-one-plan) below. The
+[Free column](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits)
+and [quota enforcement](https://learn.microsoft.com/en-us/azure/app-service/web-sites-monitor#quota-enforcement)
+were rechecked. The estimate covers the plan alone. The
+[#521 worksheet](#west-central-us-monthly-cost-review-521) still lacks
+an enforceable bound for the whole bill. Preserve the $0 target, stop
+on any charge and require at most $8 monthly including tax with $2
+reserved. The subscription owner must reconcile effective policy and
+offer restrictions before seeking another decision. Keep actual allocation
+and host-only checks deferred. Prepared with OpenAI Codex from sanitized
+portal observations and Microsoft documentation.
+
 ### Reassessment after PR #528
 
 On 2026-12-30 the review against `2685f7c` retained **defer** for one West Central US
@@ -820,9 +858,11 @@ Microsoft describes the following enforcement for these meters. No automatic pai
 **Total cost unknown.** These service limits cannot bound separately billed storage, backups, diagnostics,
 egress outside the included allowance or other dependencies. The historical USD 1 annual budget does
 not enforce the monthly ceiling. Require the [#521](https://github.com/cdcavell/RCDS/issues/521) worst-case
-meter review before relying on affordability. Defer if the bound is missing or reaches USD 10.
+meter review before relying on affordability. Defer if the bound is missing or exceeds the approved USD 8 after reserve.
 
 ### Minimum next decision
+
+These historical checks precede the [regional recheck](#regional-offer-recheck-after-565). The CLI commands remain optional cross-checks.
 
 1. The maintainer reconfirmed the regional quota. Verify Linux eligibility, effective policy and offer details for the exact configuration before provisioning. The separate
    [provider registration](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types)
