@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the [F1 candidate review](docs/software-laboratory.md#candidate-review-after-production-changes-575) after proxy and certificate changes superseded the earlier package (#575). Prepared by OpenAI Codex.
+
 - Updated the [F1 cost worksheet](docs/software-laboratory.md#monthly-worksheet-after-deployment-approval-574) for the accepted $8 monthly target, shared transfer allowances, invoice-only charges and delayed removal (#574). Prepared by OpenAI Codex.
 
 - Required a currently valid key encryption certificate at Laboratory trial startup and updated the [F1 isolation and custody review](docs/software-laboratory.md#isolation-and-key-custody-after-approval-573) (#573). Prepared by OpenAI Codex.

@@ -2836,6 +2836,105 @@ trial decision covers the verified artifact and cleanup authority.
 
 Prepared by OpenAI Codex from the maintainer response and redacted evidence.
 
+### Candidate review after production changes (#575)
+
+**2026-12-31 · Defer the restricted trial.** The maintainer
+[approved F1 deployment and accepted cost uncertainty](#continuing-hosting-decision-578).
+That decision stands. This review for [#570](https://github.com/cdcavell/RCDS/issues/570)
+covers one West Central US Free F1 Linux Code .NET 10 x64 worker and one
+database-free RCDS-007 app. No trial clock, Azure operation or public
+release was initiated. No repeat configuration approval is needed.
+
+#### Candidate identity and scope
+
+**Fail reuse of the #522 package.** The [source comparison](https://github.com/cdcavell/RCDS/compare/787e740188702fe8e44ec43903caa311c5779ace...3d367a316954f78612895555a84ec48feec68e82)
+shows two production changes. [#588](https://github.com/cdcavell/RCDS/pull/588)
+tightened peer validation and [#589](https://github.com/cdcavell/RCDS/pull/589)
+added trial certificate date checks. An exact match to the old archive
+would still omit both changes. Do not use it for deployment or rollback.
+The [#522 report](#corrected-candidate-rehearsal-522) remains historical.
+No retained ZIP was found on the shared drive.
+
+The release operator verified the replacement source bundle and a detached
+checkout of `3d367a316954f78612895555a84ec48feec68e82`. Locked restore,
+Release build and 2,140 Windows tests passed. The rehearsal harness
+derives from the hash-checked #522 script and adds polling and default
+watcher runs in separate processes. Compare with [#520](#watcher-and-rollback-follow-up-520)
+without changing machine limits. Keep both watcher outcomes, even on failure.
+No polling override belongs in the hosted settings.
+
+#### Replacement package and Linux rehearsal
+
+**Pass locally.** The secondary laptop's 2026-12-31 15:56:31 UTC run
+reported the pinned source above and the staged script digest below.
+Linux x64 WSL2 used SDK 10.0.405, EF 10.0.16 and .NET and ASP.NET Core
+10.0.16, matching #522. Both polling and then default watchers passed
+2,140 tests each without skips. The 194 site tests and 61-page build
+passed. This pair does not erase the earlier watcher failures.
+
+| Item | SHA-256 from the rehearsal |
+| --- | --- |
+| Harness | `44269f235db3c23bf2cc5c06bd542fc2a59bc19be1c0f3e17b03700543da4531` |
+| Sorted publish manifest | `a439b5917bee85c337fb7288e67d73d2ac6d1a69ea3580c7020c4658943c8270` |
+| RCDS.Web.dll | `01a809ec1423b9dcec2caf405709d025f763fa03e175303740ea79d6bc2e1743` |
+| Framework-dependent release.zip | `60438962d4592e695af15f68f4d5138278c436f501b8f79bd310a6d8648e6e26` |
+
+The publish inventory retained 138 files and grew by 1,024 bytes to
+143,382,742. Manifest, DLL and ZIP digests all changed from #522.
+The harness rechecked the archive and restored manifest locally. The
+release operator must independently hash the retained copy before use.
+Never substitute a new build on the strength of a matching source ID.
+
+Both full MVC runs passed 31 routes. Dependency loss produced the expected
+503 and recovery passed. The restricted Production runs retained the #522
+synthetic host and proxy, provider None, disabled auditing and no application
+database connection. They returned 404 for the excluded Laboratory index,
+passed health and both clock fixtures with exact replay, and preserved the
+separate control database and encrypted ring. Invalid input and keyboard
+recovery passed. Missing certificate and damaged runtime configuration
+prevented startup as expected.
+
+| Loopback observation | Cold ms | Median of ten warm GETs, ms |
+| --- | ---: | ---: |
+| Restricted | 872.1 | 3.63 |
+| Restart with original certificate | 943.6 | 3.44 |
+| Rollback to clean replacement ZIP | 898.5 | 3.51 |
+
+Rollback restored the same candidate. These measurements exclude Azure
+placement, network denial and independent recovery.
+
+#### Decision matrix for the replacement
+
+| Owner and evidence | Pass | Fail or unknown before allocation |
+| --- | --- | --- |
+| Subscription administrator · [#571](#regional-evidence-after-deployment-approval-571) | Registered provider, empty visible inventory and reported F1 quota. | **Unknown** inherited policy coverage, Linux-specific quota and forced dependencies. **Fail** paid default. |
+| Application maintainer · [#572](#trusted-peer-review-after-deployment-approval-572) | Local startup, redirect and peer tests. | **Unknown** stable exclusive peer and caller-header replacement. Never discover trust by admission. |
+| Security and recovery owners · [#573](#isolation-and-key-custody-after-approval-573) | Local certificate validity, rollover and recovery checks. | **Fail** integrated certificate delivery and broad publishing role. **Unknown** initial denial on app and SCM, private custody, grant expiry and log disposal. |
+| Billing owner · [#574](#monthly-worksheet-after-deployment-approval-574) | Model checked against the accepted $8 all-in target with $2 outside it. | **Fail** five-minute coverage. **Unknown** alert delivery, billing file access and zero incremental trial cost. The uncertain monthly maximum alone no longer blocks deployment. |
+| Independent operator and observer · [#523](#mock-inventory-and-incident-decisions) | Replayed eight synthetic inventory cases. | **Fail** readiness. The [private change record](#private-change-record-required-before-any-decision) and independent management access remain unverified. |
+
+The offline replay preserved the group and baseline in every case. Missing
+denial prevented creation. Partial creation removed only the empty plan.
+Bad package, late charge and stale readings removed app then plan. A
+shared plan survived, a lock retained both resources and an unrecognized
+ID was preserved. This exercised inventory decisions only.
+
+Before any timed trial, privately confirm named operators, an independent
+observer, emergency contacts, a fresh inventory and exact allowed IDs.
+Rehearse loss of publisher access with the alternate operator able to
+deny both endpoints, revoke grants, stop and delete independently.
+Record the exact ZIP, roles, UTC start and expiry in the scoped decision.
+Start withdrawal on any stop or by minute 20 from the first creation
+request and verify removal by minute 30. No extension or paid fallback.
+
+Only placement, actual runtime patch, effective defaults, closed-site
+denial readback and resulting inventory may wait for a denied host.
+Keep operator traffic, restart and live withdrawal outside this review.
+The unresolved prerequisites retain the no-go for a timed trial under
+[#575](https://github.com/cdcavell/RCDS/issues/575).
+
+Prepared by OpenAI Codex.
+
 ## Restricted trial preflight (#576)
 
 **Stopped before creation at the 2026-12-31 14:08 UTC review.**
