@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the #576 preflight stop before Azure creation, the restricted MVC test result and the hosted checks that remain untested. Prepared with OpenAI Codex.
+
 - Recorded configuration approval, the unavailable #522 archive and the outstanding conditions that keep the operator trial on hold (#575). Prepared with OpenAI Codex.
 
 - Recalculated the F1 monthly scenarios, tested the effect of an exhausted transfer allowance and recorded missing billing evidence that blocks the trial (#574, #521). Prepared with OpenAI Codex.
