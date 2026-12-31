@@ -38,7 +38,8 @@ def operations(row, now):
 
 def billing(row, now):
     reasons = []
-    if not recent(row["review"], now, 1440) or row["coverageKnown"] is not True:
+    covered = recent(row["review"], now, 1440) and row["coverageKnown"] is True
+    if not covered:
         reasons.append("billing unavailable or overdue")
     if row["emailOK"] is not True:
         reasons.append("email unverified")
@@ -49,12 +50,16 @@ def billing(row, now):
         reasons.append("trial charge")
     known = sum(amount(row[k]) for k in COSTS if row[k] is not None)
     complete = all(row[k] is not None for k in COSTS)
-    if known > TARGET or amount(row["forecast"]) > TARGET:
+    forecast = amount(row["forecast"])
+    if known > TARGET or forecast > TARGET:
         reasons.append("actual or projected overrun")
     if row["posted"] is None or (delta > known and complete):
         raise ValueError
-    totals = f"total={known} margin={TARGET-known}" if complete else f"known={known} total=unknown margin=unknown"
-    return reasons, f"{totals} trialDelta={delta}"
+    if complete and covered:
+        totals = f"total={known} margin={TARGET-known}"
+    else:
+        totals = f"known={known} total=unknown margin=unknown"
+    return reasons, f"{totals} trialDelta={delta} forecast={forecast} forecastMargin={TARGET-forecast}"
 
 
 def scenarios(month, remaining, base, trial):
@@ -83,12 +88,18 @@ def main():
         print(now.isoformat())
         if row["mode"] == "model":
             base, trial = amount(row["base"]), amount(row["trial"])
-            if trial > base:
+            remaining = amount(row["remainingGB"])
+            if trial > base or remaining > 100:
                 raise ValueError
             print("case cpuSeconds GB totalUSD marginUSD trialDeltaUSD")
-            for result in scenarios(row["month"], amount(row["remainingGB"]), base, trial):
-                print(*result, "ESCALATE" if result[-2] < 0 or result[-1] else "")
-            return 0
+            status = 0
+            for result in scenarios(row["month"], remaining, base, trial):
+                _, _, _, _, margin, delta = result
+                escalate = margin < 0 or delta > 0
+                if escalate:
+                    status = 1
+                print(*result, "ESCALATE" if escalate else "")
+            return status
         if row["mode"] not in ("trial", "daily"):
             raise ValueError
         reasons, report = billing(row, now)

@@ -53,6 +53,25 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(list(monitor.scenarios("2027-01", 1, 2, 0))[-1][-1], Decimal("0.358005"))
         self.assertEqual(list(monitor.scenarios("2027-01", 100, 2, 0))[-1][-3:], (2, 6, 0))
 
+    def test_unverified_or_stale_coverage_never_reports_actual_margin(self):
+        for change in (dict(coverageKnown=False), dict(review="2027-01-01T11:59:59Z")):
+            reasons, report = monitor.billing(self.ledger | change | dict(forecast=9), self.now)
+            self.assertIn("billing unavailable or overdue", reasons)
+            self.assertIn("actual or projected overrun", reasons)
+            self.assertIn("total=unknown margin=unknown", report)
+            self.assertIn("forecastMargin=-1", report)
+
+    def test_model_signals_risk_and_still_reports_every_case(self):
+        row = dict(mode="model", month="2027-02", remainingGB=100, base=8, trial=0)
+        for change, expected in (({}, 0), (dict(base=9), 1), (dict(trial=1), 1),
+                                 (dict(base=0, remainingGB=1), 1), (dict(remainingGB=101), 2)):
+            with self.subTest(change=change), patch("sys.stdin", io.StringIO(json.dumps(row | change))), \
+                    patch("sys.stdout", io.StringIO()) as output:
+                self.assertEqual(monitor.main(), expected)
+                if expected != 2:
+                    self.assertIn("failed-removal", output.getvalue())
+                    self.assertEqual("ESCALATE" in output.getvalue(), expected == 1)
+
     def test_operator_exit_codes(self):
         row = self.ledger | self.sample | dict(mode="trial")
         with patch("f1_monitor.datetime", wraps=datetime) as clock:

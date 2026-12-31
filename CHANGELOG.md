@@ -39,6 +39,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Rechecked [F1 billing evidence](docs/software-laboratory.md#billing-readback-after-615) and corrected the local monitor to signal modeled cost risks by exit status and withhold actual margins on stale or unverified coverage (#600). Prepared with OpenAI Codex.
+
 - Recorded [RCDS Linux F1 catalog and inherited policy results](docs/software-laboratory.md#subscription-eligibility-recheck-599), including a deletion authentication requirement and unresolved quota coverage (#599). Prepared with OpenAI Codex.
 
 - Added [two MVC proxy tests](docs/software-laboratory.md#forwarding-alternative-results-597) showing why ignoring forwarded headers can repeat redirects and combine client limits (#597). Production settings remain unchanged. Prepared with OpenAI Codex.
