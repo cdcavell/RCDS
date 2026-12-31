@@ -33,6 +33,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the [West Central US offer and policy check](docs/software-laboratory.md#west-central-us-implementation-check-599), separating visible Free plan count from worker quota. Linux entitlement and inherited policy coverage remain unresolved (#599). Prepared with OpenAI Codex.
+
 - Added [memory-only Data Protection](docs/software-laboratory.md#anonymous-trial-key-lifecycle-598) for the explicit anonymous database-free RCDS-007 trial. Restart invalidates previous payloads. Persistent profiles retain existing certificate checks (#598). Prepared with OpenAI Codex.
 
 - Added an opt-in [restricted ingress guard](docs/software-laboratory.md#restricted-ingress-implementation-597) for matching host and global rate limits. Strict forwarding rejects unspecified client addresses. F1 peer guarantees remain unverified (#597). Prepared with OpenAI Codex.
