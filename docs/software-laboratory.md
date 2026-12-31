@@ -1682,6 +1682,81 @@ Account for [automatic deployment logs](https://learn.microsoft.com/en-us/azure/
 and [90-day Activity Log retention](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log)
 separately from local diagnostic retention. No new export is approved.
 
+#### F1 isolation and custody qualification (#573)
+
+**2026-12-31 · Block allocation and delivery.** This [#519](https://github.com/cdcavell/RCDS/issues/519)
+follow-up for #570 covers one database-free Linux Code F1 app in West
+Central US. It does not clear the [proxy decision](#trusted-path-qualification-572).
+No Azure configuration, access grant, upload or network probe was made.
+
+| Before allocation | Evidence and decision |
+| --- | --- |
+| Initial network state | **Design only.** Require the [initial denial settings](#initial-denial-and-withdrawal) in the first site request. Explicitly disable public networking and FTP, require HTTPS Only, deny unmatched app and SCM traffic independently with no allows or SCM inheritance. Exclude private endpoints and alternate routes. |
+| Publishing credentials | **Documented default.** Microsoft [disables basic authentication for new apps by default](https://learn.microsoft.com/en-us/azure/app-service/deploy-configure-credentials#basic-authentication-requirement). The [2025-03-01 child schema](https://learn.microsoft.com/en-us/azure/templates/microsoft.web/sites/basicpublishingcredentialspolicies) defines separate ftp and scm children. Require `properties.allow=false` for each. [Deployment authentication controls](https://learn.microsoft.com/en-us/azure/app-service/configure-basic-auth-disable) distinguish both flags. Disabling the FTP listener alone cannot attest to either. |
+| Operation gap | **Blocked.** A site can exist before child operations finish. One template and subsequent readbacks cannot prove the intermediate state. Require provider evidence that both policies start disabled and the site controls apply before either endpoint can serve, including on partial failure. Reject a sequence dependent on later correction. Do not allocate to discover defaults. |
+| Independent withdrawal | **Unknown.** [#571](#regional-qualification-before-allocation-571) established inherited Owner coverage for one operator. Identify a separate cleanup principal and verify effective rights, locks and denies for site configuration, publisher grant removal, stop and site and plan deletion. Require a management session independent of the worker, SCM, publisher and its credentials. Rehearse the loss of publisher access under #523 before approval. |
+
+**Conditional delivery sequence.** Only after the above evidence and a
+separate written decision, use the following checks within the existing
+30-minute limit. Start the clock at the first creation request.
+
+1. While closed, compare actual site properties, both policy children and
+   effective grants with the approved record. Require excluded-source
+   platform denial on both hosts. A login page, application denial or
+   missing audit event is insufficient. Stop before uploading on any gap.
+2. With public access still disabled, stage a single SCM source address
+   for a named publisher, distinct from the operator. Require a site-scoped,
+   time-limited grant for [Entra ZIP delivery](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip)
+   expiring by minute 20. Verify expiry enforcement in advance. Do not
+   rely on token expiry alone. Keep app rules empty with default deny.
+   Only open the network switch behind verified rules. After the Linux
+   restart, verify both external denials and publisher-only SCM access
+   before sending the pinned #522 ZIP. Never include credentials or keys.
+3. Immediately close the switch, remove the SCM exception and revoke the
+   grant. Confirm effective removal and denial even with the previous
+   publisher session. Verify both surfaces again after restart. Only then
+   consider a distinct operator-only app rule with SCM denied throughout.
+   Never overlap the two exceptions. Retain UTC outcomes and roles only.
+4. On drift, missing evidence, unexpected access or charge, invoke
+   [withdrawal](#operator-only-withdrawal-rehearsal-523) immediately through
+   the independent session. Begin by minute 20 regardless. Verify removal
+   by minute 30 or escalate and continue tracking residual access and cost.
+
+**Certificate custody.** The platform's default HTTPS certificate serves
+the front end. The [trial loader](../src/RCDS.Web/Extensions/DataProtectionServiceExtensions.cs)
+requires absolute ring and private certificate paths. Microsoft's
+[certificate access guidance, prerequisites and file loading](https://learn.microsoft.com/en-us/azure/app-service/configure-ssl-certificate-in-code)
+requires Basic or higher for App Service certificate integration. **Fail
+that delivery option on F1.** File loading remains possible in principle.
+Repository or package inclusion violates secret separation and FTPS is
+disabled. No approved private file delivery and persistence path was
+established. Never substitute plaintext keys or enable a higher tier.
+
+The security owner must name separate certificate and password custodians.
+Limit the worker to read-only PFX access and a private writable ring outside
+the package, isolated from publisher and log readers. The recovery operator
+must verify durable permissions after replacement, restore a current
+encrypted backup with revocations and validate canaries before admission.
+All ten local Data Protection tests passed again, including [cutover and
+recovery](#offline-certificate-replacement-and-recovery). They exercise
+fresh local providers. Independent media, Azure access separation and
+replacement survival remain unknown. On compromise deny traffic, revoke
+affected keys, replace the certificate and ring, restart and check retired
+payload rejection. At teardown revoke access, destroy trial secrets and
+backup copies under the approved retention schedule and verify disposal.
+
+| Evidence inventory | Required owner checks before approval and after withdrawal |
+| --- | --- |
+| MVC and application logs | Application owner verifies disabled data access and auditing, no retained audit tables and no database backup. Repeat the [redaction sample](#diagnostic-retention-evidence) including errors. Restrict files to worker and authorized operations, two rolling files at 1 MiB each with overshoot allowance. Verify deletion within 24 hours. |
+| SCM deployment history and archives | [Deployment logging is automatic](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs). Operations must establish who can read, download or delete each copy, retention and deletion after removal. Keep secrets out of commands and output. Reject unknown purge behavior. |
+| Platform output | Inventory console, container, log stream, filesystem and IP security events. Verify readers, retention and deletion for each. Check synthetic markers for paths, queries, client addresses, cookies, headers and secrets. Exclude dumps, request traces, telemetry agents and exports. Missing events cannot prove isolation. |
+| Management events | The [Activity Log](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log) retains events for 90 days before deletion. Security must approve this residual retention, verify reader scope and exclude downstream copies. Removing the site does not fulfill this check. |
+
+Keep raw evidence private. Unverified controls, extra paid dependencies
+or inability to meet the $0 trial requirement and $8 monthly subscription
+ceiling including taxes and fees keep the trial blocked. Preserve the $2
+reserve. Prepared by OpenAI Codex.
+
 #### Offline certificate replacement and recovery
 
 [DataProtectionServiceExtensionsTests](../tests/RCDS.Web.Tests/DataProtectionServiceExtensionsTests.cs)
