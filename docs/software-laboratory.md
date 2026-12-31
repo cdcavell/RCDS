@@ -3260,6 +3260,93 @@ The unresolved prerequisites retain the no-go for a timed trial under
 
 Prepared by OpenAI Codex.
 
+### Implementation candidate (#602)
+
+**2026-12-31 · Blocked before allocation.** This supersedes the package
+selection in the [private change procedure](#private-change-record-required-before-any-decision).
+Keep the maintainer's continuing F1 approval. No live request, automatic
+retry, scheduled deployment, public access or paid fallback.
+
+#### Release inputs
+
+The [production comparison](https://github.com/cdcavell/RCDS/compare/3d367a316954f78612895555a84ec48feec68e82...719f01203da90f42df920d1f1e411b4b78a07d48)
+changes six Web files. DataAccess, DataProtection, ForwardedHeaders and
+StartupSecurityPosture extensions and the two corresponding protection and
+forwarding options changed. Projects, dependency locks, SDK selection,
+build properties and shipped settings are unchanged. Reject both #522 and
+the [previous replacement](#replacement-package-and-linux-rehearsal)
+even if their retained bytes still match. Neither contains this implementation.
+
+Windows SDK 10.0.405 passed locked restore, Release build with zero warnings
+and all 2,162 tests without skips at `719f01203da90f42df920d1f1e411b4b78a07d48`.
+The isolated Linux input is a Git bundle verified by cloning and resolving
+that commit. Rehearsal script SHA-256
+`fa8b96ec254d403aeb641ab8e276c1fb9d41cec88b29b0c211b4278156b9a882`.
+Only the retained Linux ZIP from a successful run can be considered.
+Rehash the ZIP and its root DLL, then hash UTF-8 lines of lowercase SHA-256,
+two spaces, relative POSIX path and LF, sorted by path components. Reject
+duplicate entries, secret indicators, runtime state or any mismatch.
+
+#### Linux release evidence
+
+The secondary laptop's WSL2 x64 run at 2026-12-31 19:59:40 UTC passed
+locked restore and Release build with SDK 10.0.405. Polling and then
+default watchers each passed 2,162 tests without skips. The site build
+and 194 site tests passed. The retained #575 ZIP, DLL and manifest matched
+the previous three hashes. Pin only this new framework-dependent package
+(138 files, 143,386,210 unpacked bytes).
+
+| Item | SHA-256 |
+| --- | --- |
+| release.zip | `414dcd71dccb9fe977c946e8b7e230c3872b2f4ea1c9bb9b449a20bff4bfec4e` |
+| RCDS.Web.dll | `d4ebc2baacf1024ba51a3e502a012d38b56ae9bfce424112ea36fea39e1d1049` |
+| Sorted publish manifest | `9aafcd61840ac800a7910d984ed263a40c8f13d572fedcf5a57cfc09cf7d8771` |
+
+Archive inventory and rollback comparison passed. Filename and text
+checks found no runtime files or recognized secret indicators. This
+limited scan cannot exclude every embedded secret. Independently verify
+the retained copy before use.
+
+Both full-profile runs passed 31 MVC routes. Dependency loss produced
+503 and recovery passed. Separately, restricted startup, restart and
+rollback behind a synthetic loopback proxy passed liveness, readiness,
+both clock fixtures, exact replay and expected 404 exclusion. Invalid
+input and keyboard recovery passed. The worker refused conflicting PFX
+settings and damaged runtime configuration. The full-profile database
+and encrypted ring stayed unchanged during memory-only runs. These local
+checks establish no Azure peer identity or isolation guarantee.
+
+#### Private change decision
+
+The local record binds the package, source and harness to two proposed full IDs
+in the existing group. Names are unreserved. Protect the group, both
+budgets, registrations, policies, grants and all pre-existing resources.
+Refresh independent inventory before any future decision.
+
+- One West Central US Linux F1 worker, Code .NET 10 x64, Production,
+  framework-dependent `dotnet RCDS.Web.dll`. Apply the
+  [strict proxy settings](#restricted-ingress-implementation-597) and
+  [memory-only settings](#anonymous-trial-key-lifecycle-598). The anonymous
+  RCDS-007 trial has no database, audit persistence, key ring or PFX.
+  Full MVC, SQLite and encrypted disk keys are local controls only.
+- Maintainer approval is recorded. No permitted sources, verified host,
+  trusted peer, assigned publisher, independent recovery operator or
+  observer on record for this window. No UTC start or expiry is booked.
+  Require contacts, effective rights and trial-specific withdrawal authority
+  before scheduling. The live deletion list is empty.
+- For #575 and #576, stop on unresolved ingress, [regional policy and
+  eligibility](#west-central-us-implementation-check-599), [billing evidence](#subscription-monitoring-and-owner-checks-600)
+  or [containment](#containment-rehearsal-601). For #577 no cleanup is due.
+  If separately cleared, T begins at first creation request including timeout.
+  Follow [#596](#operating-rules-for-restricted-f1-596) and withdraw on any
+  gap or by T+20 minutes. Verify removal by T+30. Preserve the plan during
+  app removal and independently recheck ownership and attachments.
+
+Return this hold to #595 for disposition. Retain the $8 monthly subscription
+target including taxes and fees, $2 separate reserve and $0 incremental trial cost.
+
+Prepared by OpenAI Codex.
+
 ## Restricted trial preflight (#576)
 
 **Stopped before creation at the 2026-12-31 14:08 UTC review.**
