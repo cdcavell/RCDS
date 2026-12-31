@@ -1192,6 +1192,10 @@ Prepared by OpenAI Codex. No resources were provisioned.
 
 ### Monthly cost qualification (#574)
 
+**Historical billing cadence.** The [#596 decision](#operating-rules-for-restricted-f1-596)
+supersedes five-minute billing completeness and earlier monthly hard limits.
+Use its separate operational and billing schedules for new runs.
+
 **2026-12-31 · Reject the trial.** For [#521](https://github.com/cdcavell/RCDS/issues/521)
 under #570, the subscription maximum and available margin remain unknown.
 Neither a $0 incremental bill nor five-minute meter visibility is established.
@@ -2466,6 +2470,84 @@ No deployment, cloud changes or research decisions are part of this run.
 
 ## Manual F1 trial and withdrawal (#428)
 
+### Operating rules for restricted F1 (#596)
+
+**2026-12-31 UTC · Maintainer decision for [#595](https://github.com/cdcavell/RCDS/issues/595).**
+Apply this checklist wherever older instructions conflict, including the
+[monthly worksheet](#monthly-worksheet-after-deployment-approval-574) and
+[withdrawal preflight](#withdrawal-preflight-after-592). Keep the
+[deployment approval](#corrective-review-after-593) and the existing isolation,
+proxy, key custody and removal checks. No live window has been scheduled.
+
+| Mode | Authorized scope and exit |
+| --- | --- |
+| Disposable trial | One West Central US Linux Code .NET 10 x64 Free F1 worker and one restricted, anonymous, database-free MVC RCDS-007 app. No retained audit tables. Remove both resources even on success. |
+| Restricted continuing service | The same scope is approved in principle. After the trial, record a separate decision on persistent resources, operating coverage and shutdown ownership in #604. Never extend the trial or reuse its grants. Suspend access on a stop and invoke the service withdrawal plan. |
+| Public release | Keep public access denied. Opening access requires separate written approval. Local MVC and Pages remain unchanged. |
+
+#### Staff and time the disposable trial
+
+1. Before scheduling, name the publisher, an independent recovery operator
+   and a separate observer. The maintainer retained both independent roles.
+   A second authenticated maintainer session can survive a closed browser
+   but shares account revocation, device loss, MFA failure and lockout risks.
+   Require the recovery operator to demonstrate separate credentials, device,
+   MFA and effective removal rights with the publisher unavailable. The
+   observer independently tracks alarms, witnesses results and escalates.
+   Confirm billing coverage and reachable contacts. Cancel if anyone is absent.
+2. Record the scheduled UTC start and expiry privately in #602's operator
+   record. Set independent alarms. T is the first creation request, including
+   a timeout. Start withdrawal by T+20 minutes and verify removal by T+30
+   minutes. Respect any earlier scheduled deadlines. For a 12:00 UTC start
+   and 12:30 UTC expiry, withdraw by 12:20 UTC even if setup is incomplete.
+   A late start never moves expiry. Cancel if the full window is unavailable.
+3. On a stop, end probes immediately and follow the
+   [ordered removal procedure](#withdrawal-conditions-for-a-future-authorized-trial).
+   Deny app and SCM traffic, revoke temporary access while preserving recovery
+   rights, stop the worker and remove only the recorded app and plan.
+   Independently verify both absent and reconcile residual grants and assets.
+   Escalate loss of control, uncertain deletion or a missed deadline immediately.
+   Continue containment past expiry without reopening or retrying creation.
+
+#### Observe operations and reconcile billing separately
+
+**2026-12-31 UTC · Accepted monitoring change.** The maintainer replaced
+five-minute billing completeness with the two checks below and accepted
+delayed charge risk. Demonstrate both procedures before execution.
+
+- **Operator and observer** — Capture a UTC baseline, check before delivery,
+  after probes, at least every five minutes from T and at shutdown. Check
+  SKU, inventory, access, grants, CPU, memory, disk, outbound bytes, errors
+  and remaining quota. Require current evidence for each applicable signal
+  (at most five minutes old). Missing, stale or contradictory readings,
+  participant loss, unexpected meters, scope drift, privacy or security
+  failures, failed probes, throttling or half a trial quota used or forecast
+  mean cancel before T or withdraw immediately. Billing data cannot fill a gap.
+- **Billing owner** — Before T record the whole subscription baseline,
+  reporting cutoff and next UTC review. Compare available charges and usage
+  at least every 24 hours through settlement, including deleted IDs, pending
+  usage, corrections, taxes, fees and month boundaries. Track uncovered
+  intervals as unknown. Normal posting lag alone does not fail an on-time
+  review. If the source is inaccessible, coverage cannot be assessed or a
+  review is overdue, cancel or withdraw immediately. After removal escalate,
+  continue daily checks and block further runs until resolved. Never infer
+  zero from an empty chart. Confirm settlement against the invoice.
+
+Use **$8 USD per month for the whole subscription including taxes and fees**
+as the target. Keep the $2 reserve outside it. Aim for $0 and exclude paid
+fallbacks. A projected overrun triggers immediate escalation and suspension
+of new activity. Withdraw active hosting on a projected or actual overrun.
+Investigate actual charges as soon as observed. **Any trial charge** triggers
+immediate withdrawal even below $8. If already removed, escalate and reconcile
+before another run. For continuing service, count expected charges against
+the target and stop on unexpected charges. Report unknown totals and pending
+exposure separately to the billing owner. Withhold any claim of remaining
+margin until supported. The maintainer accepts uncertainty in the final bill.
+
+Prepared by OpenAI Codex from the maintainer's decisions. No Azure changes.
+
+#### Historical trial procedure
+
 **Superseded database steps.** For the database-free trial use the
 [updated settings](#database-free-trial-decision-517) instead of every SQLite, account
 and audit persistence step below. The historical stateful procedure cannot be used as written.
@@ -2489,13 +2571,12 @@ billing edits or live trial were part of the 2026-12-31 tabletop.
 | Candidate | [#522 rehearsal](#corrected-candidate-rehearsal-522) at `787e740188702fe8e44ec43903caa311c5779ace`. Only the retained ZIP with SHA-256 `87ec5d6901eebf244eeaac78592078f53b02e5c2abed170db56b5b4f448b2a78` is proposed. Rehash privately and match the #522 manifest and reviewed settings. A rebuild is a new candidate requiring requalification. |
 | Authority and expiry | Before creation obtain fresh written permission for these two exact planned IDs, containment, removal and revocation of trial-only grants. Record owner, purpose, dependencies, timestamps and observed creation IDs. Start T at first creation request, including partial failure. Begin withdrawal by T+20 minutes and finish by T+30. Expiry ends testing even during recovery. Emergency containment and cleanup authority must survive expiry. |
 
-**Cost gate.** Keep the #521 $0 target and stop on **any charge**. The $8
-monthly maximum for the entire subscription including tax preserves $2
-of the $10 ceiling. It grants no trial spending allowance. Before T, require
+**Cost gate.** Apply the [current operating rules](#operating-rules-for-restricted-f1-596).
+The $8 monthly target grants no trial spending allowance. Before T, require
 a zero incremental upper bound even during failed cleanup. Exclude paid
 meters through enforceable restrictions and verify fixed prices or hard
 limits including transfer, storage, key custody, logging and residual
-resources. Include pending liabilities in the subscription maximum.
+resources. Include pending liabilities in the subscription forecast.
 Neither elapsed time, stopping the worker nor delayed alerts enforce this.
 The bounds and timely visibility remain unverified. Cancel before T.
 
@@ -2633,7 +2714,7 @@ Reject demands for broad roles, publish profiles, public staging URLs or alterna
 
 Limit the reservation to **30 minutes from first creation**, including setup. Begin withdrawal by minute 20 or earlier on failure. No unattended extension. Record UTC times and sanitized results. At startup and after one controlled restart, check HTTPS and security headers, anonymous `/health/live` and `/health/ready` (200 Healthy), `/Account/Login` and `/health/audit-integrity` (empty 404), then the three #422 RCDS-007 queries. Require probability 1/2, expectations +1/2 and −1/2 respectively, exact replay and linked validation for −17. Verify no cookie issuance or sensitive error details. Use synthetic inputs only. No public traffic tests or keep-alive loop.
 
-Check plan, inventory, costs, CPU, memory, outbound bytes, disk and errors before delivery, after probes, every five minutes and at shutdown. Stop on any charge or unexpected meter, stale or unavailable monitoring, scope drift, half of any #423 quota consumed or forecast, failed probe, throttling, incorrect result, unexpected database access, privacy concern or operator absence. Delayed cost data cannot clear a spending check. If the required visibility is unavailable, remain closed.
+Apply the [operational checks and daily billing review](#observe-operations-and-reconcile-billing-separately). Stop immediately on incorrect results or unexpected database access.
 
 ### Containment, rollback and removal
 

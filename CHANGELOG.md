@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
+- Updated the [restricted F1 operating checklist](docs/software-laboratory.md#operating-rules-for-restricted-f1-596) for five-minute operational checks and daily billing reconciliation. Retained independent recovery and observation, the $8 all-in monthly target and zero incremental trial cost (#596). Prepared with OpenAI Codex.
+
 - Recorded the [approved West Central US configuration](docs/software-laboratory.md#regional-offer-recheck-after-565) and the Azure portal listing for Linux Code, .NET 10 LTS and Free F1 (#516). Allocation and total cost remain unverified. Prepared with OpenAI Codex.
 
 - Reconciled the [F1 hosting review](docs/software-laboratory.md#hosting-reconsideration-524) with the local Linux evidence and unresolved Azure controls (#524). The maintainer requested further corrective work before reconsideration. MVC stays local. Prepared with OpenAI Codex.
