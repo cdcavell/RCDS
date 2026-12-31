@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recalculated the F1 monthly scenarios, tested the effect of an exhausted transfer allowance and recorded missing billing evidence that blocks the trial (#574, #521). Prepared with OpenAI Codex.
+
 - Recorded the Linux F1 publishing policy sequence, certificate custody limits and log disposal checks. Initial isolation and independent removal remain unverified (#573, #519). Prepared with OpenAI Codex.
 
 - Tested rejection of a changed proxy address or address family on a fresh MVC worker and mapped the remaining Azure trust checks (#572, #518). Prepared with OpenAI Codex.

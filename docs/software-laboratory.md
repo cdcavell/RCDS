@@ -1131,6 +1131,102 @@ no other charges.
 
 Prepared by OpenAI Codex. No resources were provisioned.
 
+### Monthly cost qualification (#574)
+
+**2026-12-31 · Reject the trial.** For [#521](https://github.com/cdcavell/RCDS/issues/521)
+under #570, the subscription maximum and available margin remain unknown.
+Neither a $0 incremental bill nor five-minute meter visibility is established.
+No budget edit, paid service, deployment or test charge was made.
+
+#### West Central US worksheet in USD
+
+Use [#571's single Linux F1 worker](#regional-qualification-before-allocation-571)
+with the database-free RCDS-007 profile. Keep [#572's ingress hold](#trusted-path-qualification-572)
+and [#573's custody hold](#f1-isolation-and-custody-qualification-573).
+For each month from partial creation through confirmed removal and settlement,
+allow a full 31 × 24 = 744 plan hours even if the operator never returns.
+Repeat the calculation across resets with that month's commitments, prices
+and remaining allowances. Check both calendar and invoice windows and
+require both to pass. No credits, automatic upgrades or assumed cleanup savings.
+
+| Scenario repeated for 31 days | Daily CPU seconds / MB out | Monthly CPU seconds / MB out | F1 plan | Example transfer if allowance exhausted | Maximum total / margin |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Normal | 30 / 5 | 930 / 155 | $0 | $0.014 | Unknown / unknown |
+| Frequent cold starts | 300 / 20 | 9,300 / 620 | $0 | $0.054 | Unknown / unknown |
+| High traffic | 3,300 / 150 | 102,300 / 4,650 | $0 | $0.405 | Unknown / unknown |
+| Daily quota envelope | 3,600 / 165 | 111,600 / 5,115 | $0 | $0.446 | Unknown / unknown |
+
+Reuse the [illustrative daily inputs](#monthly-worksheet-in-usd). The
+[North America internet egress table, Microsoft Premium Global Network](https://azure.microsoft.com/en-us/pricing/details/bandwidth/)
+lists 100 GB free monthly and $0.087/GB for the next 10 TB. For sensitivity
+only, assume decimal MB, all modeled bytes billed on this path and zero
+allowance left. Multiply monthly MB by 0.087/1,000 and round **up** to
+$0.001 for display. With 5.115 GB available on that same tariff all four
+examples cost $0 for this line. Neither case establishes the actual meter,
+shared balance, invoice rounding or a maximum. Any positive trial charge
+fails even if the total stays below $8.
+
+#### Monthly maximum and evidence required
+
+Use separate rows for unrelated activity and incremental trial activity.
+Assign each charge to its service month and meter once. Replace estimates
+with posted amounts as they arrive. Never add both a commitment and its
+covered usage. Exclude tax from service lines and allocate it once below.
+
+| Bill component | Bound or missing evidence |
+| --- | --- |
+| Existing subscription | **Unknown.** Reconcile posted nontrial charges, outstanding commitments, support, marketplace purchases and maximum unposted nontrial usage against contracts and detailed usage. Exclude future unrelated spend only with enforceable restrictions. |
+| Trial compute and database | **$0 conditional** on the [Free offer](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/) remaining enforced for one worker and [disabled persistence](#database-free-trial-decision-517) with no database or audit store. Require policy excluding paid SKUs and forced dependencies. Reject drift. |
+| Transfer | **Unknown.** Verify remaining shared allowances, actual route and fixed maximum bytes for internet, regional, deployment and recovery traffic. Count those bytes only here. [App quotas](#limits-for-one-app-on-one-plan) cannot bound every path. |
+| Storage and recovery | **Unknown.** Included filesystem only if sufficient. Inventory retained GB-months, reads, writes, snapshots, backup copies and restores through failed deletion. Require enforceable exclusion of external meters or a fixed zero price. |
+| Certificates, keys and access | **Unknown.** Verify issuance, renewal, private delivery, custody, rotation and access controls at zero incremental cost. Count storage above. No paid vault, dedicated proxy or Basic upgrade. The [F1 review](#f1-isolation-and-custody-qualification-573) found no approved private delivery path. |
+| Telemetry | **Unknown.** Standard [Activity Log retention](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log) is included. Verify deployment logs, monitoring, ingestion, queries, retention, alerts and exports against actual settings and rates. Reject additional paid sinks. |
+| Taxes and fees | **Unknown.** Obtain applicable billing terms for taxes, fees, adjustments and rounding. Attribute each to trial or other activity, including delayed corrections. Do not assume an exemption. |
+
+Sum each column's upper bounds including pending usage. For unrelated
+maximum B and trial maximum T, total = B + T and margin = $8 − (B + T).
+Keep the $2 reserve outside the calculation. Require T = $0 and margin
+at least zero every month. For example, B = $7.99 and T = $0 leaves
+$0.01. A delayed $0.02 unrelated fee makes the margin −$0.01. A missed
+deletion deadline carries the resource inventory into the next month.
+Any unknown input blocks approval even before the visibility check.
+
+#### Billing readback and withdrawal
+
+The 2026-12-31 subscription overview showed $0.00 current and forecast
+with no active usage reported. December Cost Analysis displayed no data
+or verified coverage cutoff. Excel and CSV choices were visible. The
+last 12 months of billing profile invoices had no selectable invoice.
+Neither [invoice download](https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/download-azure-invoice)
+nor [detailed usage retrieval](https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/download-azure-daily-usage)
+was demonstrated. Verify billing profile permissions and privately match
+both files to the same period and subscription when available.
+
+The saved $1 subscription budget still resets annually from 2026-12-01
+and expires 2027-12-27. The next inferred reset is 2027-12-01. Actual
+alerts remain 10%, 50% and 100%, with no action group or displayed cost
+alerts. Recipient confirmation does not establish delivery. Keep the
+[separate $8 proposal](#owner-checks-before-reconsideration) with the
+subscription owner, resetting on the first of each month. Expiry is unset
+in the proposal. Require an explicit end date, renewal owner and timestamped
+receipt before relying on notifications. No threshold was triggered here.
+
+Before delivery, after probes, every five minutes from creation and at
+shutdown, compare UTC check time with the provider's complete-through
+timestamp for **each** meter. Require continuous coverage since baseline.
+Treat absent, future, regressing, incomplete or over-five-minute-old
+coverage as stale. A refresh time or empty chart cannot establish coverage.
+[Budget data typically lags 8–24 hours](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
+and [custom spending limits are unavailable](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit#custom-spending-limit).
+No qualifying feed was verified. Block launch or immediately invoke
+[#523 withdrawal](#operator-only-withdrawal-rehearsal-523) on stale data,
+unexpected meters, any charge or lost controls. Continue daily checks
+after removal. Match quantities, rates, taxes and corrections through the
+next invoice against the baseline and deletion times. Escalate discrepancies
+to the billing owner and withhold a zero-cost claim until settled.
+
+Prepared by OpenAI Codex from redacted observations.
+
 ## Linux F1 ingress decision (#518)
 
 **Keep ingress closed.** On 2026-12-30 the maintainer approved Azure Linux F1 deployment.
