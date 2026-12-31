@@ -749,9 +749,29 @@ allows resources in a different region from their group.
 
 The [#515](https://github.com/cdcavell/RCDS/issues/515) review at `6f6a46f` considered one Linux Free F1
 shared worker and one Code Web App for a bounded MVC experiment.
-Prefer USD 0. The revised ceiling is **USD 10 per month in total**, including dependencies, usage,
+Prefer USD 0. Require **less than USD 10 per month in total**, including dependencies, usage,
 overages and applicable taxes. This replaces the earlier cost target for evaluation only.
 The [#429 decision](#f1-readiness-decision-429) still blocks deployment and spending.
+
+### Reassessment after PR #528
+
+On 2026-12-30 the review against `2685f7c` retained **defer** for one West Central US
+Linux F1 Code app. The [approved database-free trial](#database-free-trial-decision-517)
+removes database hosting, database backups and SQLite locking from that candidate.
+The existing resource group stays in South Central US. No alternate region or paid fallback
+is authorized by these findings.
+
+| Decision for the restricted app | Status | Basis and remaining evidence |
+| --- | --- | --- |
+| West Central US F1 VM quota | Maintainer verified | On 2026-12-30 the maintainer reconfirmed 0 used of 30, leaving 30 reported units. This meets the numerical requirement for one worker. Linux eligibility, allocation and the exact runtime combination remain unverified. |
+| Regional .NET 10 x64 Code deployment and HTTPS | Unknown | Published platform support below covers separate features. Confirm their combination on the selected offer and record the actual managed patch during an authorized trial. |
+| Database service and backup cost | Excluded | No database resource, account writes, audit tables or database backup jobs in this profile. Any additional service requires a fresh decision. |
+| All other hosting costs | Unknown | Bound the plan, outbound traffic, key and certificate custody, logs, diagnostics, deployment storage and taxes together in #521. Carry missing evidence to #524. |
+
+Rechecked Microsoft's [App Service limits, Free column](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits)
+and [Quota enforcement](https://learn.microsoft.com/en-us/azure/app-service/web-sites-monitor#quota-enforcement).
+The outbound allowance and stop behavior below still apply. Neither establishes the final bill.
+Prepared with OpenAI Codex.
 
 ### Evidence and gaps
 
@@ -800,16 +820,16 @@ Microsoft describes the following enforcement for these meters. No automatic pai
 **Total cost unknown.** These service limits cannot bound separately billed storage, backups, diagnostics,
 egress outside the included allowance or other dependencies. The historical USD 1 annual budget does
 not enforce the monthly ceiling. Require the [#521](https://github.com/cdcavell/RCDS/issues/521) worst-case
-meter review before relying on affordability. Defer if the bound is missing or exceeds USD 10.
+meter review before relying on affordability. Defer if the bound is missing or reaches USD 10.
 
 ### Minimum next decision
 
-1. The subscription owner should confirm West Central US policy and offer details. The separate
+1. The maintainer reconfirmed the regional quota. Verify Linux eligibility, effective policy and offer details for the exact configuration before provisioning. The separate
    [provider registration](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types)
    approval is fulfilled. It grants no permission to provision, change policy, increase quotas or spend.
 2. With existing authorized access, compare the [Linux F1 locations](https://learn.microsoft.com/en-us/cli/azure/appservice?view=azure-cli-latest#az-appservice-list-locations)
    and [Linux runtime catalog](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore).
-   The following are pending read-only checks in the verified RCDS context.
+   Use these read-only checks in the verified RCDS context to reproduce the catalog evidence.
 
    ```sh
    az appservice list-locations --sku F1 --linux-workers-enabled
@@ -1007,6 +1027,10 @@ Illustrative planning within the 1 GB allowance above, in decimal MB: 200 publis
 
 ## SQLite storage decision (#517)
 
+**Current scope after #528.** Use the [database-free decision](#database-free-trial-decision-517)
+for the restricted trial. The following SQLite assessment and the #425 recovery procedure
+remain applicable to the full application and any proposed stateful host.
+
 **Defer the West Central US F1 trial.** Keep local MVC and its existing SQLite account and audit store.
 The [regional quota](#west-central-us-eligibility-review-516) and [WSL2 rehearsal](#linux-offline-results)
 cannot establish durable local storage on a replacement App Service worker. This follow-up to
@@ -1114,8 +1138,13 @@ Omit database credentials and connection overrides. Leave readiness enabled. Tri
 rejects a persistent provider or enabled auditing. The existing disabled provider skips EF,
 account mapping, audit storage and the database probe. There is no database, WAL, shared memory
 sidecar, outbox, database backup or migration scratch space to mount or recover in this profile.
-Health now covers only registered checks. Verify the restricted routes separately on every start.
-Without the trial switch the full application remains available locally with its SQLite defaults.
+The trial registers a dedicated `laboratory-storage` readiness check. It re-reads the three
+settings on each probe. If the trial switch ceases to be true, the provider ceases to be
+disabled or auditing ceases to be explicitly false, readiness reports unhealthy.
+The check opens no connection and never switches providers. Liveness stays independent.
+On failure withdraw traffic, restore the reviewed settings and restart. Verify the restricted
+routes separately on every start. A missing switch at initial startup selects the ordinary
+application and cannot be detected by a trial-only check.
 Reject a missing switch before opening ingress. Never switch it off as a recovery step.
 
 On Windows loopback, two starts of the published Release app with Production settings, a temporary PFX and synthetic forwarded HTTPS returned healthy probes, CSS and clock expectations +1/2 and −1/2. The index, login and audit probe returned empty 404 responses. Both starts logged disabled EF registration and no database file appeared. An earlier start without a trusted peer was refused. This exercise used no Azure services.

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using RCDS.Infrastructure.Data;
 using RCDS.Infrastructure.Data.Auditing;
 using RCDS.Infrastructure.Data.Extensions;
@@ -24,9 +25,8 @@ public static class DataAccessServiceExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configuration);
 
-        if (configuration.GetValue<bool>("RCDS:LaboratoryTrial") &&
-            (!DataAccessOptions.IsDisabledProvider(configuration["RCDS:DataAccess:Provider"]) ||
-             configuration.GetValue<bool?>("RCDS:DataAccess:Auditing:Enabled") != false))
+        bool trial = configuration.GetValue<bool>("RCDS:LaboratoryTrial");
+        if (trial && !HasDatabaseFreeTrialSettings(configuration))
         {
             throw new InvalidOperationException(
                 "The Laboratory trial requires RCDS:DataAccess:Provider=None and RCDS:DataAccess:Auditing:Enabled=false.");
@@ -38,11 +38,26 @@ public static class DataAccessServiceExtensions
 
         services.AddApplicationInfrastructureDataAccess(configuration);
         AddApplicationDatabaseReadinessCheck(services, configuration);
+        if (trial)
+        {
+            // With EF absent the database probe is absent too. Detect configuration drift on reload.
+            services.AddHealthChecks().AddCheck(
+                "laboratory-storage",
+                () => HasDatabaseFreeTrialSettings(configuration)
+                    ? HealthCheckResult.Healthy()
+                    : HealthCheckResult.Unhealthy("Laboratory storage settings changed. Restart with the reviewed profile."),
+                tags: [ApplicationHealthCheckTags.Ready]);
+        }
 
         services.AddHostedService<DataAccessStartupLogger>();
 
         return services;
     }
+
+    private static bool HasDatabaseFreeTrialSettings(IConfiguration configuration) =>
+        bool.TryParse(configuration["RCDS:LaboratoryTrial"], out bool trial) && trial &&
+        DataAccessOptions.IsDisabledProvider(configuration["RCDS:DataAccess:Provider"]) &&
+        bool.TryParse(configuration["RCDS:DataAccess:Auditing:Enabled"], out bool enabled) && !enabled;
 
     private static void AddApplicationDatabaseReadinessCheck(
         IServiceCollection services,

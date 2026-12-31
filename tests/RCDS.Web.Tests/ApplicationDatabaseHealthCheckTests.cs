@@ -140,6 +140,35 @@ public sealed class ApplicationDatabaseHealthCheckTests
         Assert.Equal(HealthStatus.Healthy, report.Status);
     }
 
+    [Theory]
+    [InlineData("RCDS:LaboratoryTrial", "false")]
+    [InlineData("RCDS:DataAccess:Provider", "Sqlite")]
+    [InlineData("RCDS:DataAccess:Provider", null)]
+    [InlineData("RCDS:DataAccess:Auditing:Enabled", "true")]
+    [InlineData("RCDS:DataAccess:Auditing:Enabled", "invalid")]
+    public async Task TrialReadiness_RejectsStorageDriftWithoutOpeningDatabase(string key, string? value)
+    {
+        IConfiguration configuration = new ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?>
+            {
+                ["RCDS:LaboratoryTrial"] = "true",
+                ["RCDS:DataAccess:Provider"] = "None",
+                ["RCDS:DataAccess:Auditing:Enabled"] = "false"
+            }).Build();
+        await using ServiceProvider provider = BuildProvider(configuration);
+        HealthCheckService checks = provider.GetRequiredService<HealthCheckService>();
+        Task<HealthReport> ProbeAsync() => checks.CheckHealthAsync(
+            registration => registration.Tags.Contains(ApplicationHealthCheckTags.Ready),
+            TestContext.Current.CancellationToken);
+
+        HealthReport initial = await ProbeAsync();
+        Assert.Equal(HealthStatus.Healthy, initial.Status);
+        Assert.Equal("laboratory-storage", Assert.Single(initial.Entries).Key);
+        configuration[key] = value;
+        Assert.Equal(HealthStatus.Unhealthy, (await ProbeAsync()).Status);
+        Assert.Null(provider.GetService<ApplicationDbContext>());
+    }
+
     /// <summary>Checks that a live WAL backup recovers the account and audit boundary together.</summary>
     [Fact]
     public async Task Readiness_OnlineBackup_PreservesCommittedAccountAndAuditBoundary()

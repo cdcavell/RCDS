@@ -27,6 +27,10 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added a readiness check for changes to the database-free MVC trial settings and
+  reconciled the West Central US eligibility review with the approved trial scope
+  (#516, #517). Prepared with OpenAI Codex.
+
 - Reconciled the Pages site, local Interactive Laboratory, README, research status and living preprint revision 39 with the RCDS-021 and RCDS-022 closeouts, the eighth and ninth retired unregistered proposals. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
 
 - Added the [RCDS-022 Phase 0A overlap check](docs/rcds-022-overlap-check.md) (#540 under #539). It compares small abstract sphere and torus triangulations under one flip rule without any surrounding space. By hand, it finds an eight-vertex torus whose marked vertex looks the same as one on a sphere but cannot lose a neighbor in one flip, identifies the sphere's edge-count obstruction and the torus witness's actual blocking incidence pattern, and recommends C0, subject to maintainer decision. Planning only: RCDS-022 stays proposed and unregistered, #541 to #543 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
