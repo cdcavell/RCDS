@@ -38,6 +38,7 @@ from markdown.treeprocessors import Treeprocessor
 
 SITE_URL = "https://cdcavell.github.io/RCDS/"
 REPO_URL = "https://github.com/cdcavell/RCDS"
+LABORATORY_URL = "https://rcds-laboratory.azurewebsites.net/Laboratory"  # Links to it open in a new tab.
 BIBLIOGRAPHY = "literature/bibliography.bib"
 REFERENCES_PAGE = "references.html"
 
@@ -239,6 +240,9 @@ class LinkRewriter(Treeprocessor):
             value = element.get(attribute) if attribute else None
             if value:
                 element.set(attribute, self.rewrite(value, raw=element.tag == "img"))
+                if element.tag == "a" and (value == LABORATORY_URL or value.startswith((LABORATORY_URL + "/", LABORATORY_URL + "#"))):
+                    element.set("target", "_blank")
+                    element.set("rel", "noopener")
 
     def rewrite(self, url: str, raw: bool = False) -> str:
         parts = urlsplit(url)

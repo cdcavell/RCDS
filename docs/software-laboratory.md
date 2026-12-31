@@ -87,7 +87,7 @@ The generated solution includes a production-oriented baseline for common web ap
 
 **Without installing anything.** The [archived finite examples](archived-finite-examples.md) (issue [#149](https://github.com/cdcavell/RCDS/issues/149)) show the exact *Reproducibility details* output of eight laboratory presets at tag `v0.0.0-alpha-5`, two for each of the four specimens that existed then (the RCDS-002 explorer came later and has no archived examples), with the snapshot, request paths and regeneration steps. `ArchivedFiniteExamplesTests` in `tests/RCDS.Web.Tests` fails if the laboratory's output for any of those requests no longer equals the archived text (the engine version line excepted). The page is presentation only; it computes nothing. Whether to add a browser-executable laboratory (GitHub Codespaces or a Blazor WebAssembly build of the same C# engine) was assessed under issue [#150](https://github.com/cdcavell/RCDS/issues/150); see the [browser-executable laboratory assessment](browser-laboratory-assessment.md). That assessment added nothing. The later backlog [#382](https://github.com/cdcavell/RCDS/issues/382) added a [standalone browser client](#standalone-browser-client-issue-386) with the [RCDS-007 calculator](#rcds-007-in-the-browser-client-issue-387). That client has since been [retired](#standalone-client-retirement). Use the local MVC application for interactive calculations.
 
-**Run it locally.** The [project site laboratory guide](https://cdcavell.github.io/RCDS/#laboratory) is informational. GitHub Pages serves only static files and does not host the ASP.NET Core calculators. Public hosting remains a separate decision. From the repository root:
+**Run it locally.** The [project site laboratory guide](https://cdcavell.github.io/RCDS/#laboratory) is informational. GitHub Pages serves only static files and does not host the ASP.NET Core calculators. The [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory) hosts the RCDS-001 to RCDS-007 explorers separately on Azure ([details](#public-azure-laboratory)); the RCDS-013 planning explorer runs only locally. From the repository root:
 
 ```powershell
 dotnet restore --locked-mode
@@ -243,7 +243,7 @@ Stage 3 ([issue #94](https://github.com/cdcavell/RCDS/issues/94)) adds an RCDS-0
 
 Tests: `tests/RCDS.Web.Tests/Laboratory/Rcds006InputParserTests.cs`, `Rcds006LaboratoryTests.cs` (each validation-case preset against the values in the record and the #91 checks table) and new endpoint checks in `LaboratoryEndpointTests.cs`.
 
-Public hosting remains a separate decision; there is no public calculator URL.
+The RCDS-006 explorer is also on the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory/Rcds006) since 2026-12-31 ([public deployment](#public-azure-laboratory)).
 
 ### Standalone client retirement
 

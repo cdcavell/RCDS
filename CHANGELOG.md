@@ -39,6 +39,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Linked the project site, living preprint, laboratory guide and archived examples to the [live Laboratory](https://rcds-laboratory.azurewebsites.net/Laboratory). These links open in a new tab on the site. Corrected statements that no public calculator exists. Editorial for the preprint: revision 39, its evidence pins and all claims are unchanged. Prepared with Anthropic Claude.
+
 - Added the [public Azure Laboratory package](docs/software-laboratory.md#public-azure-laboratory) for RCDS-001 through RCDS-007, with an isolated publish command and loopback smoke checks. Ordinary MVC and restricted builds retain their existing routes. Prepared with OpenAI Codex.
 
 - Extended the [F1 containment rehearsal](docs/software-laboratory.md#recovery-and-isolation-recheck-601) to reject unsafe intermediate settings and require separate deletion policy evidence for the app and plan. Recorded confirmed participants and the read-only logging inventory (#601). Prepared with OpenAI Codex.
