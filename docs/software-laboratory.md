@@ -883,6 +883,103 @@ The saved subscription budget named `RCDS-Monthly-Budget` is **USD 1 annually**,
 
 Prepared with OpenAI Codex. This assessment supplies evidence for #421 and leaves the trial decision to #429.
 
+## West Central US monthly cost review (#521)
+
+**Defer.** On 2026-12-30 at `5838b09`, the preferred outcome remains USD 0.
+For #515 this worksheet supersedes the zero-only decision rule in #423.
+Count the entire RCDS subscription including tax against USD 10 per calendar
+month. The approved $2 reserve leaves at most $8 for all costs combined.
+No credits, temporary offers, paid fallback, automatic upgrade or separately
+priced alternative enter this review. Staying local adds $0 to Azure usage.
+Existing subscription liabilities still need reconciliation.
+
+### Monthly worksheet in USD
+
+Assume one eligible Linux Code F1 shared worker in West Central US for the
+restricted database-free .NET 10 MVC Laboratory. The resource group is in
+South Central US. The reported 0 of 30 reading alone cannot establish
+availability or a price. The [Linux pricing table, Free row](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/)
+gives $0 for F1 compute. Model even accidental full-month retention as
+31 × 24 = 744 hours at $0. Shorter months use 24 times the day count.
+This stress calculation grants no extension to the #428 trial window.
+
+Daily inputs are illustrative totals including startup and retries, repeated
+31 times. They are neither traffic predictions nor conversions from #520
+local timings. U is the unresolved non-plan amount for each row.
+
+| Scenario | CPU seconds/day | Outbound MB/day | Monthly CPU seconds / MB | Plan | Total | Remaining to $10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Normal | 30 | 5 | 930 / 155 | $0 | $0 + U | $10 − U |
+| Frequent cold starts | 300 | 20 | 9,300 / 620 | $0 | $0 + U | $10 − U |
+| High traffic | 3,300 | 150 | 102,300 / 4,650 | $0 | $0 + U | $10 − U |
+| Daily quota envelope | 3,600 | 165 | 111,600 / 5,115 | $0 | $0 + U | $10 − U |
+
+The [Free column of App Service limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits)
+and [quota enforcement rules](https://learn.microsoft.com/en-us/azure/app-service/web-sites-monitor#quota-enforcement)
+also constrain bursts to 180 CPU seconds per five minutes. CPU or bandwidth
+exhaustion returns 403 until reset (daily quotas reset at midnight UTC).
+Unused daily capacity cannot carry forward. Memory exhaustion (1,024 MB
+hourly quota) temporarily stops the app. At 1 GB filesystem capacity,
+writes fail. These limits can interrupt service even on a normal day.
+They do not cap separately metered services or establish a maximum bill.
+
+Add each distinct charge once to U. Check these meter families in Cost
+Analysis by resource, service and meter, then against invoice detail.
+
+| Component | Assumption and evidence required |
+| --- | --- |
+| App Service and bandwidth | Verify exact regional F1 offer and zero plan charge. Check outbound transfer, inter-region traffic and any separately billed network paths. Daily app quota alone leaves their maximum unknown. |
+| Storage and transactions | Count package, deployment history, temporary files, keys and logs against included space. Check storage capacity, reads, writes, lists and snapshots. External storage and backup copies need explicit quantity and price bounds. |
+| Database and backups | $0 database, database operations and database backups by exclusion under #517. No SQL, retained audit store or managed backup purchase. Verify recovery requirements before assuming zero backup cost. |
+| Logging and monitoring | Assume no paid diagnostics, export, Application Insights or Log Analytics. Verify ingestion, retention, queries, alert actions and platform defaults including deployment logs. |
+| Certificates and keys | Assume platform hostname and HTTPS, no custom domain or certificate purchase. Verify #519 certificate custody, protected key storage, renewal and recovery costs including any vault operations. No free external key service assumed. |
+| Other charges and taxes | Add existing and pending subscription usage, fixed commitments, support and Marketplace charges attributable to RCDS. Verify applicable taxes with billing records. No assumed tax rate or credit offset. |
+
+No upper bound for U is established in any row. Total and headroom remain
+unknown even at low traffic. Reject the current proposal for trial until
+each item is excluded by enforceable configuration or bounded by a verified
+rate and hard quantity limit or fixed price. The maintainer approved a $2 reserve, requiring
+a worst case at or below $8 including taxes. This margin cannot cover an
+unknown exposure. Any alternative needs separate approval and the same table.
+
+### Billing evidence and withdrawal
+
+Read-only portal baseline on 2026-12-30 for RCDS (Azure Plan) showed $0.00
+current and forecast, no resources or emitted usage displayed and zero
+evaluated budget spend. Recheck immediately before any authorized trial.
+The unfiltered subscription budget `RCDS-Monthly-Budget` is **$1 annually**,
+starting 2026-12-01 and expiring 2027-12-27. Next annual boundary inferred
+as 2027-12-01 pending confirmation. Actual thresholds are 10%, 50% and
+100% ($0.10, $0.50 and $1), one private email recipient confirmed by the
+maintainer and no action groups. Cost alerts showed no entries. Receipt of
+a budget notification remains unverified. The billing profile invoice view
+opened with no invoices visible under current filters. Verify actual download
+access using [Microsoft's billing profile invoice instructions](https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/download-azure-invoice)
+when available. Keep identifiers and billing records private.
+
+Leave the annual budget unchanged. Replace the earlier monthly proposal
+on paper with a separate $10 subscription budget resetting on the first
+of each month. Propose actual alerts at $0.10, $5, $8 and $10 and forecast
+at $8 to the subscription owner. Confirm delivery and review expiry before
+renewal. [Azure budget evaluation](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
+runs daily with typically 8–24 hours of cost data lag. Alerts cannot stop
+usage or enforce the ceiling.
+
+The owner should capture opening quantities and accrued costs, check SKU,
+quota and meter changes during operation and at teardown, then check daily
+through settlement. Retain #428's earlier stop conditions. On unexpected
+charges, lost visibility, paid SKU drift, uncertain overage or erosion of
+the reserve, deny traffic immediately and follow the approved withdrawal
+procedure. Stop the worker, remove authorized trial resources and verify
+remaining billable dependencies. Stopping alone can leave charges running.
+Reconcile the next invoice against opening balances, trial quantities,
+late usage and tax. Investigate discrepancies before another run.
+
+Carry to #524 the regional offer, enforceable meter bounds, key and recovery
+costs, billing access, reset and delivery evidence, tax and invoice gaps.
+No billing edit, purchase, trial or deployment occurred. Prepared with
+OpenAI Codex using sanitized portal observations.
+
 ## Linux F1 ingress decision (#518)
 
 **Keep ingress closed.** On 2026-12-30 the maintainer approved Azure Linux F1 deployment.
