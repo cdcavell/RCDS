@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Rechecked Azure billing evidence and applied the $8 monthly limit to failed cleanup and delayed charges. The F1 trial remains blocked (#521). Prepared with OpenAI Codex.
+
 - Added an offline certificate replacement and revocation recovery test, plus app and SCM denial checks for the operator review (#519). Prepared with OpenAI Codex.
 
 - Added loopback TLS, redirect and client separation checks across fresh restricted MVC worker starts (#518). Azure ingress remains deferred. Prepared with OpenAI Codex.

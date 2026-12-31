@@ -1020,6 +1020,83 @@ costs, billing access, reset and delivery evidence, tax and invoice gaps.
 No billing edit, purchase, trial or deployment occurred. Prepared with
 OpenAI Codex using sanitized portal observations.
 
+### Corrective review on 2026-12-31 (#521)
+
+**Reject the current trial on cost grounds.** The #516 portal estimate
+supports $0 for the selected West Central US Linux F1 plan. The maximum
+subscription bill remains unknown. This review supersedes the earlier
+headroom and proposed alerts above. It preserves the $2 reserve even if
+withdrawal fails. No paid alternative, credit or automatic upgrade is assumed.
+
+Read-only portal checks by OpenAI Codex found current cost and forecast
+both $0.00, no resources reported on the subscription overview and no
+deployments shown in the laboratory group. Cost alerts showed no entries.
+The billing profile invoice list opened with no invoices displayed under
+the last 12 months filter. This verifies list access only. The owner still
+needs to verify [invoice download and usage detail](https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/download-azure-invoice#download-an-mca-or-mpa-billing-profile-invoice)
+when issued and reconcile subscription charges, adjustments and tax.
+
+The subscription budget RCDS-Monthly-Budget still resets **annually**.
+Its displayed start was 2026-12-01 and expiry 2027-12-27. The next
+anniversary is 2027-12-01, inferred from the dates. The $1 actual-cost
+thresholds of 10%, 50% and 100% imply $0.10, $0.50 and $1.00 before
+display rounding. No action group was listed. The owner confirmed the
+recipient address earlier. Receipt of a threshold message remains unverified.
+No settings changed.
+
+#### Apply the reserve to every scenario
+
+For each affected month, including every rollover until deletion is
+confirmed, sum conservative upper bounds in USD. Separate existing and
+committed subscription costs, unposted usage from other activity, incremental
+trial costs through failed cleanup, and all applicable taxes and fees.
+Count each line once, including late trial usage in the trial subtotal.
+Use the higher exposure if billing and calendar periods differ. Require
+both a **zero incremental trial bill including tax** and a **whole
+subscription total at most $8**. Unknown or stale inputs fail the check.
+
+For normal, frequent cold starts, high traffic and daily quota use above,
+the 744-hour plan subtotal stays $0. Each row therefore totals its own U,
+with usable headroom **$8 − U**. All four headrooms remain unknown.
+With no trial the incremental amount is zero, but existing liabilities
+still need reconciliation. For example, $8 of unrelated all-in charges
+leaves zero room, $8.01 fails, and even $0.01 from the trial fails with
+no other charges.
+
+| Exposure if the app survives the deadline | Evidence required to bound it |
+| --- | --- |
+| Plan and transfer | Keep one F1 worker and verify SKU enforcement. At 165 MB × 31 the modeled 5,115 MB fits within the [first 100 GB per month of internet egress](https://azure.microsoft.com/en-us/pricing/details/bandwidth/) only if that rate applies and sufficient allowance remains. Verify shared usage, metering boundaries, deployment traffic and regional transfers separately. A 403 on app traffic cannot bound those paths. |
+| Storage and recovery | Verify included disk only, including package history, logs and key files. Confirm no separate capacity, transactions, snapshots, restore operations or backup retention after deletion. Database and audit persistence stay disabled. Require a priced maximum for any external recovery dependency. |
+| Certificates and keys | Confirm default hostname TLS and zero additional cost for the required key protection, replacement and recovery. Exclude purchased certificates, vault operations and renewals. Missing custody evidence blocks this assumption. |
+| Logs and monitoring | [Activity log default retention](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log) covers 90 days. Verify no paid export, ingestion, queries, extended retention, probes or notification actions. Check platform defaults and residual destinations after cleanup. |
+| Other liabilities | Obtain the applicable price sheet, commitments, pending usage, tax treatment and maximum rounding or adjustment exposure from billing records. A zero forecast cannot supply those bounds. |
+
+#### Owner checks before reconsideration
+
+1. Refresh the inventory and export or inspect Cost Analysis by subscription,
+   resource, service and meter. Record the UTC coverage cutoff, remaining
+   allowances and maximum unreported amounts privately. Require enforceable
+   exclusions or fixed upper bounds for every row even with no operator
+   response. Azure [custom spending limits](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit#custom-spending-limit)
+   are unavailable.
+2. Propose a separate calendar-month $8 subscription budget for the owner.
+   Request actual alerts at 1.25%, 50%, 80% and 100% ($0.10, $4, $6.40
+   and $8) and forecast at 80%. Verify supported precision, reset, expiry
+   and timestamped delivery without generating spend. [Budget evaluation](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
+   runs daily and cost data typically lags 8–24 hours. Neither can meet
+   the five-minute observation requirement.
+3. Before any separately authorized run, demonstrate timely quota and
+   meter visibility. Repeat checks before delivery, after probes, every
+   five minutes and at shutdown. On any charge, missing reading, unexpected
+   resource or half-quota trigger, withdraw immediately under #523. Begin
+   withdrawal by minute 20 regardless. If deletion is unconfirmed by minute
+   30, escalate to the owner and continue accounting across resets.
+4. Recheck delayed usage daily through settlement and compare the next
+   invoice and subsequent corrections with the baseline. Keep the trial
+   blocked on any discrepancy. Record only redacted results.
+
+Prepared by OpenAI Codex. No resources were provisioned.
+
 ## Linux F1 ingress decision (#518)
 
 **Keep ingress closed.** On 2026-12-30 the maintainer approved Azure Linux F1 deployment.
