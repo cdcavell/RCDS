@@ -3495,6 +3495,92 @@ overrun or discrepancy immediately. Leave incomplete totals unknown.
 
 Prepared by OpenAI Codex.
 
+### Containment rehearsal (#601)
+
+**2026-12-31 · Hold allocation.** For [#595](https://github.com/cdcavell/RCDS/issues/595),
+the maintainer's F1 approval stands. This offline review grants no access.
+The live deletion list is empty. Keep the [#596 scope and clock](#operating-rules-for-restricted-f1-596),
+the $8 whole-subscription monthly target including taxes and fees, $2 outside
+it and $0 incremental trial cost. No public release or paid fallback.
+
+#### Creation contract for review
+
+One West Central US Linux F1 plan and one Linux Code .NET 10 x64 site in
+the existing group. Use the database-free anonymous MVC RCDS-007 profile
+with explicit memory-only keys. Require these values from first visibility
+through retries, timeouts and failed child writes.
+
+| Site or child | Required initial state |
+| --- | --- |
+| Site properties | `publicNetworkAccess=Disabled`, `httpsOnly=true`, exact new plan ID |
+| siteConfig | `ftpsState=Disabled`, empty app and SCM restriction lists, `ipSecurityRestrictionsDefaultAction=Deny`, `scmIpSecurityRestrictionsDefaultAction=Deny`, `scmIpSecurityRestrictionsUseMain=false` |
+| basicPublishingCredentialsPolicies | Both `ftp` and `scm` children have `allow=false` |
+
+Microsoft documents [app access and unmatched rules](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions#site-access)
+and [separate basic publishing policies](https://learn.microsoft.com/en-us/azure/app-service/configure-basic-auth-disable).
+Neither establishes atomic protection through child failure. A successful
+final read cannot exclude earlier exposure. For #519 and #573 require a
+provider guarantee covering every transition before creation. Reject
+create-then-harden and any unknown default.
+
+#### Exclusive access windows
+
+Keep networking disabled while staging a single approved fixed source
+on SCM only. Require independently enforced UTC expiry of both the source
+exception and site-scoped Entra publishing permission, even if the publisher
+disconnects. Expire before T+20. No enforcement mechanism or effective
+permission test has been verified. Keep both windows closed.
+
+Before any future opening, verify app denial and SCM denial from another
+source, then repeat after enabling the restricted endpoint. Permit only the
+reviewed ZIP via [Kudu bearer upload](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip#deploy-a-zip-package).
+Check effective and inherited access for the publisher, including denial of
+configuration changes, credentials retrieval, role assignment and deletion.
+Reject broader access. Disable networking, remove the rule and grant,
+and replay the old session against a harmless protected read previously
+allowed. Require explicit denial and independent rights readback. A timeout
+is inconclusive. Only then consider a separate expiring app-only operator
+source with SCM denied. Never reopen after failed upload or expiry.
+
+#### Independent recovery and evidence
+
+Use the [corrected procedure](#withdrawal-preflight-after-592) and its
+rights matrix. Privately record the publisher, independent recovery operator
+and separate observer, contacts, distinct devices and authentication,
+UTC alarms and acknowledgements before T. Demonstrate recovery without
+publisher or worker access, including inherited denies, locks, both surface
+controls, grant revocation, stop and exact removal rights. No personnel
+record, independent demonstration or observer attestation was available.
+Start T on first creation request even on timeout. Stop immediately on any
+gap, begin withdrawal by T+20 and verify removal by T+30. Escalate failed
+containment immediately while continuing safe actions.
+
+Run `python -m unittest discover -s eng/laboratory -p test_f1_containment.py -v`.
+The [synthetic rehearsal](../eng/laboratory/test_f1_containment.py) assumes
+successful containment for removal cases. It checks settled plan-only
+creation, failed upload, expiry, child failure, unresolved timeout, locks,
+unknown IDs and a late cross-group attachment. Preserve the group, both
+budgets and all baseline assets. Require `deleteEmptyServerFarm=false`
+and a fresh ownership and attachment check before separate plan removal.
+For #523 and #577 these are simulated decisions only. Real denial, race
+exclusion and elapsed cleanup time remain untested.
+
+| Material and copies | Proposed readers and disposal |
+| --- | --- |
+| App output, requests, platform diagnostics and crash files | Operator only. Disable optional capture and exports. Keep counts and status only. Verify platform access and residual copies. |
+| Deployment history, ZIP, extracted files and local staging | Publisher and recovery operator. Remove temporary copies on withdrawal, retain only reviewed digest and outcome. Check service-side history separately. |
+| Memory keys, bearer tokens and session caches | Worker or issuing principal only. No key export, dumps or token transcripts. Stop worker, revoke grants, clear caches and verify denial. |
+| Management activity, billing and observer notes | Authorized administrators, billing owner and observer by duty. Redact identifiers, addresses, headers and payloads before sharing. Keep minimal private evidence through settlement and corrections, then dispose subject to required retention. |
+
+Provider records may outlive removal. Actual readers, retention periods,
+copies and disposal remain unverified. Require independent inventory of
+diagnostic settings, inherited exports, workspaces, storage, monitoring
+and billing before and after the window. No paid sink is permitted and
+absence is unproven. Keep #601 open alongside the unresolved proxy,
+eligibility and billing checks in #597–#600.
+
+Prepared by OpenAI Codex.
+
 ## Continuing hosting decision (#578)
 
 **2026-12-31 · Maintainer decision for continuing hosting**

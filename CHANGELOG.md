@@ -33,6 +33,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added an [offline containment rehearsal](docs/software-laboratory.md#containment-rehearsal-601) for restricted F1 creation, publisher expiry and separate plan removal (#601). Allocation remains blocked. Prepared by OpenAI Codex.
+
 - Added [attended F1 monitoring and monthly cost scenarios](docs/software-laboratory.md#subscription-monitoring-and-owner-checks-600) and recorded the authorized 2027 budget and pending delivery evidence (#600). Prepared with OpenAI Codex.
 
 - Recorded the [West Central US offer and policy check](docs/software-laboratory.md#west-central-us-implementation-check-599), separating visible Free plan count from worker quota. Linux entitlement and inherited policy coverage remain unresolved (#599). Prepared with OpenAI Codex.
