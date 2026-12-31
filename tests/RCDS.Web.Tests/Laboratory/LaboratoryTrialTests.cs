@@ -1,4 +1,5 @@
 ﻿using System.Net;
+using RCDS.Tests.Fixtures;
 using RCDS.Web.Tests.Extensions;
 using RCDS.Web.Tests.Infrastructure;
 
@@ -7,15 +8,48 @@ namespace RCDS.Web.Tests.Laboratory;
 /// <summary>Exercises the optional trial restriction with the MVC test host.</summary>
 public sealed class LaboratoryTrialTests
 {
-    [Fact]
-    public async Task Trial_ExposesOnlyBoundedAnonymousReads()
+    private static ApplicationWebApplicationFactory CreateTrial()
     {
-        using ApplicationWebApplicationFactory factory = new(new Dictionary<string, string?>
+        return new ApplicationWebApplicationFactory(new Dictionary<string, string?>
         {
             ["RCDS:LaboratoryTrial"] = "true",
             ["RCDS:DataAccess:Provider"] = "None",
             ["RCDS:DataAccess:Auditing:Enabled"] = "false"
         });
+    }
+
+    [Fact]
+    public async Task Trial_ReplaysBothClockRecordsAfterInvalidInputAndFreshStartup()
+    {
+        const string route = "/Laboratory/Rcds007";
+        CancellationToken token = TestContext.Current.CancellationToken;
+        for (int start = 0; start < 2; start++)
+        {
+            using var factory = CreateTrial();
+            using HttpClient client = factory.CreateHttpsClient();
+            using var invalid = await client.GetAsync(route + "?reading=17&zero=0&compare=5&clock=1", token);
+            string error = await invalid.Content.ReadAsStringAsync(token);
+            Assert.Contains("outside the supported range", error, StringComparison.Ordinal);
+            Assert.DoesNotContain("id=\"repro\"", error, StringComparison.Ordinal);
+
+            foreach (string id in new[] { "target", "clock-2" })
+            {
+                Rcds007Case fixture = Rcds007Cases.Get(id);
+                using var response = await client.GetAsync(route + fixture.Query, token);
+                Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+                Assert.False(response.Headers.Contains("Set-Cookie"));
+                string html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(token));
+                Assert.DoesNotContain("outside the supported range", html, StringComparison.Ordinal);
+                var match = Assert.Single(Rcds007EndpointTests.RecordPattern().Matches(html));
+                Assert.Equal(fixture.Record, match.Groups["record"].Value.ReplaceLineEndings("\n"));
+            }
+        }
+    }
+
+    [Fact]
+    public async Task Trial_ExposesOnlyBoundedAnonymousReads()
+    {
+        using var factory = CreateTrial();
         using HttpClient client = factory.CreateHttpsClient();
         CancellationToken token = TestContext.Current.CancellationToken;
         foreach (string path in new[] { "/Laboratory/Rcds007", "/css/laboratory.css", "/health/live", "/health/ready" })

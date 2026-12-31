@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Verified the [retained Linux package](docs/software-laboratory.md#restricted-trial-recheck-after-591) and added database-free MVC fixture checks after invalid input across fresh test hosts (#576).
+
 - Recorded the [F1 candidate review](docs/software-laboratory.md#candidate-review-after-production-changes-575) after proxy and certificate changes superseded the earlier package (#575). Prepared by OpenAI Codex.
 
 - Updated the [F1 cost worksheet](docs/software-laboratory.md#monthly-worksheet-after-deployment-approval-574) for the accepted $8 monthly target, shared transfer allowances, invoice-only charges and delayed removal (#574). Prepared by OpenAI Codex.

@@ -210,7 +210,7 @@ public sealed partial class Rcds007EndpointTests(Rcds007EndpointTests.ShippedApp
     private static partial Regex DescriptionPattern();
 
     [GeneratedRegex("<textarea id=\"repro\"[^>]*>\\r?\\n?(?<record>.*?)</textarea>", RegexOptions.Singleline)]
-    private static partial Regex RecordPattern();
+    internal static partial Regex RecordPattern();
 
     private async Task<string> GetBodyAsync(string path)
     {
