@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded the Linux F1 publishing policy sequence, certificate custody limits and log disposal checks. Initial isolation and independent removal remain unverified (#573, #519). Prepared with OpenAI Codex.
+
 - Tested rejection of a changed proxy address or address family on a fresh MVC worker and mapped the remaining Azure trust checks (#572, #518). Prepared with OpenAI Codex.
 
 - Recorded the West Central US F1 quota, policy, lock and operator access checks and the remaining allocation risks (#571, #516). Prepared with OpenAI Codex.
