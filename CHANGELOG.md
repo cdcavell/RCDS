@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Tested rejection of a changed proxy address or address family on a fresh MVC worker and mapped the remaining Azure trust checks (#572, #518). Prepared with OpenAI Codex.
+
 - Recorded the West Central US F1 quota, policy, lock and operator access checks and the remaining allocation risks (#571, #516). Prepared with OpenAI Codex.
 
 - Rechecked Azure billing evidence and applied the $8 monthly limit to failed cleanup and delayed charges. The F1 trial remains blocked (#521). Prepared with OpenAI Codex.

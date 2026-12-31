@@ -1228,6 +1228,60 @@ and exclude paid ingress. The restricted operating window does not
 authorize extra diagnostic traffic. Any service verification requires
 a separately reviewed scope. Prepared with OpenAI Codex.
 
+### Trusted path qualification (#572)
+
+**2026-12-31 · Reject the current ingress proposal.** For [#518](https://github.com/cdcavell/RCDS/issues/518)
+under #570, the path [mapped above](#documented-path-and-required-trust)
+is a proposal. The actual Linux F1 transport peer and hop count remain
+unknown. The [regional selector](#regional-qualification-before-allocation-571)
+cannot establish them. No Azure endpoint was created or contacted for this check.
+
+#### Required before allocation
+
+Obtain a supported platform guarantee for the exact West Central US Linux
+Code F1 path. Record its scope, date, source and restart behavior privately.
+Stop if any row remains unknown.
+
+| Question | Source checked and missing guarantee |
+| --- | --- |
+| Which peer reaches Kestrel? | [Inbound and outbound IP addresses, deployment units](https://learn.microsoft.com/en-us/azure/app-service/overview-inbound-outbound-ips) describes shared virtual addresses. Neither public ingress nor outbound addresses identify the immediate socket peer. Require one documented address and address family stable across restart, recycle and worker replacement. |
+| Can any other sender reach the listener? | [Access restrictions, app access and SCM](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions) describe endpoint controls. Require independent exclusion of direct, local, administrative and alternate paths able to send as that peer. The direct-worker counterexample in the local tests makes this essential. |
+| Who writes the fields? | [Detect HTTPS session](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore) describes forwarding. [End-to-end TLS](https://learn.microsoft.com/en-us/azure/app-service/overview-tls) distinguishes client TLS from the worker connection. Neither source guarantees removal of caller data and generation of exactly one transport-derived pair before MVC. Require that guarantee, including for repeated fields. |
+
+Use the [one-hop profile](#candidate-configuration-for-one-verified-hop)
+without automatic forwarding. Check the socket peer **before** the single
+forwarding pass. The [worker guard](../src/RCDS.Web/Extensions/ForwardedHeadersExtensions.cs)
+requires an exact IP match (403 otherwise), the configured bare DNS Host
+case-insensitively, one lowercase `http` or `https` X-Forwarded-Proto and
+one canonical IPv4 or IPv6 X-Forwarded-For literal, optionally with a source
+port. Reject lists, malformed fields, `Forwarded`, `X-Original-*` and all other
+`X-Forwarded-*` fields with 400. A well-formed false pair from the trusted
+peer is indistinguishable from a real pair. Never learn trust from traffic.
+
+#### Conditional operator verification
+
+Only after separate written authorization, start with both endpoints denied.
+Read back the exact default hostname, [HTTPS Only under General settings](https://learn.microsoft.com/en-us/azure/app-service/configure-common),
+independent denial rules and effective worker settings. Require a reviewed
+private way to compare pre-forwarding peer, family, field counts and
+effective scheme and client. If unavailable, withdraw. Never add a public
+diagnostic route. Only the subsequent approved operator window permits
+application requests. Keep SCM closed during those requests.
+
+| [SingleProxyTests](../tests/RCDS.Web.Tests/SingleProxyTests.cs) evidence | Required operator result |
+| --- | --- |
+| ProductionStillRequiresExplicitTrust, RejectsAutomaticForwarding, UnsafeProfileFailsStartup | Compare effective configuration with the pinned profile before admission. Keep invalid-startup tests offline. |
+| RestrictedEdge_VerifiesTlsRedirectAndClientSeparationAcrossWorkerStarts, RedirectPreservesQueryAndTerminatesAtSecureMvcPage | Use normal certificate chain, validity and hostname checks. Disable automatic redirect following. For the approved clock query, require one HTTP upgrade to the same HTTPS host, path and full query, then 200 with no further redirect or cookie. Record the issuer and status. Local 307 does not predict the platform code. |
+| RateLimitUsesForwardedClientAddress, TrialRejectsCompetingHeadersBeforeChargingClient, RequiresExactlyOneOfEachField | Use two controlled clients with distinct observed egress addresses. Compare A claiming B and a false scheme against clean A and B. Require replacement, never append. A stays in its own bucket across source ports and B remains independent. Local one-permit results are 200, 429, 200. Do not change hosted limits or exhaust quotas to reproduce them. Require equivalent private attribution evidence within the approved request budget. |
+| UnknownPeerCannotAssertHttps, TrialRestart_RejectsPeerDriftBeforeChargingClient | Repeat the approved comparisons after restart and independently after replacement. Local fresh-host cases reject a changed IP and an IPv4-mapped IPv6 representation with empty 403, no redirect or cookie, then allow the original peer once before 429. An ordinary restart alone cannot attest to placement on another worker. |
+
+Preserve only redacted match results, counts, status codes and UTC times.
+Withdraw on mismatch, missing evidence, unexplained redirects or any #523
+stop condition. Return unresolved cases to #518. No paid intermediary,
+broader trust, extra time or public traffic is approved. Keep the $0 trial
+requirement and $8 monthly subscription ceiling including taxes and fees.
+Prepared by OpenAI Codex.
+
 ### Operator checks before admitting traffic
 
 1. Retain the [one-hop settings](#candidate-configuration-for-one-verified-hop) below only if the operator

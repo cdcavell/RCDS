@@ -332,6 +332,40 @@ public sealed class SingleProxyTests
         Assert.Null(response.Headers.Location);
     }
 
+    /// <summary>A replacement worker cannot learn a new peer from its first request.</summary>
+    [Theory]
+    [InlineData("192.0.2.11")]
+    [InlineData("::ffff:192.0.2.10")]
+    public async Task TrialRestart_RejectsPeerDriftBeforeChargingClient(string changedPeer)
+    {
+        Dictionary<string, string?> settings = Profile();
+        settings["RCDS:LaboratoryTrial"] = "true";
+        settings["RCDS:DataAccess:Provider"] = "None";
+        settings["RCDS:DataAccess:Auditing:Enabled"] = "false";
+        settings["RCDS:RateLimiting:GlobalFixedWindow:PermitLimit"] = "1";
+        CancellationToken token = TestContext.Current.CancellationToken;
+
+        using (ApplicationWebApplicationFactory original = new(settings))
+        using (HttpClient first = Client(original))
+        using (HttpResponseMessage baseline = await first.GetAsync(_path, token))
+        {
+            Assert.Equal(HttpStatusCode.OK, baseline.StatusCode);
+        }
+
+        using ApplicationWebApplicationFactory replacement = new(settings);
+        using HttpClient changed = Client(replacement, peer: changedPeer);
+        using HttpClient trusted = Client(replacement);
+        using HttpResponseMessage denied = await changed.GetAsync(_path, token);
+        Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
+        Assert.Null(denied.Headers.Location);
+        Assert.False(denied.Headers.Contains("Set-Cookie"));
+        Assert.Empty(await denied.Content.ReadAsStringAsync(token));
+        using HttpResponseMessage allowed = await trusted.GetAsync(_path, token);
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        using HttpResponseMessage limited = await trusted.GetAsync(_path, token);
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+    }
+
     /// <summary>Reject ambiguous input before redirecting or spending a client permit.</summary>
     [Theory]
     [InlineData("", "https")]
