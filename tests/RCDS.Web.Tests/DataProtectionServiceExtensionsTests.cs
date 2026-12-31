@@ -360,6 +360,38 @@ public sealed class DataProtectionServiceExtensionsTests
         Assert.Contains("encryption certificate", error.Message, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(-30, -1)]
+    [InlineData(1, 30)]
+    public void Trial_RejectsCertificateOutsideValidityPeriod(int startDays, int endDays)
+    {
+        string directory = CreateTemporaryDirectory();
+        try
+        {
+            string password = Guid.NewGuid().ToString("N");
+            string path = CreateKeyEncryptionCertificate(directory, password, startDays, endDays);
+            string ring = Path.Combine(directory, "keys");
+            var settings = new Dictionary<string, string?>
+            {
+                ["RCDS:LaboratoryTrial"] = "true",
+                ["RCDS:DataProtection:KeyRingPath"] = ring,
+                ["RCDS:DataProtection:KeyEncryptionCertificatePath"] = path,
+                ["RCDS:DataProtection:KeyEncryptionCertificatePassword"] = password
+            };
+
+            var error = Assert.Throws<InvalidOperationException>(() =>
+                CreateServiceProvider(directory, "Trial", settings));
+            Assert.Contains("validity period", error.Message, StringComparison.Ordinal);
+            Assert.DoesNotContain(path, error.Message, StringComparison.Ordinal);
+            Assert.DoesNotContain(password, error.Message, StringComparison.Ordinal);
+            Assert.False(Directory.Exists(ring));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     private static ServiceProvider CreateServiceProvider(
         string contentRootPath,
         string applicationName,
@@ -386,7 +418,8 @@ public sealed class DataProtectionServiceExtensionsTests
         return services.BuildServiceProvider(validateScopes: true);
     }
 
-    private static string CreateKeyEncryptionCertificate(string directory, string password)
+    private static string CreateKeyEncryptionCertificate(
+        string directory, string password, int startDays = -1, int endDays = 30)
     {
         using var rsa = RSA.Create(2048);
         CertificateRequest request = new(
@@ -396,8 +429,8 @@ public sealed class DataProtectionServiceExtensionsTests
             RSASignaturePadding.Pkcs1);
 
         using X509Certificate2 certificate = request.CreateSelfSigned(
-            DateTimeOffset.UtcNow.AddDays(-1),
-            DateTimeOffset.UtcNow.AddDays(30));
+            DateTimeOffset.UtcNow.AddDays(startDays),
+            DateTimeOffset.UtcNow.AddDays(endDays));
 
         string certificatePath = Path.Combine(directory, "data-protection-test.pfx");
         File.WriteAllBytes(certificatePath, certificate.Export(X509ContentType.Pfx, password));

@@ -1957,6 +1957,48 @@ or inability to meet the $0 trial requirement and $8 monthly subscription
 ceiling including taxes and fees keep the trial blocked. Preserve the $2
 reserve. Prepared by OpenAI Codex.
 
+#### Isolation and key custody after approval (#573)
+
+**2026-12-31 · [#519](https://github.com/cdcavell/RCDS/issues/519) remains open.**
+The [deployment approval](#continuing-hosting-decision-578) accepts uncertainty
+around the USD 8 monthly target including taxes and fees. Preserve the separate
+USD 2 reserve and zero incremental trial cost. No provision, grant, upload
+or probe was performed. The following checks supplement the
+[earlier evidence inventory](#f1-isolation-and-custody-qualification-573).
+
+| Boundary | Finding and required evidence |
+| --- | --- |
+| First site operation | **Unknown.** The [deployment credentials guide](https://learn.microsoft.com/en-us/azure/app-service/deploy-configure-credentials#basic-authentication-requirement) distinguishes a disabled authentication method from the existence of app credentials. Require a provider guarantee covering the interval before the FTP and SCM child policies complete, including failed writes. Public networking and FTP must start disabled, HTTPS Only enabled, and both rule sets independently deny by default without exceptions. Later snapshots cannot establish this ordering. |
+| Publisher | **Reject Website Contributor for delivery.** Its [Actions table](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/web-and-mobile#website-contributor) includes `Microsoft.Web/sites/*`. Site scope alone still permits management of the target. Require a reviewed temporary Entra publishing grant without rule changes, credential retrieval, role management or deletion rights. Check inherited rights as well. No such grant or enforced expiry was verified. |
+| Withdrawal | **Unknown.** Before allocation the independent operator must demonstrate an authenticated management path with the publisher unavailable. Check both rule sets, network disable, grant revocation, worker stop and deletion of site and plan separately. Record effective rights and blocking conditions privately under [#577](#withdrawal-review-577). A site grant alone cannot establish plan removal rights. |
+| Key custody | **Fail integrated certificate upload.** The [certificate prerequisites](https://learn.microsoft.com/en-us/azure/app-service/configure-ssl-certificate#prerequisites) exclude Free. **Unknown** for a separate protected file path. Require custodian evidence that the publisher cannot replace code to extract secrets. Filesystem permissions alone cannot isolate a secret from code running as its authorized reader. Reject any separately billed dependency. |
+
+**Trial startup correction.** The [loader](../src/RCDS.Web/Extensions/DataProtectionServiceExtensions.cs)
+previously accepted both expired and future-dated private certificates.
+[Two regression cases](../tests/RCDS.Web.Tests/DataProtectionServiceExtensionsTests.cs)
+reproduced this locally. Trial registration now checks the UTC validity
+window before use, disposes a rejected certificate and reports neither
+path nor password. This check runs at startup only. It does not establish
+chain trust, revocation status or renewal during operation. The certificate
+custodian must schedule replacement before expiry and the recovery operator
+must repeat the [cutover checks](#offline-certificate-replacement-and-recovery)
+after worker replacement with current revocations and independent backups.
+
+**Conditional readbacks.** Only after the prerequisites above, follow the
+temporary delivery sequence in the earlier review. Linux network changes
+[restart the app](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions#app-access).
+At every transition verify the effective app and SCM defaults and exceptions
+again after restart. End publisher access by minute 20 at the latest.
+Require denial with the previous session before operator admission.
+Check the database-free profile and absence of audit tables. Account for
+[automatic deployment logs](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs#overview-of-logging-types)
+even when app logging is off. Reconcile each log class above with its
+reader list, redacted sample, retention and verified disposal or approved
+residual retention. Withdraw immediately on drift, evidence loss or
+unexpected access. Keep raw evidence private.
+
+Prepared by OpenAI Codex.
+
 #### Offline certificate replacement and recovery
 
 [DataProtectionServiceExtensionsTests](../tests/RCDS.Web.Tests/DataProtectionServiceExtensionsTests.cs)

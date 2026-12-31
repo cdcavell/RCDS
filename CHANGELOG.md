@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Required a currently valid key encryption certificate at Laboratory trial startup and updated the [F1 isolation and custody review](docs/software-laboratory.md#isolation-and-key-custody-after-approval-573) (#573). Prepared by OpenAI Codex.
+
 - Tightened [single-proxy startup checks](docs/software-laboratory.md#trusted-peer-review-after-deployment-approval-572) and recorded the remaining Azure ingress questions (#572). Prepared by OpenAI Codex.
 
 - Updated the [West Central US F1 evidence](docs/software-laboratory.md#regional-evidence-after-deployment-approval-571) and documented read-only checks for inherited policy and Linux availability (#571). Prepared by OpenAI Codex.

@@ -67,7 +67,8 @@ public static class DataProtectionServiceExtensions
         string? configuredCertificatePath = section[nameof(ApplicationDataProtectionOptions.KeyEncryptionCertificatePath)];
         string? configuredCertificatePassword = section[nameof(ApplicationDataProtectionOptions.KeyEncryptionCertificatePassword)];
 
-        if (configuration.GetValue<bool>("RCDS:LaboratoryTrial") &&
+        bool isTrial = configuration.GetValue<bool>("RCDS:LaboratoryTrial");
+        if (isTrial &&
             (string.IsNullOrWhiteSpace(configuredCertificatePath) || !Path.IsPathFullyQualified(configuredCertificatePath) ||
              !Path.IsPathFullyQualified(configuredKeyRingPath)))
         {
@@ -80,6 +81,18 @@ public static class DataProtectionServiceExtensions
                 configuredCertificatePath.Trim(),
                 configuredCertificatePassword,
                 environment.ContentRootPath);
+
+            if (isTrial)
+            {
+                DateTime now = DateTime.UtcNow;
+                if (now < keyEncryptionCertificate.NotBefore.ToUniversalTime() ||
+                    now > keyEncryptionCertificate.NotAfter.ToUniversalTime())
+                {
+                    keyEncryptionCertificate.Dispose();
+                    throw new InvalidOperationException(
+                        "The Laboratory trial key encryption certificate is outside its validity period.");
+                }
+            }
 
             // ProtectKeysWithCertificate encrypts new keys. UnprotectKeysWithAnyCertificate supplies the same
             // certificate for decryption, which is required on Linux and macOS where the framework cannot resolve it
