@@ -2523,6 +2523,95 @@ before closing #515 as a decision record. Preserve unknowns and failed
 gates in the disposition even if the assessment closes. Prepared by
 OpenAI Codex.
 
+## Trial readiness review (#575)
+
+**2026-12-31 · Configuration approved. Allocation blocked.** The maintainer
+responded in writing, “I approve and authorize configuration”. This applies
+to the proposed configuration below. The readiness assessment under
+[#570](https://github.com/cdcavell/RCDS/issues/570) remains a no-go under the
+[#575 stop rule](https://github.com/cdcavell/RCDS/issues/575). The maintainer
+requested review and merge before #576. Neither the response nor a merge
+waives prerequisites or starts a trial window. The [#524 record](#hosting-reconsideration-524)
+remains historical. No resources, grants, traffic or spending were initiated.
+
+Scope is one West Central US Linux Code .NET 10 x64 Free F1 worker and
+one app in the existing laboratory group. Use the pinned framework-dependent
+package, default hostname and operator-only, database-free RCDS-007 profile.
+Keep the local MVC Laboratory intact. Require $0 incremental trial cost,
+a whole-subscription maximum of $8 per month including taxes and fees,
+and the separate $2 reserve. No paid fallback or public access.
+
+### Evidence required before allocation
+
+Reviewed through [28e45d6](https://github.com/cdcavell/RCDS/commit/28e45d63e76d3dd6d5c183a41f58f69270f45dbc).
+Pass covers only the specified check. Fail and unknown both block launch.
+
+| Owner and evidence | Pass | Fail or unknown |
+| --- | --- | --- |
+| Subscription owner · [#571](#regional-qualification-before-allocation-571) | Registered provider, combined offer listing, 0 of 30 reported F1 VMs and inherited Owner access. | **Unknown** ancestor coverage, forced extras and independent removal rights. **Fail** paid default. |
+| Application maintainer · [#572](#trusted-path-qualification-572) | Local forwarding, redirect, client separation and peer drift tests. | **Unknown** exclusive stable peer and replacement of caller headers. Reject ambiguous ingress. |
+| Security and recovery owners · [#573](#f1-isolation-and-custody-qualification-573) | Local encrypted ring recovery and revocation. | **Fail** integrated certificate option on F1. **Unknown** private delivery, persistent custody, log disposal and denial of app and SCM from creation. |
+| Billing owner · [#574](#monthly-cost-qualification-574) | Worksheet and reported zero baseline. | **Fail** five-minute visibility with existing evidence. **Unknown** invoice access, alert delivery, maximum bill and margin through failed cleanup. |
+| Release operator · [#520](#watcher-and-rollback-follow-up-520) and [#522](#corrected-candidate-rehearsal-522) | Prior Linux rehearsal and matching source and report records. | **Unknown** retained bytes and effective settings. The private archive was unavailable for this review. |
+| Withdrawal operator and observer · [#523](#operator-only-withdrawal-rehearsal-523) | Offline inventory decisions repeated below. | **Fail** operational readiness. Independent access, staffing and the timed change record remain unconfirmed. |
+
+### Candidate comparison
+
+The source bundle HEAD matches the [pinned commit](https://github.com/cdcavell/RCDS/commit/787e740188702fe8e44ec43903caa311c5779ace).
+The corrected harness SHA-256 matched #522. The 03:19:27 UTC report
+agrees with [the recorded digests](#corrected-candidate-rehearsal-522)
+for the 138-file manifest (143,381,718 bytes), DLL and ZIP. Expected ZIP
+SHA-256 is `87ec5d6901eebf244eeaac78592078f53b02e5c2abed170db56b5b4f448b2a78`.
+The report lists SDK 10.0.405 and .NET and ASP.NET Core 10.0.16 on Linux
+x64. The harness used Production, synthetic host and proxy values, trial
+enabled, provider None, auditing disabled and no application database
+connection for the restricted run. Never reuse synthetic trust settings.
+
+Since that source revision, the diff through the reviewed baseline covers
+documentation, bibliography, changelog and two web test files. Production
+source and build inputs are unchanged. The additional proxy and certificate
+tests require Linux confirmation. The maintainer confirmed archive
+unavailability for this review. Loss is unconfirmed. No ZIP was rehashed,
+rebuilt or substituted and no new Linux run is claimed.
+
+Before reconsideration, privately hash the original bytes, compare the
+sorted relative paths and file hashes, DLL, runtime and sanitized effective
+settings, then repeat affected tests. If lost, changed or rebuilt, pin a
+new candidate and repeat the full locked Linux Release suite, default and
+polling watcher comparison, startup and rollback measurements, 31-route
+local parity, restricted fixtures, denial, health, restart and recovery
+checks. Keep failures and distinguish local parity from restricted access.
+
+### Withdrawal rehearsal and disposition
+
+An in-memory replay of [the eight inventory cases](#mock-inventory-and-incident-decisions)
+preserved the group and baseline resource every time. Missing denial
+prevented creation. Partial creation removed only the empty plan. Bad
+package, late charge and stale readings removed app then empty plan.
+An unexpected attachment preserved the plan, a lock preserved both
+resources and an unknown resource survived cleanup. Escalate residuals
+and delayed charges even when the trial inventory is empty.
+
+The checklist is available but cannot be activated. The private record
+still needs named primary and independent alternate operators, a separate
+observer, verified emergency contacts, UTC start and expiry, exact planned
+IDs, a fresh protected inventory and demonstrated independent denial,
+revocation, stop and deletion authority surviving publisher loss and expiry.
+Rehearse with those people before approval. Time from the first creation
+request includes partial failure. Deny both hosts, revoke grants and stop
+on any #523 trigger. Start removal by minute 20 and verify absence by
+minute 30. Escalate immediately on failure and reconcile through settlement.
+
+Only placement and runtime readback, confirmation of pre-established
+denial on the closed site, and resulting inventory require initial allocation.
+Operator probes, restart checks and actual withdrawal require their own
+authorized stages. Never discover isolation or trust by opening traffic.
+Withhold #576. Record the blocked outcome for final disposition under
+#578 unless the missing evidence is supplied and a new scoped, expiring
+trial decision covers the verified artifact and cleanup authority.
+
+Prepared by OpenAI Codex from the maintainer response and redacted evidence.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
