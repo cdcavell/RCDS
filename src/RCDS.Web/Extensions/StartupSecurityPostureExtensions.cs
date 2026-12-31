@@ -116,7 +116,10 @@ public static class StartupSecurityPostureExtensions
         if (!environment.IsDevelopment())
         {
             LogHostFilteringPosture(logger, configuration);
-            LogDataProtectionPosture(logger, configuration);
+            if (!configuration.GetValue<bool>(ApplicationDataProtectionOptions.SectionName + ":EphemeralTrial"))
+            {
+                LogDataProtectionPosture(logger, configuration);
+            }
         }
     }
 

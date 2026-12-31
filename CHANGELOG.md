@@ -33,6 +33,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added [memory-only Data Protection](docs/software-laboratory.md#anonymous-trial-key-lifecycle-598) for the explicit anonymous database-free RCDS-007 trial. Restart invalidates previous payloads. Persistent profiles retain existing certificate checks (#598). Prepared with OpenAI Codex.
+
 - Added an opt-in [restricted ingress guard](docs/software-laboratory.md#restricted-ingress-implementation-597) for matching host and global rate limits. Strict forwarding rejects unspecified client addresses. F1 peer guarantees remain unverified (#597). Prepared with OpenAI Codex.
 
 - Reconciled the [F1 hosting decision after #593](docs/software-laboratory.md#corrective-review-after-593) with the verified replacement package and outstanding Azure checks (#578). Prepared by OpenAI Codex.

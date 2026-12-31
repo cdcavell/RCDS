@@ -15,6 +15,9 @@ public sealed class ApplicationDataProtectionOptions
     /// </summary>
     public string ApplicationName { get; set; } = "RCDS.Web";
 
+    /// <summary>Use worker-local keys only for the anonymous, database-free trial.</summary>
+    public bool EphemeralTrial { get; set; }
+
     /// <summary>
     /// Gets or sets the persistent key-ring directory. Relative paths are resolved from the content root.
     /// </summary>

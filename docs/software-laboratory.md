@@ -1856,7 +1856,63 @@ The gate compares the parsed path before static files, redirects and authenticat
 
 The clock validates fields and rejects duplicate or out-of-range readings before evaluation. Validation can echo encoded input. Never enter secrets or personal data in URLs, browser history or reproduction records. No unsafe verbs are admitted. Global MVC antiforgery validation remains in place for local unsafe actions. Existing authentication and fallback authorization stay registered. Production auth cookies use Secure, HttpOnly and SameSite Lax. Use a dedicated origin and fresh client without credentials. The trial needs no sign-in or cookie issuance.
 
+### Anonymous trial key lifecycle (#598)
+
+**2026-12-31 UTC · Maintainer-approved option for the restricted trial.**
+Only this profile may replace the persistent ring and its encryption
+certificate with [worker-local Data Protection](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/implementation/key-storage-ephemeral?view=aspnetcore-10.0).
+This exception supersedes the ring and PFX steps below for this option
+alone. HTTPS, platform certificate validation, #597 ingress requirements,
+isolation, withdrawal and the [#596 operating rules](#operating-rules-for-restricted-f1-596)
+remain in force. No paid key service or trial charge is authorized.
+
+| Consumer | Restricted behavior and restart impact |
+| --- | --- |
+| RCDS-007 MVC | The GET form sends bounded query inputs. Both the result and validation errors render in the request. Recompute after restart. No session, TempData handoff or protected result is required. |
+| Antiforgery | The global MVC filter remains. The GET form needs no token. The trial rejects POST before MVC. |
+| Authentication and cookies | Cookie ticket services remain registered. Authentication is off, sign-in and callbacks are denied and the four reads need no identity. A new worker cannot decrypt an old ticket. Never restore that ticket or reissue it on failure. |
+| CSS, live and ready checks | Static content and health responses need no client state. Database and auditing are disabled. No EF context, migration or audit table is needed. |
+| Middleware and denials | The trial skips application request logging and telemetry export. The route guard rejects other paths and methods before authentication. Forwarding, security headers and in-process limits require no persisted Data Protection payload. Restart can reset rate counters. Keep independent quota monitoring. |
+
+Set these values together before startup. The final line assigns an
+**empty string** to override the shipped directory. Remove both
+`KeyEncryptionCertificatePath` and `KeyEncryptionCertificatePassword`
+from every source. Do not mount a ring or provision a PFX.
+
+```text
+RCDS__LaboratoryTrial=true
+RCDS__DataAccess__Provider=None
+RCDS__DataAccess__Auditing__Enabled=false
+RCDS__Authentication__Enabled=false
+RCDS__Authorization__RequireAuthenticatedUserByDefault=false
+RCDS__DataProtection__EphemeralTrial=true
+RCDS__DataProtection__KeyRingPath=
+```
+
+Every fresh provider invalidates previous payloads. Discard the worker
+on failure and restart with reviewed settings. There is no key backup,
+rotation file or revocation archive to restore. If a host drops the empty
+override, startup must fail. Never fall back to plaintext persistence.
+Reassess before adding any write, login, session or cross-worker payload.
+
+The [worker test](../tests/RCDS.Web.Tests/Laboratory/AnonymousWorkerTests.cs)
+checks the actual provider and missing EF context on two local starts,
+including stale credentials, validation recovery, cookies and denied routes.
+[Service tests](../tests/RCDS.Web.Tests/DataProtectionServiceExtensionsTests.cs)
+check mixed settings, empty temporary storage after protection and the
+existing certificate lifecycle. These local checks cannot establish F1
+behavior. During a separately qualified run verify effective settings,
+no key or database files, no unexpected cookies or sensitive logs, and
+repeat the reads after replacement. Withdraw on drift. Keep #519 and
+#573 open for the remaining platform and isolation checks under #595.
+
+Prepared by OpenAI Codex.
+
 ### Key custody and rotation
+
+The following instructions apply to the persistent profile. For the
+[anonymous memory-only trial](#anonymous-trial-key-lifecycle-598) omit
+the persistent ring and its certificate.
 
 The warning about missing XML encryption means file persistence alone can leave key material readable. The trial requires absolute `RCDS__DataProtection__KeyRingPath` and `RCDS__DataProtection__KeyEncryptionCertificatePath` settings. Use a fresh application name and ring outside content and web roots on durable private storage. Provision a private-key PFX separately with `RCDS__DataProtection__KeyEncryptionCertificatePassword` supplied through protected configuration. Never commit, print or publish credentials. Permit the worker to read the certificate and read/write only its ring, with no public or other tenant access. Verify permissions, certificate validity, encrypted XML, backup protection and decryption after restart. Reject plaintext rings. Enabling protection does not rewrite old keys.
 

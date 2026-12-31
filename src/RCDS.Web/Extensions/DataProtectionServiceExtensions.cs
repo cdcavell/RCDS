@@ -1,11 +1,13 @@
 using System.Security.Cryptography.X509Certificates;
+using System.Xml.Linq;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.Repositories;
 using RCDS.Web.Options;
 
 namespace RCDS.Web.Extensions;
 
 /// <summary>
-/// Provides extension methods for configuring the persistent ASP.NET Core Data Protection key ring.
+/// Configures ASP.NET Core Data Protection with persistent keys by default.
 /// </summary>
 public static class DataProtectionServiceExtensions
 {
@@ -13,7 +15,7 @@ public static class DataProtectionServiceExtensions
         "RCDS:DataProtection:KeyEncryptionCertificatePassword requires KeyEncryptionCertificatePath.";
 
     /// <summary>
-    /// Registers Data Protection with a stable application discriminator and persistent filesystem key ring.
+    /// Registers Data Protection with a persistent ring or the explicit anonymous trial provider.
     /// </summary>
     /// <param name="services">The service collection to configure.</param>
     /// <param name="configuration">The application configuration source.</param>
@@ -37,7 +39,7 @@ public static class DataProtectionServiceExtensions
                 options => !string.IsNullOrWhiteSpace(options.ApplicationName),
                 "RCDS:DataProtection:ApplicationName is required.")
             .Validate(
-                options => !string.IsNullOrWhiteSpace(options.KeyRingPath),
+                options => options.EphemeralTrial || !string.IsNullOrWhiteSpace(options.KeyRingPath),
                 "RCDS:DataProtection:KeyRingPath is required.")
             .Validate(
                 options => string.IsNullOrEmpty(options.KeyEncryptionCertificatePassword) ||
@@ -51,6 +53,27 @@ public static class DataProtectionServiceExtensions
             section[nameof(ApplicationDataProtectionOptions.ApplicationName)],
             defaults.ApplicationName,
             $"{ApplicationDataProtectionOptions.SectionName}:ApplicationName");
+        if (section.GetValue<bool>(nameof(ApplicationDataProtectionOptions.EphemeralTrial)))
+        {
+            if (!DataAccessServiceExtensions.HasDatabaseFreeTrialSettings(configuration) ||
+                configuration.GetValue<bool?>("RCDS:Authentication:Enabled") != false ||
+                configuration.GetValue<bool?>("RCDS:Authorization:RequireAuthenticatedUserByDefault") != false ||
+                section[nameof(ApplicationDataProtectionOptions.KeyRingPath)] != string.Empty ||
+                !string.IsNullOrEmpty(section[nameof(ApplicationDataProtectionOptions.KeyEncryptionCertificatePath)]) ||
+                !string.IsNullOrEmpty(section[nameof(ApplicationDataProtectionOptions.KeyEncryptionCertificatePassword)]))
+            {
+                throw new InvalidOperationException(
+                    "EphemeralTrial requires the anonymous database-free Laboratory trial, an empty KeyRingPath and no certificate settings.");
+            }
+
+            // The framework also warms up the key ring independently of IDataProtectionProvider.
+            services.AddDataProtection()
+                .SetApplicationName(applicationName)
+                .UseEphemeralDataProtectionProvider()
+                .AddKeyManagementOptions(options => options.XmlRepository = new TrialMemoryRepository());
+            return services;
+        }
+
         string configuredKeyRingPath = ResolveRequiredSetting(
             section[nameof(ApplicationDataProtectionOptions.KeyRingPath)],
             defaults.KeyRingPath,
@@ -103,6 +126,17 @@ public static class DataProtectionServiceExtensions
         }
 
         return services;
+    }
+
+    private sealed class TrialMemoryRepository : IXmlRepository
+    {
+        private readonly System.Collections.Concurrent.ConcurrentQueue<XElement> _entries = new();
+
+        public IReadOnlyCollection<XElement> GetAllElements() =>
+            _entries.Select(static entry => new XElement(entry)).ToArray();
+
+        public void StoreElement(XElement element, string friendlyName) =>
+            _entries.Enqueue(new XElement(element));
     }
 
     private static string ResolveRequiredSetting(
