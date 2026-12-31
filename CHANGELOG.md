@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded [F1 deployment approval](docs/software-laboratory.md#continuing-hosting-decision-578), acceptance of the uncertain tax-inclusive monthly cost, outstanding controls and deferred hosted checks (#578). Prepared by OpenAI Codex.
+
 - Recorded why [withdrawal and trial billing reconciliation](docs/software-laboratory.md#withdrawal-review-577) did not apply after the preflight stop and what must be ready before deployment (#577). Prepared by OpenAI Codex.
 
 - Recorded the #576 preflight stop before Azure creation, the restricted MVC test result and the hosted checks that remain untested. Prepared with OpenAI Codex.
