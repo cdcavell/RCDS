@@ -763,7 +763,7 @@ is authorized by these findings.
 
 | Decision for the restricted app | Status | Basis and remaining evidence |
 | --- | --- | --- |
-| Linux F1 in West Central US | Unknown | The recorded 0 of 30 F1 VMs is a general quota observation. No authenticated CLI context was available for a new Linux listing. Repeat the read-only checks below, including effective policy and offer restrictions. |
+| West Central US F1 VM quota | Maintainer verified | On 2026-12-30 the maintainer reconfirmed 0 used of 30, leaving 30 reported units. This meets the numerical requirement for one worker. Linux eligibility, allocation and the exact runtime combination remain unverified. |
 | Regional .NET 10 x64 Code deployment and HTTPS | Unknown | Published platform support below covers separate features. Confirm their combination on the selected offer and record the actual managed patch during an authorized trial. |
 | Database service and backup cost | Excluded | No database resource, account writes, audit tables or database backup jobs in this profile. Any additional service requires a fresh decision. |
 | All other hosting costs | Unknown | Bound the plan, outbound traffic, key and certificate custody, logs, diagnostics, deployment storage and taxes together in #521. Carry missing evidence to #524. |
@@ -824,12 +824,12 @@ meter review before relying on affordability. Defer if the bound is missing or r
 
 ### Minimum next decision
 
-1. The subscription owner should confirm West Central US policy and offer details. The separate
+1. The maintainer reconfirmed the regional quota. Verify Linux eligibility, effective policy and offer details for the exact configuration before provisioning. The separate
    [provider registration](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types)
    approval is fulfilled. It grants no permission to provision, change policy, increase quotas or spend.
 2. With existing authorized access, compare the [Linux F1 locations](https://learn.microsoft.com/en-us/cli/azure/appservice?view=azure-cli-latest#az-appservice-list-locations)
    and [Linux runtime catalog](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore).
-   The following are pending read-only checks in the verified RCDS context.
+   Use these read-only checks in the verified RCDS context to reproduce the catalog evidence.
 
    ```sh
    az appservice list-locations --sku F1 --linux-workers-enabled
