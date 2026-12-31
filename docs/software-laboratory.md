@@ -1082,6 +1082,41 @@ by test route. Redirect following and system proxies are disabled. No external T
 | Published Release, Production settings on Windows loopback | With the database-free trial and one synthetic peer, Forwarded, X-Original-Proto and X-Forwarded-Port each returned 400. Both health probes, CSS and both clock fixtures returned 200 with the expected clock values. The index, login and audit integrity returned empty 404s. This used simulated HTTPS and a temporary key protection certificate. |
 | Additional TestServer controls | Secure and HttpOnly host cookie, HSTS, client separation and same-client port changes passed. Unsafe profiles and unconfigured Production trust still failed startup. |
 
+### TLS and isolation recheck after #566
+
+**2026-12-31 · Keep Azure ingress closed.** The approved regional
+configuration establishes a selectable offer. It supplies no worker
+identity. Rechecking Microsoft's [Detect HTTPS session](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore)
+and [end-to-end TLS](https://learn.microsoft.com/en-us/azure/app-service/overview-tls)
+guidance confirmed the distinction between the client connection and
+the worker connection. Neither establishes exclusive access from a
+stable peer or replacement of untrusted inputs for this subscription.
+The [#524 decision](#hosting-reconsideration-524) remains in force.
+
+The new `RestrictedEdge_VerifiesTlsRedirectAndClientSeparationAcrossWorkerStarts`
+test uses two successive fresh pairs of Kestrel edge and database-free
+MVC worker. It connects only to ephemeral IPv4 loopback listeners. The
+browser follows the asserted redirect explicitly, with certificate trust
+limited to the test client. The edge derives the scheme from the transport,
+assigns synthetic client addresses and sends a new header pair on a fixed
+HTTP request to the worker. No public DNS lookup, installed trust anchor,
+production override or Azure request is required. On Windows, the Release
+build passed with warnings as errors. All 2,126 .NET tests passed and
+all 42 SingleProxyTests cases passed again in isolation, with zero skips.
+
+| Question | Local observation | Evidence still required before admission |
+| --- | --- | --- |
+| Who controls the scheme? | A caller asserting HTTPS over HTTP received one 307 with the canonical authority and full query. Negotiated TLS returned 200 without a further redirect. | Verify the platform certificate, HTTPS Only, redirect issuer and actual scheme at the worker. |
+| Who controls the client? | Client A claimed B's address. Removing the claim still gave A a 429 after one successful request. B independently got 200. | Establish that the edge replaces caller metadata and supplies exactly one trusted pair for two controlled callers. |
+| Does trust survive replacement? | Both fresh pairs produced the same sequence using configured loopback trust. | Obtain the supported peer identity and path guarantee first. Compare pre-middleware peer, address family, field counts and outcomes before and after authorized restart and worker replacement. |
+| Can another sender impersonate the edge? | The separate direct-worker counterexample above still succeeds from the trusted socket address. | Require independent exclusion of all alternate paths. No header-only test or observed IP proves exclusivity. |
+
+Treat missing proof as a stop. If the provider cannot establish this
+boundary, return the design for review. Preserve the peer check
+and exclude paid ingress. The restricted operating window does not
+authorize extra diagnostic traffic. Any service verification requires
+a separately reviewed scope. Prepared with OpenAI Codex.
+
 ### Operator checks before admitting traffic
 
 1. Retain the [one-hop settings](#candidate-configuration-for-one-verified-hop) below only if the operator

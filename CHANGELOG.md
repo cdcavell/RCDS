@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added loopback TLS, redirect and client separation checks across fresh restricted MVC worker starts (#518). Azure ingress remains deferred. Prepared with OpenAI Codex.
+
 - Revised the operator-only F1 runbook and recorded eight mock withdrawal cases (#523). Live use remains deferred. Prepared with OpenAI Codex.
 
 - Recorded the #522 local rehearsal against the #422 route inventory and prior Linux evidence. Prepared with OpenAI Codex.
