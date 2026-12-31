@@ -32,12 +32,13 @@ public static class ForwardedHeadersExtensions
                  settings.Enabled && settings.RequireExplicitProxyTrust &&
                  settings.ClearKnownNetworksAndProxies && settings.KnownNetworks.Length == 0 &&
                  settings.KnownProxies.Length == 1 && settings.ForwardLimit == 1 &&
+                 IsExplicitPeer(settings.KnownProxies[0]) &&
                  settings.RequireHeaderSymmetry &&
                  BuildForwardedHeaders(settings.Headers) ==
                     (ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto) &&
                  !configuration.GetValue<bool>("FORWARDEDHEADERS_ENABLED") &&
                  !configuration.GetValue<bool>("ASPNETCORE_FORWARDEDHEADERS_ENABLED")),
-                "SingleProxyHost requires one explicit proxy, symmetric For and Proto only, strict trust, " +
+                "SingleProxyHost requires one canonical, unscoped, non-unspecified proxy IP, symmetric For and Proto only, strict trust, " +
                 "cleared defaults, no networks, one hop and no automatic forwarding.")
             .Validate(
                 options => options.ForwardLimit is null or > 0,
@@ -161,6 +162,19 @@ public static class ForwardedHeadersExtensions
         });
 
         return app.UseForwardedHeaders();
+    }
+
+    private static bool IsExplicitPeer(string value)
+    {
+        // Do not silently reinterpret shorthand or a machine-local interface scope.
+        if (!IPAddress.TryParse(value, out IPAddress? peer) || value.Contains('%') ||
+            !value.Equals(peer.ToString(), StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        IPAddress address = peer.IsIPv4MappedToIPv6 ? peer.MapToIPv4() : peer;
+        return !address.Equals(IPAddress.Any) && !address.Equals(IPAddress.IPv6Any);
     }
 
     private static bool IsSingleClient(string value)
