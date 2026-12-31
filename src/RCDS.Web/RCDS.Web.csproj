@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <UserSecretsId>rcds-web-development</UserSecretsId>
+    <DefineConstants Condition="'$(PublicLaboratory)' == 'true'">$(DefineConstants);PUBLIC_LABORATORY</DefineConstants>
     <DefaultItemExcludes>$(DefaultItemExcludes);**/DataProtection-Keys/**;**/Logs/**;**/*.db*;**/*.sqlite*;**/*.log;**/*.pfx;**/*.p12;**/*.pem;**/key-*.xml</DefaultItemExcludes>
   </PropertyGroup>
   

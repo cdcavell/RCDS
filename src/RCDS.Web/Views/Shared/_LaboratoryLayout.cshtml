@@ -105,9 +105,12 @@
                             <li><a href="~/Laboratory#rcds-011-planning">RCDS-011 planning</a></li>
                             <li><a href="~/Laboratory#rcds-012-planning">RCDS-012 planning</a></li>
                             <li><a href="~/Laboratory#rcds-013-planning">RCDS-013 planning</a></li>
+                            @if (!RCDS.Web.Extensions.PublicLaboratory.Enabled)
+                            {
                             <li><a href="~/Laboratory/Rcds013" aria-current="@CurrentPage("Rcds013")">RCDS-013 explorer</a></li>
                             <li><a href="~/Laboratory/Rcds013/Realization" aria-current="@CurrentPage("RealizationStep")">RCDS-013: one outcome</a></li>
                             <li><a href="~/Laboratory/Rcds013/History" aria-current="@CurrentPage("RealizationSequence")">RCDS-013: several outcomes</a></li>
+                            }
                             <li><a href="~/Laboratory#rcds-013-expansion-planning">RCDS-013 expansion planning</a></li>
                             <li><a href="~/Laboratory#rcds-014-closeout">RCDS-014 retired closeout</a></li>
                             <li><a href="~/Laboratory#rcds-015-closeout">RCDS-015 retired closeout</a></li>

@@ -39,6 +39,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Added the [public Azure Laboratory package](docs/software-laboratory.md#public-azure-laboratory) for RCDS-001 through RCDS-007, with an isolated publish command and loopback smoke checks. Ordinary MVC and restricted builds retain their existing routes. Prepared with OpenAI Codex.
+
 - Extended the [F1 containment rehearsal](docs/software-laboratory.md#recovery-and-isolation-recheck-601) to reject unsafe intermediate settings and require separate deletion policy evidence for the app and plan. Recorded confirmed participants and the read-only logging inventory (#601). Prepared with OpenAI Codex.
 
 - Rechecked [F1 billing evidence](docs/software-laboratory.md#billing-readback-after-615) and corrected the local monitor to signal modeled cost risks by exit status and withhold actual margins on stale or unverified coverage (#600). Prepared with OpenAI Codex.
