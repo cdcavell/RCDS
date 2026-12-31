@@ -1,4 +1,7 @@
 using System.Net;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -93,6 +96,109 @@ public sealed class SingleProxyTests
         using var accepted = await upstream.SendAsync(bypass, token);
         Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
     }
+
+    /// <summary>Terminate real TLS locally and replay the same checks with a fresh restricted worker.</summary>
+    [Fact]
+    public async Task RestrictedEdge_VerifiesTlsRedirectAndClientSeparationAcrossWorkerStarts()
+    {
+        var token = TestContext.Current.CancellationToken;
+        using var key = RSA.Create(2048);
+        var request = new CertificateRequest("CN=lab.example", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+        var names = new SubjectAlternativeNameBuilder();
+        names.AddDnsName("lab.example");
+        request.CertificateExtensions.Add(names.Build());
+        var now = DateTimeOffset.UtcNow;
+        using var generated = request.CreateSelfSigned(now.AddMinutes(-5), now.AddHours(1));
+        // Schannel needs a certificate with a usable key container. No machine trust is installed.
+        using var certificate = X509CertificateLoader.LoadPkcs12(generated.Export(X509ContentType.Pfx), null);
+        var trust = new X509ChainPolicy
+        {
+            TrustMode = X509ChainTrustMode.CustomRootTrust,
+            CustomTrustStore = { certificate },
+            DisableCertificateDownloads = true,
+            RevocationMode = X509RevocationMode.NoCheck
+        };
+
+        for (int start = 0; start < 2; start++)
+        {
+            var settings = Profile();
+            settings["RCDS:ForwardedHeaders:KnownProxies:0"] = IPAddress.Loopback.ToString();
+            settings["RCDS:LaboratoryTrial"] = "true";
+            settings["RCDS:DataAccess:Provider"] = "None";
+            settings["RCDS:DataAccess:Auditing:Enabled"] = "false";
+            settings["RCDS:RateLimiting:GlobalFixedWindow:PermitLimit"] = "1";
+            await using var worker = new ApplicationWebApplicationFactory(settings);
+            worker.UseKestrel(options => options.Listen(IPAddress.Loopback, 0));
+            worker.StartServer();
+            using var upstream = LoopbackClient(worker.Services);
+            upstream.DefaultRequestHeaders.Host = "lab.example";
+
+            var builder = WebApplication.CreateSlimBuilder();
+            builder.WebHost.ConfigureKestrel(options =>
+            {
+                options.Listen(IPAddress.Loopback, 0);
+                options.Listen(IPAddress.Loopback, 0, listener => listener.UseHttps(certificate));
+            });
+            await using var edge = builder.Build();
+            // Synthetic clients are assigned by the fixture, never by an inbound header.
+            string client = "198.51.100.1";
+            edge.MapGet("/Laboratory/Rcds007", async context =>
+            {
+                using var message = new HttpRequestMessage(HttpMethod.Get, _path);
+                message.Headers.Add("X-Forwarded-For", client);
+                message.Headers.Add("X-Forwarded-Proto", context.Request.Scheme);
+                using var result = await upstream.SendAsync(message, context.RequestAborted);
+                context.Response.StatusCode = (int)result.StatusCode;
+                if (result.Headers.Location is Uri location)
+                {
+                    context.Response.Headers.Location = location.AbsoluteUri;
+                }
+            });
+            await edge.StartAsync(token);
+            var ports = edge.Urls.Select(url => new Uri(url)).ToDictionary(uri => uri.Scheme, uri => uri.Port);
+            using var handler = new SocketsHttpHandler
+            {
+                UseProxy = false,
+                AllowAutoRedirect = false,
+                UseCookies = false,
+                SslOptions = { CertificateChainPolicy = trust },
+                // Preserve the URI authority and TLS name while forcing both connections to loopback.
+                ConnectCallback = async (connection, cancellation) =>
+                {
+                    var uri = connection.InitialRequestMessage.RequestUri!;
+                    Assert.Equal("lab.example", uri.Host);
+                    var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+                    try
+                    {
+                        await socket.ConnectAsync(IPAddress.Loopback, ports[uri.Scheme], cancellation);
+                        return new NetworkStream(socket, ownsSocket: true);
+                    }
+                    catch
+                    {
+                        socket.Dispose();
+                        throw;
+                    }
+                }
+            };
+            using var browser = new HttpClient(handler);
+            browser.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
+            browser.DefaultRequestHeaders.Add("X-Forwarded-For", "198.51.100.2");
+            using var redirect = await browser.GetAsync(new Uri("http://lab.example" + _path), token);
+            Assert.Equal(HttpStatusCode.TemporaryRedirect, redirect.StatusCode);
+            var target = Assert.IsType<Uri>(redirect.Headers.Location);
+            Assert.Equal(new Uri("https://lab.example" + _path), target);
+            using var secure = await browser.GetAsync(target, token);
+            Assert.Equal(HttpStatusCode.OK, secure.StatusCode);
+            Assert.Null(secure.Headers.Location);
+            browser.DefaultRequestHeaders.Remove("X-Forwarded-For");
+            using var limited = await browser.GetAsync(target, token);
+            Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+            client = "198.51.100.2";
+            using var other = await browser.GetAsync(target, token);
+            Assert.Equal(HttpStatusCode.OK, other.StatusCode);
+        }
+    }
+
 
     /// <summary>Omitted fields and repeated identical fields must fail before any redirect.</summary>
     [Theory]
