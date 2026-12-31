@@ -31,6 +31,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Recorded why [withdrawal and trial billing reconciliation](docs/software-laboratory.md#withdrawal-review-577) did not apply after the preflight stop and what must be ready before deployment (#577). Prepared by OpenAI Codex.
+
 - Recorded the #576 preflight stop before Azure creation, the restricted MVC test result and the hosted checks that remain untested. Prepared with OpenAI Codex.
 
 - Recorded configuration approval, the unavailable #522 archive and the outstanding conditions that keep the operator trial on hold (#575). Prepared with OpenAI Codex.

@@ -2657,6 +2657,68 @@ stop condition, begin by minute 20 and finish by minute 30 without extension.
 Keep [#576](https://github.com/cdcavell/RCDS/issues/576) blocked pending
 disposition. Prepared by OpenAI Codex.
 
+## Withdrawal review (#577)
+
+**2026-12-31, 14:19 UTC · No withdrawal or trial reconciliation required.**
+The [#576 preflight](#restricted-trial-preflight-576)
+stopped at 14:08 UTC before the first creation request. The trial ledger
+therefore has no resource IDs, grants, upload or worker to withdraw.
+Neither deadline started. No Azure changes were made during this review.
+Keep [#577](https://github.com/cdcavell/RCDS/issues/577) open for independent
+operator readiness before any future trial.
+
+| Read-only portal observation | Limit of the evidence |
+| --- | --- |
+| RCDS subscription Resources showed 0 of 0 across all groups, types and locations. The existing South Central US group view showed no deployments and 0 of 0 resources. | Consistent with no allocation. Both views used the same session. There was no independent operator or exact trial ID to check. |
+| Subscription Activity log showed no events in the last six hours, including the preflight. | No trial access or secrets were issued by this run. The log alone cannot establish absence of inherited access, retained secrets or external paid destinations. |
+| Overview displayed current cost and forecast of USD 0.00 with no active resource reporting usage. Cost alerts showed none. Billing profile invoices showed none in the last 12 months. | No settled quantities, tax breakdown or coverage through month end were available. |
+
+### Withdrawal conditions for a future authorized trial
+
+Apply the [#523 rehearsal](#operator-only-withdrawal-rehearsal-523) before
+any request. The current deletion allowlist is empty. Privately record the
+baseline and exact intended IDs for one West Central US Linux F1 plan and
+one Code app. Exclude the existing group, registration, budget, policies,
+standing assignments and unrelated assets. Require a second operator to
+verify effective denial, revocation, stop and deletion rights, check locks
+and acknowledge independent UTC alarms and a reachable escalation contact.
+Those checks remain outstanding.
+
+1. Start both alarms on the first creation request, even on timeout. For
+   partial creation, reconcile pending operations and exact IDs against
+   the baseline. A plan alone still needs removal. A failed upload still
+   requires containment. Never retry creation or infer ownership from names.
+2. On any stop or by minute 20, deny app and SCM access, revoke temporary
+   publisher and operator grants, verify denial and stop the worker.
+   Remove the verified trial app, then its dedicated empty plan and any
+   confirmed trial-only dependencies. Preserve anything of uncertain ownership.
+3. By minute 30, have the independent operator compare a fresh subscription
+   inventory with direct management reads for every recorded ID. Check
+   pending operations, access rules, role grants, credentials, retained
+   packages, logs and paid sinks. Record UTC outcomes privately. A denied
+   read, stale listing or pending deletion leaves absence unresolved.
+   Escalate immediately to the maintainer and billing owner for unexpected
+   assets, failed containment, unresolved deletion, missed deadlines or
+   cost discrepancies. Continue containment and reconciliation across
+   month boundaries without extending the trial.
+
+### Billing handoff to [#521](https://github.com/cdcavell/RCDS/issues/521)
+
+**Trial delta and settlement are not applicable.** No creation request
+means no trial interval, daily follow-up or invoice to await for this run.
+The subscription-wide margin remains a separate preflight question under
+[#574](#monthly-cost-qualification-574).
+
+Only if a future trial starts, the billing owner must reconcile daily
+meter quantities and rates against the baseline, separate unrelated usage,
+and include fees, taxes and later corrections through settlement and the
+next invoice. Record coverage dates and report USD 8 less the entire
+subscription total and the separately attributable trial change to #521.
+Preserve USD 2 of headroom and require USD 0 incremental cost for every
+affected month. No paid fallback or public access.
+
+Prepared by OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
