@@ -138,6 +138,11 @@ public sealed class LaboratoryEndpointTests
         Assert.Contains("only if it is linked to exactly one of the three", body, StringComparison.Ordinal);
         Assert.Contains("The links determine which moves are allowed, not which move happens", body, StringComparison.Ordinal);
         Assert.Contains("does not show that structures in general are constituted by observation", body, StringComparison.Ordinal);
+        Assert.Contains("only in one of them can it gain a seventh neighbor", body, StringComparison.Ordinal);
+        Assert.Contains("does not show that a structure determines its own rule or its own horizon", body, StringComparison.Ordinal);
+        Assert.Contains("on the one torus examined, no move does", body, StringComparison.Ordinal);
+        Assert.Contains("This does not show that the kind of surface is the cause", body, StringComparison.Ordinal);
+        Assert.Contains("On this same torus, two points with the same view have different possible next views", body, StringComparison.Ordinal);
         Assert.Contains("not impossibility", body, StringComparison.OrdinalIgnoreCase);
         foreach ((string number, int issue, string commit) in new[]
         {
@@ -147,7 +152,9 @@ public sealed class LaboratoryEndpointTests
             ("017", 468, "16ac4406cf292cac00985c902c0567c3bcb487ac"),
             ("018", 477, "6933da20c30121ec3d0a5371da6826f77bf74494"),
             ("019", 485, "82fba6f367851898c70703a89a875859e4db45b3"),
-            ("020", 493, "3cf5c1317561cee5ae12b3ea0cb7402c225918f4")
+            ("020", 493, "3cf5c1317561cee5ae12b3ea0cb7402c225918f4"),
+            ("021", 537, "0a2c632a9cba03542e12fb8de384839781900954"),
+            ("022", 543, "7cdff729e558cb56c53cfedd2f54a92a1d3faebb")
         })
         {
             Assert.Contains($"id=\"rcds-{number}-closeout\"", body, StringComparison.Ordinal);
