@@ -14,6 +14,50 @@ namespace RCDS.Web.Tests;
 
 public sealed class DataProtectionServiceExtensionsTests
 {
+    [Theory]
+    [InlineData("RCDS:LaboratoryTrial", "false")]
+    [InlineData("RCDS:DataAccess:Provider", "Sqlite")]
+    [InlineData("RCDS:DataAccess:Auditing:Enabled", "true")]
+    [InlineData("RCDS:Authentication:Enabled", "true")]
+    [InlineData("RCDS:Authentication:Enabled", null)]
+    [InlineData("RCDS:Authorization:RequireAuthenticatedUserByDefault", "true")]
+    [InlineData("RCDS:DataProtection:KeyRingPath", "keys")]
+    [InlineData("RCDS:DataProtection:KeyRingPath", null)]
+    [InlineData("RCDS:DataProtection:KeyEncryptionCertificatePath", "mixed.pfx")]
+    [InlineData("RCDS:DataProtection:KeyEncryptionCertificatePassword", "secret-marker")]
+    public void MemoryOnlyTrialRejectsMixedSettingsAndRecoversWithoutFiles(string name, string? value)
+    {
+        string root = CreateTemporaryDirectory();
+        try
+        {
+            var settings = new Dictionary<string, string?>
+            {
+                ["RCDS:LaboratoryTrial"] = "true",
+                ["RCDS:DataAccess:Provider"] = "None",
+                ["RCDS:DataAccess:Auditing:Enabled"] = "false",
+                ["RCDS:Authentication:Enabled"] = "false",
+                ["RCDS:Authorization:RequireAuthenticatedUserByDefault"] = "false",
+                ["RCDS:DataProtection:EphemeralTrial"] = "true",
+                ["RCDS:DataProtection:KeyRingPath"] = ""
+            };
+            var mixed = new Dictionary<string, string?>(settings) { [name] = value };
+            var error = Assert.Throws<InvalidOperationException>(() => CreateServiceProvider(root, "Trial", mixed));
+            Assert.Contains("EphemeralTrial", error.Message, StringComparison.Ordinal);
+            Assert.DoesNotContain("secret-marker", error.Message, StringComparison.Ordinal);
+            using (var services = CreateServiceProvider(root, "Trial", settings))
+            {
+                var protector = services.GetRequiredService<IDataProtectionProvider>().CreateProtector("trial");
+                Assert.Equal("sample", protector.Unprotect(protector.Protect("sample")));
+            }
+
+            Assert.Empty(Directory.EnumerateFileSystemEntries(root));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     [Fact]
     public void Trial_EncryptedRingSurvivesRolloverAndRestore_ButRejectsLostAndRevokedKeys()
     {

@@ -54,7 +54,7 @@ public static class DataAccessServiceExtensions
         return services;
     }
 
-    private static bool HasDatabaseFreeTrialSettings(IConfiguration configuration) =>
+    internal static bool HasDatabaseFreeTrialSettings(IConfiguration configuration) =>
         bool.TryParse(configuration["RCDS:LaboratoryTrial"], out bool trial) && trial &&
         DataAccessOptions.IsDisabledProvider(configuration["RCDS:DataAccess:Provider"]) &&
         bool.TryParse(configuration["RCDS:DataAccess:Auditing:Enabled"], out bool enabled) && !enabled;
