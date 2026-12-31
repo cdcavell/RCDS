@@ -1206,6 +1206,93 @@ Local request logging omits query, user and remote IP by default but can include
 
 Windows Release rehearsal on loopback with Production configuration, simulated forwarding and a disposable certificate found no runtime keys, database or logs in the publish output. Two launches used one encrypted ring without the XML warning. Live returned 200 Healthy and missing storage returned 503 Unhealthy. A denied path returned an empty 404. Console and file captures omitted synthetic path, query, cookie, correlation and forwarded IP markers. This sample and exporter review cannot rule out platform logs, injected agents or every exception path. Verify those controls and the unresolved storage and proxy requirements before exposure. No Azure changes. Prepared with OpenAI Codex.
 
+## Restricted trial security review (#519)
+
+**Defer upload and admission.** This 2026-12-30 review applies to the
+[database-free profile](#database-free-trial-decision-517) and the
+[one-hop boundary](#linux-f1-ingress-decision-518). No Azure endpoint was probed.
+Carry the open controls below to [#524](https://github.com/cdcavell/RCDS/issues/524).
+
+### Access before delivery
+
+The [App Service limits, Access restrictions row](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits)
+list 512 rules per app on Free. The [unmatched rule and advanced tools site](https://learn.microsoft.com/en-us/azure/app-service/overview-access-restrictions)
+support separate default actions. Explicit deny on both sites is the documented design.
+Effective enforcement on the selected subscription, SKU and region remains unverified.
+
+1. In a separately authorized isolated exercise, before uploading code or secrets, the subscription
+   owner must read back both rule sets, unmatched actions, inheritance, alternate endpoints and
+   role assignments. Deny unmatched requests on both sites. Keep SCM independent. Disable basic
+   publishing credentials and FTP. Stop if any control is unavailable.
+2. Admit only the approved operator source to the app and only the temporary deployment source
+   to SCM. Use named, time-limited identities scoped to the app. Separate read-only inspection,
+   publishing and access administration. Give the worker no Azure management rights.
+   From an excluded source require platform denial on both hosts. From the approved source
+   verify the empty app and require authenticated, authorized SCM access. A login prompt from
+   an excluded source or an MVC 404 cannot demonstrate platform denial.
+3. Withdraw SCM access immediately after delivery. Verify the route table below before any
+   wider admission and after replacement. On drift, remove allows on both sites, disable public
+   access, stop the worker, revoke publishing access and recheck all paths from outside.
+   Keep management recovery independent of SCM. Preserve sanitized evidence and escalate
+   any surviving access. Never open a path to diagnose failed isolation.
+
+| Threat and surface | Control and local evidence | Residual risk and owner |
+| --- | --- | --- |
+| Anonymous input or cookies | GET only on /Laboratory/Rcds007 and /css/laboratory.css. Trial tests require no Set-Cookie. Separate proxy tests check Secure and HttpOnly on the normal cookie path. | Application maintainer must check actual TLS, cookies and exclusive forwarding. |
+| Operator information leakage | Restrict /health/live and /health/ready upstream to operators. These are anonymous aggregate GETs at MVC. Deny combined health and audit integrity. | Network owner must verify path isolation. Site-wide source rules alone cannot separate probes. Keep the entire app operator-only otherwise. |
+| Administrative access | Deny account, sign-in, callbacks, admin, APIs, errors and key/log paths. Application tests include deployment-like paths and DebugConsole. | Subscription owner must verify real SCM, deployment APIs, console and log stream separately. MVC never guards the SCM host. |
+| Key theft or replacement | Separate private ring, PFX and password. Verify encrypted XML and restore as below. | Security owner must verify persistent storage, write isolation, access records and loss response on replacement. |
+| Disclosure through logs or exports | Suppress request logging and application telemetry in trial mode. Keep synthetic data only. | Operations owner must verify platform capture, destinations, volume and deletion. Billing owner must bound all dependencies in #521. |
+| Broken audit history | No EF registration or account mutations in trial mode. Preserve existing SQLite records and backups offline. | Data owner must reconcile the original account and audit history before any stateful use. No hosted audit continuity is claimed. |
+
+### Key recovery evidence
+
+Use private absolute paths outside content, for example separate protected mounts at
+`/private/rcds/ring` and `/private/rcds/cert/trial.pfx`. These are requirements, not provisioned
+paths. Require worker-only ring access (0700 directory, 0600 files or equivalent), a read-only
+PFX and separately controlled password. Before traffic inspect every key for encryption, reject
+unknown or plaintext material and verify a synthetic canary. Back up the ring with revocations
+and application name after each change, separately from protected certificate recovery material.
+Restrict restore rights to the recovery operator. Test recovery offline before switching.
+
+The [key lifecycle test](../tests/RCDS.Web.Tests/DataProtectionServiceExtensionsTests.cs)
+used a disposable certificate and synthetic subject. Fresh providers recovered the original
+payload after restart and a new Data Protection key under the same certificate. Both XML keys
+were encrypted. An empty replacement ring failed to decrypt the new payload. Restoring the
+isolated directory recovered it. After revoking the old key and reopening, only the new
+payload succeeded. This tests directory recovery, not independent media or PFX rollover.
+
+On loss, deny access and quarantine replacement files. Restore a consistent ring, revocations
+and matching certificate into a clean location. Never undo revocation by restoring a stale copy.
+On compromise revoke affected keys, invalidate sessions, restart all workers and verify rejection
+before resuming. [Key management, expiration and revocation](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/implementation/key-management?view=aspnetcore-10.0)
+describes delayed cache refresh. The single-certificate limitation above remains. Stop if old
+payloads require overlapping PFX access. Readiness does not detect ring loss.
+
+### Diagnostic retention evidence
+
+Two local Windows Production starts with synthetic forwarding, an isolated ring and a private
+log directory used a 512-byte test threshold and two-file retention. The surviving files were
+610 and 723 bytes. Reserve space beyond the rolling threshold. Neither retained file nor
+either console capture contained the synthetic path, query, cookie, correlation marker or client
+address. This sample excludes discarded files and does not establish exception redaction.
+Both health probes and clock fixtures passed. Login and audit integrity returned empty 404s.
+
+Keep private diagnostics outside the package and ring, for example at `/private/rcds/logs`.
+Apply the #426 two-file, 1 MiB rolling settings and verify purge within 24 hours. Inventory
+[App Service diagnostics, deployment logs and log streaming](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
+including console, container logs, `/home/LogFiles`, deployment history and downloaded archives.
+Deployment logging is automatic. Verify actual quotas, retention days, access and purge
+separately. Exclude request traces, dumps, injected agents, Insights, OTLP, diagnostic exports
+to storage, workspaces or event hubs and unreviewed sinks. The
+[Azure Activity Log](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log)
+retains control-plane events for 90 days by default. The local purge rule cannot shorten that.
+Check existing exports and downstream copies independently.
+
+No incremental database service is planned. Certificate issuance, renewal, secret custody,
+storage, backups, recovery transfer, logs and taxes remain unpriced. Prefer zero and require
+a verified all-in bound below USD 10 monthly before proceeding. Prepared with OpenAI Codex.
+
 ## Offline publication rehearsal (#427)
 
 The [Linux follow-up](#linux-offline-results) supplies the local execution evidence missing from the original Windows assessment below. The [hosting decision](#f1-readiness-decision-429) remains deferred.

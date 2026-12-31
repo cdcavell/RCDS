@@ -27,6 +27,9 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Reviewed restricted MVC app and SCM access, key custody and log retention (#519).
+  Added encrypted key lifecycle and denied route tests. Prepared with OpenAI Codex.
+
 - Hardened the optional MVC single-proxy profile against competing forwarding headers
   and added restricted trial rate-limit checks (#518). Prepared with OpenAI Codex.
 
