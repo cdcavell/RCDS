@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
+- Reconciled the [F1 hosting review](docs/software-laboratory.md#hosting-reconsideration-524) with the local Linux evidence and unresolved Azure controls (#524). The maintainer requested further corrective work before reconsideration. MVC stays local. Prepared with OpenAI Codex.
+
 - Recorded the maintainer decision that [RCDS-005 stays open for independent review](docs/investigations/RCDS-005.md#maintainer-decision-review-stays-open-2026-12-30) (#21), later on the day its results were accepted without one. #21 is reopened with its original requirement, the RCDS-005 review routes are restored on the site and in the packets, and all thirteen review gates are open. Review now runs in this repository only: the maintainer deleted the earlier request, AsiBackbone Discussion #89, and links to it are removed. This supersedes the parts of the next entry that close #21 and end the request for reviewers. The acceptance, the integration in #23 and every claim classification are unchanged; living preprint revision 38. Prepared with Anthropic Claude.
 - Recorded the maintainer decision to [accept the RCDS-005 results without independent review](docs/investigations/RCDS-005.md#maintainer-decision-acceptance-without-independent-review-2026-12-30) (#21, #23), after none was received. #21 is closed as not planned, RCDS-005 no longer asks for reviewers, and living preprint revision 37 integrates the results as accepted by the maintainer, not independently reviewed. No claim classification changes and the other twelve review gates are unchanged. Prepared with Anthropic Claude.
 

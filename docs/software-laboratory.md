@@ -1954,6 +1954,81 @@ If separately authorized, apply #428’s operator-only window of at most 30 minu
 
 This decision addresses #429 when reviewed and merged. Keep #421 open through that review. After merge, reconcile the merged revision and all child dispositions on #421, explicitly carrying the stopped Linux work forward under #427. Parent closure records the assessment only. The [Pages deferral](https://github.com/cdcavell/RCDS/issues/409), [WebAssembly retirement](https://github.com/cdcavell/RCDS/pull/420), public URLs, research classifications and independent review requirements remain unchanged. Prepared with OpenAI Codex.
 
+## Hosting reconsideration (#524)
+
+**2026-12-31 · [#524](https://github.com/cdcavell/RCDS/issues/524) under [#515](https://github.com/cdcavell/RCDS/issues/515).**
+**Written maintainer decision, 2026-12-31.** “Request further corrective work before reconsideration”
+Continue local MVC and retain the #429 deferral. The corrective request
+covers the unresolved controls below. It grants no cloud access or spending.
+No new authorization follows from this review or merge.
+
+The [2026-12-27 decision](#f1-readiness-decision-429) in
+[#437](https://github.com/cdcavell/RCDS/pull/437) requested corrections.
+The series through `5dfbd33` answers that request and retains the hold on
+creation, upload, paid services and public access. No operator, spending
+authority, trial window or expiry is activated. Keep the existing local
+MVC Laboratory, Shared and C# Core, Pages and research status unchanged.
+
+### Candidate and evidence ledger
+
+Only the restricted, database-free RCDS-007 profile was considered for one
+Linux Free F1 worker and one Code Web App in West Central US. The full
+local application retains its SQLite and audit behavior. The #522 package
+came from `787e740188702fe8e44ec43903caa311c5779ace` with SDK 10.0.405
+and .NET and ASP.NET Core 10.0.16 on Linux x64. Its reported ZIP SHA-256 is
+`87ec5d6901eebf244eeaac78592078f53b02e5c2abed170db56b5b4f448b2a78`.
+The evidence and runbook merges did not requalify a new binary.
+Check the retained bytes, manifest and settings before any future decision.
+Repeat affected checks after change or loss of the artifact.
+
+Dates identify reviewed records. **Passed** applies only to the stated
+scope. **Failed** records a negative result or unmet gate. **Unknown**
+requires evidence. **Deferred** denotes work deliberately withheld.
+
+| Child and accountable role | Dated evidence and reviewed PRs | Outcome and remaining work |
+| --- | --- | --- |
+| [#516](https://github.com/cdcavell/RCDS/issues/516) · subscription owner | [2026-12-30 eligibility](#west-central-us-eligibility-review-516) · [#525](https://github.com/cdcavell/RCDS/pull/525) `d2897c7`, [#558](https://github.com/cdcavell/RCDS/pull/558) `7b06b60` | **Passed** registration readback, allowance inventory and numerical quota check (0 of 30 used). **Unknown** effective policy, simultaneous Linux F1, managed .NET 10 x64 and HTTPS availability and actual placement. |
+| [#517](https://github.com/cdcavell/RCDS/issues/517) · application and storage maintainers | [2026-12-30 storage](#sqlite-storage-decision-517) and [restricted profile](#database-free-trial-decision-517) · [#526](https://github.com/cdcavell/RCDS/pull/526) `ae32c5c`, [#528](https://github.com/cdcavell/RCDS/pull/528) `acd4c44`, [#558](https://github.com/cdcavell/RCDS/pull/558) `7b06b60` | **Passed** local migration and recovery checks and restricted readiness without database access or retained audit tables. **Failed** stateful hosting gate given unsupported network WAL and no verified durable local volume. **Deferred** hosted database recovery outside the restricted scope. |
+| [#518](https://github.com/cdcavell/RCDS/issues/518) · application maintainer | [2026-12-30 ingress](#linux-f1-ingress-decision-518) · [#527](https://github.com/cdcavell/RCDS/pull/527) `70b2aff`, [#559](https://github.com/cdcavell/RCDS/pull/559) `d380e87` | **Passed** loopback header rejection, redirects, secure cookie and client separation checks. **Unknown** exclusive edge path, peer stability, header replacement, host and TLS enforcement on Azure. |
+| [#519](https://github.com/cdcavell/RCDS/issues/519) · security and application maintainers | [2026-12-30 security](#restricted-trial-security-review-519) · [#560](https://github.com/cdcavell/RCDS/pull/560) `8d822fe` | **Passed** route restrictions, synthetic key rollover and restoration, sampled log redaction and rotation. **Unknown** default denial on app and SCM from creation, private writable space, certificate custody, platform audit continuity, export and retention. |
+| [#520](https://github.com/cdcavell/RCDS/issues/520) · test maintainer | [2026-12-30 diagnostics](#watcher-and-rollback-follow-up-520) · [#561](https://github.com/cdcavell/RCDS/pull/561) `5838b09` | **Failed** earlier default watcher runs. **Passed** four post-cleanup runs and five normal/restored launch pairs. **Unknown** original slow rollback cause and headroom at different concurrency. |
+| [#521](https://github.com/cdcavell/RCDS/issues/521) · subscription owner | [2026-12-30 worksheet](#west-central-us-monthly-cost-review-521) · [#562](https://github.com/cdcavell/RCDS/pull/562) `787e740` | **Passed** four scenarios, baseline and annual budget readback. **Failed** affordability gate. **Unknown** hard total, alert delivery, exact reset and invoice download. **Deferred** billing changes and reconciliation of any future trial. |
+| [#522](https://github.com/cdcavell/RCDS/issues/522) · application maintainer | [2026-12-31 rehearsal](#corrected-candidate-rehearsal-522) · [#563](https://github.com/cdcavell/RCDS/pull/563) `ed1b055` | **Failed** initial EF discovery. **Passed** corrected clean Linux build, 2,125 .NET and 194 site tests, site build, publish, 31 routes, two published clock fixtures out of 71 suite cases, keyboard recovery, health, dependency loss, restart, rollback and sampled margins. **Unknown** service capacity and idle eviction. |
+| [#523](https://github.com/cdcavell/RCDS/issues/523) · operator and owner | [2026-12-31 withdrawal](#operator-only-withdrawal-rehearsal-523) · [#564](https://github.com/cdcavell/RCDS/pull/564) `5dfbd33` | **Passed** eight mock inventory cases, including preserved resources and escalation. **Unknown** timely monitoring, actual removal rights and cleanup guarantees. **Deferred** all live steps. |
+| [#524](https://github.com/cdcavell/RCDS/issues/524) · maintainer | 2026-12-31 · this decision record | **Passed** written choice recorded. **Deferred** final reconciliation until review and merge. No service checks inferred from closure. |
+
+### Monthly comparison and decision boundaries
+
+All figures are USD. Prefer $0. The approved $2 reserve within $10 leaves
+**$8 including taxes** for the entire subscription. No priced alternative
+was approved for this comparison. Exclude credits and automatic upgrades.
+
+| Option | Recurring and worst-case monthly cost | Margin and disposition |
+| --- | --- | --- |
+| Continue local MVC on existing hardware | $0 recurring and $0 worst-case incremental Azure hosting with no Azure use. Existing hardware, power and connectivity are outside the Azure bill. | All $8 remains before unrelated charges. Existing or pending subscription liabilities are unknown, so exact subscription headroom is unknown. Local use can continue. |
+| Restricted F1 | Conditional $0 compute for up to 744 hours. Expected and worst-case totals remain unknown even for normal traffic. Include existing charges, egress, transactions, storage, monitoring, key and certificate custody, recovery and taxes. | $8 less total charges is unknown. A zero snapshot, quota rejection or delayed annual budget alert cannot guarantee the reserve. **Deferred**. |
+
+Before reconsideration, the owners above must resolve policy and offer
+eligibility, prove enforceable cost limits even during cleanup, verify
+billing visibility and provide a way to deny both surfaces at creation,
+protect keys and logs, and withdraw independently of deployment access.
+If any prerequisite cannot be established before allocation, stay local.
+Only a separately approved isolated allocation could establish actual
+runtime, ingress, persistence and teardown behavior. Require verified isolation before any operator probes and reconcile
+actual removal after withdrawal. A service-only gap never
+justifies opening traffic to collect evidence.
+
+Retain #523's operator-only restrictions for any future proposal. Start
+withdrawal by minute 20 and finish within 30 minutes of first creation
+request. Stop immediately on any charge, unrecognized meter, stale data,
+half quota, drift, failed probe, parity or security concern. A future
+trial and a public release each require their own written decision.
+
+After review and merge, reconcile each open child against this ledger
+before closing #515 as a decision record. Preserve unknowns and failed
+gates in the disposition even if the assessment closes. Prepared by
+OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
