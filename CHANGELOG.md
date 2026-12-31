@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
+- Recorded the [restricted F1 implementation disposition](docs/software-laboratory.md#restricted-f1-disposition-604) and assigned outstanding evidence by role. MVC remains local after the pre-allocation stop (#604). Prepared with OpenAI Codex.
+
 - Recorded [why the disposable F1 trial did not start](docs/software-laboratory.md#disposable-trial-outcome-603), the untested Azure checks and the absence of trial cleanup or reconciliation (#603). Prepared with OpenAI Codex.
 
 - Retired the previous F1 packages after proxy and key handling changes. Recorded the [candidate review and blocked trial](docs/software-laboratory.md#implementation-candidate-602) for #602. Prepared with OpenAI Codex.

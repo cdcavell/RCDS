@@ -3813,6 +3813,88 @@ Pages and research status remain unchanged.
 
 Prepared by OpenAI Codex.
 
+## Restricted F1 disposition (#604)
+
+**2026-12-31 UTC · Keep MVC local.** The [#603 stop](#disposable-trial-outcome-603)
+occurred before any creation request. No cleanup is outstanding, and no
+removal was demonstrated. The successful trial and confirmed removal
+required for persistent operation never occurred. No deployment, retry,
+new qualification cycle or paid substitute is scheduled.
+
+The [#570 decision record](https://github.com/cdcavell/RCDS/issues/570)
+and [#578 approval](#continuing-hosting-decision-578) stand. The maintainer
+accepted cost uncertainty for continuing restricted F1 hosting. Scope remains
+one West Central US Linux F1 worker, .NET 10 x64 and anonymous database-free
+MVC RCDS-007 only. The [pinned #602 package and hashes](#linux-release-evidence)
+passed local Linux tests. They establish nothing about Azure execution,
+other explorers or research status. Public access requires separate written
+authorization.
+
+### Original acceptance results
+
+Columns follow the four checkboxes of each original issue in order.
+The links below give the evidence and the remaining owner responsibilities
+for [#595](https://github.com/cdcavell/RCDS/issues/595).
+
+| Issue | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| [#516](https://github.com/cdcavell/RCDS/issues/516) | Registration confirmed, inherited policy and Linux quota unknown. | Linux Code .NET 10 listed, installed patch and default HTTPS untested. | Limits documented, effective placement unknown. | Hold for offer and policy evidence. |
+| [#518](https://github.com/cdcavell/RCDS/issues/518) | Edge path modeled, peer exclusivity unknown. | Synthetic proxy tests passed. | Local checks only, hosted redirect, cookie and client separation untested. | Conditional settings documented, real values missing. |
+| [#519](https://github.com/cdcavell/RCDS/issues/519) | Surface map available, initial denial unproven. | #598 replaces persistent keys only for the anonymous trial. | Local route checks passed, hosted cookies and log handling unknown. Database audit retention excluded by decision. | Residual risks assigned below. |
+| [#521](https://github.com/cdcavell/RCDS/issues/521) | Scenarios documented, total unknown. | Quota limits do not establish a bill ceiling. #596 replaces the guarantee with a target. | Budget readback passed, delivery and invoice evidence missing. | Monitoring procedure ready, no trial baseline or settlement due. |
+| [#571](https://github.com/cdcavell/RCDS/issues/571) | Root policy, denies, locks and effective rights incomplete. | Registered, 0 of 30 is OS-neutral. Linux and separate plan capacity unknown. | Offer documented, reject paid defaults. Forced dependencies unknown. | #516 remains blocked. |
+| [#572](https://github.com/cdcavell/RCDS/issues/572) | Authoritative peer and header contract missing. | Strict single-hop configuration tested locally. | Two-client and spoof checks pending on a restricted host. | Establish trust before allocation, verify actual routing only afterwards. |
+| [#573](https://github.com/cdcavell/RCDS/issues/573) | No guarantee of denial during partial creation. | Entra ZIP sequence documented, expiry and revocation unproven. | Memory-only trial tested, platform TLS and continuing custody unresolved. | Inventory drafted, actual readers, residual retention and sink costs unknown. |
+| [#574](https://github.com/cdcavell/RCDS/issues/574) | Monthly scenarios including failed removal documented. | Maximum and margin unknown. #596 supersedes hard-cap requirement. | Five-minute operations and daily billing replace five-minute billing completeness. Delivery and coverage unverified. | Worksheet and reconciliation procedure available to #521. |
+| [#575](https://github.com/cdcavell/RCDS/issues/575) | Preconditions fail as recorded below. | #602 supersedes both old packages after drift and successful local retesting. | Independent rehearsal and staffed window missing. | Continuing approval stands, #602 recorded a blocked trial without an expiry or live authority. |
+| [#576](https://github.com/cdcavell/RCDS/issues/576) | Readiness failed before creation. | No deployed SKU, denial or upload checks. | No operator traffic or hosted MVC checks. | No live monitoring window. #603 recorded the stop. |
+| [#577](https://github.com/cdcavell/RCDS/issues/577) | Offline withdrawal tested, independent rights and staffing unverified. | No containment deadline started. | No removal due or demonstrated. | No trial charges to reconcile. Subscription billing follow-up remains separate. |
+
+### Evidence and operating responsibilities
+
+These are role assignments for follow-up. No staffed window is implied.
+
+- **Subscription owner (#516, #571, #599).** The [offer review](#west-central-us-implementation-check-599)
+  distinguishes catalog support from effective eligibility. Obtain inherited
+  policy, exemptions, locks, permissions and West Central US Linux F1
+  capacity evidence. Confirm included dependencies before any request.
+- **Network owner (#518, #572, #597).** Obtain a supported exclusive
+  immediate peer and authoritative header replacement contract. Without
+  it the app cannot trust client identity. Use the [exact proxy settings](#candidate-configuration-for-one-verified-hop)
+  only with verified values. Hosted TLS, denial and redirect tests cannot
+  substitute for this prerequisite.
+- **Security owner and publisher (#519, #573, #598, #601).** Documented
+  [access controls and publishing policies](#creation-contract-for-review)
+  describe configurable states. Require provider evidence covering failed
+  child writes, enforceable expiry, least privilege and session revocation.
+  The [trial key profile](#anonymous-trial-key-lifecycle-598) discards
+  protected data on restart. Never recover it from disk. Before continuing
+  service establish key recovery or explicitly approve stateless restart,
+  assign TLS renewal and verify redaction, readers, retention, disposal
+  and absence of paid exports.
+- **Billing owner (#521, #574, #600).** The [saved budget review](#subscription-monitoring-and-owner-checks-600)
+  observed $0 posted month to date without a usage file or invoice.
+  The [worksheet](#monthly-worksheet-after-deployment-approval-574) cannot
+  establish maximum or actual all-in cost. **Margin unknown** until $8
+  less the whole subscription total including taxes and fees can be
+  calculated. Keep $2 separate and require $0 incremental trial cost.
+  Verify delivery, renew the monthly budget before end-2027 and preserve
+  the annual one. Check costs daily during operation and through settlement
+  after withdrawal. Reconcile monthly invoices, taxes and later corrections.
+  Escalate stale coverage, discrepancies or projected overruns immediately.
+- **Maintainer, operator, independent recovery operator and observer
+  (#575–#577, #596, #602, #603).** Require named contacts, UTC alarms,
+  approved sources, independent effective rights and a demonstrated
+  [shutdown procedure](#withdrawal-preflight-after-592). The operator
+  monitors quotas and errors every five minutes under [#596](#operating-rules-for-restricted-f1-596).
+  On a stop the operator ends access, recovery handles containment and
+  the observer independently verifies denial and inventory. The trial's
+  T+20 withdrawal and T+30 removal deadlines never began. Continuing
+  service still needs its own tested shutdown plan and repeated delivery,
+  isolation, denial and health checks.
+
+Prepared by OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
