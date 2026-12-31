@@ -90,6 +90,90 @@ public sealed class DataProtectionServiceExtensionsTests
     }
 
     [Fact]
+    public void Trial_CertificateCutoverInvalidatesOldPayloadsAndRestoresRevocations()
+    {
+        string root = CreateTemporaryDirectory();
+        try
+        {
+            string originalRing = Path.Combine(root, "old");
+            string newRing = Path.Combine(root, "new");
+            string backup = Directory.CreateDirectory(Path.Combine(root, "backup")).FullName;
+            string originalPfx = CreateKeyEncryptionCertificate(root, "old-fixture");
+            string newPfx = CreateKeyEncryptionCertificate(
+                Directory.CreateDirectory(Path.Combine(root, "replacement")).FullName, "new-fixture");
+
+            ServiceProvider Start(string ring, string pfx, string password) =>
+                CreateServiceProvider(root, "Trial", new Dictionary<string, string?>
+                {
+                    ["RCDS:LaboratoryTrial"] = "true",
+                    ["RCDS:DataProtection:KeyRingPath"] = ring,
+                    ["RCDS:DataProtection:KeyEncryptionCertificatePath"] = pfx,
+                    ["RCDS:DataProtection:KeyEncryptionCertificatePassword"] = password
+                });
+
+            static IDataProtector Protector(ServiceProvider provider) =>
+                provider.GetRequiredService<IDataProtectionProvider>().CreateProtector("cutover-canary");
+
+            string retired;
+            using (ServiceProvider before = Start(originalRing, originalPfx, "old-fixture"))
+            {
+                retired = Protector(before).Protect("retired");
+            }
+
+            // The isolated trial permits invalidation. No overlapping certificate trust.
+            string revoked;
+            using (ServiceProvider after = Start(newRing, newPfx, "new-fixture"))
+            {
+                revoked = Protector(after).Protect("revoke-me");
+                Assert.Throws<CryptographicException>(() => Protector(after).Unprotect(retired));
+            }
+
+            using (ServiceProvider restart = Start(newRing, newPfx, "new-fixture"))
+            {
+                Assert.Equal("revoke-me", Protector(restart).Unprotect(revoked));
+                var manager = restart.GetRequiredService<IKeyManager>();
+                manager.RevokeKey(Assert.Single(manager.GetAllKeys()).KeyId, "fixture");
+            }
+
+            string current;
+            using (ServiceProvider rotated = Start(newRing, newPfx, "new-fixture"))
+            {
+                current = Protector(rotated).Protect("current");
+            }
+
+            // Copy all XML, including revocations. Never test a wrong certificate on the only backup.
+            foreach (string file in Directory.GetFiles(newRing, "*.xml"))
+            {
+                File.Copy(file, Path.Combine(backup, Path.GetFileName(file)));
+            }
+
+            Assert.NotEmpty(Directory.GetFiles(backup, "revocation-*.xml"));
+            string restoredRing = Directory.CreateDirectory(Path.Combine(root, "restored")).FullName;
+            string restoredPfx = Path.Combine(root, "restored.pfx");
+            File.Copy(newPfx, restoredPfx);
+            foreach (string file in Directory.GetFiles(backup))
+            {
+                File.Copy(file, Path.Combine(restoredRing, Path.GetFileName(file)));
+            }
+
+            using (ServiceProvider mismatch = Start(newRing, originalPfx, "old-fixture"))
+            {
+                Assert.Throws<CryptographicException>(() => Protector(mismatch).Unprotect(current));
+            }
+
+            using ServiceProvider restored = Start(restoredRing, restoredPfx, "new-fixture");
+            Assert.Equal("current", Protector(restored).Unprotect(current));
+            Assert.Throws<CryptographicException>(() => Protector(restored).Unprotect(revoked));
+            Assert.Throws<CryptographicException>(() => Protector(restored).Unprotect(retired));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+
+    [Fact]
     public void SharedKeyRingAndApplicationName_AllowCrossInstancePayloadRoundTrip()
     {
         string contentRootPath = CreateTemporaryDirectory();
