@@ -2612,6 +2612,51 @@ trial decision covers the verified artifact and cleanup authority.
 
 Prepared by OpenAI Codex from the maintainer response and redacted evidence.
 
+## Restricted trial preflight (#576)
+
+**Stopped before creation at the 2026-12-31 14:08 UTC review.**
+The [written decision on #570](https://github.com/cdcavell/RCDS/issues/570#issuecomment-8256039580)
+and [merged #575 review](#trial-readiness-review-575) approve the configuration
+and retain the allocation hold. No later scoped trial decision was recorded
+on the parent at review. The operator could not establish a start time,
+expiry, independent removal access or concurrent withdrawal coverage.
+No creation request was sent, even for a plan alone. The 30-minute clock
+never started. No delivery, grant, probe, restart, billing change or
+withdrawal was attempted. No trial resources were created by this review.
+
+### Preflight evidence
+
+| Required before the first request | Result |
+| --- | --- |
+| Approved window and recovery team | **Blocked.** The [private change record](#private-change-record-required-before-any-decision) lacks confirmed staffing, independent denial and removal authority, emergency contacts and a UTC window. Remaining time cannot be computed. |
+| Protected inventory and billing baseline | **Unverified.** The [regional readback](#regional-qualification-before-allocation-571) and [billing review](#monthly-cost-qualification-574) are historical. No fresh precreation inventory or complete five-minute meter baseline was obtained. The prior zero forecast cannot establish $0 trial exposure or the $8 monthly subscription limit including taxes and fees. Preserve the $2 reserve. |
+| Pinned package | **Unverified.** The shared drive search found no release.zip. The [#522 digest record](#corrected-candidate-rehearsal-522) cannot verify retained bytes. The diff from the pinned source through [#583](https://github.com/cdcavell/RCDS/commit/d0fc83aeecc804f4dfcfcbdb510dc01190a2a6bd) covers documentation, bibliography, changelog and two web test files. No substitute package was built for delivery. |
+| Initial isolation and trust | **Blocked.** [#573](#f1-isolation-and-custody-qualification-573) leaves initial denial and private certificate custody unresolved. [#572](#trusted-path-qualification-572) lacks an exclusive stable forwarding peer and guaranteed caller-header replacement. Do not create a site to discover these properties. |
+
+### Local control and unexecuted Azure checks
+
+On Windows the focused [restricted MVC test](../tests/RCDS.Web.Tests/Laboratory/LaboratoryTrialTests.cs)
+passed in Release. The test host returned 200 for RCDS-007, its stylesheet
+and both health routes without issuing cookies. It checked empty 404s for
+excluded paths, rejection of request bodies and oversized queries, and
+validation of an out-of-range clock reading. These results apply only to
+the local test host.
+
+| Hosted checkpoint | Status and evidence still needed |
+| --- | --- |
+| [#516](https://github.com/cdcavell/RCDS/issues/516) allocation | **Untested.** Actual West Central US placement, one Linux F1 worker, SKU, runtime patch and effective defaults. |
+| [#519](https://github.com/cdcavell/RCDS/issues/519) admission and delivery | **Untested.** Independent platform denial on app and SCM from excluded sources, temporary publisher-only SCM access, verified ZIP delivery, grant revocation and repeated denial before operator access. |
+| [#518](https://github.com/cdcavell/RCDS/issues/518) operator traffic | **Untested.** HTTPS certificate and redirect, two-client separation, forwarding integrity, liveness, readiness, both clock fixtures, invalid input, keyboard recovery, dependency recovery and restart. |
+| [#521](https://github.com/cdcavell/RCDS/issues/521) observations | **No samples.** No before-delivery, post-probe, five-minute or shutdown UTC observations exist. Leave usage and charge deltas unknown. |
+
+Do not retry automatically. Reopen the [ordered checklist](#ordered-checks-for-a-future-authorized-operator)
+only with cleared prerequisites, verified bytes, explicit time-limited
+authorization and concurrent withdrawal readiness. For any future run,
+count partial creation from the first request. Withdraw immediately on a
+stop condition, begin by minute 20 and finish by minute 30 without extension.
+Keep [#576](https://github.com/cdcavell/RCDS/issues/576) blocked pending
+disposition. Prepared by OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
