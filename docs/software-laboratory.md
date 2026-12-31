@@ -3231,6 +3231,55 @@ Closing #570 grants no additional rights.
 
 Prepared by OpenAI Codex.
 
+### Corrective review after #593
+
+**2026-12-31, 16:32 UTC · Deployment approved, execution deferred.**
+The [maintainer decision](#continuing-hosting-decision-578) stands. The
+[closed parent #570](https://github.com/cdcavell/RCDS/issues/570) records
+approval for continuing operation of one West Central US Linux Code
+.NET 10 Free F1 worker and one database-free RCDS-007 app. The maintainer
+accepted the risk of exceeding the $8 monthly target including tax and fees.
+Public release still requires separate written approval. This follow-up to
+[#578](https://github.com/cdcavell/RCDS/issues/578) updates the evidence
+through [#593](https://github.com/cdcavell/RCDS/pull/593) without reopening
+either decision.
+
+**Package verification resolved.** The [#575 Linux rehearsal](#replacement-package-and-linux-rehearsal)
+replaced the obsolete #522 candidate. This review independently repeated
+the [#576 archive checks](#restricted-trial-recheck-after-591). The retained
+ZIP, DLL and 138-file manifest matched. The [diff from the pinned source](https://github.com/cdcavell/RCDS/compare/3d367a316954f78612895555a84ec48feec68e82...2aa98a1660f7b6016450a815852f808784805082)
+contains only tests and documentation. The release operator should verify
+those same bytes at delivery. The 31-route rehearsal covered local MVC
+parity only. The restricted checks covered RCDS-007 only. Neither supplies
+hosted evidence for any explorer.
+
+| Open issue and owner | Evidence from 2026-12-31 | Required before execution |
+| --- | --- | --- |
+| [#516](https://github.com/cdcavell/RCDS/issues/516) · Subscription administrator | [#571 portal review](#regional-evidence-after-deployment-approval-571) confirmed registration and 0 of 30 F1 workers used. The Linux filter returned no data. | Confirm effective inherited policy, Linux-specific availability and absence of forced paid dependencies. The quota display reserves no capacity. |
+| [#518](https://github.com/cdcavell/RCDS/issues/518) · Network and application owners | [#572 local tests](#trusted-peer-review-after-deployment-approval-572) now reject ambiguous peer addresses. | Establish the stable proxy identity, exclusive worker path and replacement of caller headers before admitting traffic. |
+| [#519](https://github.com/cdcavell/RCDS/issues/519) · Security and recovery owners | [#573 startup tests](#isolation-and-key-custody-after-approval-573) reject expired and future certificates. Integrated certificate upload fails the F1 requirement and Website Contributor grants too much access. | Establish app and SCM denial from creation, narrow publishing rights, protected key delivery, renewal, recovery and verified log disposal. |
+| [#521](https://github.com/cdcavell/RCDS/issues/521) · Billing owner | [#574 worksheet](#monthly-worksheet-after-deployment-approval-574) covers transfer and delayed removal. Five-minute visibility failed. | Verify billing file access and alert delivery. For a timed trial require fresh meter coverage and zero incremental cost. Preserve $2 outside the target. No paid fallback. |
+
+**Trial disposition.** The [#575 review](#candidate-review-after-production-changes-575)
+deferred the timed trial. At 16:10 UTC [#576](https://github.com/cdcavell/RCDS/issues/576)
+stopped before creation. At 16:20 UTC [#577](#withdrawal-preflight-after-592)
+recorded an empty deletion allowlist. The independent operator and observer
+still need to verify access during publisher loss, plan preservation,
+emergency contacts and a staffed UTC window. Nine offline decisions
+cannot demonstrate actual removal. No trial cleanup, incremental trial
+charges or trial tax reconciliation apply. Whole-subscription maximum,
+actual tax and fees, and remaining margin are unknown.
+
+After prerequisites are met, verify placement, runtime and denial on the
+closed host before delivery. During a scoped window check revocation,
+HTTPS, client separation, fixtures, health, restart and meters. Continuous
+traffic could exhaust quota or raise transfer charges. Suspend access
+on drift, test recovery before certificate expiry and escalate failed
+withdrawal immediately across billing periods. Local MVC, persistence,
+Pages and research status remain unchanged.
+
+Prepared by OpenAI Codex.
+
 ## Inherited scaffold and RCDS work
 
 Most of the code in this repository is not research. This section says where it came from and how to tell it apart from RCDS work. It was moved here from the repository README, which keeps a short summary.
