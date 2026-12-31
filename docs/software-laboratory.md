@@ -811,6 +811,40 @@ and [Quota enforcement](https://learn.microsoft.com/en-us/azure/app-service/web-
 The outbound allowance and stop behavior below still apply. Neither establishes the final bill.
 Prepared with OpenAI Codex.
 
+### Regional qualification before allocation (#571)
+
+**2026-12-31 · Defer allocation.** This update to [#516](https://github.com/cdcavell/RCDS/issues/516)
+under [#570](https://github.com/cdcavell/RCDS/issues/570) separates the
+operator's permissions from Azure's acceptance of the request. Pass applies
+only to the observation named in each row.
+
+| Prerequisite | Read-only evidence and result |
+| --- | --- |
+| Registration and scope | **Pass.** RCDS → Resource providers returned Microsoft.Web Registered. Resource groups listed rg-rcds-laboratory in South Central US. Keep both proposed resources in West Central US. |
+| Assignments and exemptions | **Pass for visible scopes.** In Policies, both Assignments and Exemptions returned empty lists separately at RCDS and RCDS/rg-rcds-laboratory. No visible assignment required a different SKU, location or add-on. There were no visible parameters or exceptions to apply. |
+| Ancestor coverage | **Unknown.** The scope picker exposed subscription, group and resource levels. This review could not inspect the parent management group directly or independently establish completeness of inherited policy visibility. Obtain an administrator's effective assignment and exclusion review for the exact site and server farm before approval. See [assignment scopes](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/scope#assignment-scopes). |
+| Denies and locks | **Pass for observed controls.** Subscription IAM → Deny assignments returned no results. Group IAM → View my access showed zero deny assignments for the operator. Subscription Resource locks and group Locks each reported no locks. Recheck both scopes immediately before any approved action. |
+| Operator rights | **Pass for role coverage.** My permissions showed [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged#owner). Group access confirmed inheritance from the subscription. This covers plan and site creation, access restriction writes, site stop and site and plan deletion at the role level. **Unknown** whether a separate cleanup operator can perform these actions independently. Verify that identity and access path separately. No write was attempted. |
+| Worker quota | **Pass for reported room.** Usage + quotas → App Service (Public Preview), all regions and usage, F1 VMs showed West Central US 0 of 30 used. South Central US **fails** at 0 of 0. **Unknown** Linux-specific availability. The rows omit OS and reserve no capacity. |
+| Plan allowance | **Pass for the design.** The [Free column, App Service plan and scale rows](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits) allows ten plans per region and one shared instance per plan. The same-day [subscription inventory](#corrective-review-on-2026-12-31-521) showed no resources. Refresh the plan count independently of the VM quota before approval. |
+| Combined offer | **Pass for selection only.** The [same-day selector evidence](#regional-offer-recheck-after-565) shows Code, Linux, .NET 10 LTS and Free F1 together for this group and region. This review reused that unsaved selection and rechecked the [DOTNETCORE 10 table](https://azure.github.io/AppService/2026/05/06/platform-release-channel.html). **Fail** the initial paid P0V3 default. **Unknown** whether offer conditions impose additional services on submission. |
+
+Use exactly one shared worker and one database-free RCDS-007 Web App.
+Retain the default hostname and platform TLS. Check the [single-app
+allowances](#limits-for-one-app-on-one-plan) including 60 CPU minutes/day,
+165 MB outbound/day and 1 GB filesystem space. Reject a database, paid
+diagnostics, monitoring, storage, certificate purchase or automatic upgrade.
+Require an offer review excluding forced extras and a [whole-bill bound](#corrective-review-on-2026-12-31-521)
+of $8/month including taxes and fees, with $2 reserved and $0 trial cost.
+
+Only a separately authorized allocation can demonstrate actual placement,
+effective site defaults, worker runtime patch and successful removal.
+Resolve policy coverage, offer conditions and independent withdrawal rights
+first. If any prerequisite stays unknown, keep MVC local. No validation
+request, registration, quota change or deployment was submitted.
+
+Prepared by OpenAI Codex from redacted portal observations.
+
 ### Evidence and gaps
 
 Microsoft references and the RCDS subscription were checked on 2026-12-30. The read-only Azure portal
