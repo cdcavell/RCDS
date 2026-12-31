@@ -843,6 +843,65 @@ Resolve policy coverage, offer conditions and independent withdrawal rights
 first. If any prerequisite stays unknown, keep MVC local. No validation
 request, registration, quota change or deployment was submitted.
 
+### Regional evidence after deployment approval (#571)
+
+**2026-12-31, 14:56–15:00 UTC · Read-only follow-up for [#516](https://github.com/cdcavell/RCDS/issues/516).**
+The [#578 decision](#continuing-hosting-decision-578) supersedes the earlier
+cost guarantee. Deployment approval stands. Track the USD 8 monthly target
+including tax and fees, preserve the separate USD 2 reserve and require zero
+incremental trial cost. No validation, creation, policy change or quota
+request was submitted. Defer allocation on the remaining unknowns below.
+
+| Check | Evidence and result |
+| --- | --- |
+| Inheritance | **Pass for hierarchy.** Resource Manager → Management groups showed one subscription in one group, RCDS under Tenant Root Group. **Unknown for effective root policy.** The policy scope picker offered subscription and resource group only. Seeing the parent did not establish access to its assignments. |
+| Assignments and exemptions | **Pass for visible lists.** Resource Manager → Policy returned no assignments or exemptions at RCDS. The [earlier group review](#regional-qualification-before-allocation-571) found neither at rg-rcds-laboratory. Resolve inherited effects on both resource types below. |
+| Denies, locks and rights | **Pass for the original operator at last read.** The same-day group and subscription checks above found no blocking deny or lock and inherited Owner rights for creation, restriction, stop and deletion. **Unknown for independent removal.** Recheck both operators at the group before creation under [#577](#withdrawal-review-577). |
+| Provider and worker | **Pass for registration and reported quota.** Microsoft.Web still showed Registered. App Service (Public Preview), all regions and usage, returned F1 VMs 0 of 30 used in West Central US and 0 of 0 in South Central US (**fail** there). Filtering for Linux returned no data. Linux-specific quota remains **unknown**. No capacity is reserved. |
+| Plan count | **Pass.** RCDS Resources showed 0 of 0 across all groups, types and locations. One new plan would use one of the ten regional Free plans in the [App Service limits table](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#app-service-limits). Count plans separately from workers. |
+| Offer | **Pass for the [same-day combined selector](#regional-offer-recheck-after-565).** Retain one West Central US Linux Code .NET 10 LTS Web App on one Free F1 shared worker. **Fail** the paid P0V3 default. No forced add-on was established by selection. Submission requirements remain **unknown**. |
+
+Keep the database-free RCDS-007 profile, platform hostname and TLS.
+Use the [Free allowances](#limits-for-one-app-on-one-plan) of 60 CPU
+minutes and 165 MB outbound per day with 1 GB filesystem space. Stop
+on any required database, paid monitoring, storage, certificate or upgrade.
+
+#### Read-only checks to resolve the gaps
+
+Azure CLI was unavailable on the review machine. These are pending checks.
+In an authenticated Azure CLI session verify the active subscription is
+RCDS privately. The administrator can query inherited assignments directly
+at the target group without relying on the portal's root picker.
+
+```sh
+az account show --query name -o tsv
+```
+
+Stop on a mismatch. Keep full output private.
+
+```sh
+az policy assignment list --resource-group rg-rcds-laboratory --disable-scope-strict-match true --filter 'atScope()'
+az policy exemption list --resource-group rg-rcds-laboratory --disable-scope-strict-match true
+az appservice list-locations --sku F1 --linux-workers-enabled
+az webapp list-runtimes --os-type linux --runtime dotnet --query '[].config' -o tsv
+```
+
+For [assignments](https://learn.microsoft.com/en-us/cli/azure/policy/assignment#az-policy-assignment-list)
+and [exemptions](https://learn.microsoft.com/en-us/cli/azure/policy/exemption#az-policy-exemption-list),
+review every page, inherited initiatives, exclusions, parameters, enforcement
+and exemption expiry for Microsoft.Web/serverfarms and Microsoft.Web/sites.
+Record scope coverage and effects only. A denied, partial or ambiguous read
+stays unknown. Reject a conflicting policy or forced paid dependency.
+
+Require West Central US in the [Linux F1 locations](https://learn.microsoft.com/en-us/cli/azure/appservice#az-appservice-list-locations)
+and .NET 10 in the [Linux runtime catalog](https://learn.microsoft.com/en-us/cli/azure/webapp#az-webapp-list-runtimes).
+Neither list establishes subscription capacity. If the quota remains
+OS-neutral, obtain subscription-specific confirmation from Azure before
+allocation. Only allocation can verify placement, actual SKU and worker
+count, effective defaults, installed patch and successful removal.
+
+Prepared by OpenAI Codex.
+
 Prepared by OpenAI Codex from redacted portal observations.
 
 ### Evidence and gaps
