@@ -680,6 +680,7 @@ class LivingPreprintTests(unittest.TestCase):
         summary = section[start:section.index("</p>", start)]
         for phrase in (
             "a missing link says nothing",
+            "Relations have no direction, and nothing is related to itself",
             "No overall set of points and no overall graph is supplied",
             "No whole may contain a point that no record lists",
             "exactly when the links cause no conflict",
@@ -691,8 +692,10 @@ class LivingPreprintTests(unittest.TestCase):
             "No external source was searched or opened. The closeout records no independent human review of the argument",
         ):
             self.assertIn(phrase, summary)
-        for text in (card, status_row, lab_card):
-            self.assertIn(summary, text)
+        # Anchor both ends, so text added before or after a copy of the summary fails.
+        self.assertIn(f"C0.</strong> {summary}</p>", card)
+        self.assertIn(f"Closeout at accepted commit</a>. {summary} The closest overlaps are", status_row)
+        self.assertIn(f"<p>{summary}</p>", lab_card)
         pin = f"blob/7822ba861597d75c68fada5a909e9c6d44479112/docs/rcds-024-overlap-check.md#{closeout}"
         for text in (section, status_row, lab_card):
             self.assertIn(pin, text)
