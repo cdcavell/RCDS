@@ -32,6 +32,31 @@ starts Kestrel on loopback with the expected Host. It checks the index,
 27 explorer routes, CSS, health, forbidden paths, query limit and host filter.
 Ordinary builds retain local MVC and the earlier single-explorer trial option.
 
+### Deploy from GitHub Actions
+
+The maintainer authorized this workflow for the existing public site.
+Push a release tag such as `v0.0.0-alpha-17` on a commit in main's history,
+or select **Actions → Publish MVC Laboratory → Run workflow** on `main`.
+The [workflow](../.github/workflows/publish-laboratory.yml) tests the solution
+and checks the public package before a separate deployment job signs in.
+Manual runs deploy the selected main revision. Merging alone does not deploy.
+
+Before first use, configure the GitHub environment `azure-laboratory`.
+Restrict it to branch `main` and release tags `v*.*.*`. Configure an Entra
+federated credential with issuer `https://token.actions.githubusercontent.com`,
+subject `repo:cdcavell/RCDS:environment:azure-laboratory` and audience
+`api://AzureADTokenExchange`. Grant the identity Website Contributor scoped
+to `rcds-laboratory` in `rg-rcds-laboratory`. Set environment variables
+`AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` to the
+corresponding Azure IDs. No publish profile is used.
+
+The workflow reads the runner IPv4 address from the denied SCM response,
+temporarily allows that address on SCM only, then removes the rule even
+after a failed upload. If a runner is lost or cleanup fails, remove the
+matching `gha-<run ID>-<attempt>` rule from SCM access restrictions and
+verify HTTP 403 from outside before retrying. A failed public check after
+upload does not roll back the site. Prepared with OpenAI Codex.
+
 ### Public operating settings
 
 Use only the existing West Central US Linux F1 site with one worker,

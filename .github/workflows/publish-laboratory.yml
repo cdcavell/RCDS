@@ -1,0 +1,114 @@
+# Prepared by OpenAI Codex at the maintainer's request.
+name: Publish MVC Laboratory
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  package:
+    if: >-
+      github.repository == 'cdcavell/RCDS' &&
+      (github.event_name == 'push' && !github.event.deleted ||
+       github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require a release from main
+        if: github.ref_type == 'tag'
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build and test
+        run: |
+          dotnet restore RCDS.slnx --locked-mode
+          dotnet build RCDS.slnx -c Release --no-restore -warnaserror
+          dotnet test --solution RCDS.slnx -c Release --no-build
+      - name: Package public MVC site
+        shell: pwsh
+        run: ./eng/laboratory/Publish-PublicLaboratory.ps1 -OutputDirectory "$env:RUNNER_TEMP/public"
+      - name: Verify public routes on loopback
+        run: python3 eng/laboratory/verify_public_lab.py "$RUNNER_TEMP/public/publish"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mvc-laboratory
+          path: ${{ runner.temp }}/public/laboratory.zip
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: azure-laboratory
+    concurrency: azure-laboratory
+    permissions:
+      id-token: write
+    env:
+      GROUP: rg-rcds-laboratory
+      APP: rcds-laboratory
+      RULE: gha-${{ github.run_id }}-${{ github.run_attempt }}
+      SCM: https://rcds-laboratory.scm.azurewebsites.net/
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: mvc-laboratory
+          path: ${{ runner.temp }}/package
+      - uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Identify runner from Azure's denied SCM response
+        id: runner_ip
+        run: |
+          az webapp config access-restriction show -g "$GROUP" -n "$APP" -o json |
+            jq -e '.scmIpSecurityRestrictionsDefaultAction == "Deny" and
+                   .scmIpSecurityRestrictionsUseMain == false and
+                   all(.scmIpSecurityRestrictions[]; .action == "Deny")'
+          status=$(curl -4sS -I -o headers -w '%{http_code}' "$SCM")
+          [[ "$status" == 403 ]]
+          ip=$(awk 'tolower($1)=="x-ms-forbidden-ip:" {print $2}' headers | tr -d '\r')
+          [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]
+          echo "RUNNER_IPV4=$ip" >> "$GITHUB_OUTPUT"
+      - name: Allow only this runner on SCM
+        id: allow
+        env:
+          RUNNER_IPV4: ${{ steps.runner_ip.outputs.RUNNER_IPV4 }}
+        run: |
+          az webapp config access-restriction add -g "$GROUP" -n "$APP" --scm-site true \
+            --rule-name "$RULE" --priority 100 --action Allow --ip-address "$RUNNER_IPV4/32" -o none
+      - name: Deploy public ZIP
+        timeout-minutes: 10
+        run: |
+          for i in {1..30}; do
+            status=$(curl -4sS -I -o /dev/null -w '%{http_code}' "$SCM")
+            if [[ "$status" != 403 ]]; then break; fi
+            sleep 3
+          done
+          [[ "$status" != 403 ]]
+          az webapp deploy -g "$GROUP" -n "$APP" --type zip --src-path "$RUNNER_TEMP/package/laboratory.zip"
+      - name: Remove runner exception and verify SCM denial
+        if: always() && steps.allow.outcome != 'skipped' && steps.runner_ip.outputs.RUNNER_IPV4 != ''
+        run: |
+          az webapp config access-restriction remove -g "$GROUP" -n "$APP" --scm-site true --rule-name "$RULE" -o none
+          for i in {1..30}; do
+            if [[ $(curl -4sS -I -o /dev/null -w '%{http_code}' "$SCM") == 403 ]]; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Check public Laboratory
+        run: curl -fsS --retry 5 --retry-all-errors https://rcds-laboratory.azurewebsites.net/Laboratory -o /dev/null
