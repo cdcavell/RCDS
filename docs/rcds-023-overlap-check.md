@@ -2,7 +2,7 @@
 
 Phase 0A, 2027-01-01, for [#549](https://github.com/cdcavell/RCDS/issues/549) under [#548](https://github.com/cdcavell/RCDS/issues/548). **Proposed, unregistered, planning only; not independently reviewed.** Screening a candidate is not selecting or activating a research target. Evidence is pinned to `main` at [`67ca47a`](https://github.com/cdcavell/RCDS/tree/67ca47a551988965733db1105f966c94768ee08d).
 
-**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate L23 has a negative answer for the whole frozen class, by a hand argument about symmetry. One step of joint choice does occur: an eight-vertex sphere is given below whose triangles single out exactly one pair of a position and a move. Two such steps in a row for the same position never occur. The reason is that each such step must strictly enlarge the symmetry group, and eight vertices leave no room for two enlargements. No material gap is left for more hand controls or a source audit.
+**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate L23 has a negative answer for the whole frozen class, by a hand argument about symmetry. One step of joint choice does occur: an eight-vertex sphere is given below whose triangles single out exactly one pair of a position and a move. Two such steps in a row for the same position never occur. Each such step strictly enlarges the symmetry group. In a two-step chain the group orders would be 1, 2 and at least 4, so the third group would contain a nontrivial rotation at the tracked vertex. The eight-vertex screen then leaves only one possible third complex, $M$, and working backwards from it fails in every case. No material gap is left in that answer for more hand controls or a source audit. Attribution remains unresolved, as recorded below.
 
 ## Baseline and review status
 
@@ -64,7 +64,7 @@ $K_e$ in the definition of $U$ is a hypothetical complex computed from $K$ and $
 
 ## The pairing control for W
 
-Let $e=ab$ be legal and fixed, with opposite vertices $c$ and $d$. The flip lowers the degrees of $a$ and $b$ by one, raises those of $c$ and $d$ by one, and changes no other degree. Every automorphism of $K$ preserves $\{a,b\}$, hence also the two triangles on $ab$ and the pair $\{c,d\}$. So if it fixes one member of a pair, it fixes the other. Call the other member the *partner* of $v$.
+Let $e=ab$ be legal and fixed, with opposite vertices $c$ and $d$. The flip lowers the degrees of $a$ and $b$ by one, raises those of $c$ and $d$ by one, and changes no other degree. Every automorphism of $K$ preserves $\{a,b\}$, hence also the two triangles on $ab$ and the pair $\{c,d\}$. So if it fixes one member of a pair, it fixes the other. If $(v,e)\in W(K)$, the degree of $v$ changes, so $v$ is one of $a,b,c,d$. Call the other member of its pair the *partner* of $v$.
 
 **Result.** For each fixed legal $e$, the vertices that appear with $e$ in $W(K)$ come in partner pairs. So $W(K)$ has an even number of members and never exactly one. The control holds as #548 stated it. It is an elementary symmetry fact.
 
@@ -76,15 +76,15 @@ Let $e=ab$ be legal and fixed, with opposite vertices $c$ and $d$. The flip lowe
 
 **G2.** If $U(K)=\{(v,e)\}$, then $\mathrm{Aut}(K)\subsetneq\mathrm{Aut}(K_e)$, and the new edge $cd$ is not fixed by $\mathrm{Aut}(K_e)$. *Argument.* The partner $v'$ of $v$ is fixed by $\mathrm{Aut}(K)$, so $(v',e)\in W(K)$. It is not in $U(K)$, so some automorphism of $K_e$ moves $v'$. That automorphism is not in $\mathrm{Aut}(K)$. If $cd$ were fixed by $\mathrm{Aut}(K_e)$, then G1 for the reverse flip would give $\mathrm{Aut}(K_e)\subseteq\mathrm{Aut}(K)$. ∎
 
-**G3.** An automorphism that fixes a vertex $x$ and acts as the identity on its link is the identity. So the automorphisms that fix $x$ act on the link cycle of $x$ as a group of rotations and reflections, without loss. *Argument.* It fixes all vertices of a triangle. Each neighboring triangle shares two fixed vertices, so its third vertex is fixed too. All triangles are reached in this way. ∎
+**G3.** An automorphism that fixes a vertex $x$ and acts as the identity on its link is the identity. So the automorphisms that fix $x$ act on the link cycle of $x$ faithfully, as a group of rotations and reflections. *Argument.* It fixes all vertices of a triangle. Each neighboring triangle shares two fixed vertices, so its third vertex is fixed too. All triangles are reached in this way. ∎
 
 **G4.** If $(v,e)\in W(K)$, then $\mathrm{Aut}(K)$ has at most two elements, and one that is not the identity acts on the link of $v$ as a reflection. *Argument.* All of $\mathrm{Aut}(K)$ fixes $v$. If $v$ is $a$ or $b$, then its partner is a fixed vertex of the link cycle. If $v$ is $c$ or $d$, then $ab$ is a fixed edge of the link cycle. At most one reflection and no nontrivial rotation does either. ∎
 
 **Consequence for L23.** Suppose $K$, $K'=K_e$ and $K''=K'_f$ come from a positive case. By G2 twice, $\mathrm{Aut}(K)\subsetneq\mathrm{Aut}(K')\subsetneq\mathrm{Aut}(K'')$. By G4 the middle group has at most two elements. So:
 
 1. $\mathrm{Aut}(K)$ is trivial.
-2. $\mathrm{Aut}(K')$ has order 2, and its nontrivial element is a reflection at $v$.
-3. $\mathrm{Aut}(K'')$ fixes $v$, contains that reflection and has order at least 4. So it contains a nontrivial rotation at $v$.
+2. $\mathrm{Aut}(K')$ has order 2, and its nontrivial element acts as a reflection on the link of $v$ in $K'$.
+3. $\mathrm{Aut}(K'')$ fixes $v$ and strictly contains the order-2 group $\mathrm{Aut}(K')$, so its order is at least 4. By G3 it acts faithfully on the link of $v$ in $K''$ by rotations and reflections. Any such group of order at least 4 contains a nontrivial rotation, since the product of two different reflections is one.
 
 These steps use no count of vertices.
 
@@ -112,16 +112,16 @@ and the half turn $(1\,4)(2\,5)(3\,6)$. They move every vertex except $v$ and $w
 
 Two details justify the case reductions below. First, a collection of triangles already using each of its edges twice must exhaust the surface. Triangles at each vertex are connected through shared edges because its link is a cycle, and the vertex graph is connected. Second, on a four-cycle a half turn pairs opposite vertices. Specifying the two exchanged pairs therefore determines all four cycle edges. When applying a previously analyzed degree-six case at another vertex $y$, only fixedness under $\rho$ is needed for the incidence count. Fixedness of $x$ under the full group is used to exclude the resulting symmetric cases.
 
-*Other vertices fixed by $\rho$.* At any of them $\rho$ also acts as a rotation. For odd $p$ this holds because a reflection has order 2. For $p=2$, $\rho$ preserves the cyclic orders at $x$, so it preserves the orientation everywhere, which a reflection does not. So no two vertices fixed by $\rho$ are adjacent, and each has as neighbors a union of $\rho$-orbits of size $p$. Write $1,\ldots,k$ for the link of $x$ in order.
+*Other vertices fixed by $\rho$.* At any of them $\rho$ acts nontrivially on the link, by G3, and in fact as a rotation. For odd $p$ this holds because a reflection has order 2. For $p=2$, $\rho$ preserves the orientation at $x$, hence everywhere on the connected orientable surface, while a reflection at a fixed vertex would reverse it. So no two vertices fixed by $\rho$ are adjacent, and each has as neighbors a union of $\rho$-orbits of size $p$. Write $1,\ldots,k$ for the link of $x$ in order.
 
 - **$k=7$.** The five triangles not at $x$ are permuted by $\rho$, which has order 7, so each is preserved. A map of order 7 that preserves a triangle fixes its vertices, but $\rho$ fixes none of the seven. Impossible.
 - **$k=5$.** The other two vertices are fixed by $\rho$, so each is joined to all five link vertices. With the edges at $x$ and in the link this gives 20 edges, more than 18. Impossible.
-- **$k=6$.** One other vertex $y$ remains, and $\rho$ fixes it.
+- **$k=6$.** One other vertex $y$ remains, and $\rho$ fixes it. Its degree is a multiple of $p$, at least 3, and at most 6 because $y$ is not adjacent to $x$.
   - *$\deg y=6$.* The triangles at $x$ and $y$ are all twelve, so both use the same cycle. This is $L$.
   - *$p=3$, $\deg y=3$.* Name the neighbors of $y$ as $1,3,5$. The other three triangles must supply the second triangle for the six link edges and for $13$, $35$, $51$, which are nine sides, so they have no other edges. The one on $12$ has third vertex $z$ with $2z$ among these, so $z=3$. Likewise for the rest. This is $K_0$.
   - *$p=2$, $\deg y=4$.* Name the two neighbors missing at $y$ as $1,4$. The half turn exchanges $2,5$ and $3,6$, so the link of $y$ is $2,3,5,6$. The last two triangles must supply $34$, $45$, $35$ and $61$, $12$, $26$. This is $M$, with $x=w$ and $y=v$.
 - **$k=4$, $p=2$.** Three other vertices remain, so one or three are fixed by $\rho$.
-  - *Three.* Each has at least four neighbors, and only $1,2,3,4$ are available. With $x$ that makes 16 edges, and the link adds 4. Impossible.
+  - *Three.* Each has even degree at least 3, hence at least 4, and only $1,2,3,4$ are available as neighbors. With $x$ that makes 16 edges, and the link adds 4. Impossible.
   - *One, $y$, and an exchanged pair $z,z'$.* If $\deg y=6$, the case $k=6$, $p=2$ applied at $y$ gives $L$ or $M$; in $M$ the other vertex fixed by the half turn is $v$, so $x=v$. If $y$ is joined to $1,2,3,4$, its link is the same cycle, and the eight triangles at $x$ and $y$ close up with six vertices. Impossible. Otherwise name the neighbors of $y$ as $1,3,z,z'$, with link $1,z,3,z'$. Exactly two edges are not yet listed. The triangle on $12$ away from $x$ has third vertex 3, 4, $z$ or $z'$. With 3 or 4, its image under $\rho$ closes up the surface on $x,1,2,3,4$. So name it $12z$; then $34z'$ is its image, and the two missing edges are $2z$ and $4z'$. The triangle on $23$ must then be $23z$, and its image is $41z'$. This is $L$ with $1$ and $3$ in the places of $v$ and $w$.
 - **$k=3$, $p=3$.** Four other vertices remain, so one or four are fixed by $\rho$.
   - *Four.* With $x$ there are five fixed vertices, no two adjacent. So each triangle contains one of the edges $12$, $23$, $31$. That allows at most six triangles. Impossible.
@@ -133,7 +133,7 @@ In $L$ and $K_0$ no vertex is fixed, so $x$ cannot be fixed there. Only $M$ is l
 
 By the [consequence above](#each-single-choice-enlarges-the-symmetry) and G5, a positive case has $K''=M$, and the tracked vertex is $v$ or $w$ in the names of $M$. Work backwards.
 
-**The last step.** $K'$ comes from $M$ by a legal reverse flip of an edge $g$. By G1, $\mathrm{Aut}(K')\subseteq\mathrm{Aut}(M)$, and it preserves $g$. Its nontrivial element is a reflection, $r_1$ or $r_2$.
+**The last step.** $K'$ comes from $M$ by a legal reverse flip of an edge $g$. By G1, $\mathrm{Aut}(K')\subseteq\mathrm{Aut}(M)$. So every element of $\mathrm{Aut}(K')$ preserves both $K'$ and $M$, hence the two triangles of $M$ that are not in $K'$, and hence their common edge $g$. The nontrivial element is not the half turn, which preserves no edge of $M$. So it is $r_1$ or $r_2$.
 
 | Reflection | Edges of $M$ it preserves | Flip |
 | --- | --- | --- |
@@ -141,14 +141,16 @@ By the [consequence above](#each-single-choice-enlarges-the-symmetry) and G5, a 
 | $r_1$ | $26$, $35$ | Legal: $26$ becomes $v1$, $35$ becomes $v4$. The half turn exchanges the two |
 | $r_2$ | $23$, $56$ | Legal: each becomes $vw$. The half turn exchanges the two |
 
-- **$g=23$.** Then $f=vw$ in $K'$. Both $v$ and $w$ are fixed by $\mathrm{Aut}(M)$, so both $(v,f)$ and $(w,f)$ are in $U(K')$. Not a single pair. Excluded.
+The half turn fixes $v$ and $w$ and exchanges $26$ with $35$ and $56$ with $23$. So $35$ and $23$ may stand for their pairs without changing the tracked vertex or the conclusion. For $26$, $K'$ is the half-turn image of the complex $N$ below, not $N$ itself.
+
+- **$g=23$.** Then $f=vw$ in $K'$. Both $v$ and $w$ are fixed by $\mathrm{Aut}(M)$, and so by its subgroup $\mathrm{Aut}(K')$. The flip of $f$ changes both degrees. So both $(v,f)$ and $(w,f)$ are in $U(K')$. Not a single pair. Excluded.
 - **$g=35$.** The four vertices involved are $3,5,4,v$, and only $v$ is fixed by $\mathrm{Aut}(M)$. So the tracked vertex is $v$, and $f=v4$. Call this complex $N$.
 
 $$N:\quad w12,w23,w34,w45,w56,w61,\quad v23,v34,v45,v56,v62,\quad 126.$$
 
 So $K'=N$ and $\mathrm{Aut}(N)=\{\mathrm{id},r_1\}$. As a direct check, $w$ is the only vertex of degree 6 and $1$ the only one of degree 3, which leaves at most the identity and $r_1$.
 
-**The first step.** $K$ comes from $N$ by a legal reverse flip of an edge $g'$ that involves $v$. By G2, $g'$ is not preserved by $r_1$. The edges at $v$ and in the link $2,3,4,5,6$ of $v$, without the preserved $v4$ and $26$, form four pairs exchanged by $r_1$. One of each pair is enough.
+**The first step.** $K$ comes from $N$ by a legal reverse flip of an edge $g'$ with $v$ in at least one of its two triangles. Otherwise $v$ would have the same degree in $K$ and $N$, and $(v,e)$ would not be in $W(K)$. By G2, $g'$ is not preserved by $r_1$. The edges at $v$ and in the link $2,3,4,5,6$ of $v$, without the preserved $v4$ and $26$, form four pairs exchanged by $r_1$. One of each pair is enough: $r_1$ fixes $v$ and carries the $K$ for one member to the $K$ for the other, and the definitions respect renaming.
 
 | $g'$ | Becomes | Why this $K$ fails |
 | --- | --- | --- |
@@ -194,7 +196,7 @@ $$U(N)=\{(v,v4)\}.$$
 
 A flip changes a degree by at most one, so the sets are complete.
 
-**Not worked.** Relabeled copies were not worked, since renaming is covered by the general argument above. Spheres with a trivial group were met only as possible first complexes. Whether some of them have a $U$ with exactly one member was not examined, and L23 does not need it. No complexes were enumerated, and no computation was performed.
+**Not worked.** Relabeled copies were not worked, since renaming is covered by the general argument above. Spheres with a trivial group were met only as possible first complexes. Whether some of them have a $U$ with exactly one member was not examined, and L23 does not need it. No computational enumeration of the class or other computation was performed.
 
 **What would refute this.** An eight-vertex sphere missing from G5; an error in a listed automorphism or triangle list; a legal preserved edge of $M$ or $N$ missing from a table; or an explicit pair of complexes that meets L23.
 
@@ -250,7 +252,7 @@ No external source was searched or opened, and the argument relies on none. Auto
 
 #548 and #549 ask for a stop when elementary symmetry reasoning settles the material question. It does. L23 is answered for every member of the class.
 
-- **[#550](https://github.com/cdcavell/RCDS/issues/550), 0B:** it would look for one witness or obstruction and check persistence. Both are done above, within the three allowed controls.
+- **[#550](https://github.com/cdcavell/RCDS/issues/550), 0B:** it would look for one witness or obstruction and check persistence. Both are done above. The controls worked were $K_0$, $L$ and $N$. $M$ and the possible first complexes enter only as cases forced by the screen, not as additional controls.
 - **[#551](https://github.com/cdcavell/RCDS/issues/551), 0C:** a source check could supply credit for known facts. No source question affects the answer.
 - **Revise/defer** needs a precise gap. The unexamined items are outside L23. A larger carrier or a changing position would be a new proposal, and #548 excludes substituting one here.
 
@@ -283,4 +285,4 @@ These reviews come before optional RCDS-023 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#552](https://github.com/cdcavell/RCDS/issues/552) on separate instruction, with #550 and #551 left unstarted. Whether RCDS-023 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI Codex reviewed the hand argument and clarified sphere membership, symmetry, reading and overlap claims. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI Codex reviewed the hand argument and clarified sphere membership, symmetry, reading and overlap claims. An AI-assisted review by Meta AI on [PR #624](https://github.com/cdcavell/RCDS/pull/624) led to further wording and proof-step clarifications, applied by Anthropic Claude. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.

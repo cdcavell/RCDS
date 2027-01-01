@@ -10,7 +10,7 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
-- Added the [RCDS-023 Phase 0A overlap check](docs/rcds-023-overlap-check.md) (#549 under #548). It asks when an unmarked eight-vertex sphere singles out one observer position and one flip together. By hand, it gives one sphere that does so once, shows that no sphere in the class does so twice in a row at the same position, because each such step must enlarge the symmetry group, and recommends C0, subject to maintainer decision. Planning only: RCDS-023 stays proposed and unregistered, #550 to #552 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
+- Added the [RCDS-023 Phase 0A overlap check](docs/rcds-023-overlap-check.md) (#549 under #548). It asks whether an unmarked eight-vertex sphere can single out one observer position and one flip twice in a row at the same position. By hand, it gives one sphere that does so once, and shows that no sphere in the class does so twice: each single choice strictly enlarges the symmetry group, which forces a rotation in the third complex, and the remaining eight-vertex cases are excluded one by one. It recommends C0, subject to maintainer decision. Planning only: RCDS-023 stays proposed and unregistered, #550 to #552 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.
 
 ## [0.0.0-alpha-18] - 2027-01-01
 
