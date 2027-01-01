@@ -688,7 +688,7 @@ class LivingPreprintTests(unittest.TestCase):
             "does not show structure arising from nothing",
             "not produced in time or by observing",
             "does not decide whether structure must come before observation",
-            "No external source was searched or opened, and no human mathematician has checked the argument",
+            "No external source was searched or opened. The closeout records no independent human review of the argument",
         ):
             self.assertIn(phrase, summary)
         for text in (card, status_row, lab_card):
