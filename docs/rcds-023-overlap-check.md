@@ -37,11 +37,11 @@ $K_e$ in the definition of $U$ is a hypothetical complex computed from $K$ and $
 
 **L23 (candidate, as posed in #548).** Is there a $K$ in the class with $U(K)=\{(v,e)\}$ such that $K'=K_e$ has $U(K')=\{(v,f)\}$ at the same vertex $v$, and $S(K,v)\ne S(K',v)$?
 
-**Class membership and preservation.** The [RCDS-021 argument](rcds-021-overlap-check.md#typing-check) shows that a legal flip keeps edges in two triangles, links as single cycles, the graph connected and the counts unchanged. The [RCDS-022 argument](rcds-022-overlap-check.md#typing-check) adds orientability. The same arguments cover the reverse flip, which is always legal. None uses a surrounding space. That these counts describe the topological sphere is a standard statement and stays an unchecked source lead. Nothing below depends on the name.
+**Class membership and preservation.** The [RCDS-021 argument](rcds-021-overlap-check.md#typing-check) shows that a legal flip keeps edges in two triangles, links as single cycles, the graph connected and the counts unchanged. The [RCDS-022 argument](rcds-022-overlap-check.md#typing-check) adds orientability. The same arguments cover the reverse flip, which is always legal. None uses a surrounding space. The negative argument needs only the listed incidence and surface hypotheses, which every triangulated sphere here satisfies. For the examples, the [two disk gluings](rcds-021-overlap-check.md#one-witness-eight-vertices-degree-six) establish spherical membership for $L$ and $K_0$. The legal flips $L \to N \to M$ below replace a triangulated quadrilateral disk by the same disk with the other diagonal, keeping its boundary. Thus $N$ and $M$ are spheres too. No converse from the Euler count is needed.
 
 **Renaming.** If $h:K\to K^*$ is an isomorphism, conjugation by $h$ carries $\mathrm{Aut}(K)$ to $\mathrm{Aut}(K^*)$, legal flips to legal flips and $K_e$ to $K^*_{h(e)}$. So $W(K^*)=h(W(K))$ and $U(K^*)=h(U(K))$. This is a check that the definitions do not depend on names. It is different from uniqueness: $U$ can be empty or have several members and still respect renaming.
 
-**Labels cannot help.** Two vertices in one orbit are exchanged by an automorphism, so no rule that respects renaming can pick one of them. A canonical labeling algorithm outputs a standard copy of $K$. When $K$ has symmetries, it does not say which of two exchanged vertices is meant.
+**Labels cannot help.** For distinct vertices in one orbit, some automorphism sends the first to the second. It need not swap them. A rule respecting renaming cannot select either as a unique vertex. A canonical labeling algorithm outputs a standard copy of $K$. When $K$ has symmetries, it does not say which original vertex in a nontrivial orbit is meant.
 
 ## Input ledger
 
@@ -53,13 +53,13 @@ $K_e$ in the definition of $U$ is a hypothetical complex computed from $K$ and $
 | Not supplied | A mark, an order on vertices, an outside space, coordinates, an orientation choice, a clock, a scheduler, a history, a random seed, a target |
 | Bookkeeping only | Vertex names; following $v$ from $K$ to $K'$ when two sets $U$ are compared |
 
-**$U$ is a test on the whole complex.** Deciding whether a vertex is fixed needs every triangle. An observer with only the star of $v$ has one number, the degree. Nothing here says that such an observer could find $\mathrm{Aut}(K)$, $U(K)$ or its own position.
+**$U$ is a test on the whole complex.** Fixedness quantifies over automorphisms of the entire complex. For example, $w$ has degree six in both $L$ and $N$ below. It can move in $L$ but is fixed in $N$. An observer with only the star of $v$ has one number, the degree. Nothing here says that such an observer could find $\mathrm{Aut}(K)$, $U(K)$ or its own position.
 
-**Four outcomes kept apart.**
+**Three sizes of $U$ and a separate orbit question.**
 
 - $U(K)$ is empty: no joint choice is available under this test.
 - $U(K)$ has several members: the test leaves the choice open.
-- All eligible moves form one orbit of a larger size: the *type* of move is settled, but no literal move is.
+- Before imposing fixedness, a family of candidate moves may form one orbit of size greater than one. That determines a type only. Every pair in $U$ already has a singleton orbit.
 - $U(K)$ has one member: the test forces one pair on this instance. That is not a law for all instances, and it does not say that the move happens.
 
 ## The pairing control for W
@@ -90,6 +90,8 @@ These steps use no count of vertices.
 
 ## Only one possible third complex
 
+**Stop check before using examples.** The overlap tests and G1–G4 restrict a possible chain to the group sizes above. They do not exclude those sizes or show that persistence separates partners. This leaves a question about the actual incidences on eight vertices. G5 and the reverse flips address it by necessary cases. The three controls below also occur in that argument and check the separate one-step question.
+
 Here the number eight enters. Two spheres from [RCDS-021](rcds-021-overlap-check.md#one-witness-eight-vertices-degree-six) are needed, and one new complex $M$.
 
 | Complex | Triangles | Fixed vertices |
@@ -107,6 +109,8 @@ and the half turn $(1\,4)(2\,5)(3\,6)$. They move every vertex except $v$ and $w
 **G5.** Let $X$ be in the class, let $x$ be a vertex fixed by $\mathrm{Aut}(X)$, and let some automorphism act on the link of $x$ as a nontrivial rotation. Then $X$ is isomorphic to $M$, with $x$ corresponding to $v$ or $w$.
 
 *Argument.* Some power $\rho$ of that rotation has prime order $p$, and $p$ divides $k=\deg x$. So $(k,p)$ is $(3,3)$, $(4,2)$, $(5,5)$, $(6,2)$, $(6,3)$ or $(7,7)$.
+
+Two details justify the case reductions below. First, a collection of triangles already using each of its edges twice must exhaust the surface. Triangles at each vertex are connected through shared edges because its link is a cycle, and the vertex graph is connected. Second, on a four-cycle a half turn pairs opposite vertices. Specifying the two exchanged pairs therefore determines all four cycle edges. When applying a previously analyzed degree-six case at another vertex $y$, only fixedness under $\rho$ is needed for the incidence count. Fixedness of $x$ under the full group is used to exclude the resulting symmetric cases.
 
 *Other vertices fixed by $\rho$.* At any of them $\rho$ also acts as a rotation. For odd $p$ this holds because a reflection has order 2. For $p=2$, $\rho$ preserves the cyclic orders at $x$, so it preserves the orientation everywhere, which a reflection does not. So no two vertices fixed by $\rho$ are adjacent, and each has as neighbors a union of $\rho$-orbits of size $p$. Write $1,\ldots,k$ for the link of $x$ in order.
 
@@ -179,7 +183,7 @@ $$U(N)=\{(v,v4)\}.$$
 
 **What this control shows.** The triangles of $N$, with no mark, single out one position and one move under this test. The group of $N$ is fully known, so this is a claim of fixedness and not a sample of automorphisms.
 
-**After that move.** $U$ is calculated again from $M$ alone, with no mark passed on. No edge of $M$ is preserved by both $r_1$ and $r_2$, so $W(M)$ and $U(M)$ are empty. The joint choice is available once and then disappears. Two flips of $M$, of $26$ and $35$, lead back to copies of $N$. They form one orbit, so the type of return is settled and the literal move is not. A return is not a direction of time.
+**After that move.** $U$ is calculated again from $M$ alone, with no mark passed on. No edge of $M$ is preserved by both $r_1$ and $r_2$, so $W(M)$ and $U(M)$ are empty. The joint choice is available once and then disappears. Two flips of $M$, of $26$ and $35$, lead back to copies of $N$. These two moves form one orbit. The symmetry distinguishes their common type without choosing between them. A return is not a direction of time.
 
 **Possible next readings.** They are found over all legal flips, not only the selected one.
 
@@ -214,9 +218,9 @@ A flip changes a degree by at most one, so the sets are complete.
 | RCDS-011: [selection authority and symmetry](rcds-011-preliminary-definitions.md#selection-authority-and-symmetry) | **Closest overlap in the logic.** A selector that respects renaming must pick a fixed vertex, and a symmetric graph may have none. It also says that selectors on restricted classes are not ruled out. $N$ is such a case, with a move in place of a root alone. Nothing is updated there |
 | RCDS-009: [symmetry tests](rcds-009-preliminary-definitions.md#typed-symmetry-and-provenance-tests-local-planning-criteria) | Respecting renaming is not selection, and a label that breaks a symmetry is extra data. The fixedness test applies both points |
 | RCDS-016: [determined direction](rcds-016-overlap-check.md#what-would-count-as-a-structurally-determined-direction) | **Closest overlap in the obstruction.** Invariant directions come in twos there, as partners do in $W$. There the two are never separated. Here a symmetry of the *successor* can separate them |
-| RCDS-013 expansion: [UH1](rcds-013-expansion-preliminary-definitions.md#deletion-with-hidden-names), [TS7](rcds-013-expansion-preliminary-definitions.md#statements) | UH1 counts event types as orbits of the automorphism group on eligible pairs. That is the same separation of one orbit from one literal move. TS7 concerns what a mark can see of a step |
+| RCDS-013 expansion: [UH1](rcds-013-expansion-preliminary-definitions.md#deletion-with-hidden-names), [TS7](rcds-013-expansion-preliminary-definitions.md#statements) | UH1 asks which last deletion can be recovered from a result up to renaming. TS7 asks whether a supplied mark sees a deletion. Here the two returns from $M$ to copies of $N$ form one orbit, but $M$ alone does not record which edge was inserted or whether that history occurred |
 | RCDS-012: [determination](rcds-012-preliminary-definitions.md#baseline-definitions), [Criterion (L)](rcds-012-preliminary-definitions.md#what-an-extra-datum-is) | The equal-data test. Whether $U$ has one member is a function of $K$, so it is determined by the full input trivially. L23 asks when that function takes one kind of value twice |
-| RCDS-021: [model](rcds-021-overlap-check.md#frozen-model-and-candidate), [screen](rcds-021-overlap-check.md#screen-of-l21) | Same class, rule and reading, with a supplied mark. Only the two spheres and the class preservation are used here |
+| RCDS-021: [model](rcds-021-overlap-check.md#frozen-model-and-candidate), [screen](rcds-021-overlap-check.md#screen-of-l21) | Same class, rule and reading, with a supplied mark. The two spheres and flip preservation support the controls. The degree table separately explains why the $S$ condition is redundant |
 | RCDS-022: [screen of L22](rcds-022-overlap-check.md#screen-of-l22) | Marks on one complex with equal readings and unequal next readings. The mark is supplied |
 | RCDS-020: [screen of L20](rcds-020-overlap-check.md#screen-of-l20) | A local change invisible at a supplied vertex. No selection is asked for |
 | RCDS-018: [what the description determines](rcds-018-overlap-check.md#what-the-description-determines); RCDS-019: [what the graph determines](rcds-019-overlap-check.md#what-the-graph-determines) | The unknown there is the rule or the matching. RCDS-019 also separates unique from unique up to automorphism. Here the rule is supplied |
@@ -279,4 +283,4 @@ These reviews come before optional RCDS-023 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#552](https://github.com/cdcavell/RCDS/issues/552) on separate instruction, with #550 and #551 left unstarted. Whether RCDS-023 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI Codex reviewed the hand argument and clarified sphere membership, symmetry, reading and overlap claims. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
