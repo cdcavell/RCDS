@@ -2,6 +2,8 @@
 
 Phase 0A, 2027-01-01, for [#549](https://github.com/cdcavell/RCDS/issues/549) under [#548](https://github.com/cdcavell/RCDS/issues/548). **Proposed, unregistered, planning only; not independently reviewed.** Screening a candidate is not selecting or activating a research target. Evidence is pinned to `main` at [`67ca47a`](https://github.com/cdcavell/RCDS/tree/67ca47a551988965733db1105f966c94768ee08d).
 
+**Closed out on merge of the closeout for [#552](https://github.com/cdcavell/RCDS/issues/552).** The maintainer accepted C0 and chose retirement on 2027-01-01; retirement takes effect on that merge; see the [closeout](#closeout-c0-no-suitable-bounded-target-issue-552). The text between this line and that section is the Phase 0A note as merged and is kept as history, including its original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** The candidate L23 has a negative answer for the whole frozen class, by a hand argument about symmetry. One step of joint choice does occur: an eight-vertex sphere is given below whose triangles single out exactly one pair of a position and a move. Two such steps in a row for the same position never occur. Each such step strictly enlarges the symmetry group. In a two-step chain the group orders would be 1, 2 and at least 4, so the third group would contain a nontrivial rotation at the tracked vertex. The eight-vertex screen then leaves only one possible third complex, $M$, and working backwards from it fails in every case. No material gap is left in that answer for more hand controls or a source audit. Attribution remains unresolved, as recorded below.
 
 ## Baseline and review status
@@ -286,3 +288,63 @@ These reviews come before optional RCDS-023 work. No review scope changes and no
 If the maintainer accepts C0, the next step is the closeout [#552](https://github.com/cdcavell/RCDS/issues/552) on separate instruction, with #550 and #551 left unstarted. Whether RCDS-023 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. OpenAI Codex reviewed the hand argument and clarified sphere membership, symmetry, reading and overlap claims. An AI-assisted review by Meta AI on [PR #624](https://github.com/cdcavell/RCDS/pull/624) led to further wording and proof-step clarifications, applied by Anthropic Claude. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #552)
+
+**Decision date:** 2027-01-01. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's choice; until then RCDS-023 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After [PR #624](https://github.com/cdcavell/RCDS/pull/624) was merged, the maintainer was asked “Do you accept C0 and want RCDS-023 retired?” and chose the option “Accept C0 and retire”. The question stated that the argument was worked by hand and that no human mathematician has checked it. The evidence is the Phase 0A note above, merged in [`7df6ef7`](https://github.com/cdcavell/RCDS/commit/7df6ef7a17469aa34c856c30c7b042255bb0c962).
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here one answer covered both.
+
+### Plain-language answer
+
+The central question was: can a structure contain within itself everything necessary to determine how it changes, what can be observed from within it, and what possibilities emerge from those changes? For spheres made of triangles on eight points, under this one test only:
+
+- **What does the structure supply?** Its list of triangles. From that list follow its edges, its symmetries, which moves are allowed and what each point would see. No surrounding space was needed, and nothing was marked.
+- **What was supplied from outside?** The kind of move, the way of looking from a point, and the two requirements of the test: the point's view must change, and the point must still be distinguishable afterwards. The structure produced none of these.
+- **What does symmetry rule out?** If a symmetry of the structure carries one point to another, no rule that ignores names can pick just one of them. The same holds for moves.
+- **Can the triangles single out one point and one move together?** Yes, in some cases. The sphere [$N$](#three-hand-controls) singles out exactly one pair. Three other spheres worked here single out none.
+- **Is the same point still distinguished after the change?** In $N$, yes: after the selected move, every symmetry still leaves that point in place. But no allowed move is singled out any more, so the joint choice is gone. After a different move from $N$, the point itself stops being distinguishable.
+- **Can it happen twice in a row at the same point?** No, for eight points. Each such choice makes the structure strictly more symmetric, and the [screen](#screen-of-l23) excludes every remaining case.
+- **What becomes possible next?** That point in $N$ has five neighbors. One allowed move can leave it with 4, 5 or 6. After the selected move it has four, and one further move can leave it with 3, 4 or 5. These are all the allowed options. They are not the selected pair, and neither says what actually happens.
+
+**Conditional or stronger self-determination?** Only the conditional kind was found: given the supplied move, view and requirements, some structures fix one pair for one step. The stronger kind, in which a structure also produces its own rule and its own way of being observed, is unsupported here. It was not tested, so it is not refuted either.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied and derived | See the [input ledger](#input-ledger) | Local definitions |
+| L23 | Refuted for the whole frozen class by a hand argument, not by failed examples. See the [screen](#screen-of-l23) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| Pairing and growth of symmetry | $W$ never has exactly one member, and a single choice in $U$ enlarges the symmetry group. See [the pairing control](#the-pairing-control-for-w) and [G1 to G4](#each-single-choice-enlarges-the-symmetry) | Derived from local definitions; elementary |
+| One-step choice | $U(N)$ has exactly one member | Explicit finite example, checked by hand |
+| Controls | Worked: $K_0$, $L$ and $N$. $M$ and the possible first complexes appear only as cases in the screen. Not worked: relabeled copies, and spheres with no symmetry as one-step examples | Checked by hand; no computation |
+| Overlap | RCDS-011 is closest in the logic and RCDS-016 in the obstruction. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None searched or opened, and none relied on. See [sources](#sources-and-attribution) | Attribution unresolved; no novelty claimed |
+| Review | AI-assisted reviews only, by OpenAI Codex and Meta AI | Not independent human review |
+| Gaps | None left in L23 as posed. Larger spheres and a position that changes between steps were [not examined](#what-is-and-is-not-jointly-determined) | Planning judgment |
+
+**What would reopen the bounded question.** Any item in the list under “What would refute this” at the end of [the hand controls](#three-hand-controls), such as an eight-vertex sphere missing from G5 or an explicit pair of complexes that meets L23. Such an error should be recorded here as a correction. New work on it would still need maintainer instruction.
+
+C0 is an administrative decision, not an impossibility theorem. It does not say that a structure cannot determine its own changes. The result depends on the declared class, flip rule, view and requirements, at eight vertices. Nothing here concerns all borderless structures, physical space, time, cosmology, consciousness or the origin of laws.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#549](https://github.com/cdcavell/RCDS/issues/549), 0A | Completed; PR #624 merged | Frozen model, input ledger, screen of L23 and overlap check |
+| [#550](https://github.com/cdcavell/RCDS/issues/550), 0B | Unstarted; to be closed as not planned after merge, on maintainer instruction | Early stop at 0A; the class-wide argument left no witness or obstruction to look for |
+| [#551](https://github.com/cdcavell/RCDS/issues/551), 0C | Unstarted; to be closed as not planned after merge, on maintainer instruction | No open source question affected the answer |
+| [#552](https://github.com/cdcavell/RCDS/issues/552), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#548](https://github.com/cdcavell/RCDS/issues/548), parent | To be closed as completed on merge, on maintainer instruction | Acceptance met through the permitted early stop |
+
+The first decision did not mention #548, #550 or #551. The maintainer was asked separately on 2027-01-01 and chose to close all three once this closeout is merged.
+
+No target is selected, no future candidate is recommended, and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. All earlier dispositions are unchanged. No further RCDS-023 work is planned, and any future proposal needs separate maintainer instruction.
+
+### Review priority after closeout
+
+Public status was rechecked on 2027-01-01 and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority and scopes.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
