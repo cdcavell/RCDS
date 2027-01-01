@@ -283,7 +283,7 @@
       "rcds.laboratory.shared": {
         "type": "Project",
         "dependencies": {
-          "RCDS.Core": "[0.0.0-alpha-17, )"
+          "RCDS.Core": "[0.0.0-alpha-18, )"
         }
       },
       "Microsoft.Extensions.Configuration.Abstractions": {
