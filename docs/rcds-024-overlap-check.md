@@ -1,0 +1,247 @@
+# RCDS-024 — A whole built from three local records: model freeze and overlap check
+
+Phase 0A, 2027-01-01, for [#554](https://github.com/cdcavell/RCDS/issues/554) under [#553](https://github.com/cdcavell/RCDS/issues/553). **Proposed, unregistered, planning only; not independently reviewed.** Screening a candidate is not selecting or activating a research target. Evidence is pinned to `main` at [`de4f308`](https://github.com/cdcavell/RCDS/tree/de4f308cb820b75009074a6cb7644ef9d72d61b2).
+
+**Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** Both parts of the candidate L24 hold for the whole frozen class. A faithful whole exists exactly when the supplied links never merge two tokens of one context and never give one pair of merged points both an edge and a nonedge. When it exists, the whole built from the links is the only one exactly when every two of its points were seen together in some context. The same condition decides uniqueness when the local maps are forgotten. Each argument is a few lines about a quotient and the records themselves. No material question is left for more hand controls or a source audit.
+
+## Baseline and review status
+
+| Record | State used here |
+| --- | --- |
+| RCDS-002, RCDS-006 | Active. Draft reproductions, with independent reviews #141 and #89 open |
+| RCDS-009, RCDS-012 | Planned at C0, with methodology reviews #250 and #312 open |
+| RCDS-011, RCDS-013 | Planned under Revise/defer, with reviews #276 and #315 open. Their expansions, and the RCDS-006 expansion, stand at C0 |
+| RCDS-014, RCDS-015, RCDS-017, RCDS-020 to RCDS-022 | Retired unregistered at C0, not independently reviewed |
+| RCDS-023 | Retired unregistered at C0 by its [closeout](rcds-023-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-552), merged 2027-01-01. Checked for overlap only |
+| [Synthesis #497](rcds-observation-and-transformation-synthesis.md), [computational mechanics #513](rcds-computational-mechanics-comparison.md) | Comparisons of provisional records. They validate none of them |
+
+The [research status](../RESEARCH_STATUS.md) governs. No earlier result is used as a premise, and no earlier disposition changes.
+
+## Frozen model and candidate
+
+All graphs are finite, simple and undirected. They represent recorded relations, not physical measurement.
+
+**The data $D$.** There are exactly three contexts $A$, $B$, $C$. Context $i$ has a set $T_i$ of two or three distinct tokens and a graph $G_i$ on $T_i$. This is a complete local record: every pair of tokens in $T_i$ is recorded as an *edge* or as a *nonedge*. For each two contexts there is a partial bijection between their tokens, possibly empty. Whenever it matches two tokens of one context with two of the other, both pairs are edges or both are nonedges. A matched pair is a *link* and reads “these two tokens refer to the same entity”. The inverse map is the same evidence.
+
+**A missing link says nothing.** It does not say that two tokens refer to different entities. Nothing promises that the three maps agree around a cycle, or that every overlap is recorded.
+
+| Object | Type and definition |
+| --- | --- |
+| $T$ | The disjoint union of $T_A,T_B,T_C$, with six to nine members. The context tags are bookkeeping, not a claim that the tokens refer to different entities |
+| $\sim$ and $Q$ | The least equivalence relation on $T$ that contains every link, and the set $Q=T/{\sim}$ of its classes |
+| $q_i:T_i\to Q$ | Sends a token to its class |
+| Assertions on $Q$ | If $s\neq t$ in $T_i$, context $i$ asserts an edge or a nonedge between $q_i(s)$ and $q_i(t)$, as recorded in $G_i$. All are kept, also when the two classes are equal |
+| Rejected loop | An asserted edge whose two ends lie in one class. A graph cannot carry it, so it is reported and not silently dropped |
+| $G_D$ | The simple graph on $Q$ in which two *distinct* classes are joined exactly when some context asserts an edge between them |
+| Co-observed | Two distinct classes are co-observed when one context has a token in each |
+| Realization $(H,j)$ | A graph $H$ with injective maps $j_i:T_i\to V(H)$ such that (R1) $st$ is an edge of $G_i$ exactly when $j_i(s)j_i(t)$ is an edge of $H$; (R2) linked tokens have the same image; (R3) every vertex of $H$ is an image |
+| Isomorphism of realizations | A graph isomorphism $\varphi:H\to H'$ with $\varphi\circ j_i=j'_i$ for every $i$. By R3 there is at most one |
+| Isomorphism of underlying graphs | A graph isomorphism $H\to H'$ with no condition on the local maps |
+
+Renaming the tokens of $D$, or the contexts, carries $Q$, $G_D$ and all realizations along. That compares different data. It is separate from both isomorphisms above, which compare wholes for one fixed $D$.
+
+**L24 (candidate, as posed in #553).**
+
+1. A realization exists exactly when (N1) no class contains two distinct tokens of one context, and (N2) no two distinct classes receive both an edge and a nonedge assertion. In that case $(G_D,q)$ is one.
+2. If a realization exists, it is unique up to isomorphism of realizations exactly when every two distinct classes are co-observed. The same condition decides whether the underlying graph is unique.
+
+## Input ledger
+
+| Status | Items |
+| --- | --- |
+| Supplied | Three contexts; the tokens of each and that they are distinct; every local edge and nonedge; the links and what a link means; simple graphs as the kind of whole; injectivity, R1, R2 and R3; the rule that $G_D$ has only asserted edges |
+| Derived | $\sim$, $Q$, $q_i$, the assertions, rejected loops, $G_D$, N1, N2, which classes are co-observed |
+| Unavailable | A global set of points or its size; global adjacency; a containing graph; whether unlinked tokens coincide; the relation between classes never co-observed; whether any original whole exists |
+| Excluded | Topology, geometry, distance, ambient space, time, a history, an observer's location, a promise of coherent or complete overlaps, a smallest-whole rule |
+| Bookkeeping only | Token names, context names and the tags in $T$ |
+
+**No global carrier is not the same as no structure.** Each local record is already a set with a relation on it. The links are further relations, and “refers to the same entity” is a supplied meaning. So the model starts without a global set of points, but not without mathematical structure.
+
+**Generated means constructed by a supplied rule.** The quotient and the edge rule are conventions of this model. R3 is one too: without it, unseen vertices could always be added and no whole would be unique. Nothing here is produced in time or by observing.
+
+## Every realization factors through the classes
+
+**F1.** Let $(H,j)$ be a realization. There is exactly one map $h:Q\to V(H)$ with $h\circ q_i=j_i$ for every $i$, and it is onto. *Argument.* By R2 linked tokens have equal images. “Having equal images” is an equivalence relation on $T$ that contains every link, so it contains $\sim$. Thus each class has one image. R3 makes $h$ onto. ∎
+
+This is a statement about sets. Three things are *not* claimed:
+
+- $h$ need not be injective. Different classes may share a vertex of $H$.
+- $H$ may have edges that no context asserts.
+- F1 does not say that any $H$ exists.
+
+**F2.** Co-observed classes have different images under $h$, and the images are adjacent exactly when the common context records an edge. *Argument.* Let $s\in p$ and $t\in q$ be tokens of context $i$, with $p\neq q$. Then $s\neq t$, so $h(p)=j_i(s)\neq j_i(t)=h(q)$, and R1 gives the adjacency. ∎
+
+So a realization only ever *coarsens* the classes. It can never split one. This is why a bad merger cannot be repaired.
+
+## Screen of L24, part 1
+
+**N1 is necessary.** If $s\neq t$ in $T_i$ lie in one class, F1 gives $j_i(s)=j_i(t)$, against injectivity.
+
+**N2 is necessary.** Two distinct classes with an assertion are co-observed. By F2, an edge assertion makes their images adjacent and a nonedge assertion makes them nonadjacent. Both cannot hold.
+
+**N1 and N2 are sufficient.** Check that $(G_D,q)$ is a realization.
+
+- *Injective.* This is N1.
+- *R1, edges.* If $st$ is an edge of $G_i$, then $q_i(s)\neq q_i(t)$ by N1, and the assertion makes them adjacent in $G_D$.
+- *R1, nonedges.* If $st$ is a nonedge of $G_i$ with $s\neq t$, the classes are distinct by N1 and receive a nonedge assertion. By N2 no context asserts an edge there, so they are not adjacent in $G_D$.
+- *R2 and R3.* Linked tokens share a class, and every class contains a token. ∎
+
+**Collapsed pairs need care.** When two tokens of one context merge, N1 fails whatever was recorded between them.
+
+| Recorded between the merged tokens | What the loop-free $G_D$ shows | Why there is no realization |
+| --- | --- | --- |
+| Edge | Nothing. The rejected loop is missing from it | Injectivity fails. Also, a simple graph has no loop, so R1 fails as well |
+| Nonedge | Nothing | Injectivity alone. A single vertex is not adjacent to itself, so R1 by itself would not object |
+
+So $G_D$ alone does not show whether $D$ is consistent. The maps $q_i$ and the full list of assertions are needed.
+
+**Valid pairwise maps are not enough.** The condition on each partial bijection compares two contexts at a time. Links from three contexts can chain.
+
+**Two contexts could never fail.** With one partial bijection, a class is a single token or one linked pair, so N1 holds. Two classes that both contexts observe are two linked pairs, and the condition on the bijection makes the records agree, so N2 holds. Three contexts are the first case where either obstruction can occur. [G3 and G4](#hand-controls) show that both do. No cycle condition on the links is assumed, and none is needed: N1 and N2 are tests on the result.
+
+## Screen of L24, part 2
+
+Assume N1 and N2. Then $(G_D,q)$ is a realization, and each realization $(H,j)$ has its map $h$ from F1.
+
+**Co-observation of every pair is sufficient.** Let every two distinct classes be co-observed. This is used twice, both times through F2. First, distinct classes have different images, so $h$ is a bijection. Second, the images of every two classes are adjacent exactly when the common context says so, which is also the rule in $G_D$. So $h$ is a graph isomorphism with $h\circ q_i=j_i$. Every realization is isomorphic to $(G_D,q)$, and therefore every underlying graph is isomorphic to $G_D$. ∎
+
+**It is necessary, for both kinds of uniqueness.** Let $p\neq q$ be classes that no context observes together. Then no assertion concerns them, so $pq$ is not an edge of $G_D$. Let $G_D^{+}$ be $G_D$ with the edge $pq$ added, and keep the maps $q_i$.
+
+- No context has tokens in both $p$ and $q$. So every local edge and nonedge is preserved, and injectivity, R2 and R3 are unchanged. $(G_D^{+},q)$ is a realization.
+- $G_D$ and $G_D^{+}$ have the same number of vertices and different numbers of edges. They are not isomorphic as graphs, so they are not isomorphic as realizations either. ∎
+
+Part 2 holds. The two kinds of uniqueness stand or fall together, although the two comparisons differ: [G1](#hand-controls) has different realizations with isomorphic underlying graphs.
+
+**The second freedom: identification.** Let $p\neq q$ not be co-observed. Some realization gives them one image exactly when no third class $r$ has one record with $p$ and the opposite record with $q$.
+
+*Argument.* If $h(p)=h(q)$ and there were such an $r$, F2 would make $h(r)$ both adjacent and nonadjacent to that one vertex. Conversely, if there is no such $r$, merge $p$ and $q$ and join two of the new points when some assertion between them is an edge. No context has tokens in both, so the maps stay injective. Opposite assertions between two new points could only be those excluded. So R1 to R3 hold. ∎
+
+Extra adjacency is thus *always* possible for a pair that was never co-observed. Extra identification is *sometimes* possible. Necessity above needs only the first.
+
+**What is forced, assuming N1 and N2.**
+
+| Statement about a whole | Forced exactly when |
+| --- | --- |
+| Two tokens are the same point | They are in one class. Otherwise $(G_D,q)$ separates them |
+| Two classes are different points | They are co-observed, or some third class has opposite records with them |
+| Two classes are adjacent | They are co-observed with an edge |
+| Two classes are different and not adjacent | They are co-observed with a nonedge. Otherwise an edge can be added |
+
+Everything else is a choice. Not joining two classes in $G_D$ because no edge was asserted is a convention, not an observed absence.
+
+**Four notions kept apart.**
+
+| Notion | In this model |
+| --- | --- |
+| Canonical construction | $(G_D,q)$. By F1 and F2 every realization is a relation-preserving image of it, possibly with more edges |
+| A minimum | Not $G_D$ in general. In G1 it has four points and another realization has two |
+| An admissible completion | Any realization. Further identifications and edges are allowed where the records are silent |
+| The only possible whole | $G_D$, exactly when every two classes are co-observed |
+
+**The condition is demanding here.** A context with at most three tokens co-observes at most three pairs of classes, so three contexts cover at most nine. Five classes have ten pairs. So in this model a whole is determined only if it has at most four points.
+
+**No original whole is assumed.** Existence and construction use $D$ alone. If someone supplies an original $(H_0,j)$ that satisfies the conventions and has $D$ as its record, then $D$ meets N1 and N2. If every two classes are co-observed, $H_0$ is recovered as $G_D$. If not, $D$ also fits a whole with a different number of edges, so $D$ does not single out $H_0$. That is recovery under an assumption. It is not evidence that an original exists.
+
+## Hand controls
+
+**Stop check.** The arguments above answer both parts of L24 for the whole class. No control is evidence for them. One question is left that they do not answer: does each case actually occur with pairwise valid maps, or is the criterion empty somewhere? The four controls of #553 were worked by hand only for that, and for the [acceptance item](https://github.com/cdcavell/RCDS/issues/554) on conflicts and optional completions. No other instance was worked.
+
+Each two-token context is one edge. In all four controls, each of the three pairs of contexts has at most one link. A map that matches one token with one token has no pair to compare, so every map is valid.
+
+| Control | Links | Classes | Result |
+| --- | --- | --- | --- |
+| G1 | $a_1=b_0$, $b_1=c_0$ | $p_0=\{a_0\}$, $p_1=\{a_1,b_0\}$, $p_2=\{b_1,c_0\}$, $p_3=\{c_1\}$ | N1 and N2 hold. $G_D$ is the path $p_0p_1p_2p_3$. Three pairs are never co-observed: $p_0p_2$, $p_1p_3$, $p_0p_3$. Not unique |
+| G2 | $a_1=b_0$, $b_1=c_0$, $c_1=a_0$ | $\{a_0,c_1\}$, $\{a_1,b_0\}$, $\{b_1,c_0\}$ | N1 and N2 hold. $G_D$ is a triangle, and each pair is co-observed by exactly one context. Unique |
+| G3 | $a_0=b_0$, $b_0=c_0$, $c_0=a_1$ | $\{a_0,a_1,b_0,c_0\}$, $\{b_1\}$, $\{c_1\}$ | N1 fails: $a_0$ and $a_1$ merge. No realization |
+| G4 | $a_0=c_0$, $c_0=b_0$, $a_2=b_1$; here $A$ is the path $a_0a_1a_2$ | $x=\{a_0,b_0,c_0\}$, $y=\{a_2,b_1\}$, $\{a_1\}$, $\{c_1\}$ | N1 holds. N2 fails: $A$ records $xy$ as a nonedge and $B$ as an edge. No realization |
+
+**G1, the alternatives.** Each keeps all three local edges, the links and coverage.
+
+- *Identify $a_0$ with $c_1$.* The result is a triangle. No third class has opposite records, because all records are edges.
+- *Join $p_0$ and $p_3$ without identifying them.* The result is a cycle of four points.
+- *Identify $p_0$ with $p_2$ only, or $p_1$ with $p_3$ only.* Each gives a path of three points. The two underlying graphs are isomorphic. The realizations are not, since $a_0$ and $b_1$ have one image in the first and two in the second.
+- *Do both.* The result is a single edge: two points, fewer than in $G_D$.
+
+The path of four points, the cycle, the triangle, the path of three points and the edge are pairwise nonisomorphic, and all fit the same data.
+
+**G2, nothing is free.** All three pairs are co-observed, so no identification and no edge can be added. The cycle is in no single context, but it follows from the three edges and the three links. This illustrates the criterion. It is not evidence of physical emergence.
+
+**G3, a hidden failure.** The loop-free $G_D$ is the path $b_1,\{a_0,a_1,b_0,c_0\},c_1$, which looks harmless. The edge $a_0a_1$ has become a rejected loop. By F1 no realization separates $a_0$ from $a_1$, so no additional vertex, edge or identification repairs it.
+
+**G4, a conflict by chaining.** The links $a_0=c_0$ and $c_0=b_0$ imply $a_0=b_0$, which was not supplied. Adding it to the $A$–$B$ map would make that map match a nonedge with an edge, which the model forbids. So the pairwise test misses the conflict because the implied link is not in its input.
+
+**Not worked.** The general arguments do not need an instance where identification is blocked by a third class, or a unique whole with four points, and none was made. No relabeled copies were worked. No enumeration, code or computation was used.
+
+**What would refute this.** A realization for data that fail N1 or N2; data that meet both for which $(G_D,q)$ breaks an injection or a local record; two nonisomorphic realizations although every two classes are co-observed; or a pair never co-observed for which adding the edge changes a local record.
+
+## Overlap with earlier records
+
+| Earlier record | Bearing on L24 |
+| --- | --- |
+| RCDS-002: [Lemma P](investigations/RCDS-002.md#lemma-p-the-pushout) | **Closest overlap in the construction.** It glues two copies of a set by the equivalence relation generated from matched pairs, calls this a standard pushout, and shows that the maps into the result are injective because each element lies in at most one generating pair. That is also why two contexts never fail N1. With three contexts a token can have two links, and injectivity can fail. Lemma P has sets, not recorded edges and nonedges. #554 does not name this record |
+| RCDS-013: [V1](rcds-013-preliminary-definitions.md#propositions) | **Closest overlap in the form of part 1.** There the least order containing given relations exists exactly when a stated conflict is absent. Here the same is true of a quotient graph. There the carrier is given, and one pair is added to an order |
+| RCDS-012: [determination](rcds-012-preliminary-definitions.md#baseline-definitions), [Criterion (L)](rcds-012-preliminary-definitions.md#what-an-extra-datum-is) | **Closest overlap in the logic of part 2.** Take $(D,H,j)$ as full model, $D$ as baseline and the whole as target. Uniqueness is determination on one baseline, and $G_D$ with $G_D^{+}$ is a pair with equal baselines and different targets. Baselines there always come from a full model, so the existence question of part 1 does not arise |
+| RCDS-017: [model and typing check](rcds-017-overlap-check.md#typing-check) | **Closest overlap in the question.** Pairwise compatibility does not guarantee a global object, and the obstruction appears around a cycle. There the graph and its shared vertex names are supplied, and values are sought. Here the shared points have to be constructed, and a pairwise valid input can also fail by merging points |
+| RCDS-015: [frozen model](rcds-015-overlap-check.md#frozen-model-and-input-ledger) | One unmarked part determines the whole because a class and a one-deletion promise are supplied. Here three parts with links are supplied, with no promise that they come from a whole of a known class |
+| RCDS-020: [model and ledger](rcds-020-overlap-check.md#input-ledger) | Also reads an edge as an observational relation, with the points supplied and links that change. Here nothing changes, and the global points are not supplied |
+| RCDS-011: [identifiability](rcds-011-preliminary-definitions.md#structural-equivalence-determination-and-reconstruction-local-planning-vocabulary), [Table 3](rcds-011-preliminary-definitions.md#table-3-compatible-configurations-and-identifiable-properties) | Models that give one reading, and properties constant on them. Readings there come from supplied graphs, so the set of compatible models is never empty. The [table of forced statements](#screen-of-l24-part-2) is that idea applied to $D$ |
+| RCDS-006: [P1](investigations/RCDS-006.md#p1-product-linearity-and-joint-injectivity), [P3](investigations/RCDS-006.md#p3-individually-non-injective-observations-may-jointly-separate) | Joint readings can settle what single ones do not, as in G2. There the state is supplied and the readings are linear. Here nothing is linear |
+| RCDS-009: [operations on a supplied incidence](rcds-009-preliminary-definitions.md#typed-operation-distinctions) | Closure and concepts are built from two supplied carriers and one relation between them. Here $\sim$ is also a generated closure, but of an equivalence relation on tokens. It gives a partition, not an order of concepts |
+| RCDS-013: [recovery](rcds-013-preliminary-definitions.md#definitions), D7; expansion: [UH1](rcds-013-expansion-preliminary-definitions.md#deletion-with-hidden-names) | The same equal-data test, for histories. No history or update is modeled here |
+| RCDS-014: [overlap table](rcds-014-overlap-check.md#overlap) | How much extra data would separate the remaining cases. Here a record for a missing pair would be such extra data. None is added |
+| RCDS-021: [model](rcds-021-overlap-check.md#frozen-model-and-candidate); RCDS-022: [model](rcds-022-overlap-check.md#frozen-model-and-candidate); RCDS-023: [model](rcds-023-overlap-check.md#frozen-model-and-candidate) | No surrounding space is supplied there either, but the complete global complex is. They study its flips, not its construction |
+| Synthesis #497: [pattern or bridge](rcds-observation-and-transformation-synthesis.md#pattern-or-bridge) | Its recurring pattern, that data limit the possibilities and need not settle the target, is what part 2 shows again. It is not a bridge between records |
+| Computational mechanics #513: [connections](rcds-computational-mechanics-comparison.md#connections-and-their-category) | Also forms classes of what need not be told apart, by equal predictions under a supplied process law. Here classes come from supplied links. There is no law and no prediction |
+
+**What is left beyond those passages?** The linked passages do not state N1 and N2 together as an exact test for three linked records, or co-observation of every pair as the exact test for uniqueness. That is an observation about them, not a claim of novelty. Both follow from F1 and F2 by inspection, so the difference is not material.
+
+## Sources and attribution
+
+No external source was searched or opened, and the argument relies on none. Quotients of disjoint unions, gluing of sets and graphs along shared parts, and consistency of overlapping local data are expected to be standard. That is an expectation, not a checked attribution. No bibliography entry is added under the [attribution policy](attribution-policy.md), and no novelty is claimed.
+
+## Classification and materiality
+
+| Item | Status |
+| --- | --- |
+| Tokens, links, $Q$, $G_D$, realization, both isomorphisms, R3 | Local definitions, supplied |
+| F1, F2, L24 parts 1 and 2, the identification test, the table of forced statements, the four-point bound | Elementary consequences, *derived from local definitions*. Planning arguments, not reproductions or discharged proof obligations |
+| G1 to G4 | Hand illustrations of single instances |
+| Kind of result | An elementary quotient construction with a consistency check (part 1), and a direct determination test (part 2) |
+| Structure arising from no primitives | **Unsupported.** Local structure, links and conventions are supplied |
+| Attribution | Unresolved; no novelty claimed |
+
+#553 asks for C0 when the criterion is an elementary quotient or a direct restatement of earlier sufficiency tests. It is both.
+
+- **[#555](https://github.com/cdcavell/RCDS/issues/555), 0B:** it would work the remaining controls. All four allowed controls are used, and no case of the criterion is open.
+- **[#556](https://github.com/cdcavell/RCDS/issues/556), 0C:** a source check could supply credit for familiar constructions. No source question affects the answer.
+- **Revise/defer** needs a precise gap, and none was found. The arguments do not use the size of a context. Except for the remark on two contexts and the four-point bound, they do not use the number of contexts either. So a larger finite family would change nothing in L24. Uncertain links, incomplete local records or another kind of whole would be different models. #553 excludes substituting them here, and this note proposes none.
+
+C0 would record that this bounded target is unsuitable. It would not say that L24 is false, and it would not refute the observation-first motivation.
+
+## Answer to the two questions, in this model only
+
+*Under what conditions can a global structure be reconstructed or generated entirely from primitive observational relationships, without presupposing that global structure?*
+
+- **Generated: when the links cause no conflict.** They must not force two things seen as different in one context to be the same. They must not make one pair both related and unrelated. Then a whole can be built, and its set of points is an output.
+- **Reconstructed: only when, in addition, every two points were seen together somewhere.** Otherwise several different wholes fit everything that was recorded.
+- **Entirely from observational relationships: no.** What a link means, what counts as a whole, and the rule that nothing unseen exists were all supplied.
+
+*Is structure a prerequisite for observation, or can structure emerge from observational relationships?* This model cannot decide that. A *global* structure was not needed as an input. *Local* structure was: each record is a small structure from the start. The construction is a definition applied to data. Nothing emerges in time, and nothing is said about physical space, measurement or consciousness.
+
+## Review priority and next step
+
+Public GitHub status checked 2027-01-01. Private reports would not be visible.
+
+| Issue | Public status |
+| --- | --- |
+| [#89](https://github.com/cdcavell/RCDS/issues/89), RCDS-006 | Open; four comments, all by the maintainer's account; no independent human report found |
+| [#315](https://github.com/cdcavell/RCDS/issues/315), RCDS-013 Phases 0A–0H | Open; no comments |
+| [#276](https://github.com/cdcavell/RCDS/issues/276), RCDS-011 Phases 0–5 | Open; no comments |
+| [#312](https://github.com/cdcavell/RCDS/issues/312), RCDS-012 Phase 0 | Open; no comments |
+| [#207](https://github.com/cdcavell/RCDS/issues/207), coordination | Open; no comments. It coordinates all thirteen gates, which are all open, and is not itself one |
+
+These reviews come before optional RCDS-024 work. No review scope changes and no outreach is made.
+
+If the maintainer accepts C0, the next step is the closeout [#557](https://github.com/cdcavell/RCDS/issues/557) on separate instruction, with #555 and #556 left unstarted. Whether RCDS-024 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
