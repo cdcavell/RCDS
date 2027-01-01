@@ -410,7 +410,7 @@ class LivingPreprintTests(unittest.TestCase):
         assert_internal_links_resolve(self, self.out, self.PAGE)
 
     def test_revision_metadata(self) -> None:
-        self.assertIn("Revision 40, 2027-01-01", self.html)
+        self.assertIn("Revision 41, 2027-01-01", self.html)
 
     def test_retired_proposals_are_separate_historical_summaries(self) -> None:
         home = (self.out / "index.html").read_text(encoding="utf-8")
@@ -445,7 +445,7 @@ class LivingPreprintTests(unittest.TestCase):
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
         retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-016-closeout"', 1)[1].split("</div>", 1)[0]
-        self.assertIn("Ten further proposals were retired unregistered", home)
+        self.assertIn("Eleven further proposals were retired unregistered", home)
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-016-overlap-check.html#{closeout}", card)
         self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
@@ -628,7 +628,7 @@ class LivingPreprintTests(unittest.TestCase):
         laboratory = (Path(__file__).resolve().parents[2] / "src/RCDS.Web/Views/Laboratory/Index.cshtml").read_text(encoding="utf-8")
         anchor = "29-retired-unregistered-proposal-rcds-023"
         closeout = "closeout-c0-no-suitable-bounded-target-issue-552"
-        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="30-retired-unregistered-proposal-rcds-024"', 1)[0]
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
         retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-023-closeout"', 1)[1].split("</div>", 1)[0]
@@ -659,6 +659,50 @@ class LivingPreprintTests(unittest.TestCase):
         self.assertIn("does not say that a structure cannot determine its own changes", section)
         self.assertNotIn("RCDS-023", register)
         self.assertFalse((self.out / "docs/investigations/RCDS-023.html").exists())
+
+    def test_rcds024_is_a_separate_retired_summary(self) -> None:
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        status = (self.out / "research-status.html").read_text(encoding="utf-8")
+        laboratory = (Path(__file__).resolve().parents[2] / "src/RCDS.Web/Views/Laboratory/Index.cshtml").read_text(encoding="utf-8")
+        anchor = "30-retired-unregistered-proposal-rcds-024"
+        closeout = "closeout-c0-no-suitable-bounded-target-issue-557"
+        section = self.html.split(f'id="{anchor}"', 1)[1].split('id="finalized-research-paper"', 1)[0]
+        register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
+        retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
+        card = home.split('id="rcds-024-closeout"', 1)[1].split("</div>", 1)[0]
+        lab_card = laboratory.split('id="rcds-024-closeout"', 1)[1].split("</article>", 1)[0]
+        status_row = retired.split("RCDS-024 —", 1)[1].split("</tr>", 1)[0]
+        self.assertIn("Retired unregistered", card)
+        self.assertIn(f"docs/rcds-024-overlap-check.html#{closeout}", card)
+        self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
+        self.assertIn(f'id="{closeout}"', (self.out / "docs/rcds-024-overlap-check.html").read_text(encoding="utf-8"))
+        start = section.index("Three small records each list two or three entries")
+        summary = section[start:section.index("</p>", start)]
+        for phrase in (
+            "a missing link says nothing",
+            "Relations have no direction, and nothing is related to itself",
+            "No overall set of points and no overall graph is supplied",
+            "No whole may contain a point that no record lists",
+            "exactly when the links cause no conflict",
+            "the three can still conflict",
+            "up to isomorphism, exactly when every two of its points appear together in some record",
+            "does not show structure arising from nothing",
+            "not produced in time or by observing",
+            "does not decide whether structure must come before observation",
+            "No external source was searched or opened. The closeout records no independent human review of the argument",
+        ):
+            self.assertIn(phrase, summary)
+        # Anchor both ends, so text added before or after a copy of the summary fails.
+        self.assertIn(f"C0.</strong> {summary}</p>", card)
+        self.assertIn(f"Closeout at accepted commit</a>. {summary} The closest overlaps are", status_row)
+        self.assertIn(f"<p>{summary}</p>", lab_card)
+        pin = f"blob/7822ba861597d75c68fada5a909e9c6d44479112/docs/rcds-024-overlap-check.md#{closeout}"
+        for text in (section, status_row, lab_card):
+            self.assertIn(pin, text)
+        self.assertIn("not an impossibility theorem", section)
+        self.assertIn("does not say that reconstruction from incomplete observations is impossible", section)
+        self.assertNotIn("RCDS-024", register)
+        self.assertFalse((self.out / "docs/investigations/RCDS-024.html").exists())
 
     def test_four_record_synthesis_summaries_match_and_stay_provisional(self) -> None:
         def paragraph(text: str) -> str:
