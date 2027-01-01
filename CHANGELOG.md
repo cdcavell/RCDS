@@ -8,6 +8,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-19] - 2027-01-01
+
 ### Decision
 
 - Recorded the maintainer-approved [RCDS-024 C0 closeout](docs/rcds-024-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-557) (#557 under #553): no bounded target is selected, and retirement without registration takes effect on merge. In the frozen model only, a faithful whole exists exactly when the links cause no conflict: no class of linked tokens contains two distinct tokens of one context, and no two distinct classes receive both an edge and a nonedge assertion. The built whole is then unique up to isomorphism of realizations, and its graph up to graph isomorphism, exactly when every two distinct classes were recorded together in some context. Local structure and the meaning of a link are supplied, so this does not show structure arising from nothing. #555 and #556 were not started. No register entry, activation or review-scope change. Prepared with Anthropic Claude; the closeout credits the other AI assistance.
@@ -707,7 +709,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-18...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-19...HEAD
+[0.0.0-alpha-19]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-18...v0.0.0-alpha-19
 [0.0.0-alpha-18]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-17...v0.0.0-alpha-18
 [0.0.0-alpha-17]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-16...v0.0.0-alpha-17
 [0.0.0-alpha-16]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-15...v0.0.0-alpha-16
