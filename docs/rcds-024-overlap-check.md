@@ -144,7 +144,7 @@ Everything else is a choice. Not joining two classes in $G_D$ because no edge wa
 
 ## Hand controls
 
-**Stop check.** The arguments above answer both parts of L24 for the whole class. No control is evidence for them. One question is left that they do not answer: does each case actually occur with pairwise valid maps, or is the criterion empty somewhere? The four controls of #553 were worked by hand only for that, and for the [acceptance item](https://github.com/cdcavell/RCDS/issues/554) on conflicts and optional completions. No other instance was worked.
+**Stop check and scope deviation.** The arguments above came first and answer both parts of L24 for the whole class. On the wording of #553 (controls are not run if the hard stop applies) and of #554, item 6, the work should have stopped here. The four controls were worked anyway, by hand, so this goes beyond the stop rule. No maintainer exception was given, and the acceptance item on conflicts and optional completions does not waive the rule. They are kept because removing them would hide work that was done. They show only that each case of the criterion occurs with pairwise valid maps. Neither L24 nor the C0 recommendation rests on them, and both stand if this section is ignored. No other instance was worked.
 
 Each two-token context is one edge. In all four controls, each of the three pairs of contexts has at most one link. A map that matches one token with one token has no pair to compare, so every map is valid.
 
@@ -212,7 +212,7 @@ No external source was searched or opened, and the argument relies on none. Quot
 
 #553 asks for C0 when the criterion is an elementary quotient or a direct restatement of earlier sufficiency tests. It is both.
 
-- **[#555](https://github.com/cdcavell/RCDS/issues/555), 0B:** it would work the remaining controls. All four allowed controls are used, and no case of the criterion is open.
+- **[#555](https://github.com/cdcavell/RCDS/issues/555), 0B:** it would work controls where a material question remains. None does. All four allowed controls were already worked above, [beyond the stop rule](#hand-controls).
 - **[#556](https://github.com/cdcavell/RCDS/issues/556), 0C:** a source check could supply credit for familiar constructions. No source question affects the answer.
 - **Revise/defer** needs a precise gap, and none was found. The arguments do not use the size of a context. Except for the remark on two contexts and the four-point bound, they do not use the number of contexts either. So a larger finite family would change nothing in L24. Uncertain links, incomplete local records or another kind of whole would be different models. #553 excludes substituting them here, and this note proposes none.
 
