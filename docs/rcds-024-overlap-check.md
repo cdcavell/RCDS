@@ -268,7 +268,7 @@ Everything below holds for this model only: three small records, each listing wh
 
 **The bounded question:** under what conditions can a global structure be reconstructed or generated entirely from primitive observational relationships, without presupposing that global structure?
 
-- **What can be built?** Follow the links and treat everything they connect as one point. This gives a set of points for the whole, the relations between them, and a map from each record into it. No global set of points and no global graph is supplied.
+- **What can be built?** Group tokens connected by links, including chains of links. Each group becomes one point, and each unlinked token gets its own point. Map each token to its point. In the candidate graph, join two distinct points exactly when at least one record says they are related. Leaving a pair never seen together unjoined is a construction choice. It tells us nothing about whether that pair was related in an original graph. No global point set or graph is supplied.
 - **When is the result faithful?** Exactly when the links cause no conflict. They must not make two things the same that one record lists as different. They must not make one pair both related and unrelated. If either happens, *no* whole fits the records, and adding points, relations or further identifications does not help.
 - **Can each pair of records agree and the three still conflict?** Yes. Links can chain through a third record. In [G3 and G4](#hand-controls) every pairwise check passes and no whole exists.
 - **Is the built whole the only one that fits?** Exactly when every two of its points were recorded together in some record, and then up to isomorphism. Otherwise a relation between two points never seen together can always be added, and sometimes those two points can be the same. In [G1](#hand-controls) a path of four points, a cycle of four, a triangle, a path of three and a single edge all fit the same three records. In [G2](#hand-controls) only the triangle fits.
@@ -279,7 +279,7 @@ Everything below holds for this model only: three small records, each listing wh
 | Some whole fits the records (existence) | No conflict: N1 and N2 |
 | The built whole $G_D$ with its maps fits | The same condition |
 | It is the only whole that fits, up to isomorphism | In addition, every two distinct classes are co-observed |
-| An actual original is recovered | In addition, an original satisfying the conventions is assumed |
+| An actual original is recovered up to isomorphism | An original satisfying the conventions produced these records, and every two distinct classes are co-observed |
 
 **The central question:** is structure a prerequisite for observation, or can structure emerge from observational relationships?
 
@@ -324,4 +324,4 @@ No target is selected, no future candidate is recommended, and there is no forma
 
 Public status was rechecked on 2027-01-01, before merge, and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority, scopes and closure requirements.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the edge rule and the conditions for recovering an original. This is not independent human review.
