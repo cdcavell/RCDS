@@ -51,7 +51,7 @@ Renaming the tokens of $D$, or the contexts, carries $Q$, $G_D$ and all realizat
 | --- | --- |
 | Supplied | Three contexts; the tokens of each and that they are distinct; every local edge and nonedge; the links and what a link means; simple graphs as the kind of whole; injectivity, R1, R2 and R3; the rule that $G_D$ has only asserted edges |
 | Derived | $\sim$, $Q$, $q_i$, the assertions, rejected loops, $G_D$, N1, N2, which classes are co-observed |
-| Unavailable | A global set of points or its size; global adjacency; a containing graph; whether unlinked tokens coincide; the relation between classes never co-observed; whether any original whole exists |
+| Unavailable | A global set of points or its size; global adjacency; a containing graph; a complete identity assignment beyond the links; adjacency between classes never co-observed; whether any original whole exists |
 | Excluded | Topology, geometry, distance, ambient space, time, a history, an observer's location, a promise of coherent or complete overlaps, a smallest-whole rule |
 | Bookkeeping only | Token names, context names and the tags in $T$ |
 
@@ -127,7 +127,7 @@ Extra adjacency is thus *always* possible for a pair that was never co-observed.
 | Two classes are adjacent | They are co-observed with an edge |
 | Two classes are different and not adjacent | They are co-observed with a nonedge. Otherwise an edge can be added |
 
-Everything else is a choice. Not joining two classes in $G_D$ because no edge was asserted is a convention, not an observed absence.
+A missing direct link can still leave equality forced by a chain of links. The table treats one pair at a time. Choices for different pairs must be consistent, since merging two classes makes their adjacency to every third point agree. Not joining two classes in $G_D$ because no edge was asserted is a convention, not an observed absence.
 
 **Four notions kept apart.**
 
@@ -135,7 +135,7 @@ Everything else is a choice. Not joining two classes in $G_D$ because no edge wa
 | --- | --- |
 | Canonical construction | $(G_D,q)$. By F1 and F2 every realization is a relation-preserving image of it, possibly with more edges |
 | A minimum | Not $G_D$ in general. In G1 it has four points and another realization has two |
-| An admissible completion | Any realization. Further identifications and edges are allowed where the records are silent |
+| An admissible completion | Any realization. Added identifications must pass the consistency checks, and added edges must preserve every induced local record |
 | The only possible whole | $G_D$, exactly when every two classes are co-observed |
 
 **The condition is demanding here.** A context with at most three tokens co-observes at most three pairs of classes, so three contexts cover at most nine. Five classes have ten pairs. So in this model a whole is determined only if it has at most four points.
@@ -214,7 +214,7 @@ No external source was searched or opened, and the argument relies on none. Quot
 
 - **[#555](https://github.com/cdcavell/RCDS/issues/555), 0B:** it would work controls where a material question remains. None does. All four allowed controls were already worked above, [beyond the stop rule](#hand-controls).
 - **[#556](https://github.com/cdcavell/RCDS/issues/556), 0C:** a source check could supply credit for familiar constructions. No source question affects the answer.
-- **Revise/defer** needs a precise gap, and none was found. The arguments do not use the size of a context. Except for the remark on two contexts and the four-point bound, they do not use the number of contexts either. So a larger finite family would change nothing in L24. Uncertain links, incomplete local records or another kind of whole would be different models. #553 excludes substituting them here, and this note proposes none.
+- **Revise/defer** needs a precise gap, and none was found. The two L24 arguments use neither the size nor the number of contexts. The four-point bound uses both. So a larger finite family would change nothing in L24. Uncertain links, incomplete local records or another kind of whole would be different models. #553 excludes substituting them here, and this note proposes none.
 
 C0 would record that this bounded target is unsuitable. It would not say that L24 is false, and it would not refute the observation-first motivation.
 
@@ -244,4 +244,4 @@ These reviews come before optional RCDS-024 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#557](https://github.com/cdcavell/RCDS/issues/557) on separate instruction, with #555 and #556 left unstarted. Whether RCDS-024 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the input ledger, compatibility of choices and size assumptions. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
