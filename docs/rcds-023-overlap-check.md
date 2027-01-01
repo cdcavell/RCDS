@@ -302,10 +302,10 @@ After [PR #624](https://github.com/cdcavell/RCDS/pull/624) was merged, the maint
 The central question was: can a structure contain within itself everything necessary to determine how it changes, what can be observed from within it, and what possibilities emerge from those changes? For spheres made of triangles on eight points, under this one test only:
 
 - **What does the structure supply?** Its list of triangles. From that list follow its edges, its symmetries, which moves are allowed and what each point would see. No surrounding space was needed, and nothing was marked.
-- **What was supplied from outside?** The kind of move, the way of looking from a point, and the two requirements of the test: the point's view must change, and the point must still be distinguishable afterwards. The structure produced none of these.
+- **What was supplied from outside?** We chose the flip rule and agreed to read a point by its number of neighbors. The test considers only pairs where every symmetry leaves the point in place and preserves the edge to flip, possibly swapping its ends. The flip must change the point's reading, and every symmetry of the result must still leave the point in place.
 - **What does symmetry rule out?** If a symmetry of the structure carries one point to another, no rule that ignores names can pick just one of them. The same holds for moves.
-- **Can the triangles single out one point and one move together?** Yes, in some cases. The sphere [$N$](#three-hand-controls) singles out exactly one pair. Three other spheres worked here single out none.
-- **Is the same point still distinguished after the change?** In $N$, yes: after the selected move, every symmetry still leaves that point in place. But no allowed move is singled out any more, so the joint choice is gone. After a different move from $N$, the point itself stops being distinguishable.
+- **Can the triangles single out one point and one move together?** Yes. In the [worked example](#three-hand-controls), $N$ singles out the point $v$ and the flip of edge $v4$. Neither of the other two controls, $K_0$ and $L$, singles out a pair.
+- **Is the same point still distinguished after the change?** Flipping $v4$ gives $M$. Every symmetry of $M$ still fixes $v$, but no edge survives every symmetry as a set, so there is no next pair. By contrast, flipping edge $26$ in $N$ gives $L$, where a symmetry exchanges $v$ and $w$. That legal alternative fails the persistence test.
 - **Can it happen twice in a row at the same point?** No, for eight points. Each such choice makes the structure strictly more symmetric, and the [screen](#screen-of-l23) excludes every remaining case.
 - **What becomes possible next?** That point in $N$ has five neighbors. One allowed move can leave it with 4, 5 or 6. After the selected move it has four, and one further move can leave it with 3, 4 or 5. These are all the allowed options. They are not the selected pair, and neither says what actually happens.
 
@@ -319,10 +319,10 @@ The central question was: can a structure contain within itself everything neces
 | L23 | Refuted for the whole frozen class by a hand argument, not by failed examples. See the [screen](#screen-of-l23) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
 | Pairing and growth of symmetry | $W$ never has exactly one member, and a single choice in $U$ enlarges the symmetry group. See [the pairing control](#the-pairing-control-for-w) and [G1 to G4](#each-single-choice-enlarges-the-symmetry) | Derived from local definitions; elementary |
 | One-step choice | $U(N)$ has exactly one member | Explicit finite example, checked by hand |
-| Controls | Worked: $K_0$, $L$ and $N$. $M$ and the possible first complexes appear only as cases in the screen. Not worked: relabeled copies, and spheres with no symmetry as one-step examples | Checked by hand; no computation |
+| Controls | The three inputs were $K_0$, $L$ and $N$. The successor $M$ was checked again for joint choice. The possible first complexes arose in the reverse-flip argument. Relabeled copies and asymmetric spheres as one-step examples were not separately tested | Checked by hand; no computation |
 | Overlap | RCDS-011 is closest in the logic and RCDS-016 in the obstruction. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
 | Sources | None searched or opened, and none relied on. See [sources](#sources-and-attribution) | Attribution unresolved; no novelty claimed |
-| Review | AI-assisted reviews only, by OpenAI Codex and Meta AI | Not independent human review |
+| Review | Phase 0A received AI-assisted feedback from [OpenAI Codex](https://github.com/cdcavell/RCDS/commit/85be24095775281468e27236ee066e519b13ae39), [Meta AI](https://github.com/cdcavell/RCDS/pull/624#issuecomment-8281348399), [Grok](https://github.com/cdcavell/RCDS/pull/624#pullrequestreview-6583364401) and [GitHub Copilot](https://github.com/cdcavell/RCDS/pull/624#pullrequestreview-6583433413) | No independent human review of G5 or the reverse-flip exclusions |
 | Gaps | None left in L23 as posed. Larger spheres and a position that changes between steps were [not examined](#what-is-and-is-not-jointly-determined) | Planning judgment |
 
 **What would reopen the bounded question.** Any item in the list under “What would refute this” at the end of [the hand controls](#three-hand-controls), such as an eight-vertex sphere missing from G5 or an explicit pair of complexes that meets L23. Such an error should be recorded here as a correction. New work on it would still need maintainer instruction.
@@ -339,7 +339,7 @@ C0 is an administrative decision, not an impossibility theorem. It does not say 
 | [#552](https://github.com/cdcavell/RCDS/issues/552), 0D | Completed by this entry on merge | Maintainer instruction |
 | [#548](https://github.com/cdcavell/RCDS/issues/548), parent | To be closed as completed on merge, on maintainer instruction | Acceptance met through the permitted early stop |
 
-The first decision did not mention #548, #550 or #551. The maintainer was asked separately on 2027-01-01 and chose to close all three once this closeout is merged.
+The first decision did not mention #548, #550 or #551. The maintainer was asked separately on 2027-01-01 and chose to close all three once this closeout is merged. This entry reports both instructions from the maintainer conversation. The linked Phase 0A commit documents the argument and recommendation only. It does not itself authorize retirement or issue closure.
 
 No target is selected, no future candidate is recommended, and formal activation is deferred. There is no register entry, investigation record, proof obligation, computation, site page, preprint or laboratory change, release, outreach or new review gate. All earlier dispositions are unchanged. No further RCDS-023 work is planned, and any future proposal needs separate maintainer instruction.
 
@@ -347,4 +347,4 @@ No target is selected, no future candidate is recommended, and formal activation
 
 Public status was rechecked on 2027-01-01 and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority and scopes.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the selection test, the worked example and the Phase 0A review record. This is not independent human review.
