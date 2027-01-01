@@ -268,11 +268,11 @@ Everything below holds for this model only: three small records, each listing wh
 
 **The bounded question:** under what conditions can a global structure be reconstructed or generated entirely from primitive observational relationships, without presupposing that global structure?
 
-- **What can be built?** Group tokens connected by links, including chains of links. Each group becomes one point, and each unlinked token gets its own point. Map each token to its point. In the candidate graph, join two distinct points exactly when at least one record says they are related. Leaving a pair never seen together unjoined is a construction choice. It tells us nothing about whether that pair was related in an original graph. No global point set or graph is supplied.
+- **What can be built?** Group tokens that are connected by links, directly or through a chain. Each such group, an equivalence class, becomes one point. A token with no links is a class of its own and becomes its own point. Map each token to its point. In the candidate graph, join two distinct points exactly when at least one record says they are related. Leaving a pair never seen together unjoined is a construction choice. It tells us nothing about whether that pair was related in an original graph. No global point set or graph is supplied.
 - **When is the result faithful?** Exactly when the links cause no conflict. They must not make two things the same that one record lists as different. They must not make one pair both related and unrelated. If either happens, *no* whole fits the records, and adding points, relations or further identifications does not help.
 - **Can each pair of records agree and the three still conflict?** Yes. Links can chain through a third record. In [G3 and G4](#hand-controls) every pairwise check passes and no whole exists.
 - **Is the built whole the only one that fits?** Exactly when every two of its points were recorded together in some record, and then up to isomorphism. Otherwise a relation between two points never seen together can always be added, and sometimes those two points can be the same. In [G1](#hand-controls) a path of four points, a cycle of four, a triangle, a path of three and a single edge all fit the same three records. In [G2](#hand-controls) only the triangle fits.
-- **Is an original recovered?** Only if one is assumed to exist, to fit the same conventions and to have produced exactly these records. Then it is recovered, up to isomorphism, under the same condition. Nothing here shows that an original exists.
+- **Is an original recovered?** Only if one is assumed to exist, to fit the same conventions and to have produced exactly these records. Then it is recovered, up to isomorphism, under the same condition. Without that condition such an original is still one of the wholes that fit, but the records do not say which one. Nothing here shows that an original exists.
 
 | Four different claims | Condition |
 | --- | --- |
@@ -324,4 +324,4 @@ No target is selected, no future candidate is recommended, and there is no forma
 
 Public status was rechecked on 2027-01-01, before merge, and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority, scopes and closure requirements.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the edge rule and the conditions for recovering an original. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the edge rule and the conditions for recovering an original. Microsoft Copilot reviewed the closeout on [PR #628](https://github.com/cdcavell/RCDS/pull/628#issuecomment-8284972756) and suggested two wording clarifications, applied by Anthropic Claude. This is not independent human review.
