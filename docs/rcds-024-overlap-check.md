@@ -83,7 +83,7 @@ So a realization only ever *coarsens* the classes. It can never split one. This 
 
 - *Injective.* This is N1.
 - *R1, edges.* If $st$ is an edge of $G_i$, then $q_i(s)\neq q_i(t)$ by N1, and the assertion makes them adjacent in $G_D$.
-- *R1, nonedges.* If $st$ is a nonedge of $G_i$ with $s\neq t$, the classes are distinct by N1 and receive a nonedge assertion. By N2 no context asserts an edge there, so they are not adjacent in $G_D$.
+- *R1, nonedges.* If $st$ is a nonedge of $G_i$ with $s\neq t$, the classes are distinct by N1 and receive a nonedge assertion. N2 rules out opposite assertions about one pair from different contexts, so no context asserts an edge between these two classes, and they are not adjacent in $G_D$.
 - *R2 and R3.* Linked tokens share a class, and every class contains a token. ∎
 
 **Collapsed pairs need care.** When two tokens of one context merge, N1 fails whatever was recorded between them.
@@ -108,13 +108,13 @@ Assume N1 and N2. Then $(G_D,q)$ is a realization, and each realization $(H,j)$ 
 **It is necessary, for both kinds of uniqueness.** Let $p\neq q$ be classes that no context observes together. Then no assertion concerns them, so $pq$ is not an edge of $G_D$. Let $G_D^{+}$ be $G_D$ with the edge $pq$ added, and keep the maps $q_i$.
 
 - No context has tokens in both $p$ and $q$. So every local edge and nonedge is preserved, and injectivity, R2 and R3 are unchanged. $(G_D^{+},q)$ is a realization.
-- $G_D$ and $G_D^{+}$ have the same number of vertices and different numbers of edges. They are not isomorphic as graphs, so they are not isomorphic as realizations either. ∎
+- $G_D$ and $G_D^{+}$ have the same vertices, and $G_D^{+}$ has exactly one edge more. They are not isomorphic as graphs, so they are not isomorphic as realizations either. ∎
 
 Part 2 holds. The two kinds of uniqueness stand or fall together, although the two comparisons differ: [G1](#hand-controls) has different realizations with isomorphic underlying graphs.
 
 **The second freedom: identification.** Let $p\neq q$ not be co-observed. Some realization gives them one image exactly when no third class $r$ has one record with $p$ and the opposite record with $q$.
 
-*Argument.* If $h(p)=h(q)$ and there were such an $r$, F2 would make $h(r)$ both adjacent and nonadjacent to that one vertex. Conversely, if there is no such $r$, merge $p$ and $q$ and join two of the new points when some assertion between them is an edge. No context has tokens in both, so the maps stay injective. Opposite assertions between two new points could only be those excluded. So R1 to R3 hold. ∎
+*Argument.* If $h(p)=h(q)$ and there were such an $r$, F2 would make $h(r)$ both adjacent and nonadjacent to that one vertex. Conversely, if there is no such $r$, merge $p$ and $q$ into one class, and add an edge between two of the resulting classes when an edge assertion is present between them. No context has tokens in both, so the maps stay injective. Opposite assertions between two resulting classes could only be those excluded. So R1 to R3 hold. ∎
 
 Extra adjacency is thus *always* possible for a pair that was never co-observed. Extra identification is *sometimes* possible. Necessity above needs only the first.
 
@@ -140,7 +140,7 @@ A missing direct link can still leave equality forced by a chain of links. The t
 | An admissible completion | Any realization. Added identifications must pass the consistency checks, and added edges must preserve every induced local record |
 | The only possible whole | $G_D$, exactly when every two classes are co-observed |
 
-**The condition is demanding here.** A context with at most three tokens co-observes at most three pairs of classes, so three contexts cover at most nine. Five classes have ten pairs. So in this model a whole is determined only if it has at most four points.
+**The condition is demanding here.** A context with at most three tokens co-observes at most three pairs of classes, so three contexts cover at most nine. Five classes have ten pairs. So, with three contexts of at most three tokens, a whole is determined only if $Q$ has at most four classes, which are then its points. This is a limit of the model's size, not a general fact about graphs, and four classes or fewer do not guarantee uniqueness.
 
 **No original whole is assumed.** Existence and construction use $D$ alone. If someone supplies an original $(H_0,j)$ that satisfies the conventions and has $D$ as its record, then $D$ meets N1 and N2. If every two classes are co-observed, $H_0$ is recovered as $G_D$. If not, $D$ also fits a whole with a different number of edges, so $D$ does not single out $H_0$. That is recovery under an assumption. It is not evidence that an original exists.
 
@@ -172,7 +172,7 @@ The path of four points, the cycle, the triangle, the path of three points and t
 
 **G3, a hidden failure.** The loop-free $G_D$ is the path $b_1,\{a_0,a_1,b_0,c_0\},c_1$, which looks harmless. The edge $a_0a_1$ has become a rejected loop. By F1 no realization separates $a_0$ from $a_1$, so no additional vertex, edge or identification repairs it.
 
-**G4, a conflict by chaining.** The links $a_0=c_0$ and $c_0=b_0$ imply $a_0=b_0$, which was not supplied. Adding it to the $A$–$B$ map would make that map match a nonedge with an edge, which the model forbids. So the pairwise test misses the conflict because the implied link is not in its input.
+**G4, a conflict by chaining.** The links $a_0=c_0$ and $c_0=b_0$ imply $a_0=b_0$, which was not supplied. Adding it to the $A$–$B$ map, which already has $a_2=b_1$, would match the tokens $a_0,a_2$ with $b_0,b_1$. The first pair is recorded as a nonedge and the second as an edge, which the model forbids. On the classes, the same conflict is the pair of opposite assertions about $x$ and $y$ that N2 excludes. So the pairwise test misses the conflict because the implied link is not in its input.
 
 **Not worked.** The general arguments do not need an instance where identification is blocked by a third class, or a unique whole with four points, and none was made. No relabeled copies were worked. No enumeration, code or computation was used.
 
@@ -248,4 +248,4 @@ These reviews come before optional RCDS-024 work. No review scope changes and no
 
 If the maintainer accepts C0, the next step is the closeout [#557](https://github.com/cdcavell/RCDS/issues/557) on separate instruction, with #555 and #556 left unstarted. Whether RCDS-024 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
-Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the input ledger, compatibility of choices and size assumptions. An AI-assisted review by Microsoft Copilot on [PR #627](https://github.com/cdcavell/RCDS/pull/627) led to further clarifications of the controls, the canonical map, the identification test and the scope of C0, applied by Anthropic Claude. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the input ledger, compatibility of choices and size assumptions. An AI-assisted review by Microsoft Copilot on [PR #627](https://github.com/cdcavell/RCDS/pull/627) led to further clarifications of the controls, the canonical map, the identification test and the scope of C0, applied by Anthropic Claude. A further review comment there led to tighter wording of N2, the edge count, G4 and the four-class limit. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
