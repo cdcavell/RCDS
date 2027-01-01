@@ -35,7 +35,8 @@ Ordinary builds retain local MVC and the earlier single-explorer trial option.
 ### Deploy from GitHub Actions
 
 The maintainer authorized this workflow for the existing public site.
-Push a release tag such as `v0.0.0-alpha-17` on a commit in main's history,
+Push a new release tag, for example `v0.0.0-alpha-18`, on a commit in main's
+history that contains this workflow,
 or select **Actions → Publish MVC Laboratory → Run workflow** on `main`.
 The [workflow](../.github/workflows/publish-laboratory.yml) tests the solution
 and checks the public package before a separate deployment job signs in.

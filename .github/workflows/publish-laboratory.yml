@@ -52,7 +52,7 @@ jobs:
   deploy:
     needs: package
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment: azure-laboratory
     concurrency: azure-laboratory
     permissions:
@@ -79,7 +79,7 @@ jobs:
             jq -e '.scmIpSecurityRestrictionsDefaultAction == "Deny" and
                    .scmIpSecurityRestrictionsUseMain == false and
                    all(.scmIpSecurityRestrictions[]; .action == "Deny")'
-          status=$(curl -4sS -I -o headers -w '%{http_code}' "$SCM")
+          status=$(curl -4sS --max-time 30 -I -o headers -w '%{http_code}' "$SCM")
           [[ "$status" == 403 ]]
           ip=$(awk 'tolower($1)=="x-ms-forbidden-ip:" {print $2}' headers | tr -d '\r')
           [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]
@@ -95,18 +95,30 @@ jobs:
         timeout-minutes: 10
         run: |
           for _ in {1..30}; do
-            status=$(curl -4sS -I -o /dev/null -w '%{http_code}' "$SCM")
-            if [[ "$status" != 403 ]]; then break; fi
+            # curl reports 000 when the connection fails, for example while SCM restarts.
+            status=$(curl -4sS --max-time 20 -I -o /dev/null -w '%{http_code}' "$SCM") || status=000
+            if [[ "$status" != 403 && "$status" != 000 ]]; then break; fi
             sleep 3
           done
-          [[ "$status" != 403 ]]
+          [[ "$status" != 403 && "$status" != 000 ]]
           az webapp deploy -g "$GROUP" -n "$APP" --type zip --src-path "$RUNNER_TEMP/package/laboratory.zip"
       - name: Remove runner exception and verify SCM denial
         if: always() && steps.allow.outcome != 'skipped' && steps.runner_ip.outputs.RUNNER_IPV4 != ''
         run: |
-          az webapp config access-restriction remove -g "$GROUP" -n "$APP" --scm-site true --rule-name "$RULE" -o none
+          # Retry transient Azure errors. Success means the rule is absent, even if adding it failed.
+          removed=false
+          for _ in {1..5}; do
+            az webapp config access-restriction remove -g "$GROUP" -n "$APP" --scm-site true --rule-name "$RULE" -o none || true
+            if az webapp config access-restriction show -g "$GROUP" -n "$APP" -o json |
+              jq -e --arg rule "$RULE" 'all(.scmIpSecurityRestrictions[]; .name != $rule)'; then
+              removed=true
+              break
+            fi
+            sleep 5
+          done
+          [[ "$removed" == true ]]
           for _ in {1..30}; do
-            if [[ $(curl -4sS -I -o /dev/null -w '%{http_code}' "$SCM") == 403 ]]; then exit 0; fi
+            if [[ $(curl -4sS --max-time 10 -I -o /dev/null -w '%{http_code}' "$SCM") == 403 ]]; then exit 0; fi
             sleep 3
           done
           exit 1

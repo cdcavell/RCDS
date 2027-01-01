@@ -60,6 +60,6 @@ Alpha-16 was [published](https://github.com/cdcavell/RCDS/releases/tag/v0.0.0-al
 2. Move the `[Unreleased]` entries under a new version heading, and update `VersionSuffix` (or `VersionPrefix`) in `Directory.Build.props`. Project references in `packages.lock.json` files carry the version, so update them in the same change.
 3. Run the Release build and the full test suite.
 4. Merge the branch into `main` through a pull request.
-5. Create an annotated tag `vX.Y.Z[-suffix]` on the resulting `main` commit and push it.
+5. Create an annotated tag `vX.Y.Z[-suffix]` on the resulting `main` commit and push it. Pushing the tag also [deploys the public MVC Laboratory](software-laboratory.md#deploy-from-github-actions) to Azure; confirm that the run succeeded and removed its SCM rule.
 6. Publish the GitHub release from that tag (as a pre-release while the version has a suffix) and confirm that Zenodo archived it and minted a DOI.
 7. Delete the completed release branch.
