@@ -43,8 +43,10 @@ jobs:
         run: python3 eng/laboratory/verify_public_lab.py "$RUNNER_TEMP/public/publish"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: mvc-laboratory
+          # Raw uploads use the filename. Match it for overwrite on reruns.
+          name: laboratory.zip
           path: ${{ runner.temp }}/public/laboratory.zip
+          archive: false
           if-no-files-found: error
           retention-days: 1
           overwrite: true
@@ -65,8 +67,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: mvc-laboratory
+          name: laboratory.zip
           path: ${{ runner.temp }}/package
+          skip-decompress: true
+      - name: Verify deployment ZIP before Azure login
+        run: unzip -tq "$RUNNER_TEMP/package/laboratory.zip"
       - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
