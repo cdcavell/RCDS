@@ -8,6 +8,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ## [Unreleased]
 
+## [0.0.0-alpha-18] - 2027-01-01
+
 ### Decision
 
 - Recorded the [restricted F1 implementation disposition](docs/software-laboratory.md#restricted-f1-disposition-604) and assigned outstanding evidence by role. MVC remains local after the pre-allocation stop (#604). Prepared with OpenAI Codex.
@@ -689,7 +691,8 @@ Pristine software initialization.
 
 - Initial RCDS scaffold from NetCoreApplicationTemplate (NCAT) v2.11.13, unmodified. The tag points at the same commit as `ncat-baseline` and `ncat/v2.11.13`.
 
-[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-17...HEAD
+[Unreleased]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-18...HEAD
+[0.0.0-alpha-18]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-17...v0.0.0-alpha-18
 [0.0.0-alpha-17]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-16...v0.0.0-alpha-17
 [0.0.0-alpha-16]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-15...v0.0.0-alpha-16
 [0.0.0-alpha-15]: https://github.com/cdcavell/RCDS/compare/v0.0.0-alpha-14...v0.0.0-alpha-15
