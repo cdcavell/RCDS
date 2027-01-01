@@ -16,6 +16,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Added
 
+- Reconciled the Pages site, Interactive Laboratory, README, research status and living preprint revision 41 with the RCDS-024 closeout, the eleventh retired unregistered proposal. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
+
 - Reconciled the Pages site, Interactive Laboratory, README, research status and living preprint revision 40 with the RCDS-023 closeout, the tenth retired unregistered proposal. Summaries only, no new calculator, activation or review gate. Prepared with Anthropic Claude.
 
 - Added the [RCDS-024 Phase 0A overlap check](docs/rcds-024-overlap-check.md) (#554 under #553). It asks when a global graph can be built from three small local records and links between them, with no global set of points supplied. It shows that a faithful whole exists exactly when no class of linked tokens contains two distinct tokens of one context and no two distinct classes receive both an edge and a nonedge assertion. The generated whole is then unique up to isomorphism of realizations, and its underlying graph up to graph isomorphism, exactly when every two distinct classes were recorded together in some context. It recommends C0, subject to maintainer decision. Planning only: RCDS-024 stays proposed and unregistered, #555 to #557 are not started, and existing review scopes are unchanged. Prepared with Anthropic Claude.

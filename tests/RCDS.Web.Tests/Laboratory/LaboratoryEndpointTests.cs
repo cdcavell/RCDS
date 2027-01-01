@@ -155,7 +155,8 @@ public sealed class LaboratoryEndpointTests
             ("020", 493, "3cf5c1317561cee5ae12b3ea0cb7402c225918f4"),
             ("021", 537, "0a2c632a9cba03542e12fb8de384839781900954"),
             ("022", 543, "7cdff729e558cb56c53cfedd2f54a92a1d3faebb"),
-            ("023", 552, "c84feb41b6df9312f126dd46c9e05bf7771904be")
+            ("023", 552, "c84feb41b6df9312f126dd46c9e05bf7771904be"),
+            ("024", 557, "7822ba861597d75c68fada5a909e9c6d44479112")
         })
         {
             Assert.Contains($"id=\"rcds-{number}-closeout\"", body, StringComparison.Ordinal);
