@@ -41,11 +41,12 @@ The [workflow](../.github/workflows/publish-laboratory.yml) tests the solution
 and checks the public package before a separate deployment job signs in.
 Manual runs deploy the selected main revision. Merging alone does not deploy.
 
-Before first use, configure the GitHub environment `azure-laboratory`.
-Restrict it to branch `main` and release tags `v*.*.*`. Configure an Entra
+The GitHub environment `azure-laboratory` permits branch `main` and tags
+`v*.*.*`. The managed identity `id-rcds-laboratory-github` uses a
 federated credential with issuer `https://token.actions.githubusercontent.com`,
-subject `repo:cdcavell/RCDS:environment:azure-laboratory` and audience
-`api://AzureADTokenExchange`. Grant the identity Website Contributor scoped
+subject `repo:cdcavell@28095137/RCDS@1492747611:environment:azure-laboratory` and audience
+`api://AzureADTokenExchange`. The subject includes GitHub's immutable owner
+and repository IDs. The identity requires Website Contributor scoped
 to `rcds-laboratory` in `rg-rcds-laboratory`. Set environment variables
 `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` to the
 corresponding Azure IDs. No publish profile is used.

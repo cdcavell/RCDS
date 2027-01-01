@@ -94,7 +94,7 @@ jobs:
       - name: Deploy public ZIP
         timeout-minutes: 10
         run: |
-          for i in {1..30}; do
+          for _ in {1..30}; do
             status=$(curl -4sS -I -o /dev/null -w '%{http_code}' "$SCM")
             if [[ "$status" != 403 ]]; then break; fi
             sleep 3
@@ -105,7 +105,7 @@ jobs:
         if: always() && steps.allow.outcome != 'skipped' && steps.runner_ip.outputs.RUNNER_IPV4 != ''
         run: |
           az webapp config access-restriction remove -g "$GROUP" -n "$APP" --scm-site true --rule-name "$RULE" -o none
-          for i in {1..30}; do
+          for _ in {1..30}; do
             if [[ $(curl -4sS -I -o /dev/null -w '%{http_code}' "$SCM") == 403 ]]; then exit 0; fi
             sleep 3
           done
