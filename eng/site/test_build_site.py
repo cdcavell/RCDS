@@ -632,6 +632,8 @@ class LivingPreprintTests(unittest.TestCase):
         register = status.split('id="investigation-register"', 1)[1].split('id="investigation-planning"', 1)[0]
         retired = status.split('id="retired-unregistered-proposals"', 1)[1].split('id="cross-record-synthesis"', 1)[0]
         card = home.split('id="rcds-023-closeout"', 1)[1].split("</div>", 1)[0]
+        lab_card = laboratory.split('id="rcds-023-closeout"', 1)[1].split("</article>", 1)[0]
+        status_row = retired.split("RCDS-023 —", 1)[1].split("</tr>", 1)[0]
         self.assertIn("Retired unregistered", card)
         self.assertIn(f"docs/rcds-023-overlap-check.html#{closeout}", card)
         self.assertIn(f"docs/paper/preprint.html#{anchor}", card)
@@ -639,6 +641,8 @@ class LivingPreprintTests(unittest.TestCase):
         start = section.index("A sphere is given only as a list of triangles on eight points")
         summary = section[start:section.index("</p>", start)]
         for phrase in (
+            "a point sees its number of neighbors",
+            "provided that edge is absent",
             "every symmetry of the result must still leave the point in place",
             "None passes twice in a row at the same point",
             "not that the move happens",
@@ -646,10 +650,11 @@ class LivingPreprintTests(unittest.TestCase):
             "No external source was searched or opened, and no human mathematician has checked the argument",
         ):
             self.assertIn(phrase, summary)
-        for text in (card, retired, laboratory):
+        for text in (card, status_row, lab_card):
             self.assertIn(summary, text)
-        for text in (section, retired, laboratory):
-            self.assertIn("c84feb41b6df9312f126dd46c9e05bf7771904be", text)
+        pin = f"blob/c84feb41b6df9312f126dd46c9e05bf7771904be/docs/rcds-023-overlap-check.md#{closeout}"
+        for text in (section, status_row, lab_card):
+            self.assertIn(pin, text)
         self.assertIn("not an impossibility theorem", section)
         self.assertIn("does not say that a structure cannot determine its own changes", section)
         self.assertNotIn("RCDS-023", register)
