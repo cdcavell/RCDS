@@ -66,6 +66,8 @@ Revision 38 records that the RCDS-005 review [stays open](../investigations/RCDS
 
 Revision 39 records the [RCDS-021](preprint.md#27-retired-unregistered-proposal-rcds-021) and [RCDS-022](preprint.md#28-retired-unregistered-proposal-rcds-022) closeouts in the same way as revision 35: both retired unregistered under C0, outside the investigation register. No claims or review gates change.
 
+Revision 40 records the [RCDS-023](preprint.md#29-retired-unregistered-proposal-rcds-023) closeout in the same way as revision 39: retired unregistered under C0, outside the investigation register. No claims or review gates change.
+
 ### Citation identity
 
 A revision is identified by title, author, revision number, the date of the last substantive revision, the canonical URL, and the immutable Git commit that holds it. The page shows the date of the last substantive revision, not the build time. For a main-branch GitHub Actions build, the preprint footer links to the exact manuscript source at the build commit; local previews link to the current repository source instead. The pinned evidence commit identifies the underlying records and is not the manuscript's commit. The preprint has no DOI. The Zenodo DOIs of the repository's software releases identify software snapshots and are not presented as manuscript DOIs. The preprint's [How to cite this revision](preprint.md#how-to-cite-this-revision) section gives the citation form.
