@@ -10,6 +10,8 @@ Release entries describe software, infrastructure and documentation changes. The
 
 ### Decision
 
+- Recorded the maintainer-approved [RCDS-024 C0 closeout](docs/rcds-024-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-557) (#557 under #553): no bounded target is selected, and retirement without registration takes effect on merge. In the frozen model only, a whole can be built from three linked local records exactly when the links cause no conflict, and it is the only one up to isomorphism exactly when every two of its points were recorded together. Local structure and the meaning of a link are supplied, so this does not show structure arising from nothing. #555 and #556 were not started. No register entry, activation or review-scope change. Prepared with Anthropic Claude.
+
 - Recorded the maintainer-approved [RCDS-023 C0 closeout](docs/rcds-023-overlap-check.md#closeout-c0-no-suitable-bounded-target-issue-552) (#552 under #548): no bounded target is selected, and retirement without registration takes effect on merge. For the frozen eight-vertex model only, under the supplied flip rule, neighbor-count reading and persistence test, one worked sphere singles out one position and one move for one step, and no sphere in the class does so twice in a row at the same position. Stronger self-determination was not tested. #550 and #551 were not started. No register entry, activation or review-scope change. Prepared with Anthropic Claude; the closeout credits the other AI assistance.
 
 ### Added

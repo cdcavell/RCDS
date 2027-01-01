@@ -2,6 +2,8 @@
 
 Phase 0A, 2027-01-01, for [#554](https://github.com/cdcavell/RCDS/issues/554) under [#553](https://github.com/cdcavell/RCDS/issues/553). **Proposed, unregistered, planning only; not independently reviewed.** Screening a candidate is not selecting or activating a research target. Evidence is pinned to `main` at [`de4f308`](https://github.com/cdcavell/RCDS/tree/de4f308cb820b75009074a6cb7644ef9d72d61b2).
 
+**The closeout for [#557](https://github.com/cdcavell/RCDS/issues/557) takes effect on merge.** The maintainer accepted C0 and chose retirement on 2027-01-01. Until that merge RCDS-024 remains proposed and unregistered; on merge it is retired unregistered. See the [closeout](#closeout-c0-no-suitable-bounded-target-issue-557). The Phase 0A header above and the text from here to that section are kept as history, including the original recommendation.
+
 **Recommendation: C0 (no suitable bounded target), subject to maintainer decision.** Both parts of the candidate L24 hold for the whole frozen class. A faithful whole exists exactly when the supplied links never merge two tokens of one context and never give one pair of merged points both an edge and a nonedge. When it exists, the whole built from the links is unique up to isomorphism of realizations exactly when every two distinct classes were recorded together in some context. The same condition decides whether the underlying graph is unique up to graph isomorphism. Each argument is a few lines about a quotient and the records themselves. No material question is left for more hand controls or a source audit.
 
 ## Baseline and review status
@@ -251,3 +253,75 @@ The table lists the four reviews first in the discovery order, and the coordinat
 If the maintainer accepts C0, the next step is the closeout [#557](https://github.com/cdcavell/RCDS/issues/557) on separate instruction, with #555 and #556 left unstarted. Whether RCDS-024 is then retired unregistered is a separate decision. This note enacts neither. It changes no register entry, investigation record, research status, site page, preprint, laboratory, code or earlier disposition.
 
 Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. OpenAI Codex clarified the input ledger, compatibility of choices and size assumptions. An AI-assisted review by Microsoft Copilot on [PR #627](https://github.com/cdcavell/RCDS/pull/627) led to further clarifications of the controls, the canonical map, the identification test and the scope of C0, applied by Anthropic Claude. Further AI-assisted review comments there, one prepared with Meta AI, led to tighter wording of the proofs, uniqueness, the tables and the limits. The issue text it answers was drafted with OpenAI ChatGPT. The mathematics was worked by hand by the AI assistant; no research computation was performed. This is not independent human review.
+
+## Closeout: C0, no suitable bounded target (issue #557)
+
+**Decision date:** 2027-01-01. **Disposition:** C0, accepted by Christopher D. Cavell. **Lifecycle on merge of this closeout:** retired unregistered, by the same maintainer's choice; until then RCDS-024 remains proposed and unregistered. **Review:** not independently reviewed. **Work done:** Phase 0A and this closeout only.
+
+After merging [PR #627](https://github.com/cdcavell/RCDS/pull/627), the maintainer wrote “I accept C0. Please proceed with #557 to retire RCDS-024 unregistered, close #555 and #556 as not planned, and close #553 as completed once the retirement record is merged.” The evidence is the Phase 0A note above, merged in [`faa2e48`](https://github.com/cdcavell/RCDS/commit/faa2e487a76957635170a64bfae6329aa4d6e729).
+
+**Two decisions.** C0 says that no suitable bounded target was found. Retirement ends the proposal without a register entry. The second does not follow from the first; here the maintainer stated both.
+
+### Plain-language answer
+
+Everything below holds for this model only: three small records, each listing which of its two or three tokens are related and which are not, and links saying that certain tokens in different records are the same thing.
+
+**The bounded question:** under what conditions can a global structure be reconstructed or generated entirely from primitive observational relationships, without presupposing that global structure?
+
+- **What can be built?** Follow the links and treat everything they connect as one point. This gives a set of points for the whole, the relations between them, and a map from each record into it. No global set of points and no global graph is supplied.
+- **When is the result faithful?** Exactly when the links cause no conflict. They must not make two things the same that one record lists as different. They must not make one pair both related and unrelated. If either happens, *no* whole fits the records, and adding points, relations or further identifications does not help.
+- **Can each pair of records agree and the three still conflict?** Yes. Links can chain through a third record. In [G3 and G4](#hand-controls) every pairwise check passes and no whole exists.
+- **Is the built whole the only one that fits?** Exactly when every two of its points were recorded together in some record, and then up to isomorphism. Otherwise a relation between two points never seen together can always be added, and sometimes those two points can be the same. In [G1](#hand-controls) a path of four points, a cycle of four, a triangle, a path of three and a single edge all fit the same three records. In [G2](#hand-controls) only the triangle fits.
+- **Is an original recovered?** Only if one is assumed to exist, to fit the same conventions and to have produced exactly these records. Then it is recovered, up to isomorphism, under the same condition. Nothing here shows that an original exists.
+
+| Four different claims | Condition |
+| --- | --- |
+| Some whole fits the records (existence) | No conflict: N1 and N2 |
+| The built whole $G_D$ with its maps fits | The same condition |
+| It is the only whole that fits, up to isomorphism | In addition, every two distinct classes are co-observed |
+| An actual original is recovered | In addition, an original satisfying the conventions is assumed |
+
+**The central question:** is structure a prerequisite for observation, or can structure emerge from observational relationships?
+
+- **This model does not decide it.** It starts from primitive relational records, not from nothing. Each record is already a small structure: distinct tokens, and a list of which are related.
+- **What was not needed:** a *global* structure as an input. When the records do not conflict, one can be constructed from them.
+- **What was needed:** the local records, the meaning of a link, the rule for what counts as a fitting whole, and the rule that the whole has no unseen points.
+- **Construction is not emergence.** The whole is defined from the records all at once. No process, order of events or time is modeled, and observing does not produce anything here.
+
+Nothing here concerns observation without any mathematical primitives, physical horizons, whether space exists outside a structure, the meaning of time, consciousness or the origin of laws.
+
+### What the stop rests on
+
+| Item | State | Classification |
+| --- | --- | --- |
+| Supplied and derived | See the [input ledger](#input-ledger). Coverage (R3), injectivity and both kinds of isomorphism are supplied conventions | Local definitions |
+| L24, part 1 | Supported in both directions for the whole frozen class. See the [screen](#screen-of-l24-part-1) | Derived from local definitions; a planning argument, not a reproduction or a discharged proof obligation |
+| L24, part 2 | Supported in both directions for the whole frozen class, for realizations and for underlying graphs. See the [screen](#screen-of-l24-part-2) | The same |
+| Kind of construction | A quotient by generated identifications, with a consistency check, and a direct test of what the data determine | Elementary; expected to be standard, which is unchecked |
+| Controls | G1 to G4 were all worked by hand in Phase 0A, [beyond the stop rule](#hand-controls). The maintainer chose to keep them as supplementary work. L24 and C0 do not rest on them. An identification blocked by a third class, a unique whole with four points and relabeled copies were not worked | Hand illustrations; no computation |
+| Overlap | RCDS-002 is closest in the construction, RCDS-013 in the form of part 1, RCDS-012 in the logic of part 2 and RCDS-017 in the question. See the [comparison](#overlap-with-earlier-records) | Comparison of the linked passages only |
+| Sources | None searched or opened, and none relied on. See [sources](#sources-and-attribution) | Attribution unresolved; no novelty claimed |
+| Review | Phase 0A received AI feedback from [GitHub Copilot](https://github.com/cdcavell/RCDS/pull/627#pullrequestreview-6584102533), [OpenAI Codex](https://github.com/cdcavell/RCDS/commit/1d7be28ed9afbbf8cd564540730e0fb349d3eab5), [Microsoft Copilot](https://github.com/cdcavell/RCDS/pull/627#issuecomment-8284025721), [Grok](https://github.com/cdcavell/RCDS/pull/627#issuecomment-8284085405), a [review comment that names no tool](https://github.com/cdcavell/RCDS/pull/627#issuecomment-8284111715) and [Meta AI](https://github.com/cdcavell/RCDS/pull/627#issuecomment-8284234675). Grok asked for no changes. The others led to clarifications, and none changed a result | No independent human review |
+| Gaps | None left in L24 as posed. Attribution remains unresolved and does not affect the answer. Uncertain links, incomplete local records and other kinds of whole were not examined | Planning judgment |
+
+**What would reopen the bounded question.** Any item under “What would refute this” at the end of [the hand controls](#hand-controls). Such an error should be recorded here as a correction. New work on it would still need maintainer instruction.
+
+C0 is an administrative decision, not an impossibility theorem and not a refutation of L24, which holds in this model. The positive result is kept. It does not show that reconstruction from incomplete observations is impossible in general, and it does not refute the observation-first motivation.
+
+### Phase and parent disposition
+
+| Issue | Outcome | Reason |
+| --- | --- | --- |
+| [#554](https://github.com/cdcavell/RCDS/issues/554), 0A | Completed; PR #627 merged | Frozen model, input ledger, screen of L24 and overlap check |
+| [#555](https://github.com/cdcavell/RCDS/issues/555), 0B | Unstarted; to be closed as not planned after merge, on maintainer instruction | Early stop at 0A. The four controls were worked in 0A and are not #555 work |
+| [#556](https://github.com/cdcavell/RCDS/issues/556), 0C | Unstarted; to be closed as not planned after merge, on maintainer instruction | No open source question affected the answer; attribution stays unresolved |
+| [#557](https://github.com/cdcavell/RCDS/issues/557), 0D | Completed by this entry on merge | Maintainer instruction |
+| [#553](https://github.com/cdcavell/RCDS/issues/553), parent | To be closed as completed after merge, on maintainer instruction | Planning acceptance met through the permitted early stop |
+
+No target is selected, no future candidate is recommended, and there is no formal activation. There is no register entry, investigation record, proof obligation, computation, research-status change, site page, preprint or laboratory change, release, outreach or new review gate. All earlier dispositions, including that of RCDS-023, are unchanged. No further RCDS-024 work is planned, and any future proposal needs separate maintainer instruction. Reporting this outcome on the public pages would be a separate, separately authorized change.
+
+### Review priority after closeout
+
+Public status was rechecked on 2027-01-01, before merge, and matches the [table above](#review-priority-and-next-step). All thirteen gates coordinated by [#207](https://github.com/cdcavell/RCDS/issues/207) remain open and keep their priority, scopes and closure requirements.
+
+Prepared with AI assistance (Anthropic Claude, Claude Code) at the maintainer's request. This is not independent human review.
